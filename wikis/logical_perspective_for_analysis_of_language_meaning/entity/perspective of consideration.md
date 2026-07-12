@@ -1,0 +1,11 @@
+- The necessary parts of 'perspective of consideration' in logical analysis include: 
+    - (1) Standpoint/[[viewpoint]] - the position from which something is observed or evaluated;
+    - (2) [[frame of reference]] - the background knowledge, assumptions, and cognitive framework that shape understanding; 
+    - (3) Scope/Boundary - the limits or range of what is being considered; 
+    - (4) Criteria of Evaluation - the standards or principles used to judge significance or relevance;
+    - (5) Temporal Dimension - whether the perspective is historical, contemporary, or future-oriented;
+    - (6) Relational Context - how the subject relates to other entities or systems;
+    - (7) Purpose/Interest - the goal or motivation behind the consideration;
+    - (8) Methodological Approach - the analytical tools or reasoning methods employed. 
+- These components collectively ensure that logical reasoning accounts for the situated nature of all judgment and avoids the fallacy of assuming a single objective viewpoint.
+  - [reference.1:: A general sense fact // internal knowledge]

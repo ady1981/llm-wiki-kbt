@@ -36,12 +36,10 @@
     - ruleType: hasAttribute
       ruleParameters: definition
 
-## Foundational relation_schema
-
 - name: relation_schema
   extends: item_schema
   kind: relation
-  description: A root item schema for relation
+  description: A root foundational item schema for relation
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
@@ -83,8 +81,6 @@
         description: Is this a correct relation of the 'domain' entity to the 'range' entity?
         JSON_Schema:
           type: boolean
-
-## Specified relation ontology schemas
 
 - name: subclassOf_schema
   extends: relation_schema
