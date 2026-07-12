@@ -23,3 +23,9 @@ Only the following "write" operations are allowed for the agent:
 - `logs.md` file: append only writes 
 
 "read" operations are allowed as usual.
+
+## Goal
+
+Your goals are:
+1. create entities and entity relations for a user input describing a purpose of consideration
+2. write logs about your changes in the logs.md
