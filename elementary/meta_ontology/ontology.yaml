@@ -1,0 +1,19 @@
+- name: entity
+  schema: entity_schema
+  kind: entity
+  description: A foundational root class that encompasses all real and imaginary entities
+
+- name: abstract
+  schema: entity_schema
+  kind: entity
+  description: |
+    - A class entity that axiomatically have no direct instances (have no "instanceOf" relations)
+    - The abstract class is mutually disjoined with concrete class  
+
+- name: concrete
+  schema: entity_schema
+  kind: entity
+  description: |
+    - A class entity which is able to have direct instances (have "instanceOf" relations)
+    - An instance of concrete class exists in some environment 
+    - The concrete class is mutually disjoined with abstract class
