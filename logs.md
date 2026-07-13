@@ -1,1 +1,3 @@
 - initial
+- created entity: database administration and DevOps perspective of consideration
+- created relation: database administration and DevOps perspective of consideration instanceOf viewpoint

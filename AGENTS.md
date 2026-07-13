@@ -2,7 +2,7 @@
 
 ## Project Structure
 
-1. `wikis/logical_perspective_for_analysis_of_language_meaning` folder: a foundational knowledge base of concepts in the logical perspective for analysis of language meaning. It consists of the folders:
+1. `wikis/meta_ontology` folder: a foundational knowledge base of concepts in the logical perspective for analysis of language meaning. It consists of the folders:
   - `entities` folder: entity concepts as files in YAML format with `description` field
   - `relations` folder: entity relations as files in YAML format.
 2. `elementary/meta_ontology/ontology_schema.yaml` file: the ontology schema (meta-ontology) to specify the `entities` and `relations` for the knowledge base.
@@ -10,14 +10,14 @@
 4. `elementary/ontology_examples/*.yaml` files: the example items for the meta-ontology
 5. `logs.md` file: append only list with all the agent operations in the `entities` and `relations` folder.
 
-## Permissions
+## Agent Permissions
 
-Only the following "write" operations are allowed for the agent:
-- in `wikis/logical_perspective_for_analysis_of_language_meaning/entities` folder:
+Write operations are **only** allowed in these destinations:
+- in `wikis/*/entities` folder:
   - create extra entity according to the meta-ontology schema
   - append extra key and value according to the meta-ontology schema
-  - fix errors in the entity 
-- in `wikis/logical_perspective_for_analysis_of_language_meaning/relations` folder:
+  - fix errors in entities 
+- in `wikis/*/relations` folder:
   - create extra relation according to the meta-ontology schema
   - delete error relation
 - `logs.md` file: append only writes 
