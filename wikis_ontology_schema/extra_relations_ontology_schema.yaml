@@ -5,6 +5,14 @@
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
+        attribute: wholeClass
+        description: The whole class entity. Check that the 'domain' field have the same value
+        JSON_Schema:
+          type: array
+          items:
+            type: string
+    - ruleType: hasAttribute
+      ruleParameters:
         attribute: is_correct
         description: Is the 'range' a part of the 'domain'?
 
