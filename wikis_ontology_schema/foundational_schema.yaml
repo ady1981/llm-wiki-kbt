@@ -19,6 +19,12 @@
     - ruleType: hasAttribute
       ruleParameters: extends
       description: It is allowed to extend a schema only
+    - ruleType: allowExtraRuleParameterJSONSchema
+      description: Extra JSONSchema can be specified for a rule parameter in a child schema
+      example:
+        - ruleType: hasAttribute
+          ruleParameters: essentialFeatures
+          JSONSchema: {}
     - ruleType: allowExtraDatatypeAttributes
   itemSchemaRulesExamples: []
 
@@ -39,7 +45,7 @@
       ruleParameters: definition
     - ruleType: hasAttribute
       ruleParameters: essentialFeatures
-      description: The essentialFeatures values uniquely follow from specified perspective of consideration. A JSON Schema should be specified for the essentialFeatures to allow uniquely identify the sameValueAs relation for the entities
+      description: The essentialFeatures values as JSON/YAML object. The essentialFeatures values uniquely follow from specified perspective of consideration
 
 - name: relation_schema
   extends: item_schema

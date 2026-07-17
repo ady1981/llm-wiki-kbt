@@ -1,13 +1,38 @@
-#schema: ontology_schema.yaml
+- name: cat_schema
+  extends: entity_schema
+  definition: A feline animal
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialFeatures
+      JSONSchema:
+        type: object
+        properties:
+          isAnimal:
+            type: boolean
+          isFeline:
+            type: boolean
+          isCarnivore:
+            type: boolean
+          hasWhiskers:
+            type: boolean
+          hasTail:
+            type: boolean
+      description: The essentialFeatures values for cats under common sense perspective of consideration
 - name: cat
   kind: entity
-  schema: entity_schema
-  definition: A feline animal
+  schema: cat_schema
+  essentialFeatures:
+    isAnimal: true
+    isFeline: true
+    isCarnivore: true
+    hasWhiskers: true
+    hasTail: true
 - name: Alice
   kind: entity
   schema: entity_schema
+  description: A specific cat named Alice
   definition: A specific cat named Alice
-- name: Alice_is_a_cat
+- name: Alice instanceOf cat
   kind: relation
   schema: instanceOf_schema
   domain:
