@@ -1,3 +1,13 @@
+- name: hasPart_schema
+  extends: relation_schema
+  description: The backward-directional relation to partOf_schema
+  isSymmetric: false
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: is_correct
+        description: Is the 'range' a part of the 'domain'?
+
 - name: structuralPartOf
   extends: partOf_schema
   description: This relation describes a relationship where the parts are essential constituents that make up the whole, and the whole cannot exist or function as intended without these specific parts
