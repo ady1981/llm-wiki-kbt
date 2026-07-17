@@ -7,9 +7,7 @@
       JSONSchema:
         type: object
         properties:
-          isAnimal:
-            type: boolean
-          isFeline:
+          isDomesticAnimal:
             type: boolean
           isCarnivore:
             type: boolean
@@ -17,16 +15,18 @@
             type: boolean
           hasTail:
             type: boolean
+          hasOtherEssentialFeatures:
+            type: boolean
       description: The essentialFeatures values for cats under common sense perspective of consideration
 - name: cat
   kind: entity
   schema: cat_schema
   essentialFeatures:
-    isAnimal: true
-    isFeline: true
+    isDomesticAnimal: true
     isCarnivore: true
     hasWhiskers: true
     hasTail: true
+    hasOtherEssentialFeatures: true
 - name: Alice
   kind: entity
   schema: entity_schema
