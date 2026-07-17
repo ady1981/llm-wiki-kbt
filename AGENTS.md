@@ -3,16 +3,17 @@
 ## Structure
 
 Wiki knowledge bases:
-- `wikis/meta_ontology/*` - foundational wiki with meta-knowledge. Should be used in any other wiki
-- `wikis/<context_name>/*` - a wiki on `<context_name>`
+- `wikis/meta_ontology` - foundational wiki with meta-knowledge. Should be used in any other wiki
+- `wikis/<context_name>` - a wiki about `<context_name>`
 
 A Wiki knowledge base consist of:
-- `entities`: list of important entities in this context knowledge   
-- `relations`: list of relations between entities in this context knowledge
-- `examples`: list of typical examples
+- `entities/*.yaml`: important entities (as YAML files) of this Wiki under specified perspective of consideration
+- `entities/* perspective of consideration.yaml` - the Wiki perspective of consideration entity 
+- `relations/<relation_schema_name>/*.yaml`: a list of `<relation_schema_name>` relation between entities in this Wiki (`relation_schema_name` example: `subclassOf`)
+- `examples/*.yaml`: a list of typical examples
 - `ontology_schema_config.yaml` - configuration for the entities schemas to use in this wiki  
 
-The only schemas for the Wiki:
+The only schemas for a Wiki:
 - `wikis_ontology_schema/foundational_schema.yaml`
 - `wikis_ontology_schema/extra_relations_ontology_schema.yaml`
 
