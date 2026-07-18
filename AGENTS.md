@@ -1,28 +1,28 @@
-# Schema-based semantical Wiki knowledge bases  
+# Schema-based Wiki knowledge bases  
 
 ## Structure
 
 Wiki knowledge bases:
-- `wikis/meta_ontology` - foundational wiki with meta-knowledge. Should be used in any other wiki
-- `wikis/<context_name>` - a wiki about `<context_name>`
+- `wikis/meta_ontology` - a foundational meta-knowledge wiki based on Nicolai Hartmann's ontology with the only three most primary categories: `entity` (a Being, Ideal or Real), entity's `attribute` (attribute of a Being) and `relation` (relation between Beings). Should be used in any other wiki.
+- `wikis/<context_name>` - a wiki about `<context_name>`.
 
 A Wiki knowledge base consist of:
-- `entities/*.yaml`: important entities (as YAML files) of this Wiki under specified perspective of consideration
+- `entities/*.yaml`: important entities (as YAML files) of this Wiki under specified `perspective of consideration` for this wiki
 - `entities/* perspective of consideration.yaml` - the Wiki perspective of consideration entity 
 - `relations/<relation_schema_name>/*.yaml`: a list of `<relation_schema_name>` relation between entities in this Wiki (`relation_schema_name` example: `subclassOf`)
 - `examples/*.yaml`: a list of typical examples
-- `ontology_schema_config.yaml` - configuration for the entities schemas to use in this wiki  
+- `ontology_schema_config.yaml` - a configuration file for the entities schemas to use in this wiki  
 
 The only schemas for a Wiki:
-- `wikis_ontology_schema/foundational_schema.yaml`
-- `wikis_ontology_schema/extra_relations_ontology_schema.yaml`
+- `wikis_ontology_schema/primary_schema.yaml` (with primary schemas: entity_schema, relation_schema, subclassOf_schema, partOf_schema, instanceOf_schema, sameIdentityAs_schema)
+- `wikis_ontology_schema/extra_relations_schema.yaml` (with extra relation schemas)
 
 ## Core Schema Rules
 
 - Every item inherits attribute values from its schema
 - Attribute values are **idempotent** - no overwrites allowed
-- `kind` must be exactly `'entity'` or `'relation'`
-- Schema extension is allowed (without overwriting of existing feature values)
+- `kind` must be exactly `entity` or `relation`
+- Schema extension is allowed (without overwriting of existing attribute values)
 
 ## Entity Schema Requirements
 
@@ -38,5 +38,5 @@ The only schemas for a Wiki:
 ## Relation Types
 
 See full relation specification in (read the files on demand):
-- `wikis_ontology_schema/foundational_schema.yaml`
-- `wikis_ontology_schema/extra_relations_ontology_schema.yaml`
+- `wikis_ontology_schema/primary_schema.yaml`
+- `wikis_ontology_schema/extra_relations_schema.yaml`
