@@ -3,7 +3,7 @@
 ## Structure
 
 Wiki knowledge bases:
-- `wikis/meta_ontology` - a foundational meta-knowledge wiki based on Nicolai Hartmann's ontology with the only three most primary categories: `entity` (a Being, Ideal or Real), entity's `attribute` (attribute of a Being) and `relation` (relation between Beings). Should be used in any other wiki.
+- `wikis/meta_ontology` - a foundational meta-knowledge wiki inspired by Nicolai Hartmann's ontology with the only three most primary categories: `entity` (a Being, Ideal or Real), entity's `attribute` (attribute of a Being) and `relation` (relation between Beings). Should be used in any other wiki.
 - `wikis/<context_name>` - a wiki about `<context_name>`.
 
 A Wiki knowledge base consist of:
