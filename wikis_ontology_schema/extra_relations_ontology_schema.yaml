@@ -1,21 +1,3 @@
-- name: hasPart_schema
-  extends: relation_schema
-  description: The backward-directional relation to partOf_schema
-  isSymmetric: false
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: wholeClass
-        description: The whole class entity. Check that the 'domain' field have the same value
-        JSON_Schema:
-          type: array
-          items:
-            type: string
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: is_correct
-        description: Is the 'range' a part of the 'domain'?
-
 - name: structuralPartOf
   extends: partOf_schema
   description: This relation describes a relationship where the parts are essential constituents that make up the whole, and the whole cannot exist or function as intended without these specific parts
@@ -55,3 +37,40 @@
   description: Describes that the "domain" entity has the same purpose as "range" entity in this Perspective
   isSymmetric: true
   isTransitive: true
+
+- name: superclassOf_schema
+  extends: relation_schema
+  description: Describes that the 'domain' entity is a superclass of the 'range' entity
+  isTransitive: true
+  isSymmetric: false
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: superclass
+        description: Superclass entities. Check that the 'domain' field have the same values
+        JSON_Schema:
+          type: array
+          items:
+            type: string
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: is_correct
+        description: Is the 'domain' a superclass of the 'range' (and the 'range' is subclass of the 'domain')?
+
+- name: hasPart_schema
+  extends: relation_schema
+  description: The backward-directional relation to partOf_schema
+  isSymmetric: false
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: wholeClass
+        description: The whole class entity. Check that the 'domain' field have the same value
+        JSON_Schema:
+          type: array
+          items:
+            type: string
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: is_correct
+        description: Is the 'range' a part of the 'domain'?
