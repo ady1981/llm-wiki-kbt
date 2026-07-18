@@ -7,15 +7,15 @@ Wiki knowledge bases:
 - `wikis/<context_name>` - a wiki about `<context_name>`.
 
 A Wiki knowledge base consist of:
-- `entities/*.yaml`: important entities (as YAML files) of this Wiki under specified `perspective of consideration` for this wiki
-- `entities/* perspective of consideration.yaml` - the Wiki perspective of consideration entity 
-- `relations/<relation_schema_name>/*.yaml`: a list of `<relation_schema_name>` relation between entities in this Wiki (`relation_schema_name` example: `subclassOf`)
-- `examples/*.yaml`: a list of typical examples
-- `ontology_schema_config.yaml` - a configuration file for the entities schemas to use in this wiki  
+- `entities/*.yaml`: important entities with its attributes for this Wiki under specified `perspective of consideration` for this wiki. The entity relations are only in the `relations` folder (see below).  
+- `entities/* perspective of consideration.yaml` - the Wiki perspective of consideration entity. 
+- `relations/<relation_schema_name>/*.yaml`: a list of `<relation_schema_name>` relation between entities in this Wiki (`relation_schema_name` example: `subclassOf`).
+- `examples/*.yaml`: a list of typical examples.
+- `ontology_schema_config.yaml` - a configuration file for the entities schemas to use in this wiki.  
 
 The only schemas for a Wiki:
-- `wikis_ontology_schema/primary_schema.yaml` (with primary schemas: entity_schema, relation_schema, subclassOf_schema, partOf_schema, instanceOf_schema, sameIdentityAs_schema)
-- `wikis_ontology_schema/extra_relations_schema.yaml` (with extra relation schemas)
+- `wikis_ontology_schema/primary_schema.yaml` (with primary schemas: entity_schema, relation_schema, subclassOf_schema, partOf_schema, instanceOf_schema, sameIdentityAs_schema).
+- `wikis_ontology_schema/extra_relations_schema.yaml` (with extra relation schemas).
 
 ## Core Schema Rules
 
