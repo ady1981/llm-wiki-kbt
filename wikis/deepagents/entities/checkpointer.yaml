@@ -1,0 +1,8 @@
+description: |
+  - In LangChain Deep Agents, the checkpointer and the backend represent two distinct, complementary layers of a production-ready agent's runtime architecture. They manage different dimensions of an agent's state to enable resilient, long-running execution. The primary difference lies in their purpose: the checkpointer manages execution flow, graph state, and time travel, while the backend serves as the execution layer managing the agent's file system and workspace storage  
+  - Primary Function: Tracks the graph execution sequence and pause/resume logic.
+  - Core State to Manage: thread_id states, conversation history, and node execution status.
+  - Typical Implementations: InMemorySaver, SqliteSaver, PostgreSQL.
+  - Cross-Session Continuity and Persistence: When a deep agent executes multi-step workflows (such as analyzing data and generating reports), the checkpointer and backend must work in tandem to keep the agent oriented:
+    - The checkpointer remembers where the agent left off in its graph routing (e.g., waiting for the next user message).
+    - The backend retains what data artifacts the agent has created or edited up to that exact step (e.g., intermediate .csv and .md files).
