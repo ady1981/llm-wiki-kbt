@@ -8,7 +8,7 @@ Wiki knowledge bases:
 
 A Wiki knowledge base consist of:
 - `entities/*.yaml`: important entities with its attributes for this Wiki under specified `perspective of consideration` for this wiki. The entity relations are only in the `relations` folder (see below).  
-- `entities/* perspective of consideration.yaml` - the Wiki perspective of consideration entity. 
+- `entities/* perspective of consideration.yaml` - the instance entity of perspective of consideration entity for this wiki. 
 - `relations/<relation_schema_name>/*.yaml`: a list of `<relation_schema_name>` relation between entities in this Wiki (`relation_schema_name` example: `subclassOf`).
 - `examples/*.yaml`: a list of typical examples.
 - `ontology_schema_config.yaml` - a configuration file for the entities schemas to use in this wiki.  
