@@ -14,8 +14,8 @@ A Wiki knowledge base consist of:
 - `ontology_schema_config.yaml` - a configuration file for the entities schemas to use in this wiki.  
 
 The only schemas for a Wiki:
-- `wikis_ontology_schema/primary_schema.yaml` (with primary schemas: entity_schema, relation_schema, subclassOf_schema, partOf_schema, instanceOf_schema, sameIdentityAs_schema).
-- `wikis_ontology_schema/extra_relations_schema.yaml` (with extra relation schemas).
+- `wikis_ontology_schema/primary_schema.yaml`: primary schemas: entity_schema, relation_schema, subclassOf_schema, partOf_schema, instanceOf_schema, sameIdentityAs_schema.
+- `wikis_ontology_schema/extra_*_schema.yaml`: common extra schemas.
 
 ## Core Schema Rules
 
