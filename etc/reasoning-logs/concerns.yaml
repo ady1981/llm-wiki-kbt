@@ -4,7 +4,8 @@
   
     description: 'kind' can be only 'entity' or 'relation'
     имеет конфликтующее quoting. При разборе всех YAML-файлов стандартным parser один файл из 70 не разбирается. Пока canonical schema нельзя надёжно загрузить, все более высокие гарантии преждевременны.
-  solution_description: quoting исправлено в версии 0.1.1
+  solution_description: |
+    в версии 0.1.1 исправлено: quoting
 - concern: |
     Wiki-конфигурации ссылаются на отсутствующие файлы
     В ontology_schema_config.yaml используются:
@@ -12,7 +13,7 @@
     wikis_ontology_schema/foundational_schema.yaml
     wikis_ontology_schema/extra_relations_ontology_schema.yaml
   solution_description: |
-    исправлено в версии 0.1.1:
+    в версии 0.1.1 исправлено:
       - Wiki-конфигурация переименована в wiki_config.yaml
       - в wiki_config.yaml исправлены пути для items_schema
 - concern: |
@@ -21,7 +22,7 @@
 
     Это важно не как косметический дефект. Такие файлы должны становиться отрицательными fixtures: тест обязан показать точные диагностические сообщения и не допустить их в valid snapshot.
   solution_description: |
-    исправлено в версии 0.1.1: сущности дополнены необходимыми данными
+    в версии 0.1.1 исправлено: сущности дополнены необходимыми данными
 - concern: |
     Ошибка в семантике disjointWith
     В extra_relations_schema.yaml отношение disjointWith_schema объявлено транзитивным. Дизъюнктность симметрична, но в общем случае не транзитивна:
@@ -30,11 +31,13 @@
     B не пересекается с C;
     из этого не следует, что A не пересекается с C.
     Исполнение текущего правила способно породить ложные факты.
-  solution_description: исправлено в версии 0.1.1
+  solution_description: |
+   в версии 0.1.1 исправлено
 - concern: |
     Несогласованность имени и domain
     Файл entity disjointUnionOf abstract, concrete.yaml по имени описывает entity, но в domain записано aspected entity attribute. Это либо ошибка данных, либо сигнал, что синтаксис имени не имеет формального значения. Система должна выбрать одно из двух и проверять выбранное правило.
-  solution_description: исправлено в версии 0.1.1
+  solution_description: |
+    в версии 0.1.1 исправлено
 - concern: |
     Направление hasPart перепутано
     В aspect hasPart aspect feature.yaml domain — aspect feature, range — aspect, хотя schema определяет hasPart как обратное partOf, где целое должно быть в domain, а часть — в range.
@@ -74,7 +77,8 @@
     какой diagnostic выдаётся при конфликте.
     Это должно быть описано как детерминированная функция компиляции и покрыто golden tests.
   solution_description: |
-    - Объяснение: общая идея понятна и человеку и LLM. Если в будущем будут проблемы с неоднозначной трактовкой в реализации, то эту идею можно уточнить в будущем.
+    Объяснения:
+    - общая идея понятна и человеку и LLM. Если в будущем будут проблемы с неоднозначной трактовкой в реализации, то эту идею можно уточнить в будущем.
 - concern: |
     ## Неопределённая семантика: Изменяемое знание против запрета overwrite
     Реальные знания меняются. Запрет overwrite полезен для сохранности истории, но требует модели изменений:
@@ -86,7 +90,8 @@
     пересчёт зависимых выводов.
     Без этого система либо копит противоречащие записи без смысла, либо нарушает собственный запрет.
   solution_description: |
-    - Объяснение: запрещено только изменять существующие значения в родительских сущностях. Не просматриваются причины, которые приведут к накоплению противоречивых данных без смысла
+    Объяснения:
+    - запрещено только изменять существующие значения в родительских сущностях. Не просматриваются причины, которые приведут к накоплению противоречивых данных без смысла
 - concern: |
     ## Неопределённая семантика: Недостающие системные свойства
   solution_description: |
@@ -103,3 +108,60 @@
       - `description` сущности
       - perspective of consideration данного wiki
       - meta ontology
+- concern: |
+    Поэтому слово «онтология» для проекта допустимо, если рядом есть квалификация experimental/lightweight/proto-ontology. Слова «формальная», «foundational» и «универсальная» сейчас создают более сильное обещание, чем способен выполнить артефакт.
+  solution_description: |
+    в версии 0.1.1 добавлена следующая информация:
+    - `wikis/meta_ontology` - a folder with a foundational proto-ontology
+- concern: |
+    ## Главные онтологические пробои: Entity, attribute и relation не образуют согласованную тройку
+    
+    1. Если attribute существует как самостоятельная первичная категория, почему у него нет kind: attribute? 
+    2. Если attribute — разновидность entity, почему документация ставит его рядом с entity? 
+    3. Если relation является item, является ли она также entity в смысле «Ideal or Real Being»?
+
+    Текущая система одновременно допускает три чтения:
+
+    A. item = entity | relation; attribute — поле
+    B. being = entity | attribute | relation
+    C. attribute тоже записывается как entity
+    Это не просто naming issue. От ответа зависит, может ли attribute иметь identity, собственные attributes, provenance, time и relations.
+
+    Рекомендация: в метамодели использовать нейтральные resource/type/individual/predicate/assertion/value, а онтологические категории задавать отдельным upper profile.
+  solution_description: |
+    Объяснения:
+    - 1. attribute не определяется как самостоятельная первичная категория
+    - 2. attribute — это не разновидность entity, а элемент данных, описывающий entity. При этом разрешены любые идеи об attribute как разновидности entity. 
+    - 3. relation является item, но не является entity в смысле, т.к. relation по смыслу не является "Ideal or Real Being"
+    - Чтение "A" - верное
+    - attribute не может иметь identity и собственные attributes и должен определяться через расширение schema
+- concern: |
+    ## Главные онтологические пробои: abstract/concrete определены не онтологически
+    Сейчас:
+      
+      abstract — class, у которого аксиоматически нет direct instances;
+      concrete — class, способный иметь direct instances, чьи instances существуют в некоторой environment.
+      Это различие abstract class vs instantiable/concrete class из software modeling, а не стандартное различие abstract vs concrete entities.
+    
+    Контрпримеры:
+      
+      1. класс Number имеет instances 2, 3, поэтому по текущему правилу станет concrete, хотя числа обычно служат примером abstract objects;
+      2. класс Unicorn без актуальных instances станет abstract, хотя его экземпляры задуманы как возможные живые существа;
+      3. временно пустой класс Living dodo изменит верхнюю категорию из-за исчезновения последнего экземпляра;
+      4. логически невозможный класс Round square будет выглядеть abstract только потому, что пуст;
+      5. конкретный камень или число 2 сами не являются class entities и не получают ясного места в этой дихотомии.
+      Следовательно, определение не invariant относительно времени, неполноты данных и различия actual/possible.
+  solution_description: |
+    - вопрос для выяснения: действительно для простоты abstract/concrete целесообразно принять как это определяется и используется чаще в software modeling. Есть ли логические противоречие с таким определением?
+    - объяснение: класс Number действительно является concrete, если определить, что числа являются instances от Number   
+    - объяснение: класс без актуальных instances не становится abstract, это неверно
+    - объяснение: определение invariant относительно времени и не просматривается проблема с неполнотой данных и с различиями actual/possible
+- concern: |
+    ## Главные онтологические пробои: Смешаны schema, class и individual
+    В примерах присутствуют минимум три уровня:
+      
+      cat_schema → cat → Alice
+    Но cat и Alice имеют один kind: entity; роль class появляется только из relation Alice instanceOf cat. Отдельного различия Type и Individual нет.
+  solution_description: |
+    Объяснения:
+    - отдельного различия между Class/Type и Individual нет намеренно по выбранному дизайну онтологии: в моделируемых мирах невозможно понять разницу между Real и Imaginary entity
