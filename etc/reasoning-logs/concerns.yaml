@@ -164,4 +164,37 @@
     Но cat и Alice имеют один kind: entity; роль class появляется только из relation Alice instanceOf cat. Отдельного различия Type и Individual нет.
   solution_description: |
     Объяснения:
-    - отдельного различия между Class/Type и Individual нет намеренно по выбранному дизайну онтологии: в моделируемых мирах невозможно понять разницу между Real и Imaginary entity
+    - по выбранному дизайну онтологии отдельного различия между Class/Type и Individual нет намеренно: в моделируемых мирах невозможно понять разницу между Real и Imaginary entity
+- concern: |
+    ## Главные онтологические пробои: Компоненты perspective ошибочно сведены к partOf
+    Viewpoint, purpose, methodology и evaluation criteria могут быть полями спецификации, зависимыми information objects, roles или parameters. Не доказано, что все они являются частями в одном mereological смысле.
+  solution_description: |
+    Объяснения:
+    - причина, почему viewpoint, purpose, methodology и evaluation criteria выделены как части perspective of consideration следующая: сущности и отношения wiki вычисляются из фиксированного инстанса perspective of consideration. Понятно, что этот инстанс perspective of consideration содержит в себе аспекты, которые удобно описать через описательные элементы - viewpoint, purpose, methodology и evaluation criteria. Так как мы уже имеем инстанс perspective of consideration, то и эти описательные элементы выделяем именно как части.
+- concern: |
+    ## Главные онтологические пробои: Essential/accidental требует identity и modality
+    Назвать attribute essential — значит утверждать, что bearer не может оставаться тем же самым видом/индивидом без этого attribute. Для такой проверки нужны:
+
+    чья identity рассматривается;
+    type или individual level;
+    modal necessity;
+    temporal persistence;
+    context/classification;
+    критерий «перестаёт быть тем же».
+    Ничего из этого формально не задано. Поэтому разделение essential/accidental сейчас является человеческой аннотацией, а не вычислимой ontology.
+
+    Кроме того, relation aspected entity attribute disjointUnionOf essential attribute, accidental attribute не подкреплена subclassOf-аксиомами и executable union semantics.
+  solution_description: |
+    Этот concern непонятен и требует пояснения. Без пояснения не нуждается в решении и объяснении. 
+- concern: |
+    ## Главные онтологические пробои: Identity заявлена relation, но критериев identity нет
+    sameIdentityAs смешивает:
+
+    - два термина для одного concept;
+    - два records об одном individual;
+    - identity двух concepts;
+    - synonymy.
+    Это разные relations.
+  solution_description: |
+    Объяснения:
+    - по выбранному дизайну онтологии все эти примеры относятся к одному типу relation - `sameIdentityAs`
