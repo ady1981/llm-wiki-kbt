@@ -3,8 +3,8 @@
 ## Structure
 
 Wiki knowledge bases:
-- `wikis/meta_ontology` - a folder with a foundational ontology wiki inspired by Nicolai Hartmann's ontology with the only three most primary categories: `entity` (a Being, Ideal or Real), entity's `attribute` (attribute of a Being) and `relation` (relation between Beings). Should be used in any other wiki.
-- `wikis/{wiki}` - a wiki folder about `{wiki}` strictly considered under the `meta_ontology` and specified perspective of consideration.  
+- `wikis/meta_ontology` - a folder with a foundational ontology wiki inspired by Nicolai Hartmann's ontology with the three most primary categories: `entity` (a Being, Ideal or Real), entity's `attribute` (attribute of a Being) and `relation` (relation between Beings). The fix to the Nicolai Hartmann's ontology in the `meta_ontology`: we use only two primary `kind`s (`entity` and `relation`) and consider entity's attribute as key inside the entity and therefore the extra attributes should be specified inside JSONSchema in the extra entities schemas (as part of essential or accidental attributes).
+- `wikis/{wiki}` - a wiki folder about `{wiki}` strictly considered under the `meta_ontology` and the `{wiki}` perspective of consideration.  
 
 An ontology-based wiki `wikis/{wiki}` folder consist of:
 - `wiki_config.yaml` - a configuration file for this wiki to specify: 
@@ -18,7 +18,7 @@ An ontology-based wiki `wikis/{wiki}` folder consist of:
 ### Important takeaways
 
 - all existing wikis are in the folders:
-  - `wikis/*` 
+  - `wikis/*`
 - all common item schemas:
   - `wikis_ontology_schema/primary_schema.yaml`
   - `wikis_ontology_schema/extra_*_schema.yaml`

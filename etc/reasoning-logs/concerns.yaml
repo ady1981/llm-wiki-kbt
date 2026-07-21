@@ -1,0 +1,53 @@
+- concern: |
+    Один из основных schema-файлов не является валидным YAML
+    В wikis_ontology_schema/primary_schema.yaml строка
+  
+    description: 'kind' can be only 'entity' or 'relation'
+    имеет конфликтующее quoting. При разборе всех YAML-файлов стандартным parser один файл из 70 не разбирается. Пока canonical schema нельзя надёжно загрузить, все более высокие гарантии преждевременны.
+  solution_description: quoting исправлено в версии 0.1.1
+- concern: |
+    Wiki-конфигурации ссылаются на отсутствующие файлы
+    В ontology_schema_config.yaml используются:
+
+    wikis_ontology_schema/foundational_schema.yaml
+    wikis_ontology_schema/extra_relations_ontology_schema.yaml
+  solution_description: |
+    исправлено в версии 0.1.1:
+      - Wiki-конфигурация переименована в wiki_config.yaml
+      - в wiki_config.yaml исправлены пути для items_schema
+- concern: |
+    Некоторые entity-файлы не удовлетворяют заявленному контракту
+    Например, wikis/deepagents/entities/backend.yaml и checkpointer.yaml содержат только description. Отсутствуют как минимум name, kind, schema и definition, которые требуются правилами проекта.
+
+    Это важно не как косметический дефект. Такие файлы должны становиться отрицательными fixtures: тест обязан показать точные диагностические сообщения и не допустить их в valid snapshot.
+  solution_description: |
+    исправлено в версии 0.1.1: сущности дополнены необходимыми данными
+- concern: |
+    Ошибка в семантике disjointWith
+    В extra_relations_schema.yaml отношение disjointWith_schema объявлено транзитивным. Дизъюнктность симметрична, но в общем случае не транзитивна:
+
+    A не пересекается с B;
+    B не пересекается с C;
+    из этого не следует, что A не пересекается с C.
+    Исполнение текущего правила способно породить ложные факты.
+  solution_description: исправлено в версии 0.1.1
+- concern: |
+    Несогласованность имени и domain
+    Файл entity disjointUnionOf abstract, concrete.yaml по имени описывает entity, но в domain записано aspected entity attribute. Это либо ошибка данных, либо сигнал, что синтаксис имени не имеет формального значения. Система должна выбрать одно из двух и проверять выбранное правило.
+  solution_description: исправлено в версии 0.1.1
+- concern: |
+    Направление hasPart перепутано
+    В aspect hasPart aspect feature.yaml domain — aspect feature, range — aspect, хотя schema определяет hasPart как обратное partOf, где целое должно быть в domain, а часть — в range.
+  solution_description: исправлено в версии 0.1.1
+- concern: |
+        Центральная концептуальная тройка не совпадает с type system
+      Документация называет первичными категориями entity, attribute, relation, но kind разрешает только entity и relation. Атрибут существует как поле внутри объекта, а не как first-class item.
+    
+    Есть два валидных пути:
+      
+      признать атрибут значением/полем и изменить формулировку тройки;
+      сделать attribute/quality first-class сущностью со схемой и собственной семантикой.
+    Оставлять оба утверждения одновременно нельзя: это создаёт разные модели мира для человека и машины.
+  solution_description: |
+    в версии 0.1.1 добавлена следующая информация:  
+      - The fix to the Nicolai Hartmann's ontology in the `meta_ontology`: we use only two primary `kind`s (`entity` and `relation`) and consider entity's attribute as key inside the entity and therefore the extra attributes should be specified inside JSONSchema in the extra entities schemas (as part of essential or accidental attributes).
