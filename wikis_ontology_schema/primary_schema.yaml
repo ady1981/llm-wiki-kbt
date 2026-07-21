@@ -4,7 +4,7 @@
     Take into account:
     - Any item inherit attribute values of its schema
     - Any item attribute value is idempotent (any overwrite is not allowed)
-    - 'extraItemSchemaRules' are rules for ontology items and not for schema ontology items
+    - `extraItemSchemaRules` are rules for ontology items and not for schema ontology items
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters: description
@@ -12,7 +12,7 @@
       ruleParameters: itemSchemaRules
     - ruleType: hasAttribute
       ruleParameters: kind
-      description: 'kind' can be only 'entity' or 'relation'
+      description: `kind` can be only `entity` or `relation`
     - ruleType: hasAttribute
       ruleParameters: schema
       description: The item schema to apply
@@ -84,20 +84,20 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct
-        description: Is this a correct relation of the 'domain' entity to the 'range' entity?
+        description: Is this a correct relation of the `domain` entity to the `range` entity?
         JSON_Schema:
           type: boolean
 
 - name: subclassOf_schema
   extends: relation_schema
-  description: Describes that the 'domain' entity is a subclass of the 'range' entity
+  description: Describes that the `domain` entity is a subclass of the `range` entity
   isTransitive: true
   isSymmetric: false
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
         attribute: superclass
-        description: Superclass entities. Check that the 'range' field have the same values
+        description: Superclass entities. Check that the `range` field have the same values
         JSON_Schema:
           type: array
           items:
@@ -105,17 +105,17 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct
-        description: Is the 'domain' a subclass of the 'range' (and the 'range' is superclass of the 'domain')?
+        description: Is the `domain` a subclass of the `range` (and the `range` is superclass of the `domain`)?
 
 - name: partOf_schema
   extends: relation_schema
-  description: Describes compositional (including spatial and non-spatial) relationship of the 'domain' entity to the 'range' entity
+  description: Describes compositional (including spatial and non-spatial) relationship of the `domain` entity to the `range` entity
   isSymmetric: false
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
         attribute: wholeClass
-        description: The whole class entity. Check that the 'range' field have the same value
+        description: The whole class entity. Check that the `range` field have the same value
         JSON_Schema:
           type: array
           items:
@@ -123,11 +123,11 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct
-        description: Is the 'domain' a part of the 'range'?
+        description: Is the `domain` a part of the `range`?
 
 - name: instanceOf_schema
   extends: relation_schema
-  description: Describes that the 'domain' entity is an instance of the concrete 'range' entity.
+  description: Describes that the `domain` entity is an instance of the concrete `range` entity.
   isTransitive: false
   isSymmetric: false
   extraItemSchemaRules:
@@ -138,15 +138,15 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct
-        description: Is the 'domain' an instance of the 'range'?
+        description: Is the `domain` an instance of the `range`?
 
 - name: sameIdentityAs_schema
   extends: relation_schema
-  description: Describes that the 'domain' term is same as the 'range' term and both correspond to the same concept or instance
+  description: Describes that the `domain` term is same as the `range` term and both correspond to the same concept or instance
   isSymmetric: true
   isTransitive: true
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct
-        description: Do the 'domain' and 'range' both correspond to the same concept or instance?
+        description: Do the `domain` and `range` both correspond to the same concept or instance?
