@@ -1,5 +1,5 @@
-- concern: |
-    Один из основных schema-файлов не является валидным YAML
+- concern: |    
+    ## Наблюдаемые дефекты: Один из основных schema-файлов не является валидным YAML
     В wikis_ontology_schema/primary_schema.yaml строка
   
     description: 'kind' can be only 'entity' or 'relation'
@@ -7,7 +7,7 @@
   solution_description: |
     в версии 0.1.1 исправлено: quoting
 - concern: |
-    Wiki-конфигурации ссылаются на отсутствующие файлы
+    ## Наблюдаемые дефекты: Wiki-конфигурации ссылаются на отсутствующие файлы
     В ontology_schema_config.yaml используются:
 
     wikis_ontology_schema/foundational_schema.yaml
@@ -17,14 +17,14 @@
       - Wiki-конфигурация переименована в wiki_config.yaml
       - в wiki_config.yaml исправлены пути для items_schema
 - concern: |
-    Некоторые entity-файлы не удовлетворяют заявленному контракту
+    ## Наблюдаемые дефекты: Некоторые entity-файлы не удовлетворяют заявленному контракту
     Например, wikis/deepagents/entities/backend.yaml и checkpointer.yaml содержат только description. Отсутствуют как минимум name, kind, schema и definition, которые требуются правилами проекта.
 
     Это важно не как косметический дефект. Такие файлы должны становиться отрицательными fixtures: тест обязан показать точные диагностические сообщения и не допустить их в valid snapshot.
   solution_description: |
     в версии 0.1.1 исправлено: сущности дополнены необходимыми данными
 - concern: |
-    Ошибка в семантике disjointWith
+    ## Наблюдаемые дефекты: Ошибка в семантике disjointWith
     В extra_relations_schema.yaml отношение disjointWith_schema объявлено транзитивным. Дизъюнктность симметрична, но в общем случае не транзитивна:
 
     A не пересекается с B;
@@ -34,22 +34,20 @@
   solution_description: |
    в версии 0.1.1 исправлено
 - concern: |
-    Несогласованность имени и domain
+    ## Наблюдаемые дефекты: Несогласованность имени и domain
     Файл entity disjointUnionOf abstract, concrete.yaml по имени описывает entity, но в domain записано aspected entity attribute. Это либо ошибка данных, либо сигнал, что синтаксис имени не имеет формального значения. Система должна выбрать одно из двух и проверять выбранное правило.
   solution_description: |
     в версии 0.1.1 исправлено
 - concern: |
-    Направление hasPart перепутано
+    ## Наблюдаемые дефекты: Направление hasPart перепутано
     В aspect hasPart aspect feature.yaml domain — aspect feature, range — aspect, хотя schema определяет hasPart как обратное partOf, где целое должно быть в domain, а часть — в range.
   solution_description: исправлено в версии 0.1.1
 - concern: |
-        Центральная концептуальная тройка не совпадает с type system
-      Документация называет первичными категориями entity, attribute, relation, но kind разрешает только entity и relation. Атрибут существует как поле внутри объекта, а не как first-class item.
-    
-    Есть два валидных пути:
-      
-      признать атрибут значением/полем и изменить формулировку тройки;
-      сделать attribute/quality first-class сущностью со схемой и собственной семантикой.
+    ## Наблюдаемые дефекты: Центральная концептуальная тройка не совпадает с type system
+    Документация называет первичными категориями entity, attribute, relation, но kind разрешает только entity и relation. Атрибут существует как поле внутри объекта, а   не как first-class item.
+    Есть два валидных пути:      
+      - признать атрибут значением/полем и изменить формулировку тройки;
+      - сделать attribute/quality first-class сущностью со схемой и собственной семантикой.
     Оставлять оба утверждения одновременно нельзя: это создаёт разные модели мира для человека и машины.
   solution_description: |
     в версии 0.1.1 добавлена следующая информация:  
@@ -189,7 +187,6 @@
 - concern: |
     ## Главные онтологические пробои: Identity заявлена relation, но критериев identity нет
     sameIdentityAs смешивает:
-
     - два термина для одного concept;
     - два records об одном individual;
     - identity двух concepts;
@@ -198,3 +195,23 @@
   solution_description: |
     Объяснения:
     - по выбранному дизайну онтологии все эти примеры относятся к одному типу relation - `sameIdentityAs`
+- concern: |
+    ## Главные онтологические пробои: Логическая целостность не обеспечена
+    Текущие blockers:
+    1. disjointWith ошибочно объявлено транзитивным;
+    2. intended root partition содержит неверный domain;
+    3. hasPart inverse продублирован и в одном случае перевёрнут;
+    4. часть ключевых entities не имеет kind/schema/definition;
+    5. configs ссылаются на отсутствующие schema filenames;
+    6. основной schema-файл не разбирается как YAML;
+    7. relation instances не проходят заявленные inherited requirements, если hasAttribute действительно означает обязательность.
+  solution_description: |
+    Объяснения:
+    1. в версии 0.1.1 исправлено
+    2. этот concern непонятен и требует пояснения
+    3. hasPart намеренно продублирован, чтобы упросить reasoning LLM-модели
+    4. в версии 0.1.1 исправлено
+    5. в версии 0.1.1 исправлено
+    6. в версии 0.1.1 исправлено
+    7. этот concern требует пояснения и детализации
+
