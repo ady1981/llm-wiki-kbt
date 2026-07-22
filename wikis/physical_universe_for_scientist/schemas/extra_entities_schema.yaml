@@ -1,0 +1,26 @@
+- name: person_illness_schema
+  extends: person_schema
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: illnessType
+      description: The type or category of the illness
+      JSONSchema:
+        type: string
+    - ruleType: hasAttribute
+      ruleParameters: onsetDate
+      description: The date when the illness first appeared
+      JSONSchema:
+        type: string
+        format: date
+    - ruleType: hasAttribute
+      ruleParameters: duration
+      description: The duration of the illness in days
+      JSONSchema:
+        type: number
+        minimum: 0
+    - ruleType: hasAttribute
+      ruleParameters: essentialFeatures
+      description: The essentialFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
+    - ruleType: hasAttribute
+      ruleParameters: accidentalFeatures
+      description: The accidentalFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
