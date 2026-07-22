@@ -3,17 +3,17 @@
 ## Structure
 
 Wiki knowledge bases:
-- `wikis/meta_ontology` - a folder with a foundational schema-based proto-ontology wiki inspired by Nicolai Hartmann's ontology with the three most primary categories: entity (a Being, Ideal or Real), attribute of a Being and relation between Beings. The fix to the Nicolai Hartmann's ontology in the `meta_ontology`: we use only items with two primary `kind`s (`entity` and `relation`) and the schema items to specify the `kind`s. Entity's attribute is considered as key inside the entity and therefore the attributes should be specified in the extra entities schemas (as part of essential or accidental attributes).
-- `wikis/{wiki}` - a wiki folder about `{wiki}` strictly considered under the `meta_ontology` and the `{wiki}` perspective of consideration  
+- `wikis/meta_ontology` - a folder with a foundational schema-based proto-ontology wiki inspired by Nicolai Hartmann's ontology with the three most primary categories: entity (a Being, Ideal or Real), attribute of a Being and relation between Beings. The fix to the Nicolai Hartmann's ontology in the `meta_ontology`: we use only items with two primary `kind`s (`entity` and `relation`) and the schema items to specify the `kind`s. Entity's attribute is considered as an attribute inside the entity and therefore the attributes should be specified in the extra entities schemas (as part of essential or accidental attributes).
+- `wikis/{wiki}` - a folder with an extensible ontology-based wiki about `{wiki}` strictly considered under the `meta_ontology` and the `{wiki}` perspective of consideration  
 
-An ontology-based wiki `wikis/{wiki}` folder consist of:
+A wiki `wikis/{wiki}` folder consist of:
 - `wiki_config.yaml` - a configuration file for this wiki to specify: 
   - path links to the wiki item schemas
   - filename of perspective of consideration instance entity for this wiki
 - `entities/*.yaml`: important entity files with its attributes for this wiki under specified perspective of consideration for this wiki. The entity relations are only in the `relations` folder (see below)
 - `entities/* perspective of consideration.yaml` - the instance entity of perspective of consideration entity for this wiki 
 - `relations/{relation_type}/*.yaml`: a list of `{relation_type}` relations between entities in this Wiki (`relation_type` example: `subclassOf` for the `subclassOf_schema` relation schema)
-- `schemas/*.yaml`: extra relation schemas and entity schemas
+- `schemas/*.yaml`: extra relation schemas and entity schemas for this wiki
 - `examples/*.yaml`: a list of typical examples.
 
 ### Important takeaways
