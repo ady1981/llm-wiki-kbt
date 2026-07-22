@@ -1,0 +1,51 @@
+- name: person_illness_example
+  kind: relation
+  schema: inuresIn_schema
+  definition: A person illness disposition that inures in (inheres in) a person bearer
+  description: |
+    - A person illness is a disposition that exists through its association with a person (material object)
+    - The illness represents a potentiality for pathological states to manifest under specific conditions
+    - The manifestation of this disposition includes observable symptoms and detectable physiological deviations
+    - Essential features include: person, illness type, onset date, and physiological deviations
+    - Accidental features include: exact symptom intensity, temporary environmental factors, and observer perceptions
+  domain:
+    - person illness
+  range:
+    - person
+  bearer:
+    - person
+  is_correct: true
+- name: John Smith
+  kind: entity
+  schema: person_schema
+  definition: A person with hypertension, characterized by elevated blood pressure readings and associated physiological indicators.
+  description: |
+    - John Smith is a person of American nationality
+    - He has been diagnosed with hypertension, a common medical condition affecting his cardiovascular system
+    - Essential features include: name, document ID, medical condition, and temporal boundaries of life
+    - Accidental features include: specific photographs, medical records, locations of residences, and personal possessions
+  documentID: "US passport No. XY789012"
+  datetime: "1960-05-15T00:00:00Z"
+- name: hypertension
+  kind: entity
+  schema: person_illness_schema
+  definition: A chronic medical condition characterized by persistently elevated pressure in the person's arterial blood vessels, increasing the risk of cardiovascular diseases under the scientific perspective of consideration.
+  description: |
+    - Hypertension is a disposition (a type of dependent continuant) that inhere in a person (material object)
+    - It represents a potentiality for pathological states to manifest under specific conditions
+    - The manifestation of this disposition includes elevated blood pressure readings, headache, and dizziness
+    - From scientific perspective, hypertension is studied as a disposition that can be diagnosed, categorized, and understood through their manifestations
+    - Person illness is considered under the scientific perspective as an object of medical and biological research
+  illnessType: essential_hypertension
+  onsetDate: "2020-03-10"
+  duration: 1685
+- name: John_Smith_hypertension_inuresIn_John_Smith
+  kind: relation
+  schema: inuresIn_schema
+  domain:
+    - hypertension
+  range:
+    - John Smith
+  bearer:
+    - John Smith
+  is_correct: true
