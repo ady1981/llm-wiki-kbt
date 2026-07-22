@@ -14,6 +14,38 @@
       ruleParameters: accidentalFeatures
       description: The accidentalFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
 
+- name: event_schema
+  extends: entity_schema
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: datetime
+      description: The datetime value when this event occurs or happened
+      JSONSchema:
+        type: string
+        format: date-time
+    - ruleType: hasAttribute
+      ruleParameters: spatialPoint
+      description: The point in space where this event occurs or happened, specified as coordinates in a reference frame
+      JSONSchema:
+        type: object
+        properties:
+          x:
+            type: number
+          y:
+            type: number
+          z:
+            type: number
+        required:
+          - x
+          - y
+          - z
+    - ruleType: hasAttribute
+      ruleParameters: essentialFeatures
+      description: The essentialFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
+    - ruleType: hasAttribute
+      ruleParameters: accidentalFeatures
+      description: The accidentalFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
+
 - name: physical_thermodynamical_state_schema
   extends: entity_schema
   extraItemSchemaRules:
