@@ -1,6 +1,12 @@
-- name: physical_entity_schema
-  extends: aspectedEntity_schema
+- name: stone_schema
+  extends: material_object_schema
   extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: mass
+      description: The mass of the stone in kilograms
+      JSONSchema:
+        type: number
+        minimum: 0
     - ruleType: hasAttribute
       ruleParameters: essentialFeatures
       description: The essentialFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
@@ -8,9 +14,21 @@
       ruleParameters: accidentalFeatures
       description: The accidentalFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
 
-- name: material_object_schema
-  extends: aspectedEntity_schema
+- name: physical_thermodynamical_state_schema
+  extends: entity_schema
   extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: datetime
+      description: The datetime value when this thermodynamical state was measured or defined
+      JSONSchema:
+        type: string
+        format: date-time
+    - ruleType: hasAttribute
+      ruleParameters: temperature
+      description: The temperature value in Kelvin
+      JSONSchema:
+        type: number
+        minimum: 0
     - ruleType: hasAttribute
       ruleParameters: essentialFeatures
       description: The essentialFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
