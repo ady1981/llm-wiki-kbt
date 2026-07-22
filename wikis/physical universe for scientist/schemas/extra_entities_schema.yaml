@@ -68,6 +68,21 @@
       ruleParameters: accidentalFeatures
       description: The accidentalFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
 
+- name: person_schema
+  extends: material_object_schema
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: name
+      description: The name of the person
+      JSONSchema:
+        type: string
+    - ruleType: hasAttribute
+      ruleParameters: essentialFeatures
+      description: The essentialFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
+    - ruleType: hasAttribute
+      ruleParameters: accidentalFeatures
+      description: The accidentalFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
+
 - name: student_schema
   extends: person_schema
   extraItemSchemaRules:

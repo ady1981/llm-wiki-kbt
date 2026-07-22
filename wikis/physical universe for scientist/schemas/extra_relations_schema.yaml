@@ -16,3 +16,32 @@
       ruleParameters:
         attribute: is_correct
       description: Is the `domain` person participating in the `range` event?
+
+- name: becomes_schema
+  extends: relation_schema
+  description: Describes that a person entity transitions to become a student entity through an enrollment or educational process
+  isSymmetric: false
+  isTransitive: false
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: transitionsVia
+      description: The event or process through which the person becomes a student
+      JSON_Schema:
+        type: array
+        items:
+          type: string
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: hasResultState
+      description: The resulting student state or instance after the transition
+      JSON_Schema:
+        type: array
+        items:
+          type: string
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: isTransitionComplete
+      description: Is the transition from person to student complete?
+      JSON_Schema:
+        type: boolean
