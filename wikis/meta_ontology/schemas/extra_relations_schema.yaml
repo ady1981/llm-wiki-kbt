@@ -2,9 +2,25 @@
   extends: partOf_schema
   description: This relation describes a relationship where the parts are essential constituents that make up the whole, and the whole cannot exist or function as intended without these specific parts
 
-- name: locatedIn_schema
+- name: spatiallyLocatedIn_schema
+  extends: relation_schema
+  description: This relation describes a relationship where the domain entity is physically or spatially located within the boundaries of the range entity. Domain and range must be concrete entities.
+  domain: [concrete]
+  range: [concrete]
+
+- name: compositionallyPartOf_schema
   extends: partOf_schema
-  description: This relation describes a relationship where the part is physically or spatially located within the boundaries of the whole
+  description: This relation describes a compositional ( mereological ) relationship where the domain entity is a part of the range entity as one of its constituent elements
+
+- name: conceptuallyContainedIn_schema
+  extends: relation_schema
+  description: This relation describes a relationship where the domain entity is conceptually, logically, or metaphorically contained within the range entity (e.g., abstract concepts, mathematical objects, ideas). The range provides the conceptual framework or context.
+  domain: [abstract, concrete]
+  range: [abstract, concrete]
+
+- name: structuralPartOf_schema
+  extends: compositionallyPartOf_schema
+  description: This relation describes a relationship where the parts are essential constituents that make up the whole, and the whole cannot exist or function as intended without these specific parts
 
 - name: disjointWith_schema
   extends: relation_schema
@@ -57,15 +73,20 @@
         attribute: is_correct
         description: Is the `domain` a superclass of the `range` (and the `range` is subclass of the `domain`)?
 
-- name: hasPart_schema
+- name: hasSpatiallyLocatedIn_schema
   extends: relation_schema
-  description: The backward-directional relation to partOf_schema
+  description: The backward-directional relation to spatiallyLocatedIn_schema
+  isSymmetric: false
+
+- name: hasCompositionallyPartOf_schema
+  extends: relation_schema
+  description: The backward-directional relation to compositionallyPartOf_schema
   isSymmetric: false
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
         attribute: wholeClass
-        description: The whole class entity. Check that the `domain` field have the same value
+        description: The whole class entity. Check that the `range` field have the same value
         JSON_Schema:
           type: array
           items:
@@ -73,4 +94,12 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct
-        description: Is the `range` a part of the `domain`?
+        description: Is the `domain` compositionally part of the `range`?
+
+- name: hasConceptuallyContainedIn_schema
+  extends: relation_schema
+  description: The backward-directional relation to conceptuallyContainedIn_schema
+  isSymmetric: false
+
+- name: hasPart_schema
+  extends: hasCompositionallyPartOf_schema
