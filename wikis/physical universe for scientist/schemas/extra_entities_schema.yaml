@@ -67,3 +67,19 @@
     - ruleType: hasAttribute
       ruleParameters: accidentalFeatures
       description: The accidentalFeatures values unequivocally follow from scientific perspective of consideration. The JSONSchema should be specified.
+
+- name: student_schema
+  extends: person_schema
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: admissionDate
+      description: The date when the student was admitted to the educational institution
+      JSONSchema:
+        type: string
+        format: date
+    - ruleType: hasAttribute
+      ruleParameters: graduationDate
+      description: The date when the student graduated from the educational institution
+      JSONSchema:
+        type: string
+        format: date
