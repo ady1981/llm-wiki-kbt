@@ -1,0 +1,49 @@
+- name: person_participatesIn_event_schema_example
+  kind: relation
+  schema: participatesIn_schema
+  domain:
+    - person
+  range:
+    - event
+  participant:
+    - person
+- name: Niels Bohr
+  kind: entity
+  schema: person_schema
+  definition: A Nobel laureate physicist who made foundational contributions to understanding atomic structure and quantum theory.
+  description: |
+    - Niels Bohr was a Danish physicist of Danish nationality
+    - He is best known for his model of the atom and foundational work in quantum mechanics
+    - Essential features include: name, document ID, scientific field of expertise, key contributions, and temporal boundaries of life
+    - Accidental features include: specific photographs, handwritten notes, locations of residences, and personal possessions
+  documentID: "Danish passport No. BC987654"
+  datetime: "1885-10-07T00:00:00Z"
+- kind: entity
+  schema: event_schema
+  definition: The Fifth Solvay Conference held in Brussels, a historic gathering of physicists that shaped modern quantum mechanics.
+  description: |
+    - The Fifth Solvay Conference of 1927 was a pivotal event in the history of physics
+    - It brought together the world's leading physicists to discuss electrons, photons, and the quantum puzzle
+    - Essential features include: name, datetime, location, theme, and participant list
+    - Accidental features include: specific venues within Brussels, exact speech transcripts, and minor attendees
+  name: Fifth Solvay Conference 1927
+  datetime: "1927-10-24T00:00:00Z"
+  location: "Brussels, Belgium"
+- name: Albert_Einstein_participatesIn_Solvay_Conference_1927
+  kind: relation
+  schema: participatesIn_schema
+  domain:
+    - Albert Einstein
+  range:
+    - Fifth Solvay Conference 1927
+  participant:
+    - Albert Einstein
+- name: Niels_Bohr_participatesIn_Solvay_Conference_1927
+  kind: relation
+  schema: participatesIn_schema
+  domain:
+    - Niels Bohr
+  range:
+    - Fifth Solvay Conference 1927
+  participant:
+    - Niels Bohr

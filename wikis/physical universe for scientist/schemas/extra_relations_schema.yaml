@@ -1,0 +1,18 @@
+- name: participatesIn_schema
+  extends: relation_schema
+  description: Describes that a person entity participates in or is involved in a specific event
+  isSymmetric: false
+  isTransitive: false
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: participant
+      description: The person entity that participates in the event. Check that the `domain` field have the same value
+      JSON_Schema:
+        type: array
+        items:
+          type: string
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: is_correct
+      description: Is the `domain` person participating in the `range` event?
