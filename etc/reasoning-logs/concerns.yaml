@@ -134,27 +134,6 @@
     - Чтение "A" - верное
     - attribute не может иметь identity и собственные attributes и должен определяться через расширение schema
 - concern: |
-    ## Главные онтологические пробои: abstract/concrete определены не онтологически
-    Сейчас:
-      
-      abstract — class, у которого аксиоматически нет direct instances;
-      concrete — class, способный иметь direct instances, чьи instances существуют в некоторой environment.
-      Это различие abstract class vs instantiable/concrete class из software modeling, а не стандартное различие abstract vs concrete entities.
-    
-    Контрпримеры:
-      
-      1. класс Number имеет instances 2, 3, поэтому по текущему правилу станет concrete, хотя числа обычно служат примером abstract objects;
-      2. класс Unicorn без актуальных instances станет abstract, хотя его экземпляры задуманы как возможные живые существа;
-      3. временно пустой класс Living dodo изменит верхнюю категорию из-за исчезновения последнего экземпляра;
-      4. логически невозможный класс Round square будет выглядеть abstract только потому, что пуст;
-      5. конкретный камень или число 2 сами не являются class entities и не получают ясного места в этой дихотомии.
-      Следовательно, определение не invariant относительно времени, неполноты данных и различия actual/possible.
-  solution_description: |
-    - вопрос для выяснения: действительно для простоты abstract/concrete целесообразно принять как это определяется и используется чаще в software modeling. Есть ли логические противоречие с таким определением?
-    - объяснение: класс Number действительно является concrete, если определить, что числа являются instances от Number   
-    - объяснение: класс без актуальных instances не становится abstract, это неверно
-    - объяснение: определение invariant относительно времени и не просматривается проблема с неполнотой данных и с различиями actual/possible
-- concern: |
     ## Главные онтологические пробои: Смешаны schema, class и individual
     В примерах присутствуют минимум три уровня:
       
@@ -214,4 +193,34 @@
     5. в версии 0.1.1 исправлено
     6. в версии 0.1.1 исправлено
     7. этот concern требует пояснения и детализации
-
+- concern: |
+    ## Главные онтологические пробои: abstract/concrete определены не онтологически
+    Сейчас:
+    
+      abstract — class, у которого аксиоматически нет direct instances;
+      concrete — class, способный иметь direct instances, чьи instances существуют в некоторой environment.
+      Это различие abstract class vs instantiable/concrete class из software modeling, а не стандартное различие abstract vs concrete entities.
+    
+    Контрпримеры:
+    
+      1. класс Number имеет instances 2, 3, поэтому по текущему правилу станет concrete, хотя числа обычно служат примером abstract objects;
+      2. класс Unicorn без актуальных instances станет abstract, хотя его экземпляры задуманы как возможные живые существа;
+      3. временно пустой класс Living dodo изменит верхнюю категорию из-за исчезновения последнего экземпляра;
+      4. логически невозможный класс Round square будет выглядеть abstract только потому, что пуст;
+      5. конкретный камень или число 2 сами не являются class entities и не получают ясного места в этой дихотомии.
+      Следовательно, определение не invariant относительно времени, неполноты данных и различия actual/possible.
+  solution_description: |
+    - вопрос для выяснения: действительно для простоты abstract/concrete целесообразно принять как это определяется и используется чаще в software modeling. Есть ли логические противоречие с таким определением?
+    - объяснение: класс Number является abstract (числа не являются instances от Number)   
+    - объяснение: класс без актуальных instances не становится abstract, это неверно
+    - объяснение: определение invariant относительно времени и не просматривается проблема с неполнотой данных и с различиями actual/possible
+- concern: |
+    ## Stress-tests: Часть 1
+    Тестовые случаи:
+    1. Класс камней, конкретный камень (обратить внимание на physical individual, matter, persistence)
+    2. Число 2
+  solution_description: |
+    Объяснения:
+    1. см. [stone.yaml](wikis/physical%20universe%20for%20scientist/entities/stone.yaml)
+    ...
+    TODO

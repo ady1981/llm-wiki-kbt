@@ -20,12 +20,12 @@ An ontology-based wiki `wikis/{wiki}` folder consist of:
 
 - all existing wikis are in the folders:
   - `wikis/*`
-- all common item schemas:
+- all common item schemas (a schemas list per a file):
   - `wikis/meta_ontology/schemas/primary_schema.yaml`
   - `wikis/meta_ontology/schemas/extra_*_schema.yaml`
 - all common ontology entities:
   - `wikis/meta_ontology/entities/*.yaml`
-- all common ontology entity relations:
+- all common ontology entity relations (a relation item per a file):
   - `wikis/meta_ontology/relations/{relation_type}/*.yaml` (the `{relations_type}` is the name of the relation schema without `_schema` suffix)
 - the `{wiki}` config file:
   - `wikis/{wiki}/wiki_config.yaml`
