@@ -1,5 +1,32 @@
+- name: dependent_continuant_schema
+  extends: entity_schema
+  kind: entity
+  description: A dependent continuant schema - entities that exist only through their association with an independent continuant
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: inhereIn
+      description: The independent continuant in which this dependent continuant inhere
+      JSONSchema:
+        type: string
+
+- name: disposition_schema
+  extends: dependent_continuant_schema
+  kind: entity
+  description: A disposition schema for dispositions - dependent continuants that are realized under specific conditions
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: bearer
+      description: The independent continuant that bears this disposition
+      JSONSchema:
+        type: string
+    - ruleType: hasAttribute
+      ruleParameters: manifestation
+      description: The behavior or property that is manifested under specific conditions
+      JSONSchema:
+        type: string
+
 - name: person_illness_schema
-  extends: person_schema
+  extends: disposition_schema
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters: illnessType

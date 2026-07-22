@@ -45,3 +45,22 @@
       description: Is the transition from person to student complete?
       JSON_Schema:
         type: boolean
+
+- name: inuresIn_schema
+  extends: relation_schema
+  description: Describes that a disposition or dependent continuant inures in (inheres in) its bearer, which is an independent continuant
+  isSymmetric: false
+  isTransitive: false
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: bearer
+      description: The independent continuant that bears this disposition or dependent continuant. Check that the `range` field have the same value
+      JSON_Schema:
+        type: array
+        items:
+          type: string
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: is_correct
+      description: Is the `domain` disposition inuring in the `range` bearer?
