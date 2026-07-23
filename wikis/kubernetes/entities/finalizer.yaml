@@ -1,3 +1,8 @@
+name: finalizer
+schema: entity_schema
+kind: entity
+definition: |
+  A Kubernetes metadata key acting as a pre-delete hook that delays resource deletion until specific cleanup tasks are completed.
 description: |
   - A Kubernetes finalizer is a metadata key that acts as a pre-delete hook. It instructs the API server to delay the deletion of a resource until specific cleanup tasks—such as deleting external cloud volumes, DNS records, or database rows—are completed.
   - When you delete an object with a finalizer, Kubernetes does not immediately remove it from etcd. Instead, it marks the object for deletion (adding deletionTimestamp) and retains it in a Terminating state until the responsible controller performs its cleanup and removes the finalizer from the array.
