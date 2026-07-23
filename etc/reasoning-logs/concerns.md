@@ -55,7 +55,7 @@ Enforcing the current rule can generate false facts.
 
 ## Defects: Name-domain inconsistency
 
-**Observed defect:** File `disjointUnionOf abstract, concrete.yaml` describes an entity by name,但 `domain` contains `aspected entity attribute`. This is either a data error or a signal that the name syntax has no formal meaning. The system must choose one approach and enforce the rule.
+**Observed defect:** File `disjointUnionOf abstract, concrete.yaml` describes an entity by name, `domain` contains `aspected entity attribute`. This is either a data error or a signal that the name syntax has no formal meaning. The system must choose one approach and enforce the rule.
 
 **Solution:** Fixed in version 0.1.1.
 
