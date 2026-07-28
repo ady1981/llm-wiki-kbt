@@ -3,7 +3,7 @@
 ## Structure
 
 Wiki knowledge bases:
-- `wikis/meta_ontology` - a folder with a schema-based proto-ontology wiki inspired an ontological method with the three most primary categories: entity (a Being, Ideal or Real), attribute of a Being and relation between Beings. We use the only items with two primary `kind`s (`entity` and `relation`) and the schema items to specify `entity` and `relation` schemas. Entity's attribute is considered as an attribute inside the entity and therefore the attributes should be specified in the extra entities schemas as a part of essential or accidental attributes.
+- `wikis/meta_ontology` - a folder with a schema-based proto-ontology wiki inspired an ontological method with the three most primary categories: entity (a Being, Ideal or Real), attribute of a Being and relation between Beings. We use the only items with two primary `kind`s (`entity` and `relation`) and the schema items to specify `entity` and `relation` schemas. Entity's attribute is considered as an attribute inside the entity and therefore the attributes should be specified in the extra entities schemas as a part of essential or accidental attributes as valid simplified JSON Schemas.
 - `wikis/{wiki}` - a folder with an extensible ontology-based wiki about `{wiki}` strictly considered under the `meta_ontology` and the `{wiki}` perspective of consideration  
 
 A wiki `wikis/{wiki}` folder consist of:
@@ -38,6 +38,8 @@ A wiki `wikis/{wiki}` folder consist of:
   - `wikis/{wiki}/schemas/extra_relations_schema.yaml`
 - all `{wiki}` items and extra entity and relations schema should be considered strictly through the `{wiki}` perspective of consideration instance (also specified in the `wiki_config.yaml` file):
   - `wikis/{wiki}/entities/* perspective of consideration.yaml`
+- any entity should contain only attribute data. The entity attribute schema should be in a schema item
+- any essential or accidental attribute schema should be a valid simplified JSON Schema
 
 ## Core Item Schema Rules
 
