@@ -1,0 +1,22 @@
+name: iscsid
+schema: iscsidEntity_schema
+kind: entity
+definition: |
+  A user-space daemon in Red OS Linux that manages iSCSI (Internet Small Computer Systems Interface) connections, handling the transmission of SCSI commands over TCP/IP networks for block-level storage access.
+description: |
+  - Runs as a user-space daemon (iscsid) to manage iSCSI connections
+  - Communicates with the kernel's iSCSI driver (iscsi_tcp or iscsi_offload)
+  - Handles connection establishment, authentication (CHAP), and data transfer
+  - Part of the open-iscsi project, standard in most Linux distributions
+  - Listens on TCP ports 860 (discovery) and 3260 (data)
+  - Configured via /etc/iscsi/iscsid.conf and /etc/iscsi/nodes/
+essentialFeatures:
+  name: iscsid
+  description: User-space daemon for iSCSI management
+  tcpPorts: [860, 3260]
+  authenticationMechanisms: [CHAP, Mutual_CHAP]
+  configurationFiles: [/etc/iscsi/iscsid.conf, /etc/iscsi/nodes/, /etc/iscsi/sendtargets/]
+accidentalFeatures:
+  implementation: open-iscsi
+  relationshipToKernelModule: communicates_with
+  relationshipToIscsiUtil: communicates_with

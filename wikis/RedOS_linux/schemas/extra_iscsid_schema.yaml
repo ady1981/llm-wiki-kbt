@@ -1,0 +1,40 @@
+- name: iscsidEntity_schema
+  extends: aspectedEntity_schema
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialFeatures
+      description: The essentialFeatures values for iscsid entity
+      JSONSchema:
+        type: object
+        properties:
+          name:
+            type: string
+            enum: [iscsid]
+          description:
+            type: string
+          tcpPorts:
+            type: array
+            items:
+              type: integer
+            minItems: 2
+            maxItems: 2
+          authenticationMechanisms:
+            type: array
+            items:
+              type: string
+          configurationFiles:
+            type: array
+            items:
+              type: string
+    - ruleType: hasAttribute
+      ruleParameters: accidentalFeatures
+      description: The accidentalFeatures values for iscsid entity
+      JSONSchema:
+        type: object
+        properties:
+          implementation:
+            type: string
+          relationshipToKernelModule:
+            type: string
+          relationshipToIscsiUtil:
+            type: string
