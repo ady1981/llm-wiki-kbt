@@ -1,0 +1,18 @@
+name: backend
+schema: aspectedEntity_schema
+kind: entity
+essentialFeatures:
+  - Workspace storage and file system management for intermediary artifacts
+  - Sandboxed runtime environment with controlled file system access
+  - Data artifact retention across agent execution steps
+accidentalFeatures:
+  - Implementation-specific storage mechanism (StateBackend, Docker, local disk, etc.)
+  - Persistence level (ephemeral vs. durable storage)
+  - Platform-specific sandboxing technology
+definition: |
+  The execution layer of a LangChain Deep Agent that provides a sandboxed runtime environment with workspace storage and file system management for intermediary artifacts.
+description: |
+  - Manages intermediary files, datasets, generated reports, and scripts during agent execution
+  - Provides sandboxed runtime environment with controlled file system access
+  - Works in tandem with checkpointer: backend retains data artifacts while checkpointer tracks execution state
+  - Typical implementations: StateBackend (ephemeral/scratchpad), Docker containers, local disk storage
