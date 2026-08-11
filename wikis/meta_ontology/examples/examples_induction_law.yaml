@@ -1,0 +1,113 @@
+- name: mars_observation_1
+  kind: entity
+  schema: particular_observation_schema
+  definition: Observation of Mars at opposition on September 13, 2003, recording its apparent elliptical orbital position
+  essentialFeatures:
+    observedBody: Mars
+    observedDate: "2003-09-13"
+    observedOrbitalPosition: perihelion_approach
+    observedMotionPattern: elliptical_trajectory_segment
+  accidentalFeatures:
+    weatherConditions: clear
+    observerLocation: Earth
+
+- name: mars_observation_2
+  kind: entity
+  schema: particular_observation_schema
+  definition: Observation of Mars at quadrature on January 29, 2010, recording its apparent elliptical orbital position
+  essentialFeatures:
+    observedBody: Mars
+    observedDate: "2010-01-29"
+    observedOrbitalPosition: quadrature
+    observedMotionPattern: elliptical_trajectory_segment
+  accidentalFeatures:
+    weatherConditions: partly_cloudy
+    observerLocation: Earth
+
+- name: mars_observation_3
+  kind: entity
+  schema: particular_observation_schema
+  definition: Observation of Mars at conjunction on March 14, 2012, recording its apparent elliptical orbital position
+  essentialFeatures:
+    observedBody: Mars
+    observedDate: "2012-03-14"
+    observedOrbitalPosition: aphelion_approach
+    observedMotionPattern: elliptical_trajectory_segment
+  accidentalFeatures:
+    weatherConditions: clear
+    observerLocation: Earth
+
+- name: mars_observation_1 instanceOf particular observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - mars_observation_1
+  range:
+    - particular observation
+
+- name: mars_observation_2 instanceOf particular observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - mars_observation_2
+  range:
+    - particular observation
+
+- name: mars_observation_3 instanceOf particular observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - mars_observation_3
+  range:
+    - particular observation
+
+- name: kepler_first_law
+  kind: entity
+  schema: induction_law_schema
+  definition: Kepler's first law of planetary motion — every planet moves in an elliptical orbit with the Sun at one focus, as induced from Tycho Brahe's observational data
+  essentialFeatures:
+    generalizedEssentialAttributes:
+      - observedOrbitalPosition
+      - observedMotionPattern
+  accidentalFeatures:
+    historicalContext: derived from Tycho Brahe's data
+
+- name: kepler_first_law instanceOf induction law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - kepler_first_law
+  range:
+    - induction law
+
+- name: kepler_first_law hasEvidence mars_observation_1
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+    - kepler_first_law
+  range:
+    - mars_observation_1
+
+- name: kepler_first_law hasEvidence mars_observation_2
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+    - kepler_first_law
+  range:
+    - mars_observation_2
+
+- name: kepler_first_law hasEvidence mars_observation_3
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+    - kepler_first_law
+  range:
+    - mars_observation_3
+
+- name: kepler_first_law appliesInferencePrinciple induction principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+    - kepler_first_law
+  range:
+    - induction principle

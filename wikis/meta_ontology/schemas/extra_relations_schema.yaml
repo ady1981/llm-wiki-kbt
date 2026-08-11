@@ -103,3 +103,29 @@
 
 - name: hasPart_schema
   extends: hasCompositionallyPartOf_schema
+
+- name: hasEvidence_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a law or its instances) is supported by / has as evidence the range entity (an evidence or particular observation class or instance), under the logical perspective of consideration
+    - It enforces the evidence guard (guard 2): every law instance must have at least one hasEvidence link
+    - It enforces the evidence-schema constraint (guard 6): every linked evidence must conform to evidence_schema (or its subclass particular_observation_schema) — and transitively to aspectedEntity_schema
+    - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its evidence, not necessarily to a named individual evidence; this class-name-as-range convention is chosen for hasEvidence to keep the schema robust to evidence-instance naming
+  domain:
+    - law
+  range:
+    - evidence
+    - particular observation
+
+- name: appliesInferencePrinciple_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a law / induction law or its instances) applies the range entity (an inference principle or induction principle class or instance) to its evidences, under the logical perspective of consideration
+    - It enforces the principle guard (guard 3): every induction law instance must name the inference principle applied to its evidences via exactly one appliesInferencePrinciple link, where the named range is a subclass of inference principle (an induction-type principle)
+    - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its applied principle, so an instance may name induction principle directly rather than a named individual principle
+    - NOTE: this class-name-as-range convention is a deliberate new pattern chosen at planning time; it generalizes the existing range semantics by treating any subclass-of-range as a valid range value
+  domain:
+    - law
+  range:
+    - inference principle
+    - induction principle
