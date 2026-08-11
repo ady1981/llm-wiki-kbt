@@ -127,14 +127,14 @@
 
 - name: instanceOf_schema
   extends: relation_schema
-  description: Describes that the `domain` entity is an instance of the concrete `range` entity.
+  description: Describes that the `domain` entity is an instance of the instantiable `range` entity.
   isTransitive: false
   isSymmetric: false
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
         attribute: range
-        description: The range entities should be a subclass of concrete class
+        description: The range entities should be a subclass of instantiable class
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct
