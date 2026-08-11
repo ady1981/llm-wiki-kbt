@@ -129,3 +129,36 @@
   range:
     - inference principle
     - induction principle
+
+- name: isPropositionalFormulationOf_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a premise or a premise instance, i.e., a statement positioned as the input of an inference) is the propositional formulation of the range entity (an evidence / particular observation class or instance), under the logical perspective of consideration
+    - It makes explicit the claim of premise.yaml:9 — "evidence becomes a premise only when formulated as a statement inside an inference": a particular observation (dual-classified as premise AND evidence) and its reformulation as a pure propositional premise are linked by this relation
+    - Non-symmetric and non-transitive: the statement formulates the evidence, not vice versa, and formulation chains do not compose transitively
+    - Domain is given as CLASS NAMES — subclasses (e.g., particular observation, which is subclassOf premise) and premise instances satisfy the domain; an instance links to the class that types its premise, not necessarily to a named individual premise
+    - Range is given as CLASS NAMES — subclasses (e.g., particular observation, which is subclassOf evidence) and evidence instances satisfy the range; an instance links to the class that types its evidence, not necessarily to a named individual evidence
+    - NOTE: this class-name-as-range convention reuses the deliberate pattern chosen for hasEvidence_schema and appliesInferencePrinciple_schema; any subclass-of-domain / subclass-of-range is a valid value
+  isSymmetric: false
+  isTransitive: false
+  domain:
+    - premise
+  range:
+    - evidence
+    - particular observation
+
+- name: establishedAsLaw_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a general statement or its instances) is established as the lawlike range entity (a law / induction law class or instance), under the logical perspective of consideration
+    - It makes explicit the law-vs-general-statement transition noted in general statement.yaml and induction law.yaml: a general statement, once established through inductive reasoning as a lawlike regularity, becomes a law (specifically an induction law when induced from particular observations)
+    - Direction: domain (general statement) is the pre-law form; range (law) is the lawlike establishment of that general statement
+    - Non-symmetric and non-transitive: the lawlike establishment is a one-way transition, and establishment chains do not compose transitively
+    - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class/instance that types its established law, reusing the class-name-as-range convention chosen for hasEvidence_schema and appliesInferencePrinciple_schema
+  isSymmetric: false
+  isTransitive: false
+  domain:
+    - general statement
+  range:
+    - law
+    - induction law

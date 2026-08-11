@@ -111,3 +111,92 @@
     - kepler_first_law
   range:
     - induction principle
+
+- name: deductive_modus_ponens_principle
+  kind: entity
+  schema: entity_schema
+  definition: A specific deductive inference principle — from a conditional and its antecedent, infer the consequent (modus ponens) — an instance of an inference principle that justifies the passage from premises to a conclusion by entailment rather than evidential support
+
+- name: deductive_modus_ponens_principle instanceOf inference principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - deductive_modus_ponens_principle
+  range:
+    - inference principle
+
+- name: mars_observation_statement_1
+  kind: entity
+  schema: entity_schema
+  definition: The observation of Mars at opposition on September 13, 2003, reformulated as a propositional statement — "Mars was observed moving along an elliptical trajectory segment on 2003-09-13" — positioned as a premise of the inductive inference behind Kepler's first law
+
+- name: mars_observation_statement_1 instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - mars_observation_statement_1
+  range:
+    - premise
+
+- name: mars_observation_statement_1 isPropositionalFormulationOf mars_observation_1
+  kind: relation
+  schema: isPropositionalFormulationOf_schema
+  domain:
+    - mars_observation_statement_1
+  range:
+    - mars_observation_1
+
+- name: mars_orbit_is_elliptical_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: A conclusion derived by applying the induction principle to the Mars observational premises — "Mars moves in an elliptical orbit with the Sun at one focus"
+
+- name: mars_orbit_is_elliptical_conclusion instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - mars_orbit_is_elliptical_conclusion
+  range:
+    - conclusion
+
+- name: all_observed_planets_exhibit_elliptical_motion
+  kind: entity
+  schema: entity_schema
+  definition: A general statement — "all observed planets exhibit an elliptical motion pattern" — inferred by enumerative induction from the particular planetary observations, prior to being established as a lawlike induction law
+
+- name: all_observed_planets_exhibit_elliptical_motion instanceOf general statement
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all_observed_planets_exhibit_elliptical_motion
+  range:
+    - general statement
+
+- name: enumerative_induction_principle
+  kind: entity
+  schema: entity_schema
+  definition: A specific instance of the induction principle — enumerative induction that justifies the passage from a list of particular positive observations to a general statement by simple enumeration of confirming cases, exemplified by Kepler's generalization from individual planetary positions to his first law
+
+- name: enumerative_induction_principle instanceOf induction principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - enumerative_induction_principle
+  range:
+    - induction principle
+
+- name: mars_orbit_is_elliptical_conclusion conceptuallyContainedIn kepler_first_law
+  kind: relation
+  schema: conceptuallyContainedIn_schema
+  domain:
+    - mars_orbit_is_elliptical_conclusion
+  range:
+    - kepler_first_law
+
+- name: all_observed_planets_exhibit_elliptical_motion establishedAsLaw kepler_first_law
+  kind: relation
+  schema: establishedAsLaw_schema
+  domain:
+    - all_observed_planets_exhibit_elliptical_motion
+  range:
+    - kepler_first_law
