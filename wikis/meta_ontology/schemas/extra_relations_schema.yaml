@@ -1,7 +1,3 @@
-- name: structuralPartOf_schema
-  extends: partOf_schema
-  description: This relation describes a relationship where the parts are essential constituents that make up the whole, and the whole cannot exist or function as intended without these specific parts
-
 - name: spatiallyLocatedIn_schema
   extends: relation_schema
   description: This relation describes a relationship where the domain entity is physically or spatially located within the boundaries of the range entity. Domain and range must be concrete entities.
@@ -107,12 +103,13 @@
 - name: hasEvidence_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a law or its instances) is supported by / has as evidence the range entity (an evidence or particular observation class or instance), under the logical perspective of consideration
-    - It enforces the evidence guard (guard 2): every law instance must have at least one hasEvidence link
+    - This relation describes a relationship where the domain entity (an induction law or its instances) is supported by / has as evidence the range entity (an evidence or particular observation class or instance), under the logical perspective of consideration
+    - It enforces the evidence guard (guard 2): every induction law instance must have at least one hasEvidence link
     - It enforces the evidence-schema constraint (guard 6): every linked evidence must conform to evidence_schema (or its subclass particular_observation_schema) — and transitively to aspectedEntity_schema
+    - The domain is deliberately narrowed to induction law: deductive laws are justified by logical entailment rather than evidential support (see deductive law) and MUST NOT take hasEvidence links
     - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its evidence, not necessarily to a named individual evidence; this class-name-as-range convention is chosen for hasEvidence to keep the schema robust to evidence-instance naming
   domain:
-    - law
+    - induction law
   range:
     - evidence
     - particular observation
@@ -120,15 +117,16 @@
 - name: appliesInferencePrinciple_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a law / induction law or its instances) applies the range entity (an inference principle or induction principle class or instance) to its evidences, under the logical perspective of consideration
-    - It enforces the principle guard (guard 3): every induction law instance must name the inference principle applied to its evidences via exactly one appliesInferencePrinciple link, where the named range is a subclass of inference principle (an induction-type principle)
-    - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its applied principle, so an instance may name induction principle directly rather than a named individual principle
+    - This relation describes a relationship where the domain entity (a law or its specializations induction law / deductive law, or their instances) applies the range entity (an inference principle or its specializations induction principle / deduction principle, as classes or instances) to its evidences or premises, under the logical perspective of consideration
+    - It enforces the principle guard (guard 3): every induction law instance must name the inference principle applied to its evidences via exactly one appliesInferencePrinciple link, where the named range is a subclass of inference principle (an induction-type principle); symmetrically, every deductive law instance names a subclass of inference principle (a deduction-type principle) applied to its premises
+    - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its applied principle, so an instance may name induction principle or deduction principle directly rather than a named individual principle
     - NOTE: this class-name-as-range convention is a deliberate new pattern chosen at planning time; it generalizes the existing range semantics by treating any subclass-of-range as a valid range value
   domain:
     - law
   range:
     - inference principle
     - induction principle
+    - deduction principle
 
 - name: isPropositionalFormulationOf_schema
   extends: relation_schema

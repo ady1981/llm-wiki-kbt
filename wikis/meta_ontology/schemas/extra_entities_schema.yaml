@@ -1,5 +1,8 @@
 - name: aspectedEntity_schema
   extends: entity_schema
+  description: |
+    - An entity schema for items carrying perspective-relative essential and accidental features
+    - Feature-cardinality requirements (e.g. "at least one essential feature") are instance-level requirements: they bind named instance entities, while class-level files are exempt and carry empty or exemplar feature objects whose concrete values are filled by instance entities
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters: essentialFeatures
@@ -13,7 +16,7 @@
   description: |
     - An entity schema for evidence — information (observations, data, facts) that supports or bears on the truth of a proposition within an inference, under the logical perspective of consideration
     - Evidence plays an epistemic/justificatory role, contrasted with the structural premise role
-    - Every instance MUST carry at least one essential feature (guard 6 prerequisite: the law draws on these essential features)
+    - Every instance MUST carry at least one essential feature (guard 6 prerequisite: the law draws on these essential features); per aspectedEntity_schema this is an instance-level requirement — the class-level files (`evidence`, `particular observation`) are exempt and carry empty feature objects filled by instance entities
     - Evidence entities are central to induction since inductive conclusions are supported rather than entailed
   extraItemSchemaRules:
     - ruleType: hasAttribute
@@ -70,6 +73,33 @@
     - ruleType: hasAttribute
       ruleParameters: accidentalFeatures
       description: The accidental features of the induction law under the logical perspective of consideration
+      JSONSchema:
+        type: object
+        additionalProperties: true
+
+- name: deductive_law_schema
+  extends: aspectedEntity_schema
+  description: |
+    - An entity schema for deductive law — a general statement established through deductive reasoning from premises, under the logical perspective of consideration
+    - A deductive law is a product of applying the deduction principle (not the principle itself)
+    - It is justified by logical entailment rather than evidential support (hence necessary and non-revisable within its logical framework)
+    - It stands or falls with the logical validity of the deduction and the truth of its premises
+    - It is instantiable — subclass of law (itself dual-classified as general statement + abstract_instantiable), so each instance is a specific established law linked via appliesInferencePrinciple to the deduction principle applied to its premises
+    - Guards:
+      - Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning (deductive law subclassOf law subclassOf general statement)
+      - Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises via an {instance} appliesInferencePrinciple {principle} relation item
+      - Guard 3 (exclusion): a deductive law MUST NOT be an inference principle — not every instance of inference principle can become a deductive law; the two classes are disjoint
+      - Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialFeatures
+      description: The essential features of the deductive law under the logical perspective of consideration
+      JSONSchema:
+        type: object
+        additionalProperties: true
+    - ruleType: hasAttribute
+      ruleParameters: accidentalFeatures
+      description: The accidental features of the deductive law under the logical perspective of consideration
       JSONSchema:
         type: object
         additionalProperties: true
