@@ -1,0 +1,75 @@
+- name: all_humans_are_mortal
+  kind: entity
+  schema: entity_schema
+  definition: The general statement "all humans are mortal" positioned as the major premise of the Socratic syllogism
+
+- name: socrates_is_human
+  kind: entity
+  schema: entity_schema
+  definition: The statement "Socrates is a human" positioned as the minor premise of the Socratic syllogism
+
+- name: all_humans_are_mortal instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all_humans_are_mortal
+  range:
+    - premise
+
+- name: socrates_is_human instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates_is_human
+  range:
+    - premise
+
+- name: socrates_is_mortal_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Socrates is mortal" derived by applying the deduction principle to the Socratic syllogism premises
+
+- name: socrates_is_mortal_conclusion instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates_is_mortal_conclusion
+  range:
+    - conclusion
+
+- name: syllogistic_deduction_principle
+  kind: entity
+  schema: entity_schema
+  definition: A specific instance of the deduction principle — categorical syllogism that justifies the passage from a universal major premise and a particular minor premise to a particular conclusion by logical entailment, exemplified by the Socratic syllogism
+
+- name: syllogistic_deduction_principle instanceOf deduction principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - syllogistic_deduction_principle
+  range:
+    - deduction principle
+
+- name: all_humans_are_mortal conceptuallyContainedIn syllogistic_deduction_principle
+  kind: relation
+  schema: conceptuallyContainedIn_schema
+  domain:
+    - all_humans_are_mortal
+  range:
+    - syllogistic_deduction_principle
+
+- name: socrates_is_human conceptuallyContainedIn syllogistic_deduction_principle
+  kind: relation
+  schema: conceptuallyContainedIn_schema
+  domain:
+    - socrates_is_human
+  range:
+    - syllogistic_deduction_principle
+
+- name: socrates_is_mortal_conclusion conceptuallyContainedIn syllogistic_deduction_principle
+  kind: relation
+  schema: conceptuallyContainedIn_schema
+  domain:
+    - socrates_is_mortal_conclusion
+  range:
+    - syllogistic_deduction_principle
