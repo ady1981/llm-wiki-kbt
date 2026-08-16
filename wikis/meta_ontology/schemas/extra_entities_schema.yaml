@@ -1,5 +1,8 @@
 - name: aspectedEntity_schema
   extends: entity_schema
+  description: |
+    - An entity schema for items carrying perspective-relative essential and accidental features
+    - Feature-cardinality requirements (e.g. "at least one essential feature") are instance-level requirements: they bind named instance entities, while class-level files are exempt and carry empty or exemplar feature objects whose concrete values are filled by instance entities
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters: essentialFeatures
@@ -13,7 +16,7 @@
   description: |
     - An entity schema for evidence — information (observations, data, facts) that supports or bears on the truth of a proposition within an inference, under the logical perspective of consideration
     - Evidence plays an epistemic/justificatory role, contrasted with the structural premise role
-    - Every instance MUST carry at least one essential feature (guard 6 prerequisite: the law draws on these essential features)
+    - Every instance MUST carry at least one essential feature (guard 6 prerequisite: the law draws on these essential features); per aspectedEntity_schema this is an instance-level requirement — the class-level files (`evidence`, `particular observation`) are exempt and carry empty feature objects filled by instance entities
     - Evidence entities are central to induction since inductive conclusions are supported rather than entailed
   extraItemSchemaRules:
     - ruleType: hasAttribute
