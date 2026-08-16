@@ -1,0 +1,43 @@
+name: телевизор
+schema: aspectedEntity_schema
+kind: entity
+definition: |
+  Электронное устройство для приёма и воспроизведения телевизионных передач, видео- и аудиоконтента, предназначенное для домашнего просмотра и оцениваемое потребителем по практическим характеристикам, удобству повседневного использования и соотношению цены и качества.
+description: |
+  - устройство для просмотра видеоконтента и телевизионных передач в домашних условиях
+  - ключевые характеристики с точки зрения потребителя: диагональ экрана, разрешение, тип панели, частота обновления и поддержка HDR
+  - включает встроенную аудиосистему и функции смарт-ТВ с операционной системой
+  - имеет различные варианты подключения: HDMI, USB, Wi-Fi, Ethernet, Bluetooth
+  - оценивается по энергоэффективности, цене и удобству повседневного использования
+essentialFeatures:
+  hasDisplay:
+    type: boolean
+  hasReceiver:
+    type: boolean
+  hasAudioOutput:
+    type: boolean
+  hasConnectivity:
+    type: array
+    items:
+      type: string
+accidentalFeatures:
+  screenSizeInches:
+    type: number
+  resolution:
+    type: string
+  panelType:
+    type: string
+  refreshRateHz:
+    type: number
+  hdrSupport:
+    type: boolean
+  smartPlatform:
+    type: string
+  audioPowerW:
+    type: number
+  energyClass:
+    type: string
+  brand:
+    type: string
+  price:
+    type: number
