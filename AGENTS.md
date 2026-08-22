@@ -40,7 +40,7 @@ A wiki `wikis/{wiki}` folder consist of:
   - `wikis/{wiki}/entities/* perspective of consideration.yaml`
 - all entities are subclass of the `entity` entity by default
 - any relation cannot be a subclass of another entity: an extra relation should be specified only by a schema extension
-- any relation cannot have the same name as an entity 
+- any relation cannot have the same name as an entity
 
 ## Core Item Schema Rules
 
