@@ -191,3 +191,18 @@
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
+
+- name: implements_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a concrete occurrence) implements the range entity (a research methodology type), under the logical perspective of consideration
+    - Connects concrete research instances to their abstract methodological types
+    - Domain: concrete occurrences (experiment, observational study)
+    - Range: abstract_instantiable research methodologies (experimental research, observational research)
+  domain:
+    - occurrence
+  range:
+    - experimental research
+    - observational research
+  isSymmetric: false
+  isTransitive: false
