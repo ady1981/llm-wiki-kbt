@@ -160,3 +160,19 @@
   range:
     - law
     - induction law
+
+- name: causes_schema
+  extends: relation_schema
+  description: |
+    - A relation schema for the causal relation — the fundamental necessitarian link between a cause and its effect
+    - Captures the counterfactual dependence: if the cause had not occurred, the effect would not have occurred
+    - Domain and range are broad (entity) since any entity type can stand in causal relations (events, processes, states, objects acting as causal agents)
+    - Direct causation is not transitive (causal chains are), symmetric, functional, or inverse-functional
+  domain:
+    - entity
+  range:
+    - entity
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
