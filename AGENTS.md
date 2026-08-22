@@ -41,6 +41,7 @@ A wiki `wikis/{wiki}` folder consist of:
 - all entities are subclass of the `entity` entity by default
 - any relation cannot be a subclass of another entity: an extra relation should be specified only by a schema extension
 - any relation cannot have the same name as an entity
+- in all entity names: words are typically separated by a space
 
 ## Core Item Schema Rules
 
