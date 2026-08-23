@@ -2,57 +2,92 @@
   kind: entity
   schema: entity_schema
   definition: The attribute "color" of a cat as considered under the biological aspect — e.g., camouflage function, thermoregulation, species signaling
-- name: cat_color_under_aesthetic_aspect
-  kind: entity
-  schema: entity_schema
-  definition: The attribute "color" of a cat as considered under the aesthetic aspect — e.g., visual appeal, breed standard compliance, owner preference
-- name: biological_aspect
-  kind: entity
-  schema: entity_schema
-  definition: The biological aspect of a perspective of consideration — focusing on survival, reproduction, and physiological function
-- name: aesthetic_aspect
-  kind: entity
-  schema: entity_schema
-  definition: The aesthetic aspect of a perspective of consideration — focusing on beauty, harmony, and sensory appeal
-- name: cat_color_essential_attribute
-  kind: entity
-  schema: entity_schema
-  definition: The essential attribute "color" of a cat — a feature that is necessary to the entity's identity under the given perspective
-- name: cat_color_under_biological_aspect_instanceOf_aspected_entity_attribute
+  description: |
+    - An aspected entity attribute instance under the logical perspective of consideration
+    - Represents how color functions biologically for a cat
+    - Classified as an instance of aspected entity attribute
+
+- name: cat_color_under_biological_aspect instanceOf aspected entity attribute
   kind: relation
   schema: instanceOf_schema
   domain:
     - cat_color_under_biological_aspect
   range:
     - aspected entity attribute
-- name: cat_color_under_aesthetic_aspect_instanceOf_aspected_entity_attribute
+  is_correct: true
+
+- name: cat_color_under_aesthetic_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The attribute "color" of a cat as considered under the aesthetic aspect — e.g., visual appeal, breed standard compliance, owner preference
+  description: |
+    - An aspected entity attribute instance under the logical perspective of consideration
+    - Represents how color functions aesthetically for a cat
+    - Classified as an instance of aspected entity attribute
+
+- name: cat_color_under_aesthetic_aspect instanceOf aspected entity attribute
   kind: relation
   schema: instanceOf_schema
   domain:
     - cat_color_under_aesthetic_aspect
   range:
     - aspected entity attribute
-- name: cat_color_essential_attribute_instanceOf_essential_attribute
-  kind: relation
-  schema: instanceOf_schema
-  domain:
-    - cat_color_essential_attribute
-  range:
-    - essential attribute
-- name: biological_aspect_instanceOf_aspect
+  is_correct: true
+
+- name: biological_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The biological aspect of a perspective of consideration — focusing on survival, reproduction, and physiological function
+  description: |
+    - An aspect instance under the logical perspective of consideration
+    - Focuses on biological function and survival
+    - Classified as an instance of aspect
+
+- name: biological_aspect instanceOf aspect
   kind: relation
   schema: instanceOf_schema
   domain:
     - biological_aspect
   range:
     - aspect
-- name: aesthetic_aspect_instanceOf_aspect
+  is_correct: true
+
+- name: aesthetic_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The aesthetic aspect of a perspective of consideration — focusing on beauty, harmony, and sensory appeal
+  description: |
+    - An aspect instance under the logical perspective of consideration
+    - Focuses on beauty and sensory appeal
+    - Classified as an instance of aspect
+
+- name: aesthetic_aspect instanceOf aspect
   kind: relation
   schema: instanceOf_schema
   domain:
     - aesthetic_aspect
   range:
     - aspect
+  is_correct: true
+
+- name: cat_color_essential_attribute
+  kind: entity
+  schema: entity_schema
+  definition: The essential attribute "color" of a cat — a feature that is necessary to the entity's identity under the given perspective
+  description: |
+    - An essential attribute instance under the logical perspective of consideration
+    - Represents color as essential to cat identity
+    - Classified as an instance of essential attribute
+
+- name: cat_color_essential_attribute instanceOf essential attribute
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - cat_color_essential_attribute
+  range:
+    - essential attribute
+  is_correct: true
+
 - name: cat_color_under_biological_aspect_partOf_biological_aspect
   kind: relation
   schema: partOf_schema
@@ -60,6 +95,10 @@
     - cat_color_under_biological_aspect
   range:
     - biological_aspect
+  is_correct: true
+  wholeClass:
+    - biological_aspect
+
 - name: cat_color_under_aesthetic_aspect_partOf_aesthetic_aspect
   kind: relation
   schema: partOf_schema
@@ -67,6 +106,10 @@
     - cat_color_under_aesthetic_aspect
   range:
     - aesthetic_aspect
+  is_correct: true
+  wholeClass:
+    - aesthetic_aspect
+
 - name: biological_aspect_hasPart_cat_color_under_biological_aspect
   kind: relation
   schema: hasPart_schema
@@ -74,6 +117,8 @@
     - biological_aspect
   range:
     - cat_color_under_biological_aspect
+  is_correct: true
+
 - name: aesthetic_aspect_hasPart_cat_color_under_aesthetic_aspect
   kind: relation
   schema: hasPart_schema
@@ -81,3 +126,4 @@
     - aesthetic_aspect
   range:
     - cat_color_under_aesthetic_aspect
+  is_correct: true

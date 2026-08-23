@@ -2,167 +2,216 @@
   kind: relation
   schema: partOf_schema
   domain:
-  - temporal_dimension_of_consideration
+    - temporal dimension of consideration
   range:
-  - perspective_of_consideration
-  isTransitive: false
+    - perspective of consideration
+  is_correct: true
+  wholeClass:
+    - perspective of consideration
+
 - name: perspective_of_consideration_hasPart_scope
   kind: relation
   schema: hasPart_schema
   domain:
-  - perspective_of_consideration
+    - perspective of consideration
   range:
-  - scope_of_consideration
-  isSymmetric: false
+    - scope of consideration
+  is_correct: true
+
 - name: perspective_of_consideration_hasPart_purpose
   kind: relation
   schema: hasPart_schema
   domain:
-  - perspective_of_consideration
+    - perspective of consideration
   range:
-  - purpose_of_consideration
-  isSymmetric: false
+    - purpose of consideration
+  is_correct: true
+
 - name: perspective_of_consideration_hasPart_temporal
   kind: relation
   schema: hasPart_schema
   domain:
-  - perspective_of_consideration
+    - perspective of consideration
   range:
-  - temporal_dimension_of_consideration
-  isSymmetric: false
+    - temporal dimension of consideration
+  is_correct: true
+
 - name: perspective_of_consideration_hasPart_relational
   kind: relation
   schema: hasPart_schema
   domain:
-  - perspective_of_consideration
+    - perspective of consideration
   range:
-  - relational_context
-  isSymmetric: false
+    - relational context
+  is_correct: true
+
 - name: perspective_of_consideration_hasPart_frame
   kind: relation
   schema: hasPart_schema
   domain:
-  - perspective_of_consideration
+    - perspective of consideration
   range:
-  - frame_of_reference
-  isSymmetric: false
+    - frame of reference
+  is_correct: true
+
 - name: perspective_of_consideration_hasPart_evaluation
   kind: relation
   schema: hasPart_schema
   domain:
-  - perspective_of_consideration
+    - perspective of consideration
   range:
-  - evaluation_criteria
-  isSymmetric: false
+    - evaluation criteria
+  is_correct: true
+
 - name: perspective_of_consideration_hasPart_methodological
   kind: relation
   schema: hasPart_schema
   domain:
-  - perspective_of_consideration
+    - perspective of consideration
   range:
-  - methodological_approach
-  isSymmetric: false
+    - methodological approach
+  is_correct: true
+
 - name: logical_perspective_instanceOf_perspective_of_consideration
   kind: relation
   schema: instanceOf_schema
   domain:
-  - logical_perspective_of_consideration
+    - logical perspective of consideration
   range:
-  - perspective_of_consideration
+    - perspective of consideration
+  is_correct: true
+
 - name: scientific_perspective_instanceOf_perspective_of_consideration
   kind: relation
   schema: instanceOf_schema
   domain:
-  - scientific_perspective_of_consideration
+    - scientific perspective of consideration
   range:
-  - perspective_of_consideration
+    - perspective of consideration
+  is_correct: true
+
 - name: common_sense_perspective_of_consideration
   kind: entity
   schema: entity_schema
-  definition: The perspective of consideration that treats everyday objects and events
-    as they appear in ordinary experience, relying on common sense categories and
-    practical reasoning
+  definition: The perspective of consideration that treats everyday objects and events as they appear in ordinary experience, relying on common sense categories and practical reasoning
+  description: |
+    - A perspective of consideration instance under the logical perspective of consideration
+    - Frames situations in terms of everyday experience and common sense
+    - Classified as an instance of perspective of consideration
+
+- name: common_sense_perspective_of_consideration instanceOf perspective of consideration
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - common_sense_perspective_of_consideration
+  range:
+    - perspective of consideration
+  is_correct: true
+
 - name: logical_perspective_hasPart_scope
   kind: relation
   schema: hasPart_schema
   domain:
-  - logical_perspective_of_consideration
+    - logical perspective of consideration
   range:
-  - scope_of_consideration
+    - scope of consideration
+  is_correct: true
+
 - name: logical_perspective_hasPart_purpose
   kind: relation
   schema: hasPart_schema
   domain:
-  - logical_perspective_of_consideration
+    - logical perspective of consideration
   range:
-  - purpose_of_consideration
+    - purpose of consideration
+  is_correct: true
+
 - name: logical_perspective_hasPart_evaluation
   kind: relation
   schema: hasPart_schema
   domain:
-  - logical_perspective_of_consideration
+    - logical perspective of consideration
   range:
-  - evaluation_criteria
+    - evaluation criteria
+  is_correct: true
+
 - name: logical_perspective_hasPart_methodological
   kind: relation
   schema: hasPart_schema
   domain:
-  - logical_perspective_of_consideration
+    - logical perspective of consideration
   range:
-  - methodological_approach
+    - methodological approach
+  is_correct: true
+
 - name: scientific_perspective_hasPart_scope
   kind: relation
   schema: hasPart_schema
   domain:
-  - scientific_perspective_of_consideration
+    - scientific perspective of consideration
   range:
-  - scope_of_consideration
+    - scope of consideration
+  is_correct: true
+
 - name: scientific_perspective_hasPart_purpose
   kind: relation
   schema: hasPart_schema
   domain:
-  - scientific_perspective_of_consideration
+    - scientific perspective of consideration
   range:
-  - purpose_of_consideration
+    - purpose of consideration
+  is_correct: true
+
 - name: scientific_perspective_hasPart_methodological
   kind: relation
   schema: hasPart_schema
   domain:
-  - scientific_perspective_of_consideration
+    - scientific perspective of consideration
   range:
-  - methodological_approach
+    - methodological approach
+  is_correct: true
+
 - name: scientific_perspective_hasPart_evaluation
   kind: relation
   schema: hasPart_schema
   domain:
-  - scientific_perspective_of_consideration
+    - scientific perspective of consideration
   range:
-  - evaluation_criteria
+    - evaluation criteria
+  is_correct: true
+
 - name: common_sense_perspective_hasPart_scope
   kind: relation
   schema: hasPart_schema
   domain:
-  - common_sense_perspective_of_consideration
+    - common_sense_perspective_of_consideration
   range:
-  - scope_of_consideration
+    - scope of consideration
+  is_correct: true
+
 - name: common_sense_perspective_hasPart_purpose
   kind: relation
   schema: hasPart_schema
   domain:
-  - common_sense_perspective_of_consideration
+    - common_sense_perspective_of_consideration
   range:
-  - purpose_of_consideration
+    - purpose of consideration
+  is_correct: true
+
 - name: common_sense_perspective_hasPart_viewpoint
   kind: relation
   schema: hasPart_schema
   domain:
-  - common_sense_perspective_of_consideration
+    - common_sense_perspective_of_consideration
   range:
-  - viewpoint
+    - viewpoint
+  is_correct: true
+
 - name: common_sense_perspective_hasPart_evaluation
   kind: relation
   schema: hasPart_schema
   domain:
-  - common_sense_perspective_of_consideration
+    - common_sense_perspective_of_consideration
   range:
-  - evaluation_criteria
+    - evaluation criteria
+  is_correct: true

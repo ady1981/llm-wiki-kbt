@@ -2,57 +2,92 @@
   kind: entity
   schema: entity_schema
   definition: The everyday object scope of the common sense perspective — the domain of ordinary physical objects (tables, chairs, cups, trees) as encountered in daily life, bracketing scientific or metaphysical analyses
-- name: practical_reasoning_purpose
-  kind: entity
-  schema: entity_schema
-  definition: The practical reasoning purpose of the common sense perspective — enabling effective navigation of daily life, social coordination, and practical problem-solving without requiring theoretical expertise
-- name: naive_physics_viewpoint
-  kind: entity
-  schema: entity_schema
-  definition: The naive physics viewpoint of the common sense perspective — the intuitive, pre-theoretical understanding of physical causality (objects fall, solids resist penetration, liquids flow) that guides everyday interaction with the world
-- name: shared_understanding_evaluation_criteria
-  kind: entity
-  schema: entity_schema
-  definition: The shared understanding evaluation criteria of the common sense perspective — standards of mutual intelligibility, communicative success, and intersubjective agreement that validate common sense judgments
-- name: common_sense_perspective_instance
-  kind: entity
-  schema: entity_schema
-  definition: An instance of the common sense perspective of consideration — the concrete realization of common sense as a perspective with its specific scope, purpose, viewpoint, and evaluation criteria
-- name: everyday_object_scope_instanceOf_scope_of_consideration
+  description: |
+    - A scope of consideration instance under the logical perspective of consideration
+    - Defines the domain of everyday objects for common sense reasoning
+    - Classified as an instance of scope of consideration
+
+- name: everyday_object_scope instanceOf scope of consideration
   kind: relation
   schema: instanceOf_schema
   domain:
     - everyday_object_scope
   range:
     - scope of consideration
-- name: practical_reasoning_purpose_instanceOf_purpose_of_consideration
+  is_correct: true
+
+- name: practical_reasoning_purpose
+  kind: entity
+  schema: entity_schema
+  definition: The practical reasoning purpose of the common sense perspective — enabling effective navigation of daily life, social coordination, and practical problem-solving without requiring theoretical expertise
+  description: |
+    - A purpose of consideration instance under the logical perspective of consideration
+    - Defines the practical purpose of common sense reasoning
+    - Classified as an instance of purpose of consideration
+
+- name: practical_reasoning_purpose instanceOf purpose of consideration
   kind: relation
   schema: instanceOf_schema
   domain:
     - practical_reasoning_purpose
   range:
     - purpose of consideration
-- name: naive_physics_viewpoint_instanceOf_viewpoint
+  is_correct: true
+
+- name: naive_physics_viewpoint
+  kind: entity
+  schema: entity_schema
+  definition: The naive physics viewpoint of the common sense perspective — the intuitive, pre-theoretical understanding of physical causality (objects fall, solids resist penetration, liquids flow) that guides everyday interaction with the world
+  description: |
+    - A viewpoint instance under the logical perspective of consideration
+    - Defines the naive physics viewpoint for common sense reasoning
+    - Classified as an instance of viewpoint
+
+- name: naive_physics_viewpoint instanceOf viewpoint
   kind: relation
   schema: instanceOf_schema
   domain:
     - naive_physics_viewpoint
   range:
     - viewpoint
-- name: shared_understanding_evaluation_criteria_instanceOf_evaluation_criteria
+  is_correct: true
+
+- name: shared_understanding_evaluation_criteria
+  kind: entity
+  schema: entity_schema
+  definition: The shared understanding evaluation criteria of the common sense perspective — standards of mutual intelligibility, communicative success, and intersubjective agreement that validate common sense judgments
+  description: |
+    - An evaluation criteria instance under the logical perspective of consideration
+    - Defines how common sense judgments are validated
+    - Classified as an instance of evaluation criteria
+
+- name: shared_understanding_evaluation_criteria instanceOf evaluation criteria
   kind: relation
   schema: instanceOf_schema
   domain:
     - shared_understanding_evaluation_criteria
   range:
     - evaluation criteria
-- name: common_sense_perspective_instance_instanceOf_common_sense
+  is_correct: true
+
+- name: common_sense_perspective_instance
+  kind: entity
+  schema: entity_schema
+  definition: An instance of the common sense perspective of consideration — the concrete realization of common sense as a perspective with its specific scope, purpose, viewpoint, and evaluation criteria
+  description: |
+    - The perspective of consideration instance for common sense
+    - Under the logical perspective of consideration
+    - Classified as an instance of common sense (which is subclass of perspective of consideration)
+
+- name: common_sense_perspective_instance instanceOf common sense
   kind: relation
   schema: instanceOf_schema
   domain:
     - common_sense_perspective_instance
   range:
     - common sense
+  is_correct: true
+
 - name: common_sense_instanceOf_perspective_of_consideration
   kind: relation
   schema: instanceOf_schema
@@ -60,6 +95,8 @@
     - common_sense_perspective_instance
   range:
     - perspective of consideration
+  is_correct: true
+
 - name: common_sense_perspective_hasPart_everyday_object_scope
   kind: relation
   schema: hasPart_schema
@@ -67,6 +104,8 @@
     - common_sense_perspective_instance
   range:
     - everyday_object_scope
+  is_correct: true
+
 - name: common_sense_perspective_hasPart_practical_reasoning_purpose
   kind: relation
   schema: hasPart_schema
@@ -74,6 +113,8 @@
     - common_sense_perspective_instance
   range:
     - practical_reasoning_purpose
+  is_correct: true
+
 - name: common_sense_perspective_hasPart_naive_physics_viewpoint
   kind: relation
   schema: hasPart_schema
@@ -81,6 +122,8 @@
     - common_sense_perspective_instance
   range:
     - naive_physics_viewpoint
+  is_correct: true
+
 - name: common_sense_perspective_hasPart_shared_understanding_evaluation_criteria
   kind: relation
   schema: hasPart_schema
@@ -88,6 +131,8 @@
     - common_sense_perspective_instance
   range:
     - shared_understanding_evaluation_criteria
+  is_correct: true
+
 - name: everyday_object_scope_partOf_common_sense_perspective
   kind: relation
   schema: partOf_schema
@@ -95,6 +140,10 @@
     - everyday_object_scope
   range:
     - common_sense_perspective_instance
+  is_correct: true
+  wholeClass:
+    - common_sense_perspective_instance
+
 - name: practical_reasoning_purpose_partOf_common_sense_perspective
   kind: relation
   schema: partOf_schema
@@ -102,6 +151,10 @@
     - practical_reasoning_purpose
   range:
     - common_sense_perspective_instance
+  is_correct: true
+  wholeClass:
+    - common_sense_perspective_instance
+
 - name: naive_physics_viewpoint_partOf_common_sense_perspective
   kind: relation
   schema: partOf_schema
@@ -109,10 +162,17 @@
     - naive_physics_viewpoint
   range:
     - common_sense_perspective_instance
+  is_correct: true
+  wholeClass:
+    - common_sense_perspective_instance
+
 - name: shared_understanding_evaluation_criteria_partOf_common_sense_perspective
   kind: relation
   schema: partOf_schema
   domain:
     - shared_understanding_evaluation_criteria
   range:
+    - common_sense_perspective_instance
+  is_correct: true
+  wholeClass:
     - common_sense_perspective_instance
