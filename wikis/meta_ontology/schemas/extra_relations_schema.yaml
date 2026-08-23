@@ -240,3 +240,19 @@
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
+
+- name: hasResult_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a research or its instances) has the range entity (a research result class or instance) as its outcome, under the logical perspective of consideration
+    - One research has exactly one result (functional); the result may have multiple values
+    - Domain: research
+    - Range: research result
+  domain:
+    - research
+  range:
+    - research result
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: true
+  isInverseFunctional: true
