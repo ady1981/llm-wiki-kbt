@@ -1,0 +1,70 @@
+- name: cat
+  kind: entity
+  schema: entity_schema
+  definition: A small domesticated carnivorous mammal with soft fur, whiskers, and a tail
+  description: |
+    - A concrete entity kind representing the biological species Felis catus
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Has essential attributes: carnivorous diet, retractable claws, whiskers, tail
+    - Has accidental attributes: fur color, breed, name, owner
+
+- name: mammal
+  kind: entity
+  schema: entity_schema
+  definition: A warm-blooded vertebrate animal distinguished by the possession of hair or fur and the secretion of milk by females
+  description: |
+    - A concrete entity kind representing the biological class Mammalia
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Has essential attributes: warm-blooded, vertebrate, hair/fur, mammary glands
+    - Has accidental attributes: habitat, diet, social behavior
+
+- name: animal
+  kind: entity
+  schema: entity_schema
+  definition: A living organism that feeds on organic matter, typically having specialized sense organs and nervous system
+  description: |
+    - A concrete entity kind representing the biological kingdom Animalia
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Has essential attributes: multicellular, eukaryotic, heterotrophic, motile
+    - Has accidental attributes: body plan, symmetry, habitat
+
+- name: cat subclassOf mammal
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - cat
+  range:
+    - mammal
+  is_correct: true
+  superclass:
+    - mammal
+
+- name: mammal subclassOf animal
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - mammal
+  range:
+    - animal
+  is_correct: true
+  superclass:
+    - animal
+
+- name: Alice
+  kind: entity
+  schema: entity_schema
+  definition: A specific cat named Alice
+  description: |
+    - A concrete entity instance representing an individual cat
+    - Classified as an instance of the cat entity under the logical perspective of consideration
+    - Has essential attributes inherited from cat: carnivorous diet, retractable claws
+    - Has accidental attributes: name "Alice", specific fur color, specific owner
+
+- name: Alice instanceOf cat
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Alice
+  range:
+    - cat
+  is_correct: true
