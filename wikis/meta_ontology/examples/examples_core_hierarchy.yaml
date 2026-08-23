@@ -1,0 +1,402 @@
+- name: entity_disjoint_union
+  kind: relation
+  schema: disjointUnionOf_schema
+  domain:
+  - entity
+  range:
+  - concrete
+  - abstract
+  description: entity is the disjoint union of concrete and abstract
+- name: instantiable_disjoint_noninstantiable
+  kind: relation
+  schema: disjointWith_schema
+  domain:
+  - instantiable
+  range:
+  - noninstantiable
+  is_correct: true
+- name: instantiable_disjoint_union
+  kind: relation
+  schema: disjointUnionOf_schema
+  domain:
+  - instantiable
+  range:
+  - instantiable_concrete
+  - instantiable_abstract
+  description: instantiable is the disjoint union of instantiable_concrete and instantiable_abstract
+- name: concrete_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - concrete
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: abstract_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - abstract
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: instantiable_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - instantiable
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: noninstantiable_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - noninstantiable
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: meta_entity_sameIdentityAs_noninstantiable
+  kind: relation
+  schema: sameIdentityAs_schema
+  domain:
+  - meta_entity
+  range:
+  - noninstantiable
+  is_correct: true
+- name: entity_disjoint_union_meta_instantiable
+  kind: relation
+  schema: disjointUnionOf_schema
+  domain:
+  - entity
+  range:
+  - meta_entity
+  - instantiable
+  description: entity is the disjoint union of meta_entity and instantiable
+- name: attribute_disjoint_union
+  kind: relation
+  schema: disjointUnionOf_schema
+  domain:
+  - attribute
+  range:
+  - essential_attribute
+  - accidental_attribute
+  description: attribute is the disjoint union of essential_attribute and accidental_attribute
+- name: aspected_entity
+  kind: entity
+  schema: aspectedEntity_schema
+  definition: An entity that carries perspective-relative essential and accidental
+    features
+  essentialFeatures:
+    hasEssentialFeatures: true
+  accidentalFeatures:
+    hasAccidentalFeatures: true
+- name: aspected_entity_subclassOf_instantiable
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - aspected_entity
+  range:
+  - instantiable
+  is_correct: true
+  superclass:
+  - instantiable
+
+- name: meta_entity_sameIdentityAs_noninstantiable
+  kind: relation
+  schema: sameIdentityAs_schema
+  domain:
+    - meta_entity
+  range:
+    - noninstantiable
+  is_correct: true
+  isSymmetric: true
+  isTransitive: true
+- name: meta_entity_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - meta_entity
+  range:
+    - entity
+  is_correct: true
+  superclass:
+    - entity
+- name: entity_disjointUnionOf_meta_instantiable
+  kind: relation
+  schema: disjointUnionOf_schema
+  domain:
+    - entity
+  range:
+    - meta_entity
+    - instantiable
+  description: entity is the disjoint union of meta_entity and instantiable
+- name: accordanceWith
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - conclusion
+  range:
+    - conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+- name: socrates_mortal_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Socrates is mortal" derived from the Socratic syllogism
+- name: all_humans_mortal_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "All humans are mortal" as a general statement
+- name: socrates_is_human_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Socrates is human" as a premise-conclusion in a larger
+    argument
+- name: socrates_mortal_instanceOf_conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates_mortal_conclusion
+  range:
+    - conclusion
+- name: all_humans_mortal_instanceOf_conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all_humans_mortal_conclusion
+  range:
+    - conclusion
+- name: socrates_is_human_instanceOf_conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates_is_human_conclusion
+  range:
+    - conclusion
+- name: socrates_mortal_accordanceWith_all_humans_mortal
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - socrates_mortal_conclusion
+  range:
+    - all_humans_mortal_conclusion
+- name: all_humans_mortal_accordanceWith_socrates_mortal
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - all_humans_mortal_conclusion
+  range:
+    - socrates_mortal_conclusion
+- name: pythagorean_theorem_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: 'The conclusion of the Pythagorean theorem proof: "a² + b² = c² for
+    right triangles"'
+- name: euclidean_geometry_consistency_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion that Euclidean geometry is internally consistent
+- name: pythagorean_theorem_accordanceWith_euclidean_consistency
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - pythagorean_theorem_conclusion
+  range:
+    - euclidean_geometry_consistency_conclusion
+- name: euclidean_consistency_accordanceWith_pythagorean
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - euclidean_geometry_consistency_conclusion
+  range:
+    - pythagorean_theorem_conclusion
+- name: kepler_first_law_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Planets orbit in ellipses with the Sun at one focus"
+    as an induction law
+- name: kepler_second_law_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "A line segment joining a planet and the Sun sweeps out
+    equal areas in equal times" as an induction law
+- name: kepler_first_law_instanceOf_conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - kepler_first_law_conclusion
+  range:
+    - conclusion
+- name: kepler_second_law_instanceOf_conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - kepler_second_law_conclusion
+  range:
+    - conclusion
+- name: kepler_first_accordanceWith_kepler_second
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - kepler_first_law_conclusion
+  range:
+    - kepler_second_law_conclusion
+- name: kepler_second_accordanceWith_kepler_first
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - kepler_second_law_conclusion
+  range:
+    - kepler_first_law_conclusion
+- name: newton_gravitation_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Every mass attracts every other mass with force proportional
+    to the product of their masses and inversely proportional to the square of the
+    distance between them" as a deductive law
+- name: kepler_laws_accordanceWith_newton_gravitation
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - kepler_first_law_conclusion
+  range:
+    - newton_gravitation_conclusion
+- name: newton_gravitation_accordanceWith_kepler_laws
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - newton_gravitation_conclusion
+  range:
+    - kepler_first_law_conclusion
+- name: ohm_law_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "V = IR" as an induction law from experimental data
+- name: kirchhoff_laws_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusions of Kirchhoff's circuit laws (current law and voltage
+    law) as deductive laws from charge/energy conservation
+- name: ohm_law_instanceOf_conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - ohm_law_conclusion
+  range:
+    - conclusion
+- name: kirchhoff_laws_instanceOf_conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - kirchhoff_laws_conclusion
+  range:
+    - conclusion
+- name: ohm_law_accordanceWith_kirchhoff_laws
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - ohm_law_conclusion
+  range:
+    - kirchhoff_laws_conclusion
+- name: kirchhoff_laws_accordanceWith_ohm_law
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - kirchhoff_laws_conclusion
+  range:
+    - ohm_law_conclusion
+- name: hypothesis_conclusion_accordance
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - hypothesis
+  range:
+    - conclusion
+- name: hypothesis_instanceOf_premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - hypothesis
+  range:
+    - premise
+- name: hypothesis_disjointWith_conclusion
+  kind: relation
+  schema: disjointWith_schema
+  domain:
+    - hypothesis
+  range:
+    - conclusion
+  is_correct: true
+- name: hypothesis_disjointWith_general_statement
+  kind: relation
+  schema: disjointWith_schema
+  domain:
+    - hypothesis
+  range:
+    - general_statement
+  is_correct: true
+- name: hypothesis_disjointWith_law
+  kind: relation
+  schema: disjointWith_schema
+  domain:
+    - hypothesis
+  range:
+    - law
+  is_correct: true
+- name: deduction_principle_meta_entity
+  kind: entity
+  schema: entity_schema
+  definition: The deduction principle as a meta-entity — an instantiable abstract
+    entity that governs valid deductive inference
+- name: induction_principle_meta_entity
+  kind: entity
+  schema: entity_schema
+  definition: The induction principle as a meta-entity — an instantiable abstract
+    entity that governs inductive generalization
+- name: deduction_principle_instanceOf_inference_principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - deduction_principle_meta_entity
+  range:
+    - inference_principle
+- name: induction_principle_instanceOf_inference_principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - induction_principle_meta_entity
+  range:
+    - inference_principle
+- name: logical_perspective_meta_entity
+  kind: entity
+  schema: entity_schema
+  definition: The logical perspective of consideration as a meta-entity — an instantiable
+    abstract entity that defines the framework for logical analysis
+- name: logical_perspective_instanceOf_perspective_of_consideration
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - logical_perspective_meta_entity
+  range:
+    - perspective_of_consideration
+- name: logical_perspective_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - logical_perspective_meta_entity
+  range:
+    - instantiable_abstract
+  is_correct: true
+  superclass:
+    - instantiable_abstract

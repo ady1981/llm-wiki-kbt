@@ -1,0 +1,232 @@
+- name: deduction_principle_instance
+  kind: entity
+  schema: entity_schema
+  definition: A specific instance of the deduction principle — modus ponens as a rule
+    of inference
+- name: deduction_principle_instance_instanceOf_deduction_principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+  - deduction_principle_instance
+  range:
+  - deduction_principle
+- name: euclidean_geometry_axiom_1
+  kind: entity
+  schema: entity_schema
+  definition: 'Euclid''s first axiom: "A straight line segment can be drawn joining
+    any two points"'
+- name: euclidean_geometry_axiom_2
+  kind: entity
+  schema: entity_schema
+  definition: 'Euclid''s second axiom: "Any straight line segment can be extended
+    indefinitely in a straight line"'
+- name: euclidean_geometry_axiom_3
+  kind: entity
+  schema: entity_schema
+  definition: 'Euclid''s third axiom: "Given any straight line segment, a circle can
+    be drawn having the segment as radius and one endpoint as center"'
+- name: pythagorean_theorem_deductive_law
+  kind: entity
+  schema: deductive_law_schema
+  definition: The Pythagorean theorem — in a right triangle, the square of the hypotenuse
+    equals the sum of the squares of the other two sides (a² + b² = c²), derived deductively
+    from Euclidean axioms
+  essentialFeatures:
+    logicalForm: '∀ right triangles: a² + b² = c²'
+    proofMethod: direct proof from Euclid's axioms
+    entailmentType: necessary
+    premises:
+    - Euclid's axioms (1-5)
+    - Definition of right triangle
+    - Properties of area and similarity
+  accidentalFeatures:
+    historicalOrigin: Pythagoras / Euclid, Elements Book I Proposition 47
+    formalSystem: Euclidean geometry
+    generalizations: Law of cosines for non-right triangles
+- name: pythagorean_theorem_deductive_law_instanceOf_deductive_law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+  - pythagorean_theorem_deductive_law
+  range:
+  - deductive_law
+- name: pythagorean_theorem_deductive_law_subclassOf_law
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - pythagorean_theorem_deductive_law
+  range:
+  - law
+  is_correct: true
+  superclass:
+  - law
+- name: pythagorean_theorem_deductive_law_subclassOf_general_statement
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - pythagorean_theorem_deductive_law
+  range:
+  - general_statement
+  is_correct: true
+  superclass:
+  - general_statement
+- name: pythagorean_theorem_deductive_law_subclassOf_conclusion
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - pythagorean_theorem_deductive_law
+  range:
+  - conclusion
+  is_correct: true
+  superclass:
+  - conclusion
+- name: pythagorean_theorem_deductive_law_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - pythagorean_theorem_deductive_law
+  range:
+  - instantiable_abstract
+  is_correct: true
+  superclass:
+  - instantiable_abstract
+- name: pythagorean_theorem_deductive_law_subclassOf_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - pythagorean_theorem_deductive_law
+  range:
+  - abstract
+  is_correct: true
+  superclass:
+  - abstract
+- name: pythagorean_theorem_deductive_law_appliesInferencePrinciple_deduction_principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+  - pythagorean_theorem_deductive_law
+  range:
+  - deduction_principle
+- name: pythagorean_theorem_deductive_law_dependsOn_inference_principle
+  kind: relation
+  schema: dependsOn_schema
+  domain:
+  - pythagorean_theorem_deductive_law
+  range:
+  - inference_principle
+- name: fermats_last_theorem_deductive_law
+  kind: entity
+  schema: deductive_law_schema
+  definition: Fermat's Last Theorem — no three positive integers a, b, c satisfy aⁿ
+    + bⁿ = cⁿ for any integer n > 2, proven deductively from modular forms and elliptic
+    curves
+  essentialFeatures:
+    logicalForm: '∀ integers a,b,c,n: n > 2 → aⁿ + bⁿ ≠ cⁿ'
+    proofMethod: proof by contradiction using modular forms and elliptic curves (Taniyama-Shimura-Weil
+      conjecture)
+    entailmentType: necessary
+    premises:
+    - Modularity theorem (formerly Taniyama-Shimura conjecture)
+    - Ribet's theorem (epsilon conjecture)
+    - Properties of Galois representations
+    - Frey curve construction
+  accidentalFeatures:
+    historicalOrigin: Pierre de Fermat, 1637 (conjecture); Andrew Wiles, 1995 (proof)
+    proofDuration: 358 years from conjecture to proof
+    formalSystem: Arithmetic geometry / modular forms
+- name: fermats_last_theorem_deductive_law_instanceOf_deductive_law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+  - fermats_last_theorem_deductive_law
+  range:
+  - deductive_law
+- name: fermats_last_theorem_deductive_law_appliesInferencePrinciple_deduction_principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+  - fermats_last_theorem_deductive_law
+  range:
+  - deduction_principle
+- name: fermats_last_theorem_deductive_law_dependsOn_inference_principle
+  kind: relation
+  schema: dependsOn_schema
+  domain:
+  - fermats_last_theorem_deductive_law
+  range:
+  - inference_principle
+- name: modus_ponens_deductive_law
+  kind: entity
+  schema: deductive_law_schema
+  definition: Modus ponens as a deductive law — if P implies Q and P is true, then
+    Q is true; the fundamental rule of deductive inference
+  essentialFeatures:
+    logicalForm: (P → Q) ∧ P ⊢ Q
+    proofMethod: axiomatic / truth-table verification
+    entailmentType: necessary
+    premises:
+    - P → Q
+    - P
+  accidentalFeatures:
+    historicalOrigin: Ancient Greek logic (Theophrastus, Stoics)
+    formalSystem: Propositional logic
+    alternativeNames: implication elimination, affirming the antecedent
+- name: modus_ponens_deductive_law_instanceOf_deductive_law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+  - modus_ponens_deductive_law
+  range:
+  - deductive_law
+- name: modus_ponens_deductive_law_appliesInferencePrinciple_deduction_principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+  - modus_ponens_deductive_law
+  range:
+  - deduction_principle
+- name: modus_ponens_deductive_law_dependsOn_inference_principle
+  kind: relation
+  schema: dependsOn_schema
+  domain:
+  - modus_ponens_deductive_law
+  range:
+  - inference_principle
+- name: de_morgans_laws_deductive_law
+  kind: entity
+  schema: deductive_law_schema
+  definition: De Morgan's laws — ¬(P ∧ Q) ≡ ¬P ∨ ¬Q and ¬(P ∨ Q) ≡ ¬P ∧ ¬Q; transformation
+    rules for logical connectives derived deductively
+  essentialFeatures:
+    logicalForm:
+    - ¬(P ∧ Q) ≡ ¬P ∨ ¬Q
+    - ¬(P ∨ Q) ≡ ¬P ∧ ¬Q
+    proofMethod: truth-table verification / natural deduction
+    entailmentType: necessary
+    premises:
+    - Truth-functional definitions of ¬, ∧, ∨
+  accidentalFeatures:
+    historicalOrigin: Augustus De Morgan, 19th century
+    formalSystem: Propositional logic, Boolean algebra
+    dualityPrinciple: Exhibits duality between conjunction and disjunction
+- name: de_morgans_laws_deductive_law_instanceOf_deductive_law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+  - de_morgans_laws_deductive_law
+  range:
+  - deductive_law
+- name: de_morgans_laws_deductive_law_appliesInferencePrinciple_deduction_principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+  - de_morgans_laws_deductive_law
+  range:
+  - deduction_principle
+- name: de_morgans_laws_deductive_law_dependsOn_inference_principle
+  kind: relation
+  schema: dependsOn_schema
+  domain:
+  - de_morgans_laws_deductive_law
+  range:
+  - inference_principle

@@ -1,0 +1,225 @@
+- name: subproblem_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - subproblem
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: problem_solution_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - problem_solution
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: methodological_approach_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - methodological_approach
+  range:
+  - instantiable_abstract
+  is_correct: true
+  superclass:
+  - instantiable_abstract
+- name: climate_change_mitigation_problem
+  kind: entity
+  schema: entity_schema
+  definition: The problem of reducing global greenhouse gas emissions to limit warming
+    to 1.5°C above pre-industrial levels
+- name: emissions_measurement_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of accurately measuring and attributing greenhouse gas
+    emissions across sectors and nations
+- name: energy_transition_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of transitioning global energy systems from fossil fuels
+    to renewable sources
+- name: carbon_removal_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of developing and deploying carbon dioxide removal technologies
+    at scale
+- name: adaptation_resilience_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of building societal resilience to unavoidable climate
+    impacts
+- name: emissions_measurement_partOf_climate_change_mitigation
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - emissions_measurement_subproblem
+  range:
+  - climate_change_mitigation_problem
+- name: energy_transition_partOf_climate_change_mitigation
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - energy_transition_subproblem
+  range:
+  - climate_change_mitigation_problem
+- name: carbon_removal_partOf_climate_change_mitigation
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - carbon_removal_subproblem
+  range:
+  - climate_change_mitigation_problem
+- name: adaptation_resilience_partOf_climate_change_mitigation
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - adaptation_resilience_subproblem
+  range:
+  - climate_change_mitigation_problem
+- name: climate_change_mitigation_hasPart_emissions_measurement
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - climate_change_mitigation_problem
+  range:
+  - emissions_measurement_subproblem
+- name: climate_change_mitigation_hasPart_energy_transition
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - climate_change_mitigation_problem
+  range:
+  - energy_transition_subproblem
+- name: climate_change_mitigation_hasPart_carbon_removal
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - climate_change_mitigation_problem
+  range:
+  - carbon_removal_subproblem
+- name: climate_change_mitigation_hasPart_adaptation_resilience
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - climate_change_mitigation_problem
+  range:
+  - adaptation_resilience_subproblem
+- name: paris_agreement_solution
+  kind: entity
+  schema: entity_schema
+  definition: The Paris Agreement as a problem solution — an international treaty
+    coordinating national emissions reductions to limit global warming
+- name: paris_agreement_solves_climate_change_mitigation
+  kind: relation
+  schema: problem_hasSolution_schema
+  domain:
+  - paris_agreement_solution
+  range:
+  - climate_change_mitigation_problem
+- name: ipcc_report_solution
+  kind: entity
+  schema: entity_schema
+  definition: IPCC assessment reports as problem solutions — scientific consensus
+    documents informing climate policy
+- name: ipcc_report_solves_climate_change_mitigation
+  kind: relation
+  schema: problem_hasSolution_schema
+  domain:
+  - ipcc_report_solution
+  range:
+  - climate_change_mitigation_problem
+- name: renewable_energy_deployment_solution
+  kind: entity
+  schema: entity_schema
+  definition: Large-scale renewable energy deployment as a problem solution for the
+    energy transition subproblem
+- name: renewable_energy_deployment_solves_energy_transition
+  kind: relation
+  schema: problem_hasSolution_schema
+  domain:
+  - renewable_energy_deployment_solution
+  range:
+  - energy_transition_subproblem
+- name: carbon_capture_solution
+  kind: entity
+  schema: entity_schema
+  definition: Carbon capture and storage technologies as a problem solution for the
+    carbon removal subproblem
+- name: carbon_capture_solves_carbon_removal
+  kind: relation
+  schema: problem_hasSolution_schema
+  domain:
+  - carbon_capture_solution
+  range:
+  - carbon_removal_subproblem
+- name: systems_thinking_decompositional_method
+  kind: entity
+  schema: entity_schema
+  definition: Systems thinking as a decompositional method — analyzing complex problems
+    by mapping feedback loops, leverage points, and emergent behaviors
+- name: systems_thinking_subclassOf_decompositional_method
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - systems_thinking_decompositional_method
+  range:
+  - decompositional_method
+  is_correct: true
+  superclass:
+  - decompositional_method
+- name: systems_thinking_appliesTo_climate_change_mitigation
+  kind: relation
+  schema: decompositional_method_appliesTo_schema
+  domain:
+  - systems_thinking_decompositional_method
+  range:
+  - climate_change_mitigation_problem
+- name: root_cause_analysis_decompositional_method
+  kind: entity
+  schema: entity_schema
+  definition: Root cause analysis as a decompositional method — identifying fundamental
+    causes rather than symptoms using techniques like 5 Whys or fishbone diagrams
+- name: root_cause_analysis_subclassOf_decompositional_method
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - root_cause_analysis_decompositional_method
+  range:
+  - decompositional_method
+  is_correct: true
+  superclass:
+  - decompositional_method
+- name: root_cause_analysis_appliesTo_climate_change_mitigation
+  kind: relation
+  schema: decompositional_method_appliesTo_schema
+  domain:
+  - root_cause_analysis_decompositional_method
+  range:
+  - climate_change_mitigation_problem
+- name: divide_and_conquer_decompositional_method
+  kind: entity
+  schema: entity_schema
+  definition: Divide and conquer as a decompositional method — recursively breaking
+    a problem into independent subproblems until each is directly solvable
+- name: divide_and_conquer_subclassOf_decompositional_method
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - divide_and_conquer_decompositional_method
+  range:
+  - decompositional_method
+  is_correct: true
+  superclass:
+  - decompositional_method
+- name: divide_and_conquer_appliesTo_climate_change_mitigation
+  kind: relation
+  schema: decompositional_method_appliesTo_schema
+  domain:
+  - divide_and_conquer_decompositional_method
+  range:
+  - climate_change_mitigation_problem

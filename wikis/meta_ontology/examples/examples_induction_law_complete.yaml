@@ -1,0 +1,309 @@
+- name: swan_observation_1
+  kind: entity
+  schema: particular_observation_schema
+  definition: The observation of a white swan at Lake Zurich on 2024-01-15
+  essentialFeatures:
+    isIndividualCase: true
+    observedProperty: swan_color
+    observedValue: white
+    species: Cygnus olor
+    location: Lake Zurich
+    observationDate: '2024-01-15'
+  accidentalFeatures:
+    observer: Dr. Maria Schmidt
+    weatherConditions: clear, 5°C
+    timeOfDay: '10:30'
+- name: swan_observation_2
+  kind: entity
+  schema: particular_observation_schema
+  definition: The observation of a white swan at Lake Geneva on 2024-02-20
+  essentialFeatures:
+    isIndividualCase: true
+    observedProperty: swan_color
+    observedValue: white
+    species: Cygnus olor
+    location: Lake Geneva
+    observationDate: '2024-02-20'
+  accidentalFeatures:
+    observer: Prof. Hans Weber
+    weatherConditions: cloudy, 8°C
+    timeOfDay: '14:15'
+- name: swan_observation_3
+  kind: entity
+  schema: particular_observation_schema
+  definition: The observation of a white swan at Lake Constance on 2024-03-10
+  essentialFeatures:
+    isIndividualCase: true
+    observedProperty: swan_color
+    observedValue: white
+    species: Cygnus olor
+    location: Lake Constance
+    observationDate: '2024-03-10'
+  accidentalFeatures:
+    observer: Dr. Anna Mueller
+    weatherConditions: sunny, 12°C
+    timeOfDay: 09:45
+- name: all_observed_swans_are_white_premise_1
+  kind: entity
+  schema: entity_schema
+  definition: 'The propositional formulation of swan_observation_1 as a premise: "The
+    swan observed at Lake Zurich on 2024-01-15 is white"'
+- name: all_observed_swans_are_white_premise_2
+  kind: entity
+  schema: entity_schema
+  definition: 'The propositional formulation of swan_observation_2 as a premise: "The
+    swan observed at Lake Geneva on 2024-02-20 is white"'
+- name: all_observed_swans_are_white_premise_3
+  kind: entity
+  schema: entity_schema
+  definition: 'The propositional formulation of swan_observation_3 as a premise: "The
+    swan observed at Lake Constance on 2024-03-10 is white"'
+- name: all_observed_swans_are_white_premise_1_isPropositionalFormulationOf_swan_observation_1
+  kind: relation
+  schema: isPropositionalFormulationOf_schema
+  domain:
+  - all_observed_swans_are_white_premise_1
+  range:
+  - particular_observation
+- name: all_observed_swans_are_white_premise_2_isPropositionalFormulationOf_swan_observation_2
+  kind: relation
+  schema: isPropositionalFormulationOf_schema
+  domain:
+  - all_observed_swans_are_white_premise_2
+  range:
+  - particular_observation
+- name: all_observed_swans_are_white_premise_3_isPropositionalFormulationOf_swan_observation_3
+  kind: relation
+  schema: isPropositionalFormulationOf_schema
+  domain:
+  - all_observed_swans_are_white_premise_3
+  range:
+  - particular_observation
+- name: induction_principle_instance
+  kind: entity
+  schema: entity_schema
+  definition: A specific instance of the induction principle — enumerative induction
+    that justifies generalizing from observed instances to a universal generalization
+- name: induction_principle_instance_instanceOf_induction_principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+  - induction_principle_instance
+  range:
+  - induction_principle
+- name: all_swans_are_white_induction_law
+  kind: entity
+  schema: induction_law_schema
+  definition: The induction law "All swans are white" established through enumerative
+    induction from multiple observations of white swans
+  essentialFeatures:
+    generalizedEssentialAttributes:
+    - swan_color
+    - species
+    lawStatement: All swans (Cygnus olor) are white
+    inductionType: enumerative
+    numberOfSupportingObservations: 3
+  accidentalFeatures:
+    establishedDate: '2024-03-15'
+    establishedBy: Dr. Maria Schmidt
+    confidenceLevel: moderate
+    knownCounterexamples: None observed in European lakes 2024
+- name: all_swans_are_white_induction_law_instanceOf_induction_law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - induction_law
+- name: all_swans_are_white_induction_law_subclassOf_law
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - law
+  is_correct: true
+  superclass:
+  - law
+- name: all_swans_are_white_induction_law_subclassOf_general_statement
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - general_statement
+  is_correct: true
+  superclass:
+  - general_statement
+- name: all_swans_are_white_induction_law_subclassOf_conclusion
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - conclusion
+  is_correct: true
+  superclass:
+  - conclusion
+- name: all_swans_are_white_induction_law_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - instantiable_abstract
+  is_correct: true
+  superclass:
+  - instantiable_abstract
+- name: all_swans_are_white_induction_law_subclassOf_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - abstract
+  is_correct: true
+  superclass:
+  - abstract
+- name: all_swans_are_white_induction_law_hasEvidence_swan_observation_1
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - particular_observation
+- name: all_swans_are_white_induction_law_hasEvidence_swan_observation_2
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - particular_observation
+- name: all_swans_are_white_induction_law_hasEvidence_swan_observation_3
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - particular_observation
+- name: all_swans_are_white_induction_law_appliesInferencePrinciple_induction_principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - induction_principle
+- name: all_swans_are_white_induction_law_dependsOn_inference_principle
+  kind: relation
+  schema: dependsOn_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - induction_principle
+- name: all_swans_are_white_induction_law_establishedAsLaw_general_statement
+  kind: relation
+  schema: establishedAsLaw_schema
+  domain:
+  - general_statement
+  range:
+  - induction_law
+- name: all_swans_are_white_induction_law_generalizesOver_phenomenon
+  kind: relation
+  schema: generalizesOver_schema
+  domain:
+  - all_swans_are_white_induction_law
+  range:
+  - phenomenon
+- name: kepler_first_law_induction_law
+  kind: entity
+  schema: induction_law_schema
+  definition: Kepler's first law of planetary motion — planets orbit the Sun in ellipses
+    with the Sun at one focus, historically induced from Tycho Brahe's observational
+    data
+  essentialFeatures:
+    generalizedEssentialAttributes:
+    - orbital_shape
+    - focal_point
+    - orbital_period
+    - semi_major_axis
+    lawStatement: Planets orbit the Sun in ellipses with the Sun at one focus
+    inductionType: eliminative_induction
+    numberOfSupportingObservations: multiple planetary positions over years
+  accidentalFeatures:
+    historicalOrigin: Johannes Kepler, 1609
+    basedOnDataFrom: Tycho Brahe's observations
+    supersededBy: Newton's law of universal gravitation (as deductive law)
+- name: kepler_first_law_induction_law_instanceOf_induction_law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+  - kepler_first_law_induction_law
+  range:
+  - induction_law
+- name: kepler_first_law_induction_law_hasEvidence_brahe_observations
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+  - kepler_first_law_induction_law
+  range:
+  - evidence
+- name: kepler_first_law_induction_law_appliesInferencePrinciple_induction_principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+  - kepler_first_law_induction_law
+  range:
+  - induction_principle
+- name: kepler_first_law_induction_law_dependsOn_inference_principle
+  kind: relation
+  schema: dependsOn_schema
+  domain:
+  - kepler_first_law_induction_law
+  range:
+  - induction_principle
+- name: ohm_law_induction_law
+  kind: entity
+  schema: induction_law_schema
+  definition: Ohm's law — the current through a conductor between two points is directly
+    proportional to the voltage across the two points, induced from experimental measurements
+  essentialFeatures:
+    generalizedEssentialAttributes:
+    - voltage
+    - current
+    - resistance
+    - proportionality_constant
+    lawStatement: V = I × R (Voltage = Current × Resistance)
+    inductionType: experimental_induction
+    numberOfSupportingObservations: multiple controlled measurements
+  accidentalFeatures:
+    historicalOrigin: Georg Ohm, 1827
+    experimentalConditions: constant temperature, metallic conductors
+    domainOfValidity: ohmic materials at constant temperature
+- name: ohm_law_induction_law_instanceOf_induction_law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+  - ohm_law_induction_law
+  range:
+  - induction_law
+- name: ohm_law_induction_law_hasEvidence_experimental_measurements
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+  - ohm_law_induction_law
+  range:
+  - evidence
+- name: ohm_law_induction_law_appliesInferencePrinciple_induction_principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+  - ohm_law_induction_law
+  range:
+  - induction_principle
+- name: ohm_law_induction_law_dependsOn_inference_principle
+  kind: relation
+  schema: dependsOn_schema
+  domain:
+  - ohm_law_induction_law
+  range:
+  - induction_principle

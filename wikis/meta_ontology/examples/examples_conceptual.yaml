@@ -1,0 +1,299 @@
+- name: conceptual_framework_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - conceptual_framework
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: system_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - system
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: phenomenon_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - phenomenon
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: concept_extensional_context_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - concept_extensional_context
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: concept_intensional_context_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - concept_intensional_context
+  range:
+  - entity
+  is_correct: true
+  superclass:
+  - entity
+- name: concept_extensional_context_disjointWith_intensional_context
+  kind: relation
+  schema: disjointWith_schema
+  domain:
+  - concept_extensional_context
+  range:
+  - concept_intensional_context
+  is_correct: true
+- name: atomic_theory_conceptual_framework
+  kind: entity
+  schema: entity_schema
+  definition: The atomic theory conceptual framework — organizing matter as composed
+    of atoms with properties (mass, charge, structure) and relationships (bonding,
+    reactions)
+- name: atomic_theory_hasPart_atom_phenomenon
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - atomic_theory_conceptual_framework
+  range:
+  - phenomenon
+- name: atomic_theory_hasPart_molecule_phenomenon
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - atomic_theory_conceptual_framework
+  range:
+  - phenomenon
+- name: atomic_theory_hasPart_chemical_reaction_phenomenon
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - atomic_theory_conceptual_framework
+  range:
+  - phenomenon
+- name: atom_phenomenon
+  kind: entity
+  schema: entity_schema
+  definition: The phenomenon of atoms as basic units of chemical elements
+- name: molecule_phenomenon
+  kind: entity
+  schema: entity_schema
+  definition: The phenomenon of molecules as bonded groups of atoms
+- name: chemical_reaction_phenomenon
+  kind: entity
+  schema: entity_schema
+  definition: The phenomenon of chemical reactions as rearrangements of atoms
+- name: atom_phenomenon_partOf_atomic_theory
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - atom_phenomenon
+  range:
+  - atomic_theory_conceptual_framework
+- name: molecule_phenomenon_partOf_atomic_theory
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - molecule_phenomenon
+  range:
+  - atomic_theory_conceptual_framework
+- name: chemical_reaction_partOf_atomic_theory
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - chemical_reaction_phenomenon
+  range:
+  - atomic_theory_conceptual_framework
+- name: quantum_mechanics_conceptual_framework
+  kind: entity
+  schema: entity_schema
+  definition: The quantum mechanics conceptual framework — organizing physical reality
+    at microscopic scales with wave functions, operators, eigenvalues, and probabilistic
+    interpretation
+- name: quantum_mechanics_hasPart_wave_function_phenomenon
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - quantum_mechanics_conceptual_framework
+  range:
+  - phenomenon
+- name: quantum_mechanics_hasPart_measurement_phenomenon
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - quantum_mechanics_conceptual_framework
+  range:
+  - phenomenon
+- name: quantum_mechanics_hasPart_entanglement_phenomenon
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - quantum_mechanics_conceptual_framework
+  range:
+  - phenomenon
+- name: wave_function_phenomenon
+  kind: entity
+  schema: entity_schema
+  definition: The phenomenon of quantum states represented by wave functions
+- name: measurement_phenomenon
+  kind: entity
+  schema: entity_schema
+  definition: The phenomenon of quantum measurement collapsing superpositions
+- name: entanglement_phenomenon
+  kind: entity
+  schema: entity_schema
+  definition: The phenomenon of quantum entanglement correlating distant particles
+- name: wave_function_partOf_quantum_mechanics
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - wave_function_phenomenon
+  range:
+  - quantum_mechanics_conceptual_framework
+- name: measurement_partOf_quantum_mechanics
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - measurement_phenomenon
+  range:
+  - quantum_mechanics_conceptual_framework
+- name: entanglement_partOf_quantum_mechanics
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - entanglement_phenomenon
+  range:
+  - quantum_mechanics_conceptual_framework
+- name: physics_conceptual_system
+  kind: entity
+  schema: entity_schema
+  definition: The physics conceptual system — integrating classical mechanics, electromagnetism,
+    quantum mechanics, and relativity into a unified understanding of physical reality
+- name: physics_conceptual_system_subclassOf_system
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+  - physics_conceptual_system
+  range:
+  - system
+- name: physics_conceptual_system_hasPart_classical_mechanics
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - physics_conceptual_system
+  range:
+  - conceptual_framework
+- name: physics_conceptual_system_hasPart_electromagnetism
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - physics_conceptual_system
+  range:
+  - conceptual_framework
+- name: physics_conceptual_system_hasPart_quantum_mechanics
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - physics_conceptual_system
+  range:
+  - conceptual_framework
+- name: physics_conceptual_system_hasPart_relativity
+  kind: relation
+  schema: hasPart_schema
+  domain:
+  - physics_conceptual_system
+  range:
+  - conceptual_framework
+- name: classical_mechanics_framework
+  kind: entity
+  schema: entity_schema
+  definition: The classical mechanics conceptual framework — Newton's laws, conservation
+    principles, and deterministic evolution
+- name: electromagnetism_framework
+  kind: entity
+  schema: entity_schema
+  definition: The electromagnetism conceptual framework — Maxwell's equations, fields,
+    and electromagnetic waves
+- name: relativity_framework
+  kind: entity
+  schema: entity_schema
+  definition: The relativity conceptual framework — special and general relativity,
+    spacetime curvature, and gravity
+- name: classical_mechanics_partOf_physics_system
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - classical_mechanics_framework
+  range:
+  - physics_conceptual_system
+- name: electromagnetism_partOf_physics_system
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - electromagnetism_framework
+  range:
+  - physics_conceptual_system
+- name: quantum_mechanics_partOf_physics_system
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - quantum_mechanics_conceptual_framework
+  range:
+  - physics_conceptual_system
+- name: relativity_partOf_physics_system
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - relativity_framework
+  range:
+  - physics_conceptual_system
+- name: electron_concept_extensional_context
+  kind: entity
+  schema: entity_schema
+  definition: The extensional context of "electron" — the set of all electrons in
+    the universe, characterized by mass ≈ 9.11×10⁻³¹ kg, charge = -1.602×10⁻¹⁹ C,
+    spin = ½
+- name: electron_concept_intensional_context
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - electron_concept_extensional_context
+  range:
+  - concept_intensional_context
+- name: electron_concept_extensional_context_partOf_intensional
+  kind: relation
+  schema: partOf_schema
+  domain:
+  - electron_concept_extensional_context
+  range:
+  - concept_intensional_context
+- name: gene_concept_extensional_context
+  kind: entity
+  schema: entity_schema
+  definition: The extensional context of "gene" — all DNA sequences that code for
+    functional products across all organisms
+- name: gene_concept_intensional_context
+  kind: entity
+  schema: entity_schema
+  definition: The intensional context of "gene" — a locatable region of genomic sequence
+    corresponding to a unit of inheritance, including regulatory regions, exons, and
+    introns
+- name: gene_extensional_disjointWith_intensional
+  kind: relation
+  schema: disjointWith_schema
+  domain:
+  - gene_concept_extensional_context
+  range:
+  - gene_concept_intensional_context
