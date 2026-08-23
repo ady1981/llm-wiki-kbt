@@ -2,19 +2,31 @@
   kind: entity
   schema: entity_schema
   definition: A rapid oxidation process releasing heat, light, and reaction products through combustion
-  description: A process entity kind — a sustained chemical reaction with temporal duration, classified as an instantiable concrete entity
+  description: |
+    - A process entity kind — a sustained chemical reaction with temporal duration
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Has essential attributes: oxidation reaction, heat release, light emission, reaction products
+    - Has accidental attributes: fuel type, temperature, duration, location
 
 - name: one hour duration
   kind: entity
   schema: entity_schema
   definition: A temporal interval of 3600 seconds, measuring the persistence of the fire process
-  description: A temporal entity kind — an abstract measure of duration as an instantiable abstract entity
+  description: |
+    - A temporal entity kind — an abstract measure of duration as an instantiable abstract entity
+    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Has essential attributes: quantitative measure (3600 seconds), temporal interval
+    - Has accidental attributes: measurement system (seconds), reference event
 
 - name: fire process instance
   kind: entity
   schema: entity_schema
   definition: A specific occurrence of fire continuing for one hour
-  description: A specific process instance as a concrete individual with temporal extension and spatial location
+  description: |
+    - A specific process instance as a concrete individual with temporal extension and spatial location
+    - Classified as an instance of fire under the logical perspective of consideration
+    - Has essential attributes inherited from fire: oxidation reaction, heat release, light emission
+    - Has accidental attributes: specific fuel, specific duration (one hour), specific location, specific start/end time
 
 - name: fire_subclassOf_instantiable_concrete
   kind: relation

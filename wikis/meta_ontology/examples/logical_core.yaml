@@ -1,8 +1,12 @@
 - name: particular_observation_1
   kind: entity
   schema: particular_observation_schema
-  definition: A premise reporting an individual observed instance or case that serves
-    as evidence for inductive generalization
+  definition: A premise reporting an individual observed instance or case that serves as evidence for inductive generalization
+  description: |
+    - A concrete evidence instance under the logical perspective of consideration
+    - Classified as a particular observation (dual-classified as premise AND evidence)
+    - Has essential features: isIndividualCase, observedProperty, observedValue
+    - Has accidental features: observationDate, observer
   essentialFeatures:
     isIndividualCase: true
     observedProperty: swan_color
@@ -10,80 +14,88 @@
   accidentalFeatures:
     observationDate: '2024-01-15'
     observer: John Smith
+
 - name: premise_isPropositionalFormulationOf_particular_observation
   kind: relation
   schema: isPropositionalFormulationOf_schema
   domain:
-  - premise
+    - premise
   range:
-  - particular_observation
+    - particular observation
   isSymmetric: false
   isTransitive: false
+
 - name: accordanceWith
   kind: relation
   schema: accordanceWith_schema
   domain:
-  - conclusion
+    - conclusion
   range:
-  - conclusion
+    - conclusion
   isSymmetric: true
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
+
 - name: hypothesis_subclassOf_premise
   kind: relation
   schema: subclassOf_schema
   domain:
-  - hypothesis
+    - hypothesis
   range:
-  - premise
+    - premise
   is_correct: true
   superclass:
-  - premise
+    - premise
+
 - name: hypothesis_disjointWith_general_statement
   kind: relation
   schema: disjointWith_schema
   domain:
-  - hypothesis
+    - hypothesis
   range:
-  - general_statement
+    - general statement
   is_correct: true
+
 - name: hypothesis_disjointWith_conclusion
   kind: relation
   schema: disjointWith_schema
   domain:
-  - hypothesis
+    - hypothesis
   range:
-  - conclusion
+    - conclusion
   is_correct: true
+
 - name: hypothesis_disjointWith_law
   kind: relation
   schema: disjointWith_schema
   domain:
-  - hypothesis
+    - hypothesis
   range:
-  - law
+    - law
   is_correct: true
+
 - name: hypothesis_hasEvidence_evidence
   kind: relation
   schema: hypothesisHasEvidence_schema
   domain:
-  - hypothesis
+    - hypothesis
   range:
-  - evidence
-  - particular_observation
+    - evidence
+    - particular observation
   isSymmetric: false
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
+
 - name: hypothesis_supportsLaw_law
   kind: relation
   schema: hypothesisSupportsLaw_schema
   domain:
-  - hypothesis
+    - hypothesis
   range:
-  - law
-  - induction_law
+    - law
+    - induction law
   isSymmetric: false
   isTransitive: false
   isFunctional: false
