@@ -1,0 +1,117 @@
+- name: temperature
+  kind: entity
+  schema: entity_schema
+  definition: A measure of the average kinetic energy of particles in a system, expressed on a thermodynamic scale
+  description: |
+    - A quality entity kind — an intensive thermodynamic property that inheres in physical systems
+    - Existing as an instantiable abstract entity
+    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Has essential attributes: quantitative measurability, intensive property, thermodynamic scale
+    - Has accidental attributes: specific value, measurement unit, system measured
+
+- name: kelvin
+  kind: entity
+  schema: entity_schema
+  definition: The base unit of thermodynamic temperature in the International System of Units, defined by fixing the Boltzmann constant
+  description: |
+    - An abstract entity kind — a measurement unit as an instantiable abstract entity
+    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Has essential attributes: SI base unit, defined by Boltzmann constant
+    - Has accidental attributes: symbol (K), historical definition
+
+- name: spacetime point
+  kind: entity
+  schema: entity_schema
+  definition: A specific location in space at a specific instant in time, here 12:00 on 2000-01-02
+  description: |
+    - An abstract entity kind — a spatiotemporal coordinate as an instantiable abstract entity
+    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Has essential attributes: spatial coordinates, temporal coordinate
+    - Has accidental attributes: reference frame, coordinate system
+
+- name: temperature measurement event
+  kind: entity
+  schema: entity_schema
+  definition: The event of measuring a temperature value of 273.15 Kelvin at a specific spacetime point
+  description: |
+    - An event entity kind — a concrete occurrence with temporal duration and spatial location
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Has essential attributes: measurement action, measured quantity (temperature), measured value, unit, spacetime location
+    - Has accidental attributes: measurement instrument, observer, precision
+
+- name: temperature_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - temperature
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract
+
+- name: kelvin_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - kelvin
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract
+
+- name: spacetime_point_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - spacetime point
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract
+
+- name: temperature_measurement_event_subclassOf_instantiable_concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - temperature measurement event
+  range:
+    - instantiable concrete
+  is_correct: true
+  superclass:
+    - instantiable concrete
+
+- name: measurement_has_temperature
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - temperature
+  range:
+    - temperature measurement event
+  is_correct: true
+  wholeClass:
+    - temperature measurement event
+
+- name: measurement_at_spacetime
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - spacetime point
+  range:
+    - temperature measurement event
+  is_correct: true
+  wholeClass:
+    - temperature measurement event
+
+- name: measurement_has_unit
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - kelvin
+  range:
+    - temperature measurement event
+  is_correct: true
+  wholeClass:
+    - temperature measurement event

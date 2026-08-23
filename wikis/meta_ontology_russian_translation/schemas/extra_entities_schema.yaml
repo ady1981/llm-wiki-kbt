@@ -1,0 +1,11 @@
+- name: translatedEntity_schema
+  extends: entity_schema
+  description: |
+    An entity schema for items that have a Russian translation of their name
+    The name_translation field provides the Russian translation of the entity's name
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: name_translation
+      description: The Russian translation of the entity name
+      JSONSchema:
+        type: string

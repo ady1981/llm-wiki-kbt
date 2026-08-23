@@ -38,7 +38,11 @@ A wiki `wikis/{wiki}` folder consist of:
   - `wikis/{wiki}/schemas/extra_relations_schema.yaml`
 - all `{wiki}` items and extra entity and relations schema should be considered strictly through the `{wiki}` perspective of consideration instance (also specified in the `wiki_config.yaml` file):
   - `wikis/{wiki}/entities/* perspective of consideration.yaml`
-- all entities are subclass of the `entity` entity by default 
+- all entities are subclass of the `entity` entity by default
+- any relation cannot be a subclass of another entity: an extra relation should be specified only by a schema extension
+- any relation cannot have the same name as an entity
+- in all entity names: words are typically separated by a space
+- for any relation: relation file '@wikis/{wiki}/relations/{a_class} {relation} {b_class}.yaml' should not be created for '{a_class}' and '{b_class}' classes which are specified in the relation schema: the relation schema does not create any relation by itself
 
 ## Core Item Schema Rules
 

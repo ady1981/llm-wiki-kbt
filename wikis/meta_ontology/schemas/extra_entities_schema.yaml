@@ -47,7 +47,7 @@
     - An induction law is a product of applying the induction principle (not the principle itself)
     - It is justified by evidential support rather than logical entailment (hence fallible and revisable)
     - It stands or falls with the body of particular observations (evidence) behind it
-    - It is instantiable — subclass of law (itself dual-classified as general statement + abstract_instantiable), so each instance is a specific established law linked via hasEvidence to its own evidences and via appliesInferencePrinciple to the inference principle applied to them
+    - It is instantiable — subclass of law (itself dual-classified as general statement + instantiable abstract), so each instance is a specific established law linked via hasEvidence to its own evidences and via appliesInferencePrinciple to the inference principle applied to them
     - Guards:
       - Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning (induction law subclassOf law subclassOf general statement)
       - Guard 2 (evidence): an induction law MUST be supported by at least one evidence / particular observation linked via a {instance} hasEvidence {evidence} relation item
@@ -84,7 +84,7 @@
     - A deductive law is a product of applying the deduction principle (not the principle itself)
     - It is justified by logical entailment rather than evidential support (hence necessary and non-revisable within its logical framework)
     - It stands or falls with the logical validity of the deduction and the truth of its premises
-    - It is instantiable — subclass of law (itself dual-classified as general statement + abstract_instantiable), so each instance is a specific established law linked via appliesInferencePrinciple to the deduction principle applied to its premises
+    - It is instantiable — subclass of law (itself dual-classified as general statement + instantiable abstract), so each instance is a specific established law linked via appliesInferencePrinciple to the deduction principle applied to its premises
     - Guards:
       - Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning (deductive law subclassOf law subclassOf general statement)
       - Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises via an {instance} appliesInferencePrinciple {principle} relation item
@@ -103,3 +103,19 @@
       JSONSchema:
         type: object
         additionalProperties: true
+
+- name: research_result_schema
+  extends: entity_schema
+  description: |
+    - An entity schema for research result — an outcome produced by a research process, under the logical perspective of consideration
+    - A research result carries one or more values representing the findings/outputs of the research
+    - Every instance MUST carry at least one value in the values array
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: values
+      description: The result values (findings, measurements, conclusions) produced by the research
+      JSONSchema:
+        type: array
+        items:
+          type: string
+        minItems: 1
