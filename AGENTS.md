@@ -42,6 +42,7 @@ A wiki `wikis/{wiki}` folder consist of:
 - any relation cannot be a subclass of another entity: an extra relation should be specified only by a schema extension
 - any relation cannot have the same name as an entity
 - in all entity names: words are typically separated by a space
+- for any relation: relation file '@wikis/{wiki}/relations/{a_class} {relation} {b_class}.yaml' should not be created for '{a_class}' and '{b_class}' classes which are specified in the relation schema: the relation schema does not create any relation by itself
 
 ## Core Item Schema Rules
 
