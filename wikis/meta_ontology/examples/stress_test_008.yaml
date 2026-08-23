@@ -1,0 +1,59 @@
+- name: person
+  kind: entity
+  schema: entity_schema
+  definition: A human being regarded as an individual with consciousness, agency, and social identity
+  description: A concrete entity kind — a living human organism as an instantiable concrete entity with psychological and social dimensions
+
+- name: student
+  kind: entity
+  schema: entity_schema
+  definition: A person enrolled in an educational institution for the purpose of learning
+  description: A role entity kind — a social status that a person can acquire, existing as an instantiable abstract entity that can be instantiated by concrete persons
+
+- name: specific person
+  kind: entity
+  schema: entity_schema
+  definition: A particular individual person who becomes a student
+  description: A specific person as a concrete individual before and after acquiring student status
+
+- name: person_subclassOf_instantiable_concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - person
+  range:
+    - instantiable concrete
+  is_correct: true
+  superclass:
+    - instantiable concrete
+
+- name: student_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - student
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract
+
+- name: specific_person_instanceOf_person
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - specific person
+  range:
+    - person
+  is_correct: true
+
+- name: specific_person_becomes_student
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - student
+  range:
+    - specific person
+  is_correct: true
+  wholeClass:
+    - specific person

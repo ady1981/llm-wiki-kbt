@@ -1,0 +1,31 @@
+- name: number
+  kind: entity
+  schema: entity_schema
+  definition: An abstract mathematical object used to count, measure, and label
+  description: An abstract entity kind — a mathematical object that exists as an instantiable abstract entity, not located in space or time
+
+- name: number 2
+  kind: entity
+  schema: entity_schema
+  definition: The natural number following 1 and preceding 2, representing a quantity of two
+  description: A specific number as an abstract individual, focusing on its mathematical identity and properties as an instantiable abstract entity
+
+- name: number_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - number
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract
+
+- name: number_2_instanceOf_number
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - number 2
+  range:
+    - number
+  is_correct: true

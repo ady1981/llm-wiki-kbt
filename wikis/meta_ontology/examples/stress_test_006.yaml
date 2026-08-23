@@ -1,0 +1,85 @@
+- name: person
+  kind: entity
+  schema: entity_schema
+  definition: A human being regarded as an individual with consciousness, agency, and social identity
+  description: A concrete entity kind — a living human organism as an instantiable concrete entity with psychological and social dimensions
+
+- name: meeting
+  kind: entity
+  schema: entity_schema
+  definition: A gathering of two or more people for a purpose, involving mutual awareness and interaction
+  description: An event entity kind — a social occurrence with temporal duration and spatial location, classified as an instantiable concrete entity
+
+- name: person A
+  kind: entity
+  schema: entity_schema
+  definition: A specific individual person participating in the meeting
+  description: A specific person as a concrete individual with unique identity and perspective
+
+- name: person B
+  kind: entity
+  schema: entity_schema
+  definition: A specific individual person participating in the meeting
+  description: A specific person as a concrete individual with unique identity and perspective
+
+- name: person_subclassOf_instantiable_concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - person
+  range:
+    - instantiable concrete
+  is_correct: true
+  superclass:
+    - instantiable concrete
+
+- name: meeting_subclassOf_instantiable_concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - meeting
+  range:
+    - instantiable concrete
+  is_correct: true
+  superclass:
+    - instantiable concrete
+
+- name: person_A_instanceOf_person
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - person A
+  range:
+    - person
+  is_correct: true
+
+- name: person_B_instanceOf_person
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - person B
+  range:
+    - person
+  is_correct: true
+
+- name: person_A_partOf_meeting
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - person A
+  range:
+    - meeting
+  is_correct: true
+  wholeClass:
+    - meeting
+
+- name: person_B_partOf_meeting
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - person B
+  range:
+    - meeting
+  is_correct: true
+  wholeClass:
+    - meeting

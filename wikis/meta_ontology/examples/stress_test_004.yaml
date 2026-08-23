@@ -1,0 +1,59 @@
+- name: mass
+  kind: entity
+  schema: entity_schema
+  definition: A quantitative measure of the amount of matter in a physical body, determining its resistance to acceleration and gravitational attraction
+  description: An attribute entity kind — a measurable quality that inheres in concrete physical entities, existing as an instantiable abstract entity that can be quantified
+
+- name: stone
+  kind: entity
+  schema: entity_schema
+  definition: A solid mineral material forming part of the surface of the earth and other similar bodies
+  description: A physical object kind — a naturally occurring solid aggregate of minerals or mineraloid matter, classified as an instantiable concrete entity
+
+- name: specific stone
+  kind: entity
+  schema: entity_schema
+  definition: A particular individual stone — a concrete physical individual with specific material composition and spatiotemporal location
+  description: A specific stone as a physical individual, focusing on its material constitution (matter) and persistence through time as the same individual
+
+- name: mass_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - mass
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract
+
+- name: stone_subclassOf_instantiable_concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - stone
+  range:
+    - instantiable concrete
+  is_correct: true
+  superclass:
+    - instantiable concrete
+
+- name: specific_stone_instanceOf_stone
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - specific stone
+  range:
+    - stone
+  is_correct: true
+
+- name: mass_of_specific_stone
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - mass
+  range:
+    - specific stone
+  is_correct: true
+  wholeClass:
+    - specific stone
