@@ -1,0 +1,84 @@
+- name: pythagorean theorem
+  kind: entity
+  schema: entity_schema
+  definition: A fundamental relation in Euclidean geometry stating that in a right triangle, the square of the hypotenuse equals the sum of squares of the other two sides
+  description: |
+    - An abstract entity kind — a mathematical theorem existing as an instantiable abstract entity
+    - Expresses a necessary truth about geometric relations
+    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Has essential attributes: mathematical truth, universal quantification over right triangles
+    - Has accidental attributes: historical attribution, proof methods, generalizations
+
+- name: right triangle
+  kind: entity
+  schema: entity_schema
+  definition: A triangle with one angle measuring 90 degrees
+  description: |
+    - An abstract entity kind — a geometric figure defined by its angular properties
+    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Has essential attributes: three sides, one 90-degree angle, Pythagorean relation holds
+    - Has accidental attributes: side lengths, orientation, scale
+
+- name: hypotenuse
+  kind: entity
+  schema: entity_schema
+  definition: The side opposite the right angle in a right triangle, the longest side
+  description: |
+    - An abstract entity kind — a geometric segment defined relationally within a right triangle
+    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Has essential attributes: opposite right angle, longest side, squared length equals sum of squares of legs
+    - Has accidental attributes: specific length, orientation
+
+- name: leg
+  kind: entity
+  schema: entity_schema
+  definition: Either of the two sides forming the right angle in a right triangle
+  description: |
+    - An abstract entity kind — a geometric segment defined relationally within a right triangle
+    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Has essential attributes: forms right angle with other leg, squared length contributes to hypotenuse squared
+    - Has accidental attributes: specific length, which leg (adjacent/opposite to angle)
+
+- name: pythagorean_theorem_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - pythagorean theorem
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract
+
+- name: right_triangle_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - right triangle
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract
+
+- name: hypotenuse_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - hypotenuse
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract
+
+- name: leg_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - leg
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract

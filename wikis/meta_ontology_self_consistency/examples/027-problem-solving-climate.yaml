@@ -1,0 +1,316 @@
+- name: subproblem_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - subproblem
+  range:
+    - entity
+  is_correct: true
+  superclass:
+    - entity
+
+- name: problem_solution_subclassOf_entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - problem solution
+  range:
+    - entity
+  is_correct: true
+  superclass:
+    - entity
+
+- name: methodological_approach_subclassOf_instantiable_abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - methodological approach
+  range:
+    - instantiable abstract
+  is_correct: true
+  superclass:
+    - instantiable abstract
+
+- name: climate_change_mitigation_problem
+  kind: entity
+  schema: entity_schema
+  definition: The problem of reducing global greenhouse gas emissions to limit warming to 1.5°C above pre-industrial levels
+  description: |
+    - A problem instance under the logical perspective of consideration
+    - A global-scale environmental problem
+    - Classified as an instance of problem
+
+- name: emissions_measurement_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of accurately measuring and attributing greenhouse gas emissions across sectors and nations
+  description: |
+    - A subproblem instance under the logical perspective of consideration
+    - Focuses on emissions measurement and attribution
+    - Classified as an instance of subproblem
+
+- name: energy_transition_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of transitioning global energy systems from fossil fuels to renewable sources
+  description: |
+    - A subproblem instance under the logical perspective of consideration
+    - Focuses on energy system transition
+    - Classified as an instance of subproblem
+
+- name: carbon_removal_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of developing and deploying carbon dioxide removal technologies at scale
+  description: |
+    - A subproblem instance under the logical perspective of consideration
+    - Focuses on carbon dioxide removal technologies
+    - Classified as an instance of subproblem
+
+- name: adaptation_resilience_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of building societal resilience to unavoidable climate impacts
+  description: |
+    - A subproblem instance under the logical perspective of consideration
+    - Focuses on climate adaptation and resilience
+    - Classified as an instance of subproblem
+
+- name: emissions_measurement_partOf_climate_change_mitigation
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - emissions_measurement_subproblem
+  range:
+    - climate_change_mitigation_problem
+  is_correct: true
+  wholeClass:
+    - climate_change_mitigation_problem
+
+- name: energy_transition_partOf_climate_change_mitigation
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - energy_transition_subproblem
+  range:
+    - climate_change_mitigation_problem
+  is_correct: true
+  wholeClass:
+    - climate_change_mitigation_problem
+
+- name: carbon_removal_partOf_climate_change_mitigation
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - carbon_removal_subproblem
+  range:
+    - climate_change_mitigation_problem
+  is_correct: true
+  wholeClass:
+    - climate_change_mitigation_problem
+
+- name: adaptation_resilience_partOf_climate_change_mitigation
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - adaptation_resilience_subproblem
+  range:
+    - climate_change_mitigation_problem
+  is_correct: true
+  wholeClass:
+    - climate_change_mitigation_problem
+
+- name: climate_change_mitigation_hasPart_emissions_measurement
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - climate_change_mitigation_problem
+  range:
+    - emissions_measurement_subproblem
+  is_correct: true
+
+- name: climate_change_mitigation_hasPart_energy_transition
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - climate_change_mitigation_problem
+  range:
+    - energy_transition_subproblem
+  is_correct: true
+
+- name: climate_change_mitigation_hasPart_carbon_removal
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - climate_change_mitigation_problem
+  range:
+    - carbon_removal_subproblem
+  is_correct: true
+
+- name: climate_change_mitigation_hasPart_adaptation_resilience
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - climate_change_mitigation_problem
+  range:
+    - adaptation_resilience_subproblem
+  is_correct: true
+
+- name: paris_agreement_solution
+  kind: entity
+  schema: entity_schema
+  definition: The Paris Agreement as a problem solution — an international treaty coordinating national emissions reductions to limit global warming
+  description: |
+    - A problem solution instance under the logical perspective of consideration
+    - An international policy solution
+    - Classified as an instance of problem solution
+
+- name: paris_agreement_solves_climate_change_mitigation
+  kind: relation
+  schema: problem_hasSolution_schema
+  domain:
+    - paris_agreement_solution
+  range:
+    - climate_change_mitigation_problem
+  is_correct: true
+
+- name: ipcc_report_solution
+  kind: entity
+  schema: entity_schema
+  definition: IPCC assessment reports as problem solutions — scientific consensus documents informing climate policy
+  description: |
+    - A problem solution instance under the logical perspective of consideration
+    - Scientific consensus documentation
+    - Classified as an instance of problem solution
+
+- name: ipcc_report_solves_climate_change_mitigation
+  kind: relation
+  schema: problem_hasSolution_schema
+  domain:
+    - ipcc_report_solution
+  range:
+    - climate_change_mitigation_problem
+  is_correct: true
+
+- name: renewable_energy_deployment_solution
+  kind: entity
+  schema: entity_schema
+  definition: Large-scale renewable energy deployment as a problem solution for the energy transition subproblem
+  description: |
+    - A problem solution instance under the logical perspective of consideration
+    - A technological solution for energy transition
+    - Classified as an instance of problem solution
+
+- name: renewable_energy_deployment_solves_energy_transition
+  kind: relation
+  schema: problem_hasSolution_schema
+  domain:
+    - renewable_energy_deployment_solution
+  range:
+    - energy_transition_subproblem
+  is_correct: true
+
+- name: carbon_capture_solution
+  kind: entity
+  schema: entity_schema
+  definition: Carbon capture and storage technologies as a problem solution for the carbon removal subproblem
+  description: |
+    - A problem solution instance under the logical perspective of consideration
+    - A technological solution for carbon removal
+    - Classified as an instance of problem solution
+
+- name: carbon_capture_solves_carbon_removal
+  kind: relation
+  schema: problem_hasSolution_schema
+  domain:
+    - carbon_capture_solution
+  range:
+    - carbon_removal_subproblem
+  is_correct: true
+
+- name: systems_thinking_decompositional_method
+  kind: entity
+  schema: entity_schema
+  definition: Systems thinking as a decompositional method — analyzing complex problems by mapping feedback loops, leverage points, and emergent behaviors
+  description: |
+    - A decompositional method instance under the logical perspective of consideration
+    - A systems analysis methodology
+    - Classified as an instance of decompositional method
+
+- name: systems_thinking_subclassOf_decompositional_method
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - systems_thinking_decompositional_method
+  range:
+    - decompositional method
+  is_correct: true
+  superclass:
+    - decompositional method
+
+- name: systems_thinking_appliesTo_climate_change_mitigation
+  kind: relation
+  schema: decompositional method appliesTo_schema
+  domain:
+    - systems_thinking_decompositional_method
+  range:
+    - climate_change_mitigation_problem
+  is_correct: true
+
+- name: root_cause_analysis_decompositional_method
+  kind: entity
+  schema: entity_schema
+  definition: Root cause analysis as a decompositional method — identifying fundamental causes rather than symptoms using techniques like 5 Whys or fishbone diagrams
+  description: |
+    - A decompositional method instance under the logical perspective of consideration
+    - A causal analysis methodology
+    - Classified as an instance of decompositional method
+
+- name: root_cause_analysis_subclassOf_decompositional_method
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - root_cause_analysis_decompositional_method
+  range:
+    - decompositional method
+  is_correct: true
+  superclass:
+    - decompositional method
+
+- name: root_cause_analysis_appliesTo_climate_change_mitigation
+  kind: relation
+  schema: decompositional method appliesTo_schema
+  domain:
+    - root_cause_analysis_decompositional_method
+  range:
+    - climate_change_mitigation_problem
+  is_correct: true
+
+- name: divide_and_conquer_decompositional_method
+  kind: entity
+  schema: entity_schema
+  definition: Divide and conquer as a decompositional method — recursively breaking a problem into independent subproblems until each is directly solvable
+  description: |
+    - A decompositional method instance under the logical perspective of consideration
+    - A recursive problem decomposition methodology
+    - Classified as an instance of decompositional method
+
+- name: divide_and_conquer_subclassOf_decompositional_method
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - divide_and_conquer_decompositional_method
+  range:
+    - decompositional method
+  is_correct: true
+  superclass:
+    - decompositional method
+
+- name: divide_and_conquer_appliesTo_climate_change_mitigation
+  kind: relation
+  schema: decompositional method appliesTo_schema
+  domain:
+    - divide_and_conquer_decompositional_method
+  range:
+    - climate_change_mitigation_problem
+  is_correct: true

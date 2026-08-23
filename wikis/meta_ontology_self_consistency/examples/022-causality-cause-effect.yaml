@@ -1,0 +1,278 @@
+- name: pendulum_length_cause
+  kind: entity
+  schema: entity_schema
+  definition: The length of the pendulum as the cause of its period in a simple pendulum experiment
+  description: |
+    - A cause instance under the logical perspective of consideration
+    - The independent variable in a pendulum experiment
+    - Classified as an instance of cause
+
+- name: pendulum_length_cause instanceOf cause
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pendulum_length_cause
+  range:
+    - cause
+  is_correct: true
+
+- name: pendulum_period_effect
+  kind: entity
+  schema: entity_schema
+  definition: The period of oscillation as the effect of pendulum length in a simple pendulum experiment
+  description: |
+    - An effect instance under the logical perspective of consideration
+    - The dependent variable in a pendulum experiment
+    - Classified as an instance of effect
+
+- name: pendulum_period_effect instanceOf effect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pendulum_period_effect
+  range:
+    - effect
+  is_correct: true
+
+- name: pendulum_length_causes_pendulum_period
+  kind: relation
+  schema: causes_schema
+  domain:
+    - pendulum_length_cause
+  range:
+    - pendulum_period_effect
+  is_correct: true
+
+- name: pendulum_experiment
+  kind: entity
+  schema: entity_schema
+  definition: An experiment measuring the period of a simple pendulum at different lengths to verify T = 2π√(L/g)
+  description: |
+    - An experiment instance under the logical perspective of consideration
+    - Contains causal structure (length causes period)
+    - Classified as an instance of experiment
+
+- name: pendulum_experiment instanceOf experiment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pendulum_experiment
+  range:
+    - experiment
+  is_correct: true
+
+- name: pendulum_experiment_hasPart_length_cause
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - pendulum_experiment
+  range:
+    - pendulum_length_cause
+  is_correct: true
+
+- name: pendulum_experiment_hasPart_period_effect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - pendulum_experiment
+  range:
+    - pendulum_period_effect
+  is_correct: true
+
+- name: gravitational_force_cause
+  kind: entity
+  schema: entity_schema
+  definition: The gravitational force between Earth and Moon as the cause of tidal effects
+  description: |
+    - A cause instance under the logical perspective of consideration
+    - The gravitational cause of tides
+    - Classified as an instance of cause
+
+- name: gravitational_force_cause instanceOf cause
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - gravitational_force_cause
+  range:
+    - cause
+  is_correct: true
+
+- name: tidal_effect
+  kind: entity
+  schema: entity_schema
+  definition: The rising and falling of sea levels as the effect of gravitational forces
+  description: |
+    - An effect instance under the logical perspective of consideration
+    - The tidal effect caused by gravity
+    - Classified as an instance of effect
+
+- name: tidal_effect instanceOf effect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - tidal_effect
+  range:
+    - effect
+  is_correct: true
+
+- name: gravity_causes_tides
+  kind: relation
+  schema: causes_schema
+  domain:
+    - gravitational_force_cause
+  range:
+    - tidal_effect
+  is_correct: true
+
+- name: smoking_cause
+  kind: entity
+  schema: entity_schema
+  definition: Smoking tobacco as a cause of lung cancer
+  description: |
+    - A cause instance under the logical perspective of consideration
+    - A causal risk factor for lung cancer
+    - Classified as an instance of cause
+
+- name: smoking_cause instanceOf cause
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - smoking_cause
+  range:
+    - cause
+  is_correct: true
+
+- name: lung_cancer_effect
+  kind: entity
+  schema: entity_schema
+  definition: Lung cancer as an effect of smoking
+  description: |
+    - An effect instance under the logical perspective of consideration
+    - A disease caused by smoking
+    - Classified as an instance of effect
+
+- name: lung_cancer_effect instanceOf effect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - lung_cancer_effect
+  range:
+    - effect
+  is_correct: true
+
+- name: smoking_causes_lung_cancer
+  kind: relation
+  schema: causes_schema
+  domain:
+    - smoking_cause
+  range:
+    - lung_cancer_effect
+  is_correct: true
+
+- name: temperature_cause
+  kind: entity
+  schema: entity_schema
+  definition: Increased temperature as the cause of thermal expansion in metals
+  description: |
+    - A cause instance under the logical perspective of consideration
+    - A physical cause of thermal expansion
+    - Classified as an instance of cause
+
+- name: temperature_cause instanceOf cause
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - temperature_cause
+  range:
+    - cause
+  is_correct: true
+
+- name: thermal_expansion_effect
+  kind: entity
+  schema: entity_schema
+  definition: Thermal expansion of metal as the effect of increased temperature
+  description: |
+    - An effect instance under the logical perspective of consideration
+    - A physical effect of temperature increase
+    - Classified as an instance of effect
+
+- name: thermal_expansion_effect instanceOf effect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - thermal_expansion_effect
+  range:
+    - effect
+  is_correct: true
+
+- name: temperature_causes_expansion
+  kind: relation
+  schema: causes_schema
+  domain:
+    - temperature_cause
+  range:
+    - thermal_expansion_effect
+  is_correct: true
+
+- name: vitamin_c_deficiency_cause
+  kind: entity
+  schema: entity_schema
+  definition: Vitamin C deficiency as the cause of scurvy
+  description: |
+    - A cause instance under the logical perspective of consideration
+    - A nutritional cause of disease
+    - Classified as an instance of cause
+
+- name: vitamin_c_deficiency_cause instanceOf cause
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - vitamin_c_deficiency_cause
+  range:
+    - cause
+  is_correct: true
+
+- name: scurvy_effect
+  kind: entity
+  schema: entity_schema
+  definition: Scurvy as the effect of vitamin C deficiency
+  description: |
+    - An effect instance under the logical perspective of consideration
+    - A disease caused by nutritional deficiency
+    - Classified as an instance of effect
+
+- name: scurvy_effect instanceOf effect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - scurvy_effect
+  range:
+    - effect
+  is_correct: true
+
+- name: vitamin_c_deficiency_causes_scurvy
+  kind: relation
+  schema: causes_schema
+  domain:
+    - vitamin_c_deficiency_cause
+  range:
+    - scurvy_effect
+  is_correct: true
+
+- name: pendulum_experiment_spatiallyLocatedIn_lab
+  kind: relation
+  schema: spatiallyLocatedIn_schema
+  domain:
+    - pendulum_experiment
+  range:
+    - concrete
+  is_correct: true
+
+- name: bird_migration_observational_study_spatiallyLocatedIn_field
+  kind: relation
+  schema: spatiallyLocatedIn_schema
+  domain:
+    - bird_migration_observational_study
+  range:
+    - concrete
+  is_correct: true

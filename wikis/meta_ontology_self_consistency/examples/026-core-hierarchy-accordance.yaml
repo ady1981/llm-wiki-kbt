@@ -1,0 +1,317 @@
+- name: socrates_mortal_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Socrates is mortal" derived from the Socratic syllogism
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - Derived by applying the deduction principle to premises
+    - Classified as an instance of conclusion
+
+- name: socrates_mortal instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates_mortal_conclusion
+  range:
+    - conclusion
+  is_correct: true
+
+- name: all_humans_mortal_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "All humans are mortal" as a general statement
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - A universal generalization derived through deductive reasoning
+    - Classified as an instance of conclusion
+
+- name: all_humans_mortal instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all_humans_mortal_conclusion
+  range:
+    - conclusion
+  is_correct: true
+
+- name: socrates_is_human_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Socrates is human" as a premise-conclusion in a larger argument
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - Functions as both a conclusion and a premise in extended reasoning
+    - Classified as an instance of conclusion
+
+- name: socrates_is_human instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates_is_human_conclusion
+  range:
+    - conclusion
+  is_correct: true
+
+- name: socrates_mortal accordanceWith all_humans_mortal
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - socrates_mortal_conclusion
+  range:
+    - all_humans_mortal_conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: all_humans_mortal accordanceWith socrates_mortal
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - all_humans_mortal_conclusion
+  range:
+    - socrates_mortal_conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: pythagorean_theorem_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: 'The conclusion of the Pythagorean theorem proof: "a² + b² = c² for right triangles"'
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - A deductive law established through geometric proof
+    - Classified as an instance of conclusion
+
+- name: euclidean_geometry_consistency_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion that Euclidean geometry is internally consistent
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - A meta-logical conclusion about a formal system
+    - Classified as an instance of conclusion
+
+- name: pythagorean_theorem instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pythagorean_theorem_conclusion
+  range:
+    - conclusion
+  is_correct: true
+
+- name: euclidean_geometry_consistency instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - euclidean_geometry_consistency_conclusion
+  range:
+    - conclusion
+  is_correct: true
+
+- name: pythagorean_theorem accordanceWith euclidean_consistency
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - pythagorean_theorem_conclusion
+  range:
+    - euclidean_geometry_consistency_conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: euclidean_consistency accordanceWith pythagorean
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - euclidean_geometry_consistency_conclusion
+  range:
+    - pythagorean_theorem_conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: kepler_first_law_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Planets orbit in ellipses with the Sun at one focus" as an induction law
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - An induction law established through inductive reasoning from observations
+    - Classified as an instance of conclusion and induction law
+
+- name: kepler_second_law_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "A line segment joining a planet and the Sun sweeps out equal areas in equal times" as an induction law
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - An induction law established through inductive reasoning from observations
+    - Classified as an instance of conclusion and induction law
+
+- name: kepler_first_law_instanceOf_conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - kepler_first_law_conclusion
+  range:
+    - conclusion
+  is_correct: true
+
+- name: kepler_second_law instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - kepler_second_law_conclusion
+  range:
+    - conclusion
+  is_correct: true
+
+- name: kepler_first accordanceWith kepler_second
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - kepler_first_law_conclusion
+  range:
+    - kepler_second_law_conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: kepler_second accordanceWith kepler_first
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - kepler_second_law_conclusion
+  range:
+    - kepler_first_law_conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: newton_gravitation_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Every mass attracts every other mass with force proportional to the product of their masses and inversely proportional to the square of the distance between them" as a deductive law
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - A deductive law established through deductive reasoning from principles
+    - Classified as an instance of conclusion and deductive law
+
+- name: newton_gravitation instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - newton_gravitation_conclusion
+  range:
+    - conclusion
+  is_correct: true
+
+- name: kepler_laws accordanceWith newton_gravitation
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - kepler_first_law_conclusion
+  range:
+    - newton_gravitation_conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: newton_gravitation accordanceWith kepler_laws
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - newton_gravitation_conclusion
+  range:
+    - kepler_first_law_conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: ohm_law_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "V = IR" as an induction law from experimental data
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - An induction law established through experimental induction
+    - Classified as an instance of conclusion and induction law
+
+- name: kirchhoff_laws_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusions of Kirchhoff's circuit laws (current law and voltage law) as deductive laws from charge/energy conservation
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - Deductive laws established from conservation principles
+    - Classified as an instance of conclusion and deductive law
+
+- name: ohm_law instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - ohm_law_conclusion
+  range:
+    - conclusion
+  is_correct: true
+
+- name: kirchhoff_laws instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - kirchhoff_laws_conclusion
+  range:
+    - conclusion
+  is_correct: true
+
+- name: ohm_law accordanceWith kirchhoff_laws
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - ohm_law_conclusion
+  range:
+    - kirchhoff_laws_conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: kirchhoff_laws accordanceWith ohm_law
+  kind: relation
+  schema: accordanceWith_schema
+  domain:
+    - kirchhoff_laws_conclusion
+  range:
+    - ohm_law_conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: deduction_principle_meta_entity
+  kind: entity
+  schema: entity_schema
+  definition: The deduction principle as a meta-entity — an instantiable abstract entity that governs valid deductive inference
+  description: |
+    - A meta-entity under the logical perspective of consideration
+    - An instantiable abstract entity representing the deduction principle
+    - Classified as an instance of inference principle (deduction principle)
+
+- name: induction_principle instanceOf inference_principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - induction_principle_meta_entity
+  range:
+    - inference principle
+  is_correct: true

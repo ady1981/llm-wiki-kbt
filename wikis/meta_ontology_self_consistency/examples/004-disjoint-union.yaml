@@ -1,0 +1,40 @@
+- name: mother
+  kind: entity
+  schema: entity_schema
+  definition: A female parent
+  description: |
+    - A concrete entity kind representing a biological and social role
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Has essential attributes: female, parent of offspring
+    - Has accidental attributes: age, number of children, marital status
+
+- name: father
+  kind: entity
+  schema: entity_schema
+  definition: A male parent
+  description: |
+    - A concrete entity kind representing a biological and social role
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Has essential attributes: male, parent of offspring
+    - Has accidental attributes: age, number of children, marital status
+
+- name: parent
+  kind: entity
+  schema: entity_schema
+  definition: A mother or a father
+  description: |
+    - A concrete entity kind representing the general category of parent
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Has essential attributes: parent of offspring
+    - Has accidental attributes: gender (mother/father), age, number of children
+
+- name: parent disjointUnionOf mother, father
+  kind: relation
+  schema: disjointUnionOf_schema
+  domain:
+    - parent
+  range:
+    - mother
+    - father
+  description: parent is the disjoint union of mother and father
+  is_correct: true

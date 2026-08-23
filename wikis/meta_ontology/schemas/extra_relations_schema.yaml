@@ -160,3 +160,99 @@
   range:
     - law
     - induction law
+
+- name: causes_schema
+  extends: relation_schema
+  description: |
+    - A relation schema for the causal relation — the fundamental necessitarian link between a cause and its effect
+    - Captures the counterfactual dependence: if the cause had not occurred, the effect would not have occurred
+    - Domain and range are broad (entity) since any entity type can stand in causal relations (events, processes, states, objects acting as causal agents)
+    - Direct causation is not transitive (causal chains are), symmetric, functional, or inverse-functional
+  domain:
+    - entity
+  range:
+    - entity
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: accordanceWith_schema
+  extends: relation_schema
+  description: |
+    Describes a relation of accordance (agreement, consistency, coherence) between
+    two conclusion instances. This symmetric relation indicates the instances
+    are logically compatible and can be simultaneously true without contradiction.
+  domain:
+    - conclusion
+  range:
+    - conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: implements_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a concrete event) implements the range entity (a research methodology type), under the logical perspective of consideration
+    - Connects concrete research instances to their abstract methodological types
+    - Domain: concrete events (experiment, observational study)
+    - Range: instantiable abstract research methodologies (experimental research, observational research)
+  domain:
+    - event
+  range:
+    - experimental research
+    - observational research
+  isSymmetric: false
+  isTransitive: false
+
+- name: hypothesisHasEvidence_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a hypothesis or its instances) is supported by / has as evidence the range entity (an evidence or particular observation class or instance), under the logical perspective of consideration
+    - A hypothesis is a candidate awaiting evidential support; unlike induction law, a hypothesis does not REQUIRE evidence to exist — this relation is optional
+    - Range uses class-name-as-range convention: subclasses satisfy the range
+  domain:
+    - hypothesis
+  range:
+    - evidence
+    - particular observation
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: hypothesisSupportsLaw_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a hypothesis or its instances) is supported by evidence such that it contributes to the establishment of the lawlike range entity (a law / induction law class or instance), under the logical perspective of consideration
+    - It makes explicit the hypothesis-to-law evidential pathway: a hypothesis, when confirmed through inductive reasoning from evidence, supports the establishment of a law (specifically an induction law)
+    - Direction: domain (hypothesis) is the testable candidate; range (law) is the lawlike regularity that the evidence supports
+    - Non-symmetric and non-transitive: the evidential support is a one-way relationship
+    - Range uses class-name-as-range convention
+  domain:
+    - hypothesis
+  range:
+    - law
+    - induction law
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: hasResult_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a research or its instances) has the range entity (a research result class or instance) as its outcome, under the logical perspective of consideration
+    - One research has exactly one result (functional); the result may have multiple values
+    - Domain: research
+    - Range: research result
+  domain:
+    - research
+  range:
+    - research result
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: true
+  isInverseFunctional: true
