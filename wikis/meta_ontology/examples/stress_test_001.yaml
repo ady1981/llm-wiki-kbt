@@ -1,0 +1,31 @@
+- name: stone
+  kind: entity
+  schema: entity_schema
+  definition: A solid mineral material forming part of the surface of the earth and other similar bodies
+  description: A physical object kind — a naturally occurring solid aggregate of minerals or mineraloid matter, classified as an instantiable concrete entity
+
+- name: specific stone
+  kind: entity
+  schema: entity_schema
+  definition: A particular individual stone — a concrete physical individual with specific material composition and spatiotemporal location
+  description: A specific stone as a physical individual, focusing on its material constitution (matter) and persistence through time as the same individual
+
+- name: stone_subclassOf_instantiable_concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - stone
+  range:
+    - instantiable concrete
+  is_correct: true
+  superclass:
+    - instantiable concrete
+
+- name: specific_stone_instanceOf_stone
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - specific stone
+  range:
+    - stone
+  is_correct: true
