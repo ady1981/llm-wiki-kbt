@@ -1,0 +1,142 @@
+- name: commercial_transaction_frame
+  kind: entity
+  schema: entity_schema
+  definition: The commercial transaction frame — a structured schema organizing the stereotyped situation of buying and selling, with slots for buyer, seller, goods, price, payment, transfer of ownership, and warranty
+- name: medical_diagnosis_frame
+  kind: entity
+  schema: entity_schema
+  definition: The medical diagnosis frame — a structured schema organizing the stereotyped situation of clinical diagnosis, with slots for patient, physician, symptoms, medical history, diagnostic tests, diagnosis, treatment plan, and prognosis
+- name: buyer_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The buyer aspect of the commercial transaction frame — the perspective profiling the buyer's role, interests, and actions (selecting goods, negotiating price, paying, receiving goods)
+- name: seller_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The seller aspect of the commercial transaction frame — the perspective profiling the seller's role, interests, and actions (offering goods, setting price, receiving payment, transferring ownership)
+- name: doctor_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The doctor aspect of the medical diagnosis frame — the perspective profiling the physician's role (eliciting history, examining, ordering tests, formulating diagnosis, prescribing treatment)
+- name: patient_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The patient aspect of the medical diagnosis frame — the perspective profiling the patient's role (reporting symptoms, providing history, undergoing examination, receiving diagnosis, following treatment)
+- name: commercial_transaction_frame_instanceOf_frame
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - commercial_transaction_frame
+  range:
+    - frame
+- name: medical_diagnosis_frame_instanceOf_frame
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - medical_diagnosis_frame
+  range:
+    - frame
+- name: buyer_aspect_instanceOf_aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - buyer_aspect
+  range:
+    - aspect
+- name: seller_aspect_instanceOf_aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - seller_aspect
+  range:
+    - aspect
+- name: doctor_aspect_instanceOf_aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - doctor_aspect
+  range:
+    - aspect
+- name: patient_aspect_instanceOf_aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - patient_aspect
+  range:
+    - aspect
+- name: commercial_transaction_frame_hasPart_buyer_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - commercial_transaction_frame
+  range:
+    - buyer_aspect
+- name: commercial_transaction_frame_hasPart_seller_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - commercial_transaction_frame
+  range:
+    - seller_aspect
+- name: medical_diagnosis_frame_hasPart_doctor_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - medical_diagnosis_frame
+  range:
+    - doctor_aspect
+- name: medical_diagnosis_frame_hasPart_patient_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - medical_diagnosis_frame
+  range:
+    - patient_aspect
+- name: buyer_aspect_partOf_commercial_transaction_frame
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - buyer_aspect
+  range:
+    - commercial_transaction_frame
+- name: seller_aspect_partOf_commercial_transaction_frame
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - seller_aspect
+  range:
+    - commercial_transaction_frame
+- name: doctor_aspect_partOf_medical_diagnosis_frame
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - doctor_aspect
+  range:
+    - medical_diagnosis_frame
+- name: patient_aspect_partOf_medical_diagnosis_frame
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - patient_aspect
+  range:
+    - medical_diagnosis_frame
+- name: commercial_transaction_frame_subclassOf_conceptual_framework
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - commercial_transaction_frame
+  range:
+    - conceptual framework
+  is_correct: true
+  superclass:
+    - conceptual framework
+- name: medical_diagnosis_frame_subclassOf_conceptual_framework
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - medical_diagnosis_frame
+  range:
+    - conceptual framework
+  is_correct: true
+  superclass:
+    - conceptual framework

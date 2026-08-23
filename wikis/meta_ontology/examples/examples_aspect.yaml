@@ -1,0 +1,286 @@
+- name: buyer_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The buyer aspect — the facet of the commercial transaction frame made salient by the commercial perspective, profiling the buyer's role, goals, and experience (seeking value, evaluating options, paying, receiving)
+- name: seller_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The seller aspect — the facet of the commercial transaction frame made salient by the commercial perspective, profiling the seller's role, goals, and experience (offering, pricing, persuading, transferring ownership)
+- name: doctor_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The doctor aspect — the facet of the medical diagnosis frame made salient by the medical perspective, profiling the physician's clinical role (assessing, reasoning, deciding, communicating)
+- name: patient_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The patient aspect — the facet of the medical diagnosis frame made salient by the medical perspective, profiling the patient's experiential role (feeling, reporting, trusting, adhering)
+- name: commercial_perspective
+  kind: entity
+  schema: entity_schema
+  definition: The commercial perspective of consideration — a perspective that frames situations in terms of exchange, value, ownership transfer, and market relations
+- name: medical_perspective
+  kind: entity
+  schema: entity_schema
+  definition: The medical perspective of consideration — a perspective that frames situations in terms of health, disease, diagnosis, treatment, and clinical reasoning
+- name: buyer_aspect_instanceOf_aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - buyer_aspect
+  range:
+    - aspect
+- name: seller_aspect_instanceOf_aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - seller_aspect
+  range:
+    - aspect
+- name: doctor_aspect_instanceOf_aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - doctor_aspect
+  range:
+    - aspect
+- name: patient_aspect_instanceOf_aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - patient_aspect
+  range:
+    - aspect
+- name: commercial_perspective_instanceOf_perspective_of_consideration
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - commercial_perspective
+  range:
+    - perspective of consideration
+- name: medical_perspective_instanceOf_perspective_of_consideration
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - medical_perspective
+  range:
+    - perspective of consideration
+- name: commercial_perspective_hasPart_buyer_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - commercial_perspective
+  range:
+    - buyer_aspect
+- name: commercial_perspective_hasPart_seller_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - commercial_perspective
+  range:
+    - seller_aspect
+- name: medical_perspective_hasPart_doctor_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - medical_perspective
+  range:
+    - doctor_aspect
+- name: medical_perspective_hasPart_patient_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - medical_perspective
+  range:
+    - patient_aspect
+- name: buyer_aspect_partOf_commercial_perspective
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - buyer_aspect
+  range:
+    - commercial_perspective
+- name: seller_aspect_partOf_commercial_perspective
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - seller_aspect
+  range:
+    - commercial_perspective
+- name: doctor_aspect_partOf_medical_perspective
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - doctor_aspect
+  range:
+    - medical_perspective
+- name: patient_aspect_partOf_medical_perspective
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - patient_aspect
+  range:
+    - medical_perspective
+- name: commercial_transaction_frame_hasPart_buyer_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - commercial_transaction_frame
+  range:
+    - buyer_aspect
+- name: commercial_transaction_frame_hasPart_seller_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - commercial_transaction_frame
+  range:
+    - seller_aspect
+- name: medical_diagnosis_frame_hasPart_doctor_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - medical_diagnosis_frame
+  range:
+    - doctor_aspect
+- name: medical_diagnosis_frame_hasPart_patient_aspect
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - medical_diagnosis_frame
+  range:
+    - patient_aspect
+- name: buyer_aspect_partOf_commercial_transaction_frame
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - buyer_aspect
+  range:
+    - commercial_transaction_frame
+- name: seller_aspect_partOf_commercial_transaction_frame
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - seller_aspect
+  range:
+    - commercial_transaction_frame
+- name: doctor_aspect_partOf_medical_diagnosis_frame
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - doctor_aspect
+  range:
+    - medical_diagnosis_frame
+- name: patient_aspect_partOf_medical_diagnosis_frame
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - patient_aspect
+  range:
+    - medical_diagnosis_frame
+- name: buyer_aspect_hasPart_price_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - buyer_aspect
+  range:
+    - price_feature
+- name: buyer_aspect_hasPart_goods_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - buyer_aspect
+  range:
+    - goods_feature
+- name: buyer_aspect_hasPart_payment_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - buyer_aspect
+  range:
+    - payment_feature
+- name: seller_aspect_hasPart_price_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - seller_aspect
+  range:
+    - price_feature
+- name: seller_aspect_hasPart_goods_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - seller_aspect
+  range:
+    - goods_feature
+- name: seller_aspect_hasPart_ownership_transfer_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - seller_aspect
+  range:
+    - ownership_transfer_feature
+- name: doctor_aspect_hasPart_symptom_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - symptom_feature
+- name: doctor_aspect_hasPart_diagnosis_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - diagnosis_feature
+- name: doctor_aspect_hasPart_treatment_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - treatment_feature
+- name: doctor_aspect_hasPart_prognosis_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - prognosis_feature
+- name: patient_aspect_hasPart_symptom_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - symptom_feature
+- name: patient_aspect_hasPart_diagnosis_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - diagnosis_feature
+- name: patient_aspect_hasPart_treatment_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - treatment_feature
+- name: patient_aspect_hasPart_prognosis_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - prognosis_feature
+- name: aspect_subclassOf_instantiable
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - aspect
+  range:
+    - instantiable
+  is_correct: true
+  superclass:
+    - instantiable

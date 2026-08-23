@@ -1,0 +1,284 @@
+- name: price_feature
+  kind: entity
+  schema: entity_schema
+  definition: The price feature — a specific attribute feature of the commercial transaction aspect representing the monetary value exchanged for goods or services
+- name: goods_feature
+  kind: entity
+  schema: entity_schema
+  definition: The goods feature — a specific attribute feature of the commercial transaction aspect representing the items or services being bought and sold
+- name: payment_feature
+  kind: entity
+  schema: entity_schema
+  definition: The payment feature — a specific attribute feature of the commercial transaction aspect representing the method and act of transferring monetary value
+- name: ownership_transfer_feature
+  kind: entity
+  schema: entity_schema
+  definition: The ownership transfer feature — a specific attribute feature of the commercial transaction aspect representing the legal transfer of property rights from seller to buyer
+- name: symptom_feature
+  kind: entity
+  schema: entity_schema
+  definition: The symptom feature — a specific attribute feature of the medical diagnosis aspect representing the patient's reported or observed indications of disease
+- name: diagnosis_feature
+  kind: entity
+  schema: entity_schema
+  definition: The diagnosis feature — a specific attribute feature of the medical diagnosis aspect representing the physician's identification of the disease or condition
+- name: treatment_feature
+  kind: entity
+  schema: entity_schema
+  definition: The treatment feature — a specific attribute feature of the medical diagnosis aspect representing the prescribed intervention to address the diagnosed condition
+- name: prognosis_feature
+  kind: entity
+  schema: entity_schema
+  definition: The prognosis feature — a specific attribute feature of the medical diagnosis aspect representing the predicted course and outcome of the diagnosed condition
+- name: price_feature_instanceOf_aspect_feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - price_feature
+  range:
+    - aspect feature
+- name: goods_feature_instanceOf_aspect_feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - goods_feature
+  range:
+    - aspect feature
+- name: payment_feature_instanceOf_aspect_feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - payment_feature
+  range:
+    - aspect feature
+- name: ownership_transfer_feature_instanceOf_aspect_feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - ownership_transfer_feature
+  range:
+    - aspect feature
+- name: symptom_feature_instanceOf_aspect_feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - symptom_feature
+  range:
+    - aspect feature
+- name: diagnosis_feature_instanceOf_aspect_feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - diagnosis_feature
+  range:
+    - aspect feature
+- name: treatment_feature_instanceOf_aspect_feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - treatment_feature
+  range:
+    - aspect feature
+- name: prognosis_feature_instanceOf_aspect_feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - prognosis_feature
+  range:
+    - aspect feature
+- name: buyer_aspect_hasPart_price_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - buyer_aspect
+  range:
+    - price_feature
+- name: buyer_aspect_hasPart_goods_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - buyer_aspect
+  range:
+    - goods_feature
+- name: buyer_aspect_hasPart_payment_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - buyer_aspect
+  range:
+    - payment_feature
+- name: seller_aspect_hasPart_price_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - seller_aspect
+  range:
+    - price_feature
+- name: seller_aspect_hasPart_goods_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - seller_aspect
+  range:
+    - goods_feature
+- name: seller_aspect_hasPart_ownership_transfer_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - seller_aspect
+  range:
+    - ownership_transfer_feature
+- name: doctor_aspect_hasPart_symptom_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - symptom_feature
+- name: doctor_aspect_hasPart_diagnosis_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - diagnosis_feature
+- name: doctor_aspect_hasPart_treatment_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - treatment_feature
+- name: doctor_aspect_hasPart_prognosis_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - prognosis_feature
+- name: patient_aspect_hasPart_symptom_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - symptom_feature
+- name: patient_aspect_hasPart_diagnosis_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - diagnosis_feature
+- name: patient_aspect_hasPart_treatment_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - treatment_feature
+- name: patient_aspect_hasPart_prognosis_feature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - prognosis_feature
+- name: price_feature_partOf_buyer_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - price_feature
+  range:
+    - buyer_aspect
+- name: goods_feature_partOf_buyer_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - goods_feature
+  range:
+    - buyer_aspect
+- name: payment_feature_partOf_buyer_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - payment_feature
+  range:
+    - buyer_aspect
+- name: price_feature_partOf_seller_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - price_feature
+  range:
+    - seller_aspect
+- name: goods_feature_partOf_seller_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - goods_feature
+  range:
+    - seller_aspect
+- name: ownership_transfer_feature_partOf_seller_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - ownership_transfer_feature
+  range:
+    - seller_aspect
+- name: symptom_feature_partOf_doctor_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - symptom_feature
+  range:
+    - doctor_aspect
+- name: diagnosis_feature_partOf_doctor_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - diagnosis_feature
+  range:
+    - doctor_aspect
+- name: treatment_feature_partOf_doctor_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - treatment_feature
+  range:
+    - doctor_aspect
+- name: prognosis_feature_partOf_doctor_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - prognosis_feature
+  range:
+    - doctor_aspect
+- name: symptom_feature_partOf_patient_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - symptom_feature
+  range:
+    - patient_aspect
+- name: diagnosis_feature_partOf_patient_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - diagnosis_feature
+  range:
+    - patient_aspect
+- name: treatment_feature_partOf_patient_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - treatment_feature
+  range:
+    - patient_aspect
+- name: prognosis_feature_partOf_patient_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - prognosis_feature
+  range:
+    - patient_aspect

@@ -1,0 +1,147 @@
+- name: trolley_problem
+  kind: entity
+  schema: entity_schema
+  definition: The trolley problem — a thought experiment in ethics where a runaway trolley threatens five people, and one can divert it to kill one person instead, raising questions about utilitarian vs deontological moral reasoning
+- name: protein_folding_problem
+  kind: entity
+  schema: entity_schema
+  definition: The protein folding problem — determining the three-dimensional structure of a protein from its amino acid sequence, a fundamental challenge in computational biology and structural biochemistry
+- name: trolley_problem_utilitarian_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of evaluating the trolley problem through utilitarian calculus — maximizing overall well-being by minimizing total harm
+- name: trolley_problem_deontological_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of evaluating the trolley problem through deontological constraints — whether actively causing harm violates moral duties regardless of consequences
+- name: protein_folding_energy_minimization_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of finding the global free energy minimum that corresponds to the native folded state of a protein
+- name: trolley_problem_solution_switch_pulling
+  kind: entity
+  schema: entity_schema
+  definition: The problem solution advocating pulling the switch to divert the trolley — a utilitarian resolution accepting one death to save five
+- name: protein_folding_solution_alphafold
+  kind: entity
+  schema: entity_schema
+  definition: AlphaFold as a problem solution — a deep learning system that predicts protein structures with atomic accuracy, effectively solving the protein folding problem
+- name: trolley_problem_instanceOf_problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - trolley_problem
+  range:
+    - problem
+- name: protein_folding_problem_instanceOf_problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - protein_folding_problem
+  range:
+    - problem
+- name: trolley_problem_utilitarian_subproblem_instanceOf_subproblem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - trolley_problem_utilitarian_subproblem
+  range:
+    - subproblem
+- name: trolley_problem_deontological_subproblem_instanceOf_subproblem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - trolley_problem_deontological_subproblem
+  range:
+    - subproblem
+- name: protein_folding_energy_minimization_subproblem_instanceOf_subproblem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - protein_folding_energy_minimization_subproblem
+  range:
+    - subproblem
+- name: trolley_problem_solution_switch_pulling_instanceOf_problem_solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - trolley_problem_solution_switch_pulling
+  range:
+    - problem solution
+- name: protein_folding_solution_alphafold_instanceOf_problem_solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - protein_folding_solution_alphafold
+  range:
+    - problem solution
+- name: trolley_problem_hasPart_utilitarian_subproblem
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - trolley_problem
+  range:
+    - trolley_problem_utilitarian_subproblem
+- name: trolley_problem_hasPart_deontological_subproblem
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - trolley_problem
+  range:
+    - trolley_problem_deontological_subproblem
+- name: protein_folding_problem_hasPart_energy_minimization_subproblem
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - protein_folding_problem
+  range:
+    - protein_folding_energy_minimization_subproblem
+- name: utilitarian_subproblem_partOf_trolley_problem
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - trolley_problem_utilitarian_subproblem
+  range:
+    - trolley_problem
+- name: deontological_subproblem_partOf_trolley_problem
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - trolley_problem_deontological_subproblem
+  range:
+    - trolley_problem
+- name: energy_minimization_subproblem_partOf_protein_folding_problem
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - protein_folding_energy_minimization_subproblem
+  range:
+    - protein_folding_problem
+- name: trolley_problem_solution_switch_pulling_solves_trolley_problem
+  kind: relation
+  schema: problem_hasSolution_schema
+  domain:
+    - trolley_problem_solution_switch_pulling
+  range:
+    - trolley_problem
+- name: protein_folding_solution_alphafold_solves_protein_folding_problem
+  kind: relation
+  schema: problem_hasSolution_schema
+  domain:
+    - protein_folding_solution_alphafold
+  range:
+    - protein_folding_problem
+- name: problem_solution_switch_pulling_solves_trolley_problem
+  kind: relation
+  schema: problem_solution_solves_problem
+  domain:
+    - trolley_problem_solution_switch_pulling
+  range:
+    - trolley_problem
+- name: protein_folding_solution_alphafold_solves_protein_folding_problem_inverse
+  kind: relation
+  schema: problem_solution_solves_problem
+  domain:
+    - protein_folding_solution_alphafold
+  range:
+    - protein_folding_problem
