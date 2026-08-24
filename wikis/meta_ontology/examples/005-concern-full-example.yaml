@@ -1,0 +1,14 @@
+# Conceptual example: full alignment between content and structure
+# Demonstrates both schemas together with guard satisfaction
+#
+# concern instance: "security concern"
+#   concernHasPropositionalContent -> premise instance: "system has vulnerability V"
+#   concernHasPropositionalContent -> premise instance: "vulnerability V is exploitable"
+#   concernHasPropositionalContent -> conclusion instance: "system is at risk"
+#   concernIsExpressedAs -> propositional argument instance: "security risk argument"
+#     hasPremise -> [premise instance: "system has vulnerability V",
+#                   premise instance: "vulnerability V is exploitable"]
+#     hasConclusion -> [conclusion instance: "system is at risk"]
+#
+# Guard check: The three propositions in concernHasPropositionalContent
+# exactly match the premises+conclusion of the argument.

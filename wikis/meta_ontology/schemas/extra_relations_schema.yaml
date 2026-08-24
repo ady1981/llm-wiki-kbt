@@ -310,3 +310,56 @@
     - quantified statement
   isFunctional: false
   isInverseFunctional: false
+
+- name: concernHasPropositionalContent_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a concern or its instances) has the range entity (a proposition or its subclasses) as its propositional content, under the logical perspective of consideration
+    - A concern is a propositional attitude — one is concerned that P; this relation makes the content explicit
+    - Domain: concern (and instances)
+    - Range: proposition (and subclasses: atomic proposition, quantified statement, premise, conclusion, general statement, law, hypothesis)
+    - Non-symmetric, non-transitive
+    - Range uses CLASS NAMES convention: any subclass of proposition satisfies the range
+    - AGGREGATION: union (multiple range values = any one valid, not cross-product)
+    - GUARD (content-argument alignment): If the concern also has a concernIsExpressedAs link to a propositional argument or quantified argument, the set of propositions linked via concernHasPropositionalContent SHOULD equal the union of premises (via hasPremise) and conclusions (via hasConclusion) of that argument. This is a soft constraint enforced at instance validation time.
+  domain:
+    - concern
+  range:
+    - proposition
+    - atomic proposition
+    - quantified statement
+    - premise
+    - conclusion
+    - general statement
+    - law
+    - induction law
+    - deductive law
+    - hypothesis
+  aggregationType: union
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: concernIsExpressedAs_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a concern or its instances) is expressed as the range entity (a propositional argument or quantified argument), under the logical perspective of consideration
+    - Some concerns have structured propositional content (e.g., a concern that P and Q implies R) — this relation captures that structure
+    - Domain: concern (and instances)
+    - Range: propositional argument | quantified argument (and subclasses)
+    - Non-symmetric, non-transitive
+    - Range uses CLASS NAMES convention
+    - FUNCTIONAL: Exactly one structured expression per concern (isFunctional: true)
+    - AGGREGATION: union (multiple range values = any one valid, not cross-product)
+    - GUARD (content-argument alignment): The premises (via hasPremise) and conclusions (via hasConclusion) of the linked argument SHOULD correspond exactly to the propositions linked via concernHasPropositionalContent from the same concern. This is a soft constraint enforced at instance validation time.
+  domain:
+    - concern
+  range:
+    - propositional argument
+    - quantified argument
+  aggregationType: union
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: true
+  isInverseFunctional: false

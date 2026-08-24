@@ -79,6 +79,17 @@
       ruleParameters: isInverseFunctional
     - ruleType: hasAttribute
       ruleParameters:
+        attribute: aggregationType
+        description: |
+          Aggregation semantics for multiple domain/range values.
+          crossProduct (default): all domain×range combinations hold simultaneously.
+          union: any single domain→range combination is valid independently.
+        JSON_Schema:
+          type: string
+          enum: [crossProduct, union]
+          default: crossProduct
+    - ruleType: hasAttribute
+      ruleParameters:
         attribute: reasoning
         description: Extra reasoning for correct answer
     - ruleType: hasAttribute
