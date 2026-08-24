@@ -104,18 +104,21 @@
         type: object
         additionalProperties: true
 
-- name: research_result_schema
+- name: value_schema
   extends: entity_schema
   description: |
-    - An entity schema for research result — an outcome produced by a research process, under the logical perspective of consideration
-    - A research result carries one or more values representing the findings/outputs of the research
-    - Every instance MUST carry at least one value in the values array
+    An entity schema for value — an atomic output produced by a research process,
+    under the logical perspective of consideration
+    A value represents a single finding, measurement, conclusion, datum, or other
+    discrete research output
   extraItemSchemaRules:
     - ruleType: hasAttribute
-      ruleParameters: values
-      description: The result values (findings, measurements, conclusions) produced by the research
+      ruleParameters: valueType
+      description: The type of value (finding, measurement, conclusion, data, etc.)
       JSONSchema:
-        type: array
-        items:
-          type: string
-        minItems: 1
+        type: string
+    - ruleType: hasAttribute
+      ruleParameters: content
+      description: The content or representation of the value
+      JSONSchema:
+        type: string

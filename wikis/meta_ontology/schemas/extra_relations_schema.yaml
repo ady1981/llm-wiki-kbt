@@ -244,15 +244,17 @@
 - name: hasResult_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a research or its instances) has the range entity (a research result class or instance) as its outcome, under the logical perspective of consideration
-    - One research has exactly one result (functional); the result may have multiple values
-    - Domain: research
-    - Range: research result
+    A relation where the domain entity (a research or its instances) has the
+    range entity (a value class or instance) as one of its atomic outputs,
+    under the logical perspective of consideration
+    One research may have multiple values (non-functional)
+    Domain: research
+    Range: value
   domain:
     - research
   range:
-    - research result
+    - value
   isTransitive: false
   isSymmetric: false
-  isFunctional: true
-  isInverseFunctional: true
+  isFunctional: false
+  isInverseFunctional: false
