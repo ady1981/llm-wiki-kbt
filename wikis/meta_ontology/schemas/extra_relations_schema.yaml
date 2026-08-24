@@ -258,3 +258,55 @@
   isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
+
+- name: hasPremise_schema
+  extends: structuralPartOf_schema
+  description: |
+    - This relation describes the structural parts of a propositional argument — the premises that serve as inputs to propositional logic inference
+    - Extends structuralPartOf_schema because premises are essential constituents: a propositional argument cannot function as an argument without them
+    - Domain: propositional argument
+    - Range: premise (and subclasses like particular observation)
+    - Non-functional: an argument can have multiple premises
+    - Non-inverse-functional: a premise can belong to multiple arguments
+  domain:
+    - propositional argument
+  range:
+    - premise
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: hasConclusion_schema
+  extends: structuralPartOf_schema
+  description: |
+    - This relation describes the structural parts of a propositional argument — the conclusions derived from premises via propositional logic inference
+    - Extends structuralPartOf_schema because conclusions are essential constituents: a propositional argument cannot function as an argument without them
+    - Domain: propositional argument
+    - Range: conclusion (and subclasses like general statement, law, etc.)
+    - Non-functional: an argument can have multiple conclusions (though typically one)
+    - Non-inverse-functional: a conclusion can belong to multiple arguments
+  domain:
+    - propositional argument
+  range:
+    - conclusion
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: hasQuantifiedStatement_schema
+  extends: structuralPartOf_schema
+  description: >
+    Describes a structural part relationship where the domain entity
+    (a quantified argument) contains the range entity (a quantified statement)
+    as one of its premises or conclusions — the quantified statement is an
+    essential constituent that gives the argument its quantificational character.
+    Extends structuralPartOf because a quantified argument cannot function as
+    a quantified argument without quantified statements.
+    Domain: quantified argument
+    Range: quantified statement
+    Non-functional: an argument can have multiple quantified statements
+    Non-inverse-functional: a quantified statement can belong to multiple arguments
+  domain:
+    - quantified argument
+  range:
+    - quantified statement
+  isFunctional: false
+  isInverseFunctional: false
