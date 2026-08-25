@@ -122,3 +122,20 @@
       description: The content or representation of the value
       JSONSchema:
         type: string
+
+- name: proposition_schema
+  extends: entity_schema
+  description: |
+    An entity schema for proposition — a declarative statement that can be evaluated as true or false, under the logical perspective of consideration
+    Every proposition MUST carry the isPropositionalAtomic essential attribute indicating it is treated as an atomic unit in propositional logic
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialAttributes
+      description: The essential attributes of the proposition under the logical perspective of consideration
+      JSONSchema:
+        type: array
+        items:
+          type: string
+        minItems: 1
+        contains:
+          const: isPropositionalAtomic
