@@ -362,3 +362,19 @@
   isTransitive: false
   isFunctional: true
   isInverseFunctional: false
+
+- name: isFormulaOf_schema
+  extends: relation_schema
+  description: |
+    This relation describes a relationship where the domain entity (formula instances)
+    is the formal symbolic expression of the range entity (a proposition,
+    or other abstract entity).
+    A formula expresses the statement in a precise formal notation.
+  domain:
+    - formula
+  range:
+    - abstract
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
