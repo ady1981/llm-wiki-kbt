@@ -1,18 +1,18 @@
-- name: spatiallyLocatedIn_schema
-  extends: relation_schema
-  description: This relation describes a relationship where the domain entity is physically or spatially located within the boundaries of the range entity. Domain and range must be concrete entities.
-  domain: [concrete]
-  range: [concrete]
-
 - name: compositionallyPartOf_schema
   extends: partOf_schema
   description: This relation describes a compositional ( mereological ) relationship where the domain entity is a part of the range entity as one of its constituent elements
 
+- name: spatiallyLocatedIn_schema
+  extends: partOf_schema
+  description: This relation describes a relationship where the domain entity is physically or spatially located within the boundaries of the range entity. Domain and range must be concrete entities.
+  domain: [concrete]
+  range: [concrete]
+
 - name: conceptuallyContainedIn_schema
-  extends: relation_schema
+  extends: partOf_schema
   description: This relation describes a relationship where the domain entity is conceptually, logically, or metaphorically contained within the range entity (e.g., abstract concepts, mathematical objects, ideas). The range provides the conceptual framework or context.
-  domain: [abstract, concrete]
-  range: [abstract, concrete]
+  domain: [abstract]
+  range: [abstract]
 
 - name: structuralPartOf_schema
   extends: compositionallyPartOf_schema
@@ -40,13 +40,13 @@
 
 - name: dependsOn_schema
   extends: relation_schema
-  description: Describes that the "domain" entity existentially depends on "range" entity in this Perspective (the "domain" exists in this Perspective only when the "range" exists)
+  description: Describes that the "domain" entity existentially depends on "range" entity in this perspective (the "domain" exists in this perspective only when the "range" exists)
   isSymmetric: false
   isTransitive: true
 
 - name: samePurposeAs_schema
   extends: relation_schema
-  description: Describes that the "domain" entity has the same purpose as "range" entity in this Perspective
+  description: Describes that the "domain" entity has the same purpose as "range" entity in this perspective
   isSymmetric: true
   isTransitive: true
 
@@ -69,13 +69,16 @@
         attribute: is_correct
         description: Is the `domain` a superclass of the `range` (and the `range` is subclass of the `domain`)?
 
-- name: hasSpatiallyLocatedIn_schema
+- name: hasPart_schema
   extends: relation_schema
+
+- name: hasSpatiallyLocatedIn_schema
+  extends: hasPart_schema
   description: The backward-directional relation to spatiallyLocatedIn_schema
   isSymmetric: false
 
 - name: hasCompositionallyPartOf_schema
-  extends: relation_schema
+  extends: hasPart_schema
   description: The backward-directional relation to compositionallyPartOf_schema
   isSymmetric: false
   extraItemSchemaRules:
@@ -93,12 +96,9 @@
         description: Is the `domain` compositionally part of the `range`?
 
 - name: hasConceptuallyContainedIn_schema
-  extends: relation_schema
+  extends: hasPart_schema
   description: The backward-directional relation to conceptuallyContainedIn_schema
   isSymmetric: false
-
-- name: hasPart_schema
-  extends: hasCompositionallyPartOf_schema
 
 - name: hasEvidence_schema
   extends: relation_schema
@@ -113,6 +113,7 @@
   range:
     - evidence
     - particular observation
+  aggregationType: union
 
 - name: appliesInferencePrinciple_schema
   extends: relation_schema
@@ -124,9 +125,7 @@
   domain:
     - law
   range:
-    - inference principle
-    - induction principle
-    - deduction principle
+    - principle
 
 - name: isPropositionalFormulationOf_schema
   extends: relation_schema
@@ -144,6 +143,7 @@
   range:
     - evidence
     - particular observation
+  aggregationType: union
 
 - name: establishedAsLaw_schema
   extends: relation_schema
@@ -159,7 +159,6 @@
     - general statement
   range:
     - law
-    - induction law
 
 - name: causes_schema
   extends: relation_schema
@@ -202,8 +201,7 @@
   domain:
     - event
   range:
-    - experimental research
-    - observational research
+    - research
   isSymmetric: false
   isTransitive: false
 
@@ -222,6 +220,7 @@
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
+  aggregationType: union
 
 - name: hypothesisSupportsLaw_schema
   extends: relation_schema
@@ -235,7 +234,6 @@
     - hypothesis
   range:
     - law
-    - induction law
   isSymmetric: false
   isTransitive: false
   isFunctional: false
@@ -326,13 +324,7 @@
     - concern
   range:
     - proposition
-    - quantified statement
-    - premise
-    - conclusion
-    - general statement
     - law
-    - induction law
-    - deductive law
     - hypothesis
   aggregationType: union
   isSymmetric: false
