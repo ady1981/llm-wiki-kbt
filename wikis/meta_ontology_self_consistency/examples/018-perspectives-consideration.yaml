@@ -1,217 +1,27 @@
-- name: temporal_dimension_partOf_perspective_of_consideration
-  kind: relation
-  schema: partOf_schema
-  domain:
-    - temporal dimension of consideration
-  range:
-    - perspective of consideration
-  is_correct: true
-  wholeClass:
-    - perspective of consideration
-
-- name: perspective_of_consideration_hasPart_scope
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - perspective of consideration
-  range:
-    - scope of consideration
-  is_correct: true
-
-- name: perspective_of_consideration_hasPart_purpose
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - perspective of consideration
-  range:
-    - purpose of consideration
-  is_correct: true
-
-- name: perspective_of_consideration_hasPart_temporal
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - perspective of consideration
-  range:
-    - temporal dimension of consideration
-  is_correct: true
-
-- name: perspective_of_consideration_hasPart_relational
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - perspective of consideration
-  range:
-    - relational context
-  is_correct: true
-
-- name: perspective_of_consideration_hasPart_frame
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - perspective of consideration
-  range:
-    - frame of reference
-  is_correct: true
-
-- name: perspective_of_consideration_hasPart_evaluation
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - perspective of consideration
-  range:
-    - evaluation criteria
-  is_correct: true
-
-- name: perspective_of_consideration_hasPart_methodological
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - perspective of consideration
-  range:
-    - methodological approach
-  is_correct: true
-
-- name: logical_perspective_instanceOf_perspective_of_consideration
-  kind: relation
-  schema: instanceOf_schema
-  domain:
-    - logical perspective of consideration
-  range:
-    - perspective of consideration
-  is_correct: true
-
-- name: scientific_perspective_instanceOf_perspective_of_consideration
-  kind: relation
-  schema: instanceOf_schema
-  domain:
-    - scientific perspective of consideration
-  range:
-    - perspective of consideration
-  is_correct: true
-
-- name: common_sense_perspective_of_consideration
+- name: chemical perspective of consideration
   kind: entity
   schema: entity_schema
-  definition: The perspective of consideration that treats everyday objects and events as they appear in ordinary experience, relying on common sense categories and practical reasoning
+  definition: The comprehensive framework or lens through which chemical reasoning, empirical analysis, or evaluation of substances and their transformations is conducted
   description: |
-    - A perspective of consideration instance under the logical perspective of consideration
-    - Frames situations in terms of everyday experience and common sense
-    - Classified as an instance of perspective of consideration
+    - A chemical perspective of consideration provides the structural foundation for valid chemical inquiry by explicitly acknowledging the empirical and methodological framework from which chemical analysis occurs
+    - Different chemical perspectives may yield different valid conclusions about the same substances or phenomena, depending on the selected chemical discipline, scope, and methodological rules
+    - The integration of all components creates a robust framework for rigorous chemical analysis that respects empirical constraints and methodological standards of inquiry
+    - Classified as an instance of scientific perspective of consideration
 
-- name: common_sense_perspective_of_consideration instanceOf perspective of consideration
+- name: chemical perspective instanceOf scientific perspective of consideration
   kind: relation
   schema: instanceOf_schema
   domain:
-    - common_sense_perspective_of_consideration
+    - chemical perspective of consideration
+  range:
+    - scientific perspective of consideration
+  is_correct: true
+
+- name: chemical perspective instanceOf perspective of consideration
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chemical perspective of consideration
   range:
     - perspective of consideration
-  is_correct: true
-
-- name: logical_perspective_hasPart_scope
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - logical perspective of consideration
-  range:
-    - scope of consideration
-  is_correct: true
-
-- name: logical_perspective_hasPart_purpose
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - logical perspective of consideration
-  range:
-    - purpose of consideration
-  is_correct: true
-
-- name: logical_perspective_hasPart_evaluation
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - logical perspective of consideration
-  range:
-    - evaluation criteria
-  is_correct: true
-
-- name: logical_perspective_hasPart_methodological
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - logical perspective of consideration
-  range:
-    - methodological approach
-  is_correct: true
-
-- name: scientific_perspective_hasPart_scope
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - scientific perspective of consideration
-  range:
-    - scope of consideration
-  is_correct: true
-
-- name: scientific_perspective_hasPart_purpose
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - scientific perspective of consideration
-  range:
-    - purpose of consideration
-  is_correct: true
-
-- name: scientific_perspective_hasPart_methodological
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - scientific perspective of consideration
-  range:
-    - methodological approach
-  is_correct: true
-
-- name: scientific_perspective_hasPart_evaluation
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - scientific perspective of consideration
-  range:
-    - evaluation criteria
-  is_correct: true
-
-- name: common_sense_perspective_hasPart_scope
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - common_sense_perspective_of_consideration
-  range:
-    - scope of consideration
-  is_correct: true
-
-- name: common_sense_perspective_hasPart_purpose
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - common_sense_perspective_of_consideration
-  range:
-    - purpose of consideration
-  is_correct: true
-
-- name: common_sense_perspective_hasPart_viewpoint
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - common_sense_perspective_of_consideration
-  range:
-    - viewpoint
-  is_correct: true
-
-- name: common_sense_perspective_hasPart_evaluation
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - common_sense_perspective_of_consideration
-  range:
-    - evaluation criteria
   is_correct: true

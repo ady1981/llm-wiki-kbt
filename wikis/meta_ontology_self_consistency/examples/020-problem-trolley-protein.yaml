@@ -52,42 +52,6 @@
     - subproblem
   is_correct: true
 
-- name: trolley_problem_deontological_subproblem
-  kind: entity
-  schema: entity_schema
-  definition: The subproblem of evaluating the trolley problem through deontological constraints — whether actively causing harm violates moral duties regardless of consequences
-  description: |
-    - A subproblem instance under the logical perspective of consideration
-    - Focuses on deontological evaluation
-    - Classified as an instance of subproblem
-
-- name: trolley_problem_deontological_subproblem instanceOf subproblem
-  kind: relation
-  schema: instanceOf_schema
-  domain:
-    - trolley_problem_deontological_subproblem
-  range:
-    - subproblem
-  is_correct: true
-
-- name: protein_folding_energy_minimization_subproblem
-  kind: entity
-  schema: entity_schema
-  definition: The subproblem of finding the global free energy minimum that corresponds to the native folded state of a protein
-  description: |
-    - A subproblem instance under the logical perspective of consideration
-    - Focuses on energy minimization in protein folding
-    - Classified as an instance of subproblem
-
-- name: protein_folding_energy_minimization_subproblem instanceOf subproblem
-  kind: relation
-  schema: instanceOf_schema
-  domain:
-    - protein_folding_energy_minimization_subproblem
-  range:
-    - subproblem
-  is_correct: true
-
 - name: trolley_problem_solution_switch_pulling
   kind: entity
   schema: entity_schema
@@ -124,34 +88,7 @@
     - problem solution
   is_correct: true
 
-- name: trolley_problem_hasPart_utilitarian_subproblem
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - trolley_problem
-  range:
-    - trolley_problem_utilitarian_subproblem
-  is_correct: true
-
-- name: trolley_problem_hasPart_deontological_subproblem
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - trolley_problem
-  range:
-    - trolley_problem_deontological_subproblem
-  is_correct: true
-
-- name: protein_folding_problem_hasPart_energy_minimization_subproblem
-  kind: relation
-  schema: hasPart_schema
-  domain:
-    - protein_folding_problem
-  range:
-    - protein_folding_energy_minimization_subproblem
-  is_correct: true
-
-- name: utilitarian_subproblem_partOf_trolley_problem
+- name: utilitarian_subproblem partOf trolley_problem
   kind: relation
   schema: partOf_schema
   domain:
@@ -162,7 +99,7 @@
   wholeClass:
     - trolley_problem
 
-- name: deontological_subproblem_partOf_trolley_problem
+- name: deontological_subproblem partOf trolley_problem
   kind: relation
   schema: partOf_schema
   domain:
@@ -173,7 +110,7 @@
   wholeClass:
     - trolley_problem
 
-- name: energy_minimization_subproblem_partOf_protein_folding_problem
+- name: energy_minimization_subproblem partOf protein_folding_problem
   kind: relation
   schema: partOf_schema
   domain:
@@ -184,7 +121,7 @@
   wholeClass:
     - protein_folding_problem
 
-- name: trolley_problem_solution_switch_pulling_solves_trolley_problem
+- name: trolley_problem_solution_switch_pulling solves trolley_problem
   kind: relation
   schema: problem_hasSolution_schema
   domain:
@@ -193,7 +130,7 @@
     - trolley_problem
   is_correct: true
 
-- name: protein_folding_solution_alphafold_solves_protein_folding_problem
+- name: protein_folding_solution_alphafold solves protein_folding_problem
   kind: relation
   schema: problem_hasSolution_schema
   domain:
@@ -202,7 +139,7 @@
     - protein_folding_problem
   is_correct: true
 
-- name: problem_solution_solves_problem_switch_pulling
+- name: problem_solution solves problem_switch_pulling
   kind: relation
   schema: problem_solution_solves_problem
   domain:
@@ -211,7 +148,7 @@
     - trolley_problem
   is_correct: true
 
-- name: protein_folding_solution_alphafold_solves_protein_folding_problem_inverse
+- name: protein_folding_solution_alphafold solves protein_folding_problem_inverse
   kind: relation
   schema: problem_solution_solves_problem
   domain:
