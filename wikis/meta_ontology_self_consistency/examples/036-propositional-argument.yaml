@@ -1,0 +1,134 @@
+- name: modus ponens argument
+  kind: entity
+  schema: entity_schema
+  definition: A propositional argument applying the modus ponens inference rule — from the conditional "if it rains then the ground is wet" and the premise "it rains", derive the conclusion "the ground is wet"
+  description: |
+    - A propositional argument instance under the logical perspective of consideration
+    - An abstract reasoning structure composed of premises, an inference principle, and a conclusion
+    - Propositions are treated as atomic units (each carries the isPropositionalAtomic essential attribute)
+    - Validity depends solely on logical form — if premises are true, the conclusion must be true
+    - Classified as an instance of propositional argument
+
+- name: modus ponens argument instanceOf propositional argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - modus ponens argument
+  range:
+    - propositional argument
+  is_correct: true
+
+- name: it rains
+  kind: entity
+  schema: proposition_schema
+  definition: The premise "it rains" of the modus ponens propositional argument
+  description: |
+    - A premise instance under the logical perspective of consideration
+    - An atomic propositional premise of the modus ponens argument
+    - Classified as an instance of premise
+  essentialAttributes:
+    - isPropositionalAtomic
+
+- name: it rains instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - it rains
+  range:
+    - premise
+  is_correct: true
+
+- name: if it rains then the ground is wet
+  kind: entity
+  schema: proposition_schema
+  definition: The conditional premise "if it rains then the ground is wet" of the modus ponens propositional argument
+  description: |
+    - A premise instance under the logical perspective of consideration
+    - An atomic propositional premise of the modus ponens argument
+    - Classified as an instance of premise
+  essentialAttributes:
+    - isPropositionalAtomic
+
+- name: if it rains then the ground is wet instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - if it rains then the ground is wet
+  range:
+    - premise
+  is_correct: true
+
+- name: the ground is wet
+  kind: entity
+  schema: proposition_schema
+  definition: The conclusion "the ground is wet" derived from the premises via the modus ponens inference rule
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - Derived from the premises by applying the modus ponens inference rule
+    - Classified as an instance of conclusion
+  essentialAttributes:
+    - isPropositionalAtomic
+
+- name: the ground is wet instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the ground is wet
+  range:
+    - conclusion
+  is_correct: true
+
+- name: modus ponens argument hasPremise it rains
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - modus ponens argument
+  range:
+    - it rains
+  is_correct: true
+
+- name: modus ponens argument hasPremise if it rains then the ground is wet
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - modus ponens argument
+  range:
+    - if it rains then the ground is wet
+  is_correct: true
+
+- name: modus ponens argument hasConclusion the ground is wet
+  kind: relation
+  schema: hasConclusion_schema
+  domain:
+    - modus ponens argument
+  range:
+    - the ground is wet
+  is_correct: true
+
+- name: modus ponens inference principle
+  kind: entity
+  schema: entity_schema
+  definition: The modus ponens inference principle — from a conditional and its antecedent, infer the consequent — applied by the modus ponens argument
+  description: |
+    - An inference principle instance under the logical perspective of consideration
+    - Specifically the modus ponens deduction principle
+    - Justifies the passage from premises to conclusion by entailment
+    - Classified as an instance of deduction principle
+
+- name: modus ponens inference principle instanceOf deduction principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - modus ponens inference principle
+  range:
+    - deduction principle
+  is_correct: true
+
+- name: modus ponens argument appliesInferencePrinciple modus ponens inference principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+    - modus ponens argument
+  range:
+    - modus ponens inference principle
+  is_correct: true

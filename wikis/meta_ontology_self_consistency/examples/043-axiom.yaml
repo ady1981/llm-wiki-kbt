@@ -1,0 +1,40 @@
+- name: euclid parallel postulate
+  kind: entity
+  schema: proposition_schema
+  definition: The axiom that through any point not on a given line there passes exactly one line parallel to the given line — a proposition taken to be true without proof, serving as a starting point for Euclidean deductive reasoning
+  description: |
+    - An axiom instance under the logical perspective of consideration
+    - A proposition accepted as true without demonstration, foundational for deductive inference
+    - Plays the structural role of a premise in deductive reasoning
+    - Not testable or falsifiable — a bedrock assumption, not a candidate awaiting evidential support
+    - Instantiable — a specific axiom instance
+    - Classified as an instance of axiom
+  essentialAttributes:
+    - isPropositionalAtomic
+
+- name: euclid parallel postulate instanceOf axiom
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - euclid parallel postulate
+  range:
+    - axiom
+  is_correct: true
+
+- name: axiom disjointWith conclusion
+  kind: relation
+  schema: disjointWith_schema
+  domain:
+    - axiom
+  range:
+    - conclusion
+  is_correct: true
+
+- name: axiom disjointWith hypothesis
+  kind: relation
+  schema: disjointWith_schema
+  domain:
+    - axiom
+  range:
+    - hypothesis
+  is_correct: true

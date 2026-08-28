@@ -1,0 +1,41 @@
+- name: all humans are mortal
+  kind: entity
+  schema: entity_schema
+  definition: all humans are mortal
+
+- name: all humans are mortal instanceOf quantified statement
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all humans are mortal
+  range:
+    - quantified statement
+  is_correct: true
+
+- name: socrates is a human
+  kind: entity
+  schema: entity_schema
+  definition: socrates is a human
+
+- name: socrates is a human instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates is a human
+  range:
+    - premise
+  is_correct: true
+
+- name: socrates is mortal
+  kind: entity
+  schema: entity_schema
+  definition: socrates is mortal
+
+- name: socrates is mortal instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates is mortal
+  range:
+    - conclusion
+  is_correct: true
