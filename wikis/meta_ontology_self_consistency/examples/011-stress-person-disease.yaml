@@ -39,7 +39,7 @@
     - Has essential attributes inherited from disease: pathological condition, signs and symptoms
     - Has accidental attributes: specific person affected, specific onset time, specific progression
 
-- name: person_subclassOf_instantiable_concrete
+- name: person subclassOf instantiable concrete
   kind: relation
   schema: subclassOf_schema
   domain:
@@ -50,7 +50,7 @@
   superclass:
     - instantiable concrete
 
-- name: disease_subclassOf_instantiable_abstract
+- name: disease subclassOf instantiable abstract
   kind: relation
   schema: subclassOf_schema
   domain:
@@ -61,7 +61,7 @@
   superclass:
     - instantiable abstract
 
-- name: specific_person_instanceOf_person
+- name: specific person instanceOf person
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -70,7 +70,7 @@
     - person
   is_correct: true
 
-- name: disease_instance_instanceOf_disease
+- name: disease instance instanceOf disease
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -79,7 +79,7 @@
     - disease
   is_correct: true
 
-- name: disease_instance_inheres_in_person
+- name: disease instance partOf specific person
   kind: relation
   schema: partOf_schema
   domain:
