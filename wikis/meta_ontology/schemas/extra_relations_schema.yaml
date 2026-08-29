@@ -72,12 +72,7 @@
 - name: hasPart_schema
   extends: relation_schema
 
-- name: hasSpatiallyLocatedIn_schema
-  extends: hasPart_schema
-  description: The backward-directional relation to spatiallyLocatedIn_schema
-  isSymmetric: false
-
-- name: hasCompositionallyPartOf_schema
+- name: hasCompositionalPart_schema
   extends: hasPart_schema
   description: The backward-directional relation to compositionallyPartOf_schema
   isSymmetric: false
@@ -95,10 +90,19 @@
         attribute: is_correct
         description: Is the `domain` compositionally part of the `range`?
 
-- name: hasConceptuallyContainedIn_schema
+- name: hasSpatialPart_schema
+  extends: hasPart_schema
+  description: The backward-directional relation to spatiallyLocatedIn_schema
+  isSymmetric: false
+
+- name: hasConceptualPart_schema
   extends: hasPart_schema
   description: The backward-directional relation to conceptuallyContainedIn_schema
   isSymmetric: false
+
+- name: hasStructuralPart
+  extends: hasCompositionalPart_schema
+  description: The backward-directional relation to structuralPartOf
 
 - name: hasEvidence_schema
   extends: relation_schema

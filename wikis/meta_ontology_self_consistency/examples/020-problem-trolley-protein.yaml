@@ -121,6 +121,33 @@
   wholeClass:
     - protein_folding_problem
 
+- name: trolley_problem hasPart trolley_problem_utilitarian_subproblem
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - trolley_problem
+  range:
+    - trolley_problem_utilitarian_subproblem
+  is_correct: true
+
+- name: trolley_problem hasPart trolley_problem_deontological_subproblem
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - trolley_problem
+  range:
+    - trolley_problem_deontological_subproblem
+  is_correct: true
+
+- name: protein_folding_problem hasPart protein_folding_energy_minimization_subproblem
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - protein_folding_problem
+  range:
+    - protein_folding_energy_minimization_subproblem
+  is_correct: true
+
 - name: trolley_problem_solution_switch_pulling solves trolley_problem
   kind: relation
   schema: problem_hasSolution_schema

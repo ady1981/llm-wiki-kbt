@@ -61,6 +61,39 @@
     - particular observation
   is_correct: true
 
+- name: cause partOf pendulum_experiment
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - cause
+  range:
+    - pendulum_experiment
+  is_correct: true
+  wholeClass:
+    - pendulum_experiment
+
+- name: effect partOf pendulum_experiment
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - effect
+  range:
+    - pendulum_experiment
+  is_correct: true
+  wholeClass:
+    - pendulum_experiment
+
+- name: particular observation partOf pendulum_experiment
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - particular observation
+  range:
+    - pendulum_experiment
+  is_correct: true
+  wholeClass:
+    - pendulum_experiment
+
 - name: pendulum_research_result
   kind: entity
   schema: research_result_schema
@@ -127,6 +160,17 @@
   range:
     - particular observation
   is_correct: true
+
+- name: particular observation partOf bird_migration_observational_study
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - particular observation
+  range:
+    - bird_migration_observational_study
+  is_correct: true
+  wholeClass:
+    - bird_migration_observational_study
 
 - name: bird_migration_research_result
   kind: entity

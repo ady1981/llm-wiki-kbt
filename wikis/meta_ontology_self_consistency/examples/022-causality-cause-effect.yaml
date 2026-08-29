@@ -79,6 +79,28 @@
     - pendulum_period_effect
   is_correct: true
 
+- name: pendulum_length_cause partOf pendulum_experiment
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - pendulum_length_cause
+  range:
+    - pendulum_experiment
+  is_correct: true
+  wholeClass:
+    - pendulum_experiment
+
+- name: pendulum_period_effect partOf pendulum_experiment
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - pendulum_period_effect
+  range:
+    - pendulum_experiment
+  is_correct: true
+  wholeClass:
+    - pendulum_experiment
+
 - name: gravitational_force_cause
   kind: entity
   schema: entity_schema
@@ -275,4 +297,22 @@
     - bird_migration_observational_study
   range:
     - concrete
+  is_correct: true
+
+- name: concrete hasSpatialPart pendulum_experiment
+  kind: relation
+  schema: hasSpatialPart_schema
+  domain:
+    - concrete
+  range:
+    - pendulum_experiment
+  is_correct: true
+
+- name: concrete hasSpatialPart bird_migration_observational_study
+  kind: relation
+  schema: hasSpatialPart_schema
+  domain:
+    - concrete
+  range:
+    - bird_migration_observational_study
   is_correct: true
