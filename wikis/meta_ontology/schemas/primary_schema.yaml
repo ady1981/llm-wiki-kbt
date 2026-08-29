@@ -122,6 +122,8 @@
 - name: subclassOf_schema
   extends: relation_schema
   description: Describes that the `domain` entity is a subclass of the `range` entity
+  domainGuard: class
+  rangeGuard: class
   isTransitive: true
   isSymmetric: false
   extraItemSchemaRules:
@@ -159,6 +161,8 @@
 - name: instanceOf_schema
   extends: relation_schema
   description: Describes that the `domain` entity is an instance of the instantiable `range` entity.
+  domainGuard: instance
+  rangeGuard: class
   isTransitive: false
   isSymmetric: false
   extraItemSchemaRules:

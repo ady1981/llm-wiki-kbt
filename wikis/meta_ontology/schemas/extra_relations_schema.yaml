@@ -21,20 +21,28 @@
 - name: disjointWith_schema
   extends: relation_schema
   description: The disjointWith relation defines that two classes are disjoint, meaning they have no overlapping instances
+  domainGuard: class
+  rangeGuard: class
   isSymmetric: true
   isTransitive: false
 
 - name: unionOf_schema
   extends: relation_schema
   description: Specifies that the class is equivalent to the union of several other classes
+  domainGuard: class
+  rangeGuard: class
 
 - name: disjointUnionOf_schema
   extends: unionOf_schema
   description: Specifies that the class is equivalent to the union of several other classes and these constituent classes are pairwise disjoint
+  domainGuard: class
+  rangeGuard: class
 
 - name: byInstancesEquivalentTo_schema
   extends: relation_schema
   description: Describes that instances set of the "domain" is equivalent to instances set of "range"
+  domainGuard: class
+  rangeGuard: class
   isSymmetric: true
   isTransitive: true
 
@@ -53,6 +61,8 @@
 - name: superclassOf_schema
   extends: relation_schema
   description: The backward-directional relation to subclassOf_schema
+  domainGuard: class
+  rangeGuard: class
   isTransitive: true
   isSymmetric: false
   extraItemSchemaRules:
@@ -190,6 +200,8 @@
     - conclusion
   range:
     - conclusion
+  domainGuard: instance
+  rangeGuard: instance
   isSymmetric: true
   isTransitive: false
   isFunctional: false
@@ -370,6 +382,7 @@
     - formula
   range:
     - abstract
+  domainGuard: instance
   isTransitive: false
   isSymmetric: false
   isFunctional: false
@@ -384,6 +397,7 @@
     - concern
   range:
     - problem
+  domainGuard: instance
   isSymmetric: false
   isTransitive: false
   isFunctional: false
@@ -397,6 +411,7 @@
     - concern
   range:
     - problem
+  domainGuard: instance
   isSymmetric: false
   isTransitive: false
   isFunctional: false
