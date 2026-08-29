@@ -70,6 +70,26 @@
           items:
             type: string
     - ruleType: hasAttribute
+      ruleParameters:
+        attribute: domainGuard
+        description: |
+          Guards the abstraction level of the `domain` entities in relation items.
+          `class`: only class-level entities; `instance`: only instance-level entities; `both` (default): either is allowed.
+        JSON_Schema:
+          type: string
+          enum: [class, instance, both]
+          default: both
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: rangeGuard
+        description: |
+          Guards the abstraction level of the `range` entities in relation items.
+          `class`: only class-level entities; `instance`: only instance-level entities; `both` (default): either is allowed.
+        JSON_Schema:
+          type: string
+          enum: [class, instance, both]
+          default: both
+    - ruleType: hasAttribute
       ruleParameters: isTransitive
     - ruleType: hasAttribute
       ruleParameters: isSymmetric
