@@ -1,0 +1,37 @@
+- name: pen
+  kind: entity
+  schema: entity_schema
+  definition: A handheld instrument for writing or drawing that applies ink to a surface
+  description: |
+    - A concrete entity kind representing a writing instrument
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Has essential attributes: ink reservoir, writing tip, handheld grip
+    - Has accidental attributes: color, material, cap type
+
+- name: pencil
+  kind: entity
+  schema: entity_schema
+  definition: A handheld instrument for writing or drawing that applies graphite to a surface
+  description: |
+    - A concrete entity kind representing a writing instrument
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Has essential attributes: graphite core, wooden casing, writing point
+    - Has accidental attributes: hardness grade, color, length
+
+- name: pen samePurposeAs pencil
+  kind: relation
+  schema: samePurposeAs_schema
+  domain:
+    - pen
+  range:
+    - pencil
+  is_correct: true
+
+- name: pencil samePurposeAs pen
+  kind: relation
+  schema: samePurposeAs_schema
+  domain:
+    - pencil
+  range:
+    - pen
+  is_correct: true

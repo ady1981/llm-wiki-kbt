@@ -1,0 +1,37 @@
+- name: equilateral triangle
+  kind: entity
+  schema: entity_schema
+  definition: A triangle whose three sides are all equal in length
+  description: |
+    - An abstract entity kind representing a class of geometric figures
+    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Has essential attributes: three equal sides, three equal angles of 60 degrees
+    - Instances set is equivalent to that of an equiangular triangle
+
+- name: equiangular triangle
+  kind: entity
+  schema: entity_schema
+  definition: A triangle whose three angles are all equal in measure
+  description: |
+    - An abstract entity kind representing a class of geometric figures
+    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Has essential attributes: three equal angles of 60 degrees, three equal sides
+    - Instances set is equivalent to that of an equilateral triangle
+
+- name: equilateral triangle byInstancesEquivalentTo equiangular triangle
+  kind: relation
+  schema: byInstancesEquivalentTo_schema
+  domain:
+    - equilateral triangle
+  range:
+    - equiangular triangle
+  is_correct: true
+
+- name: equiangular triangle byInstancesEquivalentTo equilateral triangle
+  kind: relation
+  schema: byInstancesEquivalentTo_schema
+  domain:
+    - equiangular triangle
+  range:
+    - equilateral triangle
+  is_correct: true

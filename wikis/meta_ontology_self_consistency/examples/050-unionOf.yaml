@@ -1,0 +1,40 @@
+- name: animal
+  kind: entity
+  schema: entity_schema
+  definition: A living organism of the kingdom Animalia, equivalently the union of all its subkingdoms
+  description: |
+    - An instantiable concrete entity representing the class of all animals
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Equivalent to the union of the classes vertebrate and invertebrate
+    - Has essential attributes: multicellular, heterotrophic, motile at some life stage
+
+- name: vertebrate
+  kind: entity
+  schema: entity_schema
+  definition: An animal that possesses a backbone or vertebral column
+  description: |
+    - An instantiable concrete entity representing the class of animals with backbones
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - A subclass of animal and a member of its union decomposition
+    - Has essential attributes: vertebral column, cranium
+
+- name: invertebrate
+  kind: entity
+  schema: entity_schema
+  definition: An animal that lacks a backbone or vertebral column
+  description: |
+    - An instantiable concrete entity representing the class of animals without backbones
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - A subclass of animal and a member of its union decomposition
+    - Has essential attributes: lack of vertebral column
+
+- name: animal unionOf vertebrate, invertebrate
+  kind: relation
+  schema: unionOf_schema
+  domain:
+    - animal
+  range:
+    - vertebrate
+    - invertebrate
+  description: animal is equivalent to the union of vertebrate and invertebrate
+  is_correct: true

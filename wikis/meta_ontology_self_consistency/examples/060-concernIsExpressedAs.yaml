@@ -1,0 +1,46 @@
+- name: public safety concern
+  kind: entity
+  schema: entity_schema
+  definition: A concern that increased road speed limits raise accident rates, motivating an inquiry into whether speed regulation should be tightened
+  description: |
+    - A concern instance under the logical perspective of consideration
+    - An abstract entity representing something that matters and demands attention
+    - Has structured propositional content expressed as a propositional argument
+    - Classified as an instance of concern
+
+- name: public safety concern instanceOf concern
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - public safety concern
+  range:
+    - concern
+  is_correct: true
+
+- name: road safety argument
+  kind: entity
+  schema: entity_schema
+  definition: A propositional argument expressing the concern that higher speed limits raise accident rates — from the premises "higher speed limits reduce reaction time" and "reduced reaction time increases accidents", derive the conclusion "higher speed limits increase accidents"
+  description: |
+    - A propositional argument instance under the logical perspective of consideration
+    - The structured expression of the public safety concern
+    - Composed of premises, an inference principle, and a conclusion
+    - Classified as an instance of propositional argument
+
+- name: road safety argument instanceOf propositional argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - road safety argument
+  range:
+    - propositional argument
+  is_correct: true
+
+- name: public safety concern concernIsExpressedAs road safety argument
+  kind: relation
+  schema: concernIsExpressedAs_schema
+  domain:
+    - public safety concern
+  range:
+    - road safety argument
+  is_correct: true
