@@ -374,3 +374,30 @@
   isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
+
+- name: escalates_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a concern) escalates into the range entity (a problem)
+    - It captures the escalation semantics: if the concern's propositional content holds (the concern is true), the concern escalates into a problem
+  domain:
+    - concern
+  range:
+    - problem
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: notEscalates_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a concern) does not escalate into the range entity (a problem)
+  domain:
+    - concern
+  range:
+    - problem
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
