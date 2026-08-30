@@ -1,0 +1,13 @@
+name: second order instantiation axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that second-order instantiation is not allowed — instances are only allowed for a class, so an instance cannot itself have instances — a proposition taken to be true without proof as a foundational design statement of the meta ontology
+description: |
+  - A proposition accepted as true without demonstration, serving as a starting point for deductive reasoning
+  - Asserts that an instance cannot be instantiated: an entity participating in an instanceOf relation as the domain is an instance and therefore cannot itself be the range (the class) of another instanceOf relation
+  - Only a class-level entity can have instances, so the instanceOf relation always connects an instance (domain) to a class (range)
+  - Consistent with the `instanceOf_schema` declaring `domainGuard: instance` and `rangeGuard: class`, so the instantiation is restricted to the first order
+  - This is a design implementation statement: it governs how the meta ontology is implemented and queried by a reasoning engine rather than asserting new relation items
+essentialAttributes:
+  - isPropositionalAtomic
