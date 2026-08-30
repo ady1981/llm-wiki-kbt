@@ -6,7 +6,7 @@
 | attribute | A neutral characteristic or feature that an entity may possess, considered independently of the essential-vs-accidental distinction and independently of any aspect of a perspective of consideration. | Q758243 | attribute | property (philosophy, ontology) |
 | essential attribute | A necessary, constitutive attribute that an entity must possess to maintain its fundamental identity or nature | Q190995 | essence | property or set of properties that make an entity or substance what it fundamentally is |
 | accidental attribute | A non-essential, contingent attribute that an entity may possess or lack without affecting its fundamental identity or nature | Q424630 | accident | in metaphysics, a property that the entity or substance has contingently, without which it can still retain its identity |
-| aspected entity attribute | An attribute of an entity as it appears or functions within a specific aspect of a perspective of consideration | — | — | — |
+| aspectual attribute | An attribute of an entity as it appears or functions within a specific aspect of a perspective of consideration | — | — | — |
 | abstract | A non-physical entity that exists independently of space and time, such as a mathematical object, concept, or proposition | Q7048977 | abstract entity | entity that does not have a physical existence, including abstract objects and properties |
 | concrete | A physical or spatially-temporally situated entity that exists in reality | Q4406616 | concrete object | a particular or specific instance of an entity. To describe tangible or physical things |
 | instantiable | An entity capable of having instances through the instanceOf relation, serving as a type or class for specific instances | — | — | — |
@@ -30,7 +30,7 @@
 | purpose of consideration | The goal or motivation that determines the direction and focus of reasoning activities within a perspective of consideration. | — | — | — |
 | methodological approach | The systematic framework of methods, techniques, and procedures used to analyze, interpret, and reason about a subject within a specific perspective. | — | — | — |
 | aspect | A distinct feature, character, or element of something that can be considered or examined separately. Aspects represent the ways in which a thing manifests or reveals itself when viewed from a particular angle within a perspective of consideration. | — | — | — |
-| aspect feature | A specific feature or characteristic that belongs to or is part of an aspect | — | — | — |
+| facet | A specific facet or characteristic that belongs to or is part of an aspect | — | — | — |
 | proposition | A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false. | Q108163 | proposition | idea that is true or false and may be expressed in a declarative sentence |
 | propositional argument | An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic. | — | — | — |
 | isPropositionalAtomic | The essential attribute indicating a proposition is treated as an atomic (indecomposable) unit in propositional logic | — | — | — |
