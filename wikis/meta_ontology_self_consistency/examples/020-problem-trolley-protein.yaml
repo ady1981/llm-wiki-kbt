@@ -14,7 +14,6 @@
     - trolley_problem
   range:
     - problem
-  is_correct: true
 
 - name: protein_folding_problem
   kind: entity
@@ -32,7 +31,6 @@
     - protein_folding_problem
   range:
     - problem
-  is_correct: true
 
 - name: trolley_problem_utilitarian_subproblem
   kind: entity
@@ -50,7 +48,6 @@
     - trolley_problem_utilitarian_subproblem
   range:
     - subproblem
-  is_correct: true
 
 - name: trolley_problem_solution_switch_pulling
   kind: entity
@@ -68,7 +65,6 @@
     - trolley_problem_solution_switch_pulling
   range:
     - problem solution
-  is_correct: true
 
 - name: protein_folding_solution_alphafold
   kind: entity
@@ -86,7 +82,6 @@
     - protein_folding_solution_alphafold
   range:
     - problem solution
-  is_correct: true
 
 - name: utilitarian_subproblem partOf trolley_problem
   kind: relation
@@ -95,7 +90,6 @@
     - trolley_problem_utilitarian_subproblem
   range:
     - trolley_problem
-  is_correct: true
   wholeClass:
     - trolley_problem
 
@@ -106,7 +100,6 @@
     - trolley_problem_deontological_subproblem
   range:
     - trolley_problem
-  is_correct: true
   wholeClass:
     - trolley_problem
 
@@ -117,7 +110,6 @@
     - protein_folding_energy_minimization_subproblem
   range:
     - protein_folding_problem
-  is_correct: true
   wholeClass:
     - protein_folding_problem
 
@@ -128,7 +120,6 @@
     - trolley_problem
   range:
     - trolley_problem_utilitarian_subproblem
-  is_correct: true
 
 - name: trolley_problem hasPart trolley_problem_deontological_subproblem
   kind: relation
@@ -137,7 +128,6 @@
     - trolley_problem
   range:
     - trolley_problem_deontological_subproblem
-  is_correct: true
 
 - name: protein_folding_problem hasPart protein_folding_energy_minimization_subproblem
   kind: relation
@@ -146,7 +136,6 @@
     - protein_folding_problem
   range:
     - protein_folding_energy_minimization_subproblem
-  is_correct: true
 
 - name: trolley_problem_solution_switch_pulling solves trolley_problem
   kind: relation
@@ -155,7 +144,6 @@
     - trolley_problem_solution_switch_pulling
   range:
     - trolley_problem
-  is_correct: true
 
 - name: protein_folding_solution_alphafold solves protein_folding_problem
   kind: relation
@@ -164,7 +152,6 @@
     - protein_folding_solution_alphafold
   range:
     - protein_folding_problem
-  is_correct: true
 
 - name: problem_solution solves problem_switch_pulling
   kind: relation
@@ -173,7 +160,6 @@
     - trolley_problem_solution_switch_pulling
   range:
     - trolley_problem
-  is_correct: true
 
 - name: protein_folding_solution_alphafold solves protein_folding_problem_inverse
   kind: relation
@@ -182,4 +168,3 @@
     - protein_folding_solution_alphafold
   range:
     - protein_folding_problem
-  is_correct: true

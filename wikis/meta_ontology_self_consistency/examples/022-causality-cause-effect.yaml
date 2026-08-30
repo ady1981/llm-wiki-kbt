@@ -14,7 +14,6 @@
     - pendulum_length_cause
   range:
     - cause
-  is_correct: true
 
 - name: pendulum_period_effect
   kind: entity
@@ -32,7 +31,6 @@
     - pendulum_period_effect
   range:
     - effect
-  is_correct: true
 
 - name: pendulum_length_cause causes pendulum_period_effect
   kind: relation
@@ -41,7 +39,6 @@
     - pendulum_length_cause
   range:
     - pendulum_period_effect
-  is_correct: true
 
 - name: pendulum_experiment
   kind: entity
@@ -59,7 +56,6 @@
     - pendulum_experiment
   range:
     - experiment
-  is_correct: true
 
 - name: pendulum_experiment hasPart pendulum_length_cause
   kind: relation
@@ -68,7 +64,6 @@
     - pendulum_experiment
   range:
     - pendulum_length_cause
-  is_correct: true
 
 - name: pendulum_experiment hasPart pendulum_period_effect
   kind: relation
@@ -77,7 +72,6 @@
     - pendulum_experiment
   range:
     - pendulum_period_effect
-  is_correct: true
 
 - name: pendulum_length_cause partOf pendulum_experiment
   kind: relation
@@ -86,7 +80,6 @@
     - pendulum_length_cause
   range:
     - pendulum_experiment
-  is_correct: true
   wholeClass:
     - pendulum_experiment
 
@@ -97,7 +90,6 @@
     - pendulum_period_effect
   range:
     - pendulum_experiment
-  is_correct: true
   wholeClass:
     - pendulum_experiment
 
@@ -117,7 +109,6 @@
     - gravitational_force_cause
   range:
     - cause
-  is_correct: true
 
 - name: tidal_effect
   kind: entity
@@ -135,7 +126,6 @@
     - tidal_effect
   range:
     - effect
-  is_correct: true
 
 - name: gravity causes tides
   kind: relation
@@ -144,7 +134,6 @@
     - gravitational_force_cause
   range:
     - tidal_effect
-  is_correct: true
 
 - name: smoking_cause
   kind: entity
@@ -162,7 +151,6 @@
     - smoking_cause
   range:
     - cause
-  is_correct: true
 
 - name: lung_cancer_effect
   kind: entity
@@ -180,7 +168,6 @@
     - lung_cancer_effect
   range:
     - effect
-  is_correct: true
 
 - name: smoking_cause causes lung_cancer_effect
   kind: relation
@@ -189,7 +176,6 @@
     - smoking_cause
   range:
     - lung_cancer_effect
-  is_correct: true
 
 - name: temperature_cause
   kind: entity
@@ -207,7 +193,6 @@
     - temperature_cause
   range:
     - cause
-  is_correct: true
 
 - name: thermal_expansion_effect
   kind: entity
@@ -225,7 +210,6 @@
     - thermal_expansion_effect
   range:
     - effect
-  is_correct: true
 
 - name: temperature causes expansion
   kind: relation
@@ -234,7 +218,6 @@
     - temperature_cause
   range:
     - thermal_expansion_effect
-  is_correct: true
 
 - name: vitamin_c_deficiency_cause
   kind: entity
@@ -252,7 +235,6 @@
     - vitamin_c_deficiency_cause
   range:
     - cause
-  is_correct: true
 
 - name: scurvy_effect
   kind: entity
@@ -270,7 +252,6 @@
     - scurvy_effect
   range:
     - effect
-  is_correct: true
 
 - name: vitamin_c_deficiency_cause causes scurvy_effect
   kind: relation
@@ -279,7 +260,6 @@
     - vitamin_c_deficiency_cause
   range:
     - scurvy_effect
-  is_correct: true
 
 - name: pendulum_experiment spatiallyLocatedIn concrete
   kind: relation
@@ -288,7 +268,6 @@
     - pendulum_experiment
   range:
     - concrete
-  is_correct: true
 
 - name: bird_migration_observational_study spatiallyLocatedIn concrete
   kind: relation
@@ -297,7 +276,6 @@
     - bird_migration_observational_study
   range:
     - concrete
-  is_correct: true
 
 - name: concrete hasSpatialPart pendulum_experiment
   kind: relation
@@ -306,7 +284,6 @@
     - concrete
   range:
     - pendulum_experiment
-  is_correct: true
 
 - name: concrete hasSpatialPart bird_migration_observational_study
   kind: relation
@@ -315,4 +292,3 @@
     - concrete
   range:
     - bird_migration_observational_study
-  is_correct: true
