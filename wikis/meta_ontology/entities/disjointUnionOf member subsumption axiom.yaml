@@ -1,0 +1,13 @@
+name: disjointUnionOf member subsumption axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a reasoning engine can derive that each disjoint-union class member is a subclass of the disjoint-union class, even when no explicit subclassOf relation item is specified — a proposition taken to be true without proof as a foundational design statement of the meta ontology
+description: |
+  - A proposition accepted as true without demonstration, serving as a starting point for deductive reasoning
+  - Asserts that given `C disjointUnionOf M1, M2, ...`, the reasoning engine derives `M1 subclassOf C`, `M2 subclassOf C`, ... for each member class, even when no explicit subclassOf relation item connects the members to the class
+  - Consistent with the `disjointUnionOf_schema` (and `unionOf_schema`) declaring that the domain class is equivalent to the union of the range classes
+  - This is a design implementation statement: it governs how the meta ontology is implemented and queried by a reasoning engine rather than asserting new relation items
+  - Resolves the implied subsumption of the disjoint-union member classes by making the member subsumption mechanically derived rather than manually materialized
+essentialAttributes:
+  - isPropositionalAtomic

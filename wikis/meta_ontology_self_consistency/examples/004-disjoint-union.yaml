@@ -28,3 +28,23 @@
     - mother
     - father
   description: parent is the disjoint union of mother and father
+
+- name: mother subclassOf parent
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - mother
+  range:
+    - parent
+  superclass:
+    - parent
+
+- name: father subclassOf parent
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - father
+  range:
+    - parent
+  superclass:
+    - parent
