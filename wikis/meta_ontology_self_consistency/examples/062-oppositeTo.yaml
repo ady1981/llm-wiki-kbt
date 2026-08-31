@@ -1,0 +1,21 @@
+- name: directionOppositeTo_schema
+  extends: oppositeTo_schema
+  description: A relation for oppositely directed entities
+
+- name: north
+  kind: entity
+  schema: entity_schema
+  definition: The cardinal direction pointing toward the Earth's geographic North Pole
+
+- name: south
+  kind: entity
+  schema: entity_schema
+  definition: The cardinal direction pointing toward the Earth's geographic South Pole
+
+- name: north directionOppositeTo south
+  kind: relation
+  schema: directionOppositeTo_schema
+  domain:
+    - north
+  range:
+    - south
