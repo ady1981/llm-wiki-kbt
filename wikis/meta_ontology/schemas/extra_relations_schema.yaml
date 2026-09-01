@@ -126,10 +126,8 @@
 - name: appliesInferencePrinciple_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a law or its specializations induction law / deductive law, or their instances) applies the range entity (an inference principle or its specializations induction principle / deduction principle, as classes or instances) to its evidences or premises, under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity (a law or its specializations induction law / deductive law, or their instances) applies the range entity (an inference principle or its specializations induction principle / deduction principle, as classes or instances) to its evidences or premises
     - It enforces the principle guard (guard 3): every induction law instance must name the inference principle applied to its evidences via exactly one appliesInferencePrinciple link, where the named range is a subclass of inference principle (an induction-type principle); symmetrically, every deductive law instance names a subclass of inference principle (a deduction-type principle) applied to its premises
-    - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its applied principle, so an instance may name induction principle or deduction principle directly rather than a named individual principle
-    - NOTE: this class-name-as-range convention is a deliberate new pattern chosen at planning time; it generalizes the existing range semantics by treating any subclass-of-range as a valid range value
   domain:
     - law
   range:
@@ -413,7 +411,7 @@
 
 - name: oppositeTo_schema
   extends: relation_schema
-  description: This relation describes that the domain entity is opposite to the range entity in specified direction. The direction should be specified in a sub-relation schema
+  description: This relation describes that the domain entity is opposite to the range entity in a specified scale. The scale should be specified in a sub-relation schema
   domain:
     - entity
   range:
