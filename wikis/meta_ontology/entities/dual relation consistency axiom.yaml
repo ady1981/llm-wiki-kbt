@@ -2,9 +2,8 @@ name: dual relation consistency axiom
 schema: proposition_schema
 kind: entity
 definition: |
-  The axiom that a reasoning engine derives one direction of a dual part whole relation pair (a partOf relation and its hasPart counterpart) from the other, keeping both directions consistent even when only one is specified explicitly — a proposition taken to be true without proof as a foundational design statement of the meta ontology
+  The axiom that each direction of a dual part-whole relation pair (partOf / hasPart) is derived from the other.
 description: |
-  - Asserts that the two directions of a dual part whole relation pair are mechanically derived by a reasoning engine: given `a partOf b` the reasoning engine derives `b hasPart a`, and symmetrically given `b hasPart a` it derives `a partOf b`
-  - Consistent with `hasPart_schema` and its refinements being the backward-directional relations to `partOf_schema` and its refinements
-  - This is a design implementation statement: it governs how the meta ontology is implemented and queried by a reasoning engine rather than asserting new relation items
-  - Resolves the dual relation consistency problem by making the consistency of the dual representation mechanically derived rather than author-maintained
+  - Given `a partOf b`, derives `b hasPart a`; and symmetrically
+  - Consistent with `hasPart_schema` being the backward-directional relation to `partOf_schema`
+  - A proposition accepted without proof; a design statement governing reasoning-engine behavior

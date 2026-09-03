@@ -2,10 +2,7 @@ name: subclassOf inheritance transitivity axiom
 kind: entity
 schema: proposition_schema
 definition: |
-  The axiom that a reasoning engine can compute subclassOf inheritance by the transitivity of the subclassOf relation, even when the inheritance is not specified explicitly — a proposition taken to be true without proof as a foundational design statement of the meta ontology
+  The axiom that subclassOf inheritance is computed via the transitivity of the subclassOf relation.
 description: |
-  - A proposition accepted as true without demonstration, serving as a starting point for deductive reasoning
-  - Asserts that subclassOf inheritance is computed by a reasoning engine through the transitivity of the subclassOf relation
-  - Given `A subclassOf B` and `B subclassOf C`, the reasoning engine derives `A subclassOf C` by transitivity, even when no explicit `A subclassOf C` relation item is specified
-  - Consistent with the `subclassOf_schema` declaring `isTransitive: true`
-  - This is a design implementation statement: it governs how the meta ontology is implemented and queried by a reasoning engine rather than asserting new relation items
+  - Given `A subclassOf B` and `B subclassOf C`, derives `A subclassOf C`
+  - Consistent with `subclassOf_schema` (isTransitive: true); a design statement

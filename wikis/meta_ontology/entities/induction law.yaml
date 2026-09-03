@@ -14,7 +14,6 @@ description: |
   - Guard 4 (exclusion): an induction law MUST NOT be an inference principle — the two classes are disjoint
   - Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying evidences — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked evidences) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step
   - Guard 6 (evidence-schema constraint): every evidence entity linked via the hasEvidence relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)
-  - The class file carries the class-level essentialFeatures object with the schema-required non-empty `generalizedEssentialAttributes` key (the class-level exemplar entry `underlyingEvidenceEssentialAttribute` stands for the essential attributes of the underlying evidences generalized over by every induction law; concrete instance-level values are filled by instance entities) and an empty accidentalFeatures object
 essentialFeatures:
   generalizedEssentialAttributes:
     - underlyingEvidenceEssentialAttribute
