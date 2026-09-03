@@ -48,7 +48,6 @@
 | axiom | A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning. | Q17736 | axiom | statement of a theory that is taken to be true |
 | formula | A formal symbolic expression that represents a mathematical, logical, or scientific relationship. | — | — | — |
 | hypothesis | A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law. | Q41719 | hypothesis | proposed explanation for an observation, phenomenon, or scientific problem |
-| value | An atomic output produced by a research process — a finding, measurement, conclusion, datum, observation, statistic, estimate, assessment, or other discrete research output. | — | — | — |
 | particular observation | A premise reporting an individual observed instance or case that serves as evidence for inductive generalization. | — | — | — |
 | evidence | Information (observations, data, facts) that supports or bears on the truth of a proposition within an inference. | — | — | — |
 | research | A systematic, organized process of inquiry aimed at discovering, interpreting, or revising knowledge, conducted through structured methods and governed by epistemic standards. | Q42240 | research | systematic study undertaken to increase knowledge |
