@@ -247,6 +247,24 @@
   isFunctional: false
   isInverseFunctional: false
 
+- name: hypothesisHasFalsifyingEvidence_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a hypothesis or its instances) is falsified by / has as falsifying evidence the range entity (an evidence or particular observation class or instance)
+    - It models the false-support direction, complementary to hypothesisHasEvidence_schema (truth support): the linked evidence counts against the truth of the hypothesis — if the hypothesis is false, this evidence is its false support
+    - Like hypothesisHasEvidence, this relation is optional: a hypothesis may exist without falsifying evidence
+    - Guard: a single evidence item MUST NOT link to the same hypothesis via both hypothesisHasEvidence and hypothesisHasFalsifyingEvidence
+  domain:
+    - hypothesis
+  range:
+    - evidence
+    - particular observation
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+
 - name: hasResult_schema
   extends: relation_schema
   description: |
