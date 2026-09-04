@@ -335,22 +335,20 @@
   isFunctional: false
   isInverseFunctional: false
 
-- name: concernHasPropositionalContent_schema
+- name: concernHasHypothesis_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a concern or its instances) has the range entity (a proposition or its subclasses) as its propositional content, under the logical perspective of consideration
-    - A concern is a propositional attitude — one is concerned that P; this relation makes the content explicit
+    - This relation describes a relationship where the domain entity (a concern or its instances) has the range entity (a hypothesis or its instances) as its content, under the logical perspective of consideration
+    - A concern is a propositional attitude — one is concerned that the hypothesis may hold; this relation makes the content explicit
     - Domain: concern (and instances)
-    - Range: proposition (and subclasses: quantified statement, premise, conclusion, general statement, law, hypothesis)
-    - Non-symmetric, non-transitive
-    - Range uses CLASS NAMES convention: any subclass of proposition satisfies the range
+    - Range: hypothesis (and subclasses / instances) — hypothesis is the ONLY possible content type for a concern; other statement kinds (proposition, law, etc.) are not valid content
+    - REQUIREMENT GUARD (content presence): every concern instance MUST have at least one concernHasHypothesis link — a concern cannot exist without hypothesis content. This is a soft constraint enforced at instance validation time.
+    - Non-symmetric, non-transitive, non-functional: a concern may carry multiple hypotheses
     - AGGREGATION: union (multiple range values = any one valid, not cross-product)
-    - GUARD (content-argument alignment): If the concern also has a concernIsExpressedAs link to a propositional argument or quantified argument, the set of propositions linked via concernHasPropositionalContent SHOULD equal the union of premises (via hasPremise) and conclusions (via hasConclusion) of that argument. This is a soft constraint enforced at instance validation time.
+    - GUARD (content-argument alignment): If the concern also has a concernIsExpressedAs link to a propositional argument or quantified argument, the hypotheses linked via concernHasHypothesis SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of that argument. This is a soft constraint enforced at instance validation time.
   domain:
     - concern
   range:
-    - proposition
-    - law
     - hypothesis
   aggregationType: union
   isSymmetric: false
@@ -362,14 +360,14 @@
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity (a concern or its instances) is expressed as the range entity (a propositional argument or quantified argument), under the logical perspective of consideration
-    - Some concerns have structured propositional content (e.g., a concern that P and Q implies R) — this relation captures that structure
+    - Some concerns have structured hypothesis content (e.g., a concern whose hypotheses jointly imply a conclusion) — this relation captures that structure
     - Domain: concern (and instances)
     - Range: propositional argument | quantified argument (and subclasses)
     - Non-symmetric, non-transitive
     - Range uses CLASS NAMES convention
     - FUNCTIONAL: Exactly one structured expression per concern (isFunctional: true)
     - AGGREGATION: union (multiple range values = any one valid, not cross-product)
-    - GUARD (content-argument alignment): The premises (via hasPremise) and conclusions (via hasConclusion) of the linked argument SHOULD correspond exactly to the propositions linked via concernHasPropositionalContent from the same concern. This is a soft constraint enforced at instance validation time.
+    - GUARD (content-argument alignment): The hypotheses linked via concernHasHypothesis from the same concern SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of the linked argument. This is a soft constraint enforced at instance validation time.
   domain:
     - concern
   range:
@@ -402,7 +400,7 @@
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity (a concern) escalates into the range entity (a problem)
-    - It captures the escalation semantics: if the concern's propositional content holds (the concern is true), the concern escalates into a problem
+    - It captures the escalation semantics: if the concern's hypothesis content holds (the concern's hypothesis is true), the concern escalates into a problem
   domain:
     - concern
   range:
