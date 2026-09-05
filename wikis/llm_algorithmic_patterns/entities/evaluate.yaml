@@ -2,19 +2,20 @@ name: evaluate
 schema: analytical_algorithmic_pattern_schema
 kind: entity
 definition: |
-  An LLM algorithmic pattern that produces a judgment or assessment of the quality, value, or correctness of the input.
+  An LLM algorithmic pattern that produces a judgment or assessment of the input — its quality, value, correctness, likelihood, relative standing, and the like.
 description: |
   - Direct action: a single evaluative judgment
+  - Covers evaluative actions such as predict and rank
   - Subclass of `evaluative algorithmic pattern`
 essentialFeatures:
   actionVerb: evaluate
   isAtomicDirectAction: true
   outputNature: determination
-  triggerPhrase: Evaluate the quality of the input
+  triggerPhrase: Evaluate the input and produce the requested judgment
   inputKind: subject to assess
-  outputKind: quality or value judgment
+  outputKind: quality, value, prediction, ranking, or other judgment
   promptTemplate: |
-    Evaluate the quality of the input
+    Evaluate a value for the input
     {input}
   promptTemplateVariables:
     - input
