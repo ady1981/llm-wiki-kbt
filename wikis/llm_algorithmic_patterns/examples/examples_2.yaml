@@ -213,3 +213,75 @@
     - technical documentation rewrite
   range:
     - rewrite
+
+- name: email address format validation
+  kind: entity
+  schema: analytical_algorithmic_pattern_schema
+  definition: |
+    A concrete validation action: check whether a supplied email address is well-formed.
+  description: |
+    - Instance of `validate`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: validate
+    isAtomicDirectAction: true
+    outputNature: determination
+    triggerPhrase: Validate whether this email address is well-formed
+    inputKind: email address text
+    outputKind: true, false, or undefined validity verdict
+
+- name: email address format validation instanceOf validate
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - email address format validation
+  range:
+    - validate
+
+- name: pricing answer as markdown table
+  kind: entity
+  schema: generative_algorithmic_pattern_schema
+  definition: |
+    A concrete answer action: answer a pricing question rendered as a markdown table.
+  description: |
+    - Instance of `answer`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: answer
+    isAtomicDirectAction: true
+    outputNature: composition
+    triggerPhrase: Answer this pricing question as a markdown table
+    inputKind: pricing question
+    outputKind: markdown table answer
+
+- name: pricing answer as markdown table instanceOf answer
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pricing answer as markdown table
+  range:
+    - answer
+
+- name: weather query tool call
+  kind: entity
+  schema: generative_algorithmic_pattern_schema
+  definition: |
+    A concrete answer action: answer a weather question by returning a JSON input to call the weather tool.
+  description: |
+    - Instance of `answer`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: answer
+    isAtomicDirectAction: true
+    outputNature: composition
+    triggerPhrase: Answer this weather question by returning a JSON input to call the weather tool
+    inputKind: weather question plus tool specification
+    outputKind: JSON tool call input
+
+- name: weather query tool call instanceOf answer
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - weather query tool call
+  range:
+    - answer

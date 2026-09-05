@@ -1,0 +1,23 @@
+name: validate
+schema: analytical_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that checks whether the input satisfies a stated condition and produces a true, false, or undefined validity verdict.
+description: |
+  - Direct action: a single validity determination
+  - Subclass of `evaluative algorithmic pattern`
+essentialFeatures:
+  actionVerb: validate
+  isAtomicDirectAction: true
+  outputNature: determination
+  triggerPhrase: Validate whether the input satisfies the condition
+  inputKind: subject plus a condition to check
+  outputKind: true, false, or undefined validity verdict
+  promptTemplate: |
+    Validate whether the input satisfies the condition
+    {input}
+    {condition}
+  promptTemplateVariables:
+    - input
+    - condition
+  outputDataItem: true, false, or undefined validity verdict
