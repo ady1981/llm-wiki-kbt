@@ -63,7 +63,7 @@
 | common sense | The comprehensive framework or lens through which reasoning, analysis, or evaluation is conducted in the common, general, or broad sense of a concept, phenomenon, or domain, as opposed to its specific, specialized, or technical senses. | Q332880 | common sense | set of widely accepted beliefs |
 | problem | A question, issue, or gap in knowledge or practice that requires resolution, characterized by a discrepancy between a current state and a desired state. | — | — | — |
 | subproblem | A smaller, more specific problem that constitutes a part of a larger problem, such that solving the subproblem contributes to solving the original problem. | — | — | — |
-| problem solution | An answer, resolution, method, or outcome that successfully addresses a problem by eliminating or reducing the discrepancy between the current state and the desired state. | — | — | — |
+| solution | An answer, resolution, method, or outcome that successfully addresses a problem by eliminating or reducing the discrepancy between the current state and the desired state. | — | — | — |
 | decompositional method | A methodological approach that resolves a problem by breaking it into smaller, more manageable subproblems, solving each subproblem, and composing the results into a solution for the original problem. | — | — | — |
 | concern | A matter of interest, relevance, worry, or importance that demands attention or consideration within a perspective of consideration. | — | — | — |
 | consistency | An abstract relation of agreement or consistency between conclusions, indicating they can be simultaneously true without contradiction under the logical perspective of consideration. | — | — | — |
