@@ -1,0 +1,59 @@
+- name: llm_algorithmic_pattern_schema
+  extends: aspectedEntity_schema
+  description: |
+    - An entity schema for LLM algorithmic patterns — concrete, direct, user-triggerable actions that an LLM performs in response to prompt text
+    - A pattern is a direct action: it is atomic (isAtomicDirectAction), named by a single imperative actionVerb, has concrete input and output kinds, and is triggered by a natural-language triggerPhrase in prompt text
+    - outputNature partitions patterns into determination (analytical) vs composition (generative)
+    - Feature values are instance-level requirements (per aspectedEntity_schema): class-level files carry exemplar/empty feature objects, named instance entities bind concrete values
+    - The "concrete direct action" proof features (actionVerb, isAtomicDirectAction, triggerPhrase, inputKind, outputKind) are a soft MUST at leaf and instance level, enforced by these bullets and manual verification
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialFeatures
+      description: The essential features of the LLM algorithmic pattern under the prompt engineering perspective of consideration
+      JSONSchema:
+        type: object
+        additionalProperties: true
+    - ruleType: hasAttribute
+      ruleParameters: accidentalFeatures
+      description: The accidental features of the LLM algorithmic pattern under the prompt engineering perspective of consideration
+      JSONSchema:
+        type: object
+        additionalProperties: true
+
+- name: analytical_algorithmic_pattern_schema
+  extends: llm_algorithmic_pattern_schema
+  description: |
+    - An entity schema for analytical algorithmic patterns — direct actions whose output is a determination about the input (a label, a judgment, extracted content/structure, or an interpretation)
+    - Guard: outputNature is constrained to determination
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialFeatures
+      description: The essential features of the analytical algorithmic pattern under the prompt engineering perspective of consideration
+      JSONSchema:
+        type: object
+        required:
+          - outputNature
+        properties:
+          outputNature:
+            type: string
+            const: determination
+        additionalProperties: true
+
+- name: generative_algorithmic_pattern_schema
+  extends: llm_algorithmic_pattern_schema
+  description: |
+    - An entity schema for generative algorithmic patterns — direct actions whose output is newly composed text (creation from scratch, transformation, or synthesis)
+    - Guard: outputNature is constrained to composition
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialFeatures
+      description: The essential features of the generative algorithmic pattern under the prompt engineering perspective of consideration
+      JSONSchema:
+        type: object
+        required:
+          - outputNature
+        properties:
+          outputNature:
+            type: string
+            const: composition
+        additionalProperties: true

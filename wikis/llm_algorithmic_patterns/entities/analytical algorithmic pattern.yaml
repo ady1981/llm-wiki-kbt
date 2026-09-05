@@ -1,0 +1,15 @@
+name: analytical algorithmic pattern
+schema: analytical_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern whose direct action produces a determination about the input — a label, a judgment, extracted content or structure, or an interpretation — rather than newly composed text.
+description: |
+  - Essential feature `outputNature: determination` — the output is a reduction or judgment over the input
+  - Abstract grouping class with sub-families `discriminative`, `evaluative`, `extractive`, `interpretive` (leaves: classify, evaluate, retrieve, parse, analyze, review)
+  - Validity (classification): every leaf under this class satisfies outputNature = determination
+  - Validity (disjointness): disjoint from `generative algorithmic pattern` (disjointWith + disjointUnionOf)
+  - Validity (exhaustiveness): jointly with `generative algorithmic pattern` it exhausts `LLM algorithmic pattern`
+  - Validity (intension/extension): precise intension above; non-empty extension (six leaf patterns, each instantiated)
+  - Grounded in the "cognitive" side of the cognitive/transformative application split (Liu et al.)
+essentialFeatures:
+  outputNature: determination

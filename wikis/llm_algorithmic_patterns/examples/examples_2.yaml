@@ -1,0 +1,215 @@
+- name: product description creation
+  kind: entity
+  schema: generative_algorithmic_pattern_schema
+  definition: |
+    A concrete creation action: compose a product description from the given product facts.
+  description: |
+    - Instance of `create`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: create
+    isAtomicDirectAction: true
+    outputNature: composition
+    triggerPhrase: Create a product description for this item
+    inputKind: product facts
+    outputKind: product description text
+
+- name: product description creation instanceOf create
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - product description creation
+  range:
+    - create
+
+- name: essay quality evaluation
+  kind: entity
+  schema: analytical_algorithmic_pattern_schema
+  definition: |
+    A concrete evaluation action: assess an essay's argumentation and assign a score.
+  description: |
+    - Instance of `evaluate`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: evaluate
+    isAtomicDirectAction: true
+    outputNature: determination
+    triggerPhrase: Evaluate this essay's argumentation and assign a score from 1 to 5
+    inputKind: essay text
+    outputKind: quality score with justification
+
+- name: essay quality evaluation instanceOf evaluate
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - essay quality evaluation
+  range:
+    - evaluate
+
+- name: customer review sentiment classification
+  kind: entity
+  schema: analytical_algorithmic_pattern_schema
+  definition: |
+    A concrete classification action: classify each customer review by its sentiment.
+  description: |
+    - Instance of `classify`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: classify
+    isAtomicDirectAction: true
+    outputNature: determination
+    triggerPhrase: Classify each customer review as positive, negative, or neutral
+    inputKind: customer review text
+    outputKind: sentiment label
+
+- name: customer review sentiment classification instanceOf classify
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - customer review sentiment classification
+  range:
+    - classify
+
+- name: meeting notes synthesis
+  kind: entity
+  schema: generative_algorithmic_pattern_schema
+  definition: |
+    A concrete synthesis action: combine meeting notes into a single one-paragraph summary.
+  description: |
+    - Instance of `synthesis`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: synthesize
+    isAtomicDirectAction: true
+    outputNature: composition
+    triggerPhrase: Synthesize these meeting notes into a one-paragraph summary
+    inputKind: meeting notes
+    outputKind: summary text
+
+- name: meeting notes synthesis instanceOf synthesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - meeting notes synthesis
+  range:
+    - synthesis
+
+- name: customer order detail retrieval
+  kind: entity
+  schema: analytical_algorithmic_pattern_schema
+  definition: |
+    A concrete retrieval action: extract the order number, date, and total from a customer message.
+  description: |
+    - Instance of `retrieve`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: retrieve
+    isAtomicDirectAction: true
+    outputNature: determination
+    triggerPhrase: Retrieve the customer's order number, date, and total from the message
+    inputKind: customer message
+    outputKind: extracted order details
+
+- name: customer order detail retrieval instanceOf retrieve
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - customer order detail retrieval
+  range:
+    - retrieve
+
+- name: pull request code review
+  kind: entity
+  schema: analytical_algorithmic_pattern_schema
+  definition: |
+    A concrete review action: critique a pull request for correctness and security issues.
+  description: |
+    - Instance of `review`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: review
+    isAtomicDirectAction: true
+    outputNature: determination
+    triggerPhrase: Review this pull request for correctness and security issues
+    inputKind: pull request diff
+    outputKind: review feedback
+
+- name: pull request code review instanceOf review
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pull request code review
+  range:
+    - review
+
+- name: sales trend analysis
+  kind: entity
+  schema: analytical_algorithmic_pattern_schema
+  definition: |
+    A concrete analysis action: interpret the quarterly sales data and explain the trend.
+  description: |
+    - Instance of `analyze`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: analyze
+    isAtomicDirectAction: true
+    outputNature: determination
+    triggerPhrase: Analyze the quarterly sales data and explain the trend
+    inputKind: quarterly sales data
+    outputKind: trend interpretation
+
+- name: sales trend analysis instanceOf analyze
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - sales trend analysis
+  range:
+    - analyze
+
+- name: server log line parsing
+  kind: entity
+  schema: analytical_algorithmic_pattern_schema
+  definition: |
+    A concrete parsing action: split each server log line into timestamp, level, and message fields.
+  description: |
+    - Instance of `parse`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: parse
+    isAtomicDirectAction: true
+    outputNature: determination
+    triggerPhrase: Parse each server log line into timestamp, level, and message fields
+    inputKind: server log line
+    outputKind: structured log record
+
+- name: server log line parsing instanceOf parse
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - server log line parsing
+  range:
+    - parse
+
+- name: technical documentation rewrite
+  kind: entity
+  schema: generative_algorithmic_pattern_schema
+  definition: |
+    A concrete rewrite action: transform technical documentation for a non-expert audience.
+  description: |
+    - Instance of `rewrite`
+    - A concrete direct action a user triggers in prompt text and the LLM executes
+  essentialFeatures:
+    actionVerb: rewrite
+    isAtomicDirectAction: true
+    outputNature: composition
+    triggerPhrase: Rewrite this technical documentation for a non-expert audience
+    inputKind: technical documentation
+    outputKind: simplified documentation
+
+- name: technical documentation rewrite instanceOf rewrite
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - technical documentation rewrite
+  range:
+    - rewrite
