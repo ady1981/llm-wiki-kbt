@@ -2,7 +2,7 @@ name: create
 schema: generative_algorithmic_pattern_schema
 kind: entity
 definition: |
-  An LLM algorithmic pattern that composes new text content from scratch, given a brief or specification.
+  An LLM algorithmic pattern that composes new text content from scratch, given a description or specification.
 description: |
   - Direct action: a single act of new content composition
   - Subclass of `productive algorithmic pattern`
@@ -10,17 +10,17 @@ essentialFeatures:
   actionVerb: create
   isAtomicDirectAction: true
   outputNature: composition
-  triggerPhrase: Create new content from this brief
-  inputKind: brief or specification
+  triggerPhrase: Create new content from this description
+  inputKind: description or specification
   outputKind: newly composed text
   promptTemplate: |
-    Create new content from this brief
-    {brief}
+    Create new content from this description
+    {description}
     {retrieval_specification}
     {reasoning_specification}
     {output_format_specification}
   promptTemplateVariables:
-    - brief
+    - description
     - retrieval_specification
     - reasoning_specification
     - output_format_specification

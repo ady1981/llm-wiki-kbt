@@ -4,7 +4,6 @@
   - [analytical algorithmic pattern](<../entities/analytical algorithmic pattern.yaml>)  [meta | outputNature: determination]
     - [discriminative algorithmic pattern](<../entities/discriminative algorithmic pattern.yaml>)  [meta]  (assigns input to a category/label)
       - [**classify**](<../entities/classify.yaml>)  [instantiable | classify | determination | input text | category label]
-        - [**classify to term**](<../entities/classify to term.yaml>)  [instantiable | classify | determination | description | term name]
     - [evaluative algorithmic pattern](<../entities/evaluative algorithmic pattern.yaml>)  [meta]  (judgment/assessment of input)
       - [**evaluate**](<../entities/evaluate.yaml>)  [instantiable | evaluate | determination | subject | judgment/score]
       - [**review**](<../entities/review.yaml>)  [instantiable | review | determination | artifact | critical feedback]
@@ -20,10 +19,11 @@
           - [**analyze different features**](<../entities/analyze different features.yaml>)  [instantiable | analyze | determination | items | differing features]
   - [generative algorithmic pattern](<../entities/generative algorithmic pattern.yaml>)  [meta | outputNature: composition]
     - [productive algorithmic pattern](<../entities/productive algorithmic pattern.yaml>)  [meta]  (new content from scratch)
-      - [**create**](<../entities/create.yaml>)  [instantiable | create | composition | brief/spec | newly composed text]
-        - [**create example**](<../entities/create example.yaml>)  [instantiable | create | composition | brief/spec | new example]
+      - [**create**](<../entities/create.yaml>)  [instantiable | create | composition | description/spec | newly composed text]
+        - [**create example**](<../entities/create example.yaml>)  [instantiable | create | composition | description/spec | new example]
+        - [**identify term**](<../entities/identify term.yaml>)  [instantiable | identify | composition | description | term name]
         - [**create new disjoint item**](<../entities/create new disjoint item.yaml>)  [instantiable | create | composition | items + class | disjoint item]
-        - [**create grouping name**](<../entities/create grouping name.yaml>)  [instantiable | identify | composition | items | class/group name]
+        - [**identify grouping name**](<../entities/identify grouping name.yaml>)  [instantiable | identify | composition | items | class/group name]
     - [transformative algorithmic pattern](<../entities/transformative algorithmic pattern.yaml>)  [meta]  (transform existing text)
       - [**rewrite**](<../entities/rewrite.yaml>)  [instantiable | rewrite | composition | existing text | transformed text]
         - [**aspectual rewrite**](<../entities/aspectual rewrite.yaml>)  [instantiable | rewrite | composition | text + aspect | text under aspect]

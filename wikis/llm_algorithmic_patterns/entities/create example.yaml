@@ -2,7 +2,7 @@ name: create example
 schema: generative_algorithmic_pattern_schema
 kind: entity
 definition: |
-  An LLM algorithmic pattern that composes a new example from a given brief or specification.
+  An LLM algorithmic pattern that composes a new example from a given description or specification.
 description: |
   - Direct action: a single composition of a new example
   - Subclass of `create`
@@ -11,16 +11,16 @@ essentialFeatures:
   isAtomicDirectAction: true
   outputNature: composition
   triggerPhrase: Create an example from this specification
-  inputKind: brief or specification for the example
+  inputKind: description or specification for the example
   outputKind: a newly composed example
   promptTemplate: |
     Create an example from this specification
-    {brief}
+    {description}
     {retrieval_specification}
     {reasoning_specification}
     {output_format_specification}
   promptTemplateVariables:
-    - brief
+    - description
     - retrieval_specification
     - reasoning_specification
     - output_format_specification
