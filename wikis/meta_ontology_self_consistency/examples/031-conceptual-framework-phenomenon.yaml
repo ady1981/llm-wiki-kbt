@@ -1,66 +1,60 @@
-- name: conceptual_framework_subclassOf_entity
+- name: conceptual framework subclassOf entity
   kind: relation
   schema: subclassOf_schema
   domain:
     - conceptual framework
   range:
     - entity
-  is_correct: true
   superclass:
     - entity
 
-- name: system_subclassOf_entity
+- name: system subclassOf entity
   kind: relation
   schema: subclassOf_schema
   domain:
     - system
   range:
     - entity
-  is_correct: true
   superclass:
     - entity
 
-- name: phenomenon_subclassOf_entity
+- name: phenomenon subclassOf entity
   kind: relation
   schema: subclassOf_schema
   domain:
     - phenomenon
   range:
     - entity
-  is_correct: true
   superclass:
     - entity
 
-- name: concept_extensional_context_subclassOf_entity
+- name: concept extensional context subclassOf entity
   kind: relation
   schema: subclassOf_schema
   domain:
     - concept extensional context
   range:
     - entity
-  is_correct: true
   superclass:
     - entity
 
-- name: concept_intensional_context_subclassOf_entity
+- name: concept intensional context subclassOf entity
   kind: relation
   schema: subclassOf_schema
   domain:
     - concept intensional context
   range:
     - entity
-  is_correct: true
   superclass:
     - entity
 
-- name: concept_extensional_context_disjointWith_intensional_context
+- name: concept extensional context disjointWith concept intensional context
   kind: relation
   schema: disjointWith_schema
   domain:
     - concept extensional context
   range:
     - concept intensional context
-  is_correct: true
 
 - name: atomic_theory_conceptual_framework
   kind: entity
@@ -78,34 +72,30 @@
     - atomic_theory_conceptual_framework
   range:
     - conceptual framework
-  is_correct: true
 
-- name: atomic_theory_hasPart_atom_phenomenon
+- name: atomic_theory_conceptual_framework hasPart atom_phenomenon
   kind: relation
   schema: hasPart_schema
   domain:
     - atomic_theory_conceptual_framework
   range:
     - phenomenon
-  is_correct: true
 
-- name: atomic_theory_hasPart_molecule_phenomenon
+- name: atomic_theory_conceptual_framework hasPart molecule_phenomenon
   kind: relation
   schema: hasPart_schema
   domain:
     - atomic_theory_conceptual_framework
   range:
     - phenomenon
-  is_correct: true
 
-- name: atomic_theory_hasPart_chemical_reaction_phenomenon
+- name: atomic_theory_conceptual_framework hasPart chemical_reaction_phenomenon
   kind: relation
   schema: hasPart_schema
   domain:
     - atomic_theory_conceptual_framework
   range:
     - phenomenon
-  is_correct: true
 
 - name: atom_phenomenon
   kind: entity
@@ -122,7 +112,6 @@
     - atom_phenomenon
   range:
     - phenomenon
-  is_correct: true
 
 - name: molecule_phenomenon
   kind: entity
@@ -139,7 +128,6 @@
     - molecule_phenomenon
   range:
     - phenomenon
-  is_correct: true
 
 - name: chemical_reaction_phenomenon
   kind: entity
@@ -156,38 +144,34 @@
     - chemical_reaction_phenomenon
   range:
     - phenomenon
-  is_correct: true
 
-- name: atom_phenomenon_partOf_atomic_theory
+- name: atom_phenomenon partOf atomic_theory_conceptual_framework
   kind: relation
   schema: partOf_schema
   domain:
     - atom_phenomenon
   range:
     - atomic_theory_conceptual_framework
-  is_correct: true
   wholeClass:
     - atomic_theory_conceptual_framework
 
-- name: molecule_phenomenon_partOf_atomic_theory
+- name: molecule_phenomenon partOf atomic_theory_conceptual_framework
   kind: relation
   schema: partOf_schema
   domain:
     - molecule_phenomenon
   range:
     - atomic_theory_conceptual_framework
-  is_correct: true
   wholeClass:
     - atomic_theory_conceptual_framework
 
-- name: chemical_reaction_partOf_atomic_theory
+- name: chemical_reaction_phenomenon partOf atomic_theory_conceptual_framework
   kind: relation
   schema: partOf_schema
   domain:
     - chemical_reaction_phenomenon
   range:
     - atomic_theory_conceptual_framework
-  is_correct: true
   wholeClass:
     - atomic_theory_conceptual_framework
 
@@ -207,34 +191,30 @@
     - quantum_mechanics_conceptual_framework
   range:
     - conceptual framework
-  is_correct: true
 
-- name: quantum_mechanics_hasPart_wave_function_phenomenon
+- name: quantum_mechanics_conceptual_framework hasPart wave_function_phenomenon
   kind: relation
   schema: hasPart_schema
   domain:
     - quantum_mechanics_conceptual_framework
   range:
     - phenomenon
-  is_correct: true
 
-- name: quantum_mechanics_hasPart_measurement_phenomenon
+- name: quantum_mechanics_conceptual_framework hasPart measurement_phenomenon
   kind: relation
   schema: hasPart_schema
   domain:
     - quantum_mechanics_conceptual_framework
   range:
     - phenomenon
-  is_correct: true
 
-- name: quantum_mechanics_hasPart_entanglement_phenomenon
+- name: quantum_mechanics_conceptual_framework hasPart entanglement_phenomenon
   kind: relation
   schema: hasPart_schema
   domain:
     - quantum_mechanics_conceptual_framework
   range:
     - phenomenon
-  is_correct: true
 
 - name: wave_function_phenomenon
   kind: entity
@@ -251,7 +231,6 @@
     - wave_function_phenomenon
   range:
     - phenomenon
-  is_correct: true
 
 - name: measurement_phenomenon
   kind: entity
@@ -268,7 +247,6 @@
     - measurement_phenomenon
   range:
     - phenomenon
-  is_correct: true
 
 - name: entanglement_phenomenon
   kind: entity
@@ -285,38 +263,34 @@
     - entanglement_phenomenon
   range:
     - phenomenon
-  is_correct: true
 
-- name: wave_function_partOf_quantum_mechanics
+- name: wave_function_phenomenon partOf quantum_mechanics_conceptual_framework
   kind: relation
   schema: partOf_schema
   domain:
     - wave_function_phenomenon
   range:
     - quantum_mechanics_conceptual_framework
-  is_correct: true
   wholeClass:
     - quantum_mechanics_conceptual_framework
 
-- name: measurement_partOf_quantum_mechanics
+- name: measurement_phenomenon partOf quantum_mechanics_conceptual_framework
   kind: relation
   schema: partOf_schema
   domain:
     - measurement_phenomenon
   range:
     - quantum_mechanics_conceptual_framework
-  is_correct: true
   wholeClass:
     - quantum_mechanics_conceptual_framework
 
-- name: entanglement_partOf_quantum_mechanics
+- name: entanglement_phenomenon partOf quantum_mechanics_conceptual_framework
   kind: relation
   schema: partOf_schema
   domain:
     - entanglement_phenomenon
   range:
     - quantum_mechanics_conceptual_framework
-  is_correct: true
   wholeClass:
     - quantum_mechanics_conceptual_framework
 
@@ -336,65 +310,58 @@
     - physics_conceptual_system
   range:
     - conceptual system
-  is_correct: true
 
-- name: physics_conceptual_system_subclassOf_abstract
+- name: physics_conceptual_system subclassOf abstract
   kind: relation
   schema: subclassOf_schema
   domain:
     - physics_conceptual_system
   range:
     - abstract
-  is_correct: true
   superclass:
     - abstract
 
-- name: physics_conceptual_system_subclassOf_system
+- name: physics_conceptual_system subclassOf system
   kind: relation
   schema: subclassOf_schema
   domain:
     - physics_conceptual_system
   range:
     - system
-  is_correct: true
   superclass:
     - system
 
-- name: physics_conceptual_system_hasPart_classical_mechanics
+- name: physics_conceptual_system hasPart classical_mechanics_framework
   kind: relation
   schema: hasPart_schema
   domain:
     - physics_conceptual_system
   range:
     - conceptual framework
-  is_correct: true
 
-- name: physics_conceptual_system_hasPart_electromagnetism
+- name: physics_conceptual_system hasPart electromagnetism_framework
   kind: relation
   schema: hasPart_schema
   domain:
     - physics_conceptual_system
   range:
     - conceptual framework
-  is_correct: true
 
-- name: physics_conceptual_system_hasPart_quantum_mechanics
+- name: physics_conceptual_system hasPart quantum_mechanics_conceptual_framework
   kind: relation
   schema: hasPart_schema
   domain:
     - physics_conceptual_system
   range:
     - conceptual framework
-  is_correct: true
 
-- name: physics_conceptual_system_hasPart_relativity
+- name: physics_conceptual_system hasPart relativity_framework
   kind: relation
   schema: hasPart_schema
   domain:
     - physics_conceptual_system
   range:
     - conceptual framework
-  is_correct: true
 
 - name: classical_mechanics_framework
   kind: entity
@@ -411,7 +378,6 @@
     - classical_mechanics_framework
   range:
     - conceptual framework
-  is_correct: true
 
 - name: electromagnetism_framework
   kind: entity
@@ -428,7 +394,6 @@
     - electromagnetism_framework
   range:
     - conceptual framework
-  is_correct: true
 
 - name: relativity_framework
   kind: entity
@@ -445,49 +410,44 @@
     - relativity_framework
   range:
     - conceptual framework
-  is_correct: true
 
-- name: classical_mechanics_partOf_physics_system
+- name: classical_mechanics_framework partOf physics_conceptual_system
   kind: relation
   schema: partOf_schema
   domain:
     - classical_mechanics_framework
   range:
     - physics_conceptual_system
-  is_correct: true
   wholeClass:
     - physics_conceptual_system
 
-- name: electromagnetism_partOf_physics_system
+- name: electromagnetism_framework partOf physics_conceptual_system
   kind: relation
   schema: partOf_schema
   domain:
     - electromagnetism_framework
   range:
     - physics_conceptual_system
-  is_correct: true
   wholeClass:
     - physics_conceptual_system
 
-- name: quantum_mechanics_partOf_physics_system
+- name: quantum_mechanics_conceptual_framework partOf physics_conceptual_system
   kind: relation
   schema: partOf_schema
   domain:
     - quantum_mechanics_conceptual_framework
   range:
     - physics_conceptual_system
-  is_correct: true
   wholeClass:
     - physics_conceptual_system
 
-- name: relativity_partOf_physics_system
+- name: relativity_framework partOf physics_conceptual_system
   kind: relation
   schema: partOf_schema
   domain:
     - relativity_framework
   range:
     - physics_conceptual_system
-  is_correct: true
   wholeClass:
     - physics_conceptual_system
 
@@ -507,12 +467,11 @@
     - electron_concept_extensional_context
   range:
     - concept extensional context
-  is_correct: true
 
 - name: electron_concept_intensional_context
   kind: entity
   schema: entity_schema
-  definition: The intensional context of "electron" — the defining properties: elementary particle, lepton, mass approx 9.11e-31 kg, charge = -1.602e-19 C, spin = 1/2
+  definition: 'The intensional context of "electron" — the defining properties: elementary particle, lepton, mass approx 9.11e-31 kg, charge = -1.602e-19 C, spin = 1/2'
   description: |
     - A concept intensional context instance under the logical perspective of consideration
     - The defining properties that determine membership in the concept "electron"
@@ -525,18 +484,24 @@
     - electron_concept_intensional_context
   range:
     - concept intensional context
-  is_correct: true
 
-- name: electron_concept_extensional_context_partOf_intensional
+- name: electron_concept_extensional_context partOf electron_concept_intensional_context
   kind: relation
   schema: partOf_schema
   domain:
     - electron_concept_extensional_context
   range:
     - electron_concept_intensional_context
-  is_correct: true
   wholeClass:
     - electron_concept_intensional_context
+
+- name: electron_concept_intensional_context hasPart electron_concept_extensional_context
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - electron_concept_intensional_context
+  range:
+    - electron_concept_extensional_context
 
 - name: gene_concept_extensional_context
   kind: entity
@@ -554,7 +519,6 @@
     - gene_concept_extensional_context
   range:
     - concept extensional context
-  is_correct: true
 
 - name: gene_concept_intensional_context
   kind: entity
@@ -572,13 +536,3 @@
     - gene_concept_intensional_context
   range:
     - concept intensional context
-  is_correct: true
-
-- name: gene_extensional_disjointWith_intensional
-  kind: relation
-  schema: disjointWith_schema
-  domain:
-    - gene_concept_extensional_context
-  range:
-    - gene_concept_intensional_context
-  is_correct: true

@@ -1,18 +1,18 @@
-- name: spatiallyLocatedIn_schema
-  extends: relation_schema
-  description: This relation describes a relationship where the domain entity is physically or spatially located within the boundaries of the range entity. Domain and range must be concrete entities.
-  domain: [concrete]
-  range: [concrete]
-
 - name: compositionallyPartOf_schema
   extends: partOf_schema
   description: This relation describes a compositional ( mereological ) relationship where the domain entity is a part of the range entity as one of its constituent elements
 
+- name: spatiallyLocatedIn_schema
+  extends: partOf_schema
+  description: This relation describes a relationship where the domain entity is physically or spatially located within the boundaries of the range entity. Domain and range must be concrete entities.
+  domain: [concrete]
+  range: [concrete]
+
 - name: conceptuallyContainedIn_schema
-  extends: relation_schema
+  extends: partOf_schema
   description: This relation describes a relationship where the domain entity is conceptually, logically, or metaphorically contained within the range entity (e.g., abstract concepts, mathematical objects, ideas). The range provides the conceptual framework or context.
-  domain: [abstract, concrete]
-  range: [abstract, concrete]
+  domain: [abstract]
+  range: [abstract]
 
 - name: structuralPartOf_schema
   extends: compositionallyPartOf_schema
@@ -21,38 +21,42 @@
 - name: disjointWith_schema
   extends: relation_schema
   description: The disjointWith relation defines that two classes are disjoint, meaning they have no overlapping instances
+  domainGuard: class
+  rangeGuard: class
   isSymmetric: true
   isTransitive: false
 
 - name: unionOf_schema
   extends: relation_schema
   description: Specifies that the class is equivalent to the union of several other classes
+  domainGuard: class
+  rangeGuard: class
 
 - name: disjointUnionOf_schema
   extends: unionOf_schema
   description: Specifies that the class is equivalent to the union of several other classes and these constituent classes are pairwise disjoint
+  domainGuard: class
+  rangeGuard: class
 
 - name: byInstancesEquivalentTo_schema
   extends: relation_schema
   description: Describes that instances set of the "domain" is equivalent to instances set of "range"
+  domainGuard: class
+  rangeGuard: class
   isSymmetric: true
   isTransitive: true
 
 - name: dependsOn_schema
   extends: relation_schema
-  description: Describes that the "domain" entity existentially depends on "range" entity in this Perspective (the "domain" exists in this Perspective only when the "range" exists)
+  description: Describes that the "domain" entity existentially depends on "range" entity in this perspective (the "domain" exists in this perspective only when the "range" exists)
   isSymmetric: false
-  isTransitive: true
-
-- name: samePurposeAs_schema
-  extends: relation_schema
-  description: Describes that the "domain" entity has the same purpose as "range" entity in this Perspective
-  isSymmetric: true
   isTransitive: true
 
 - name: superclassOf_schema
   extends: relation_schema
   description: The backward-directional relation to subclassOf_schema
+  domainGuard: class
+  rangeGuard: class
   isTransitive: true
   isSymmetric: false
   extraItemSchemaRules:
@@ -69,13 +73,11 @@
         attribute: is_correct
         description: Is the `domain` a superclass of the `range` (and the `range` is subclass of the `domain`)?
 
-- name: hasSpatiallyLocatedIn_schema
+- name: hasPart_schema
   extends: relation_schema
-  description: The backward-directional relation to spatiallyLocatedIn_schema
-  isSymmetric: false
 
-- name: hasCompositionallyPartOf_schema
-  extends: relation_schema
+- name: hasCompositionalPart_schema
+  extends: hasPart_schema
   description: The backward-directional relation to compositionallyPartOf_schema
   isSymmetric: false
   extraItemSchemaRules:
@@ -92,13 +94,19 @@
         attribute: is_correct
         description: Is the `domain` compositionally part of the `range`?
 
-- name: hasConceptuallyContainedIn_schema
-  extends: relation_schema
+- name: hasSpatialPart_schema
+  extends: hasPart_schema
+  description: The backward-directional relation to spatiallyLocatedIn_schema
+  isSymmetric: false
+
+- name: hasConceptualPart_schema
+  extends: hasPart_schema
   description: The backward-directional relation to conceptuallyContainedIn_schema
   isSymmetric: false
 
-- name: hasPart_schema
-  extends: hasCompositionallyPartOf_schema
+- name: hasStructuralPart
+  extends: hasCompositionalPart_schema
+  description: The backward-directional relation to structuralPartOf
 
 - name: hasEvidence_schema
   extends: relation_schema
@@ -113,20 +121,17 @@
   range:
     - evidence
     - particular observation
+  aggregationType: union
 
 - name: appliesInferencePrinciple_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a law or its specializations induction law / deductive law, or their instances) applies the range entity (an inference principle or its specializations induction principle / deduction principle, as classes or instances) to its evidences or premises, under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity (a law or its specializations induction law / deductive law, or their instances) applies the range entity (an inference principle or its specializations induction principle / deduction principle, as classes or instances) to its evidences or premises
     - It enforces the principle guard (guard 3): every induction law instance must name the inference principle applied to its evidences via exactly one appliesInferencePrinciple link, where the named range is a subclass of inference principle (an induction-type principle); symmetrically, every deductive law instance names a subclass of inference principle (a deduction-type principle) applied to its premises
-    - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its applied principle, so an instance may name induction principle or deduction principle directly rather than a named individual principle
-    - NOTE: this class-name-as-range convention is a deliberate new pattern chosen at planning time; it generalizes the existing range semantics by treating any subclass-of-range as a valid range value
   domain:
     - law
   range:
-    - inference principle
-    - induction principle
-    - deduction principle
+    - principle
 
 - name: isPropositionalFormulationOf_schema
   extends: relation_schema
@@ -144,6 +149,7 @@
   range:
     - evidence
     - particular observation
+  aggregationType: union
 
 - name: establishedAsLaw_schema
   extends: relation_schema
@@ -159,7 +165,6 @@
     - general statement
   range:
     - law
-    - induction law
 
 - name: causes_schema
   extends: relation_schema
@@ -177,16 +182,18 @@
   isFunctional: false
   isInverseFunctional: false
 
-- name: accordanceWith_schema
+- name: consistentWith_schema
   extends: relation_schema
   description: |
-    Describes a relation of accordance (agreement, consistency, coherence) between
+    Describes a relation of consistency (logical compatibility) between
     two conclusion instances. This symmetric relation indicates the instances
     are logically compatible and can be simultaneously true without contradiction.
   domain:
     - conclusion
   range:
     - conclusion
+  domainGuard: instance
+  rangeGuard: instance
   isSymmetric: true
   isTransitive: false
   isFunctional: false
@@ -202,8 +209,7 @@
   domain:
     - event
   range:
-    - experimental research
-    - observational research
+    - research
   isSymmetric: false
   isTransitive: false
 
@@ -222,6 +228,7 @@
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
+  aggregationType: union
 
 - name: hypothesisSupportsLaw_schema
   extends: relation_schema
@@ -235,24 +242,194 @@
     - hypothesis
   range:
     - law
-    - induction law
   isSymmetric: false
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
 
+- name: hypothesisHasFalsifyingEvidence_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a hypothesis or its instances) is falsified by / has as falsifying evidence the range entity (an evidence or particular observation class or instance)
+    - It models the false-support direction, complementary to hypothesisHasEvidence_schema (truth support): the linked evidence counts against the truth of the hypothesis — if the hypothesis is false, this evidence is its false support
+    - Like hypothesisHasEvidence, this relation is optional: a hypothesis may exist without falsifying evidence
+    - Guard: a single evidence item MUST NOT link to the same hypothesis via both hypothesisHasEvidence and hypothesisHasFalsifyingEvidence
+  domain:
+    - hypothesis
+  range:
+    - evidence
+    - particular observation
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+
 - name: hasResult_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a research or its instances) has the range entity (a research result class or instance) as its outcome, under the logical perspective of consideration
-    - One research has exactly one result (functional); the result may have multiple values
-    - Domain: research
-    - Range: research result
+    A relation where the domain entity (a research or its instances) has the
+    range entity (an entity class or instance) as one of its atomic outputs,
+    under the logical perspective of consideration
+    One research may have multiple results (non-functional)
+    Domain: research
+    Range: entity
   domain:
     - research
   range:
-    - research result
+    - entity
   isTransitive: false
   isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: hasPremise_schema
+  extends: structuralPartOf_schema
+  description: |
+    - This relation describes the structural parts of a propositional argument — the premises that serve as inputs to propositional logic inference
+    - Extends structuralPartOf_schema because premises are essential constituents: a propositional argument cannot function as an argument without them
+    - Domain: propositional argument
+    - Range: premise (and subclasses like particular observation)
+    - Non-functional: an argument can have multiple premises
+    - Non-inverse-functional: a premise can belong to multiple arguments
+  domain:
+    - propositional argument
+  range:
+    - premise
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: hasConclusion_schema
+  extends: structuralPartOf_schema
+  description: |
+    - This relation describes the structural parts of a propositional argument — the conclusions derived from premises via propositional logic inference
+    - Extends structuralPartOf_schema because conclusions are essential constituents: a propositional argument cannot function as an argument without them
+    - Domain: propositional argument
+    - Range: conclusion (and subclasses like general statement, law, etc.)
+    - Non-functional: an argument can have multiple conclusions (though typically one)
+    - Non-inverse-functional: a conclusion can belong to multiple arguments
+  domain:
+    - propositional argument
+  range:
+    - conclusion
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: hasQuantifiedStatement_schema
+  extends: structuralPartOf_schema
+  description: >
+    Describes a structural part relationship where the domain entity
+    (a quantified argument) contains the range entity (a quantified statement)
+    as one of its premises or conclusions — the quantified statement is an
+    essential constituent that gives the argument its quantificational character.
+    Extends structuralPartOf because a quantified argument cannot function as
+    a quantified argument without quantified statements.
+    Domain: quantified argument
+    Range: quantified statement
+    Non-functional: an argument can have multiple quantified statements
+    Non-inverse-functional: a quantified statement can belong to multiple arguments
+  domain:
+    - quantified argument
+  range:
+    - quantified statement
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: concernHasHypothesis_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a concern or its instances) has the range entity (a hypothesis or its instances) as its content, under the logical perspective of consideration
+    - A concern is a propositional attitude — one is concerned that the hypothesis may hold; this relation makes the content explicit
+    - Domain: concern (and instances)
+    - Range: hypothesis (and subclasses / instances) — hypothesis is the ONLY possible content type for a concern; other statement kinds (proposition, law, etc.) are not valid content
+    - REQUIREMENT GUARD (content presence): every concern instance MUST have at least one concernHasHypothesis link — a concern cannot exist without hypothesis content. This is a soft constraint enforced at instance validation time.
+    - Non-symmetric, non-transitive, non-functional: a concern may carry multiple hypotheses
+    - AGGREGATION: union (multiple range values = any one valid, not cross-product)
+    - GUARD (content-argument alignment): If the concern also has a concernIsExpressedAs link to a propositional argument or quantified argument, the hypotheses linked via concernHasHypothesis SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of that argument. This is a soft constraint enforced at instance validation time.
+  domain:
+    - concern
+  range:
+    - hypothesis
+  aggregationType: union
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: concernIsExpressedAs_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a concern or its instances) is expressed as the range entity (a propositional argument or quantified argument), under the logical perspective of consideration
+    - Some concerns have structured hypothesis content (e.g., a concern whose hypotheses jointly imply a conclusion) — this relation captures that structure
+    - Domain: concern (and instances)
+    - Range: propositional argument | quantified argument (and subclasses)
+    - Non-symmetric, non-transitive
+    - Range uses CLASS NAMES convention
+    - FUNCTIONAL: Exactly one structured expression per concern (isFunctional: true)
+    - AGGREGATION: union (multiple range values = any one valid, not cross-product)
+    - GUARD (content-argument alignment): The hypotheses linked via concernHasHypothesis from the same concern SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of the linked argument. This is a soft constraint enforced at instance validation time.
+  domain:
+    - concern
+  range:
+    - propositional argument
+    - quantified argument
+  aggregationType: union
+  isSymmetric: false
+  isTransitive: false
   isFunctional: true
-  isInverseFunctional: true
+  isInverseFunctional: false
+
+- name: isFormulaOf_schema
+  extends: relation_schema
+  description: |
+    This relation describes a relationship where the domain entity (formula instances)
+    is the formal symbolic expression of the range entity (a proposition,
+    or other abstract entity).
+    A formula expresses the statement in a precise formal notation.
+  domain:
+    - formula
+  range:
+    - abstract
+  domainGuard: instance
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: escalates_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a concern) escalates into the range entity (a problem)
+    - It captures the escalation semantics: if the concern's hypothesis content holds (the concern's hypothesis is true), the concern escalates into a problem
+  domain:
+    - concern
+  range:
+    - problem
+  domainGuard: instance
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: notEscalates_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a concern) does not escalate into the range entity (a problem)
+  domain:
+    - concern
+  range:
+    - problem
+  domainGuard: instance
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: oppositeTo_schema
+  extends: relation_schema
+  description: This relation describes that the domain entity is opposite to the range entity in a specified scale. The scale should be specified in a sub-relation schema
+  domain:
+    - entity
+  range:
+    - entity
+  isSymmetric: true

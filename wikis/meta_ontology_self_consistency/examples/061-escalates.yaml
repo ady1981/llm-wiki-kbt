@@ -1,0 +1,85 @@
+- name: rising sea levels concern
+  kind: entity
+  schema: entity_schema
+  definition: A concern that rising sea levels threaten coastal infrastructure, under the logical perspective of consideration
+  description: |
+    - A concern instance under the logical perspective of consideration
+    - An abstract entity representing something that matters and demands attention
+    - Its hypothesis content holds (the concern is true), so it escalates into an actionable problem
+    - Classified as an instance of concern
+
+- name: rising sea levels concern instanceOf concern
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rising sea levels concern
+  range:
+    - concern
+
+- name: coastal infrastructure adaptation problem
+  kind: entity
+  schema: entity_schema
+  definition: The problem of adapting coastal infrastructure to rising sea levels, into which the rising sea levels concern escalates
+  description: |
+    - A problem instance under the logical perspective of consideration
+    - An actionable problem arising from a true concern
+    - Classified as an instance of problem
+
+- name: coastal infrastructure adaptation problem instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - coastal infrastructure adaptation problem
+  range:
+    - problem
+
+- name: rising sea levels concern escalates coastal infrastructure adaptation problem
+  kind: relation
+  schema: escalates_schema
+  domain:
+    - rising sea levels concern
+  range:
+    - coastal infrastructure adaptation problem
+
+- name: asteroid collision concern
+  kind: entity
+  schema: entity_schema
+  definition: A concern that an asteroid collides with Earth, whose hypothesis content does not hold under the logical perspective of consideration
+  description: |
+    - A concern instance under the logical perspective of consideration
+    - An abstract entity representing something that matters and demands attention
+    - Its hypothesis content does not hold (the concern is false), so it does not escalate into a problem
+    - Classified as an instance of concern
+
+- name: asteroid collision concern instanceOf concern
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - asteroid collision concern
+  range:
+    - concern
+
+- name: asteroid impact preparedness problem
+  kind: entity
+  schema: entity_schema
+  definition: The problem of preparing for a hypothetical asteroid impact, into which the asteroid collision concern does not escalate
+  description: |
+    - A problem instance under the logical perspective of consideration
+    - A non-actionable problem corresponding to a false concern
+    - Classified as an instance of problem
+
+- name: asteroid impact preparedness problem instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - asteroid impact preparedness problem
+  range:
+    - problem
+
+- name: asteroid collision concern notEscalates asteroid impact preparedness problem
+  kind: relation
+  schema: notEscalates_schema
+  domain:
+    - asteroid collision concern
+  range:
+    - asteroid impact preparedness problem

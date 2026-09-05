@@ -1,0 +1,9 @@
+name: facets attach to aspects not to the frame directly concern
+schema: entity_schema
+kind: entity
+definition: |
+  A concern that facets are parts of aspects rather than of the frame (for example price_facet partOf buyer_aspect and not partOf commercial_transaction_frame), so that the frame to aspect to facet chain is transitive only if partOf is transitive, which it is not declared to be
+description: |
+  - An abstract entity representing something that matters and demands attention
+  - Its hypothesis content holds: facets attach to aspects rather than to the frame directly, so the frame to aspect to facet chain relies on a transitivity of partOf that is not declared
+  - Considered whether the containment of facets in the frame should be made explicit instead of relying on undeclared transitivity, and whether this escalates into a problem is to be determined

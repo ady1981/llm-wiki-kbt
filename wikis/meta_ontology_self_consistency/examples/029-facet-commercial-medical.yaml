@@ -1,0 +1,387 @@
+- name: price_facet
+  kind: entity
+  schema: entity_schema
+  definition: The price facet — a specific attribute facet of the commercial transaction aspect representing the monetary value exchanged for goods or services
+  description: |
+    - A facet instance under the logical perspective of consideration
+    - Represents the price attribute in commercial transactions
+    - Classified as an instance of facet
+
+- name: price_facet instanceOf facet
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - price_facet
+  range:
+    - facet
+
+- name: goods_facet
+  kind: entity
+  schema: entity_schema
+  definition: The goods facet — a specific attribute facet of the commercial transaction aspect representing the items or services being bought and sold
+  description: |
+    - A facet instance under the logical perspective of consideration
+    - Represents the goods/services attribute in commercial transactions
+    - Classified as an instance of facet
+
+- name: goods_facet instanceOf facet
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - goods_facet
+  range:
+    - facet
+
+- name: payment_facet
+  kind: entity
+  schema: entity_schema
+  definition: The payment facet — a specific attribute facet of the commercial transaction aspect representing the method and act of transferring monetary value
+  description: |
+    - A facet instance under the logical perspective of consideration
+    - Represents the payment attribute in commercial transactions
+    - Classified as an instance of facet
+
+- name: payment_facet instanceOf facet
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - payment_facet
+  range:
+    - facet
+
+- name: ownership_transfer_facet
+  kind: entity
+  schema: entity_schema
+  definition: The ownership transfer facet — a specific attribute facet of the commercial transaction aspect representing the legal transfer of property rights from seller to buyer
+  description: |
+    - A facet instance under the logical perspective of consideration
+    - Represents the ownership transfer attribute in commercial transactions
+    - Classified as an instance of facet
+
+- name: ownership_transfer_facet instanceOf facet
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - ownership_transfer_facet
+  range:
+    - facet
+
+- name: symptom_facet
+  kind: entity
+  schema: entity_schema
+  definition: The symptom facet — a specific attribute facet of the medical diagnosis aspect representing the patient's reported or observed indications of disease
+  description: |
+    - A facet instance under the logical perspective of consideration
+    - Represents the symptom attribute in medical diagnosis
+    - Classified as an instance of facet
+
+- name: symptom_facet instanceOf facet
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - symptom_facet
+  range:
+    - facet
+
+- name: diagnosis_facet
+  kind: entity
+  schema: entity_schema
+  definition: The diagnosis facet — a specific attribute facet of the medical diagnosis aspect representing the physician's identification of the disease or condition
+  description: |
+    - A facet instance under the logical perspective of consideration
+    - Represents the diagnosis attribute in medical diagnosis
+    - Classified as an instance of facet
+
+- name: diagnosis_facet instanceOf facet
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - diagnosis_facet
+  range:
+    - facet
+
+- name: treatment_facet
+  kind: entity
+  schema: entity_schema
+  definition: The treatment facet — a specific attribute facet of the medical diagnosis aspect representing the prescribed intervention to address the diagnosed condition
+  description: |
+    - A facet instance under the logical perspective of consideration
+    - Represents the treatment attribute in medical diagnosis
+    - Classified as an instance of facet
+
+- name: treatment_facet instanceOf facet
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - treatment_facet
+  range:
+    - facet
+
+- name: prognosis_facet
+  kind: entity
+  schema: entity_schema
+  definition: The prognosis facet — a specific attribute facet of the medical diagnosis aspect representing the predicted course and outcome of the diagnosed condition
+  description: |
+    - A facet instance under the logical perspective of consideration
+    - Represents the prognosis attribute in medical diagnosis
+    - Classified as an instance of facet
+
+- name: prognosis_facet instanceOf facet
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - prognosis_facet
+  range:
+    - facet
+
+- name: buyer_aspect hasPart price_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - buyer_aspect
+  range:
+    - price_facet
+
+- name: buyer_aspect hasPart goods_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - buyer_aspect
+  range:
+    - goods_facet
+
+- name: buyer_aspect hasPart payment_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - buyer_aspect
+  range:
+    - payment_facet
+
+- name: seller_aspect hasPart price_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - seller_aspect
+  range:
+    - price_facet
+
+- name: seller_aspect hasPart goods_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - seller_aspect
+  range:
+    - goods_facet
+
+- name: seller_aspect hasPart ownership_transfer_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - seller_aspect
+  range:
+    - ownership_transfer_facet
+
+- name: doctor_aspect hasPart symptom_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - symptom_facet
+
+- name: doctor_aspect hasPart diagnosis_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - diagnosis_facet
+
+- name: doctor_aspect hasPart treatment_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - treatment_facet
+
+- name: doctor_aspect hasPart prognosis_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - doctor_aspect
+  range:
+    - prognosis_facet
+
+- name: patient_aspect hasPart symptom_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - symptom_facet
+
+- name: patient_aspect hasPart diagnosis_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - diagnosis_facet
+
+- name: patient_aspect hasPart treatment_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - treatment_facet
+
+- name: patient_aspect hasPart prognosis_facet
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - patient_aspect
+  range:
+    - prognosis_facet
+
+- name: price_facet partOf buyer_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - price_facet
+  range:
+    - buyer_aspect
+  wholeClass:
+    - buyer_aspect
+
+- name: goods_facet partOf buyer_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - goods_facet
+  range:
+    - buyer_aspect
+  wholeClass:
+    - buyer_aspect
+
+- name: payment_facet partOf buyer_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - payment_facet
+  range:
+    - buyer_aspect
+  wholeClass:
+    - buyer_aspect
+
+- name: price_facet partOf seller_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - price_facet
+  range:
+    - seller_aspect
+  wholeClass:
+    - seller_aspect
+
+- name: goods_facet partOf seller_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - goods_facet
+  range:
+    - seller_aspect
+  wholeClass:
+    - seller_aspect
+
+- name: ownership_transfer_facet partOf seller_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - ownership_transfer_facet
+  range:
+    - seller_aspect
+  wholeClass:
+    - seller_aspect
+
+- name: symptom_facet partOf doctor_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - symptom_facet
+  range:
+    - doctor_aspect
+  wholeClass:
+    - doctor_aspect
+
+- name: diagnosis_facet partOf doctor_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - diagnosis_facet
+  range:
+    - doctor_aspect
+  wholeClass:
+    - doctor_aspect
+
+- name: treatment_facet partOf doctor_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - treatment_facet
+  range:
+    - doctor_aspect
+  wholeClass:
+    - doctor_aspect
+
+- name: prognosis_facet partOf doctor_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - prognosis_facet
+  range:
+    - doctor_aspect
+  wholeClass:
+    - doctor_aspect
+
+- name: symptom_facet partOf patient_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - symptom_facet
+  range:
+    - patient_aspect
+  wholeClass:
+    - patient_aspect
+
+- name: diagnosis_facet partOf patient_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - diagnosis_facet
+  range:
+    - patient_aspect
+  wholeClass:
+    - patient_aspect
+
+- name: treatment_facet partOf patient_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - treatment_facet
+  range:
+    - patient_aspect
+  wholeClass:
+    - patient_aspect
+
+- name: prognosis_facet partOf patient_aspect
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - prognosis_facet
+  range:
+    - patient_aspect
+  wholeClass:
+    - patient_aspect

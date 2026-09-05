@@ -1,0 +1,9 @@
+name: transitive closure not materialized concern
+schema: entity_schema
+kind: entity
+definition: |
+  A concern that while the subclassOf relation is declared transitive, the implied cat subclassOf animal relation is not explicitly present in the data, so that a reasoning engine would need to compute it
+description: |
+  - An abstract entity representing something that matters and demands attention
+  - Its hypothesis content holds (the implied cat subclassOf animal relation is not explicitly present in the example data), yet it does not escalate into a problem because the meta ontology resolves the concern by design via the subclassOf inheritance transitivity axiom
+  - Considered whether the transitive closure of subclassOf would need to be materialized in the data, and this is found not to be required since a reasoning engine computes it from the isTransitive declaration

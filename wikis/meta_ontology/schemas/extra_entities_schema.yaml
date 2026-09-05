@@ -14,7 +14,7 @@
 - name: evidence_schema
   extends: aspectedEntity_schema
   description: |
-    - An entity schema for evidence — information (observations, data, facts) that supports or bears on the truth of a proposition within an inference, under the logical perspective of consideration
+    - An entity schema for evidence — information (observations, data, facts) that supports or bears on the truth of a proposition within an inference
     - Evidence plays an epistemic/justificatory role, contrasted with the structural premise role
     - Every instance MUST carry at least one essential feature (guard 6 prerequisite: the law draws on these essential features); per aspectedEntity_schema this is an instance-level requirement — the class-level files (`evidence`, `particular observation`) are exempt and carry empty feature objects filled by instance entities
     - Evidence entities are central to induction since inductive conclusions are supported rather than entailed
@@ -35,25 +35,22 @@
 - name: particular_observation_schema
   extends: evidence_schema
   description: |
-    - An entity schema for particular observations — observed individual cases positioned as inductive premises, under the logical perspective of consideration
+    - An entity schema for particular observations — observed individual cases positioned as inductive premises
     - Instances are individual observed instances or cases that serve as evidence for inductive generalization
-    - This schema is a named specialization for the dual-classification (particular observation is subclassOf BOTH premise AND evidence)
-    - Inherits essentialFeatures and accidentalFeatures from evidence_schema
 
 - name: induction_law_schema
   extends: aspectedEntity_schema
   description: |
-    - An entity schema for induction law — a general statement established through inductive reasoning from particular observations, under the logical perspective of consideration
+    - An entity schema for induction law — a general statement established through inductive reasoning from particular observations
     - An induction law is a product of applying the induction principle (not the principle itself)
     - It is justified by evidential support rather than logical entailment (hence fallible and revisable)
     - It stands or falls with the body of particular observations (evidence) behind it
-    - It is instantiable — subclass of law (itself dual-classified as general statement + instantiable abstract), so each instance is a specific established law linked via hasEvidence to its own evidences and via appliesInferencePrinciple to the inference principle applied to them
     - Guards:
-      - Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning (induction law subclassOf law subclassOf general statement)
-      - Guard 2 (evidence): an induction law MUST be supported by at least one evidence / particular observation linked via a {instance} hasEvidence {evidence} relation item
-      - Guard 3 (principle): an induction law MUST reference the induction principle applied to those evidences via an {instance} appliesInferencePrinciple {principle} relation item
+      - Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning
+      - Guard 2 (evidence): an induction law MUST be supported by at least one evidence / particular observation
+      - Guard 3 (principle): an induction law MUST reference the induction principle applied to those evidences
       - Guard 4 (exclusion): an induction law MUST NOT be an inference principle — not every instance of inference principle can become an induction law; the two classes are disjoint
-      - Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying evidences — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. NOTE: the JSONSchema can enforce non-emptiness and string-typed items ONLY — the essentiality check (that each named attribute is essential rather than accidental of the linked evidences) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step
+      - Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying evidences — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes.
       - Guard 6 (evidence-schema constraint): every evidence entity linked via the hasEvidence relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)
   extraItemSchemaRules:
     - ruleType: hasAttribute
@@ -80,14 +77,13 @@
 - name: deductive_law_schema
   extends: aspectedEntity_schema
   description: |
-    - An entity schema for deductive law — a general statement established through deductive reasoning from premises, under the logical perspective of consideration
+    - An entity schema for deductive law — a general statement established through deductive reasoning from premises
     - A deductive law is a product of applying the deduction principle (not the principle itself)
     - It is justified by logical entailment rather than evidential support (hence necessary and non-revisable within its logical framework)
     - It stands or falls with the logical validity of the deduction and the truth of its premises
-    - It is instantiable — subclass of law (itself dual-classified as general statement + instantiable abstract), so each instance is a specific established law linked via appliesInferencePrinciple to the deduction principle applied to its premises
     - Guards:
-      - Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning (deductive law subclassOf law subclassOf general statement)
-      - Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises via an {instance} appliesInferencePrinciple {principle} relation item
+      - Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning
+      - Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises
       - Guard 3 (exclusion): a deductive law MUST NOT be an inference principle — not every instance of inference principle can become a deductive law; the two classes are disjoint
       - Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization
   extraItemSchemaRules:
@@ -104,18 +100,18 @@
         type: object
         additionalProperties: true
 
-- name: research_result_schema
+- name: proposition_schema
   extends: entity_schema
   description: |
-    - An entity schema for research result — an outcome produced by a research process, under the logical perspective of consideration
-    - A research result carries one or more values representing the findings/outputs of the research
-    - Every instance MUST carry at least one value in the values array
+    An entity schema for proposition — a declarative statement that can be evaluated as true or false
   extraItemSchemaRules:
     - ruleType: hasAttribute
-      ruleParameters: values
-      description: The result values (findings, measurements, conclusions) produced by the research
+      ruleParameters: essentialAttributes
+      description: The essential attributes of the proposition under the logical perspective of consideration
       JSONSchema:
         type: array
         items:
           type: string
         minItems: 1
+        contains:
+          const: isPropositionalAtomic

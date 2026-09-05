@@ -4,7 +4,6 @@
   definition: A manipulator at the end of an arm or a forelimb, used for grasping and holding
   description: |
     - A concrete entity kind representing a human anatomical structure
-    - Classified as an instantiable concrete entity under the logical perspective of consideration
     - Has essential attributes: digits (fingers), palm, opposable thumb, grasping capability
     - Has accidental attributes: skin color, size, handedness (left/right)
 
@@ -14,7 +13,6 @@
   definition: The upper limb of the human body, extending from the shoulder to the wrist
   description: |
     - A concrete entity kind representing a human anatomical structure
-    - Classified as an instantiable concrete entity under the logical perspective of consideration
     - Has essential attributes: humerus, radius, ulna, shoulder joint, elbow joint, wrist joint
     - Has accidental attributes: length, musculature, dominant side
 
@@ -25,6 +23,13 @@
     - hand
   range:
     - arm
-  is_correct: true
   wholeClass:
     - arm
+
+- name: arm hasPart hand
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - arm
+  range:
+    - hand

@@ -59,7 +59,6 @@
     - mars_observation_1
   range:
     - particular observation
-  is_correct: true
 
 - name: mars_observation_2 instanceOf particular observation
   kind: relation
@@ -68,7 +67,6 @@
     - mars_observation_2
   range:
     - particular observation
-  is_correct: true
 
 - name: mars_observation_3 instanceOf particular observation
   kind: relation
@@ -77,7 +75,6 @@
     - mars_observation_3
   range:
     - particular observation
-  is_correct: true
 
 - name: kepler_first_law
   kind: entity
@@ -104,7 +101,6 @@
     - kepler_first_law
   range:
     - induction law
-  is_correct: true
 
 - name: kepler_first_law hasEvidence mars_observation_1
   kind: relation
@@ -113,7 +109,6 @@
     - kepler_first_law
   range:
     - particular observation
-  is_correct: true
 
 - name: kepler_first_law hasEvidence mars_observation_2
   kind: relation
@@ -122,7 +117,6 @@
     - kepler_first_law
   range:
     - particular observation
-  is_correct: true
 
 - name: kepler_first_law hasEvidence mars_observation_3
   kind: relation
@@ -131,7 +125,6 @@
     - kepler_first_law
   range:
     - particular observation
-  is_correct: true
 
 - name: kepler_first_law appliesInferencePrinciple induction principle
   kind: relation
@@ -140,7 +133,6 @@
     - kepler_first_law
   range:
     - induction principle
-  is_correct: true
 
 - name: deductive_modus_ponens_principle
   kind: entity
@@ -158,7 +150,6 @@
     - deductive_modus_ponens_principle
   range:
     - inference principle
-  is_correct: true
 
 - name: mars_observation_statement_1
   kind: entity
@@ -176,7 +167,6 @@
     - mars_observation_statement_1
   range:
     - premise
-  is_correct: true
 
 - name: mars_observation_statement_1 isPropositionalFormulationOf mars_observation_1
   kind: relation
@@ -204,7 +194,6 @@
     - mars_orbit_is_elliptical_conclusion
   range:
     - conclusion
-  is_correct: true
 
 - name: all_observed_planets_exhibit_elliptical_motion
   kind: entity
@@ -222,7 +211,6 @@
     - all_observed_planets_exhibit_elliptical_motion
   range:
     - general statement
-  is_correct: true
 
 - name: enumerative_induction_principle
   kind: entity
@@ -240,7 +228,6 @@
     - enumerative_induction_principle
   range:
     - induction principle
-  is_correct: true
 
 - name: mars_orbit_is_elliptical_conclusion conceptuallyContainedIn kepler_first_law
   kind: relation
@@ -249,7 +236,14 @@
     - mars_orbit_is_elliptical_conclusion
   range:
     - kepler_first_law
-  is_correct: true
+
+- name: kepler_first_law hasConceptualPart mars_orbit_is_elliptical_conclusion
+  kind: relation
+  schema: hasConceptualPart_schema
+  domain:
+    - kepler_first_law
+  range:
+    - mars_orbit_is_elliptical_conclusion
 
 - name: all_observed_planets_exhibit_elliptical_motion establishedAsLaw kepler_first_law
   kind: relation
@@ -258,4 +252,3 @@
     - all_observed_planets_exhibit_elliptical_motion
   range:
     - induction law
-  is_correct: true

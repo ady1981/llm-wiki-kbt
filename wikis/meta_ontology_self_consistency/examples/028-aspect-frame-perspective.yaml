@@ -14,7 +14,6 @@
     - buyer_aspect
   range:
     - aspect
-  is_correct: true
 
 - name: seller_aspect
   kind: entity
@@ -32,7 +31,6 @@
     - seller_aspect
   range:
     - aspect
-  is_correct: true
 
 - name: doctor_aspect
   kind: entity
@@ -50,7 +48,6 @@
     - doctor_aspect
   range:
     - aspect
-  is_correct: true
 
 - name: patient_aspect
   kind: entity
@@ -68,7 +65,6 @@
     - patient_aspect
   range:
     - aspect
-  is_correct: true
 
 - name: commercial_perspective
   kind: entity
@@ -86,7 +82,6 @@
     - commercial_perspective
   range:
     - perspective of consideration
-  is_correct: true
 
 - name: medical_perspective
   kind: entity
@@ -104,85 +99,76 @@
     - medical_perspective
   range:
     - perspective of consideration
-  is_correct: true
 
-- name: commercial_perspective_hasPart_buyer_aspect
+- name: commercial_perspective hasPart buyer_aspect
   kind: relation
   schema: hasPart_schema
   domain:
     - commercial_perspective
   range:
     - buyer_aspect
-  is_correct: true
 
-- name: commercial_perspective_hasPart_seller_aspect
+- name: commercial_perspective hasPart seller_aspect
   kind: relation
   schema: hasPart_schema
   domain:
     - commercial_perspective
   range:
     - seller_aspect
-  is_correct: true
 
-- name: medical_perspective_hasPart_doctor_aspect
+- name: medical_perspective hasPart doctor_aspect
   kind: relation
   schema: hasPart_schema
   domain:
     - medical_perspective
   range:
     - doctor_aspect
-  is_correct: true
 
-- name: medical_perspective_hasPart_patient_aspect
+- name: medical_perspective hasPart patient_aspect
   kind: relation
   schema: hasPart_schema
   domain:
     - medical_perspective
   range:
     - patient_aspect
-  is_correct: true
 
-- name: buyer_aspect_partOf_commercial_perspective
+- name: buyer_aspect partOf commercial_perspective
   kind: relation
   schema: partOf_schema
   domain:
     - buyer_aspect
   range:
     - commercial_perspective
-  is_correct: true
   wholeClass:
     - commercial_perspective
 
-- name: seller_aspect_partOf_commercial_perspective
+- name: seller_aspect partOf commercial_perspective
   kind: relation
   schema: partOf_schema
   domain:
     - seller_aspect
   range:
     - commercial_perspective
-  is_correct: true
   wholeClass:
     - commercial_perspective
 
-- name: doctor_aspect_partOf_medical_perspective
+- name: doctor_aspect partOf medical_perspective
   kind: relation
   schema: partOf_schema
   domain:
     - doctor_aspect
   range:
     - medical_perspective
-  is_correct: true
   wholeClass:
     - medical_perspective
 
-- name: patient_aspect_partOf_medical_perspective
+- name: patient_aspect partOf medical_perspective
   kind: relation
   schema: partOf_schema
   domain:
     - patient_aspect
   range:
     - medical_perspective
-  is_correct: true
   wholeClass:
     - medical_perspective
 
@@ -202,7 +188,6 @@
     - commercial_transaction_frame
   range:
     - frame
-  is_correct: true
 
 - name: medical_diagnosis_frame
   kind: entity
@@ -220,95 +205,75 @@
     - medical_diagnosis_frame
   range:
     - frame
-  is_correct: true
 
-- name: commercial_transaction_frame_hasPart_buyer_aspect
+- name: commercial_transaction_frame hasPart buyer_aspect
   kind: relation
   schema: hasPart_schema
   domain:
     - commercial_transaction_frame
   range:
     - buyer_aspect
-  is_correct: true
 
-- name: commercial_transaction_frame_hasPart_seller_aspect
+- name: commercial_transaction_frame hasPart seller_aspect
   kind: relation
   schema: hasPart_schema
   domain:
     - commercial_transaction_frame
   range:
     - seller_aspect
-  is_correct: true
 
-- name: medical_diagnosis_frame_hasPart_doctor_aspect
+- name: medical_diagnosis_frame hasPart doctor_aspect
   kind: relation
   schema: hasPart_schema
   domain:
     - medical_diagnosis_frame
   range:
     - doctor_aspect
-  is_correct: true
 
-- name: medical_diagnosis_frame_hasPart_patient_aspect
+- name: medical_diagnosis_frame hasPart patient_aspect
   kind: relation
   schema: hasPart_schema
   domain:
     - medical_diagnosis_frame
   range:
     - patient_aspect
-  is_correct: true
 
-- name: buyer_aspect_partOf_commercial_transaction_frame
+- name: buyer_aspect partOf commercial_transaction_frame
   kind: relation
   schema: partOf_schema
   domain:
     - buyer_aspect
   range:
     - commercial_transaction_frame
-  is_correct: true
   wholeClass:
     - commercial_transaction_frame
 
-- name: seller_aspect_partOf_commercial_transaction_frame
+- name: seller_aspect partOf commercial_transaction_frame
   kind: relation
   schema: partOf_schema
   domain:
     - seller_aspect
   range:
     - commercial_transaction_frame
-  is_correct: true
   wholeClass:
     - commercial_transaction_frame
 
-- name: doctor_aspect_partOf_medical_diagnosis_frame
+- name: doctor_aspect partOf medical_diagnosis_frame
   kind: relation
   schema: partOf_schema
   domain:
     - doctor_aspect
   range:
     - medical_diagnosis_frame
-  is_correct: true
   wholeClass:
     - medical_diagnosis_frame
 
-- name: patient_aspect_partOf_medical_diagnosis_frame
+- name: patient_aspect partOf medical_diagnosis_frame
   kind: relation
   schema: partOf_schema
   domain:
     - patient_aspect
   range:
     - medical_diagnosis_frame
-  is_correct: true
   wholeClass:
     - medical_diagnosis_frame
-
-- name: aspect_subclassOf_instantiable
-  kind: relation
-  schema: subclassOf_schema
-  domain:
-    - aspect
-  range:
-    - instantiable
-  is_correct: true
-  superclass:
-    - instantiable

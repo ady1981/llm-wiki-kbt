@@ -1,49 +1,3 @@
-- name: event_subclassOf_concrete
-  kind: relation
-  schema: subclassOf_schema
-  domain:
-    - event
-  range:
-    - concrete
-  is_correct: true
-  superclass:
-    - concrete
-
-- name: experiment_implements_experimental_research
-  kind: relation
-  schema: implements_schema
-  domain:
-    - experiment
-  range:
-    - experimental research
-  is_correct: true
-  isSymmetric: false
-  isTransitive: false
-
-- name: observational_study_implements_observational_research
-  kind: relation
-  schema: implements_schema
-  domain:
-    - observational study
-  range:
-    - observational research
-  is_correct: true
-  isSymmetric: false
-  isTransitive: false
-
-- name: research_hasResult_research_result
-  kind: relation
-  schema: hasResult_schema
-  domain:
-    - research
-  range:
-    - research result
-  is_correct: true
-  isFunctional: true
-  isInverseFunctional: true
-  isSymmetric: false
-  isTransitive: false
-
 - name: pendulum_experiment
   kind: entity
   schema: entity_schema
@@ -60,52 +14,76 @@
     - pendulum_experiment
   range:
     - experiment
-  is_correct: true
 
-- name: pendulum_experiment_implements_experimental_research
+- name: pendulum_experiment implements experimental_research
   kind: relation
   schema: implements_schema
   domain:
     - pendulum_experiment
   range:
     - experimental research
-  is_correct: true
 
-- name: pendulum_experiment_dependsOn_experimental_research
+- name: pendulum_experiment dependsOn experimental_research
   kind: relation
   schema: dependsOn_schema
   domain:
     - pendulum_experiment
   range:
     - experimental research
-  is_correct: true
 
-- name: pendulum_experiment_hasPart_cause_length
+- name: pendulum_experiment hasPart cause_length
   kind: relation
   schema: hasPart_schema
   domain:
     - pendulum_experiment
   range:
     - cause
-  is_correct: true
 
-- name: pendulum_experiment_hasPart_effect_period
+- name: pendulum_experiment hasPart effect_period
   kind: relation
   schema: hasPart_schema
   domain:
     - pendulum_experiment
   range:
     - effect
-  is_correct: true
 
-- name: pendulum_experiment_hasPart_observation
+- name: pendulum_experiment hasPart observation
   kind: relation
   schema: hasPart_schema
   domain:
     - pendulum_experiment
   range:
     - particular observation
-  is_correct: true
+
+- name: cause partOf pendulum_experiment
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - cause
+  range:
+    - pendulum_experiment
+  wholeClass:
+    - pendulum_experiment
+
+- name: effect partOf pendulum_experiment
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - effect
+  range:
+    - pendulum_experiment
+  wholeClass:
+    - pendulum_experiment
+
+- name: particular observation partOf pendulum_experiment
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - particular observation
+  range:
+    - pendulum_experiment
+  wholeClass:
+    - pendulum_experiment
 
 - name: pendulum_research_result
   kind: entity
@@ -120,14 +98,13 @@
     - 'g = 9.81 ± 0.02 m/s²'
     - 'Linear fit R² = 0.999'
 
-- name: pendulum_experiment_hasResult_pendulum_research_result
+- name: pendulum_experiment hasResult pendulum_research_result
   kind: relation
   schema: hasResult_schema
   domain:
     - pendulum_experiment
   range:
     - research result
-  is_correct: true
 
 - name: bird_migration_observational_study
   kind: entity
@@ -145,34 +122,40 @@
     - bird_migration_observational_study
   range:
     - observational study
-  is_correct: true
 
-- name: bird_migration_observational_study_implements_observational_research
+- name: bird_migration_observational_study implements observational_research
   kind: relation
   schema: implements_schema
   domain:
     - bird_migration_observational_study
   range:
     - observational research
-  is_correct: true
 
-- name: bird_migration_observational_study_dependsOn_observational_research
+- name: bird_migration_observational_study dependsOn observational_research
   kind: relation
   schema: dependsOn_schema
   domain:
     - bird_migration_observational_study
   range:
     - observational research
-  is_correct: true
 
-- name: bird_migration_observational_study_hasPart_observation
+- name: bird_migration_observational_study hasPart observation
   kind: relation
   schema: hasPart_schema
   domain:
     - bird_migration_observational_study
   range:
     - particular observation
-  is_correct: true
+
+- name: particular observation partOf bird_migration_observational_study
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - particular observation
+  range:
+    - bird_migration_observational_study
+  wholeClass:
+    - bird_migration_observational_study
 
 - name: bird_migration_research_result
   kind: entity
@@ -187,11 +170,10 @@
     - 'Migration duration: 3-4 months each way'
     - 'Route fidelity: 85% repeat same path'
 
-- name: bird_migration_observational_study_hasResult_bird_migration_research_result
+- name: bird_migration_observational_study hasResult bird_migration_research_result
   kind: relation
   schema: hasResult_schema
   domain:
     - bird_migration_observational_study
   range:
     - research result
-  is_correct: true

@@ -1,0 +1,52 @@
+- name: kepler_first_law
+  kind: entity
+  schema: entity_schema
+  definition: Kepler's first law of planetary motion — every planet moves in an elliptical orbit with the Sun at one focus
+  description: |
+    - An abstract entity under the logical perspective of consideration
+    - An induction law establishing the elliptical orbital structure
+    - Conceptually contains its orbital conclusions
+    - Classified as an instance of induction law
+
+- name: kepler_first_law instanceOf induction law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - kepler_first_law
+  range:
+    - induction law
+
+- name: mars_orbit_is_elliptical_conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Mars moves in an elliptical orbit with the Sun at one focus" derived from applying the induction principle to Mars observations
+  description: |
+    - An abstract entity under the logical perspective of consideration
+    - The orbital conclusion conceptually contained within Kepler's first law
+    - Classified as an instance of conclusion
+
+- name: mars_orbit_is_elliptical_conclusion instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - mars_orbit_is_elliptical_conclusion
+  range:
+    - conclusion
+
+- name: kepler_first_law hasConceptualPart mars_orbit_is_elliptical_conclusion
+  kind: relation
+  schema: hasConceptualPart_schema
+  domain:
+    - kepler_first_law
+  range:
+    - mars_orbit_is_elliptical_conclusion
+
+- name: mars_orbit_is_elliptical_conclusion conceptuallyContainedIn kepler_first_law
+  kind: relation
+  schema: conceptuallyContainedIn_schema
+  domain:
+    - mars_orbit_is_elliptical_conclusion
+  range:
+    - kepler_first_law
+  wholeClass:
+    - kepler_first_law

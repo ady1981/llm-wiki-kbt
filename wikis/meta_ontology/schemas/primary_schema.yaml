@@ -41,7 +41,8 @@
             - constructedNameTemplate
     - ruleType: hasAttribute
       ruleParameters: definition
-
+      decription: |
+        The `definition` field of an entity item expresses a concept's intension. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content.
 - name: relation_schema
   extends: item_schema
   kind: relation
@@ -70,6 +71,26 @@
           items:
             type: string
     - ruleType: hasAttribute
+      ruleParameters:
+        attribute: domainGuard
+        description: |
+          Guards the abstraction level of the `domain` entities in relation items.
+          `class`: only class-level entities; `instance`: only instance-level entities; `both` (default): either is allowed.
+        JSON_Schema:
+          type: string
+          enum: [class, instance, both]
+          default: both
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: rangeGuard
+        description: |
+          Guards the abstraction level of the `range` entities in relation items.
+          `class`: only class-level entities; `instance`: only instance-level entities; `both` (default): either is allowed.
+        JSON_Schema:
+          type: string
+          enum: [class, instance, both]
+          default: both
+    - ruleType: hasAttribute
       ruleParameters: isTransitive
     - ruleType: hasAttribute
       ruleParameters: isSymmetric
@@ -77,6 +98,17 @@
       ruleParameters: isFunctional
     - ruleType: hasAttribute
       ruleParameters: isInverseFunctional
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: aggregationType
+        description: |
+          Aggregation semantics for multiple domain/range values.
+          crossProduct (default): all domain×range combinations hold simultaneously.
+          union: any single domain→range combination is valid independently.
+        JSON_Schema:
+          type: string
+          enum: [crossProduct, union]
+          default: crossProduct
     - ruleType: hasAttribute
       ruleParameters:
         attribute: reasoning
@@ -91,6 +123,8 @@
 - name: subclassOf_schema
   extends: relation_schema
   description: Describes that the `domain` entity is a subclass of the `range` entity
+  domainGuard: class
+  rangeGuard: class
   isTransitive: true
   isSymmetric: false
   extraItemSchemaRules:
@@ -128,6 +162,8 @@
 - name: instanceOf_schema
   extends: relation_schema
   description: Describes that the `domain` entity is an instance of the instantiable `range` entity.
+  domainGuard: instance
+  rangeGuard: class
   isTransitive: false
   isSymmetric: false
   extraItemSchemaRules:

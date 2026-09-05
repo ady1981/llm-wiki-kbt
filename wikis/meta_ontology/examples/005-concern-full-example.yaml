@@ -1,0 +1,14 @@
+# Conceptual example: full alignment between hypothesis content and structure
+# Demonstrates both schemas together with guard satisfaction
+#
+# concern instance: "security concern"
+#   concernHasHypothesis -> hypothesis instance: "system has vulnerability V"
+#   concernHasHypothesis -> hypothesis instance: "vulnerability V is exploitable"
+#   concernIsExpressedAs -> propositional argument instance: "security risk argument"
+#     hasPremise -> [premise instance: "system has vulnerability V",
+#                   premise instance: "vulnerability V is exploitable"]
+#     hasConclusion -> [conclusion instance: "system is at risk"]
+#
+# Guard check: The concern's hypotheses in concernHasHypothesis
+# appear among the argument's premises+conclusion (per alignment guard);
+# the requirement guard is satisfied by the two hypothesis content links.

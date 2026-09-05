@@ -39,79 +39,96 @@
     - Has essential attributes: measurement action, measured quantity (temperature), measured value, unit, spacetime location
     - Has accidental attributes: measurement instrument, observer, precision
 
-- name: temperature_subclassOf_instantiable_abstract
+- name: temperature subclassOf instantiable abstract
   kind: relation
   schema: subclassOf_schema
   domain:
     - temperature
   range:
     - instantiable abstract
-  is_correct: true
   superclass:
     - instantiable abstract
 
-- name: kelvin_subclassOf_instantiable_abstract
+- name: kelvin subclassOf instantiable abstract
   kind: relation
   schema: subclassOf_schema
   domain:
     - kelvin
   range:
     - instantiable abstract
-  is_correct: true
   superclass:
     - instantiable abstract
 
-- name: spacetime_point_subclassOf_instantiable_abstract
+- name: spacetime point subclassOf instantiable abstract
   kind: relation
   schema: subclassOf_schema
   domain:
     - spacetime point
   range:
     - instantiable abstract
-  is_correct: true
   superclass:
     - instantiable abstract
 
-- name: temperature_measurement_event_subclassOf_instantiable_concrete
+- name: temperature measurement event subclassOf instantiable concrete
   kind: relation
   schema: subclassOf_schema
   domain:
     - temperature measurement event
   range:
     - instantiable concrete
-  is_correct: true
   superclass:
     - instantiable concrete
 
-- name: measurement_has_temperature
+- name: temperature partOf temperature measurement event
   kind: relation
   schema: partOf_schema
   domain:
     - temperature
   range:
     - temperature measurement event
-  is_correct: true
   wholeClass:
     - temperature measurement event
 
-- name: measurement_at_spacetime
+- name: spacetime point partOf temperature measurement event
   kind: relation
   schema: partOf_schema
   domain:
     - spacetime point
   range:
     - temperature measurement event
-  is_correct: true
   wholeClass:
     - temperature measurement event
 
-- name: measurement_has_unit
+- name: kelvin partOf temperature measurement event
   kind: relation
   schema: partOf_schema
   domain:
     - kelvin
   range:
     - temperature measurement event
-  is_correct: true
   wholeClass:
     - temperature measurement event
+
+- name: temperature measurement event hasPart temperature
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - temperature measurement event
+  range:
+    - temperature
+
+- name: temperature measurement event hasPart spacetime point
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - temperature measurement event
+  range:
+    - spacetime point
+
+- name: temperature measurement event hasPart kelvin
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - temperature measurement event
+  range:
+    - kelvin

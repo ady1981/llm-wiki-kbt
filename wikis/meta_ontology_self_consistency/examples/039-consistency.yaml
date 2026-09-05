@@ -1,0 +1,57 @@
+- name: socrates is mortal conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Socrates is mortal" derived from the Socratic syllogism
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - Derived by applying the deduction principle to premises
+    - Classified as an instance of conclusion
+
+- name: socrates is mortal conclusion instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates is mortal conclusion
+  range:
+    - conclusion
+
+- name: plato is mortal conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Plato is mortal" derived by the same deduction principle from the premise that Plato is a human
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - Derived by applying the deduction principle to premises
+    - Classified as an instance of conclusion
+
+- name: plato is mortal conclusion instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - plato is mortal conclusion
+  range:
+    - conclusion
+
+- name: socrates is mortal consistentWith plato is mortal
+  kind: relation
+  schema: consistentWith_schema
+  domain:
+    - socrates is mortal conclusion
+  range:
+    - plato is mortal conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: plato is mortal consistentWith socrates is mortal
+  kind: relation
+  schema: consistentWith_schema
+  domain:
+    - plato is mortal conclusion
+  range:
+    - socrates is mortal conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false

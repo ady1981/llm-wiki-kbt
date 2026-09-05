@@ -1,0 +1,17 @@
+# Conceptual example: a concern expressed as a structured argument
+# This demonstrates the concernIsExpressedAs relation schema
+#
+# concern instance: "environmental concern"
+#   concernHasHypothesis -> hypothesis instance: "climate change is occurring"
+#   concernHasHypothesis -> hypothesis instance: "human activity causes climate change"
+#   concernIsExpressedAs -> propositional argument instance: "climate argument"
+#     hasPremise -> premise instance: "climate change is occurring"
+#     hasPremise -> premise instance: "human activity causes climate change"
+#     hasConclusion -> conclusion instance: "we should reduce emissions"
+#
+# Note: The concern's hypotheses (via concernHasHypothesis) appear among the
+# argument's premises (per the content-argument alignment guard); the
+# requirement guard is satisfied by the concernHasHypothesis links above.
+# Actual relation instances would be in
+# wikis/meta_ontology/relations/concernIsExpressedAs/
+# but are not created in this phase.

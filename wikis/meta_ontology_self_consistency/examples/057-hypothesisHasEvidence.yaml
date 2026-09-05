@@ -1,0 +1,46 @@
+- name: continental_drift_hypothesis
+  kind: entity
+  schema: entity_schema
+  definition: The hypothesis that continents have drifted apart over geological time, proposed as a candidate explanation for matching continental coastlines and fossil distributions
+  description: |
+    - A hypothesis instance under the logical perspective of consideration
+    - A proposed explanation awaiting evidential support
+    - Unlike an induction law, it does not require evidence to exist — the hasEvidence relation is optional
+    - Classified as an instance of hypothesis
+
+- name: continental_drift_hypothesis instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - continental_drift_hypothesis
+  range:
+    - hypothesis
+
+- name: matching_fossil_observation
+  kind: entity
+  schema: particular_observation_schema
+  definition: Observation of identical Glossopteris fossils on the separated coastlines of South America and Africa
+  description: |
+    - A particular observation instance under the logical perspective of consideration
+    - Evidence supporting the continental drift hypothesis
+    - Has essential features: observedBody, observedFossilType, observationLocation
+  essentialFeatures:
+    observedBody: continental_coastlines
+    observedFossilType: Glossopteris
+    observationLocation: South America and Africa
+
+- name: matching_fossil_observation instanceOf particular observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - matching_fossil_observation
+  range:
+    - particular observation
+
+- name: continental_drift_hypothesis hasEvidence matching_fossil_observation
+  kind: relation
+  schema: hypothesisHasEvidence_schema
+  domain:
+    - continental_drift_hypothesis
+  range:
+    - particular observation

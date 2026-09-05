@@ -28,44 +28,48 @@
     - Has essential attributes inherited from fire: oxidation reaction, heat release, light emission
     - Has accidental attributes: specific fuel, specific duration (one hour), specific location, specific start/end time
 
-- name: fire_subclassOf_instantiable_concrete
+- name: fire subclassOf instantiable concrete
   kind: relation
   schema: subclassOf_schema
   domain:
     - fire
   range:
     - instantiable concrete
-  is_correct: true
   superclass:
     - instantiable concrete
 
-- name: one_hour_duration_subclassOf_instantiable_abstract
+- name: one hour duration subclassOf instantiable abstract
   kind: relation
   schema: subclassOf_schema
   domain:
     - one hour duration
   range:
     - instantiable abstract
-  is_correct: true
   superclass:
     - instantiable abstract
 
-- name: fire_process_instance_instanceOf_fire
+- name: fire process instance instanceOf fire
   kind: relation
   schema: instanceOf_schema
   domain:
     - fire process instance
   range:
     - fire
-  is_correct: true
 
-- name: duration_partOf_fire_process
+- name: one hour duration partOf fire process instance
   kind: relation
   schema: partOf_schema
   domain:
     - one hour duration
   range:
     - fire process instance
-  is_correct: true
   wholeClass:
     - fire process instance
+
+- name: fire process instance hasPart one hour duration
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - fire process instance
+  range:
+    - one hour duration

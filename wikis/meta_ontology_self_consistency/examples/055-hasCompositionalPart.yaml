@@ -1,0 +1,41 @@
+- name: engine
+  kind: entity
+  schema: entity_schema
+  definition: A machine that converts energy into mechanical motion, using pistons moving within cylinders
+  description: |
+    - A concrete entity kind representing a mechanical whole
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Compositionally has pistons as constituent elements
+    - Has essential attributes: piston, cylinder, crankshaft, combustion or compression cycle
+    - Has accidental attributes: displacement, power output, fuel type
+
+- name: piston
+  kind: entity
+  schema: entity_schema
+  definition: A cylindrical component that moves within a cylinder, transferring force in an engine
+  description: |
+    - A concrete entity kind representing a mechanical component
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Compositionally part of the engine that contains it
+    - Has essential attributes: cylindrical shape, reciprocating motion, seal within cylinder
+    - Has accidental attributes: diameter, material, weight
+
+- name: engine hasCompositionalPart piston
+  kind: relation
+  schema: hasCompositionalPart_schema
+  domain:
+    - engine
+  range:
+    - piston
+  wholeClass:
+    - engine
+
+- name: piston compositionallyPartOf engine
+  kind: relation
+  schema: compositionallyPartOf_schema
+  domain:
+    - piston
+  range:
+    - engine
+  wholeClass:
+    - engine

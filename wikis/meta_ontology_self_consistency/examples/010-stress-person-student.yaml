@@ -29,44 +29,48 @@
     - Has essential attributes inherited from person: consciousness, agency, biological humanity
     - Has accidental attributes: specific name, specific student status (before/after enrollment)
 
-- name: person_subclassOf_instantiable_concrete
+- name: person subclassOf instantiable concrete
   kind: relation
   schema: subclassOf_schema
   domain:
     - person
   range:
     - instantiable concrete
-  is_correct: true
   superclass:
     - instantiable concrete
 
-- name: student_subclassOf_instantiable_abstract
+- name: student subclassOf instantiable abstract
   kind: relation
   schema: subclassOf_schema
   domain:
     - student
   range:
     - instantiable abstract
-  is_correct: true
   superclass:
     - instantiable abstract
 
-- name: specific_person_instanceOf_person
+- name: specific person instanceOf person
   kind: relation
   schema: instanceOf_schema
   domain:
     - specific person
   range:
     - person
-  is_correct: true
 
-- name: specific_person_becomes_student
+- name: student partOf specific person
   kind: relation
   schema: partOf_schema
   domain:
     - student
   range:
     - specific person
-  is_correct: true
   wholeClass:
     - specific person
+
+- name: specific person hasPart student
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - specific person
+  range:
+    - student

@@ -1,0 +1,39 @@
+- name: laboratory
+  kind: entity
+  schema: entity_schema
+  definition: A building or room equipped for scientific experiments, measurements, and research activities
+  description: |
+    - A concrete entity kind representing a physical research space
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Spatially contains the research equipment and experiments conducted within it
+    - Has essential attributes: physical boundaries, scientific equipment, controlled conditions
+    - Has accidental attributes: size, discipline, location
+
+- name: pendulum_experiment
+  kind: entity
+  schema: entity_schema
+  definition: An experiment measuring the period of a simple pendulum at different lengths to verify T = 2π√(L/g)
+  description: |
+    - A concrete event kind representing a physical experiment conducted in a laboratory
+    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Physically located within the laboratory that hosts it
+    - Has essential attributes: pendulum setup, length measurement, period timing
+    - Has accidental attributes: temperature, air pressure, operator
+
+- name: laboratory hasSpatialPart pendulum_experiment
+  kind: relation
+  schema: hasSpatialPart_schema
+  domain:
+    - laboratory
+  range:
+    - pendulum_experiment
+
+- name: pendulum_experiment spatiallyLocatedIn laboratory
+  kind: relation
+  schema: spatiallyLocatedIn_schema
+  domain:
+    - pendulum_experiment
+  range:
+    - laboratory
+  wholeClass:
+    - laboratory
