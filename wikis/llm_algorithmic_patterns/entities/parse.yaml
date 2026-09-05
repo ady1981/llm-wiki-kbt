@@ -2,20 +2,25 @@ name: parse
 schema: analytical_algorithmic_pattern_schema
 kind: entity
 definition: |
-  An LLM algorithmic pattern that breaks unstructured input into a structured representation.
+  An LLM algorithmic pattern that breaks down unstructured input into a structured representation — parsing the input according to a specified grammar or format, such as extracting fields into JSON or a key-value structure.
 description: |
-  - Direct action: a single structural decomposition of the input
-  - Subclass of `extractive algorithmic pattern`
+  - Direct action: a single decomposition of unstructured input into a structured representation
 essentialFeatures:
   actionVerb: parse
   isAtomicDirectAction: true
   outputNature: determination
-  triggerPhrase: Parse the input into a structured format
-  inputKind: unstructured text
-  outputKind: structured representation
+  triggerPhrase: Parse the input into the specified structured representation
+  inputKind: unstructured input
+  outputKind: a structured representation of the input
   promptTemplate: |
-    Parse the input into a structured format
-    {text}
+    Parse the input into the specified structured representation
+    {input}
+    {structure_specification}
+    {reasoning_specification}
+    {output_format_specification}
   promptTemplateVariables:
-    - text
-  outputDataItem: structured representation of the input
+    - input
+    - structure_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: a structured representation of the input
