@@ -5,13 +5,26 @@
     - A pattern is a direct action: it is atomic (isAtomicDirectAction), named by a single imperative actionVerb, has concrete input and output kinds, and is triggered by a natural-language triggerPhrase in prompt text
     - outputNature partitions patterns into determination (analytical) vs composition (generative)
     - Feature values are instance-level requirements (per aspectedEntity_schema): class-level files carry exemplar/empty feature objects, named instance entities bind concrete values
-    - The "concrete direct action" proof features (actionVerb, isAtomicDirectAction, triggerPhrase, inputKind, outputKind) are a soft MUST at leaf and instance level, enforced by these bullets and manual verification
+    - The "concrete direct action" proof features (actionVerb, isAtomicDirectAction, triggerPhrase, inputKind, outputKind, promptTemplate, promptTemplateVariables, outputDataItem) are a soft MUST at leaf and instance level, enforced by these bullets and manual verification
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters: essentialFeatures
       description: The essential features of the LLM algorithmic pattern under the prompt engineering perspective of consideration
       JSONSchema:
         type: object
+        properties:
+          promptTemplate:
+            type: string
+            description: The typical prompt template — the triggerPhrase followed by each promptTemplateVariables entry as a {variable} block on its own line
+          promptTemplateVariables:
+            type: array
+            items:
+              type: string
+            minItems: 1
+            description: The required input data items, each substituted as a {variable} block into the promptTemplate
+          outputDataItem:
+            type: string
+            description: The output data item produced by this action
         additionalProperties: true
     - ruleType: hasAttribute
       ruleParameters: accidentalFeatures
