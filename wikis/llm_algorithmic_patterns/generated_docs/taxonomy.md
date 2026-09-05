@@ -1,0 +1,32 @@
+# LLM Algorithmic Patterns Taxonomy
+
+- [LLM algorithmic pattern](<../entities/LLM algorithmic pattern.yaml>)  [meta]
+  - [analytical algorithmic pattern](<../entities/analytical algorithmic pattern.yaml>)  [meta | outputNature: determination]
+    - [discriminative algorithmic pattern](<../entities/discriminative algorithmic pattern.yaml>)  [meta]  (assigns input to a category/label)
+      - [**classify**](<../entities/classify.yaml>)  [instantiable | classify | determination | input text | category label]
+        - [**classify to term**](<../entities/classify to term.yaml>)  [instantiable | classify | determination | description | term name]
+    - [evaluative algorithmic pattern](<../entities/evaluative algorithmic pattern.yaml>)  [meta]  (judgment/assessment of input)
+      - [**evaluate**](<../entities/evaluate.yaml>)  [instantiable | evaluate | determination | subject | judgment/score]
+      - [**review**](<../entities/review.yaml>)  [instantiable | review | determination | artifact | critical feedback]
+      - [**validate**](<../entities/validate.yaml>)  [instantiable | validate | determination | subject + condition | validity verdict]
+    - [extractive algorithmic pattern](<../entities/extractive algorithmic pattern.yaml>)  [meta]  (locates/derives a sub-part)
+      - [**in-context retrieve**](<../entities/in-context retrieve.yaml>)  [instantiable | retrieve | determination | query + source | located content/structure]
+        - [**parse**](<../entities/parse.yaml>)  [instantiable | parse | determination | unstructured input | structured representation]
+        - [**answer**](<../entities/answer.yaml>)  [instantiable | answer | composition | question | direct answer]  ⚠ also subclassOf synthesis
+    - [interpretive algorithmic pattern](<../entities/interpretive algorithmic pattern.yaml>)  [meta]  (interpretation/explanation)
+      - [**analyze**](<../entities/analyze.yaml>)  [instantiable | analyze | determination | input | interpretation/explanation]
+        - [**aspectual analyze**](<../entities/aspectual analyze.yaml>)  [instantiable | analyze | determination | input + aspect | interpretation under aspect]
+          - [**analyze common features**](<../entities/analyze common features.yaml>)  [instantiable | analyze | determination | items | common features]
+          - [**analyze different features**](<../entities/analyze different features.yaml>)  [instantiable | analyze | determination | items | differing features]
+  - [generative algorithmic pattern](<../entities/generative algorithmic pattern.yaml>)  [meta | outputNature: composition]
+    - [productive algorithmic pattern](<../entities/productive algorithmic pattern.yaml>)  [meta]  (new content from scratch)
+      - [**create**](<../entities/create.yaml>)  [instantiable | create | composition | brief/spec | newly composed text]
+        - [**create example**](<../entities/create example.yaml>)  [instantiable | create | composition | brief/spec | new example]
+        - [**create new disjoint item**](<../entities/create new disjoint item.yaml>)  [instantiable | create | composition | items + class | disjoint item]
+        - [**create grouping name**](<../entities/create grouping name.yaml>)  [instantiable | identify | composition | items | class/group name]
+    - [transformative algorithmic pattern](<../entities/transformative algorithmic pattern.yaml>)  [meta]  (transform existing text)
+      - [**rewrite**](<../entities/rewrite.yaml>)  [instantiable | rewrite | composition | existing text | transformed text]
+        - [**aspectual rewrite**](<../entities/aspectual rewrite.yaml>)  [instantiable | rewrite | composition | text + aspect | text under aspect]
+    - [compositional algorithmic pattern](<../entities/compositional algorithmic pattern.yaml>)  [meta]  (combine inputs into a whole)
+      - [**synthesis**](<../entities/synthesis.yaml>)  [instantiable | synthesize | composition | sources | coherent text]
+        - [**answer**](<../entities/answer.yaml>)  [instantiable | answer | composition | question | direct answer]  ⚠ also subclassOf in-context retrieve
