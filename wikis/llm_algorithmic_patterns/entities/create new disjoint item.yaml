@@ -1,0 +1,29 @@
+name: create new disjoint item
+schema: generative_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that, given a set of items and a class or group name, composes a new item of that class which is disjoint from the given items.
+description: |
+  - Direct action: a single composition of a new item disjoint from the given items
+  - Subclass of `create`
+essentialFeatures:
+  actionVerb: create
+  isAtomicDirectAction: true
+  outputNature: composition
+  triggerPhrase: Create a new item disjoint from the given items
+  inputKind: the given items plus the class or group name
+  outputKind: a newly composed item disjoint from the given items
+  promptTemplate: |
+    Create a new item disjoint from the given items
+    {items}
+    {class_name}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - items
+    - class_name
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: a newly composed item disjoint from the given items

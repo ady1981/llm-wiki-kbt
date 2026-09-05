@@ -1,0 +1,27 @@
+name: create example
+schema: generative_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that composes a new example from a given brief or specification.
+description: |
+  - Direct action: a single composition of a new example
+  - Subclass of `create`
+essentialFeatures:
+  actionVerb: create
+  isAtomicDirectAction: true
+  outputNature: composition
+  triggerPhrase: Create an example from this specification
+  inputKind: brief or specification for the example
+  outputKind: a newly composed example
+  promptTemplate: |
+    Create an example from this specification
+    {brief}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - brief
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: a newly composed example
