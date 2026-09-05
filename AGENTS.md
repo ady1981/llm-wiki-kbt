@@ -42,23 +42,12 @@ A wiki `wikis/{wiki}` folder consist of:
 - any relation cannot be a subclass of another entity: an extra relation should be specified only by a schema extension
 - any relation cannot have the same name as an entity
 - in all entity names: words are typically separated by a space
-- for any relation: relation file '@wikis/{wiki}/relations/{a_class} {relation} {b_class}.yaml' should not be created for '{a_class}' and '{b_class}' classes which are specified in the relation schema: the relation schema does not create any relation by itself
+- for any relation: relation file `wikis/{wiki}/relations/{a_class} {relation} {b_class}.yaml` should not be created for `{a_class}` and `{b_class}` classes which are specified in the relation schema item: the relation schema does not create any relation by itself
 
-## Core Item Schema Rules
+## Primary Item Schema Rules
 
-- `kind` specifies the type of item and must be exactly `entity` or `relation`
+- all schemas are strict to follow
+- `kind` in a schema item specifies the type of item and must be exactly `entity` (for an entity schema) or `relation` (for a relation schema)
 - Every item inherits attribute values from its schema
-- Attribute values are **idempotent** - no overwrites allowed
-- Schema extension is allowed (without overwriting of existing attribute values)
-
-## Entity Schema Requirements
-
-- Must have `name` OR `constructedNameTemplate` (see in the `examples` if available)
-- Must have `description`: bullets of text in Markdown with all important information in the specified perspective of consideration (see instance of perspective of consideration in a Wiki `entities` folder and read the file on demand)
-- Must have `definition`: compact definition of the entity within the specified perspective of consideration (should be corresponded to the entity essential features)
-
-## Relation Schema Requirements
-
-- Must have `domain` and `range` (arrays of entity names)
-- May have: `isTransitive`, `isSymmetric`, `isFunctional`, `isInverseFunctional` or other relation features (see the full schema specification)
-  
+- Attribute values are **idempotent** - no overwrites allowed (it's allowed to overwrite undefined values)
+- Schema extension is allowed (without overwriting of existing defined attribute values)
