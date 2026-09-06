@@ -22,6 +22,40 @@
               type: string
             minItems: 1
             description: The required input data items, each substituted as a {variable} block into the promptTemplate
+          output_format_specification:
+            oneOf:
+              - type: string
+                description: A free-text specification of the admissible output — its shape, length, register, style, content limits, and conditional response policies (refusals, abstention, sentinels)
+              - type: object
+                description: A structured specification of the admissible output (see structure below). Rendered as a single block when substituted into the promptTemplate
+                properties:
+                  shape:
+                    type: string
+                    description: The structure / schema the emitted response must satisfy
+                  length:
+                    type: string
+                    description: Length limits on the emitted response
+                  register:
+                    type: string
+                    description: The voice, tone and register of the emitted response
+                  conditionalResponsePolicies:
+                    type: array
+                    items:
+                      type: string
+                    description: Which response is admissible for which input category (refusal, abstention, sentinels)
+                  evaluationCriteria:
+                    type: array
+                    items:
+                      type: string
+                    description: Self-conformance checks the emitted response must satisfy to count as correct (the success / evaluation criteria content) — field presence, types, allowed values, pass thresholds
+                  revisionRubric:
+                    type: array
+                    items:
+                      type: string
+                    description: The checklist the emitted response is self-checked against and revised toward in a single pass (the self-critique loop / revision rubric content, flattened)
+                additionalProperties: true
+              - type: object
+                description: A JSONSchema object to specify of the admissible output
           outputDataItem:
             type: string
             description: The output data item produced by this action
