@@ -11,6 +11,7 @@
     - [extractive algorithmic pattern](<../entities/extractive algorithmic pattern.yaml>)  [meta]  (locates/derives a sub-part)
       - [**in-context retrieve**](<../entities/in-context retrieve.yaml>)  [instantiable | retrieve | determination | query + source | located content/structure]
         - [**parse**](<../entities/parse.yaml>)  [instantiable | parse | determination | unstructured input | structured representation]
+        - [**list**](<../entities/list.yaml>)  [instantiable | list | determination | query + source | structured enumeration]
         - [**answer**](<../entities/answer.yaml>)  [instantiable | answer | composition | question | direct answer]  ⚠ also subclassOf synthesis
     - [interpretive algorithmic pattern](<../entities/interpretive algorithmic pattern.yaml>)  [meta]  (interpretation/explanation)
       - [**analyze**](<../entities/analyze.yaml>)  [instantiable | analyze | determination | input | interpretation/explanation]
@@ -24,8 +25,10 @@
         - [**identify term**](<../entities/identify term.yaml>)  [instantiable | identify | composition | description | term name]
         - [**create new disjoint item**](<../entities/create new disjoint item.yaml>)  [instantiable | create | composition | items + class | disjoint item]
         - [**identify grouping name**](<../entities/identify grouping name.yaml>)  [instantiable | identify | composition | items | class/group name]
+      - [**brainstorm**](<../entities/brainstorm.yaml>)  [instantiable | brainstorm | composition | seed input/theme | multiple candidate ideas]
     - [transformative algorithmic pattern](<../entities/transformative algorithmic pattern.yaml>)  [meta]  (transform existing text)
       - [**rewrite**](<../entities/rewrite.yaml>)  [instantiable | rewrite | composition | existing text | transformed text]
+      - [**reorganize**](<../entities/reorganize.yaml>)  [instantiable | reorganize | composition | existing text | reorganized text]
         - [**aspectual rewrite**](<../entities/aspectual rewrite.yaml>)  [instantiable | rewrite | composition | text + aspect | text under aspect]
     - [compositional algorithmic pattern](<../entities/compositional algorithmic pattern.yaml>)  [meta]  (combine inputs into a whole)
       - [**synthesis**](<../entities/synthesis.yaml>)  [instantiable | synthesize | composition | sources | coherent text]

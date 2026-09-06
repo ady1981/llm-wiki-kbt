@@ -1,0 +1,30 @@
+name: reorganize
+schema: generative_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that rearranges existing text into a new organization, order, or layout while preserving both its content and its wording.
+description: |
+  - Direct action: a single reorganization of existing text
+  - Distinct from `rewrite` (which changes the surface form while preserving content) — reorganize preserves both the content and the surface form and changes only the arrangement
+  - Subclass of `transformative algorithmic pattern`
+essentialFeatures:
+  actionVerb: reorganize
+  isAtomicDirectAction: true
+  outputNature: composition
+  triggerPhrase: Reorganize the input into the requested arrangement
+  inputKind: existing text to reorganize
+  outputKind: reorganized text in the requested arrangement
+  promptTemplate: |
+    Reorganize the input into the requested arrangement
+    {text}
+    {arrangement_specification}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - text
+    - arrangement_specification
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: reorganized text in the requested arrangement

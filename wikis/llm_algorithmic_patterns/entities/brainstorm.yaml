@@ -1,0 +1,28 @@
+name: brainstorm
+schema: generative_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that generates multiple candidate ideas, options, or solutions from a given seed input or theme.
+description: |
+  - Direct action: a single generation of multiple candidate ideas
+  - Distinct from `create` (which composes a single new item) — brainstorm produces a set of candidate ideas
+  - Subclass of `productive algorithmic pattern`
+essentialFeatures:
+  actionVerb: brainstorm
+  isAtomicDirectAction: true
+  outputNature: composition
+  triggerPhrase: Brainstorm multiple candidate ideas from the seed input
+  inputKind: seed input or theme to generate ideas from
+  outputKind: multiple candidate ideas or options
+  promptTemplate: |
+    Brainstorm multiple candidate ideas from the seed input
+    {seed_input}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - seed_input
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: multiple candidate ideas or options
