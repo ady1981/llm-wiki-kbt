@@ -13,7 +13,7 @@
       - [**in-context retrieve**](<../entities/in-context retrieve.yaml>)  [instantiable | retrieve | determination | query + source | located content/structure]
         - [**parse**](<../entities/parse.yaml>)  [instantiable | parse | determination | unstructured input | structured representation]
         - [**list**](<../entities/list.yaml>)  [instantiable | list | determination | query + source | structured enumeration]
-        - [**answer**](<../entities/answer.yaml>)  [instantiable | answer | composition | question | direct answer]  ⚠ also subclassOf synthesis
+        - [**answer**](<../entities/answer.yaml>)  [instantiable | answer | determination | question + source | direct answer from source]
     - [interpretive algorithmic pattern](<../entities/interpretive algorithmic pattern.yaml>)  [meta]  (interpretation/explanation)
       - [**analyze**](<../entities/analyze.yaml>)  [instantiable | analyze | determination | input | interpretation/explanation]
         - [**aspectual analyze**](<../entities/aspectual analyze.yaml>)  [instantiable | analyze | determination | input + aspect | interpretation under aspect]
@@ -41,4 +41,4 @@
       - [**optimize**](<../entities/optimize.yaml>)  [instantiable | optimize | composition | code/text + quality objective | improved code/text]
     - [compositional algorithmic pattern](<../entities/compositional algorithmic pattern.yaml>)  [meta]  (combine inputs into a whole)
       - [**synthesis**](<../entities/synthesis.yaml>)  [instantiable | synthesize | composition | sources | coherent text]
-        - [**answer**](<../entities/answer.yaml>)  [instantiable | answer | composition | question | direct answer]  ⚠ also subclassOf in-context retrieve
+        - [**question answering synthesis**](<../entities/question answering synthesis.yaml>)  [instantiable | synthesize | composition | question + sources | coherent combined answer]

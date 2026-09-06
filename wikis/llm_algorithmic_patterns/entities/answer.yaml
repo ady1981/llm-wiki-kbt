@@ -1,25 +1,28 @@
 name: answer
-schema: generative_algorithmic_pattern_schema
+schema: analytical_algorithmic_pattern_schema
 kind: entity
 definition: |
-  An LLM algorithmic pattern that produces a direct answer to a question — composed text rendered in any appropriate form
+  An LLM algorithmic pattern that locates and extracts a direct answer to a question from a given source.
 description: |
-  - Direct action: a single answer
+  - Direct action: a single extraction of a direct answer from the source
+  - Subclass of `in-context retrieve`
 essentialFeatures:
   actionVerb: answer
   isAtomicDirectAction: true
-  outputNature: composition
-  triggerPhrase: Answer the question
-  inputKind: question plus any optional format or tool specification
-  outputKind: direct answer text, formatted answer, or tool call input
+  outputNature: determination
+  triggerPhrase: Answer the question from the source
+  inputKind: question plus the source content
+  outputKind: direct answer text located in the source
   promptTemplate: |
-    Answer the question
+    Answer the question from the source
     {question}
+    {source}
     {retrieval_specification}
     {reasoning_specification}
     {output_format_specification}
   promptTemplateVariables:
     - question
+    - source
     - retrieval_specification
     - reasoning_specification
     - output_format_specification
