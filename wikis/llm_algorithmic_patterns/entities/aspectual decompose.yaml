@@ -1,0 +1,29 @@
+name: aspectual decompose
+schema: generative_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that decomposes an input whole into its constituent parts under a specified aspect, producing the parts considered under that aspect.
+description: |
+  - Direct action: a single decomposition of the input whole under a target aspect
+  - Subclass of `decompose`
+essentialFeatures:
+  actionVerb: decompose
+  isAtomicDirectAction: true
+  outputNature: composition
+  triggerPhrase: Decompose the input into its constituent parts under the specified aspect
+  inputKind: an input whole to break down plus the aspect to decompose it under
+  outputKind: a set of constituent parts considered under the specified aspect
+  promptTemplate: |
+    Decompose the input into its constituent parts under the specified aspect
+    {input}
+    {aspect}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - input
+    - aspect
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: a set of constituent parts considered under the specified aspect

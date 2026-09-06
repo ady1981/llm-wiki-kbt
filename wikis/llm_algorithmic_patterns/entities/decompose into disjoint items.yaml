@@ -1,0 +1,27 @@
+name: decompose into disjoint items
+schema: generative_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that decomposes an input whole into a set of mutually disjoint items into which it is partitioned.
+description: |
+  - Direct action: a single decomposition of the input whole into mutually disjoint items
+  - Subclass of `decompose`
+essentialFeatures:
+  actionVerb: decompose
+  isAtomicDirectAction: true
+  outputNature: composition
+  triggerPhrase: Decompose the input into mutually disjoint items
+  inputKind: an input whole to partition
+  outputKind: a set of mutually disjoint items into which the input is partitioned
+  promptTemplate: |
+    Decompose the input into mutually disjoint items
+    {input}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - input
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: a set of mutually disjoint items into which the input is partitioned

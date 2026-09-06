@@ -29,6 +29,9 @@
         - [**identify grouping name**](<../entities/identify grouping name.yaml>)  [instantiable | identify | composition | items | class/group name]
       - [**brainstorm**](<../entities/brainstorm.yaml>)  [instantiable | brainstorm | composition | seed input/theme | multiple candidate ideas]
       - [**document**](<../entities/document.yaml>)  [instantiable | document | composition | artifact + documentation spec | documentation/comments]
+      - [**decompose**](<../entities/decompose.yaml>)  [instantiable | decompose | composition | input whole | constituent parts]
+        - [**aspectual decompose**](<../entities/aspectual decompose.yaml>)  [instantiable | decompose | composition | input whole + aspect | parts under aspect]
+        - [**decompose into disjoint items**](<../entities/decompose into disjoint items.yaml>)  [instantiable | decompose | composition | input whole | mutually disjoint items]
     - [transformative algorithmic pattern](<../entities/transformative algorithmic pattern.yaml>)  [meta]  (transform existing text)
       - [**rewrite**](<../entities/rewrite.yaml>)  [instantiable | rewrite | composition | existing text | transformed text]
         - [**aspectual rewrite**](<../entities/aspectual rewrite.yaml>)  [instantiable | rewrite | composition | text + aspect | text under aspect]

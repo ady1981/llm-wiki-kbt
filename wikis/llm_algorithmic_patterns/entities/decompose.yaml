@@ -1,0 +1,28 @@
+name: decompose
+schema: generative_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that composes, from an input whole, a set of constituent parts into which it is broken down.
+description: |
+  - Direct action: a single composition of the constituent parts of the input whole
+  - Distinct from `parse` (which derives a structured representation per a grammar) — decompose produces a set of parts into which the input is broken down
+  - Subclass of `productive algorithmic pattern`
+essentialFeatures:
+  actionVerb: decompose
+  isAtomicDirectAction: true
+  outputNature: composition
+  triggerPhrase: Decompose the input into its constituent parts
+  inputKind: an input whole (text, task, or problem) to break down
+  outputKind: a set of constituent parts of the input
+  promptTemplate: |
+    Decompose the input into its constituent parts
+    {input}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - input
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: a set of constituent parts of the input
