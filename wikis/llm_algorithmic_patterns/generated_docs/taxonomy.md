@@ -8,6 +8,7 @@
       - [**evaluate**](<../entities/evaluate.yaml>)  [instantiable | evaluate | determination | subject | judgment/score]
       - [**review**](<../entities/review.yaml>)  [instantiable | review | determination | artifact | critical feedback]
       - [**validate**](<../entities/validate.yaml>)  [instantiable | validate | determination | subject + condition | validity verdict]
+      - [**test**](<../entities/test.yaml>)  [instantiable | test | determination | artifact + cases + expectations | pass/fail outcomes]
     - [extractive algorithmic pattern](<../entities/extractive algorithmic pattern.yaml>)  [meta]  (locates/derives a sub-part)
       - [**in-context retrieve**](<../entities/in-context retrieve.yaml>)  [instantiable | retrieve | determination | query + source | located content/structure]
         - [**parse**](<../entities/parse.yaml>)  [instantiable | parse | determination | unstructured input | structured representation]
@@ -18,6 +19,7 @@
         - [**aspectual analyze**](<../entities/aspectual analyze.yaml>)  [instantiable | analyze | determination | input + aspect | interpretation under aspect]
           - [**analyze common features**](<../entities/analyze common features.yaml>)  [instantiable | analyze | determination | items | common features]
           - [**analyze different features**](<../entities/analyze different features.yaml>)  [instantiable | analyze | determination | items | differing features]
+      - [**debug**](<../entities/debug.yaml>)  [instantiable | debug | determination | artifact with defect | root cause explanation]
   - [generative algorithmic pattern](<../entities/generative algorithmic pattern.yaml>)  [meta | outputNature: composition]
     - [productive algorithmic pattern](<../entities/productive algorithmic pattern.yaml>)  [meta]  (new content from scratch)
       - [**create**](<../entities/create.yaml>)  [instantiable | create | composition | description/spec | newly composed text]
@@ -26,10 +28,14 @@
         - [**create new disjoint item**](<../entities/create new disjoint item.yaml>)  [instantiable | create | composition | items + class | disjoint item]
         - [**identify grouping name**](<../entities/identify grouping name.yaml>)  [instantiable | identify | composition | items | class/group name]
       - [**brainstorm**](<../entities/brainstorm.yaml>)  [instantiable | brainstorm | composition | seed input/theme | multiple candidate ideas]
+      - [**document**](<../entities/document.yaml>)  [instantiable | document | composition | artifact + documentation spec | documentation/comments]
     - [transformative algorithmic pattern](<../entities/transformative algorithmic pattern.yaml>)  [meta]  (transform existing text)
       - [**rewrite**](<../entities/rewrite.yaml>)  [instantiable | rewrite | composition | existing text | transformed text]
-      - [**reorganize**](<../entities/reorganize.yaml>)  [instantiable | reorganize | composition | existing text | reorganized text]
         - [**aspectual rewrite**](<../entities/aspectual rewrite.yaml>)  [instantiable | rewrite | composition | text + aspect | text under aspect]
+      - [**reorganize**](<../entities/reorganize.yaml>)  [instantiable | reorganize | composition | existing text | reorganized text]
+      - [**refactor**](<../entities/refactor.yaml>)  [instantiable | refactor | composition | existing code + quality objective | restructured code]
+      - [**fix**](<../entities/fix.yaml>)  [instantiable | fix | composition | code/text + defect | corrected code/text]
+      - [**optimize**](<../entities/optimize.yaml>)  [instantiable | optimize | composition | code/text + quality objective | improved code/text]
     - [compositional algorithmic pattern](<../entities/compositional algorithmic pattern.yaml>)  [meta]  (combine inputs into a whole)
       - [**synthesis**](<../entities/synthesis.yaml>)  [instantiable | synthesize | composition | sources | coherent text]
         - [**answer**](<../entities/answer.yaml>)  [instantiable | answer | composition | question | direct answer]  ⚠ also subclassOf in-context retrieve

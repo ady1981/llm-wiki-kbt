@@ -1,0 +1,30 @@
+name: refactor
+schema: generative_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that restructures existing code to improve its internal design — readability, modularity, or maintainability — while preserving its external behavior.
+description: |
+  - Direct action: a single restructuring of existing code
+  - Distinct from `rewrite` (which changes the surface form while preserving content) and `reorganize` (which preserves both content and wording) — refactor changes the internal structure and naming while preserving external behavior
+  - Subclass of `transformative algorithmic pattern`
+essentialFeatures:
+  actionVerb: refactor
+  isAtomicDirectAction: true
+  outputNature: composition
+  triggerPhrase: Refactor the code to improve its internal structure
+  inputKind: existing code plus the target quality objective
+  outputKind: restructured code with preserved external behavior
+  promptTemplate: |
+    Refactor the code to improve its internal structure
+    {code}
+    {quality_objective}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - code
+    - quality_objective
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: restructured code with preserved external behavior

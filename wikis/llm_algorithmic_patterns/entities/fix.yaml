@@ -1,0 +1,31 @@
+name: fix
+schema: generative_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that corrects a defect or error in existing code or text, producing a corrected version.
+description: |
+  - Direct action: a single correction of an existing defect
+  - Distinct from `rewrite` and `reorganize` (which are quality-neutral transformations of existing text) — fix targets the removal of a specific defect
+  - Distinct from `debug` (which locates and explains the root cause) — fix produces the corrected artifact
+  - Subclass of `transformative algorithmic pattern`
+essentialFeatures:
+  actionVerb: fix
+  isAtomicDirectAction: true
+  outputNature: composition
+  triggerPhrase: Fix the defect in the input
+  inputKind: existing code or text plus the defect to correct
+  outputKind: corrected code or text
+  promptTemplate: |
+    Fix the defect in the input
+    {code_or_text}
+    {defect_description}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - code_or_text
+    - defect_description
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: corrected code or text

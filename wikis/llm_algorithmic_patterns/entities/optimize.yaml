@@ -1,0 +1,30 @@
+name: optimize
+schema: generative_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that improves existing code or text against a stated quality objective — such as performance, efficiency, or readability — while preserving its intended function.
+description: |
+  - Direct action: a single improvement of existing code or text
+  - Distinct from `rewrite` and `reorganize` (which are quality-neutral transformations) — optimize improves against a stated quality metric
+  - Subclass of `transformative algorithmic pattern`
+essentialFeatures:
+  actionVerb: optimize
+  isAtomicDirectAction: true
+  outputNature: composition
+  triggerPhrase: Optimize the input against the stated objective
+  inputKind: existing code or text plus the target quality objective
+  outputKind: improved code or text
+  promptTemplate: |
+    Optimize the input against the stated objective
+    {code_or_text}
+    {quality_objective}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - code_or_text
+    - quality_objective
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: improved code or text

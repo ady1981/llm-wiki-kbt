@@ -1,0 +1,31 @@
+name: debug
+schema: analytical_algorithmic_pattern_schema
+kind: entity
+definition: |
+  An LLM algorithmic pattern that locates and explains the root cause of a defect in code or an artifact.
+description: |
+  - Direct action: a single localization and explanation of a defect's root cause
+  - Distinct from `analyze` (which produces a general interpretation of the input's meaning) — debug is the defect-specific root-causing action
+  - Distinct from `fix` (which produces the corrected artifact) — debug produces the diagnosis only
+  - Subclass of `interpretive algorithmic pattern`
+essentialFeatures:
+  actionVerb: debug
+  isAtomicDirectAction: true
+  outputNature: determination
+  triggerPhrase: Debug the artifact and identify the root cause of the defect
+  inputKind: artifact exhibiting a defect
+  outputKind: root cause explanation of the defect
+  promptTemplate: |
+    Debug the artifact and identify the root cause of the defect
+    {artifact}
+    {symptom_description}
+    {retrieval_specification}
+    {reasoning_specification}
+    {output_format_specification}
+  promptTemplateVariables:
+    - artifact
+    - symptom_description
+    - retrieval_specification
+    - reasoning_specification
+    - output_format_specification
+  outputDataItem: root cause explanation of the defect
