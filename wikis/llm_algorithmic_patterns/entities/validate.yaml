@@ -2,20 +2,20 @@ name: validate
 schema: analytical_algorithmic_pattern_schema
 kind: entity
 definition: |
-  An LLM algorithmic pattern that checks or verifies whether the input satisfies a stated condition and produces a true, false, or undefined validity verdict.
+  An LLM algorithmic pattern that checks or verifies whether an input or artifact satisfies a stated condition or expected behavior, producing a true, false, or undefined validity verdict, or pass or fail outcomes per case.
 description: |
   - Direct action: a single validity determination
-  - Covers validity actions such as verify
+  - Covers validity actions such as verify, check, confirm, and test — whether the input satisfies a condition (yielding a validity verdict) or the artifact exhibits expected behavior against test cases (yielding per-case pass or fail outcomes)
   - Subclass of `evaluative algorithmic pattern`
 essentialAttributes:
   actionVerb: validate
   isAtomicDirectAction: true
   outputNature: determination
-  triggerPhrase: Validate or verify whether the input satisfies the condition
-  inputKind: subject plus a condition to check
-  outputKind: true, false, or undefined validity verdict
+  triggerPhrase: Validate or verify whether the input or artifact satisfies the stated condition or expected behavior
+  inputKind: subject or artifact (with per-case test inputs) plus a condition or expected behavior
+  outputKind: true, false, or undefined validity verdict, or pass or fail outcomes per case
   promptTemplate: |
-    Validate or verify whether the input satisfies the condition
+    Validate or verify whether the input or artifact satisfies the stated condition or expected behavior
     {input}
     {condition}
     {retrieval_specification}
@@ -27,4 +27,4 @@ essentialAttributes:
     - retrieval_specification
     - reasoning_specification
     - output_format_specification
-  outputDataItem: true, false, or undefined validity verdict
+  outputDataItem: true, false, or undefined validity verdict, or pass or fail outcomes per case

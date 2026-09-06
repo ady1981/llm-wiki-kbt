@@ -2,7 +2,7 @@
 
 This table maps the basic LLM **action verbs** found in prompt-engineering literature and guides on the Internet onto the existing `actionVerb` entities of the `llm_algorithmic_patterns` wiki.
 
-Existing `actionVerb` values (the covering set): `analyze`, `answer`, `brainstorm`, `classify`, `create`, `debug`, `decompose`, `document`, `evaluate`, `fix`, `identify`, `list`, `optimize`, `parse`, `refactor`, `reorganize`, `retrieve`, `review`, `rewrite`, `synthesize`, `test`, `validate`.
+Existing `actionVerb` values (the covering set): `analyze`, `answer`, `brainstorm`, `classify`, `create`, `debug`, `decompose`, `document`, `evaluate`, `fix`, `identify`, `list`, `optimize`, `parse`, `refactor`, `reorganize`, `retrieve`, `review`, `rewrite`, `synthesize`, `validate`.
 
 Coverage is judged by the semantic intension of each existing action verb (as stated in its entity `definition`/`description`), not by verb string equality.
 
@@ -117,7 +117,7 @@ Column `What values types to set to the `promptTemplateVariables`?` lists, for t
 | sequence | Yes | reorganize | `text` (material to order); `arrangement_specification` (target sequence); `retrieval_specification`, `reasoning_specification`, `output_format_specification` |
 | coordinate | Yes | reorganize | `text` (parts to coordinate); `arrangement_specification` (target arrangement); `retrieval_specification`, `reasoning_specification`, `output_format_specification` |
 | **Verification & Validation** | | | |
-| test | Yes | test | `artifact` (artifact under test); `test_cases` (cases); `expectations` (expected behavior); `retrieval_specification`, `reasoning_specification`, `output_format_specification` |
+| test | Yes | validate | `input` (artifact under test with its per-case test inputs); `condition` (expected behavior); `retrieval_specification`, `reasoning_specification`, `output_format_specification` |
 | verify | Yes | validate | `input` (subject to check); `condition` (correctness condition); `retrieval_specification`, `reasoning_specification`, `output_format_specification` |
 | validate | Yes | validate | `input` (subject to check); `condition` (stated condition); `retrieval_specification`, `reasoning_specification`, `output_format_specification` |
 | check | Yes | validate | `input` (subject to check); `condition` (condition to satisfy); `retrieval_specification`, `reasoning_specification`, `output_format_specification` |
