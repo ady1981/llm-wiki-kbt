@@ -248,3 +248,150 @@
     - all_observed_planets_exhibit_elliptical_motion
   range:
     - induction law
+
+- name: inertia_observation_1
+  kind: entity
+  schema: particular_observation_schema
+  definition: Observation of a body at rest on a level, near-frictionless surface with zero net force, recording that it remains at rest
+  essentialFeatures:
+    observedBody: body_at_rest
+    netForce: zero
+    observedMotionState: at_rest
+    observedVelocityChange: none
+  accidentalFeatures:
+    observer: Galileo Galilei
+    surfaceFriction: negligible
+    location: inclined_plane_apparatus
+    observationDate: "1604"
+
+- name: inertia_observation_2
+  kind: entity
+  schema: particular_observation_schema
+  definition: Observation of a body sliding on a near-frictionless horizontal surface with zero net force, recording its uniform straight-line motion at constant speed
+  essentialFeatures:
+    observedBody: sliding_body
+    netForce: zero
+    observedMotionState: uniform_straight_line_motion
+    observedVelocityChange: none
+  accidentalFeatures:
+    observer: Galileo Galilei
+    surfaceFriction: negligible
+    location: horizontal_plane_apparatus
+    observationDate: "1604"
+
+- name: inertia_observation_3
+  kind: entity
+  schema: particular_observation_schema
+  definition: Observation of a ball rolling down successively shallower inclined planes, extrapolating that as the slope tends to zero the acceleration tends to zero and the motion approaches uniform straight-line motion
+  essentialFeatures:
+    observedBody: rolling_ball
+    netForce: tending_to_zero
+    observedMotionState: approaching_uniform_straight_line_motion
+    observedVelocityChange: approaching_zero
+  accidentalFeatures:
+    observer: Galileo Galilei
+    surfaceFriction: negligible
+    location: inclined_plane_apparatus
+    observationDate: "1604"
+
+- name: inertia_observation_1 instanceOf particular observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - inertia_observation_1
+  range:
+    - particular observation
+
+- name: inertia_observation_2 instanceOf particular observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - inertia_observation_2
+  range:
+    - particular observation
+
+- name: inertia_observation_3 instanceOf particular observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - inertia_observation_3
+  range:
+    - particular observation
+
+- name: the Law of Inertia
+  kind: entity
+  schema: induction_law_schema
+  definition: Newton's first law of motion — the principle of inertia — every body perseveres in its state of rest, or of uniform motion in a straight line, unless it is compelled to change that state by forces impressed upon it, as induced from Galileo's inclined-plane observations and codified by Isaac Newton in the Principia (1687)
+  description: |
+    - Established through enumerative induction from particular observations of force-free motion
+  essentialFeatures:
+    generalizedEssentialAttributes:
+      - netForce
+      - observedMotionState
+      - observedVelocityChange
+  accidentalFeatures:
+    historicalOrigin: Developed by Galileo Galilei from inclined-plane experiments; codified by Isaac Newton, Principia, 1687
+    alternativeNames: Newton's first law of motion; the principle of inertia
+    domainOfValidity: inertial frames of reference in classical mechanics
+    refinedBy: General relativity (extends inertia to non-inertial frames)
+
+- name: the Law of Inertia instanceOf induction law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the Law of Inertia
+  range:
+    - induction law
+
+- name: the Law of Inertia hasEvidence inertia_observation_1
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+    - the Law of Inertia
+  range:
+    - particular observation
+
+- name: the Law of Inertia hasEvidence inertia_observation_2
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+    - the Law of Inertia
+  range:
+    - particular observation
+
+- name: the Law of Inertia hasEvidence inertia_observation_3
+  kind: relation
+  schema: hasEvidence_schema
+  domain:
+    - the Law of Inertia
+  range:
+    - particular observation
+
+- name: the Law of Inertia appliesInferencePrinciple induction principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+    - the Law of Inertia
+  range:
+    - induction principle
+
+- name: all_bodies_preserve_their_state_of_motion
+  kind: entity
+  schema: entity_schema
+  definition: A general statement — "all bodies preserve their state of rest or of uniform straight-line motion unless acted upon by a net force" — inferred by enumerative induction from the particular inertial observations, prior to being established as the Law of Inertia
+
+- name: all_bodies_preserve_their_state_of_motion instanceOf general statement
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all_bodies_preserve_their_state_of_motion
+  range:
+    - general statement
+
+- name: all_bodies_preserve_their_state_of_motion establishedAsLaw the Law of Inertia
+  kind: relation
+  schema: establishedAsLaw_schema
+  domain:
+    - all_bodies_preserve_their_state_of_motion
+  range:
+    - induction law
