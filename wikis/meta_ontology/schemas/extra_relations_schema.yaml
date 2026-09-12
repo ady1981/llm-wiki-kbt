@@ -136,9 +136,9 @@
 - name: isPropositionalFormulationOf_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a premise or a premise instance, i.e., a statement positioned as the input of an inference) is the propositional formulation of the range entity (an evidence / particular observation class or instance), under the logical perspective of consideration
-    - It makes explicit the claim of premise.yaml:9 — "evidence becomes a premise only when formulated as a statement inside an inference": a particular observation (dual-classified as premise AND evidence) and its reformulation as a pure propositional premise are linked by this relation
-    - Non-symmetric and non-transitive: the statement formulates the evidence, not vice versa, and formulation chains do not compose transitively
+    - This relation describes a relationship where the domain entity (a premise or a premise instance, i.e., a proposition positioned as the input of an inference) is the propositional formulation of the range entity (an evidence / particular observation class or instance), under the logical perspective of consideration
+    - It makes explicit the claim of premise.yaml:10 — "evidence becomes a premise only when formulated as a proposition inside an inference": a particular observation (dual-classified as premise AND evidence) and its reformulation as a pure propositional premise are linked by this relation
+    - Non-symmetric and non-transitive: the proposition formulates the evidence, not vice versa, and formulation chains do not compose transitively
     - Domain is given as CLASS NAMES — subclasses (e.g., particular observation, which is subclassOf premise) and premise instances satisfy the domain; an instance links to the class that types its premise, not necessarily to a named individual premise
     - Range is given as CLASS NAMES — subclasses (e.g., particular observation, which is subclassOf evidence) and evidence instances satisfy the range; an instance links to the class that types its evidence, not necessarily to a named individual evidence
     - NOTE: this class-name-as-range convention reuses the deliberate pattern chosen for hasEvidence_schema and appliesInferencePrinciple_schema; any subclass-of-domain / subclass-of-range is a valid value
@@ -286,32 +286,36 @@
 - name: hasPremise_schema
   extends: structuralPartOf_schema
   description: |
-    - This relation describes the structural parts of a propositional argument — the premises that serve as inputs to propositional logic inference
-    - Extends structuralPartOf_schema because premises are essential constituents: a propositional argument cannot function as an argument without them
-    - Domain: propositional argument
+    - This relation describes the structural parts of an argument — the premises that serve as inputs to inference (propositional or quantifier logic)
+    - Extends structuralPartOf_schema because premises are essential constituents: an argument cannot function as an argument without them
+    - Domain: propositional argument | quantified argument
     - Range: premise (and subclasses like particular observation)
     - Non-functional: an argument can have multiple premises
     - Non-inverse-functional: a premise can belong to multiple arguments
   domain:
     - propositional argument
+    - quantified argument
   range:
     - premise
+  aggregationType: union
   isFunctional: false
   isInverseFunctional: false
 
 - name: hasConclusion_schema
   extends: structuralPartOf_schema
   description: |
-    - This relation describes the structural parts of a propositional argument — the conclusions derived from premises via propositional logic inference
-    - Extends structuralPartOf_schema because conclusions are essential constituents: a propositional argument cannot function as an argument without them
-    - Domain: propositional argument
+    - This relation describes the structural parts of an argument — the conclusions derived from premises via inference (propositional or quantifier logic)
+    - Extends structuralPartOf_schema because conclusions are essential constituents: an argument cannot function as an argument without them
+    - Domain: propositional argument | quantified argument
     - Range: conclusion (and subclasses like general statement, law, etc.)
     - Non-functional: an argument can have multiple conclusions (though typically one)
     - Non-inverse-functional: a conclusion can belong to multiple arguments
   domain:
     - propositional argument
+    - quantified argument
   range:
     - conclusion
+  aggregationType: union
   isFunctional: false
   isInverseFunctional: false
 

@@ -24,14 +24,10 @@
             <input type="text" id="search" placeholder="Search entity...">
             <div id="focus-label" style="min-height:1.2em;margin:5px 0;font-size:13px;"></div>
 
-            <h3>Entity Schemas</h3>
-            <div class="legend"><div><span style="background:#4A90D9;padding:2px 8px;margin-right:5px;">&nbsp;</span>entity</div>
-<div><span style="background:#50C878;padding:2px 8px;margin-right:5px;">&nbsp;</span>proposition</div>
-<div><span style="background:#FF8C00;padding:2px 8px;margin-right:5px;">&nbsp;</span>evidence</div>
-<div><span style="background:#FFA500;padding:2px 8px;margin-right:5px;">&nbsp;</span>particular_observation</div>
-<div><span style="background:#DC143C;padding:2px 8px;margin-right:5px;">&nbsp;</span>induction_law</div>
-<div><span style="background:#B22222;padding:2px 8px;margin-right:5px;">&nbsp;</span>deductive_law</div>
-<div><span style="background:#9370DB;padding:2px 8px;margin-right:5px;">&nbsp;</span>aspectedEntity</div>
+            <h3>Entity Namespaces</h3>
+            <div class="legend"><div><span style="background:#4A90D9;padding:2px 8px;margin-right:5px;">&nbsp;</span>meta</div>
+<div><span style="background:#50C878;padding:2px 8px;margin-right:5px;">&nbsp;</span>logic</div>
+<div><span style="background:#FF8C00;padding:2px 8px;margin-right:5px;">&nbsp;</span>research</div>
 </div>
 
             <h3>Relation Types</h3>
@@ -75,14 +71,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>propositional argument</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.<br><br>- A `system`; validity depends solely on logical form\n- Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)...",
+    "title": "<b>propositional argument</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.<br><br>- A `system`; validity depends solely on logical form\n- Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -93,7 +89,7 @@
   {
     "id": "ID attribute",
     "label": "ID attribute(0)",
-    "x": 2600,
+    "x": 2800,
     "y": 750,
     "fixed": {
       "x": true,
@@ -107,7 +103,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>ID attribute</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An essential attribute whose value uniquely identifies an entity<br><br>- The design mechanism for modeling identity and persistence over time (see `identity and persistence via ID essential attribute axiom`)...",
+    "title": "<b>ID attribute</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An essential attribute whose value uniquely identifies an entity<br><br>- The design mechanism for modeling identity and persistence over time (see `identity and persistence via ID essential attribute axiom`)...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -125,14 +121,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>research</b><br>Schema: entity_schema<br>Subclasses: 2<br>Parts: 3<br>Instances: 0<br><b>Total: 5</b><br><br>A systematic process of inquiry aimed at discovering, interpreting, or revising knowledge.<br><br>- A `system`; employs a `methodological approach` and a `perspective of consideration` (research hasPart ...)\n- Specialized by `experimental research` and `observational research`...",
+    "title": "<b>research</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 2<br>Parts: 3<br>Instances: 0<br><b>Total: 5</b><br><br>A systematic process of inquiry aimed at discovering, interpreting, or revising knowledge.<br><br>- A `system`; employs a `methodological approach` and a `perspective of consideration` (research hasPart ...)\n- Specialized by `experimental research` and `observational research`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -157,7 +153,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>axiom</b><br>Schema: proposition_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 7<br><b>Total: 7</b><br><br>A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning.<br><br>- Plays the structural role of `premise` in deductive reasoning\n- Not testable (unlike `hypothesis`), not the conclusion of any inference (unlike `general statement`), not an invariant regularity (unl...",
+    "title": "<b>axiom</b><br>Namespace: logic<br>Schema: proposition_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 7<br><b>Total: 7</b><br><br>A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning.<br><br>- Plays the structural role of `premise` in deductive reasoning\n- Not testable (unlike `hypothesis`), not the conclusion of any inference (unlike `general statement`), not an invariant regularity (unl...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -168,21 +164,21 @@
   {
     "id": "quantified statement",
     "label": "quant stmt(0)",
-    "x": 2400,
+    "x": 2600,
     "y": 600,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>quantified statement</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A declarative statement whose truth value depends on predicates, variables, and quantifiers (universal \u2200 or existential \u2203) over a domain of discourse.<br><br>- A `proposition` analyzed by quantifier logic...",
+    "title": "<b>quantified statement</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A declarative statement whose truth value depends on predicates, variables, and quantifiers (universal \u2200 or existential \u2203) over a domain of discourse.<br><br>- A `proposition` analyzed by quantifier logic\n- Classifies a `proposition` by logical form (an explicit quantifier \u2200/\u2203 over a domain), orthogonal to the argument-relative roles `premise`/`conclusion`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -200,14 +196,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>observational research</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.<br><br>- Contrasts with `experimental research`; produces particular observations as evidence...",
+    "title": "<b>observational research</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.<br><br>- Contrasts with `experimental research`; produces particular observations as evidence...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -225,14 +221,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>methodological approach</b><br>Schema: entity_schema<br>Subclasses: 1<br>Parts: 0<br>Instances: 0<br><b>Total: 1</b><br><br>The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective.<br><br>- A part of `perspective of consideration`; specialized by `decompositional method`...",
+    "title": "<b>methodological approach</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 1<br>Parts: 0<br>Instances: 0<br><b>Total: 1</b><br><br>The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective.<br><br>- A part of `perspective of consideration`; specialized by `decompositional method`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -243,21 +239,21 @@
   {
     "id": "concern",
     "label": "concern(0)",
-    "x": 1600,
+    "x": 2600,
     "y": 450,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>concern</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A matter of interest or importance that demands attention within a perspective of consideration, carrying a hypothesis as its required content \u2014 one is concerned that the hypothesis may hold<br><br>- Requires at least one hypothesis as its content (concernHasHypothesis); hypothesis is the only possible content type for a concern\n- May be expressed as an argument (concernIsExpressedAs)\n- May esca...",
+    "title": "<b>concern</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A matter of interest or importance that demands attention within a perspective of consideration, carrying a hypothesis as its required content \u2014 one is concerned that the hypothesis may hold<br><br>- Requires at least one hypothesis as its content (concernHasHypothesis); hypothesis is the only possible content type for a concern\n- May be expressed as an argument (concernIsExpressedAs)\n- May esca...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -268,21 +264,21 @@
   {
     "id": "problem",
     "label": "problem(0)",
-    "x": 2000,
+    "x": 1400,
     "y": 450,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>problem</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A question or gap characterized by a discrepancy between a current state and a desired state.<br><br>- May be decomposed into subproblems via `decompositional method`; may have one or more `solution`s...",
+    "title": "<b>problem</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A question or gap characterized by a discrepancy between a current state and a desired state.<br><br>- May be decomposed into subproblems via `decompositional method`; may have one or more `solution`s...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -293,21 +289,21 @@
   {
     "id": "cause",
     "label": "cause(0)",
-    "x": 600,
+    "x": 1000,
     "y": 900,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>cause</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A phenomenon so linked to another phenomenon (the effect) that its event inevitably leads to the effect's event, and its elimination inevitably eliminates the effect.<br><br>- Counterfactually grounds `effect`: removing the cause removes the effect\n- The cause-effect relation is asymmetric and irreflexive; effects may serve as causes of further effects...",
+    "title": "<b>cause</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A phenomenon so linked to another phenomenon (the effect) that its event inevitably leads to the effect's event, and its elimination inevitably eliminates the effect.<br><br>- Counterfactually grounds `effect`: removing the cause removes the effect\n- The cause-effect relation is asymmetric and irreflexive; effects may serve as causes of further effects...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -332,7 +328,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>concrete</b><br>Schema: entity_schema<br>Subclasses: 6<br>Parts: 0<br>Instances: 0<br><b>Total: 6</b><br><br>A physical or spatially-temporally situated entity that exists in reality<br><br>- Disjoint from `abstract`...",
+    "title": "<b>concrete</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 6<br>Parts: 0<br>Instances: 0<br><b>Total: 6</b><br><br>A physical or spatially-temporally situated entity that exists in reality<br><br>- Disjoint from `abstract`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -350,14 +346,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>conceptual system</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 1<br>Instances: 0<br><b>Total: 1</b><br><br>A system composed of non-physical objects, i.e. ideas or concepts.<br><br>- An `abstract` system; exists independently of space and time\n- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)...",
+    "title": "<b>conceptual system</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 1<br>Instances: 0<br><b>Total: 1</b><br><br>A system composed of non-physical objects, i.e. ideas or concepts.<br><br>- An `abstract` system; exists independently of space and time\n- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -382,7 +378,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>proposition</b><br>Schema: proposition_schema<br>Subclasses: 10<br>Parts: 0<br>Instances: 0<br><b>Total: 10</b><br><br>A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.<br><br>- Truth-bearing, independent of structural role\n- Occupies `premise` or `conclusion` roles in inference; essential attribute `isPropositionalAtomic`...",
+    "title": "<b>proposition</b><br>Namespace: logic<br>Schema: proposition_schema<br>Subclasses: 10<br>Parts: 0<br>Instances: 0<br><b>Total: 10</b><br><br>A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.<br><br>- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -393,21 +389,21 @@
   {
     "id": "conceptual framework",
     "label": "concept frm(4)",
-    "x": 600,
+    "x": 400,
     "y": 450,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>conceptual framework</b><br>Schema: entity_schema<br>Subclasses: 3<br>Parts: 1<br>Instances: 0<br><b>Total: 4</b><br><br>An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose.<br><br>- Distinct from `conceptual system`: a framework organizes ideas toward a purpose; a system is the set of non-physical objects itself\n- A part of `research` (research hasPart conceptual framework)...",
+    "title": "<b>conceptual framework</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 3<br>Parts: 1<br>Instances: 0<br><b>Total: 4</b><br><br>An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose.<br><br>- Distinct from `conceptual system`: a framework organizes ideas toward a purpose; a system is the set of non-physical objects itself\n- A part of `research` (research hasPart conceptual framework)...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -432,7 +428,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>entity</b><br>Schema: entity_schema<br>Subclasses: 64<br>Parts: 0<br>Instances: 0<br><b>Total: 64</b><br><br>The foundational root class that encompasses all Ideal or Real Beings<br><br>- Root of the subclass hierarchy: every entity is a subclass of entity by default\n- Exhaustively partitioned via `disjointUnionOf` into `concrete` | `abstract` and `meta entity` | `instantiable`...",
+    "title": "<b>entity</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 64<br>Parts: 0<br>Instances: 0<br><b>Total: 64</b><br><br>The foundational root class that encompasses all Ideal or Real Beings<br><br>- Root of the subclass hierarchy: every entity is a subclass of entity by default\n- Exhaustively partitioned via `disjointUnionOf` into `concrete` | `abstract` and `meta entity` | `instantiable`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -443,7 +439,7 @@
   {
     "id": "concept intension",
     "label": "concept int(0)",
-    "x": 2600,
+    "x": 3000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -457,7 +453,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>concept intension</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The internal content (or meaning) of a concept \u2014 the set of essential attributes that constitute its definition and determine which entities fall under it.<br><br>- The intension of a concept is its sense (connotation)\n- The connotation that determines the concept's `concept extension`\n- The `definition` field of an entity expresses its intension; intension is ...",
+    "title": "<b>concept intension</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The internal content (or meaning) of a concept \u2014 the set of essential attributes that constitute its definition and determine which entities fall under it.<br><br>- The intension of a concept is its sense (connotation)\n- The connotation that determines the concept's `concept extension`\n- The `definition` field of an entity expresses its intension; intension is ...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -468,21 +464,21 @@
   {
     "id": "quantified argument",
     "label": "quant arg(0)",
-    "x": 2000,
+    "x": 1800,
     "y": 600,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>quantified argument</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An abstract reasoning structure where premises and/or conclusion contain quantified statements and inference proceeds via rules of quantifier logic.<br><br>- A `system`; internal structure (predicates, variables, quantifiers) is essential\n- Contains `quantified statement`s (hasQuantifiedStatement)...",
+    "title": "<b>quantified argument</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An abstract reasoning structure where premises and/or conclusion contain quantified statements and inference proceeds via rules of quantifier logic.<br><br>- A `system`; internal structure (predicates, variables, quantifiers) is essential\n- Contains `quantified statement`s (hasQuantifiedStatement)...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -500,14 +496,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>experiment</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 3<br>Instances: 0<br><b>Total: 3</b><br><br>A controlled event in which a researcher manipulates variables (causes) to observe effects, conducted to test a hypothesis or establish causal relationships.<br><br>- Implements `experimental research` (implements relation); a concrete `event`\n- Distinct from `observational study`: experiments require deliberate manipulation...",
+    "title": "<b>experiment</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 3<br>Instances: 0<br><b>Total: 3</b><br><br>A controlled event in which a researcher manipulates variables (causes) to observe effects, conducted to test a hypothesis or establish causal relationships.<br><br>- Implements `experimental research` (implements relation); a concrete `event`\n- Distinct from `observational study`: experiments require deliberate manipulation...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -532,7 +528,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>meta entity</b><br>Schema: entity_schema<br>Subclasses: 61<br>Parts: 0<br>Instances: 0<br><b>Total: 61</b><br><br>An entity that cannot have direct instances, disjoint from the instantiable class<br><br>- Same identity as `noninstantiable` (sameIdentityAs); mutually disjoint with `instantiable`...",
+    "title": "<b>meta entity</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 61<br>Parts: 0<br>Instances: 0<br><b>Total: 61</b><br><br>An entity that cannot have direct instances, disjoint from the instantiable class<br><br>- Same identity as `noninstantiable` (sameIdentityAs); mutually disjoint with `instantiable`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -543,21 +539,21 @@
   {
     "id": "premise",
     "label": "premise(2)",
-    "x": 1000,
+    "x": 800,
     "y": 600,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>premise</b><br>Schema: entity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>A statement or proposition positioned as an input from which an inference proceeds.<br><br>- The input structural role of `proposition`; complements `conclusion`\n- Orthogonal to evidence: evidence becomes a premise only when formulated as a statement inside an inference...",
+    "title": "<b>premise</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>A proposition positioned as an input from which an inference proceeds.<br><br>- The input structural role of `proposition`; complements `conclusion`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -568,21 +564,21 @@
   {
     "id": "inference principle",
     "label": "infer princ(2)",
-    "x": 800,
+    "x": 1000,
     "y": 600,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>inference principle</b><br>Schema: entity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>An abstract principle that governs the justified passage from premises to a conclusion within a logical framework.<br><br>- Normative role: prescribes which passages from premises to conclusions are justified\n- Never itself a law (disjoint with `induction law`); specialized by `induction principle` and `deduction princip...",
+    "title": "<b>inference principle</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>An abstract principle that governs the justified passage from premises to a conclusion within a logical framework.<br><br>- Normative role: prescribes which passages from premises to conclusions are justified\n- Never itself a law (disjoint with `induction law`); specialized by `induction principle` and `deduction princip...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -593,7 +589,7 @@
   {
     "id": "atomic",
     "label": "atomic(1)",
-    "x": 1200,
+    "x": 1000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -607,7 +603,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>atomic</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 1<br><b>Total: 1</b><br><br>An abstract instantiable entity characterizing the property of being indecomposable into parts in a given abstract direction<br><br>- Serves as an essential attribute marking that an entity cannot be decomposed in this direction...",
+    "title": "<b>atomic</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 1<br><b>Total: 1</b><br><br>An abstract instantiable entity characterizing the property of being indecomposable into parts in a given abstract direction<br><br>- Serves as an essential attribute marking that an entity cannot be decomposed in this direction...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -625,14 +621,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>perspective of consideration</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 18<br>Instances: 3<br><b>Total: 21</b><br><br>The comprehensive framework through which reasoning or evaluation is conducted, integrating nine components into a unified structure that determines how information is interpreted.<br><br>- Parts: `viewpoint`, `frame of reference`, `scope of consideration`, `evaluation criteria`, `temporal dimension of consideration`, `relational context`, `purpose of consideration`, `methodological ap...",
+    "title": "<b>perspective of consideration</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 18<br>Instances: 3<br><b>Total: 21</b><br><br>The comprehensive framework through which reasoning or evaluation is conducted, integrating nine components into a unified structure that determines how information is interpreted.<br><br>- Parts: `viewpoint`, `frame of reference`, `scope of consideration`, `evaluation criteria`, `temporal dimension of consideration`, `relational context`, `purpose of consideration`, `methodological ap...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -643,21 +639,21 @@
   {
     "id": "law",
     "label": "law(2)",
-    "x": 200,
+    "x": 0,
     "y": 900,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>law</b><br>Schema: entity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain.<br><br>- A `conclusion` and `general statement`; holds necessarily (lawlike) over all instances in its domain\n- Depends on an `inference principle` (law dependsOn inference principle)\n- Specialized by `induc...",
+    "title": "<b>law</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain.<br><br>- A `conclusion` and `general statement`; holds necessarily (lawlike) over all instances in its domain\n- Depends on an `inference principle` (law dependsOn inference principle)\n- Specialized by `induc...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -668,21 +664,21 @@
   {
     "id": "solution",
     "label": "solution(0)",
-    "x": 2200,
+    "x": 2400,
     "y": 450,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>solution</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An outcome that resolves a problem by eliminating the discrepancy between the current and desired state.<br><br>- Result of applying a methodological approach (e.g. `decompositional method`) to a `problem`...",
+    "title": "<b>solution</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An outcome that resolves a problem by eliminating the discrepancy between the current and desired state.<br><br>- Result of applying a methodological approach (e.g. `decompositional method`) to a `problem`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -693,21 +689,21 @@
   {
     "id": "induction principle",
     "label": "induct princ(0)",
-    "x": 2800,
+    "x": 3200,
     "y": 750,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>induction principle</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The inference principle by which a general statement (conclusion) is inferred from particular observations (premises).<br><br>- Ampliative/non-monotonic: the conclusion is not guaranteed (unlike `deduction principle`)\n- The principle applied by `induction law` via appliesInferencePrinciple...",
+    "title": "<b>induction principle</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The inference principle by which a general statement (conclusion) is inferred from particular observations (premises).<br><br>- Ampliative/non-monotonic: the conclusion is not guaranteed (unlike `deduction principle`)\n- The principle applied by `induction law` via appliesInferencePrinciple...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -718,21 +714,21 @@
   {
     "id": "decompositional method",
     "label": "decomp meth(0)",
-    "x": 1000,
+    "x": 600,
     "y": 900,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>decompositional method</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A methodological approach that resolves a problem by decomposing it into subproblems, solving each, and composing the results.<br><br>- Relies on the part-whole relationship between a problem and its subproblems\n- A subclass of `methodological approach`...",
+    "title": "<b>decompositional method</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A methodological approach that resolves a problem by decomposing it into subproblems, solving each, and composing the results.<br><br>- Relies on the part-whole relationship between a problem and its subproblems\n- A subclass of `methodological approach`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -743,21 +739,21 @@
   {
     "id": "particular observation",
     "label": "part observ(0)",
-    "x": 2000,
+    "x": 1400,
     "y": 750,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#FFA500",
-      "border": "#FFA500",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#FFA500",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>particular observation</b><br>Schema: particular_observation_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A premise reporting an individual observed instance or case that serves as evidence for inductive generalization.<br><br>- A particular observation occupies the intersection of the structural (premise) and epistemic (evidence) roles \u2014 it is both a premise (input to an inference) and evidence (information supporting a pr...",
+    "title": "<b>particular observation</b><br>Namespace: research<br>Schema: particular_observation_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A premise reporting an individual observed instance or case that serves as evidence for inductive generalization.<br><br>- A particular observation occupies the intersection of the structural (premise) and epistemic (evidence) roles \u2014 it is both a premise (input to an inference) and evidence (information supporting a pr...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -782,7 +778,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>abstract</b><br>Schema: entity_schema<br>Subclasses: 53<br>Parts: 0<br>Instances: 0<br><b>Total: 53</b><br><br>A non-physical entity that exists independently of space and time<br><br>- Examples: mathematical objects, concepts, propositions\n- Disjoint from `concrete`...",
+    "title": "<b>abstract</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 53<br>Parts: 0<br>Instances: 0<br><b>Total: 53</b><br><br>A non-physical entity that exists independently of space and time<br><br>- Examples: mathematical objects, concepts, propositions\n- Disjoint from `concrete`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -800,14 +796,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>observational study</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 1<br>Instances: 0<br><b>Total: 1</b><br><br>An event in which a researcher observes and records a phenomenon as it naturally occurs, without intervention.<br><br>- Implements `observational research`; a concrete `event`\n- Contrasts with `experiment`: no deliberate intervention...",
+    "title": "<b>observational study</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 1<br>Instances: 0<br><b>Total: 1</b><br><br>An event in which a researcher observes and records a phenomenon as it naturally occurs, without intervention.<br><br>- Implements `observational research`; a concrete `event`\n- Contrasts with `experiment`: no deliberate intervention...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -832,7 +828,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>essential attribute</b><br>Schema: entity_schema<br>Subclasses: 1<br>Parts: 0<br>Instances: 0<br><b>Total: 1</b><br><br>A necessary, constitutive attribute that an entity must possess to be what it is<br><br>- Disjoint from `accidental attribute`; the two exhaustively partition `attribute` via `disjointUnionOf`...",
+    "title": "<b>essential attribute</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 1<br>Parts: 0<br>Instances: 0<br><b>Total: 1</b><br><br>A necessary, constitutive attribute that an entity must possess to be what it is<br><br>- Disjoint from `accidental attribute`; the two exhaustively partition `attribute` via `disjointUnionOf`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -857,7 +853,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>noninstantiable</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An entity that cannot have instances through the instanceOf relation<br><br>- Serves as a metaclass or structural framework; supports instantiable entities\n- Same identity as `meta entity`...",
+    "title": "<b>noninstantiable</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An entity that cannot have instances through the instanceOf relation<br><br>- Serves as a metaclass or structural framework; supports instantiable entities\n- Same identity as `meta entity`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -868,21 +864,21 @@
   {
     "id": "frame of reference",
     "label": "frame ref(0)",
-    "x": 3000,
+    "x": 2000,
     "y": 750,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>frame of reference</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The background knowledge, assumptions, and cognitive framework that shape interpretation of information.<br><br>- A part of `perspective of consideration`; provides the structure through which information is interpreted...",
+    "title": "<b>frame of reference</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The background knowledge, assumptions, and cognitive framework that shape interpretation of information.<br><br>- A part of `perspective of consideration`; provides the structure through which information is interpreted...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -893,21 +889,21 @@
   {
     "id": "facet",
     "label": "facet(0)",
-    "x": 800,
+    "x": 400,
     "y": 900,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>facet</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A specific characteristic that is part of an aspect<br><br>- Part of `aspect` (facet partOf aspect)\n- Together, facets define the character and scope of an aspect...",
+    "title": "<b>facet</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A specific characteristic that is part of an aspect<br><br>- Part of `aspect` (facet partOf aspect)\n- Together, facets define the character and scope of an aspect...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -925,14 +921,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>experimental research</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 2<br>Instances: 0<br><b>Total: 2</b><br><br>A research methodological approach where the researcher manipulates variables to observe their effect on other variables.<br><br>- Contrasts with `observational research` (no arbitrary changes)\n- Establishes causal (cause-effect) relationships through controlled intervention...",
+    "title": "<b>experimental research</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 2<br>Instances: 0<br><b>Total: 2</b><br><br>A research methodological approach where the researcher manipulates variables to observe their effect on other variables.<br><br>- Contrasts with `observational research` (no arbitrary changes)\n- Establishes causal (cause-effect) relationships through controlled intervention...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -950,14 +946,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>aspect</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 2<br>Instances: 0<br><b>Total: 2</b><br><br>A distinct feature of something made salient when viewed from a particular angle within a perspective of consideration<br><br>- A part of `perspective of consideration` (aspect partOf perspective of consideration)\n- A facet of a `[[frame]]` made salient by a given `[[perspective of consideration]]`; co-defined by the frame's...",
+    "title": "<b>aspect</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 2<br>Instances: 0<br><b>Total: 2</b><br><br>A distinct feature of something made salient when viewed from a particular angle within a perspective of consideration<br><br>- A part of `perspective of consideration` (aspect partOf perspective of consideration)\n- A facet of a `[[frame]]` made salient by a given `[[perspective of consideration]]`; co-defined by the frame's...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -975,14 +971,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>general statement</b><br>Schema: entity_schema<br>Subclasses: 3<br>Parts: 0<br>Instances: 0<br><b>Total: 3</b><br><br>A universal or general proposition that is the conclusion of an inference, whether established inductively from particular observations or deductively from premises.<br><br>- Deliberate stance: free-floating propositions (definitions, postulates) are excluded from this class\n- Recorded canonically as a perspective-level axiom of `logical perspective of consideration`...",
+    "title": "<b>general statement</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 3<br>Parts: 0<br>Instances: 0<br><b>Total: 3</b><br><br>A universal or general proposition that is the conclusion of an inference, whether established inductively from particular observations or deductively from premises.<br><br>- A `proposition`; \"statement\" is an informal synonym for `proposition`\n- Deliberate stance: free-floating propositions (definitions, postulates) are excluded from this class\n- Recorded canonically as...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1007,7 +1003,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>instantiable</b><br>Schema: entity_schema<br>Subclasses: 59<br>Parts: 0<br>Instances: 0<br><b>Total: 59</b><br><br>An entity capable of having instances through the instanceOf relation<br><br>- Disjoint from `meta entity`...",
+    "title": "<b>instantiable</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 59<br>Parts: 0<br>Instances: 0<br><b>Total: 59</b><br><br>An entity capable of having instances through the instanceOf relation<br><br>- Disjoint from `meta entity`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1025,14 +1021,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>relational context</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The network of relationships an entity has with other entities within which it is interpreted.<br><br>- A part of `perspective of consideration`...",
+    "title": "<b>relational context</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The network of relationships an entity has with other entities within which it is interpreted.<br><br>- A part of `perspective of consideration`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1050,14 +1046,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>phenomenon</b><br>Schema: entity_schema<br>Subclasses: 5<br>Parts: 0<br>Instances: 0<br><b>Total: 5</b><br><br>An observable fact, event, or appearance that manifests in experience.<br><br>- Disjoint from `abstract` and `meta entity`; the object of possible experience (Kantian sense)...",
+    "title": "<b>phenomenon</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 5<br>Parts: 0<br>Instances: 0<br><b>Total: 5</b><br><br>An observable fact, event, or appearance that manifests in experience.<br><br>- Disjoint from `abstract` and `meta entity`; the object of possible experience (Kantian sense)...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1068,21 +1064,21 @@
   {
     "id": "consistency",
     "label": "consistency(0)",
-    "x": 3200,
+    "x": 1600,
     "y": 450,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>consistency</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An abstract relation of agreement between conclusions, indicating they can be simultaneously true without contradiction.<br><br>- Weaker and symmetric, distinct from entailment (consistentWith relation)...",
+    "title": "<b>consistency</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An abstract relation of agreement between conclusions, indicating they can be simultaneously true without contradiction.<br><br>- Weaker and symmetric, distinct from entailment (consistentWith relation)...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1093,21 +1089,21 @@
   {
     "id": "induction law",
     "label": "induct law(0)",
-    "x": 600,
+    "x": 400,
     "y": 1050,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#DC143C",
-      "border": "#DC143C",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#DC143C",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>induction law</b><br>Schema: induction_law_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A general statement that has been established through inductive reasoning from particular observations.<br><br>- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- I...",
+    "title": "<b>induction law</b><br>Namespace: logic<br>Schema: induction_law_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A general statement that has been established through inductive reasoning from particular observations.<br><br>- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- I...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1118,21 +1114,21 @@
   {
     "id": "viewpoint",
     "label": "viewpoint(0)",
-    "x": 1400,
+    "x": 1200,
     "y": 750,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>viewpoint</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The position or angle from which something is observed or evaluated.<br><br>- A part of `perspective of consideration`...",
+    "title": "<b>viewpoint</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The position or angle from which something is observed or evaluated.<br><br>- A part of `perspective of consideration`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1143,21 +1139,21 @@
   {
     "id": "deductive law",
     "label": "deduct law(0)",
-    "x": 400,
+    "x": 600,
     "y": 1050,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#B22222",
-      "border": "#B22222",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#B22222",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>deductive law</b><br>Schema: deductive_law_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A general statement that has been established through deductive reasoning from premises.<br><br>- A deductive law is a product of applying the deduction principle (not the principle itself)\n- It is justified by logical entailment rather than evidential support (hence necessary and non-revisable ...",
+    "title": "<b>deductive law</b><br>Namespace: logic<br>Schema: deductive_law_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A general statement that has been established through deductive reasoning from premises.<br><br>- A deductive law is a product of applying the deduction principle (not the principle itself)\n- It is justified by logical entailment rather than evidential support (hence necessary and non-revisable ...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1175,14 +1171,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>temporal dimension of consideration</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The temporal framework within which a perspective of consideration is applied (past, present, or future orientation).<br><br>- A part of `perspective of consideration`...",
+    "title": "<b>temporal dimension of consideration</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The temporal framework within which a perspective of consideration is applied (past, present, or future orientation).<br><br>- A part of `perspective of consideration`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1193,7 +1189,7 @@
   {
     "id": "attribute",
     "label": "attribute(4)",
-    "x": 400,
+    "x": 600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1207,7 +1203,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>attribute</b><br>Schema: entity_schema<br>Subclasses: 4<br>Parts: 0<br>Instances: 0<br><b>Total: 4</b><br><br>A neutral characteristic or feature that an entity may possess.<br><br>- Neutral root: the essential-vs-accidental partition and aspect relativization are introduced only by subclasses\n- Exhaustively partitioned via `disjointUnionOf` into `essential attribute` and `accid...",
+    "title": "<b>attribute</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 4<br>Parts: 0<br>Instances: 0<br><b>Total: 4</b><br><br>A neutral characteristic or feature that an entity may possess.<br><br>- Neutral root: the essential-vs-accidental partition and aspect relativization are introduced only by subclasses\n- Exhaustively partitioned via `disjointUnionOf` into `essential attribute` and `accid...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1218,21 +1214,21 @@
   {
     "id": "purpose of consideration",
     "label": "purpose(0)",
-    "x": 1200,
+    "x": 2200,
     "y": 750,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>purpose of consideration</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The goal or motivation that determines the direction and focus of reasoning within a perspective of consideration<br><br>- A part of `perspective of consideration`...",
+    "title": "<b>purpose of consideration</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The goal or motivation that determines the direction and focus of reasoning within a perspective of consideration<br><br>- A part of `perspective of consideration`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1243,7 +1239,7 @@
   {
     "id": "evidence",
     "label": "evidence(1)",
-    "x": 1000,
+    "x": 1200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1257,7 +1253,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>evidence</b><br>Schema: evidence_schema<br>Subclasses: 1<br>Parts: 0<br>Instances: 0<br><b>Total: 1</b><br><br>Information (observations, data, facts) that supports or bears on the truth of a proposition within an inference.<br><br>- Evidence plays an epistemic/justificatory role, contrasted with the structural premise role\n- Evidence is orthogonal to premise: deductive premises can be axioms or hypotheses (no evidence needed), ...",
+    "title": "<b>evidence</b><br>Namespace: research<br>Schema: evidence_schema<br>Subclasses: 1<br>Parts: 0<br>Instances: 0<br><b>Total: 1</b><br><br>Information (observations, data, facts) that supports or bears on the truth of a proposition within an inference.<br><br>- Evidence plays an epistemic/justificatory role, contrasted with the structural premise role\n- Evidence is orthogonal to premise: deductive premises can be axioms or hypotheses (no evidence needed), ...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1268,21 +1264,21 @@
   {
     "id": "event",
     "label": "event(2)",
-    "x": 0,
+    "x": 200,
     "y": 900,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>event</b><br>Schema: entity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>Something that happens in time; a particular instance of a phenomenon taking place.<br><br>- Has temporal boundaries (beginning, duration, end); distinct from enduring objects\n- `experiment` and `observational study` are kinds of event...",
+    "title": "<b>event</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>Something that happens in time; a particular instance of a phenomenon taking place.<br><br>- Has temporal boundaries (beginning, duration, end); distinct from enduring objects\n- `experiment` and `observational study` are kinds of event...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1293,7 +1289,7 @@
   {
     "id": "theorem",
     "label": "theorem(0)",
-    "x": 1400,
+    "x": 1800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1307,7 +1303,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>theorem</b><br>Schema: proposition_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A statement proved from axioms through deductive reasoning.<br><br>- Product of deduction (unlike `axiom`, not postulated)\n- Same identity as `deductive law` (theorem sameIdentityAs deductive law)...",
+    "title": "<b>theorem</b><br>Namespace: logic<br>Schema: proposition_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A proposition proved from axioms through deductive reasoning.<br><br>- Product of deduction (unlike `axiom`, not postulated)\n- Same identity as `deductive law` (theorem sameIdentityAs deductive law)...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1318,21 +1314,21 @@
   {
     "id": "effect",
     "label": "effect(0)",
-    "x": 400,
+    "x": 800,
     "y": 900,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#FF8C00",
+      "border": "#FF8C00",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#FF8C00",
         "border": "#000"
       }
     },
-    "title": "<b>effect</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A phenomenon so linked to a cause that its event is inevitably produced by the cause's event, and its elimination by the cause's elimination.<br><br>- Counterfactually depends on `cause`\n- Converse of the cause-effect relation; effects may serve as causes of further effects...",
+    "title": "<b>effect</b><br>Namespace: research<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A phenomenon so linked to a cause that its event is inevitably produced by the cause's event, and its elimination by the cause's elimination.<br><br>- Counterfactually depends on `cause`\n- Converse of the cause-effect relation; effects may serve as causes of further effects...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1343,7 +1339,7 @@
   {
     "id": "concept extension",
     "label": "concept ext(0)",
-    "x": 1800,
+    "x": 3200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1357,7 +1353,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>concept extension</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The set of all entities to which a concept applies.<br><br>- The denotation determined by the concept's `concept intension`\n- May be empty while the intension is non-empty (e.g. \"unicorn\")\n- Extension VS intension: adding defining attributes (increasing the i...",
+    "title": "<b>concept extension</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The set of all entities to which a concept applies.<br><br>- The denotation determined by the concept's `concept intension`\n- May be empty while the intension is non-empty (e.g. \"unicorn\")\n- Extension VS intension: adding defining attributes (increasing the i...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1375,14 +1371,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>scope of consideration</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The limits or range of what is considered in an analysis.<br><br>- A part of `perspective of consideration`...",
+    "title": "<b>scope of consideration</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The limits or range of what is considered in an analysis.<br><br>- A part of `perspective of consideration`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1393,21 +1389,21 @@
   {
     "id": "frame",
     "label": "frame(0)",
-    "x": 2600,
+    "x": 1600,
     "y": 600,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>frame</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A structured representational schema that organizes knowledge about a stereotyped situation into slots, defaults, and relations, used to interpret and reason about experience.<br><br>- Distinct from `frame of reference`: a frame organizes a stereotyped situation; a frame of reference is the background perspective\n- A frame is the invariant whole; a given `[[perspective of consider...",
+    "title": "<b>frame</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A structured representational schema that organizes knowledge about a stereotyped situation into slots, defaults, and relations, used to interpret and reason about experience.<br><br>- Distinct from `frame of reference`: a frame organizes a stereotyped situation; a frame of reference is the background perspective\n- A frame is the invariant whole; a given `[[perspective of consider...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1418,7 +1414,7 @@
   {
     "id": "intrinsic value",
     "label": "int value(0)",
-    "x": 2800,
+    "x": 2200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1432,7 +1428,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>intrinsic value</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A value that an entity holds for its own sake, independently of any use as a means to a further end<br><br>- An axiological value concept: something is intrinsically valuable when it is worth having in and of itself, not merely because it leads to something else\n- NOT an \"attribute value\": this is a value ...",
+    "title": "<b>intrinsic value</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A value that an entity holds for its own sake, independently of any use as a means to a further end<br><br>- An axiological value concept: something is intrinsically valuable when it is worth having in and of itself, not merely because it leads to something else\n- NOT an \"attribute value\": this is a value ...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1450,14 +1446,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>conclusion</b><br>Schema: entity_schema<br>Subclasses: 4<br>Parts: 0<br>Instances: 0<br><b>Total: 4</b><br><br>A statement or proposition derived from premises in accordance with an inference principle.<br><br>- The output structural role of `proposition`; complements `premise`\n- `general statement` (and thus `law`) is a kind of conclusion per the `logical perspective of consideration` axiom...",
+    "title": "<b>conclusion</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 4<br>Parts: 0<br>Instances: 0<br><b>Total: 4</b><br><br>A proposition derived from premises in accordance with an inference principle.<br><br>- The output structural role of `proposition`; complements `premise`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-fo...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1475,14 +1471,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>hypothesis</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law.<br><br>- Plays the structural role of `premise` in deductive inference\n- Testable/falsifiable; may be supported by evidence (hypothesisHasEvidence) or falsified by counter-evidence (hypothesisHasFalsifyingEv...",
+    "title": "<b>hypothesis</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law.<br><br>- Plays the structural role of `premise` in deductive inference\n- Testable/falsifiable; may be supported by evidence (hypothesisHasEvidence) or falsified by counter-evidence (hypothesisHasFalsifyingEv...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1493,21 +1489,21 @@
   {
     "id": "formula",
     "label": "formula(0)",
-    "x": 2400,
+    "x": 2000,
     "y": 450,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>formula</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A formal symbolic expression that represents a mathematical, logical, or scientific relationship.<br><br>- Multiple formulas may express the same `general statement` using different notations...",
+    "title": "<b>formula</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A formal symbolic expression that represents a mathematical, logical, or scientific relationship.<br><br>- Multiple formulas may express the same `proposition` using different notations...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1518,7 +1514,7 @@
   {
     "id": "accidental attribute",
     "label": "accid attr(0)",
-    "x": 1800,
+    "x": 2400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1532,7 +1528,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>accidental attribute</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A non-essential, contingent attribute that an entity may possess or lack without affecting its identity<br><br>- Disjoint from `essential attribute`; the two exhaustively partition `attribute` via `disjointUnionOf`...",
+    "title": "<b>accidental attribute</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A non-essential, contingent attribute that an entity may possess or lack without affecting its identity<br><br>- Disjoint from `essential attribute`; the two exhaustively partition `attribute` via `disjointUnionOf`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1543,7 +1539,7 @@
   {
     "id": "extrinsic value",
     "label": "ext value(0)",
-    "x": 3000,
+    "x": 2800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1557,7 +1553,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>extrinsic value</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A value that an entity holds only in virtue of its usefulness as a means to attaining some further end<br><br>- An axiological value concept, also known as instrumental value: something is extrinsically valuable when it is worth having because it brings about or serves something else of value\n- NOT an \"attrib...",
+    "title": "<b>extrinsic value</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A value that an entity holds only in virtue of its usefulness as a means to attaining some further end<br><br>- An axiological value concept, also known as instrumental value: something is extrinsically valuable when it is worth having because it brings about or serves something else of value\n- NOT an \"attrib...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1575,14 +1571,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>system</b><br>Schema: entity_schema<br>Subclasses: 6<br>Parts: 0<br>Instances: 0<br><b>Total: 6</b><br><br>A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.<br><br>- Characterized by boundaries, structure, function, and emergent properties\n- Superclass of `conceptual system`, `research`, `propositional argument`, `quantified argument`...",
+    "title": "<b>system</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 6<br>Parts: 0<br>Instances: 0<br><b>Total: 6</b><br><br>A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.<br><br>- Characterized by boundaries, structure, function, and emergent properties\n- Superclass of `conceptual system`, `research`, `propositional argument`, `quantified argument`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1593,21 +1589,21 @@
   {
     "id": "evaluation criteria",
     "label": "eval crit(0)",
-    "x": 3200,
+    "x": 3000,
     "y": 750,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>evaluation criteria</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The standards or principles used to judge significance, relevance, quality, or value within a perspective of consideration.<br><br>- A part of `perspective of consideration`; shaped by purpose and frame of reference...",
+    "title": "<b>evaluation criteria</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The standards or principles used to judge significance, relevance, quality, or value within a perspective of consideration.<br><br>- A part of `perspective of consideration`; shaped by purpose and frame of reference...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1625,14 +1621,14 @@
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>principle</b><br>Schema: entity_schema<br>Subclasses: 3<br>Parts: 0<br>Instances: 0<br><b>Total: 3</b><br><br>An abstract entity serving as a fundamental rule or truth from which others are derived.<br><br>- Normative/foundational role; not itself a law\n- Encompasses `inference principle` (and its `induction`/`deduction` specializations) and other governing rules...",
+    "title": "<b>principle</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 3<br>Parts: 0<br>Instances: 0<br><b>Total: 3</b><br><br>An abstract entity serving as a fundamental rule or truth from which others are derived.<br><br>- Normative/foundational role; not itself a law\n- Encompasses `inference principle` (and its `induction`/`deduction` specializations) and other governing rules...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1643,21 +1639,21 @@
   {
     "id": "deduction principle",
     "label": "deduct princ(0)",
-    "x": 2200,
+    "x": 2600,
     "y": 750,
     "fixed": {
       "x": true,
       "y": true
     },
     "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#4A90D9",
+        "background": "#50C878",
         "border": "#000"
       }
     },
-    "title": "<b>deduction principle</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion.<br><br>- Truth-preserving and monotonic; validity depends only on logical form (e.g. modus ponens, modus tollens)\n- Disjoint from `induction principle`...",
+    "title": "<b>deduction principle</b><br>Namespace: logic<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion.<br><br>- Truth-preserving and monotonic; validity depends only on logical form (e.g. modus ponens, modus tollens)\n- Disjoint from `induction principle`...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1668,7 +1664,7 @@
   {
     "id": "aspectual attribute",
     "label": "aspect attr(0)",
-    "x": 1600,
+    "x": 2000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1682,7 +1678,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>aspectual attribute</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An attribute of an entity as it appears within a specific aspect of a perspective of consideration<br><br>- Relativizes `attribute` to a given `aspect`; the same attribute may differ in significance across aspects...",
+    "title": "<b>aspectual attribute</b><br>Namespace: meta<br>Schema: namespacedEntity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An attribute of an entity as it appears within a specific aspect of a perspective of consideration<br><br>- Relativizes `attribute` to a given `aspect`; the same attribute may differ in significance across aspects...",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",

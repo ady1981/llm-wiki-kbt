@@ -11,15 +11,13 @@ ENTITIES_DIR = WIKI_DIR / "entities"
 RELATIONS_DIR = WIKI_DIR / "relations"
 OUTPUT_HTML = Path(__file__).parent / "meta_ontology_graph.html"
 
-SCHEMA_COLORS = {
-    "entity_schema": "#4A90D9",
-    "proposition_schema": "#50C878",
-    "evidence_schema": "#FF8C00",
-    "particular_observation_schema": "#FFA500",
-    "induction_law_schema": "#DC143C",
-    "deductive_law_schema": "#B22222",
-    "aspectedEntity_schema": "#9370DB",
+NAMESPACE_COLORS = {
+    "meta": "#4A90D9",
+    "logic": "#50C878",
+    "research": "#FF8C00",
 }
+
+DEFAULT_NAMESPACE_COLOR = "#CCCCCC"
 
 RELATION_STYLES = {
     "subclassOf": {"color": "#4A90D9", "dashes": False, "label": "subclassOf"},
@@ -114,9 +112,11 @@ def parse_entities():
             data = yaml.safe_load(fh)
             if data and isinstance(data, dict) and data.get("kind") == "entity":
                 name = data.get("name", f.stem)
+                namespace = (data.get("accidentalAttributes") or {}).get("entityNamespace", "unknown")
                 entities[name] = {
                     "name": name,
                     "schema": data.get("schema", "entity_schema"),
+                    "namespace": namespace,
                     "definition": (data.get("definition") or "").strip(),
                     "description": (data.get("description") or "").strip(),
                 }
@@ -281,7 +281,7 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
     nodes = []
     for name, ent in entities.items():
         schema = ent["schema"]
-        color = SCHEMA_COLORS.get(schema, "#CCCCCC")
+        color = NAMESPACE_COLORS.get(ent["namespace"], DEFAULT_NAMESPACE_COLOR)
         abbrev = ABBREVIATIONS.get(name, name[:12])
 
         sc = subclass_counts.get(name, 0)
@@ -296,7 +296,7 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
         label = f"{abbrev}{count_str}"
 
         x, y = positions[name]
-        tooltip = f"<b>{name}</b><br>Schema: {schema}"
+        tooltip = f"<b>{name}</b><br>Namespace: {ent['namespace']}<br>Schema: {schema}"
         tooltip += f"<br>Subclasses: {sc}<br>Parts: {pc}<br>Instances: {ic}"
         tooltip += f"<br><b>Total: {total}</b>"
         tooltip += f"<br><br>{ent['definition']}"
@@ -347,9 +347,8 @@ def generate_html(graph_data):
     rel_types = sorted(set(e["label"] for e in graph_data["edges"]))
 
     legend_items = ""
-    for schema, color in SCHEMA_COLORS.items():
-        label = schema.replace("_schema", "")
-        legend_items += f'<div><span style="background:{color};padding:2px 8px;margin-right:5px;">&nbsp;</span>{label}</div>\n'
+    for namespace, color in NAMESPACE_COLORS.items():
+        legend_items += f'<div><span style="background:{color};padding:2px 8px;margin-right:5px;">&nbsp;</span>{namespace}</div>\n'
 
     rel_legend = ""
     for rel_type, style in RELATION_STYLES.items():
@@ -387,7 +386,7 @@ def generate_html(graph_data):
             <input type="text" id="search" placeholder="Search entity...">
             <div id="focus-label" style="min-height:1.2em;margin:5px 0;font-size:13px;"></div>
 
-            <h3>Entity Schemas</h3>
+            <h3>Entity Namespaces</h3>
             <div class="legend">{legend_items}</div>
 
             <h3>Relation Types</h3>

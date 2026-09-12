@@ -1,5 +1,18 @@
-- name: aspectedEntity_schema
+- name: namespacedEntity_schema
   extends: entity_schema
+  description: |
+    - An entity schema for entities grouped by an "entity namespace" — an accidental attribute that assigns the entity to an organizational group (e.g. meta, logic, research)
+    - The entity namespace is an accidental attribute: it groups entities without affecting their identity
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: entityNamespace
+      description: |
+        The entity namespace (group) this entity belongs to, stored as an accidental attribute under `accidentalAttributes` (e.g. `accidentalAttributes.entityNamespace: meta`). Free string.
+      JSONSchema:
+        type: string
+
+- name: aspectedEntity_schema
+  extends: namespacedEntity_schema
   description: |
     - An entity schema for items carrying perspective-relative essential and accidental features
     - Feature-cardinality requirements (e.g. "at least one essential feature") are instance-level requirements: they bind named instance entities, while class-level files are exempt and carry empty or exemplar feature objects whose concrete values are filled by instance entities
@@ -101,7 +114,7 @@
         additionalProperties: true
 
 - name: proposition_schema
-  extends: entity_schema
+  extends: namespacedEntity_schema
   description: |
     An entity schema for proposition — a declarative statement that can be evaluated as true or false
   extraItemSchemaRules:
