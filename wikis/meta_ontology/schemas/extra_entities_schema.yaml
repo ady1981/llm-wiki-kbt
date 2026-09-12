@@ -122,9 +122,8 @@
       ruleParameters: essentialAttributes
       description: The essential attributes of the proposition under the logical perspective of consideration
       JSONSchema:
-        type: array
-        items:
-          type: string
-        minItems: 1
-        contains:
-          const: isPropositionalAtomic
+        type: object
+        properties:
+          isPropositionalAtomic:
+            type: boolean
+        additionalProperties: true

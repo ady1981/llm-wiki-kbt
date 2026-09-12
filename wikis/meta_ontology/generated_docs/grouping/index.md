@@ -18,7 +18,6 @@ The foundational classification primitives used to classify and schema every oth
 - accidental attribute
 - aspectual attribute
 - ID attribute
-- isPropositionalAtomic
 
 Concept semantics:
 

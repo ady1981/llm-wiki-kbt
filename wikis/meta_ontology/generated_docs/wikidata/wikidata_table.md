@@ -31,7 +31,6 @@
 | facet | A specific facet or characteristic that belongs to or is part of an aspect | — | — | — |
 | proposition | A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false. | Q108163 | proposition | idea that is true or false and may be expressed in a declarative sentence |
 | propositional argument | An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic. | — | — | — |
-| isPropositionalAtomic | The essential attribute indicating a proposition is treated as an atomic (indecomposable) unit in propositional logic | — | — | — |
 | premise | A statement or proposition positioned as an input from which an inference proceeds. | Q321703 | premise | statement that an argument claims will induce or justify a conclusion |
 | conclusion | A statement or proposition derived from premises in accordance with an inference principle. | Q20665666 | conclusion | the proposition arrived at by logical reasoning |
 | inference principle | An abstract principle that governs the justified passage from premises to a conclusion within a logical framework. | — | — | — |
