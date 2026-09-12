@@ -1,0 +1,26 @@
+- name: climate research
+  kind: entity
+  schema: entity_schema
+  definition: A systematic process of inquiry into climate change aimed at discovering, interpreting, or revising knowledge about the climate system
+  description: |
+    - A research instance under the logical perspective of consideration
+    - A system that employs a methodological approach and a perspective of consideration
+    - Classified as an instance of research
+
+- name: climate research instanceOf research
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - climate research
+  range:
+    - research
+
+- name: research subclassOf system
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - research
+  range:
+    - system
+  superclass:
+    - system

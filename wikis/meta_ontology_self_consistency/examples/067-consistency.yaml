@@ -1,0 +1,60 @@
+- name: socrates plato consistency
+  kind: entity
+  schema: entity_schema
+  definition: The consistency between the conclusions that Socrates is mortal and that Plato is mortal — an agreement indicating they can be simultaneously true without contradiction
+  description: |
+    - A consistency instance under the logical perspective of consideration
+    - An abstract relation of agreement between conclusions, distinct from entailment
+    - Classified as an instance of consistency
+
+- name: socrates plato consistency instanceOf consistency
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates plato consistency
+  range:
+    - consistency
+
+- name: socrates is mortal conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Socrates is mortal" derived from the Socratic syllogism
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - Classified as an instance of conclusion
+
+- name: socrates is mortal conclusion instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - socrates is mortal conclusion
+  range:
+    - conclusion
+
+- name: plato is mortal conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion "Plato is mortal" derived by the same deduction principle from the premise that Plato is a human
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - Classified as an instance of conclusion
+
+- name: plato is mortal conclusion instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - plato is mortal conclusion
+  range:
+    - conclusion
+
+- name: socrates is mortal consistentWith plato is mortal
+  kind: relation
+  schema: consistentWith_schema
+  domain:
+    - socrates is mortal conclusion
+  range:
+    - plato is mortal conclusion
+  isSymmetric: true
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false

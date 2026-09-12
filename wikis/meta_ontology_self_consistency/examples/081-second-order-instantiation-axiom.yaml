@@ -1,0 +1,20 @@
+- name: second order instantiation axiom
+  kind: entity
+  schema: proposition_schema
+  definition: |
+    The axiom that an instance cannot itself have instances (second-order instantiation is disallowed)
+  description: |
+    - An axiom instance under the logical perspective of consideration
+    - Only class-level entities may have instances: instanceOf connects an instance (domain) to a class (range)
+    - A proposition accepted without proof; a design statement
+    - Classified as an instance of axiom
+  essentialAttributes:
+    - isPropositionalAtomic
+
+- name: second order instantiation axiom instanceOf axiom
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - second order instantiation axiom
+  range:
+    - axiom
