@@ -1,0 +1,75 @@
+- name: aspirin_prevents_heart_attack_hypothesis
+  kind: entity
+  schema: entity_schema
+  definition: The hypothesis that low-dose aspirin prevents heart attacks, proposed as a candidate explanation for reduced cardiac events among regular users
+  description: |
+    - A hypothesis instance under the logical perspective of consideration
+    - A testable candidate awaiting evidential support
+    - Supported by one line of evidence and falsified by another
+    - Classified as an instance of hypothesis
+
+- name: aspirin_prevents_heart_attack_hypothesis instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - aspirin_prevents_heart_attack_hypothesis
+  range:
+    - hypothesis
+
+- name: aspirin_trial_supporting_observation
+  kind: entity
+  schema: particular_observation_schema
+  definition: Observation that participants in a controlled trial who took low-dose aspirin had fewer heart attacks than those in the placebo group
+  description: |
+    - A particular observation instance under the logical perspective of consideration
+    - Evidence supporting the aspirin hypothesis
+    - Has essential features: isIndividualCase, observedProperty, observedValue
+  essentialFeatures:
+    isIndividualCase: true
+    observedProperty: heart_attack_rate
+    observedValue: lower_in_aspirin_group
+
+- name: aspirin_trial_supporting_observation instanceOf particular observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - aspirin_trial_supporting_observation
+  range:
+    - particular observation
+
+- name: aspirin_bleeding_risk_observation
+  kind: entity
+  schema: particular_observation_schema
+  definition: Observation that regular low-dose aspirin users experienced increased gastrointestinal bleeding, counting against the overall benefit of the aspirin hypothesis
+  description: |
+    - A particular observation instance under the logical perspective of consideration
+    - Falsifying evidence for the aspirin hypothesis
+    - Has essential features: isIndividualCase, observedProperty, observedValue
+  essentialFeatures:
+    isIndividualCase: true
+    observedProperty: adverse_effect_rate
+    observedValue: higher_bleeding_risk
+
+- name: aspirin_bleeding_risk_observation instanceOf particular observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - aspirin_bleeding_risk_observation
+  range:
+    - particular observation
+
+- name: aspirin_prevents_heart_attack_hypothesis hasEvidence aspirin_trial_supporting_observation
+  kind: relation
+  schema: hypothesisHasEvidence_schema
+  domain:
+    - aspirin_prevents_heart_attack_hypothesis
+  range:
+    - particular observation
+
+- name: aspirin_prevents_heart_attack_hypothesis hypothesisHasFalsifyingEvidence aspirin_bleeding_risk_observation
+  kind: relation
+  schema: hypothesisHasFalsifyingEvidence_schema
+  domain:
+    - aspirin_prevents_heart_attack_hypothesis
+  range:
+    - particular observation
