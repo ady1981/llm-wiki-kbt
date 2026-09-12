@@ -10,8 +10,6 @@
 | abstract | A non-physical entity that exists independently of space and time, such as a mathematical object, concept, or proposition | Q7048977 | abstract entity | entity that does not have a physical existence, including abstract objects and properties |
 | concrete | A physical or spatially-temporally situated entity that exists in reality | Q4406616 | concrete object | a particular or specific instance of an entity. To describe tangible or physical things |
 | instantiable | An entity capable of having instances through the instanceOf relation, serving as a type or class for specific instances | — | — | — |
-| instantiable abstract | An abstract entity that can have instances through the instanceOf relation | — | — | — |
-| instantiable concrete | A concrete entity that can have instances through the instanceOf relation | — | — | — |
 | noninstantiable | An entity that cannot have instances through the instanceOf relation, serving as a metaclass or structural framework that supports instantiable entities without being directly instantiated itself | — | — | — |
 | atomic | An abstract instantiable entity that characterizes the property of being indecomposable into parts in a given abstract direction | — | — | — |
 | system | A set of interacting or interrelated elements that form a unified whole, bounded from its environment, with a structure and purpose expressed through its functioning. | Q58778 | system | set of interacting or interdependent components |
