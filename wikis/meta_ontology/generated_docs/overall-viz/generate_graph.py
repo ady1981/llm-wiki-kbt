@@ -9,6 +9,7 @@ from pathlib import Path
 WIKI_DIR = Path(__file__).parent.parent.parent
 ENTITIES_DIR = WIKI_DIR / "entities"
 RELATIONS_DIR = WIKI_DIR / "relations"
+SCHEMAS_DIR = WIKI_DIR / "schemas"
 OUTPUT_HTML = Path(__file__).parent / "meta_ontology_graph.html"
 
 NAMESPACE_COLORS = {
@@ -18,6 +19,9 @@ NAMESPACE_COLORS = {
 }
 
 DEFAULT_NAMESPACE_COLOR = "#CCCCCC"
+
+POSSIBLE_COLOR = "#AAAAAA"
+POSSIBLE_DASHES = [2, 4]
 
 RELATION_STYLES = {
     "subclassOf": {"color": "#4A90D9", "dashes": False, "label": "subclassOf"},
@@ -149,6 +153,50 @@ def parse_relations():
     return relations
 
 
+def load_schema_items():
+    items = {}
+    for f in SCHEMAS_DIR.glob("*.yaml"):
+        with open(f) as fh:
+            data = yaml.safe_load(fh)
+        for s in data or []:
+            if isinstance(s, dict) and "name" in s:
+                items[s["name"]] = s
+    return items
+
+
+def resolve_schema_attr(schema_name, key, schemas):
+    seen = set()
+    current = schema_name
+    while current and current not in seen:
+        seen.add(current)
+        schema = schemas.get(current)
+        if not schema:
+            return None
+        if schema.get(key) is not None:
+            value = schema[key]
+            return value if isinstance(value, list) else [value]
+        current = schema.get("extends")
+    return None
+
+
+def parse_relation_schemas(entities):
+    schemas = load_schema_items()
+    possible_relations = []
+    for name in schemas:
+        domain = resolve_schema_attr(name, "domain", schemas)
+        range_ = resolve_schema_attr(name, "range", schemas)
+        if not domain or not range_:
+            continue
+        rel_type = name[:-7] if name.endswith("_schema") else name
+        for d in domain:
+            for r in range_:
+                if d == r:
+                    continue
+                if d in entities and r in entities:
+                    possible_relations.append({"type": rel_type, "domain": d, "range": r})
+    return possible_relations
+
+
 def identify_instances(relations):
     instances = set()
     for rel in relations:
@@ -277,7 +325,7 @@ def compute_positions(entities, levels, counts):
     return positions
 
 
-def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions):
+def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations):
     nodes = []
     for name, ent in entities.items():
         schema = ent["schema"]
@@ -334,9 +382,36 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
                         "arrows": "to",
                         "title": f"{style['label']}: {d} → {r}",
                         "font": {"size": 10, "align": "middle", "color": style["color"]},
+                        "possible": False,
                     }
                     edges.append(edge)
                     edge_id += 1
+
+    actual_keys = {(e["from"], e["to"], e["label"]) for e in edges}
+    for rel in possible_relations:
+        rel_type = rel["type"]
+        d = rel["domain"]
+        r = rel["range"]
+        if d not in entities or r not in entities:
+            continue
+        key = (d, r, rel_type)
+        if key in actual_keys:
+            continue
+        edge = {
+            "id": edge_id,
+            "from": d,
+            "to": r,
+            "label": rel_type,
+            "color": {"color": POSSIBLE_COLOR},
+            "dashes": POSSIBLE_DASHES,
+            "arrows": "to",
+            "title": f"{rel_type} (possible): {d} → {r}",
+            "font": {"size": 10, "align": "middle", "color": POSSIBLE_COLOR},
+            "possible": True,
+            "hidden": True,
+        }
+        edges.append(edge)
+        edge_id += 1
 
     return {"nodes": nodes, "edges": edges}
 
@@ -344,7 +419,8 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
 def generate_html(graph_data):
     nodes_json = json.dumps(graph_data["nodes"], indent=2)
     edges_json = json.dumps(graph_data["edges"], indent=2)
-    rel_types = sorted(set(e["label"] for e in graph_data["edges"]))
+    rel_types = sorted({e["label"] for e in graph_data["edges"] if not e["possible"]})
+    possible_rel_types = sorted({e["label"] for e in graph_data["edges"] if e["possible"]})
 
     legend_items = ""
     for namespace, color in NAMESPACE_COLORS.items():
@@ -354,11 +430,16 @@ def generate_html(graph_data):
     for rel_type, style in RELATION_STYLES.items():
         dashes = "dashed" if style["dashes"] else "solid"
         rel_legend += f'<div><span style="border-top:2px {dashes} {style["color"]};width:20px;display:inline-block;margin-right:5px;"></span>{rel_type}</div>\n'
+    rel_legend += f'<div><span style="border-top:2px dotted {POSSIBLE_COLOR};width:20px;display:inline-block;margin-right:5px;"></span>possible (schema)</div>\n'
 
     checkboxes = ""
     for rt in rel_types:
         style = RELATION_STYLES.get(rt, {"color": "#999"})
         checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-rel="{rt}"> <span style="color:{style["color"]}">{rt}</span></label>\n'
+
+    possible_checkboxes = ""
+    for rt in possible_rel_types:
+        possible_checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="{rt}"> <span style="color:{POSSIBLE_COLOR}">{rt}</span></label>\n'
 
     return f"""<!DOCTYPE html>
 <html>
@@ -394,6 +475,10 @@ def generate_html(graph_data):
 
             <h3>Filter Relations</h3>
             <div class="filter-section">{checkboxes}</div>
+
+            <h3>Possible Relations <span style="font-weight:normal;font-size:11px;">(shown on focus)</span></h3>
+            <label><input type="checkbox" id="show-possible" checked> Show possible relations</label>
+            <div class="filter-section possible-filter">{possible_checkboxes}</div>
         </div>
         <div id="graph"></div>
     </div>
@@ -454,13 +539,25 @@ def generate_html(graph_data):
 
         function enabledRelTypes() {{
             const enabled = new Set();
-            document.querySelectorAll('.filter-section input:checked').forEach(cb => enabled.add(cb.dataset.rel));
+            document.querySelectorAll('input[data-rel]:checked').forEach(cb => enabled.add(cb.dataset.rel));
             return enabled;
+        }}
+
+        function enabledPossibleRelTypes() {{
+            const enabled = new Set();
+            document.querySelectorAll('input[data-possible-rel]:checked').forEach(cb => enabled.add(cb.dataset.possibleRel));
+            return enabled;
+        }}
+
+        function showPossibleChecked() {{
+            return document.getElementById('show-possible').checked;
         }}
 
         function refresh() {{
             const query = document.getElementById('search').value.toLowerCase();
             const enabled = enabledRelTypes();
+            const possibleEnabled = enabledPossibleRelTypes();
+            const showPossible = showPossibleChecked();
 
             const nodeUpdates = allNodes.map(n => ({{
                 id: n.id,
@@ -468,25 +565,36 @@ def generate_html(graph_data):
             }}));
             nodes.update(nodeUpdates);
 
-            let connected = null;
+            const related = new Set();
             if (selectedNode !== null) {{
-                connected = new Set(network.getConnectedEdges(selectedNode));
+                related.add(selectedNode);
             }}
 
+            let possibleCount = 0;
             const edgeUpdates = allEdges.map(e => {{
-                let hidden = !enabled.has(e.label);
-                if (selectedNode !== null) {{
-                    hidden = hidden || !connected.has(e.id);
+                let visible;
+                if (e.possible) {{
+                    visible = showPossible && selectedNode !== null && possibleEnabled.has(e.label);
+                }} else {{
+                    visible = enabled.has(e.label);
                 }}
-                return {{ id: e.id, hidden: hidden }};
+                if (visible && selectedNode !== null) {{
+                    visible = (e.from === selectedNode || e.to === selectedNode);
+                }}
+                if (visible) {{
+                    related.add(e.from);
+                    related.add(e.to);
+                    if (e.possible) possibleCount += 1;
+                }}
+                return {{ id: e.id, hidden: !visible }};
             }});
             edges.update(edgeUpdates);
 
-            applyHighlight();
-            updateFocusLabel();
+            applyHighlight(selectedNode, related);
+            updateFocusLabel(possibleCount);
         }}
 
-        function applyHighlight() {{
+        function applyHighlight(selectedNode, related) {{
             if (selectedNode === null) {{
                 const resets = allNodes.map(n => ({{
                     id: n.id,
@@ -501,9 +609,6 @@ def generate_html(graph_data):
                 nodes.update(resets);
                 return;
             }}
-
-            const related = new Set([selectedNode]);
-            network.getConnectedNodes(selectedNode).forEach(id => related.add(id));
 
             const updates = allNodes.map(n => {{
                 const base = baseColors[n.id];
@@ -533,14 +638,22 @@ def generate_html(graph_data):
             nodes.update(updates);
         }}
 
-        function updateFocusLabel() {{
-            document.getElementById('focus-label').innerHTML = selectedNode === null
-                ? ''
-                : `<b>Focus:</b> ${{selectedNode}} <span style="color:#888;">(click again to clear)</span>`;
+        function updateFocusLabel(possibleCount) {{
+            if (selectedNode === null) {{
+                document.getElementById('focus-label').innerHTML = '';
+                return;
+            }}
+            let html = `<b>Focus:</b> ${{selectedNode}} <span style="color:#888;">(click again to clear)</span>`;
+            if (possibleCount > 0) {{
+                html += `<br><span style="color:#AAAAAA;">${{possibleCount}} possible relation${{possibleCount > 1 ? 's' : ''}}</span>`;
+            }}
+            document.getElementById('focus-label').innerHTML = html;
         }}
 
         document.getElementById('search').addEventListener('input', refresh);
-        document.querySelectorAll('.filter-section input').forEach(cb => cb.addEventListener('change', refresh));
+        document.querySelectorAll('input[data-rel]').forEach(cb => cb.addEventListener('change', refresh));
+        document.querySelectorAll('input[data-possible-rel]').forEach(cb => cb.addEventListener('change', refresh));
+        document.getElementById('show-possible').addEventListener('change', refresh);
 
         network.on('click', function(params) {{
             if (params.nodes.length > 0) {{
@@ -595,8 +708,12 @@ def main():
     print("Computing positions...")
     positions = compute_positions(entities, levels, total_counts)
 
+    print("Parsing relation schemas...")
+    possible_relations = parse_relation_schemas(entities)
+    print(f"  Found {len(possible_relations)} possible relations from schemas")
+
     print("Building graph data...")
-    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions)
+    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations)
 
     print("Generating HTML...")
     html = generate_html(graph_data)

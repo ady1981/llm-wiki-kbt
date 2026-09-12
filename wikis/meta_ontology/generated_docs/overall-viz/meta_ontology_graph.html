@@ -18,7 +18,7 @@
     <div id="container">
         <div id="sidebar">
             <h3>Meta-Ontology Graph</h3>
-            <p>Nodes: 65 | Edges: 225</p>
+            <p>Nodes: 65 | Edges: 249</p>
 
             <h3>Search</h3>
             <input type="text" id="search" placeholder="Search entity...">
@@ -42,6 +42,7 @@
 <div><span style="border-top:2px solid #8B4513;width:20px;display:inline-block;margin-right:5px;"></span>generalizesOver</div>
 <div><span style="border-top:2px solid #FF69B4;width:20px;display:inline-block;margin-right:5px;"></span>hasSolution</div>
 <div><span style="border-top:2px solid #4682B4;width:20px;display:inline-block;margin-right:5px;"></span>implements</div>
+<div><span style="border-top:2px dotted #AAAAAA;width:20px;display:inline-block;margin-right:5px;"></span>possible (schema)</div>
 </div>
 
             <h3>Filter Relations</h3>
@@ -55,6 +56,27 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="sameIdentityAs"> <span style="color:#000000">sameIdentityAs</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="subclassOf"> <span style="color:#4A90D9">subclassOf</span></label>
 </div>
+
+            <h3>Possible Relations <span style="font-weight:normal;font-size:11px;">(shown on focus)</span></h3>
+            <label><input type="checkbox" id="show-possible" checked> Show possible relations</label>
+            <div class="filter-section possible-filter"><label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="appliesInferencePrinciple"> <span style="color:#AAAAAA">appliesInferencePrinciple</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="concernHasHypothesis"> <span style="color:#AAAAAA">concernHasHypothesis</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="concernIsExpressedAs"> <span style="color:#AAAAAA">concernIsExpressedAs</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="escalates"> <span style="color:#AAAAAA">escalates</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="establishedAsLaw"> <span style="color:#AAAAAA">establishedAsLaw</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasConclusion"> <span style="color:#AAAAAA">hasConclusion</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasEvidence"> <span style="color:#AAAAAA">hasEvidence</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasPremise"> <span style="color:#AAAAAA">hasPremise</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasQuantifiedStatement"> <span style="color:#AAAAAA">hasQuantifiedStatement</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasResult"> <span style="color:#AAAAAA">hasResult</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisHasEvidence"> <span style="color:#AAAAAA">hypothesisHasEvidence</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisHasFalsifyingEvidence"> <span style="color:#AAAAAA">hypothesisHasFalsifyingEvidence</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisSupportsLaw"> <span style="color:#AAAAAA">hypothesisSupportsLaw</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="implements"> <span style="color:#AAAAAA">implements</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="isFormulaOf"> <span style="color:#AAAAAA">isFormulaOf</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="isPropositionalFormulationOf"> <span style="color:#AAAAAA">isPropositionalFormulationOf</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="notEscalates"> <span style="color:#AAAAAA">notEscalates</span></label>
+</div>
         </div>
         <div id="graph"></div>
     </div>
@@ -64,7 +86,7 @@
   {
     "id": "propositional argument",
     "label": "prop arg(0)",
-    "x": 2200,
+    "x": 2400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -89,7 +111,7 @@
   {
     "id": "ID attribute",
     "label": "ID attribute(0)",
-    "x": 2800,
+    "x": 1400,
     "y": 750,
     "fixed": {
       "x": true,
@@ -164,7 +186,7 @@
   {
     "id": "quantified statement",
     "label": "quant stmt(0)",
-    "x": 2600,
+    "x": 1800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -189,7 +211,7 @@
   {
     "id": "observational research",
     "label": "observ res(0)",
-    "x": 2400,
+    "x": 3000,
     "y": 750,
     "fixed": {
       "x": true,
@@ -239,7 +261,7 @@
   {
     "id": "concern",
     "label": "concern(0)",
-    "x": 2600,
+    "x": 2000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -264,7 +286,7 @@
   {
     "id": "problem",
     "label": "problem(0)",
-    "x": 1400,
+    "x": 2400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -289,7 +311,7 @@
   {
     "id": "cause",
     "label": "cause(0)",
-    "x": 1000,
+    "x": 800,
     "y": 900,
     "fixed": {
       "x": true,
@@ -339,7 +361,7 @@
   {
     "id": "conceptual system",
     "label": "concept sys(1)",
-    "x": 1400,
+    "x": 1200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -439,7 +461,7 @@
   {
     "id": "concept intension",
     "label": "concept int(0)",
-    "x": 3000,
+    "x": 2600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -464,7 +486,7 @@
   {
     "id": "quantified argument",
     "label": "quant arg(0)",
-    "x": 1800,
+    "x": 2600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -589,7 +611,7 @@
   {
     "id": "atomic",
     "label": "atomic(1)",
-    "x": 1000,
+    "x": 1200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -664,7 +686,7 @@
   {
     "id": "solution",
     "label": "solution(0)",
-    "x": 2400,
+    "x": 2800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -689,7 +711,7 @@
   {
     "id": "induction principle",
     "label": "induct princ(0)",
-    "x": 3200,
+    "x": 2600,
     "y": 750,
     "fixed": {
       "x": true,
@@ -739,7 +761,7 @@
   {
     "id": "particular observation",
     "label": "part observ(0)",
-    "x": 1400,
+    "x": 1000,
     "y": 750,
     "fixed": {
       "x": true,
@@ -814,7 +836,7 @@
   {
     "id": "essential attribute",
     "label": "ess attrib(1)",
-    "x": 1200,
+    "x": 1400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -864,7 +886,7 @@
   {
     "id": "frame of reference",
     "label": "frame ref(0)",
-    "x": 2000,
+    "x": 2400,
     "y": 750,
     "fixed": {
       "x": true,
@@ -914,7 +936,7 @@
   {
     "id": "experimental research",
     "label": "exper res(2)",
-    "x": 600,
+    "x": 400,
     "y": 750,
     "fixed": {
       "x": true,
@@ -939,7 +961,7 @@
   {
     "id": "aspect",
     "label": "aspect(2)",
-    "x": 400,
+    "x": 600,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1014,7 +1036,7 @@
   {
     "id": "relational context",
     "label": "rel context(0)",
-    "x": 3400,
+    "x": 1200,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1064,7 +1086,7 @@
   {
     "id": "consistency",
     "label": "consistency(0)",
-    "x": 1600,
+    "x": 3200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1089,7 +1111,7 @@
   {
     "id": "induction law",
     "label": "induct law(0)",
-    "x": 400,
+    "x": 600,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -1114,7 +1136,7 @@
   {
     "id": "viewpoint",
     "label": "viewpoint(0)",
-    "x": 1200,
+    "x": 2000,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1139,7 +1161,7 @@
   {
     "id": "deductive law",
     "label": "deduct law(0)",
-    "x": 600,
+    "x": 400,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -1164,7 +1186,7 @@
   {
     "id": "temporal dimension of consideration",
     "label": "temp dim(0)",
-    "x": 1000,
+    "x": 1600,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1214,7 +1236,7 @@
   {
     "id": "purpose of consideration",
     "label": "purpose(0)",
-    "x": 2200,
+    "x": 1800,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1239,7 +1261,7 @@
   {
     "id": "evidence",
     "label": "evidence(1)",
-    "x": 1200,
+    "x": 1000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1289,7 +1311,7 @@
   {
     "id": "theorem",
     "label": "theorem(0)",
-    "x": 1800,
+    "x": 1400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1314,7 +1336,7 @@
   {
     "id": "effect",
     "label": "effect(0)",
-    "x": 800,
+    "x": 1000,
     "y": 900,
     "fixed": {
       "x": true,
@@ -1339,7 +1361,7 @@
   {
     "id": "concept extension",
     "label": "concept ext(0)",
-    "x": 3200,
+    "x": 1800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1364,7 +1386,7 @@
   {
     "id": "scope of consideration",
     "label": "scope(0)",
-    "x": 1800,
+    "x": 3200,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1389,7 +1411,7 @@
   {
     "id": "frame",
     "label": "frame(0)",
-    "x": 1600,
+    "x": 2200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1414,7 +1436,7 @@
   {
     "id": "intrinsic value",
     "label": "int value(0)",
-    "x": 2200,
+    "x": 1600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1464,7 +1486,7 @@
   {
     "id": "hypothesis",
     "label": "hypothesis(0)",
-    "x": 1600,
+    "x": 2800,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1489,7 +1511,7 @@
   {
     "id": "formula",
     "label": "formula(0)",
-    "x": 2000,
+    "x": 3000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1514,7 +1536,7 @@
   {
     "id": "accidental attribute",
     "label": "accid attr(0)",
-    "x": 2400,
+    "x": 2000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1539,7 +1561,7 @@
   {
     "id": "extrinsic value",
     "label": "ext value(0)",
-    "x": 2800,
+    "x": 2200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1589,7 +1611,7 @@
   {
     "id": "evaluation criteria",
     "label": "eval crit(0)",
-    "x": 3000,
+    "x": 3400,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1639,7 +1661,7 @@
   {
     "id": "deduction principle",
     "label": "deduct princ(0)",
-    "x": 2600,
+    "x": 2200,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1664,7 +1686,7 @@
   {
     "id": "aspectual attribute",
     "label": "aspect attr(0)",
-    "x": 2000,
+    "x": 1600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1703,7 +1725,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 1,
@@ -1720,7 +1743,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 2,
@@ -1737,7 +1761,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 3,
@@ -1754,7 +1779,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 4,
@@ -1771,7 +1797,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 5,
@@ -1788,7 +1815,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 6,
@@ -1805,7 +1833,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 7,
@@ -1822,7 +1851,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 8,
@@ -1839,7 +1869,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 9,
@@ -1856,7 +1887,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 10,
@@ -1873,7 +1905,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 11,
@@ -1890,7 +1923,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 12,
@@ -1907,7 +1941,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 13,
@@ -1924,7 +1959,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 14,
@@ -1941,7 +1977,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 15,
@@ -1958,7 +1995,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 16,
@@ -1975,7 +2013,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 17,
@@ -1992,7 +2031,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 18,
@@ -2009,7 +2049,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 19,
@@ -2026,7 +2067,8 @@
       "size": 10,
       "align": "middle",
       "color": "#808080"
-    }
+    },
+    "possible": false
   },
   {
     "id": 20,
@@ -2043,7 +2085,8 @@
       "size": 10,
       "align": "middle",
       "color": "#808080"
-    }
+    },
+    "possible": false
   },
   {
     "id": 21,
@@ -2060,7 +2103,8 @@
       "size": 10,
       "align": "middle",
       "color": "#808080"
-    }
+    },
+    "possible": false
   },
   {
     "id": 22,
@@ -2077,7 +2121,8 @@
       "size": 10,
       "align": "middle",
       "color": "#808080"
-    }
+    },
+    "possible": false
   },
   {
     "id": 23,
@@ -2094,7 +2139,8 @@
       "size": 10,
       "align": "middle",
       "color": "#808080"
-    }
+    },
+    "possible": false
   },
   {
     "id": 24,
@@ -2111,7 +2157,8 @@
       "size": 10,
       "align": "middle",
       "color": "#9370DB"
-    }
+    },
+    "possible": false
   },
   {
     "id": 25,
@@ -2128,7 +2175,8 @@
       "size": 10,
       "align": "middle",
       "color": "#9370DB"
-    }
+    },
+    "possible": false
   },
   {
     "id": 26,
@@ -2145,7 +2193,8 @@
       "size": 10,
       "align": "middle",
       "color": "#9370DB"
-    }
+    },
+    "possible": false
   },
   {
     "id": 27,
@@ -2162,7 +2211,8 @@
       "size": 10,
       "align": "middle",
       "color": "#9370DB"
-    }
+    },
+    "possible": false
   },
   {
     "id": 28,
@@ -2179,7 +2229,8 @@
       "size": 10,
       "align": "middle",
       "color": "#9370DB"
-    }
+    },
+    "possible": false
   },
   {
     "id": 29,
@@ -2196,7 +2247,8 @@
       "size": 10,
       "align": "middle",
       "color": "#9370DB"
-    }
+    },
+    "possible": false
   },
   {
     "id": 30,
@@ -2216,7 +2268,8 @@
       "size": 10,
       "align": "middle",
       "color": "#000000"
-    }
+    },
+    "possible": false
   },
   {
     "id": 31,
@@ -2236,7 +2289,8 @@
       "size": 10,
       "align": "middle",
       "color": "#000000"
-    }
+    },
+    "possible": false
   },
   {
     "id": 32,
@@ -2253,7 +2307,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 33,
@@ -2270,7 +2325,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 34,
@@ -2287,7 +2343,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 35,
@@ -2304,7 +2361,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 36,
@@ -2321,7 +2379,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 37,
@@ -2338,7 +2397,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 38,
@@ -2355,7 +2415,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 39,
@@ -2372,7 +2433,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 40,
@@ -2389,7 +2451,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 41,
@@ -2406,7 +2469,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 42,
@@ -2423,7 +2487,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 43,
@@ -2440,7 +2505,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 44,
@@ -2457,7 +2523,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 45,
@@ -2474,7 +2541,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 46,
@@ -2491,7 +2559,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 47,
@@ -2508,7 +2577,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 48,
@@ -2525,7 +2595,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 49,
@@ -2542,7 +2613,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 50,
@@ -2559,7 +2631,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 51,
@@ -2576,7 +2649,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 52,
@@ -2593,7 +2667,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 53,
@@ -2610,7 +2685,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 54,
@@ -2627,7 +2703,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 55,
@@ -2644,7 +2721,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 56,
@@ -2661,7 +2739,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 57,
@@ -2678,7 +2757,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 58,
@@ -2695,7 +2775,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 59,
@@ -2712,7 +2793,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 60,
@@ -2729,7 +2811,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 61,
@@ -2746,7 +2829,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 62,
@@ -2763,7 +2847,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 63,
@@ -2780,7 +2865,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 64,
@@ -2797,7 +2883,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 65,
@@ -2814,7 +2901,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 66,
@@ -2831,7 +2919,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 67,
@@ -2848,7 +2937,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 68,
@@ -2865,7 +2955,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 69,
@@ -2882,7 +2973,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 70,
@@ -2899,7 +2991,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 71,
@@ -2916,7 +3009,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 72,
@@ -2933,7 +3027,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 73,
@@ -2950,7 +3045,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 74,
@@ -2967,7 +3063,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 75,
@@ -2984,7 +3081,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 76,
@@ -3001,7 +3099,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 77,
@@ -3018,7 +3117,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 78,
@@ -3035,7 +3135,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 79,
@@ -3052,7 +3153,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 80,
@@ -3069,7 +3171,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 81,
@@ -3086,7 +3189,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 82,
@@ -3103,7 +3207,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 83,
@@ -3120,7 +3225,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 84,
@@ -3137,7 +3243,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 85,
@@ -3154,7 +3261,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 86,
@@ -3171,7 +3279,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 87,
@@ -3188,7 +3297,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 88,
@@ -3205,7 +3315,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 89,
@@ -3222,7 +3333,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 90,
@@ -3239,7 +3351,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 91,
@@ -3256,7 +3369,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 92,
@@ -3273,7 +3387,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 93,
@@ -3290,7 +3405,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 94,
@@ -3307,7 +3423,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 95,
@@ -3324,7 +3441,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 96,
@@ -3341,7 +3459,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 97,
@@ -3358,7 +3477,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 98,
@@ -3375,7 +3495,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 99,
@@ -3392,7 +3513,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 100,
@@ -3409,7 +3531,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 101,
@@ -3426,7 +3549,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 102,
@@ -3443,7 +3567,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 103,
@@ -3460,7 +3585,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 104,
@@ -3477,7 +3603,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 105,
@@ -3494,7 +3621,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 106,
@@ -3511,7 +3639,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 107,
@@ -3528,7 +3657,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 108,
@@ -3545,7 +3675,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 109,
@@ -3562,7 +3693,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 110,
@@ -3579,7 +3711,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 111,
@@ -3596,7 +3729,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 112,
@@ -3613,7 +3747,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 113,
@@ -3630,7 +3765,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 114,
@@ -3647,7 +3783,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 115,
@@ -3664,7 +3801,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 116,
@@ -3681,7 +3819,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 117,
@@ -3698,7 +3837,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 118,
@@ -3715,7 +3855,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 119,
@@ -3732,7 +3873,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 120,
@@ -3749,7 +3891,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 121,
@@ -3766,7 +3909,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 122,
@@ -3783,7 +3927,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 123,
@@ -3800,7 +3945,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 124,
@@ -3817,7 +3963,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 125,
@@ -3834,7 +3981,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 126,
@@ -3851,7 +3999,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 127,
@@ -3868,7 +4017,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 128,
@@ -3885,7 +4035,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 129,
@@ -3902,7 +4053,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 130,
@@ -3919,7 +4071,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 131,
@@ -3936,7 +4089,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 132,
@@ -3953,7 +4107,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 133,
@@ -3970,7 +4125,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 134,
@@ -3987,7 +4143,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 135,
@@ -4004,7 +4161,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 136,
@@ -4021,7 +4179,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 137,
@@ -4038,7 +4197,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 138,
@@ -4055,7 +4215,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 139,
@@ -4072,7 +4233,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 140,
@@ -4089,7 +4251,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 141,
@@ -4106,7 +4269,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 142,
@@ -4123,7 +4287,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 143,
@@ -4140,7 +4305,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 144,
@@ -4157,7 +4323,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 145,
@@ -4174,7 +4341,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 146,
@@ -4191,7 +4359,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 147,
@@ -4208,7 +4377,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 148,
@@ -4225,7 +4395,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 149,
@@ -4242,7 +4413,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 150,
@@ -4259,7 +4431,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 151,
@@ -4276,7 +4449,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 152,
@@ -4293,7 +4467,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 153,
@@ -4310,7 +4485,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 154,
@@ -4327,7 +4503,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 155,
@@ -4344,7 +4521,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 156,
@@ -4361,7 +4539,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 157,
@@ -4378,7 +4557,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 158,
@@ -4395,7 +4575,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 159,
@@ -4412,7 +4593,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 160,
@@ -4429,7 +4611,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 161,
@@ -4446,7 +4629,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 162,
@@ -4463,7 +4647,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 163,
@@ -4480,7 +4665,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 164,
@@ -4497,7 +4683,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 165,
@@ -4514,7 +4701,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 166,
@@ -4531,7 +4719,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 167,
@@ -4548,7 +4737,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 168,
@@ -4565,7 +4755,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 169,
@@ -4582,7 +4773,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 170,
@@ -4599,7 +4791,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 171,
@@ -4616,7 +4809,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 172,
@@ -4633,7 +4827,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 173,
@@ -4650,7 +4845,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 174,
@@ -4667,7 +4863,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 175,
@@ -4684,7 +4881,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 176,
@@ -4701,7 +4899,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 177,
@@ -4718,7 +4917,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 178,
@@ -4735,7 +4935,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 179,
@@ -4752,7 +4953,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 180,
@@ -4769,7 +4971,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 181,
@@ -4786,7 +4989,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 182,
@@ -4803,7 +5007,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 183,
@@ -4820,7 +5025,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 184,
@@ -4837,7 +5043,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 185,
@@ -4854,7 +5061,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 186,
@@ -4871,7 +5079,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 187,
@@ -4888,7 +5097,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 188,
@@ -4905,7 +5115,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 189,
@@ -4922,7 +5133,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 190,
@@ -4939,7 +5151,8 @@
       "size": 10,
       "align": "middle",
       "color": "#4A90D9"
-    }
+    },
+    "possible": false
   },
   {
     "id": 191,
@@ -4956,7 +5169,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 192,
@@ -4973,7 +5187,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 193,
@@ -4990,7 +5205,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 194,
@@ -5007,7 +5223,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 195,
@@ -5024,7 +5241,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 196,
@@ -5041,7 +5259,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 197,
@@ -5058,7 +5277,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 198,
@@ -5075,7 +5295,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 199,
@@ -5092,7 +5313,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 200,
@@ -5109,7 +5331,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 201,
@@ -5126,7 +5349,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 202,
@@ -5143,7 +5367,8 @@
       "size": 10,
       "align": "middle",
       "color": "#50C878"
-    }
+    },
+    "possible": false
   },
   {
     "id": 203,
@@ -5160,7 +5385,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 204,
@@ -5177,7 +5403,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 205,
@@ -5194,7 +5421,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 206,
@@ -5211,7 +5439,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 207,
@@ -5228,7 +5457,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 208,
@@ -5245,7 +5475,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 209,
@@ -5262,7 +5493,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 210,
@@ -5279,7 +5511,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 211,
@@ -5296,7 +5529,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 212,
@@ -5313,7 +5547,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 213,
@@ -5330,7 +5565,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 214,
@@ -5347,7 +5583,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 215,
@@ -5364,7 +5601,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 216,
@@ -5381,7 +5619,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 217,
@@ -5398,7 +5637,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 218,
@@ -5415,7 +5655,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 219,
@@ -5432,7 +5673,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 220,
@@ -5449,7 +5691,8 @@
       "size": 10,
       "align": "middle",
       "color": "#DC143C"
-    }
+    },
+    "possible": false
   },
   {
     "id": 221,
@@ -5466,7 +5709,8 @@
       "size": 10,
       "align": "middle",
       "color": "#8B4513"
-    }
+    },
+    "possible": false
   },
   {
     "id": 222,
@@ -5483,7 +5727,8 @@
       "size": 10,
       "align": "middle",
       "color": "#008080"
-    }
+    },
+    "possible": false
   },
   {
     "id": 223,
@@ -5500,7 +5745,8 @@
       "size": 10,
       "align": "middle",
       "color": "#008080"
-    }
+    },
+    "possible": false
   },
   {
     "id": 224,
@@ -5517,7 +5763,536 @@
       "size": 10,
       "align": "middle",
       "color": "#008080"
-    }
+    },
+    "possible": false
+  },
+  {
+    "id": 225,
+    "from": "induction law",
+    "to": "evidence",
+    "label": "hasEvidence",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hasEvidence (possible): induction law \u2192 evidence",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 226,
+    "from": "induction law",
+    "to": "particular observation",
+    "label": "hasEvidence",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hasEvidence (possible): induction law \u2192 particular observation",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 227,
+    "from": "law",
+    "to": "principle",
+    "label": "appliesInferencePrinciple",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "appliesInferencePrinciple (possible): law \u2192 principle",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 228,
+    "from": "premise",
+    "to": "evidence",
+    "label": "isPropositionalFormulationOf",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "isPropositionalFormulationOf (possible): premise \u2192 evidence",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 229,
+    "from": "premise",
+    "to": "particular observation",
+    "label": "isPropositionalFormulationOf",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "isPropositionalFormulationOf (possible): premise \u2192 particular observation",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 230,
+    "from": "general statement",
+    "to": "law",
+    "label": "establishedAsLaw",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "establishedAsLaw (possible): general statement \u2192 law",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 231,
+    "from": "event",
+    "to": "research",
+    "label": "implements",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "implements (possible): event \u2192 research",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 232,
+    "from": "hypothesis",
+    "to": "evidence",
+    "label": "hypothesisHasEvidence",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hypothesisHasEvidence (possible): hypothesis \u2192 evidence",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 233,
+    "from": "hypothesis",
+    "to": "particular observation",
+    "label": "hypothesisHasEvidence",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hypothesisHasEvidence (possible): hypothesis \u2192 particular observation",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 234,
+    "from": "hypothesis",
+    "to": "law",
+    "label": "hypothesisSupportsLaw",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hypothesisSupportsLaw (possible): hypothesis \u2192 law",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 235,
+    "from": "hypothesis",
+    "to": "evidence",
+    "label": "hypothesisHasFalsifyingEvidence",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hypothesisHasFalsifyingEvidence (possible): hypothesis \u2192 evidence",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 236,
+    "from": "hypothesis",
+    "to": "particular observation",
+    "label": "hypothesisHasFalsifyingEvidence",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hypothesisHasFalsifyingEvidence (possible): hypothesis \u2192 particular observation",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 237,
+    "from": "research",
+    "to": "entity",
+    "label": "hasResult",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hasResult (possible): research \u2192 entity",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 238,
+    "from": "propositional argument",
+    "to": "premise",
+    "label": "hasPremise",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hasPremise (possible): propositional argument \u2192 premise",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 239,
+    "from": "quantified argument",
+    "to": "premise",
+    "label": "hasPremise",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hasPremise (possible): quantified argument \u2192 premise",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 240,
+    "from": "propositional argument",
+    "to": "conclusion",
+    "label": "hasConclusion",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hasConclusion (possible): propositional argument \u2192 conclusion",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 241,
+    "from": "quantified argument",
+    "to": "conclusion",
+    "label": "hasConclusion",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hasConclusion (possible): quantified argument \u2192 conclusion",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 242,
+    "from": "quantified argument",
+    "to": "quantified statement",
+    "label": "hasQuantifiedStatement",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hasQuantifiedStatement (possible): quantified argument \u2192 quantified statement",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 243,
+    "from": "concern",
+    "to": "hypothesis",
+    "label": "concernHasHypothesis",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "concernHasHypothesis (possible): concern \u2192 hypothesis",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 244,
+    "from": "concern",
+    "to": "propositional argument",
+    "label": "concernIsExpressedAs",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "concernIsExpressedAs (possible): concern \u2192 propositional argument",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 245,
+    "from": "concern",
+    "to": "quantified argument",
+    "label": "concernIsExpressedAs",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "concernIsExpressedAs (possible): concern \u2192 quantified argument",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 246,
+    "from": "formula",
+    "to": "abstract",
+    "label": "isFormulaOf",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "isFormulaOf (possible): formula \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 247,
+    "from": "concern",
+    "to": "problem",
+    "label": "escalates",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "escalates (possible): concern \u2192 problem",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 248,
+    "from": "concern",
+    "to": "problem",
+    "label": "notEscalates",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "notEscalates (possible): concern \u2192 problem",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
   }
 ];
 
@@ -5573,13 +6348,25 @@
 
         function enabledRelTypes() {
             const enabled = new Set();
-            document.querySelectorAll('.filter-section input:checked').forEach(cb => enabled.add(cb.dataset.rel));
+            document.querySelectorAll('input[data-rel]:checked').forEach(cb => enabled.add(cb.dataset.rel));
             return enabled;
+        }
+
+        function enabledPossibleRelTypes() {
+            const enabled = new Set();
+            document.querySelectorAll('input[data-possible-rel]:checked').forEach(cb => enabled.add(cb.dataset.possibleRel));
+            return enabled;
+        }
+
+        function showPossibleChecked() {
+            return document.getElementById('show-possible').checked;
         }
 
         function refresh() {
             const query = document.getElementById('search').value.toLowerCase();
             const enabled = enabledRelTypes();
+            const possibleEnabled = enabledPossibleRelTypes();
+            const showPossible = showPossibleChecked();
 
             const nodeUpdates = allNodes.map(n => ({
                 id: n.id,
@@ -5587,25 +6374,36 @@
             }));
             nodes.update(nodeUpdates);
 
-            let connected = null;
+            const related = new Set();
             if (selectedNode !== null) {
-                connected = new Set(network.getConnectedEdges(selectedNode));
+                related.add(selectedNode);
             }
 
+            let possibleCount = 0;
             const edgeUpdates = allEdges.map(e => {
-                let hidden = !enabled.has(e.label);
-                if (selectedNode !== null) {
-                    hidden = hidden || !connected.has(e.id);
+                let visible;
+                if (e.possible) {
+                    visible = showPossible && selectedNode !== null && possibleEnabled.has(e.label);
+                } else {
+                    visible = enabled.has(e.label);
                 }
-                return { id: e.id, hidden: hidden };
+                if (visible && selectedNode !== null) {
+                    visible = (e.from === selectedNode || e.to === selectedNode);
+                }
+                if (visible) {
+                    related.add(e.from);
+                    related.add(e.to);
+                    if (e.possible) possibleCount += 1;
+                }
+                return { id: e.id, hidden: !visible };
             });
             edges.update(edgeUpdates);
 
-            applyHighlight();
-            updateFocusLabel();
+            applyHighlight(selectedNode, related);
+            updateFocusLabel(possibleCount);
         }
 
-        function applyHighlight() {
+        function applyHighlight(selectedNode, related) {
             if (selectedNode === null) {
                 const resets = allNodes.map(n => ({
                     id: n.id,
@@ -5620,9 +6418,6 @@
                 nodes.update(resets);
                 return;
             }
-
-            const related = new Set([selectedNode]);
-            network.getConnectedNodes(selectedNode).forEach(id => related.add(id));
 
             const updates = allNodes.map(n => {
                 const base = baseColors[n.id];
@@ -5652,14 +6447,22 @@
             nodes.update(updates);
         }
 
-        function updateFocusLabel() {
-            document.getElementById('focus-label').innerHTML = selectedNode === null
-                ? ''
-                : `<b>Focus:</b> ${selectedNode} <span style="color:#888;">(click again to clear)</span>`;
+        function updateFocusLabel(possibleCount) {
+            if (selectedNode === null) {
+                document.getElementById('focus-label').innerHTML = '';
+                return;
+            }
+            let html = `<b>Focus:</b> ${selectedNode} <span style="color:#888;">(click again to clear)</span>`;
+            if (possibleCount > 0) {
+                html += `<br><span style="color:#AAAAAA;">${possibleCount} possible relation${possibleCount > 1 ? 's' : ''}</span>`;
+            }
+            document.getElementById('focus-label').innerHTML = html;
         }
 
         document.getElementById('search').addEventListener('input', refresh);
-        document.querySelectorAll('.filter-section input').forEach(cb => cb.addEventListener('change', refresh));
+        document.querySelectorAll('input[data-rel]').forEach(cb => cb.addEventListener('change', refresh));
+        document.querySelectorAll('input[data-possible-rel]').forEach(cb => cb.addEventListener('change', refresh));
+        document.getElementById('show-possible').addEventListener('change', refresh);
 
         network.on('click', function(params) {
             if (params.nodes.length > 0) {
