@@ -1,0 +1,5677 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meta-Ontology Graph</title>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        #container { display: flex; height: 100vh; }
+        #sidebar { width: 300px; padding: 15px; overflow-y: auto; border-right: 1px solid #ccc; background: #f9f9f9; }
+        #graph { flex: 1; }
+        h3 { margin-top: 15px; margin-bottom: 8px; }
+        .legend { font-size: 12px; margin-bottom: 10px; }
+        #search { width: 100%; padding: 5px; margin-bottom: 10px; box-sizing: border-box; }
+        .filter-section { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="sidebar">
+            <h3>Meta-Ontology Graph</h3>
+            <p>Nodes: 65 | Edges: 225</p>
+
+            <h3>Search</h3>
+            <input type="text" id="search" placeholder="Search entity...">
+            <div id="focus-label" style="min-height:1.2em;margin:5px 0;font-size:13px;"></div>
+
+            <h3>Entity Schemas</h3>
+            <div class="legend"><div><span style="background:#4A90D9;padding:2px 8px;margin-right:5px;">&nbsp;</span>entity</div>
+<div><span style="background:#50C878;padding:2px 8px;margin-right:5px;">&nbsp;</span>proposition</div>
+<div><span style="background:#FF8C00;padding:2px 8px;margin-right:5px;">&nbsp;</span>evidence</div>
+<div><span style="background:#FFA500;padding:2px 8px;margin-right:5px;">&nbsp;</span>particular_observation</div>
+<div><span style="background:#DC143C;padding:2px 8px;margin-right:5px;">&nbsp;</span>induction_law</div>
+<div><span style="background:#B22222;padding:2px 8px;margin-right:5px;">&nbsp;</span>deductive_law</div>
+<div><span style="background:#9370DB;padding:2px 8px;margin-right:5px;">&nbsp;</span>aspectedEntity</div>
+</div>
+
+            <h3>Relation Types</h3>
+            <div class="legend"><div><span style="border-top:2px solid #4A90D9;width:20px;display:inline-block;margin-right:5px;"></span>subclassOf</div>
+<div><span style="border-top:2px solid #50C878;width:20px;display:inline-block;margin-right:5px;"></span>partOf</div>
+<div><span style="border-top:2px dashed #50C878;width:20px;display:inline-block;margin-right:5px;"></span>hasPart</div>
+<div><span style="border-top:2px dashed #DC143C;width:20px;display:inline-block;margin-right:5px;"></span>disjointWith</div>
+<div><span style="border-top:2px solid #9370DB;width:20px;display:inline-block;margin-right:5px;"></span>disjointUnionOf</div>
+<div><span style="border-top:2px solid #808080;width:20px;display:inline-block;margin-right:5px;"></span>dependsOn</div>
+<div><span style="border-top:2px dashed #000000;width:20px;display:inline-block;margin-right:5px;"></span>sameIdentityAs</div>
+<div><span style="border-top:2px solid #008080;width:20px;display:inline-block;margin-right:5px;"></span>isPropositionalFormulationOf</div>
+<div><span style="border-top:2px solid #8B4513;width:20px;display:inline-block;margin-right:5px;"></span>generalizesOver</div>
+<div><span style="border-top:2px solid #FF69B4;width:20px;display:inline-block;margin-right:5px;"></span>hasSolution</div>
+<div><span style="border-top:2px solid #4682B4;width:20px;display:inline-block;margin-right:5px;"></span>implements</div>
+</div>
+
+            <h3>Filter Relations</h3>
+            <div class="filter-section"><label style="margin-right:10px;"><input type="checkbox" checked data-rel="dependsOn"> <span style="color:#808080">dependsOn</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointUnionOf"> <span style="color:#9370DB">disjointUnionOf</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointWith"> <span style="color:#DC143C">disjointWith</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="generalizes"> <span style="color:#999">generalizes</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="hasPart"> <span style="color:#50C878">hasPart</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="isPropFormOf"> <span style="color:#999">isPropFormOf</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="partOf"> <span style="color:#50C878">partOf</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="sameIdentityAs"> <span style="color:#000000">sameIdentityAs</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="subclassOf"> <span style="color:#4A90D9">subclassOf</span></label>
+</div>
+        </div>
+        <div id="graph"></div>
+    </div>
+
+    <script>
+        const allNodes = [
+  {
+    "id": "propositional argument",
+    "label": "prop arg(0)",
+    "x": 2200,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>propositional argument</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.<br><br>- A `system`; validity depends solely on logical form\n- Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "ID attribute",
+    "label": "ID attribute(0)",
+    "x": 2600,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>ID attribute</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An essential attribute whose value uniquely identifies an entity<br><br>- The design mechanism for modeling identity and persistence over time (see `identity and persistence via ID essential attribute axiom`)...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "research",
+    "label": "research(5)",
+    "x": 400,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>research</b><br>Schema: entity_schema<br>Subclasses: 2<br>Parts: 3<br>Instances: 0<br><b>Total: 5</b><br><br>A systematic process of inquiry aimed at discovering, interpreting, or revising knowledge.<br><br>- A `system`; employs a `methodological approach` and a `perspective of consideration` (research hasPart ...)\n- Specialized by `experimental research` and `observational research`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "axiom",
+    "label": "axiom(7)",
+    "x": 200,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "title": "<b>axiom</b><br>Schema: proposition_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 7<br><b>Total: 7</b><br><br>A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning.<br><br>- Plays the structural role of `premise` in deductive reasoning\n- Not testable (unlike `hypothesis`), not the conclusion of any inference (unlike `general statement`), not an invariant regularity (unl...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "quantified statement",
+    "label": "quant stmt(0)",
+    "x": 2400,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>quantified statement</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A declarative statement whose truth value depends on predicates, variables, and quantifiers (universal \u2200 or existential \u2203) over a domain of discourse.<br><br>- A `proposition` analyzed by quantifier logic...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "observational research",
+    "label": "observ res(0)",
+    "x": 2400,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>observational research</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.<br><br>- Contrasts with `experimental research`; produces particular observations as evidence...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "methodological approach",
+    "label": "method appr(1)",
+    "x": 800,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>methodological approach</b><br>Schema: entity_schema<br>Subclasses: 1<br>Parts: 0<br>Instances: 0<br><b>Total: 1</b><br><br>The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective.<br><br>- A part of `perspective of consideration`; specialized by `decompositional method`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "concern",
+    "label": "concern(0)",
+    "x": 1600,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>concern</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A matter of interest or importance that demands attention within a perspective of consideration, carrying a hypothesis as its required content \u2014 one is concerned that the hypothesis may hold<br><br>- Requires at least one hypothesis as its content (concernHasHypothesis); hypothesis is the only possible content type for a concern\n- May be expressed as an argument (concernIsExpressedAs)\n- May esca...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "problem",
+    "label": "problem(0)",
+    "x": 2000,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>problem</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A question or gap characterized by a discrepancy between a current state and a desired state.<br><br>- May be decomposed into subproblems via `decompositional method`; may have one or more `solution`s...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "cause",
+    "label": "cause(0)",
+    "x": 600,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>cause</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A phenomenon so linked to another phenomenon (the effect) that its event inevitably leads to the effect's event, and its elimination inevitably eliminates the effect.<br><br>- Counterfactually grounds `effect`: removing the cause removes the effect\n- The cause-effect relation is asymmetric and irreflexive; effects may serve as causes of further effects...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "concrete",
+    "label": "concrete(6)",
+    "x": 200,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>concrete</b><br>Schema: entity_schema<br>Subclasses: 6<br>Parts: 0<br>Instances: 0<br><b>Total: 6</b><br><br>A physical or spatially-temporally situated entity that exists in reality<br><br>- Disjoint from `abstract`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "conceptual system",
+    "label": "concept sys(1)",
+    "x": 1400,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>conceptual system</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 1<br>Instances: 0<br><b>Total: 1</b><br><br>A system composed of non-physical objects, i.e. ideas or concepts.<br><br>- An `abstract` system; exists independently of space and time\n- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "proposition",
+    "label": "proposition(10)",
+    "x": 0,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "title": "<b>proposition</b><br>Schema: proposition_schema<br>Subclasses: 10<br>Parts: 0<br>Instances: 0<br><b>Total: 10</b><br><br>A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.<br><br>- Truth-bearing, independent of structural role\n- Occupies `premise` or `conclusion` roles in inference; essential attribute `isPropositionalAtomic`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "conceptual framework",
+    "label": "concept frm(4)",
+    "x": 600,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>conceptual framework</b><br>Schema: entity_schema<br>Subclasses: 3<br>Parts: 1<br>Instances: 0<br><b>Total: 4</b><br><br>An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose.<br><br>- Distinct from `conceptual system`: a framework organizes ideas toward a purpose; a system is the set of non-physical objects itself\n- A part of `research` (research hasPart conceptual framework)...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "entity",
+    "label": "entity(64)",
+    "x": 0,
+    "y": 0,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>entity</b><br>Schema: entity_schema<br>Subclasses: 64<br>Parts: 0<br>Instances: 0<br><b>Total: 64</b><br><br>The foundational root class that encompasses all Ideal or Real Beings<br><br>- Root of the subclass hierarchy: every entity is a subclass of entity by default\n- Exhaustively partitioned via `disjointUnionOf` into `concrete` | `abstract` and `meta entity` | `instantiable`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "concept intension",
+    "label": "concept int(0)",
+    "x": 2600,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>concept intension</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The internal content (or meaning) of a concept \u2014 the set of essential attributes that constitute its definition and determine which entities fall under it.<br><br>- The intension of a concept is its sense (connotation)\n- The connotation that determines the concept's `concept extension`\n- The `definition` field of an entity expresses its intension; intension is ...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "quantified argument",
+    "label": "quant arg(0)",
+    "x": 2000,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>quantified argument</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An abstract reasoning structure where premises and/or conclusion contain quantified statements and inference proceeds via rules of quantifier logic.<br><br>- A `system`; internal structure (predicates, variables, quantifiers) is essential\n- Contains `quantified statement`s (hasQuantifiedStatement)...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "experiment",
+    "label": "experiment(3)",
+    "x": 0,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>experiment</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 3<br>Instances: 0<br><b>Total: 3</b><br><br>A controlled event in which a researcher manipulates variables (causes) to observe effects, conducted to test a hypothesis or establish causal relationships.<br><br>- Implements `experimental research` (implements relation); a concrete `event`\n- Distinct from `observational study`: experiments require deliberate manipulation...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "meta entity",
+    "label": "meta entity(61)",
+    "x": 0,
+    "y": 150,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>meta entity</b><br>Schema: entity_schema<br>Subclasses: 61<br>Parts: 0<br>Instances: 0<br><b>Total: 61</b><br><br>An entity that cannot have direct instances, disjoint from the instantiable class<br><br>- Same identity as `noninstantiable` (sameIdentityAs); mutually disjoint with `instantiable`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "premise",
+    "label": "premise(2)",
+    "x": 1000,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>premise</b><br>Schema: entity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>A statement or proposition positioned as an input from which an inference proceeds.<br><br>- The input structural role of `proposition`; complements `conclusion`\n- Orthogonal to evidence: evidence becomes a premise only when formulated as a statement inside an inference...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "inference principle",
+    "label": "infer princ(2)",
+    "x": 800,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>inference principle</b><br>Schema: entity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>An abstract principle that governs the justified passage from premises to a conclusion within a logical framework.<br><br>- Normative role: prescribes which passages from premises to conclusions are justified\n- Never itself a law (disjoint with `induction law`); specialized by `induction principle` and `deduction princip...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "atomic",
+    "label": "atomic(1)",
+    "x": 1200,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>atomic</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 1<br><b>Total: 1</b><br><br>An abstract instantiable entity characterizing the property of being indecomposable into parts in a given abstract direction<br><br>- Serves as an essential attribute marking that an entity cannot be decomposed in this direction...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "perspective of consideration",
+    "label": "perspective(21)",
+    "x": 0,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>perspective of consideration</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 18<br>Instances: 3<br><b>Total: 21</b><br><br>The comprehensive framework through which reasoning or evaluation is conducted, integrating nine components into a unified structure that determines how information is interpreted.<br><br>- Parts: `viewpoint`, `frame of reference`, `scope of consideration`, `evaluation criteria`, `temporal dimension of consideration`, `relational context`, `purpose of consideration`, `methodological ap...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "law",
+    "label": "law(2)",
+    "x": 200,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>law</b><br>Schema: entity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain.<br><br>- A `conclusion` and `general statement`; holds necessarily (lawlike) over all instances in its domain\n- Depends on an `inference principle` (law dependsOn inference principle)\n- Specialized by `induc...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "solution",
+    "label": "solution(0)",
+    "x": 2200,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>solution</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An outcome that resolves a problem by eliminating the discrepancy between the current and desired state.<br><br>- Result of applying a methodological approach (e.g. `decompositional method`) to a `problem`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "induction principle",
+    "label": "induct princ(0)",
+    "x": 2800,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>induction principle</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The inference principle by which a general statement (conclusion) is inferred from particular observations (premises).<br><br>- Ampliative/non-monotonic: the conclusion is not guaranteed (unlike `deduction principle`)\n- The principle applied by `induction law` via appliesInferencePrinciple...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "decompositional method",
+    "label": "decomp meth(0)",
+    "x": 1000,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>decompositional method</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A methodological approach that resolves a problem by decomposing it into subproblems, solving each, and composing the results.<br><br>- Relies on the part-whole relationship between a problem and its subproblems\n- A subclass of `methodological approach`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "particular observation",
+    "label": "part observ(0)",
+    "x": 2000,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FFA500",
+      "border": "#FFA500",
+      "highlight": {
+        "background": "#FFA500",
+        "border": "#000"
+      }
+    },
+    "title": "<b>particular observation</b><br>Schema: particular_observation_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A premise reporting an individual observed instance or case that serves as evidence for inductive generalization.<br><br>- A particular observation occupies the intersection of the structural (premise) and epistemic (evidence) roles \u2014 it is both a premise (input to an inference) and evidence (information supporting a pr...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "abstract",
+    "label": "abstract(53)",
+    "x": 0,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>abstract</b><br>Schema: entity_schema<br>Subclasses: 53<br>Parts: 0<br>Instances: 0<br><b>Total: 53</b><br><br>A non-physical entity that exists independently of space and time<br><br>- Examples: mathematical objects, concepts, propositions\n- Disjoint from `concrete`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "observational study",
+    "label": "observ study(1)",
+    "x": 200,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>observational study</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 1<br>Instances: 0<br><b>Total: 1</b><br><br>An event in which a researcher observes and records a phenomenon as it naturally occurs, without intervention.<br><br>- Implements `observational research`; a concrete `event`\n- Contrasts with `experiment`: no deliberate intervention...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "essential attribute",
+    "label": "ess attrib(1)",
+    "x": 1200,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>essential attribute</b><br>Schema: entity_schema<br>Subclasses: 1<br>Parts: 0<br>Instances: 0<br><b>Total: 1</b><br><br>A necessary, constitutive attribute that an entity must possess to be what it is<br><br>- Disjoint from `accidental attribute`; the two exhaustively partition `attribute` via `disjointUnionOf`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "noninstantiable",
+    "label": "noninstant(0)",
+    "x": 400,
+    "y": 150,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>noninstantiable</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An entity that cannot have instances through the instanceOf relation<br><br>- Serves as a metaclass or structural framework; supports instantiable entities\n- Same identity as `meta entity`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "frame of reference",
+    "label": "frame ref(0)",
+    "x": 3000,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>frame of reference</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The background knowledge, assumptions, and cognitive framework that shape interpretation of information.<br><br>- A part of `perspective of consideration`; provides the structure through which information is interpreted...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "facet",
+    "label": "facet(0)",
+    "x": 800,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>facet</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A specific characteristic that is part of an aspect<br><br>- Part of `aspect` (facet partOf aspect)\n- Together, facets define the character and scope of an aspect...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "experimental research",
+    "label": "exper res(2)",
+    "x": 600,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>experimental research</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 2<br>Instances: 0<br><b>Total: 2</b><br><br>A research methodological approach where the researcher manipulates variables to observe their effect on other variables.<br><br>- Contrasts with `observational research` (no arbitrary changes)\n- Establishes causal (cause-effect) relationships through controlled intervention...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "aspect",
+    "label": "aspect(2)",
+    "x": 400,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>aspect</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 2<br>Instances: 0<br><b>Total: 2</b><br><br>A distinct feature of something made salient when viewed from a particular angle within a perspective of consideration<br><br>- A part of `perspective of consideration` (aspect partOf perspective of consideration)\n- A facet of a `[[frame]]` made salient by a given `[[perspective of consideration]]`; co-defined by the frame's...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "general statement",
+    "label": "gen stmt(3)",
+    "x": 200,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>general statement</b><br>Schema: entity_schema<br>Subclasses: 3<br>Parts: 0<br>Instances: 0<br><b>Total: 3</b><br><br>A universal or general proposition that is the conclusion of an inference, whether established inductively from particular observations or deductively from premises.<br><br>- Deliberate stance: free-floating propositions (definitions, postulates) are excluded from this class\n- Recorded canonically as a perspective-level axiom of `logical perspective of consideration`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "instantiable",
+    "label": "instantiabl(59)",
+    "x": 200,
+    "y": 150,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>instantiable</b><br>Schema: entity_schema<br>Subclasses: 59<br>Parts: 0<br>Instances: 0<br><b>Total: 59</b><br><br>An entity capable of having instances through the instanceOf relation<br><br>- Disjoint from `meta entity`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "relational context",
+    "label": "rel context(0)",
+    "x": 3400,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>relational context</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The network of relationships an entity has with other entities within which it is interpreted.<br><br>- A part of `perspective of consideration`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "phenomenon",
+    "label": "phenomenon(5)",
+    "x": 0,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>phenomenon</b><br>Schema: entity_schema<br>Subclasses: 5<br>Parts: 0<br>Instances: 0<br><b>Total: 5</b><br><br>An observable fact, event, or appearance that manifests in experience.<br><br>- Disjoint from `abstract` and `meta entity`; the object of possible experience (Kantian sense)...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "consistency",
+    "label": "consistency(0)",
+    "x": 3200,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>consistency</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An abstract relation of agreement between conclusions, indicating they can be simultaneously true without contradiction.<br><br>- Weaker and symmetric, distinct from entailment (consistentWith relation)...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "induction law",
+    "label": "induct law(0)",
+    "x": 600,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#DC143C",
+      "border": "#DC143C",
+      "highlight": {
+        "background": "#DC143C",
+        "border": "#000"
+      }
+    },
+    "title": "<b>induction law</b><br>Schema: induction_law_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A general statement that has been established through inductive reasoning from particular observations.<br><br>- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- I...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "viewpoint",
+    "label": "viewpoint(0)",
+    "x": 1400,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>viewpoint</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The position or angle from which something is observed or evaluated.<br><br>- A part of `perspective of consideration`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "deductive law",
+    "label": "deduct law(0)",
+    "x": 400,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#B22222",
+      "border": "#B22222",
+      "highlight": {
+        "background": "#B22222",
+        "border": "#000"
+      }
+    },
+    "title": "<b>deductive law</b><br>Schema: deductive_law_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A general statement that has been established through deductive reasoning from premises.<br><br>- A deductive law is a product of applying the deduction principle (not the principle itself)\n- It is justified by logical entailment rather than evidential support (hence necessary and non-revisable ...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "temporal dimension of consideration",
+    "label": "temp dim(0)",
+    "x": 1000,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>temporal dimension of consideration</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The temporal framework within which a perspective of consideration is applied (past, present, or future orientation).<br><br>- A part of `perspective of consideration`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "attribute",
+    "label": "attribute(4)",
+    "x": 400,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>attribute</b><br>Schema: entity_schema<br>Subclasses: 4<br>Parts: 0<br>Instances: 0<br><b>Total: 4</b><br><br>A neutral characteristic or feature that an entity may possess.<br><br>- Neutral root: the essential-vs-accidental partition and aspect relativization are introduced only by subclasses\n- Exhaustively partitioned via `disjointUnionOf` into `essential attribute` and `accid...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "purpose of consideration",
+    "label": "purpose(0)",
+    "x": 1200,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>purpose of consideration</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The goal or motivation that determines the direction and focus of reasoning within a perspective of consideration<br><br>- A part of `perspective of consideration`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "evidence",
+    "label": "evidence(1)",
+    "x": 1000,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "title": "<b>evidence</b><br>Schema: evidence_schema<br>Subclasses: 1<br>Parts: 0<br>Instances: 0<br><b>Total: 1</b><br><br>Information (observations, data, facts) that supports or bears on the truth of a proposition within an inference.<br><br>- Evidence plays an epistemic/justificatory role, contrasted with the structural premise role\n- Evidence is orthogonal to premise: deductive premises can be axioms or hypotheses (no evidence needed), ...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "event",
+    "label": "event(2)",
+    "x": 0,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>event</b><br>Schema: entity_schema<br>Subclasses: 2<br>Parts: 0<br>Instances: 0<br><b>Total: 2</b><br><br>Something that happens in time; a particular instance of a phenomenon taking place.<br><br>- Has temporal boundaries (beginning, duration, end); distinct from enduring objects\n- `experiment` and `observational study` are kinds of event...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "theorem",
+    "label": "theorem(0)",
+    "x": 1400,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "title": "<b>theorem</b><br>Schema: proposition_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A statement proved from axioms through deductive reasoning.<br><br>- Product of deduction (unlike `axiom`, not postulated)\n- Same identity as `deductive law` (theorem sameIdentityAs deductive law)...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "effect",
+    "label": "effect(0)",
+    "x": 400,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>effect</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A phenomenon so linked to a cause that its event is inevitably produced by the cause's event, and its elimination by the cause's elimination.<br><br>- Counterfactually depends on `cause`\n- Converse of the cause-effect relation; effects may serve as causes of further effects...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "concept extension",
+    "label": "concept ext(0)",
+    "x": 1800,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>concept extension</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The set of all entities to which a concept applies.<br><br>- The denotation determined by the concept's `concept intension`\n- May be empty while the intension is non-empty (e.g. \"unicorn\")\n- Extension VS intension: adding defining attributes (increasing the i...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "scope of consideration",
+    "label": "scope(0)",
+    "x": 1800,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>scope of consideration</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The limits or range of what is considered in an analysis.<br><br>- A part of `perspective of consideration`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "frame",
+    "label": "frame(0)",
+    "x": 2600,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>frame</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A structured representational schema that organizes knowledge about a stereotyped situation into slots, defaults, and relations, used to interpret and reason about experience.<br><br>- Distinct from `frame of reference`: a frame organizes a stereotyped situation; a frame of reference is the background perspective\n- A frame is the invariant whole; a given `[[perspective of consider...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "intrinsic value",
+    "label": "int value(0)",
+    "x": 2800,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>intrinsic value</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A value that an entity holds for its own sake, independently of any use as a means to a further end<br><br>- An axiological value concept: something is intrinsically valuable when it is worth having in and of itself, not merely because it leads to something else\n- NOT an \"attribute value\": this is a value ...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "conclusion",
+    "label": "conclusion(4)",
+    "x": 600,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>conclusion</b><br>Schema: entity_schema<br>Subclasses: 4<br>Parts: 0<br>Instances: 0<br><b>Total: 4</b><br><br>A statement or proposition derived from premises in accordance with an inference principle.<br><br>- The output structural role of `proposition`; complements `premise`\n- `general statement` (and thus `law`) is a kind of conclusion per the `logical perspective of consideration` axiom...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "hypothesis",
+    "label": "hypothesis(0)",
+    "x": 1600,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>hypothesis</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law.<br><br>- Plays the structural role of `premise` in deductive inference\n- Testable/falsifiable; may be supported by evidence (hypothesisHasEvidence) or falsified by counter-evidence (hypothesisHasFalsifyingEv...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "formula",
+    "label": "formula(0)",
+    "x": 2400,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>formula</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A formal symbolic expression that represents a mathematical, logical, or scientific relationship.<br><br>- Multiple formulas may express the same `general statement` using different notations...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "accidental attribute",
+    "label": "accid attr(0)",
+    "x": 1800,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>accidental attribute</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A non-essential, contingent attribute that an entity may possess or lack without affecting its identity<br><br>- Disjoint from `essential attribute`; the two exhaustively partition `attribute` via `disjointUnionOf`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "extrinsic value",
+    "label": "ext value(0)",
+    "x": 3000,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>extrinsic value</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>A value that an entity holds only in virtue of its usefulness as a means to attaining some further end<br><br>- An axiological value concept, also known as instrumental value: something is extrinsically valuable when it is worth having because it brings about or serves something else of value\n- NOT an \"attrib...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "system",
+    "label": "system(6)",
+    "x": 200,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>system</b><br>Schema: entity_schema<br>Subclasses: 6<br>Parts: 0<br>Instances: 0<br><b>Total: 6</b><br><br>A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.<br><br>- Characterized by boundaries, structure, function, and emergent properties\n- Superclass of `conceptual system`, `research`, `propositional argument`, `quantified argument`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "evaluation criteria",
+    "label": "eval crit(0)",
+    "x": 3200,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>evaluation criteria</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The standards or principles used to judge significance, relevance, quality, or value within a perspective of consideration.<br><br>- A part of `perspective of consideration`; shaped by purpose and frame of reference...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "principle",
+    "label": "principle(3)",
+    "x": 800,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>principle</b><br>Schema: entity_schema<br>Subclasses: 3<br>Parts: 0<br>Instances: 0<br><b>Total: 3</b><br><br>An abstract entity serving as a fundamental rule or truth from which others are derived.<br><br>- Normative/foundational role; not itself a law\n- Encompasses `inference principle` (and its `induction`/`deduction` specializations) and other governing rules...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "deduction principle",
+    "label": "deduct princ(0)",
+    "x": 2200,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>deduction principle</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion.<br><br>- Truth-preserving and monotonic; validity depends only on logical form (e.g. modus ponens, modus tollens)\n- Disjoint from `induction principle`...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  },
+  {
+    "id": "aspectual attribute",
+    "label": "aspect attr(0)",
+    "x": 1600,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>aspectual attribute</b><br>Schema: entity_schema<br>Subclasses: 0<br>Parts: 0<br>Instances: 0<br><b>Total: 0</b><br><br>An attribute of an entity as it appears within a specific aspect of a perspective of consideration<br><br>- Relativizes `attribute` to a given `aspect`; the same attribute may differ in significance across aspects...",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10
+  }
+];
+        const allEdges = [
+  {
+    "id": 0,
+    "from": "perspective of consideration",
+    "to": "frame of reference",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: perspective of consideration \u2192 frame of reference",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 1,
+    "from": "experimental research",
+    "to": "cause",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: experimental research \u2192 cause",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 2,
+    "from": "research",
+    "to": "methodological approach",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: research \u2192 methodological approach",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 3,
+    "from": "experiment",
+    "to": "cause",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: experiment \u2192 cause",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 4,
+    "from": "research",
+    "to": "perspective of consideration",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: research \u2192 perspective of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 5,
+    "from": "perspective of consideration",
+    "to": "methodological approach",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: perspective of consideration \u2192 methodological approach",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 6,
+    "from": "perspective of consideration",
+    "to": "scope of consideration",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: perspective of consideration \u2192 scope of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 7,
+    "from": "perspective of consideration",
+    "to": "temporal dimension of consideration",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: perspective of consideration \u2192 temporal dimension of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 8,
+    "from": "experimental research",
+    "to": "effect",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: experimental research \u2192 effect",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 9,
+    "from": "aspect",
+    "to": "facet",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: aspect \u2192 facet",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 10,
+    "from": "perspective of consideration",
+    "to": "aspect",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: perspective of consideration \u2192 aspect",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 11,
+    "from": "perspective of consideration",
+    "to": "evaluation criteria",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: perspective of consideration \u2192 evaluation criteria",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 12,
+    "from": "experiment",
+    "to": "effect",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: experiment \u2192 effect",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 13,
+    "from": "observational study",
+    "to": "particular observation",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: observational study \u2192 particular observation",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 14,
+    "from": "perspective of consideration",
+    "to": "purpose of consideration",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: perspective of consideration \u2192 purpose of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 15,
+    "from": "experiment",
+    "to": "particular observation",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: experiment \u2192 particular observation",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 16,
+    "from": "research",
+    "to": "conceptual framework",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: research \u2192 conceptual framework",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 17,
+    "from": "perspective of consideration",
+    "to": "relational context",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: perspective of consideration \u2192 relational context",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 18,
+    "from": "perspective of consideration",
+    "to": "viewpoint",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: perspective of consideration \u2192 viewpoint",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 19,
+    "from": "concern",
+    "to": "purpose of consideration",
+    "label": "dependsOn",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "dependsOn: concern \u2192 purpose of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    }
+  },
+  {
+    "id": 20,
+    "from": "law",
+    "to": "inference principle",
+    "label": "dependsOn",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "dependsOn: law \u2192 inference principle",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    }
+  },
+  {
+    "id": 21,
+    "from": "observational study",
+    "to": "observational research",
+    "label": "dependsOn",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "dependsOn: observational study \u2192 observational research",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    }
+  },
+  {
+    "id": 22,
+    "from": "experiment",
+    "to": "experimental research",
+    "label": "dependsOn",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "dependsOn: experiment \u2192 experimental research",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    }
+  },
+  {
+    "id": 23,
+    "from": "induction law",
+    "to": "inference principle",
+    "label": "dependsOn",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "dependsOn: induction law \u2192 inference principle",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    }
+  },
+  {
+    "id": 24,
+    "from": "entity",
+    "to": "concrete",
+    "label": "disjointUnionOf",
+    "color": {
+      "color": "#9370DB"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "disjointUnionOf: entity \u2192 concrete",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#9370DB"
+    }
+  },
+  {
+    "id": 25,
+    "from": "entity",
+    "to": "abstract",
+    "label": "disjointUnionOf",
+    "color": {
+      "color": "#9370DB"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "disjointUnionOf: entity \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#9370DB"
+    }
+  },
+  {
+    "id": 26,
+    "from": "attribute",
+    "to": "essential attribute",
+    "label": "disjointUnionOf",
+    "color": {
+      "color": "#9370DB"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "disjointUnionOf: attribute \u2192 essential attribute",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#9370DB"
+    }
+  },
+  {
+    "id": 27,
+    "from": "attribute",
+    "to": "accidental attribute",
+    "label": "disjointUnionOf",
+    "color": {
+      "color": "#9370DB"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "disjointUnionOf: attribute \u2192 accidental attribute",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#9370DB"
+    }
+  },
+  {
+    "id": 28,
+    "from": "entity",
+    "to": "meta entity",
+    "label": "disjointUnionOf",
+    "color": {
+      "color": "#9370DB"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "disjointUnionOf: entity \u2192 meta entity",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#9370DB"
+    }
+  },
+  {
+    "id": 29,
+    "from": "entity",
+    "to": "instantiable",
+    "label": "disjointUnionOf",
+    "color": {
+      "color": "#9370DB"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "disjointUnionOf: entity \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#9370DB"
+    }
+  },
+  {
+    "id": 30,
+    "from": "theorem",
+    "to": "deductive law",
+    "label": "sameIdentityAs",
+    "color": {
+      "color": "#000000"
+    },
+    "dashes": [
+      2,
+      5
+    ],
+    "arrows": "to",
+    "title": "sameIdentityAs: theorem \u2192 deductive law",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#000000"
+    }
+  },
+  {
+    "id": 31,
+    "from": "noninstantiable",
+    "to": "meta entity",
+    "label": "sameIdentityAs",
+    "color": {
+      "color": "#000000"
+    },
+    "dashes": [
+      2,
+      5
+    ],
+    "arrows": "to",
+    "title": "sameIdentityAs: noninstantiable \u2192 meta entity",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#000000"
+    }
+  },
+  {
+    "id": 32,
+    "from": "instantiable",
+    "to": "axiom",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: axiom \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 33,
+    "from": "abstract",
+    "to": "principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: principle \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 34,
+    "from": "instantiable",
+    "to": "experiment",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: experiment \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 35,
+    "from": "law",
+    "to": "induction law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: induction law \u2192 law",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 36,
+    "from": "instantiable",
+    "to": "propositional argument",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: propositional argument \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 37,
+    "from": "abstract",
+    "to": "quantified argument",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: quantified argument \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 38,
+    "from": "instantiable",
+    "to": "induction law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: induction law \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 39,
+    "from": "instantiable",
+    "to": "evidence",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: evidence \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 40,
+    "from": "abstract",
+    "to": "scope of consideration",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: scope of consideration \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 41,
+    "from": "instantiable",
+    "to": "deduction principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: deduction principle \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 42,
+    "from": "instantiable",
+    "to": "conceptual system",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: conceptual system \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 43,
+    "from": "conceptual framework",
+    "to": "frame",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: frame \u2192 conceptual framework",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 44,
+    "from": "instantiable",
+    "to": "perspective of consideration",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: perspective of consideration \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 45,
+    "from": "instantiable",
+    "to": "conceptual framework",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: conceptual framework \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 46,
+    "from": "instantiable",
+    "to": "evaluation criteria",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: evaluation criteria \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 47,
+    "from": "abstract",
+    "to": "concept extension",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: concept extension \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 48,
+    "from": "abstract",
+    "to": "propositional argument",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: propositional argument \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 49,
+    "from": "abstract",
+    "to": "perspective of consideration",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: perspective of consideration \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 50,
+    "from": "instantiable",
+    "to": "temporal dimension of consideration",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: temporal dimension of consideration \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 51,
+    "from": "conclusion",
+    "to": "induction law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: induction law \u2192 conclusion",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 52,
+    "from": "concrete",
+    "to": "effect",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: effect \u2192 concrete",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 53,
+    "from": "methodological approach",
+    "to": "decompositional method",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: decompositional method \u2192 methodological approach",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 54,
+    "from": "abstract",
+    "to": "concept intension",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: concept intension \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 55,
+    "from": "proposition",
+    "to": "quantified statement",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: quantified statement \u2192 proposition",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 56,
+    "from": "instantiable",
+    "to": "essential attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: essential attribute \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 57,
+    "from": "abstract",
+    "to": "particular observation",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: particular observation \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 58,
+    "from": "inference principle",
+    "to": "induction principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: induction principle \u2192 inference principle",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 59,
+    "from": "instantiable",
+    "to": "quantified statement",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: quantified statement \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 60,
+    "from": "inference principle",
+    "to": "deduction principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: deduction principle \u2192 inference principle",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 61,
+    "from": "instantiable",
+    "to": "event",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: event \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 62,
+    "from": "proposition",
+    "to": "axiom",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: axiom \u2192 proposition",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 63,
+    "from": "instantiable",
+    "to": "relational context",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: relational context \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 64,
+    "from": "abstract",
+    "to": "conclusion",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: conclusion \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 65,
+    "from": "premise",
+    "to": "particular observation",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: particular observation \u2192 premise",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 66,
+    "from": "general statement",
+    "to": "deductive law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: deductive law \u2192 general statement",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 67,
+    "from": "instantiable",
+    "to": "consistency",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: consistency \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 68,
+    "from": "instantiable",
+    "to": "inference principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: inference principle \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 69,
+    "from": "essential attribute",
+    "to": "ID attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: ID attribute \u2192 essential attribute",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 70,
+    "from": "principle",
+    "to": "inference principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: inference principle \u2192 principle",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 71,
+    "from": "abstract",
+    "to": "accidental attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: accidental attribute \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 72,
+    "from": "abstract",
+    "to": "research",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: research \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 73,
+    "from": "abstract",
+    "to": "inference principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: inference principle \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 74,
+    "from": "attribute",
+    "to": "essential attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: essential attribute \u2192 attribute",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 75,
+    "from": "research",
+    "to": "observational research",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: observational research \u2192 research",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 76,
+    "from": "phenomenon",
+    "to": "cause",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: cause \u2192 phenomenon",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 77,
+    "from": "abstract",
+    "to": "concern",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: concern \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 78,
+    "from": "abstract",
+    "to": "methodological approach",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: methodological approach \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 79,
+    "from": "instantiable",
+    "to": "hypothesis",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: hypothesis \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 80,
+    "from": "abstract",
+    "to": "frame",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: frame \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 81,
+    "from": "abstract",
+    "to": "problem",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: problem \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 82,
+    "from": "abstract",
+    "to": "consistency",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: consistency \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 83,
+    "from": "abstract",
+    "to": "observational research",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: observational research \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 84,
+    "from": "abstract",
+    "to": "aspect",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: aspect \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 85,
+    "from": "instantiable",
+    "to": "conclusion",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: conclusion \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 86,
+    "from": "instantiable",
+    "to": "intrinsic value",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: intrinsic value \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 87,
+    "from": "abstract",
+    "to": "evidence",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: evidence \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 88,
+    "from": "meta entity",
+    "to": "concrete",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: concrete \u2192 meta entity",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 89,
+    "from": "abstract",
+    "to": "extrinsic value",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: extrinsic value \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 90,
+    "from": "phenomenon",
+    "to": "event",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: event \u2192 phenomenon",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 91,
+    "from": "instantiable",
+    "to": "atomic",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: atomic \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 92,
+    "from": "instantiable",
+    "to": "concept intension",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: concept intension \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 93,
+    "from": "abstract",
+    "to": "theorem",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: theorem \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 94,
+    "from": "conclusion",
+    "to": "deductive law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: deductive law \u2192 conclusion",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 95,
+    "from": "instantiable",
+    "to": "decompositional method",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: decompositional method \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 96,
+    "from": "abstract",
+    "to": "viewpoint",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: viewpoint \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 97,
+    "from": "concrete",
+    "to": "phenomenon",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: phenomenon \u2192 concrete",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 98,
+    "from": "instantiable",
+    "to": "solution",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: solution \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 99,
+    "from": "abstract",
+    "to": "facet",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: facet \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 100,
+    "from": "abstract",
+    "to": "deductive law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: deductive law \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 101,
+    "from": "abstract",
+    "to": "deduction principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: deduction principle \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 102,
+    "from": "proposition",
+    "to": "conclusion",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: conclusion \u2192 proposition",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 103,
+    "from": "law",
+    "to": "deductive law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: deductive law \u2192 law",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 104,
+    "from": "concrete",
+    "to": "cause",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: cause \u2192 concrete",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 105,
+    "from": "abstract",
+    "to": "attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: attribute \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 106,
+    "from": "instantiable",
+    "to": "frame",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: frame \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 107,
+    "from": "abstract",
+    "to": "ID attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: ID attribute \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 108,
+    "from": "instantiable",
+    "to": "concept extension",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: concept extension \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 109,
+    "from": "instantiable",
+    "to": "viewpoint",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: viewpoint \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 110,
+    "from": "instantiable",
+    "to": "attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: attribute \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 111,
+    "from": "abstract",
+    "to": "intrinsic value",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: intrinsic value \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 112,
+    "from": "instantiable",
+    "to": "frame of reference",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: frame of reference \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 113,
+    "from": "conceptual framework",
+    "to": "frame of reference",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: frame of reference \u2192 conceptual framework",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 114,
+    "from": "attribute",
+    "to": "aspectual attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: aspectual attribute \u2192 attribute",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 115,
+    "from": "general statement",
+    "to": "law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: law \u2192 general statement",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 116,
+    "from": "conceptual framework",
+    "to": "perspective of consideration",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: perspective of consideration \u2192 conceptual framework",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 117,
+    "from": "instantiable",
+    "to": "principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: principle \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 118,
+    "from": "system",
+    "to": "propositional argument",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: propositional argument \u2192 system",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 119,
+    "from": "abstract",
+    "to": "solution",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: solution \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 120,
+    "from": "abstract",
+    "to": "formula",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: formula \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 121,
+    "from": "abstract",
+    "to": "aspectual attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: aspectual attribute \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 122,
+    "from": "instantiable",
+    "to": "observational research",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: observational research \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 123,
+    "from": "abstract",
+    "to": "temporal dimension of consideration",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: temporal dimension of consideration \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 124,
+    "from": "system",
+    "to": "research",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: research \u2192 system",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 125,
+    "from": "conclusion",
+    "to": "general statement",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: general statement \u2192 conclusion",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 126,
+    "from": "instantiable",
+    "to": "premise",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: premise \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 127,
+    "from": "abstract",
+    "to": "conceptual system",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: conceptual system \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 128,
+    "from": "instantiable",
+    "to": "induction principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: induction principle \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 129,
+    "from": "abstract",
+    "to": "evaluation criteria",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: evaluation criteria \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 130,
+    "from": "concrete",
+    "to": "observational study",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: observational study \u2192 concrete",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 131,
+    "from": "abstract",
+    "to": "proposition",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: proposition \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 132,
+    "from": "instantiable",
+    "to": "research",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: research \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 133,
+    "from": "instantiable",
+    "to": "problem",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: problem \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 134,
+    "from": "event",
+    "to": "observational study",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: observational study \u2192 event",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 135,
+    "from": "instantiable",
+    "to": "cause",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: cause \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 136,
+    "from": "instantiable",
+    "to": "phenomenon",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: phenomenon \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 137,
+    "from": "abstract",
+    "to": "quantified statement",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: quantified statement \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 138,
+    "from": "abstract",
+    "to": "experimental research",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: experimental research \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 139,
+    "from": "instantiable",
+    "to": "effect",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: effect \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 140,
+    "from": "instantiable",
+    "to": "accidental attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: accidental attribute \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 141,
+    "from": "instantiable",
+    "to": "extrinsic value",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: extrinsic value \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 142,
+    "from": "abstract",
+    "to": "relational context",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: relational context \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 143,
+    "from": "instantiable",
+    "to": "quantified argument",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: quantified argument \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 144,
+    "from": "abstract",
+    "to": "conceptual framework",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: conceptual framework \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 145,
+    "from": "instantiable",
+    "to": "law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: law \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 146,
+    "from": "concrete",
+    "to": "experiment",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: experiment \u2192 concrete",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 147,
+    "from": "instantiable",
+    "to": "experimental research",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: experimental research \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 148,
+    "from": "instantiable",
+    "to": "purpose of consideration",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: purpose of consideration \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 149,
+    "from": "instantiable",
+    "to": "aspect",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: aspect \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 150,
+    "from": "instantiable",
+    "to": "aspectual attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: aspectual attribute \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 151,
+    "from": "general statement",
+    "to": "induction law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: induction law \u2192 general statement",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 152,
+    "from": "abstract",
+    "to": "law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: law \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 153,
+    "from": "premise",
+    "to": "hypothesis",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: hypothesis \u2192 premise",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 154,
+    "from": "abstract",
+    "to": "induction law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: induction law \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 155,
+    "from": "instantiable",
+    "to": "ID attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: ID attribute \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 156,
+    "from": "instantiable",
+    "to": "particular observation",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: particular observation \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 157,
+    "from": "instantiable",
+    "to": "methodological approach",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: methodological approach \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 158,
+    "from": "abstract",
+    "to": "system",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: system \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 159,
+    "from": "abstract",
+    "to": "induction principle",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: induction principle \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 160,
+    "from": "instantiable",
+    "to": "observational study",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: observational study \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 161,
+    "from": "system",
+    "to": "quantified argument",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: quantified argument \u2192 system",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 162,
+    "from": "instantiable",
+    "to": "system",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: system \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 163,
+    "from": "instantiable",
+    "to": "general statement",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: general statement \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 164,
+    "from": "conclusion",
+    "to": "law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: law \u2192 conclusion",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 165,
+    "from": "instantiable",
+    "to": "theorem",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: theorem \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 166,
+    "from": "abstract",
+    "to": "atomic",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: atomic \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 167,
+    "from": "meta entity",
+    "to": "abstract",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: abstract \u2192 meta entity",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 168,
+    "from": "abstract",
+    "to": "decompositional method",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: decompositional method \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 169,
+    "from": "abstract",
+    "to": "axiom",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: axiom \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 170,
+    "from": "instantiable",
+    "to": "scope of consideration",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: scope of consideration \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 171,
+    "from": "system",
+    "to": "conceptual system",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: conceptual system \u2192 system",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 172,
+    "from": "abstract",
+    "to": "purpose of consideration",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: purpose of consideration \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 173,
+    "from": "concrete",
+    "to": "event",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: event \u2192 concrete",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 174,
+    "from": "abstract",
+    "to": "general statement",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: general statement \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 175,
+    "from": "event",
+    "to": "experiment",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: experiment \u2192 event",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 176,
+    "from": "phenomenon",
+    "to": "effect",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: effect \u2192 phenomenon",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 177,
+    "from": "abstract",
+    "to": "hypothesis",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: hypothesis \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 178,
+    "from": "proposition",
+    "to": "premise",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: premise \u2192 proposition",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 179,
+    "from": "instantiable",
+    "to": "deductive law",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: deductive law \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 180,
+    "from": "attribute",
+    "to": "accidental attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: accidental attribute \u2192 attribute",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 181,
+    "from": "instantiable",
+    "to": "proposition",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: proposition \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 182,
+    "from": "proposition",
+    "to": "general statement",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: general statement \u2192 proposition",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 183,
+    "from": "instantiable",
+    "to": "concern",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: concern \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 184,
+    "from": "abstract",
+    "to": "premise",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: premise \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 185,
+    "from": "instantiable",
+    "to": "formula",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: formula \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 186,
+    "from": "evidence",
+    "to": "particular observation",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: particular observation \u2192 evidence",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 187,
+    "from": "abstract",
+    "to": "essential attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: essential attribute \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 188,
+    "from": "abstract",
+    "to": "frame of reference",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: frame of reference \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 189,
+    "from": "research",
+    "to": "experimental research",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: experimental research \u2192 research",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 190,
+    "from": "instantiable",
+    "to": "facet",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: facet \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    }
+  },
+  {
+    "id": 191,
+    "from": "conceptual framework",
+    "to": "phenomenon",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: phenomenon \u2192 conceptual framework",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 192,
+    "from": "perspective of consideration",
+    "to": "methodological approach",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: methodological approach \u2192 perspective of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 193,
+    "from": "perspective of consideration",
+    "to": "temporal dimension of consideration",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: temporal dimension of consideration \u2192 perspective of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 194,
+    "from": "perspective of consideration",
+    "to": "viewpoint",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: viewpoint \u2192 perspective of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 195,
+    "from": "perspective of consideration",
+    "to": "evaluation criteria",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: evaluation criteria \u2192 perspective of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 196,
+    "from": "perspective of consideration",
+    "to": "scope of consideration",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: scope of consideration \u2192 perspective of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 197,
+    "from": "perspective of consideration",
+    "to": "aspect",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: aspect \u2192 perspective of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 198,
+    "from": "perspective of consideration",
+    "to": "purpose of consideration",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: purpose of consideration \u2192 perspective of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 199,
+    "from": "perspective of consideration",
+    "to": "relational context",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: relational context \u2192 perspective of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 200,
+    "from": "perspective of consideration",
+    "to": "frame of reference",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: frame of reference \u2192 perspective of consideration",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 201,
+    "from": "aspect",
+    "to": "facet",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: facet \u2192 aspect",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 202,
+    "from": "conceptual system",
+    "to": "phenomenon",
+    "label": "partOf",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "partOf: phenomenon \u2192 conceptual system",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    }
+  },
+  {
+    "id": 203,
+    "from": "noninstantiable",
+    "to": "instantiable",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: noninstantiable \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 204,
+    "from": "observational research",
+    "to": "experimental research",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: observational research \u2192 experimental research",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 205,
+    "from": "essential attribute",
+    "to": "accidental attribute",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: essential attribute \u2192 accidental attribute",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 206,
+    "from": "deduction principle",
+    "to": "induction principle",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: deduction principle \u2192 induction principle",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 207,
+    "from": "experiment",
+    "to": "observational study",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: experiment \u2192 observational study",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 208,
+    "from": "axiom",
+    "to": "hypothesis",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: axiom \u2192 hypothesis",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 209,
+    "from": "deductive law",
+    "to": "inference principle",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: deductive law \u2192 inference principle",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 210,
+    "from": "meta entity",
+    "to": "instantiable",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: meta entity \u2192 instantiable",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 211,
+    "from": "phenomenon",
+    "to": "abstract",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: phenomenon \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 212,
+    "from": "axiom",
+    "to": "general statement",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: axiom \u2192 general statement",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 213,
+    "from": "deductive law",
+    "to": "induction law",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: deductive law \u2192 induction law",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 214,
+    "from": "axiom",
+    "to": "law",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: axiom \u2192 law",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 215,
+    "from": "intrinsic value",
+    "to": "extrinsic value",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: intrinsic value \u2192 extrinsic value",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 216,
+    "from": "induction law",
+    "to": "inference principle",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: induction law \u2192 inference principle",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 217,
+    "from": "axiom",
+    "to": "conclusion",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: axiom \u2192 conclusion",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 218,
+    "from": "event",
+    "to": "abstract",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: event \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 219,
+    "from": "concrete",
+    "to": "abstract",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: concrete \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 220,
+    "from": "phenomenon",
+    "to": "meta entity",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: phenomenon \u2192 meta entity",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    }
+  },
+  {
+    "id": 221,
+    "from": "induction law",
+    "to": "phenomenon",
+    "label": "generalizes",
+    "color": {
+      "color": "#8B4513"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "generalizes: induction law \u2192 phenomenon",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#8B4513"
+    }
+  },
+  {
+    "id": 222,
+    "from": "evidence",
+    "to": "phenomenon",
+    "label": "isPropFormOf",
+    "color": {
+      "color": "#008080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "isPropFormOf: evidence \u2192 phenomenon",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#008080"
+    }
+  },
+  {
+    "id": 223,
+    "from": "particular observation",
+    "to": "phenomenon",
+    "label": "isPropFormOf",
+    "color": {
+      "color": "#008080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "isPropFormOf: particular observation \u2192 phenomenon",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#008080"
+    }
+  },
+  {
+    "id": 224,
+    "from": "particular observation",
+    "to": "event",
+    "label": "isPropFormOf",
+    "color": {
+      "color": "#008080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "isPropFormOf: particular observation \u2192 event",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#008080"
+    }
+  }
+];
+
+        const nodes = new vis.DataSet(allNodes);
+        const edges = new vis.DataSet(allEdges);
+
+        const container = document.getElementById('graph');
+        const data = { nodes: nodes, edges: edges };
+        const options = {
+            layout: {
+                hierarchical: { enabled: false }
+            },
+            physics: {
+                enabled: false
+            },
+            edges: {
+                smooth: { type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.4 },
+                width: 1
+            },
+            nodes: {
+                borderWidth: 2,
+                shadow: true
+            },
+            interaction: {
+                hover: true,
+                tooltipDelay: 200,
+                dragView: true,
+                zoomView: true
+            }
+        };
+
+        const network = new vis.Network(container, data, options);
+        network.fit();
+
+        const baseColors = {};
+        allNodes.forEach(n => {
+            baseColors[n.id] = {
+                background: n.color.background,
+                border: n.color.border,
+                font: n.font.color
+            };
+        });
+
+        let selectedNode = null;
+
+        function hexToRgba(hex, alpha) {
+            const h = hex.replace('#', '');
+            const r = parseInt(h.substring(0, 2), 16);
+            const g = parseInt(h.substring(2, 4), 16);
+            const b = parseInt(h.substring(4, 6), 16);
+            return `rgba(${r},${g},${b},${alpha})`;
+        }
+
+        function enabledRelTypes() {
+            const enabled = new Set();
+            document.querySelectorAll('.filter-section input:checked').forEach(cb => enabled.add(cb.dataset.rel));
+            return enabled;
+        }
+
+        function refresh() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const enabled = enabledRelTypes();
+
+            const nodeUpdates = allNodes.map(n => ({
+                id: n.id,
+                hidden: query ? !n.label.toLowerCase().includes(query) : false
+            }));
+            nodes.update(nodeUpdates);
+
+            let connected = null;
+            if (selectedNode !== null) {
+                connected = new Set(network.getConnectedEdges(selectedNode));
+            }
+
+            const edgeUpdates = allEdges.map(e => {
+                let hidden = !enabled.has(e.label);
+                if (selectedNode !== null) {
+                    hidden = hidden || !connected.has(e.id);
+                }
+                return { id: e.id, hidden: hidden };
+            });
+            edges.update(edgeUpdates);
+
+            applyHighlight();
+            updateFocusLabel();
+        }
+
+        function applyHighlight() {
+            if (selectedNode === null) {
+                const resets = allNodes.map(n => ({
+                    id: n.id,
+                    color: {
+                        background: baseColors[n.id].background,
+                        border: baseColors[n.id].border,
+                        highlight: { background: baseColors[n.id].background, border: '#000' }
+                    },
+                    font: { color: baseColors[n.id].font, size: 14 },
+                    borderWidth: 2
+                }));
+                nodes.update(resets);
+                return;
+            }
+
+            const related = new Set([selectedNode]);
+            network.getConnectedNodes(selectedNode).forEach(id => related.add(id));
+
+            const updates = allNodes.map(n => {
+                const base = baseColors[n.id];
+                if (related.has(n.id)) {
+                    return {
+                        id: n.id,
+                        color: {
+                            background: base.background,
+                            border: base.border,
+                            highlight: { background: base.background, border: '#000' }
+                        },
+                        font: { color: base.font, size: 14 },
+                        borderWidth: n.id === selectedNode ? 4 : 2
+                    };
+                }
+                return {
+                    id: n.id,
+                    color: {
+                        background: hexToRgba(base.background, 0.15),
+                        border: hexToRgba(base.border, 0.15),
+                        highlight: { background: hexToRgba(base.background, 0.15), border: '#000' }
+                    },
+                    font: { color: 'rgba(255,255,255,0.35)', size: 14 },
+                    borderWidth: 2
+                };
+            });
+            nodes.update(updates);
+        }
+
+        function updateFocusLabel() {
+            document.getElementById('focus-label').innerHTML = selectedNode === null
+                ? ''
+                : `<b>Focus:</b> ${selectedNode} <span style="color:#888;">(click again to clear)</span>`;
+        }
+
+        document.getElementById('search').addEventListener('input', refresh);
+        document.querySelectorAll('.filter-section input').forEach(cb => cb.addEventListener('change', refresh));
+
+        network.on('click', function(params) {
+            if (params.nodes.length > 0) {
+                const id = params.nodes[0];
+                selectedNode = (selectedNode === id) ? null : id;
+                refresh();
+            }
+        });
+    </script>
+</body>
+</html>
