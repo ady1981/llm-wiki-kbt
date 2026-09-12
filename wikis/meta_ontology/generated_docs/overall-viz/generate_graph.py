@@ -206,54 +206,78 @@ def identify_instances(relations):
     return instances
 
 
-def compute_levels(entities, relations):
-    children = defaultdict(set)
-    entities_with_superclass = set()
+def build_identity_groups(entities, relations):
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        root = x
+        while parent[root] != root:
+            root = parent[root]
+        while parent[x] != root:
+            parent[x], x = root, parent[x]
+        return root
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
 
     for rel in relations:
-        if rel["type"] == "subclassOf":
-            for child in rel["domain"]:
-                for parent in rel["range"]:
-                    if child in entities and parent in entities:
-                        children[parent].add(child)
-                        entities_with_superclass.add(child)
-        elif rel["type"] in ("partOf", "disjointUnionOf"):
-            if rel["type"] == "partOf":
-                for child in rel["domain"]:
-                    for parent in rel["range"]:
-                        if child in entities and parent in entities:
-                            children[parent].add(child)
-                            entities_with_superclass.add(child)
-            else:
-                parent = rel["domain"][0] if rel["domain"] else None
-                if parent and parent in entities:
-                    for child in rel["range"]:
-                        if child in entities:
-                            children[parent].add(child)
-                            entities_with_superclass.add(child)
+        if rel["type"] == "sameIdentityAs":
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    if d in entities and r in entities:
+                        union(d, r)
 
-    if "entity" in entities:
+    return {name: find(name) for name in entities}
+
+
+def compute_levels(entities, relations):
+    group_of = build_identity_groups(entities, relations)
+
+    children = defaultdict(set)
+    groups_with_superclass = set()
+
+    for rel in relations:
+        if rel["type"] in ("subclassOf", "partOf"):
+            pairs = [(child, parent) for child in rel["domain"] for parent in rel["range"]]
+        elif rel["type"] == "disjointUnionOf":
+            parent = rel["domain"][0] if rel["domain"] else None
+            pairs = [(child, parent) for child in rel["range"]] if parent else []
+        else:
+            continue
+        for child, parent in pairs:
+            if child in entities and parent in entities:
+                child_group = group_of[child]
+                parent_group = group_of[parent]
+                groups_with_superclass.add(child_group)
+                if child_group != parent_group:
+                    children[parent_group].add(child_group)
+
+    root = group_of["entity"] if "entity" in entities else None
+    if root is not None:
         for name in entities:
-            if name != "entity" and name not in entities_with_superclass:
-                children["entity"].add(name)
+            group = group_of[name]
+            if group != root and group not in groups_with_superclass:
+                children[root].add(group)
 
-    levels = {}
-    root = "entity"
-    if root in entities:
-        levels[root] = 0
+    group_levels = {}
+    if root is not None:
+        group_levels[root] = 0
 
-    queue = [root]
+    queue = [root] if root is not None else []
     while queue:
         next_queue = []
         for node in queue:
-            level = levels[node]
+            level = group_levels[node]
             for child in children[node]:
-                if child not in levels or levels[child] < level + 1:
-                    levels[child] = level + 1
+                if child not in group_levels or group_levels[child] < level + 1:
+                    group_levels[child] = level + 1
                     next_queue.append(child)
         queue = next_queue
 
-    return levels
+    return {name: group_levels[group_of[name]] for name in entities if group_of[name] in group_levels}
 
 
 def count_transitive_subclasses(entities, relations):
