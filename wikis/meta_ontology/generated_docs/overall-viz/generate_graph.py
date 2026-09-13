@@ -780,6 +780,17 @@ def generate_html(graph_data):
                 .replace(/'/g, '&#39;');
         }}
 
+        // Render Markdown-style links ([label](https://...)) as clickable
+        // anchors while escaping all other HTML in the surrounding text.
+        const MARKDOWN_LINK_RE = /\\[([^\\]]+)\\]\\((https?:\\/\\/[^\\s)]+)\\)/g;
+
+        function linkify(text) {{
+            const escaped = escapeHtml(text);
+            return escaped.replace(MARKDOWN_LINK_RE, function(match, label, url) {{
+                return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+            }});
+        }}
+
         function fmt(v) {{
             if (v !== null && typeof v === 'object') {{ return JSON.stringify(v); }}
             return String(v);
@@ -790,7 +801,7 @@ def generate_html(graph_data):
             let html = '<table class="attr-table">';
             for (const k in obj) {{
                 const val = fmt(obj[k]);
-                html += '<tr><td class="k">' + escapeHtml(k) + '</td><td>' + escapeHtml(val) + '</td></tr>';
+                html += '<tr><td class="k">' + escapeHtml(k) + '</td><td>' + linkify(val) + '</td></tr>';
             }}
             html += '</table>';
             return html;
@@ -849,21 +860,25 @@ def generate_html(graph_data):
             return lines.join('\\n');
         }}
 
-        function showEntity(id) {{
+        function renderEntityDetail(id) {{
             const n = allNodes.find(function(x) {{ return x.id === id; }});
             if (!n) {{ return; }}
             currentDetailText = buildDetailText(n);
             let html = '<h2>' + escapeHtml(n.id) + '</h2>';
             html += '<div class="meta">Schema: ' + escapeHtml(n.schema) + ' &middot; Namespace: ' + escapeHtml(n.namespace) + '</div>';
             html += '<div class="meta">Subclasses: ' + n.subclassCount + ' &middot; Parts: ' + n.partCount + ' &middot; Instances: ' + n.instanceCount + '</div>';
-            html += '<h4>Definition</h4><p>' + escapeHtml(n.definition || '&mdash;') + '</p>';
-            html += '<h4>Description</h4><p style="white-space:pre-wrap;">' + escapeHtml(n.description || '&mdash;') + '</p>';
+            html += '<h4>Definition</h4><p>' + (linkify(n.definition) || '&mdash;') + '</p>';
+            html += '<h4>Description</h4><p style="white-space:pre-wrap;">' + (linkify(n.description) || '&mdash;') + '</p>';
             if (Object.keys(n.essentialAttributes || {{}}).length) {{ html += '<h4>Essential Attributes</h4>' + formatAttrs(n.essentialAttributes); }}
             if (Object.keys(n.accidentalAttributes || {{}}).length) {{ html += '<h4>Accidental Attributes</h4>' + formatAttrs(n.accidentalAttributes); }}
             if (Object.keys(n.essentialFeatures || {{}}).length) {{ html += '<h4>Essential Features</h4>' + formatAttrs(n.essentialFeatures); }}
             html += '<h4>Outgoing Relations</h4>' + relationList(n.relationsOut);
             html += '<h4>Incoming Relations</h4>' + relationList(n.relationsIn);
             document.getElementById('entity-detail').innerHTML = html;
+        }}
+
+        function showEntity(id) {{
+            renderEntityDetail(id);
             switchTab('entity');
         }}
 
@@ -908,6 +923,7 @@ def generate_html(graph_data):
                 }}
                 selectedNode = (selectedNode === id) ? null : id;
                 refresh();
+                renderEntityDetail(id);
             }}
         }});
     </script>
