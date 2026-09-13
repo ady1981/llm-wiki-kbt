@@ -368,12 +368,15 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
         label = f"{abbrev}{count_str}"
 
         x, y = positions[name]
-        tooltip = f"<b>{name}</b><br>Namespace: {ent['namespace']}<br>Schema: {schema}"
-        tooltip += f"<br>Subclasses: {sc}<br>Parts: {pc}<br>Instances: {ic}"
-        tooltip += f"<br><b>Total: {total}</b>"
-        tooltip += f"<br><br>{ent['definition']}"
-        if ent["description"]:
-            tooltip += f"<br><br>{ent['description'][:200]}..."
+        tooltip = (
+            f"<b>{name}</b> | {schema}\n"
+            f"---\n"
+            f"{ent['definition']}\n"
+            f"---\n"
+            f"{ent['description']}\n"
+            f"---\n"
+            f"Subclasses: {sc}, Parts: {pc}, Instances: {ic}"
+        ).replace("\n", "<br>")
 
         nodes.append({
             "id": name,
@@ -479,6 +482,7 @@ def generate_html(graph_data):
         .legend {{ font-size: 12px; margin-bottom: 10px; }}
         #search {{ width: 100%; padding: 5px; margin-bottom: 10px; box-sizing: border-box; }}
         .filter-section {{ margin-bottom: 15px; }}
+        div.vis-tooltip {{ white-space: normal !important; max-width: 450px; }}
     </style>
 </head>
 <body>
@@ -510,6 +514,15 @@ def generate_html(graph_data):
     <script>
         const allNodes = {nodes_json};
         const allEdges = {edges_json};
+
+        // vis-network renders HTML tooltips only when the title is a DOM
+        // element; plain strings are inserted via innerText. Convert the
+        // generated title strings so <b>/<br> render as markup/newlines.
+        allNodes.forEach(n => {{
+            const el = document.createElement('div');
+            el.innerHTML = n.title;
+            n.title = el;
+        }});
 
         const nodes = new vis.DataSet(allNodes);
         const edges = new vis.DataSet(allEdges);
