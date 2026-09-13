@@ -1,5 +1,5 @@
 name: concept extension
-schema: namespacedEntity_schema
+schema: concept_extension_schema
 kind: entity
 definition: |
   The set of all entities to which a concept applies.
@@ -8,5 +8,7 @@ description: |
   - May be empty while the intension is non-empty (e.g. "unicorn")
   - Extension VS intension: adding defining attributes (increasing the intension) generally narrows the extension
   - An extensional definition gives meaning to a term by specifying every object that falls under the definition ([Wikipedia: "Extensional and intensional definitions"](https://en.wikipedia.org/wiki/Extensional_and_intensional_definitions))
+essentialAttributes:
+  isDeterminedByConceptIntension: true
 accidentalAttributes:
   entityNamespace: meta
