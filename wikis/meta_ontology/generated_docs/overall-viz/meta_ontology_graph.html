@@ -6,33 +6,54 @@
     <style>
         body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
         #container { display: flex; height: 100vh; }
-        #sidebar { width: 300px; padding: 15px; overflow-y: auto; border-right: 1px solid #ccc; background: #f9f9f9; }
-        #graph { flex: 1; }
+        #sidebar { width: 300px; overflow-y: auto; border-right: 1px solid #ccc; background: #f9f9f9; }
+        #graph { flex: 1; position: relative; }
         h3 { margin-top: 15px; margin-bottom: 8px; }
         .legend { font-size: 12px; margin-bottom: 10px; }
         #search { width: 100%; padding: 5px; margin-bottom: 10px; box-sizing: border-box; }
         .filter-section { margin-bottom: 15px; }
         div.vis-tooltip { white-space: normal !important; max-width: 450px; }
+        .tabs { display: flex; border-bottom: 1px solid #ccc; background: #ececec; }
+        .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; border: none; background: #ececec; font-size: 14px; }
+        .tab.active { background: #f9f9f9; font-weight: bold; border-bottom: 2px solid #4A90D9; }
+        .tab-content { padding: 15px; }
+        #tab-entity { display: none; }
+        #entity-detail { font-size: 13px; line-height: 1.4; user-select: text; }
+        #entity-detail h2 { margin: 0 0 4px 0; font-size: 18px; }
+        #entity-detail .meta { color: #666; font-size: 12px; margin-bottom: 10px; }
+        #entity-detail h4 { margin: 12px 0 4px 0; font-size: 13px; text-transform: uppercase; color: #555; }
+        #entity-detail ul { margin: 0 0 8px 0; padding-left: 18px; }
+        #entity-detail .attr-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+        #entity-detail .attr-table td { border: 1px solid #ddd; padding: 4px 6px; vertical-align: top; }
+        #entity-detail .attr-table td.k { white-space: nowrap; font-weight: bold; background: #f4f4f4; width: 40%; }
+        #copy-btn { display: block; width: 100%; padding: 8px; margin: 12px 0; background: #4A90D9; color: #fff; border: none; border-radius: 3px; cursor: pointer; font-size: 14px; }
+        #copy-btn:hover { background: #3a78b8; }
+        #hint { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.65); color: #fff; padding: 4px 10px; border-radius: 3px; font-size: 12px; pointer-events: none; }
     </style>
 </head>
 <body>
     <div id="container">
         <div id="sidebar">
-            <h3>Meta-Ontology Graph</h3>
-            <p>Nodes: 64 | Edges: 247</p>
+            <div class="tabs">
+                <button class="tab active" id="tab-btn-overview" type="button">Overview</button>
+                <button class="tab" id="tab-btn-entity" type="button">Entity</button>
+            </div>
+            <div class="tab-content" id="tab-overview">
+                <h3>Meta-Ontology Graph</h3>
+                <p>Nodes: 64 | Edges: 247</p>
 
-            <h3>Search</h3>
-            <input type="text" id="search" placeholder="Search entity...">
-            <div id="focus-label" style="min-height:1.2em;margin:5px 0;font-size:13px;"></div>
+                <h3>Search</h3>
+                <input type="text" id="search" placeholder="Search entity...">
+                <div id="focus-label" style="min-height:1.2em;margin:5px 0;font-size:13px;"></div>
 
-            <h3>Entity Namespaces</h3>
-            <div class="legend"><div><span style="background:#4A90D9;padding:2px 8px;margin-right:5px;">&nbsp;</span>meta</div>
+                <h3>Entity Namespaces</h3>
+                <div class="legend"><div><span style="background:#4A90D9;padding:2px 8px;margin-right:5px;">&nbsp;</span>meta</div>
 <div><span style="background:#50C878;padding:2px 8px;margin-right:5px;">&nbsp;</span>logic</div>
 <div><span style="background:#FF8C00;padding:2px 8px;margin-right:5px;">&nbsp;</span>research</div>
 </div>
 
-            <h3>Relation Types</h3>
-            <div class="legend"><div><span style="border-top:2px solid #4A90D9;width:20px;display:inline-block;margin-right:5px;"></span>subclassOf</div>
+                <h3>Relation Types</h3>
+                <div class="legend"><div><span style="border-top:2px solid #4A90D9;width:20px;display:inline-block;margin-right:5px;"></span>subclassOf</div>
 <div><span style="border-top:2px solid #50C878;width:20px;display:inline-block;margin-right:5px;"></span>partOf</div>
 <div><span style="border-top:2px dashed #50C878;width:20px;display:inline-block;margin-right:5px;"></span>hasPart</div>
 <div><span style="border-top:2px dashed #DC143C;width:20px;display:inline-block;margin-right:5px;"></span>disjointWith</div>
@@ -46,8 +67,8 @@
 <div><span style="border-top:2px dotted #AAAAAA;width:20px;display:inline-block;margin-right:5px;"></span>possible (schema)</div>
 </div>
 
-            <h3>Filter Relations</h3>
-            <div class="filter-section"><label style="margin-right:10px;"><input type="checkbox" checked data-rel="dependsOn"> <span style="color:#808080">dependsOn</span></label>
+                <h3>Filter Relations</h3>
+                <div class="filter-section"><label style="margin-right:10px;"><input type="checkbox" checked data-rel="dependsOn"> <span style="color:#808080">dependsOn</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointUnionOf"> <span style="color:#9370DB">disjointUnionOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointWith"> <span style="color:#DC143C">disjointWith</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="generalizes"> <span style="color:#999">generalizes</span></label>
@@ -58,9 +79,9 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="subclassOf"> <span style="color:#4A90D9">subclassOf</span></label>
 </div>
 
-            <h3>Possible Relations <span style="font-weight:normal;font-size:11px;">(shown on focus)</span></h3>
-            <label><input type="checkbox" id="show-possible" checked> Show possible relations</label>
-            <div class="filter-section possible-filter"><label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="appliesInferencePrinciple"> <span style="color:#AAAAAA">appliesInferencePrinciple</span></label>
+                <h3>Possible Relations <span style="font-weight:normal;font-size:11px;">(shown on focus)</span></h3>
+                <label><input type="checkbox" id="show-possible" checked> Show possible relations</label>
+                <div class="filter-section possible-filter"><label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="appliesInferencePrinciple"> <span style="color:#AAAAAA">appliesInferencePrinciple</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="concernHasHypothesis"> <span style="color:#AAAAAA">concernHasHypothesis</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="concernIsExpressedAs"> <span style="color:#AAAAAA">concernIsExpressedAs</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="escalates"> <span style="color:#AAAAAA">escalates</span></label>
@@ -78,8 +99,15 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="isPropositionalFormulationOf"> <span style="color:#AAAAAA">isPropositionalFormulationOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="notEscalates"> <span style="color:#AAAAAA">notEscalates</span></label>
 </div>
+            </div>
+            <div class="tab-content" id="tab-entity">
+                <button id="copy-btn" type="button">Copy summary</button>
+                <div id="entity-detail"><p style="color:#888;">Ctrl/Cmd+Click a node in the graph to view its details here.</p></div>
+            </div>
         </div>
-        <div id="graph"></div>
+        <div id="graph">
+            <div id="hint">Ctrl/Cmd+Click a node &rarr; details</div>
+        </div>
     </div>
 
     <script>
@@ -107,7 +135,25 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.",
+    "description": "- A `system`; validity depends solely on logical form\n- Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "subclassOf -> system"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "ID attribute",
@@ -132,7 +178,25 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "An essential attribute whose value uniquely identifies an entity",
+    "description": "- The design mechanism for modeling identity and persistence over time (see `identity and persistence via ID essential attribute axiom`)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> essential attribute",
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "research",
@@ -157,7 +221,32 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "A systematic process of inquiry aimed at discovering, interpreting, or revising knowledge.",
+    "description": "- A `system`; employs a `methodological approach` and a `perspective of consideration` (research hasPart ...)\n- Specialized by `experimental research` and `observational research`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research",
+      "wikidataItemID": "Q42240"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "hasPart -> methodological approach",
+      "hasPart -> perspective of consideration",
+      "hasPart -> conceptual framework",
+      "subclassOf -> abstract",
+      "subclassOf -> system",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [
+      "observational research -> subclassOf",
+      "experimental research -> subclassOf"
+    ],
+    "subclassCount": 2,
+    "partCount": 3,
+    "instanceCount": 0
   },
   {
     "id": "axiom",
@@ -182,7 +271,32 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "proposition_schema",
+    "namespace": "logic",
+    "definition": "A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning.",
+    "description": "- Plays the structural role of `premise` in deductive reasoning\n- Not testable (unlike `hypothesis`), not the conclusion of any inference (unlike `general statement`), not an invariant regularity (unlike `law`)",
+    "essentialAttributes": {
+      "isPropositionalAtomic": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic",
+      "wikidataItemID": "Q21198"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> proposition",
+      "subclassOf -> abstract",
+      "disjointWith -> hypothesis",
+      "disjointWith -> general statement",
+      "disjointWith -> law",
+      "disjointWith -> conclusion"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 7
   },
   {
     "id": "quantified statement",
@@ -207,7 +321,25 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A declarative statement whose truth value depends on predicates, variables, and quantifiers (universal \u2200 or existential \u2203) over a domain of discourse.",
+    "description": "- A `proposition` analyzed by quantifier logic\n- Classifies a `proposition` by logical form (an explicit quantifier \u2200/\u2203 over a domain), orthogonal to the argument-relative roles `premise`/`conclusion`\n- An entity may be `instanceOf` both a role class and `quantified statement` (dual classification, mirroring `particular observation` = premise + evidence)\n- Criterion: a proposition is a `quantified statement` iff its logical form contains an explicit quantifier; singular/atomic statements are not quantified",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> proposition",
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "observational research",
@@ -232,7 +364,28 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.",
+    "description": "- Contrasts with `experimental research`; produces particular observations as evidence",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> research",
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable",
+      "disjointWith -> experimental research"
+    ],
+    "relationsIn": [
+      "observational study -> dependsOn"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "methodological approach",
@@ -257,7 +410,29 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective.",
+    "description": "- A part of `perspective of consideration`; specialized by `decompositional method`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable",
+      "partOf -> perspective of consideration"
+    ],
+    "relationsIn": [
+      "research -> hasPart",
+      "perspective of consideration -> hasPart",
+      "decompositional method -> subclassOf"
+    ],
+    "subclassCount": 1,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "concern",
@@ -282,7 +457,25 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "A matter of interest or importance that demands attention within a perspective of consideration, carrying a hypothesis as its required content \u2014 one is concerned that the hypothesis may hold",
+    "description": "- Requires at least one hypothesis as its content (concernHasHypothesis); hypothesis is the only possible content type for a concern\n- May be expressed as an argument (concernIsExpressedAs)\n- May escalate into a `problem` (escalates relation) when its hypothesis content holds",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "dependsOn -> purpose of consideration",
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "problem",
@@ -307,7 +500,24 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "A question or gap characterized by a discrepancy between a current state and a desired state.",
+    "description": "- May be decomposed into subproblems via `decompositional method`; may have one or more `solution`s",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "cause",
@@ -332,7 +542,29 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "A phenomenon so linked to another phenomenon (the effect) that its event inevitably leads to the effect's event, and its elimination inevitably eliminates the effect.",
+    "description": "- Counterfactually grounds `effect`: removing the cause removes the effect\n- The cause-effect relation is asymmetric and irreflexive; effects may serve as causes of further effects",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research",
+      "wikidataItemID": "Q2574811"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> phenomenon",
+      "subclassOf -> concrete",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [
+      "experimental research -> hasPart",
+      "experiment -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "concrete",
@@ -357,7 +589,33 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "A physical or spatially-temporally situated entity that exists in reality",
+    "description": "- Disjoint from `abstract`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta",
+      "wikidataItemID": "Q4406616"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> meta entity",
+      "disjointWith -> abstract"
+    ],
+    "relationsIn": [
+      "entity -> disjointUnionOf",
+      "effect -> subclassOf",
+      "phenomenon -> subclassOf",
+      "cause -> subclassOf",
+      "observational study -> subclassOf",
+      "experiment -> subclassOf",
+      "event -> subclassOf"
+    ],
+    "subclassCount": 6,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "conceptual system",
@@ -382,7 +640,28 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A system composed of non-physical objects, i.e. ideas or concepts.",
+    "description": "- An `abstract` system; exists independently of space and time\n- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic",
+      "wikidataItemID": "Q3622126"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "subclassOf -> system"
+    ],
+    "relationsIn": [
+      "phenomenon -> partOf"
+    ],
+    "subclassCount": 0,
+    "partCount": 1,
+    "instanceCount": 0
   },
   {
     "id": "proposition",
@@ -407,7 +686,31 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "proposition_schema",
+    "namespace": "logic",
+    "definition": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.",
+    "description": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic",
+      "wikidataItemID": "Q108163"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [
+      "quantified statement -> subclassOf",
+      "axiom -> subclassOf",
+      "conclusion -> subclassOf",
+      "premise -> subclassOf",
+      "general statement -> subclassOf"
+    ],
+    "subclassCount": 10,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "conceptual framework",
@@ -432,7 +735,31 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose.",
+    "description": "- Distinct from `conceptual system`: a framework organizes ideas toward a purpose; a system is the set of non-physical objects itself\n- A part of `research` (research hasPart conceptual framework)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research",
+      "wikidataItemID": "Q13600188"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "research -> hasPart",
+      "frame -> subclassOf",
+      "frame of reference -> subclassOf",
+      "perspective of consideration -> subclassOf",
+      "phenomenon -> partOf"
+    ],
+    "subclassCount": 3,
+    "partCount": 1,
+    "instanceCount": 0
   },
   {
     "id": "entity",
@@ -457,7 +784,27 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "The foundational root class that encompasses all Ideal or Real Beings",
+    "description": "- Root of the subclass hierarchy: every entity is a subclass of entity by default\n- Exhaustively partitioned via `disjointUnionOf` into `concrete` | `abstract` and `meta entity` | `instantiable`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta",
+      "wikidataItemID": "Q35120"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "disjointUnionOf -> concrete",
+      "disjointUnionOf -> abstract",
+      "disjointUnionOf -> meta entity",
+      "disjointUnionOf -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 63,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "concept intension",
@@ -482,7 +829,24 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "The internal content (or meaning) of a concept \u2014 the set of essential attributes that constitute its definition and determine which entities fall under it.",
+    "description": "- The intension of a concept is its sense (connotation)\n- The connotation that determines the concept's `concept extension`\n- The `definition` field of an entity expresses its intension; intension is finer-grained than extension",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "quantified argument",
@@ -507,7 +871,25 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "An abstract reasoning structure where premises and/or conclusion contain quantified statements and inference proceeds via rules of quantifier logic.",
+    "description": "- A `system`; internal structure (predicates, variables, quantifiers) is essential\n- Contains `quantified statement`s (hasQuantifiedStatement)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable",
+      "subclassOf -> system"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "experiment",
@@ -532,7 +914,31 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "A controlled event in which a researcher manipulates variables (causes) to observe effects, conducted to test a hypothesis or establish causal relationships.",
+    "description": "- Implements `experimental research` (implements relation); a concrete `event`\n- Distinct from `observational study`: experiments require deliberate manipulation",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research",
+      "wikidataItemID": "Q101965"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "hasPart -> cause",
+      "hasPart -> effect",
+      "hasPart -> particular observation",
+      "dependsOn -> experimental research",
+      "subclassOf -> instantiable",
+      "subclassOf -> concrete",
+      "subclassOf -> event",
+      "disjointWith -> observational study"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 3,
+    "instanceCount": 0
   },
   {
     "id": "meta entity",
@@ -557,7 +963,29 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "An entity that cannot have direct instances, disjoint from the instantiable class",
+    "description": "- Same identity as `noninstantiable` (sameIdentityAs); mutually disjoint with `instantiable`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "disjointWith -> instantiable"
+    ],
+    "relationsIn": [
+      "entity -> disjointUnionOf",
+      "noninstantiable -> sameIdentityAs",
+      "concrete -> subclassOf",
+      "abstract -> subclassOf",
+      "phenomenon -> disjointWith"
+    ],
+    "subclassCount": 60,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "premise",
@@ -582,7 +1010,29 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A proposition positioned as an input from which an inference proceeds.",
+    "description": "- The input structural role of `proposition`; complements `conclusion`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both\n- Orthogonal to evidence: evidence becomes a premise only when formulated as a proposition inside an inference",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic",
+      "wikidataItemID": "Q321703"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> proposition",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "particular observation -> subclassOf",
+      "hypothesis -> subclassOf"
+    ],
+    "subclassCount": 2,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "inference principle",
@@ -607,7 +1057,32 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "An abstract principle that governs the justified passage from premises to a conclusion within a logical framework.",
+    "description": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Never itself a law (disjoint with `induction law`); specialized by `induction principle` and `deduction principle`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> principle",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "law -> dependsOn",
+      "induction law -> dependsOn",
+      "induction principle -> subclassOf",
+      "deduction principle -> subclassOf",
+      "deductive law -> disjointWith",
+      "induction law -> disjointWith"
+    ],
+    "subclassCount": 2,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "atomic",
@@ -632,7 +1107,24 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "An abstract instantiable entity characterizing the property of being indecomposable into parts in a given abstract direction",
+    "description": "- Serves as an essential attribute marking that an entity cannot be decomposed in this direction",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "perspective of consideration",
@@ -657,7 +1149,45 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The comprehensive framework through which reasoning or evaluation is conducted, integrating nine components into a unified structure that determines how information is interpreted.",
+    "description": "- Parts: `viewpoint`, `frame of reference`, `scope of consideration`, `evaluation criteria`, `temporal dimension of consideration`, `relational context`, `purpose of consideration`, `methodological approach`, `aspect`\n- Different perspectives yield different valid interpretations of the same phenomenon",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "hasPart -> frame of reference",
+      "hasPart -> methodological approach",
+      "hasPart -> scope of consideration",
+      "hasPart -> temporal dimension of consideration",
+      "hasPart -> aspect",
+      "hasPart -> evaluation criteria",
+      "hasPart -> purpose of consideration",
+      "hasPart -> relational context",
+      "hasPart -> viewpoint",
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "subclassOf -> conceptual framework"
+    ],
+    "relationsIn": [
+      "research -> hasPart",
+      "methodological approach -> partOf",
+      "temporal dimension of consideration -> partOf",
+      "viewpoint -> partOf",
+      "evaluation criteria -> partOf",
+      "scope of consideration -> partOf",
+      "aspect -> partOf",
+      "purpose of consideration -> partOf",
+      "relational context -> partOf",
+      "frame of reference -> partOf"
+    ],
+    "subclassCount": 0,
+    "partCount": 18,
+    "instanceCount": 3
   },
   {
     "id": "law",
@@ -682,7 +1212,31 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain.",
+    "description": "- A `conclusion` and `general statement`; holds necessarily (lawlike) over all instances in its domain\n- Depends on an `inference principle` (law dependsOn inference principle)\n- Specialized by `induction law` and `deductive law`\n- Requirement (universality): a law MUST hold for every case in its scope \u2014 a universal regularity, not a statement about particular or enumerated cases\n- Requirement (unconditionality): a law MUST hold unconditionally within its scope \u2014 its validity cannot depend on contingent, contextual, or ad hoc conditions",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "dependsOn -> inference principle",
+      "subclassOf -> general statement",
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "subclassOf -> conclusion"
+    ],
+    "relationsIn": [
+      "induction law -> subclassOf",
+      "deductive law -> subclassOf",
+      "axiom -> disjointWith"
+    ],
+    "subclassCount": 2,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "solution",
@@ -707,7 +1261,24 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "An outcome that resolves a problem by eliminating the discrepancy between the current and desired state.",
+    "description": "- Result of applying a methodological approach (e.g. `decompositional method`) to a `problem`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "induction principle",
@@ -732,7 +1303,27 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The inference principle by which a general statement (conclusion) is inferred from particular observations (premises).",
+    "description": "- Ampliative/non-monotonic: the conclusion is not guaranteed (unlike `deduction principle`)\n- The principle applied by `induction law` via appliesInferencePrinciple",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> inference principle",
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "deduction principle -> disjointWith"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "decompositional method",
@@ -757,7 +1348,25 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "A methodological approach that resolves a problem by decomposing it into subproblems, solving each, and composing the results.",
+    "description": "- Relies on the part-whole relationship between a problem and its subproblems\n- A subclass of `methodological approach`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> methodological approach",
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "particular observation",
@@ -782,7 +1391,31 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "particular_observation_schema",
+    "namespace": "research",
+    "definition": "A premise reporting an individual observed instance or case that serves as evidence for inductive generalization.",
+    "description": "- A particular observation occupies the intersection of the structural (premise) and epistemic (evidence) roles \u2014 it is both a premise (input to an inference) and evidence (information supporting a proposition)\n- No direct relation between evidence and premise classes; the intersection is modeled only via the dual classification of particular observation\n- Particular observations carry specified essentialFeatures and accidentalFeatures (per particular_observation_schema, which extends evidence_schema, which extends aspectedEntity_schema) so that induction laws can be grounded in their essential attributes (guard 6)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> premise",
+      "subclassOf -> instantiable",
+      "subclassOf -> evidence",
+      "isPropositionalFormulationOf -> phenomenon",
+      "isPropositionalFormulationOf -> event"
+    ],
+    "relationsIn": [
+      "observational study -> hasPart",
+      "experiment -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "abstract",
@@ -807,7 +1440,81 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "A non-physical entity that exists independently of space and time",
+    "description": "- Examples: mathematical objects, concepts, propositions\n- Disjoint from `concrete`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta",
+      "wikidataItemID": "Q7048977"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> meta entity"
+    ],
+    "relationsIn": [
+      "entity -> disjointUnionOf",
+      "principle -> subclassOf",
+      "quantified argument -> subclassOf",
+      "scope of consideration -> subclassOf",
+      "concept extension -> subclassOf",
+      "propositional argument -> subclassOf",
+      "perspective of consideration -> subclassOf",
+      "concept intension -> subclassOf",
+      "particular observation -> subclassOf",
+      "conclusion -> subclassOf",
+      "accidental attribute -> subclassOf",
+      "research -> subclassOf",
+      "inference principle -> subclassOf",
+      "concern -> subclassOf",
+      "methodological approach -> subclassOf",
+      "frame -> subclassOf",
+      "problem -> subclassOf",
+      "observational research -> subclassOf",
+      "aspect -> subclassOf",
+      "evidence -> subclassOf",
+      "extrinsic value -> subclassOf",
+      "theorem -> subclassOf",
+      "viewpoint -> subclassOf",
+      "facet -> subclassOf",
+      "deductive law -> subclassOf",
+      "deduction principle -> subclassOf",
+      "attribute -> subclassOf",
+      "ID attribute -> subclassOf",
+      "intrinsic value -> subclassOf",
+      "solution -> subclassOf",
+      "formula -> subclassOf",
+      "aspectual attribute -> subclassOf",
+      "temporal dimension of consideration -> subclassOf",
+      "conceptual system -> subclassOf",
+      "evaluation criteria -> subclassOf",
+      "proposition -> subclassOf",
+      "quantified statement -> subclassOf",
+      "experimental research -> subclassOf",
+      "relational context -> subclassOf",
+      "conceptual framework -> subclassOf",
+      "law -> subclassOf",
+      "induction law -> subclassOf",
+      "system -> subclassOf",
+      "induction principle -> subclassOf",
+      "atomic -> subclassOf",
+      "decompositional method -> subclassOf",
+      "axiom -> subclassOf",
+      "purpose of consideration -> subclassOf",
+      "general statement -> subclassOf",
+      "hypothesis -> subclassOf",
+      "premise -> subclassOf",
+      "essential attribute -> subclassOf",
+      "frame of reference -> subclassOf",
+      "phenomenon -> disjointWith",
+      "event -> disjointWith",
+      "concrete -> disjointWith"
+    ],
+    "subclassCount": 52,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "observational study",
@@ -832,7 +1539,30 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "An event in which a researcher observes and records a phenomenon as it naturally occurs, without intervention.",
+    "description": "- Implements `observational research`; a concrete `event`\n- Contrasts with `experiment`: no deliberate intervention",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research",
+      "wikidataItemID": "Q818574"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "hasPart -> particular observation",
+      "dependsOn -> observational research",
+      "subclassOf -> concrete",
+      "subclassOf -> event",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [
+      "experiment -> disjointWith"
+    ],
+    "subclassCount": 0,
+    "partCount": 1,
+    "instanceCount": 0
   },
   {
     "id": "essential attribute",
@@ -857,7 +1587,30 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "A necessary, constitutive attribute that an entity must possess to be what it is",
+    "description": "- Disjoint from `accidental attribute`; the two exhaustively partition `attribute` via `disjointUnionOf`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta",
+      "wikidataItemID": "Q190995"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> attribute",
+      "subclassOf -> abstract",
+      "disjointWith -> accidental attribute"
+    ],
+    "relationsIn": [
+      "attribute -> disjointUnionOf",
+      "ID attribute -> subclassOf"
+    ],
+    "subclassCount": 1,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "noninstantiable",
@@ -882,7 +1635,24 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "An entity that cannot have instances through the instanceOf relation",
+    "description": "- Serves as a metaclass or structural framework; supports instantiable entities\n- Same identity as `meta entity`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "sameIdentityAs -> meta entity",
+      "disjointWith -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "frame of reference",
@@ -907,7 +1677,28 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The background knowledge, assumptions, and cognitive framework that shape interpretation of information.",
+    "description": "- A part of `perspective of consideration`; provides the structure through which information is interpreted",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> conceptual framework",
+      "subclassOf -> abstract",
+      "partOf -> perspective of consideration"
+    ],
+    "relationsIn": [
+      "perspective of consideration -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "facet",
@@ -932,7 +1723,27 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A specific characteristic that is part of an aspect",
+    "description": "- Part of `aspect` (facet partOf aspect)\n- Together, facets define the character and scope of an aspect",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable",
+      "partOf -> aspect"
+    ],
+    "relationsIn": [
+      "aspect -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "experimental research",
@@ -957,7 +1768,30 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "A research methodological approach where the researcher manipulates variables to observe their effect on other variables.",
+    "description": "- Contrasts with `observational research` (no arbitrary changes)\n- Establishes causal (cause-effect) relationships through controlled intervention",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "hasPart -> cause",
+      "hasPart -> effect",
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable",
+      "subclassOf -> research"
+    ],
+    "relationsIn": [
+      "experiment -> dependsOn",
+      "observational research -> disjointWith"
+    ],
+    "subclassCount": 0,
+    "partCount": 2,
+    "instanceCount": 0
   },
   {
     "id": "aspect",
@@ -982,7 +1816,29 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A distinct feature of something made salient when viewed from a particular angle within a perspective of consideration",
+    "description": "- A part of `perspective of consideration` (aspect partOf perspective of consideration)\n- A facet of a `[[frame]]` made salient by a given `[[perspective of consideration]]`; co-defined by the frame's slots and relations\n- Composed of `facet`s (aspect hasPart facet)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "hasPart -> facet",
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable",
+      "partOf -> perspective of consideration"
+    ],
+    "relationsIn": [
+      "perspective of consideration -> hasPart",
+      "facet -> partOf"
+    ],
+    "subclassCount": 0,
+    "partCount": 2,
+    "instanceCount": 0
   },
   {
     "id": "general statement",
@@ -1007,7 +1863,31 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A universal or general proposition that is the conclusion of an inference, whether established inductively from particular observations or deductively from premises.",
+    "description": "- Deliberate stance: free-floating propositions (definitions) are excluded from this class",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> conclusion",
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "subclassOf -> proposition"
+    ],
+    "relationsIn": [
+      "deductive law -> subclassOf",
+      "law -> subclassOf",
+      "induction law -> subclassOf",
+      "axiom -> disjointWith"
+    ],
+    "subclassCount": 3,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "instantiable",
@@ -1032,7 +1912,83 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "An entity capable of having instances through the instanceOf relation",
+    "description": "- Disjoint from `meta entity`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [],
+    "relationsIn": [
+      "entity -> disjointUnionOf",
+      "axiom -> subclassOf",
+      "experiment -> subclassOf",
+      "propositional argument -> subclassOf",
+      "induction law -> subclassOf",
+      "evidence -> subclassOf",
+      "deduction principle -> subclassOf",
+      "conceptual system -> subclassOf",
+      "perspective of consideration -> subclassOf",
+      "conceptual framework -> subclassOf",
+      "evaluation criteria -> subclassOf",
+      "temporal dimension of consideration -> subclassOf",
+      "essential attribute -> subclassOf",
+      "quantified statement -> subclassOf",
+      "event -> subclassOf",
+      "relational context -> subclassOf",
+      "inference principle -> subclassOf",
+      "hypothesis -> subclassOf",
+      "conclusion -> subclassOf",
+      "intrinsic value -> subclassOf",
+      "atomic -> subclassOf",
+      "concept intension -> subclassOf",
+      "decompositional method -> subclassOf",
+      "solution -> subclassOf",
+      "frame -> subclassOf",
+      "concept extension -> subclassOf",
+      "viewpoint -> subclassOf",
+      "attribute -> subclassOf",
+      "frame of reference -> subclassOf",
+      "principle -> subclassOf",
+      "observational research -> subclassOf",
+      "premise -> subclassOf",
+      "induction principle -> subclassOf",
+      "research -> subclassOf",
+      "problem -> subclassOf",
+      "cause -> subclassOf",
+      "phenomenon -> subclassOf",
+      "effect -> subclassOf",
+      "accidental attribute -> subclassOf",
+      "extrinsic value -> subclassOf",
+      "quantified argument -> subclassOf",
+      "law -> subclassOf",
+      "experimental research -> subclassOf",
+      "purpose of consideration -> subclassOf",
+      "aspect -> subclassOf",
+      "aspectual attribute -> subclassOf",
+      "ID attribute -> subclassOf",
+      "particular observation -> subclassOf",
+      "methodological approach -> subclassOf",
+      "observational study -> subclassOf",
+      "system -> subclassOf",
+      "general statement -> subclassOf",
+      "theorem -> subclassOf",
+      "scope of consideration -> subclassOf",
+      "deductive law -> subclassOf",
+      "proposition -> subclassOf",
+      "concern -> subclassOf",
+      "formula -> subclassOf",
+      "facet -> subclassOf",
+      "noninstantiable -> disjointWith",
+      "meta entity -> disjointWith"
+    ],
+    "subclassCount": 58,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "relational context",
@@ -1057,7 +2013,27 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The network of relationships an entity has with other entities within which it is interpreted.",
+    "description": "- A part of `perspective of consideration`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "partOf -> perspective of consideration"
+    ],
+    "relationsIn": [
+      "perspective of consideration -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "phenomenon",
@@ -1082,7 +2058,36 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "An observable fact, event, or appearance that manifests in experience.",
+    "description": "- Disjoint from `abstract` and `meta entity`; the object of possible experience (Kantian sense)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research",
+      "wikidataItemID": "Q483247"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> concrete",
+      "subclassOf -> instantiable",
+      "partOf -> conceptual framework",
+      "partOf -> conceptual system",
+      "disjointWith -> abstract",
+      "disjointWith -> meta entity"
+    ],
+    "relationsIn": [
+      "cause -> subclassOf",
+      "event -> subclassOf",
+      "effect -> subclassOf",
+      "induction law -> generalizesOver",
+      "evidence -> isPropositionalFormulationOf",
+      "particular observation -> isPropositionalFormulationOf"
+    ],
+    "subclassCount": 5,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "induction law",
@@ -1107,7 +2112,36 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "induction_law_schema",
+    "namespace": "logic",
+    "definition": "A general statement that has been established through inductive reasoning from particular observations.",
+    "description": "- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- It stands or falls with the body of particular observations (evidence) behind it\n- Classic example: Kepler's laws as historically induced from observational data\n- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning\n- Guard 2 (evidence): an induction law MUST be supported by at least one evidence / particular observation linked via a {instance} hasEvidence {evidence} relation item\n- Guard 3 (principle): an induction law MUST reference the induction principle applied to those evidences via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 4 (exclusion): an induction law MUST NOT be an inference principle \u2014 the two classes are disjoint\n- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying evidences \u2014 generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked evidences) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step\n- Guard 6 (evidence-schema constraint): every evidence entity linked via the hasEvidence relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {
+      "generalizedEssentialAttributes": [
+        "underlyingEvidenceEssentialAttribute"
+      ]
+    },
+    "relationsOut": [
+      "dependsOn -> inference principle",
+      "subclassOf -> law",
+      "subclassOf -> instantiable",
+      "subclassOf -> conclusion",
+      "subclassOf -> general statement",
+      "subclassOf -> abstract",
+      "disjointWith -> inference principle",
+      "generalizesOver -> phenomenon"
+    ],
+    "relationsIn": [
+      "deductive law -> disjointWith"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "viewpoint",
@@ -1132,7 +2166,27 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The position or angle from which something is observed or evaluated.",
+    "description": "- A part of `perspective of consideration`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable",
+      "partOf -> perspective of consideration"
+    ],
+    "relationsIn": [
+      "perspective of consideration -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "deductive law",
@@ -1157,7 +2211,31 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "deductive_law_schema",
+    "namespace": "logic",
+    "definition": "A general statement that has been established through deductive reasoning from premises.",
+    "description": "- A deductive law is a product of applying the deduction principle (not the principle itself)\n- It is justified by logical entailment rather than evidential support (hence necessary and non-revisable within its logical framework)\n- It stands or falls with the logical validity of the deduction and the truth of its premises\n- Classic example: mathematical theorems derived from axioms\n- Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning\n- Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 3 (exclusion): a deductive law MUST NOT be an inference principle \u2014 the two classes are disjoint\n- Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises \u2014 the conclusion follows necessarily from the premises by logical form, not by empirical generalization",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> general statement",
+      "subclassOf -> conclusion",
+      "subclassOf -> abstract",
+      "subclassOf -> law",
+      "subclassOf -> instantiable",
+      "disjointWith -> inference principle",
+      "disjointWith -> induction law"
+    ],
+    "relationsIn": [
+      "theorem -> sameIdentityAs"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "temporal dimension of consideration",
@@ -1182,7 +2260,27 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The temporal framework within which a perspective of consideration is applied (past, present, or future orientation).",
+    "description": "- A part of `perspective of consideration`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "partOf -> perspective of consideration"
+    ],
+    "relationsIn": [
+      "perspective of consideration -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "attribute",
@@ -1207,7 +2305,31 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "A neutral characteristic or feature that an entity may possess.",
+    "description": "- Neutral root: the essential-vs-accidental partition and aspect relativization are introduced only by subclasses\n- Exhaustively partitioned via `disjointUnionOf` into `essential attribute` and `accidental attribute`\n- `aspectual attribute` relativizes attribute-hood to a specific aspect of a perspective of consideration",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta",
+      "wikidataItemID": "Q758243"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "disjointUnionOf -> essential attribute",
+      "disjointUnionOf -> accidental attribute",
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [
+      "essential attribute -> subclassOf",
+      "aspectual attribute -> subclassOf",
+      "accidental attribute -> subclassOf"
+    ],
+    "subclassCount": 4,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "purpose of consideration",
@@ -1232,7 +2354,28 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The goal or motivation that determines the direction and focus of reasoning within a perspective of consideration",
+    "description": "- A part of `perspective of consideration`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "partOf -> perspective of consideration"
+    ],
+    "relationsIn": [
+      "perspective of consideration -> hasPart",
+      "concern -> dependsOn"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "evidence",
@@ -1257,7 +2400,27 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "evidence_schema",
+    "namespace": "research",
+    "definition": "Information (observations, data, facts) that supports or bears on the truth of a proposition within an inference.",
+    "description": "- Evidence plays an epistemic/justificatory role, contrasted with the structural premise role\n- Evidence is orthogonal to premise: deductive premises can be axioms or hypotheses (no evidence needed), and evidence becomes a premise only when formulated as a statement inside an inference\n- Evidence entities carry specified essentialFeatures and accidentalFeatures (per evidence_schema, which extends aspectedEntity_schema) so that induction laws can be grounded in the essential attributes of their evidences (guard 6)\n- Evidence is central to induction since inductive conclusions are supported rather than entailed",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "isPropositionalFormulationOf -> phenomenon"
+    ],
+    "relationsIn": [
+      "particular observation -> subclassOf"
+    ],
+    "subclassCount": 1,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "event",
@@ -1282,7 +2445,30 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "Something that happens in time; a particular instance of a phenomenon taking place.",
+    "description": "- Has temporal boundaries (beginning, duration, end); distinct from enduring objects\n- `experiment` and `observational study` are kinds of event",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> phenomenon",
+      "subclassOf -> concrete",
+      "disjointWith -> abstract"
+    ],
+    "relationsIn": [
+      "observational study -> subclassOf",
+      "experiment -> subclassOf",
+      "particular observation -> isPropositionalFormulationOf"
+    ],
+    "subclassCount": 2,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "theorem",
@@ -1307,7 +2493,25 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "proposition_schema",
+    "namespace": "logic",
+    "definition": "A proposition proved from axioms through deductive reasoning.",
+    "description": "- Product of deduction (unlike `axiom`, not postulated)\n- Same identity as `deductive law` (theorem sameIdentityAs deductive law)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "sameIdentityAs -> deductive law",
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "effect",
@@ -1332,7 +2536,29 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "definition": "A phenomenon so linked to a cause that its event is inevitably produced by the cause's event, and its elimination by the cause's elimination.",
+    "description": "- Counterfactually depends on `cause`\n- Converse of the cause-effect relation; effects may serve as causes of further effects",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research",
+      "wikidataItemID": "Q926230"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> concrete",
+      "subclassOf -> instantiable",
+      "subclassOf -> phenomenon"
+    ],
+    "relationsIn": [
+      "experimental research -> hasPart",
+      "experiment -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "concept extension",
@@ -1357,7 +2583,24 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "The set of all entities to which a concept applies.",
+    "description": "- The denotation determined by the concept's `concept intension`\n- May be empty while the intension is non-empty (e.g. \"unicorn\")\n- Extension VS intension: adding defining attributes (increasing the intension) generally narrows the extension",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "scope of consideration",
@@ -1382,7 +2625,27 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The limits or range of what is considered in an analysis.",
+    "description": "- A part of `perspective of consideration`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable",
+      "partOf -> perspective of consideration"
+    ],
+    "relationsIn": [
+      "perspective of consideration -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "frame",
@@ -1407,7 +2670,25 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A structured representational schema that organizes knowledge about a stereotyped situation into slots, defaults, and relations, used to interpret and reason about experience.",
+    "description": "- Distinct from `frame of reference`: a frame organizes a stereotyped situation; a frame of reference is the background perspective\n- A frame is the invariant whole; a given `[[perspective of consideration]]` profiles a different `[[aspect]]` of it",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> conceptual framework",
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "intrinsic value",
@@ -1432,7 +2713,26 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "A value that an entity holds for its own sake, independently of any use as a means to a further end",
+    "description": "- An axiological value concept: something is intrinsically valuable when it is worth having in and of itself, not merely because it leads to something else\n- NOT an \"attribute value\": this is a value concept, whereas an \"attribute value\" is the particular datum an attribute takes for a bearer (e.g. \"red\" as the value of the color attribute, \"5 kg\" as the value of the mass attribute)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta",
+      "wikidataItemID": "Q3239172"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "disjointWith -> extrinsic value"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "conclusion",
@@ -1457,7 +2757,32 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A proposition derived from premises in accordance with an inference principle.",
+    "description": "- The output structural role of `proposition`; complements `premise`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic",
+      "wikidataItemID": "Q20665666"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable",
+      "subclassOf -> proposition"
+    ],
+    "relationsIn": [
+      "induction law -> subclassOf",
+      "deductive law -> subclassOf",
+      "general statement -> subclassOf",
+      "law -> subclassOf",
+      "axiom -> disjointWith"
+    ],
+    "subclassCount": 4,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "hypothesis",
@@ -1482,7 +2807,28 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law.",
+    "description": "- Plays the structural role of `premise` in deductive inference\n- Testable/falsifiable; may be supported by evidence (hypothesisHasEvidence) or falsified by counter-evidence (hypothesisHasFalsifyingEvidence), and contribute to establishing a law (hypothesisSupportsLaw)\n- Not yet established through inference (unlike `law`)\n- May serve as the required content of a `concern` (concernHasHypothesis)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic",
+      "wikidataItemID": "Q41719"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> premise",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "axiom -> disjointWith"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "formula",
@@ -1507,7 +2853,24 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A formal symbolic expression that represents a mathematical, logical, or scientific relationship.",
+    "description": "- Multiple formulas may express the same `proposition` using different notations",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "accidental attribute",
@@ -1532,7 +2895,29 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "A non-essential, contingent attribute that an entity may possess or lack without affecting its identity",
+    "description": "- Disjoint from `essential attribute`; the two exhaustively partition `attribute` via `disjointUnionOf`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta",
+      "wikidataItemID": "Q424630"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable",
+      "subclassOf -> attribute"
+    ],
+    "relationsIn": [
+      "attribute -> disjointUnionOf",
+      "essential attribute -> disjointWith"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "extrinsic value",
@@ -1557,7 +2942,26 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "A value that an entity holds only in virtue of its usefulness as a means to attaining some further end",
+    "description": "- An axiological value concept, also known as instrumental value: something is extrinsically valuable when it is worth having because it brings about or serves something else of value\n- NOT an \"attribute value\": this is a value concept, whereas an \"attribute value\" is the particular datum an attribute takes for a bearer (e.g. \"red\" as the value of the color attribute, \"5 kg\" as the value of the mass attribute)",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [
+      "intrinsic value -> disjointWith"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "system",
@@ -1582,7 +2986,30 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.",
+    "description": "- Characterized by boundaries, structure, function, and emergent properties\n- Superclass of `conceptual system`, `research`, `propositional argument`, `quantified argument`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic",
+      "wikidataItemID": "Q58778"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [
+      "propositional argument -> subclassOf",
+      "research -> subclassOf",
+      "quantified argument -> subclassOf",
+      "conceptual system -> subclassOf"
+    ],
+    "subclassCount": 6,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "evaluation criteria",
@@ -1607,7 +3034,27 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The standards or principles used to judge significance, relevance, quality, or value within a perspective of consideration.",
+    "description": "- A part of `perspective of consideration`; shaped by purpose and frame of reference",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> abstract",
+      "partOf -> perspective of consideration"
+    ],
+    "relationsIn": [
+      "perspective of consideration -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "principle",
@@ -1632,7 +3079,26 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "An abstract entity serving as a fundamental rule or truth from which others are derived.",
+    "description": "- Normative/foundational role; not itself a law\n- Encompasses `inference principle` (and its `induction`/`deduction` specializations) and other governing rules",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [
+      "inference principle -> subclassOf"
+    ],
+    "subclassCount": 3,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "deduction principle",
@@ -1657,7 +3123,26 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "definition": "The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion.",
+    "description": "- Truth-preserving and monotonic; validity depends only on logical form (e.g. modus ponens, modus tollens)\n- Disjoint from `induction principle`",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> instantiable",
+      "subclassOf -> inference principle",
+      "subclassOf -> abstract",
+      "disjointWith -> induction principle"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "aspectual attribute",
@@ -1682,7 +3167,25 @@
       "color": "#FFFFFF",
       "size": 14
     },
-    "margin": 10
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "meta",
+    "definition": "An attribute of an entity as it appears within a specific aspect of a perspective of consideration",
+    "description": "- Relativizes `attribute` to a given `aspect`; the same attribute may differ in significance across aspects",
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> attribute",
+      "subclassOf -> abstract",
+      "subclassOf -> instantiable"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   }
 ];
         const allEdges = [
@@ -6413,9 +7916,164 @@
         document.querySelectorAll('input[data-possible-rel]').forEach(cb => cb.addEventListener('change', refresh));
         document.getElementById('show-possible').addEventListener('change', refresh);
 
+        function switchTab(tab) {
+            const overviewTab = document.getElementById('tab-overview');
+            const entityTab = document.getElementById('tab-entity');
+            const overviewBtn = document.getElementById('tab-btn-overview');
+            const entityBtn = document.getElementById('tab-btn-entity');
+            if (tab === 'entity') {
+                overviewTab.style.display = 'none';
+                entityTab.style.display = 'block';
+                overviewBtn.classList.remove('active');
+                entityBtn.classList.add('active');
+            } else {
+                overviewTab.style.display = 'block';
+                entityTab.style.display = 'none';
+                overviewBtn.classList.add('active');
+                entityBtn.classList.remove('active');
+            }
+        }
+
+        document.getElementById('tab-btn-overview').addEventListener('click', function() { switchTab('overview'); });
+        document.getElementById('tab-btn-entity').addEventListener('click', function() { switchTab('entity'); });
+
+        let currentDetailText = '';
+
+        function escapeHtml(s) {
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function fmt(v) {
+            if (v !== null && typeof v === 'object') { return JSON.stringify(v); }
+            return String(v);
+        }
+
+        function formatAttrs(obj) {
+            if (!obj || Object.keys(obj).length === 0) { return '<p style="color:#888;">&mdash;</p>'; }
+            let html = '<table class="attr-table">';
+            for (const k in obj) {
+                const val = fmt(obj[k]);
+                html += '<tr><td class="k">' + escapeHtml(k) + '</td><td>' + escapeHtml(val) + '</td></tr>';
+            }
+            html += '</table>';
+            return html;
+        }
+
+        function relationList(items) {
+            if (!items || items.length === 0) { return '<p style="color:#888;">&mdash;</p>'; }
+            let html = '<ul>';
+            items.forEach(function(i) { html += '<li>' + escapeHtml(i) + '</li>'; });
+            html += '</ul>';
+            return html;
+        }
+
+        function buildDetailText(n) {
+            const lines = [];
+            lines.push(n.id);
+            lines.push('Schema: ' + n.schema);
+            lines.push('Namespace: ' + n.namespace);
+            lines.push('Subclasses: ' + n.subclassCount + ', Parts: ' + n.partCount + ', Instances: ' + n.instanceCount);
+            lines.push('');
+            lines.push('Definition:');
+            lines.push(n.definition || '(none)');
+            lines.push('');
+            lines.push('Description:');
+            lines.push(n.description || '(none)');
+            const ess = n.essentialAttributes || {};
+            if (Object.keys(ess).length) {
+                lines.push('');
+                lines.push('Essential attributes:');
+                for (const k in ess) { lines.push('  ' + k + ': ' + fmt(ess[k])); }
+            }
+            const acc = n.accidentalAttributes || {};
+            if (Object.keys(acc).length) {
+                lines.push('');
+                lines.push('Accidental attributes:');
+                for (const k in acc) { lines.push('  ' + k + ': ' + fmt(acc[k])); }
+            }
+            const feat = n.essentialFeatures || {};
+            if (Object.keys(feat).length) {
+                lines.push('');
+                lines.push('Essential features:');
+                lines.push('  ' + JSON.stringify(feat));
+            }
+            const out = n.relationsOut || [];
+            if (out.length) {
+                lines.push('');
+                lines.push('Outgoing relations:');
+                out.forEach(function(r) { lines.push('  ' + r); });
+            }
+            const inn = n.relationsIn || [];
+            if (inn.length) {
+                lines.push('');
+                lines.push('Incoming relations:');
+                inn.forEach(function(r) { lines.push('  ' + r); });
+            }
+            return lines.join('\n');
+        }
+
+        function showEntity(id) {
+            const n = allNodes.find(function(x) { return x.id === id; });
+            if (!n) { return; }
+            currentDetailText = buildDetailText(n);
+            let html = '<h2>' + escapeHtml(n.id) + '</h2>';
+            html += '<div class="meta">Schema: ' + escapeHtml(n.schema) + ' &middot; Namespace: ' + escapeHtml(n.namespace) + '</div>';
+            html += '<div class="meta">Subclasses: ' + n.subclassCount + ' &middot; Parts: ' + n.partCount + ' &middot; Instances: ' + n.instanceCount + '</div>';
+            html += '<h4>Definition</h4><p>' + escapeHtml(n.definition || '&mdash;') + '</p>';
+            html += '<h4>Description</h4><p style="white-space:pre-wrap;">' + escapeHtml(n.description || '&mdash;') + '</p>';
+            if (Object.keys(n.essentialAttributes || {}).length) { html += '<h4>Essential Attributes</h4>' + formatAttrs(n.essentialAttributes); }
+            if (Object.keys(n.accidentalAttributes || {}).length) { html += '<h4>Accidental Attributes</h4>' + formatAttrs(n.accidentalAttributes); }
+            if (Object.keys(n.essentialFeatures || {}).length) { html += '<h4>Essential Features</h4>' + formatAttrs(n.essentialFeatures); }
+            html += '<h4>Outgoing Relations</h4>' + relationList(n.relationsOut);
+            html += '<h4>Incoming Relations</h4>' + relationList(n.relationsIn);
+            document.getElementById('entity-detail').innerHTML = html;
+            switchTab('entity');
+        }
+
+        function fallbackCopy(text, onDone) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            onDone(ok);
+        }
+
+        function copySummary() {
+            if (!currentDetailText) { return; }
+            const onDone = function(ok) {
+                const btn = document.getElementById('copy-btn');
+                const original = btn.textContent;
+                btn.textContent = ok ? 'Copied!' : 'Copy failed';
+                setTimeout(function() { btn.textContent = original; }, 2000);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(currentDetailText).then(function() { onDone(true); }, function() { fallbackCopy(currentDetailText, onDone); });
+            } else {
+                fallbackCopy(currentDetailText, onDone);
+            }
+        }
+
+        document.getElementById('copy-btn').addEventListener('click', copySummary);
+
         network.on('click', function(params) {
             if (params.nodes.length > 0) {
                 const id = params.nodes[0];
+                const srcEvent = params.event ? params.event.srcEvent : null;
+                if (srcEvent && (srcEvent.ctrlKey || srcEvent.metaKey)) {
+                    if (srcEvent.preventDefault) { srcEvent.preventDefault(); }
+                    showEntity(id);
+                    return;
+                }
                 selectedNode = (selectedNode === id) ? null : id;
                 refresh();
             }

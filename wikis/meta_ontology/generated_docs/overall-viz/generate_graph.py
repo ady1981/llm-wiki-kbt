@@ -123,6 +123,9 @@ def parse_entities():
                     "namespace": namespace,
                     "definition": (data.get("definition") or "").strip(),
                     "description": (data.get("description") or "").strip(),
+                    "essentialAttributes": data.get("essentialAttributes") or {},
+                    "accidentalAttributes": data.get("accidentalAttributes") or {},
+                    "essentialFeatures": data.get("essentialFeatures") or {},
                 }
     return entities
 
@@ -349,7 +352,20 @@ def compute_positions(entities, levels, counts):
     return positions
 
 
+def compute_entity_relations(entities, relations):
+    rels = {name: {"out": [], "in": []} for name in entities}
+    for rel in relations:
+        rel_type = rel["type"]
+        for d in rel["domain"]:
+            for r in rel["range"]:
+                if d in entities and r in entities:
+                    rels[d]["out"].append(f"{rel_type} -> {r}")
+                    rels[r]["in"].append(f"{d} -> {rel_type}")
+    return rels
+
+
 def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations):
+    entity_relations = compute_entity_relations(entities, relations)
     nodes = []
     for name, ent in entities.items():
         schema = ent["schema"]
@@ -389,6 +405,18 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             "shape": "box",
             "font": {"color": "#FFFFFF", "size": 14},
             "margin": 10,
+            "schema": ent["schema"],
+            "namespace": ent["namespace"],
+            "definition": ent["definition"],
+            "description": ent["description"],
+            "essentialAttributes": ent["essentialAttributes"],
+            "accidentalAttributes": ent["accidentalAttributes"],
+            "essentialFeatures": ent["essentialFeatures"],
+            "relationsOut": entity_relations[name]["out"],
+            "relationsIn": entity_relations[name]["in"],
+            "subclassCount": sc,
+            "partCount": pc,
+            "instanceCount": ic,
         })
 
     edges = []
@@ -476,39 +504,67 @@ def generate_html(graph_data):
     <style>
         body {{ font-family: Arial, sans-serif; margin: 0; padding: 0; }}
         #container {{ display: flex; height: 100vh; }}
-        #sidebar {{ width: 300px; padding: 15px; overflow-y: auto; border-right: 1px solid #ccc; background: #f9f9f9; }}
-        #graph {{ flex: 1; }}
+        #sidebar {{ width: 300px; overflow-y: auto; border-right: 1px solid #ccc; background: #f9f9f9; }}
+        #graph {{ flex: 1; position: relative; }}
         h3 {{ margin-top: 15px; margin-bottom: 8px; }}
         .legend {{ font-size: 12px; margin-bottom: 10px; }}
         #search {{ width: 100%; padding: 5px; margin-bottom: 10px; box-sizing: border-box; }}
         .filter-section {{ margin-bottom: 15px; }}
         div.vis-tooltip {{ white-space: normal !important; max-width: 450px; }}
+        .tabs {{ display: flex; border-bottom: 1px solid #ccc; background: #ececec; }}
+        .tab {{ flex: 1; padding: 10px; text-align: center; cursor: pointer; border: none; background: #ececec; font-size: 14px; }}
+        .tab.active {{ background: #f9f9f9; font-weight: bold; border-bottom: 2px solid #4A90D9; }}
+        .tab-content {{ padding: 15px; }}
+        #tab-entity {{ display: none; }}
+        #entity-detail {{ font-size: 13px; line-height: 1.4; user-select: text; }}
+        #entity-detail h2 {{ margin: 0 0 4px 0; font-size: 18px; }}
+        #entity-detail .meta {{ color: #666; font-size: 12px; margin-bottom: 10px; }}
+        #entity-detail h4 {{ margin: 12px 0 4px 0; font-size: 13px; text-transform: uppercase; color: #555; }}
+        #entity-detail ul {{ margin: 0 0 8px 0; padding-left: 18px; }}
+        #entity-detail .attr-table {{ width: 100%; border-collapse: collapse; margin-bottom: 8px; }}
+        #entity-detail .attr-table td {{ border: 1px solid #ddd; padding: 4px 6px; vertical-align: top; }}
+        #entity-detail .attr-table td.k {{ white-space: nowrap; font-weight: bold; background: #f4f4f4; width: 40%; }}
+        #copy-btn {{ display: block; width: 100%; padding: 8px; margin: 12px 0; background: #4A90D9; color: #fff; border: none; border-radius: 3px; cursor: pointer; font-size: 14px; }}
+        #copy-btn:hover {{ background: #3a78b8; }}
+        #hint {{ position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.65); color: #fff; padding: 4px 10px; border-radius: 3px; font-size: 12px; pointer-events: none; }}
     </style>
 </head>
 <body>
     <div id="container">
         <div id="sidebar">
-            <h3>Meta-Ontology Graph</h3>
-            <p>Nodes: {len(graph_data['nodes'])} | Edges: {len(graph_data['edges'])}</p>
+            <div class="tabs">
+                <button class="tab active" id="tab-btn-overview" type="button">Overview</button>
+                <button class="tab" id="tab-btn-entity" type="button">Entity</button>
+            </div>
+            <div class="tab-content" id="tab-overview">
+                <h3>Meta-Ontology Graph</h3>
+                <p>Nodes: {len(graph_data['nodes'])} | Edges: {len(graph_data['edges'])}</p>
 
-            <h3>Search</h3>
-            <input type="text" id="search" placeholder="Search entity...">
-            <div id="focus-label" style="min-height:1.2em;margin:5px 0;font-size:13px;"></div>
+                <h3>Search</h3>
+                <input type="text" id="search" placeholder="Search entity...">
+                <div id="focus-label" style="min-height:1.2em;margin:5px 0;font-size:13px;"></div>
 
-            <h3>Entity Namespaces</h3>
-            <div class="legend">{legend_items}</div>
+                <h3>Entity Namespaces</h3>
+                <div class="legend">{legend_items}</div>
 
-            <h3>Relation Types</h3>
-            <div class="legend">{rel_legend}</div>
+                <h3>Relation Types</h3>
+                <div class="legend">{rel_legend}</div>
 
-            <h3>Filter Relations</h3>
-            <div class="filter-section">{checkboxes}</div>
+                <h3>Filter Relations</h3>
+                <div class="filter-section">{checkboxes}</div>
 
-            <h3>Possible Relations <span style="font-weight:normal;font-size:11px;">(shown on focus)</span></h3>
-            <label><input type="checkbox" id="show-possible" checked> Show possible relations</label>
-            <div class="filter-section possible-filter">{possible_checkboxes}</div>
+                <h3>Possible Relations <span style="font-weight:normal;font-size:11px;">(shown on focus)</span></h3>
+                <label><input type="checkbox" id="show-possible" checked> Show possible relations</label>
+                <div class="filter-section possible-filter">{possible_checkboxes}</div>
+            </div>
+            <div class="tab-content" id="tab-entity">
+                <button id="copy-btn" type="button">Copy summary</button>
+                <div id="entity-detail"><p style="color:#888;">Ctrl/Cmd+Click a node in the graph to view its details here.</p></div>
+            </div>
         </div>
-        <div id="graph"></div>
+        <div id="graph">
+            <div id="hint">Ctrl/Cmd+Click a node &rarr; details</div>
+        </div>
     </div>
 
     <script>
@@ -692,9 +748,164 @@ def generate_html(graph_data):
         document.querySelectorAll('input[data-possible-rel]').forEach(cb => cb.addEventListener('change', refresh));
         document.getElementById('show-possible').addEventListener('change', refresh);
 
+        function switchTab(tab) {{
+            const overviewTab = document.getElementById('tab-overview');
+            const entityTab = document.getElementById('tab-entity');
+            const overviewBtn = document.getElementById('tab-btn-overview');
+            const entityBtn = document.getElementById('tab-btn-entity');
+            if (tab === 'entity') {{
+                overviewTab.style.display = 'none';
+                entityTab.style.display = 'block';
+                overviewBtn.classList.remove('active');
+                entityBtn.classList.add('active');
+            }} else {{
+                overviewTab.style.display = 'block';
+                entityTab.style.display = 'none';
+                overviewBtn.classList.add('active');
+                entityBtn.classList.remove('active');
+            }}
+        }}
+
+        document.getElementById('tab-btn-overview').addEventListener('click', function() {{ switchTab('overview'); }});
+        document.getElementById('tab-btn-entity').addEventListener('click', function() {{ switchTab('entity'); }});
+
+        let currentDetailText = '';
+
+        function escapeHtml(s) {{
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }}
+
+        function fmt(v) {{
+            if (v !== null && typeof v === 'object') {{ return JSON.stringify(v); }}
+            return String(v);
+        }}
+
+        function formatAttrs(obj) {{
+            if (!obj || Object.keys(obj).length === 0) {{ return '<p style="color:#888;">&mdash;</p>'; }}
+            let html = '<table class="attr-table">';
+            for (const k in obj) {{
+                const val = fmt(obj[k]);
+                html += '<tr><td class="k">' + escapeHtml(k) + '</td><td>' + escapeHtml(val) + '</td></tr>';
+            }}
+            html += '</table>';
+            return html;
+        }}
+
+        function relationList(items) {{
+            if (!items || items.length === 0) {{ return '<p style="color:#888;">&mdash;</p>'; }}
+            let html = '<ul>';
+            items.forEach(function(i) {{ html += '<li>' + escapeHtml(i) + '</li>'; }});
+            html += '</ul>';
+            return html;
+        }}
+
+        function buildDetailText(n) {{
+            const lines = [];
+            lines.push(n.id);
+            lines.push('Schema: ' + n.schema);
+            lines.push('Namespace: ' + n.namespace);
+            lines.push('Subclasses: ' + n.subclassCount + ', Parts: ' + n.partCount + ', Instances: ' + n.instanceCount);
+            lines.push('');
+            lines.push('Definition:');
+            lines.push(n.definition || '(none)');
+            lines.push('');
+            lines.push('Description:');
+            lines.push(n.description || '(none)');
+            const ess = n.essentialAttributes || {{}};
+            if (Object.keys(ess).length) {{
+                lines.push('');
+                lines.push('Essential attributes:');
+                for (const k in ess) {{ lines.push('  ' + k + ': ' + fmt(ess[k])); }}
+            }}
+            const acc = n.accidentalAttributes || {{}};
+            if (Object.keys(acc).length) {{
+                lines.push('');
+                lines.push('Accidental attributes:');
+                for (const k in acc) {{ lines.push('  ' + k + ': ' + fmt(acc[k])); }}
+            }}
+            const feat = n.essentialFeatures || {{}};
+            if (Object.keys(feat).length) {{
+                lines.push('');
+                lines.push('Essential features:');
+                lines.push('  ' + JSON.stringify(feat));
+            }}
+            const out = n.relationsOut || [];
+            if (out.length) {{
+                lines.push('');
+                lines.push('Outgoing relations:');
+                out.forEach(function(r) {{ lines.push('  ' + r); }});
+            }}
+            const inn = n.relationsIn || [];
+            if (inn.length) {{
+                lines.push('');
+                lines.push('Incoming relations:');
+                inn.forEach(function(r) {{ lines.push('  ' + r); }});
+            }}
+            return lines.join('\\n');
+        }}
+
+        function showEntity(id) {{
+            const n = allNodes.find(function(x) {{ return x.id === id; }});
+            if (!n) {{ return; }}
+            currentDetailText = buildDetailText(n);
+            let html = '<h2>' + escapeHtml(n.id) + '</h2>';
+            html += '<div class="meta">Schema: ' + escapeHtml(n.schema) + ' &middot; Namespace: ' + escapeHtml(n.namespace) + '</div>';
+            html += '<div class="meta">Subclasses: ' + n.subclassCount + ' &middot; Parts: ' + n.partCount + ' &middot; Instances: ' + n.instanceCount + '</div>';
+            html += '<h4>Definition</h4><p>' + escapeHtml(n.definition || '&mdash;') + '</p>';
+            html += '<h4>Description</h4><p style="white-space:pre-wrap;">' + escapeHtml(n.description || '&mdash;') + '</p>';
+            if (Object.keys(n.essentialAttributes || {{}}).length) {{ html += '<h4>Essential Attributes</h4>' + formatAttrs(n.essentialAttributes); }}
+            if (Object.keys(n.accidentalAttributes || {{}}).length) {{ html += '<h4>Accidental Attributes</h4>' + formatAttrs(n.accidentalAttributes); }}
+            if (Object.keys(n.essentialFeatures || {{}}).length) {{ html += '<h4>Essential Features</h4>' + formatAttrs(n.essentialFeatures); }}
+            html += '<h4>Outgoing Relations</h4>' + relationList(n.relationsOut);
+            html += '<h4>Incoming Relations</h4>' + relationList(n.relationsIn);
+            document.getElementById('entity-detail').innerHTML = html;
+            switchTab('entity');
+        }}
+
+        function fallbackCopy(text, onDone) {{
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try {{ ok = document.execCommand('copy'); }} catch (e) {{}}
+            document.body.removeChild(ta);
+            onDone(ok);
+        }}
+
+        function copySummary() {{
+            if (!currentDetailText) {{ return; }}
+            const onDone = function(ok) {{
+                const btn = document.getElementById('copy-btn');
+                const original = btn.textContent;
+                btn.textContent = ok ? 'Copied!' : 'Copy failed';
+                setTimeout(function() {{ btn.textContent = original; }}, 2000);
+            }};
+            if (navigator.clipboard && window.isSecureContext) {{
+                navigator.clipboard.writeText(currentDetailText).then(function() {{ onDone(true); }}, function() {{ fallbackCopy(currentDetailText, onDone); }});
+            }} else {{
+                fallbackCopy(currentDetailText, onDone);
+            }}
+        }}
+
+        document.getElementById('copy-btn').addEventListener('click', copySummary);
+
         network.on('click', function(params) {{
             if (params.nodes.length > 0) {{
                 const id = params.nodes[0];
+                const srcEvent = params.event ? params.event.srcEvent : null;
+                if (srcEvent && (srcEvent.ctrlKey || srcEvent.metaKey)) {{
+                    if (srcEvent.preventDefault) {{ srcEvent.preventDefault(); }}
+                    showEntity(id);
+                    return;
+                }}
                 selectedNode = (selectedNode === id) ? null : id;
                 refresh();
             }}
