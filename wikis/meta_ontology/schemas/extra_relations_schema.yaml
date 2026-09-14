@@ -111,7 +111,7 @@
 - name: hasEvidence_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (an induction law or its instances) is supported by / has as evidence the range entity (an evidence or particular observation class or instance), under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity is supported by / has as evidence the range entity
     - It enforces the evidence guard (guard 2): every induction law instance must have at least one hasEvidence link
     - It enforces the evidence-schema constraint (guard 6): every linked evidence must conform to evidence_schema — and transitively to aspectedEntity_schema
     - The domain is deliberately narrowed to induction law: deductive laws are justified by logical entailment rather than evidential support (see deductive law) and MUST NOT take hasEvidence links
@@ -126,7 +126,7 @@
 - name: appliesInferencePrinciple_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a law or its specializations induction law / deductive law, or their instances) applies the range entity (an inference principle or its specializations induction principle / deduction principle, as classes or instances) to its evidences or premises
+    - This relation describes a relationship where the domain entity applies the range entity to its evidences or premises
     - It enforces the principle guard (guard 3): every induction law instance must name the inference principle applied to its evidences via exactly one appliesInferencePrinciple link, where the named range is a subclass of inference principle (an induction-type principle); symmetrically, every deductive law instance names a subclass of inference principle (a deduction-type principle) applied to its premises
   domain:
     - law
@@ -136,7 +136,7 @@
 - name: isPropositionalFormulationOf_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a premise or a premise instance, i.e., a proposition positioned as the input of an inference) is the propositional formulation of the range entity (an evidence / particular observation class or instance), under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity
     - It makes explicit the claim of premise.yaml:10 — "evidence becomes a premise only when formulated as a proposition inside an inference": a particular observation (dual-classified as premise AND evidence) and its reformulation as a pure propositional premise are linked by this relation
     - Non-symmetric and non-transitive: the proposition formulates the evidence, not vice versa, and formulation chains do not compose transitively
     - Domain is given as CLASS NAMES — subclasses (e.g., particular observation, which is subclassOf premise) and premise instances satisfy the domain; an instance links to the class that types its premise, not necessarily to a named individual premise
@@ -154,7 +154,7 @@
 - name: establishedAsLaw_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a general statement or its instances) is established as the lawlike range entity (a law / induction law class or instance), under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity is established as the lawlike range entity
     - It makes explicit the law-vs-general-statement transition noted in general statement.yaml and induction law.yaml: a general statement, once established through inductive reasoning as a lawlike regularity, becomes a law (specifically an induction law when induced from particular observations)
     - Direction: domain (general statement) is the pre-law form; range (law) is the lawlike establishment of that general statement
     - Non-symmetric and non-transitive: the lawlike establishment is a one-way transition, and establishment chains do not compose transitively
@@ -216,7 +216,7 @@
 - name: hypothesisHasEvidence_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a hypothesis or its instances) is supported by / has as evidence the range entity (an evidence or particular observation class or instance), under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity is supported by / has as evidence the range entity
     - A hypothesis is a candidate awaiting evidential support; unlike induction law, a hypothesis does not REQUIRE evidence to exist — this relation is optional
     - Range uses class-name-as-range convention: subclasses satisfy the range
   domain:
@@ -233,7 +233,7 @@
 - name: hypothesisSupportsLaw_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a hypothesis or its instances) is supported by evidence such that it contributes to the establishment of the lawlike range entity (a law / induction law class or instance), under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity is supported by evidence such that it contributes to the establishment of the lawlike range entity
     - It makes explicit the hypothesis-to-law evidential pathway: a hypothesis, when confirmed through inductive reasoning from evidence, supports the establishment of a law (specifically an induction law)
     - Direction: domain (hypothesis) is the testable candidate; range (law) is the lawlike regularity that the evidence supports
     - Non-symmetric and non-transitive: the evidential support is a one-way relationship
@@ -250,7 +250,7 @@
 - name: hypothesisHasFalsifyingEvidence_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a hypothesis or its instances) is falsified by / has as falsifying evidence the range entity (an evidence or particular observation class or instance)
+    - This relation describes a relationship where the domain entity is falsified by / has as falsifying evidence the range entity
     - It models the false-support direction, complementary to hypothesisHasEvidence_schema (truth support): the linked evidence counts against the truth of the hypothesis — if the hypothesis is false, this evidence is its false support
     - Like hypothesisHasEvidence, this relation is optional: a hypothesis may exist without falsifying evidence
     - Guard: a single evidence item MUST NOT link to the same hypothesis via both hypothesisHasEvidence and hypothesisHasFalsifyingEvidence
@@ -268,8 +268,8 @@
 - name: hasResult_schema
   extends: relation_schema
   description: |
-    A relation where the domain entity (a research or its instances) has the
-    range entity (an entity class or instance) as one of its atomic outputs,
+    A relation where the domain entity has the
+    range entity as one of its atomic outputs,
     under the logical perspective of consideration
     One research may have multiple results (non-functional)
     Domain: research
@@ -342,10 +342,10 @@
 - name: concernHasHypothesis_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a concern or its instances) has the range entity (a hypothesis or its instances) as its content, under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity has the range entity as its content
     - A concern is a propositional attitude — one is concerned that the hypothesis may hold; this relation makes the content explicit
-    - Domain: concern (and instances)
-    - Range: hypothesis (and subclasses / instances) — hypothesis is the ONLY possible content type for a concern; other statement kinds (proposition, law, etc.) are not valid content
+    - Domain: concern instances
+    - Range: hypothesis instances — hypothesis is the ONLY possible content type for a concern; other statement kinds (proposition, law, etc.) are not valid content
     - REQUIREMENT GUARD (content presence): every concern instance MUST have at least one concernHasHypothesis link — a concern cannot exist without hypothesis content. This is a soft constraint enforced at instance validation time.
     - Non-symmetric, non-transitive, non-functional: a concern may carry multiple hypotheses
     - AGGREGATION: union (multiple range values = any one valid, not cross-product)
@@ -365,7 +365,7 @@
   description: |
     - This relation describes a relationship where the domain entity (a concern or its instances) is expressed as the range entity (a propositional argument or quantified argument), under the logical perspective of consideration
     - Some concerns have structured hypothesis content (e.g., a concern whose hypotheses jointly imply a conclusion) — this relation captures that structure
-    - Domain: concern (and instances)
+    - Domain: concern instances
     - Range: propositional argument | quantified argument (and subclasses)
     - Non-symmetric, non-transitive
     - Range uses CLASS NAMES convention
@@ -437,3 +437,16 @@
   range:
     - entity
   isSymmetric: true
+
+- name: generalizesOver_schema
+  extends: relation_schema
+  description: |
+    This relation describes a relationship where the domain entity (an induction law instances) generalizes over the range entity.
+  domain:
+    - induction law
+  range:
+    - phenomenon
+    - law
+  isSymmetric: false
+  isTransitive: false
+  aggregationType: union
