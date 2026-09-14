@@ -797,3 +797,54 @@
             description: Whether the entity resolves a problem by eliminating the discrepancy.
         additionalProperties: true
 
+- name: reductionToMoreGeneralLaw_schema
+  extends: namespacedEntity_schema
+  description: A methodological approach that explains an empirical law by deducing it from one or more more general laws.
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialAttributes
+      description: The essential attributes of the reduction to a more general law under the logical perspective of consideration
+      JSONSchema:
+        type: object
+        required:
+          - reducesToMoreGeneralLaw
+        properties:
+          reducesToMoreGeneralLaw:
+            type: boolean
+            description: Whether the method explains an empirical law by reducing it to a more general law.
+        additionalProperties: true
+
+- name: causalInterpolation_schema
+  extends: namespacedEntity_schema
+  description: A methodological approach that explains a causal connection between phenomena by inserting intermediate causes and effects into a chain, each link of which is subsumed under a more general law.
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialAttributes
+      description: The essential attributes of the causal interpolation under the logical perspective of consideration
+      JSONSchema:
+        type: object
+        required:
+          - interpolatesIntermediateCausalLinks
+        properties:
+          interpolatesIntermediateCausalLinks:
+            type: boolean
+            description: Whether the method inserts intermediate causal links between a cause and its effect.
+        additionalProperties: true
+
+- name: unificationOfLaws_schema
+  extends: namespacedEntity_schema
+  description: A methodological approach that explains several laws by uniting them under one more general law or concept that subsumes them.
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialAttributes
+      description: The essential attributes of the unification of laws under the logical perspective of consideration
+      JSONSchema:
+        type: object
+        required:
+          - unifiesLaws
+        properties:
+          unifiesLaws:
+            type: boolean
+            description: Whether the method unites several laws under one more general law.
+        additionalProperties: true
+
