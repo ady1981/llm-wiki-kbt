@@ -1,0 +1,993 @@
+#!/usr/bin/env python3
+"""Generate interactive hierarchical visualization of meta_ontology wiki."""
+
+import json
+import yaml
+from collections import defaultdict
+from pathlib import Path
+
+WIKI_DIR = Path(__file__).parent.parent.parent
+ENTITIES_DIR = WIKI_DIR / "entities"
+RELATIONS_DIR = WIKI_DIR / "relations"
+SCHEMAS_DIR = WIKI_DIR / "schemas"
+OUTPUT_HTML = Path(__file__).parent / "index.html"
+
+NAMESPACE_COLORS = {
+    "meta": "#4A90D9",
+    "logic": "#50C878",
+    "research": "#FF8C00",
+}
+
+DEFAULT_NAMESPACE_COLOR = "#CCCCCC"
+
+POSSIBLE_COLOR = "#AAAAAA"
+POSSIBLE_DASHES = [2, 4]
+
+RELATION_STYLES = {
+    "subclassOf": {"color": "#4A90D9", "dashes": False, "label": "subclassOf"},
+    "partOf": {"color": "#50C878", "dashes": False, "label": "partOf"},
+    "hasPart": {"color": "#50C878", "dashes": True, "label": "hasPart"},
+    "disjointWith": {"color": "#DC143C", "dashes": True, "label": "disjointWith"},
+    "disjointUnionOf": {"color": "#9370DB", "dashes": False, "label": "disjointUnionOf"},
+    "dependsOn": {"color": "#808080", "dashes": False, "label": "dependsOn"},
+    "sameIdentityAs": {"color": "#000000", "dashes": [2, 5], "label": "sameIdentityAs"},
+    "isPropositionalFormulationOf": {"color": "#008080", "dashes": False, "label": "isPropFormOf"},
+    "generalizesOver": {"color": "#8B4513", "dashes": False, "label": "generalizes"},
+    "hasSolution": {"color": "#FF69B4", "dashes": False, "label": "hasSolution"},
+    "implements": {"color": "#4682B4", "dashes": False, "label": "implements"},
+}
+
+ABBREVIATIONS = {
+    "law": "law",
+    "axiom": "axiom",
+    "cause": "cause",
+    "event": "event",
+    "facet": "facet",
+    "frame": "frame",
+    "aspect": "aspect",
+    "atomic": "atomic",
+    "effect": "effect",
+    "entity": "entity",
+    "system": "system",
+    "concern": "concern",
+    "formula": "formula",
+    "premise": "premise",
+    "problem": "problem",
+    "theorem": "theorem",
+    "abstract": "abstract",
+    "concrete": "concrete",
+    "evidence": "evidence",
+    "research": "research",
+    "solution": "solution",
+    "attribute": "attribute",
+    "principle": "principle",
+    "viewpoint": "viewpoint",
+    "conclusion": "conclusion",
+    "experiment": "experiment",
+    "hypothesis": "hypothesis",
+    "phenomenon": "phenomenon",
+    "proposition": "proposition",
+    "meta entity": "meta entity",
+    "consistency": "consistency",
+    "ID attribute": "ID attribute",
+    "instantiable": "instantiable",
+    "deductive law": "deduct law",
+    "induction law": "induct law",
+    "noninstantiable": "noninstant",
+    "intrinsic value": "int value",
+    "extrinsic value": "ext value",
+    "general statement": "gen stmt",
+    "conceptual system": "concept sys",
+    "concept intension": "concept int",
+    "concept extension": "concept ext",
+    "relational context": "rel context",
+    "frame of reference": "frame ref",
+    "quantified argument": "quant arg",
+    "inference principle": "infer princ",
+    "induction principle": "induct princ",
+    "evaluation criteria": "eval crit",
+    "essential attribute": "ess attrib",
+    "deduction principle": "deduct princ",
+    "aspectual attribute": "aspect attr",
+    "quantified statement": "quant stmt",
+    "conceptual framework": "concept frm",
+    "accidental attribute": "accid attr",
+    "propositional argument": "prop arg",
+    "particular observation": "part observ",
+    "experimental research": "exper res",
+    "observational study": "observ study",
+    "observational research": "observ res",
+    "decompositional method": "decomp meth",
+    "methodological approach": "method appr",
+    "scope of consideration": "scope",
+    "purpose of consideration": "purpose",
+    "perspective of consideration": "perspective",
+    "temporal dimension of consideration": "temp dim",
+}
+
+NODE_SPACING = 200
+LEVEL_SEPARATION = 150
+
+
+def parse_entities():
+    entities = {}
+    for f in ENTITIES_DIR.glob("*.yaml"):
+        with open(f) as fh:
+            data = yaml.safe_load(fh)
+            if data and isinstance(data, dict) and data.get("kind") == "entity":
+                name = data.get("name", f.stem)
+                namespace = (data.get("accidentalAttributes") or {}).get("entityNamespace", "unknown")
+                entities[name] = {
+                    "name": name,
+                    "schema": data.get("schema", "entity_schema"),
+                    "namespace": namespace,
+                    "definition": (data.get("definition") or "").strip(),
+                    "description": (data.get("description") or "").strip(),
+                    "essentialAttributes": data.get("essentialAttributes") or {},
+                    "accidentalAttributes": data.get("accidentalAttributes") or {},
+                    "essentialFeatures": data.get("essentialFeatures") or {},
+                }
+    return entities
+
+
+def parse_relations():
+    relations = []
+    for rel_dir in RELATIONS_DIR.iterdir():
+        if not rel_dir.is_dir():
+            continue
+        rel_type = rel_dir.name
+        for f in rel_dir.glob("*.yaml"):
+            with open(f) as fh:
+                data = yaml.safe_load(fh)
+                if not data or not isinstance(data, dict):
+                    continue
+                domain = data.get("domain", [])
+                range_ = data.get("range", [])
+                if isinstance(domain, str):
+                    domain = [domain]
+                if isinstance(range_, str):
+                    range_ = [range_]
+                relations.append({
+                    "type": rel_type,
+                    "domain": domain,
+                    "range": range_,
+                    "is_correct": data.get("is_correct", True),
+                })
+    return relations
+
+
+def load_schema_items():
+    items = {}
+    for f in SCHEMAS_DIR.glob("*.yaml"):
+        with open(f) as fh:
+            data = yaml.safe_load(fh)
+        for s in data or []:
+            if isinstance(s, dict) and "name" in s:
+                items[s["name"]] = s
+    return items
+
+
+def resolve_schema_attr(schema_name, key, schemas):
+    seen = set()
+    current = schema_name
+    while current and current not in seen:
+        seen.add(current)
+        schema = schemas.get(current)
+        if not schema:
+            return None
+        if schema.get(key) is not None:
+            value = schema[key]
+            return value if isinstance(value, list) else [value]
+        current = schema.get("extends")
+    return None
+
+
+def parse_relation_schemas(entities):
+    schemas = load_schema_items()
+    possible_relations = []
+    for name in schemas:
+        domain = resolve_schema_attr(name, "domain", schemas)
+        range_ = resolve_schema_attr(name, "range", schemas)
+        if not domain or not range_:
+            continue
+        rel_type = name[:-7] if name.endswith("_schema") else name
+        for d in domain:
+            for r in range_:
+                if d == r:
+                    continue
+                if d in entities and r in entities:
+                    possible_relations.append({"type": rel_type, "domain": d, "range": r})
+    return possible_relations
+
+
+def identify_instances(relations):
+    instances = set()
+    for rel in relations:
+        if rel["type"] == "instanceOf":
+            for inst in rel["domain"]:
+                instances.add(inst)
+    return instances
+
+
+def build_identity_groups(entities, relations):
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        root = x
+        while parent[root] != root:
+            root = parent[root]
+        while parent[x] != root:
+            parent[x], x = root, parent[x]
+        return root
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
+
+    for rel in relations:
+        if rel["type"] == "sameIdentityAs":
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    if d in entities and r in entities:
+                        union(d, r)
+
+    return {name: find(name) for name in entities}
+
+
+def compute_levels(entities, relations):
+    group_of = build_identity_groups(entities, relations)
+
+    children = defaultdict(set)
+    groups_with_superclass = set()
+
+    for rel in relations:
+        if rel["type"] in ("subclassOf", "partOf"):
+            pairs = [(child, parent) for child in rel["domain"] for parent in rel["range"]]
+        elif rel["type"] == "disjointUnionOf":
+            parent = rel["domain"][0] if rel["domain"] else None
+            pairs = [(child, parent) for child in rel["range"]] if parent else []
+        else:
+            continue
+        for child, parent in pairs:
+            if child in entities and parent in entities:
+                child_group = group_of[child]
+                parent_group = group_of[parent]
+                groups_with_superclass.add(child_group)
+                if child_group != parent_group:
+                    children[parent_group].add(child_group)
+
+    root = group_of["entity"] if "entity" in entities else None
+    if root is not None:
+        for name in entities:
+            group = group_of[name]
+            if group != root and group not in groups_with_superclass:
+                children[root].add(group)
+
+    group_levels = {}
+    if root is not None:
+        group_levels[root] = 0
+
+    queue = [root] if root is not None else []
+    while queue:
+        next_queue = []
+        for node in queue:
+            level = group_levels[node]
+            for child in children[node]:
+                if child not in group_levels or group_levels[child] < level + 1:
+                    group_levels[child] = level + 1
+                    next_queue.append(child)
+        queue = next_queue
+
+    return {name: group_levels[group_of[name]] for name in entities if group_of[name] in group_levels}
+
+
+def count_transitive_subclasses(entities, relations):
+    children = defaultdict(set)
+    for rel in relations:
+        if rel["type"] == "subclassOf":
+            for child in rel["domain"]:
+                for parent in rel["range"]:
+                    if child in entities and parent in entities:
+                        children[parent].add(child)
+
+    if "entity" in entities:
+        for name in entities:
+            if name != "entity":
+                children["entity"].add(name)
+
+    counts = {}
+    for name in entities:
+        visited = set()
+        queue = list(children[name])
+        while queue:
+            node = queue.pop(0)
+            if node not in visited and node in entities:
+                visited.add(node)
+                queue.extend(children[node])
+        counts[name] = len(visited)
+
+    return counts
+
+
+def count_parts(entities, relations):
+    counts = defaultdict(int)
+    for rel in relations:
+        if rel["type"] == "partOf":
+            for whole in rel["range"]:
+                if whole in entities:
+                    counts[whole] += 1
+        elif rel["type"] == "hasPart":
+            for whole in rel["domain"]:
+                if whole in entities:
+                    counts[whole] += 1
+    return dict(counts)
+
+
+def count_instances(entities, relations):
+    counts = defaultdict(int)
+    for rel in relations:
+        if rel["type"] == "instanceOf":
+            for class_entity in rel["range"]:
+                if class_entity in entities:
+                    counts[class_entity] += 1
+    return dict(counts)
+
+
+def compute_positions(entities, levels, counts):
+    level_groups = defaultdict(list)
+    for name, level in levels.items():
+        if name in entities:
+            level_groups[level].append(name)
+
+    positions = {}
+    for level in sorted(level_groups.keys()):
+        entities_in_level = sorted(level_groups[level], key=lambda e: -counts.get(e, 0))
+        for i, name in enumerate(entities_in_level):
+            x = i * NODE_SPACING
+            y = level * LEVEL_SEPARATION
+            positions[name] = (x, y)
+
+    return positions
+
+
+def compute_entity_relations(entities, relations):
+    rels = {name: {"out": [], "in": []} for name in entities}
+    for rel in relations:
+        rel_type = rel["type"]
+        for d in rel["domain"]:
+            for r in rel["range"]:
+                if d in entities and r in entities:
+                    rels[d]["out"].append(f"{rel_type} -> {r}")
+                    rels[r]["in"].append(f"{d} -> {rel_type}")
+    return rels
+
+
+def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations):
+    entity_relations = compute_entity_relations(entities, relations)
+    nodes = []
+    for name, ent in entities.items():
+        schema = ent["schema"]
+        color = NAMESPACE_COLORS.get(ent["namespace"], DEFAULT_NAMESPACE_COLOR)
+        abbrev = ABBREVIATIONS.get(name, name[:12])
+
+        sc = subclass_counts.get(name, 0)
+        pc = part_counts.get(name, 0)
+        ic = instance_counts.get(name, 0)
+        total = sc + pc + ic
+
+        count_str = f"({total})"
+        max_name_len = 15 - len(count_str)
+        if len(abbrev) > max_name_len:
+            abbrev = abbrev[:max_name_len]
+        label = f"{abbrev}{count_str}"
+
+        x, y = positions[name]
+        tooltip = (
+            f"<b>{name}</b> | {schema}\n"
+            f"---\n"
+            f"{ent['definition']}\n"
+            f"---\n"
+            f"{ent['description']}\n"
+            f"---\n"
+            f"Subclasses: {sc}, Parts: {pc}, Instances: {ic}"
+        ).replace("\n", "<br>")
+
+        nodes.append({
+            "id": name,
+            "label": label,
+            "x": x,
+            "y": y,
+            "fixed": {"x": True, "y": True},
+            "color": {"background": color, "border": color, "highlight": {"background": color, "border": "#000"}},
+            "title": tooltip,
+            "shape": "box",
+            "font": {"color": "#FFFFFF", "size": 14},
+            "margin": 10,
+            "schema": ent["schema"],
+            "namespace": ent["namespace"],
+            "definition": ent["definition"],
+            "description": ent["description"],
+            "essentialAttributes": ent["essentialAttributes"],
+            "accidentalAttributes": ent["accidentalAttributes"],
+            "essentialFeatures": ent["essentialFeatures"],
+            "relationsOut": entity_relations[name]["out"],
+            "relationsIn": entity_relations[name]["in"],
+            "subclassCount": sc,
+            "partCount": pc,
+            "instanceCount": ic,
+        })
+
+    edges = []
+    edge_id = 0
+    for rel in relations:
+        rel_type = rel["type"]
+        style = RELATION_STYLES.get(rel_type, {"color": "#999999", "dashes": False, "label": rel_type})
+        for d in rel["domain"]:
+            for r in rel["range"]:
+                if d in entities and r in entities:
+                    edge = {
+                        "id": edge_id,
+                        "from": r if rel_type in ("subclassOf", "partOf") else d,
+                        "to": d if rel_type in ("subclassOf", "partOf") else r,
+                        "label": style["label"],
+                        "color": {"color": style["color"]},
+                        "dashes": style["dashes"],
+                        "arrows": "to",
+                        "title": f"{style['label']}: {d} → {r}",
+                        "font": {"size": 10, "align": "middle", "color": style["color"]},
+                        "possible": False,
+                    }
+                    edges.append(edge)
+                    edge_id += 1
+
+    actual_keys = {(e["from"], e["to"], e["label"]) for e in edges}
+    for rel in possible_relations:
+        rel_type = rel["type"]
+        d = rel["domain"]
+        r = rel["range"]
+        if d not in entities or r not in entities:
+            continue
+        key = (d, r, rel_type)
+        if key in actual_keys:
+            continue
+        edge = {
+            "id": edge_id,
+            "from": d,
+            "to": r,
+            "label": rel_type,
+            "color": {"color": POSSIBLE_COLOR},
+            "dashes": POSSIBLE_DASHES,
+            "arrows": "to",
+            "title": f"{rel_type} (possible): {d} → {r}",
+            "font": {"size": 10, "align": "middle", "color": POSSIBLE_COLOR},
+            "possible": True,
+            "hidden": True,
+        }
+        edges.append(edge)
+        edge_id += 1
+
+    return {"nodes": nodes, "edges": edges}
+
+
+def generate_html(graph_data):
+    nodes_json = json.dumps(graph_data["nodes"], indent=2)
+    edges_json = json.dumps(graph_data["edges"], indent=2)
+    rel_types = sorted({e["label"] for e in graph_data["edges"] if not e["possible"]})
+    possible_rel_types = sorted({e["label"] for e in graph_data["edges"] if e["possible"]})
+
+    legend_items = ""
+    for namespace, color in NAMESPACE_COLORS.items():
+        legend_items += f'<div><span style="background:{color};padding:2px 8px;margin-right:5px;">&nbsp;</span>{namespace}</div>\n'
+
+    rel_legend = ""
+    for rel_type, style in RELATION_STYLES.items():
+        dashes = "dashed" if style["dashes"] else "solid"
+        rel_legend += f'<div><span style="border-top:2px {dashes} {style["color"]};width:20px;display:inline-block;margin-right:5px;"></span>{rel_type}</div>\n'
+    rel_legend += f'<div><span style="border-top:2px dotted {POSSIBLE_COLOR};width:20px;display:inline-block;margin-right:5px;"></span>possible (schema)</div>\n'
+
+    checkboxes = ""
+    for rt in rel_types:
+        style = RELATION_STYLES.get(rt, {"color": "#999"})
+        checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-rel="{rt}"> <span style="color:{style["color"]}">{rt}</span></label>\n'
+
+    possible_checkboxes = ""
+    for rt in possible_rel_types:
+        possible_checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="{rt}"> <span style="color:{POSSIBLE_COLOR}">{rt}</span></label>\n'
+
+    return f"""<!DOCTYPE html>
+<html>
+<head>
+    <title>Meta-Ontology Graph</title>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        body {{ font-family: Arial, sans-serif; margin: 0; padding: 0; }}
+        #container {{ display: flex; height: 100vh; }}
+        #sidebar {{ width: 300px; overflow-y: auto; border-right: 1px solid #ccc; background: #f9f9f9; }}
+        #graph {{ flex: 1; position: relative; }}
+        h3 {{ margin-top: 15px; margin-bottom: 8px; }}
+        .legend {{ font-size: 12px; margin-bottom: 10px; }}
+        #search {{ width: 100%; padding: 5px; margin-bottom: 10px; box-sizing: border-box; }}
+        .filter-section {{ margin-bottom: 15px; }}
+        div.vis-tooltip {{ white-space: normal !important; max-width: 450px; }}
+        .tabs {{ display: flex; border-bottom: 1px solid #ccc; background: #ececec; }}
+        .tab {{ flex: 1; padding: 10px; text-align: center; cursor: pointer; border: none; background: #ececec; font-size: 14px; }}
+        .tab.active {{ background: #f9f9f9; font-weight: bold; border-bottom: 2px solid #4A90D9; }}
+        .tab-content {{ padding: 15px; }}
+        #tab-entity {{ display: none; }}
+        #entity-detail {{ font-size: 13px; line-height: 1.4; user-select: text; }}
+        #entity-detail h2 {{ margin: 0 0 4px 0; font-size: 18px; }}
+        #entity-detail .meta {{ color: #666; font-size: 12px; margin-bottom: 10px; }}
+        #entity-detail h4 {{ margin: 12px 0 4px 0; font-size: 13px; text-transform: uppercase; color: #555; }}
+        #entity-detail ul {{ margin: 0 0 8px 0; padding-left: 18px; }}
+        #entity-detail .attr-table {{ width: 100%; border-collapse: collapse; margin-bottom: 8px; }}
+        #entity-detail .attr-table td {{ border: 1px solid #ddd; padding: 4px 6px; vertical-align: top; }}
+        #entity-detail .attr-table td.k {{ white-space: nowrap; font-weight: bold; background: #f4f4f4; width: 40%; }}
+        #copy-btn {{ display: block; width: 100%; padding: 8px; margin: 12px 0; background: #4A90D9; color: #fff; border: none; border-radius: 3px; cursor: pointer; font-size: 14px; }}
+        #copy-btn:hover {{ background: #3a78b8; }}
+        #hint {{ position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.65); color: #fff; padding: 4px 10px; border-radius: 3px; font-size: 12px; pointer-events: none; }}
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="sidebar">
+            <div class="tabs">
+                <button class="tab active" id="tab-btn-overview" type="button">Overview</button>
+                <button class="tab" id="tab-btn-entity" type="button">Entity</button>
+            </div>
+            <div class="tab-content" id="tab-overview">
+                <h3>Meta-Ontology Graph</h3>
+                <p>Nodes: {len(graph_data['nodes'])} | Edges: {len(graph_data['edges'])}</p>
+
+                <h3>Search</h3>
+                <input type="text" id="search" placeholder="Search entity...">
+                <div id="focus-label" style="min-height:1.2em;margin:5px 0;font-size:13px;"></div>
+
+                <h3>Entity Namespaces</h3>
+                <div class="legend">{legend_items}</div>
+
+                <h3>Relation Types</h3>
+                <div class="legend">{rel_legend}</div>
+
+                <h3>Filter Relations</h3>
+                <div class="filter-section">{checkboxes}</div>
+
+                <h3>Possible Relations <span style="font-weight:normal;font-size:11px;">(shown on focus)</span></h3>
+                <label><input type="checkbox" id="show-possible" checked> Show possible relations</label>
+                <div class="filter-section possible-filter">{possible_checkboxes}</div>
+            </div>
+            <div class="tab-content" id="tab-entity">
+                <button id="copy-btn" type="button">Copy summary</button>
+                <div id="entity-detail"><p style="color:#888;">Ctrl/Cmd+Click a node in the graph to view its details here.</p></div>
+            </div>
+        </div>
+        <div id="graph">
+            <div id="hint">Ctrl/Cmd+Click a node &rarr; details</div>
+        </div>
+    </div>
+
+    <script>
+        const allNodes = {nodes_json};
+        const allEdges = {edges_json};
+
+        // vis-network renders HTML tooltips only when the title is a DOM
+        // element; plain strings are inserted via innerText. Convert the
+        // generated title strings so <b>/<br> render as markup/newlines.
+        allNodes.forEach(n => {{
+            const el = document.createElement('div');
+            el.innerHTML = n.title;
+            n.title = el;
+        }});
+
+        const nodes = new vis.DataSet(allNodes);
+        const edges = new vis.DataSet(allEdges);
+
+        const container = document.getElementById('graph');
+        const data = {{ nodes: nodes, edges: edges }};
+        const options = {{
+            layout: {{
+                hierarchical: {{ enabled: false }}
+            }},
+            physics: {{
+                enabled: false
+            }},
+            edges: {{
+                smooth: {{ type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.4 }},
+                width: 1
+            }},
+            nodes: {{
+                borderWidth: 2,
+                shadow: true
+            }},
+            interaction: {{
+                hover: true,
+                tooltipDelay: 200,
+                dragView: true,
+                zoomView: true
+            }}
+        }};
+
+        const network = new vis.Network(container, data, options);
+        network.fit();
+
+        const baseColors = {{}};
+        allNodes.forEach(n => {{
+            baseColors[n.id] = {{
+                background: n.color.background,
+                border: n.color.border,
+                font: n.font.color
+            }};
+        }});
+
+        let selectedNode = null;
+
+        function hexToRgba(hex, alpha) {{
+            const h = hex.replace('#', '');
+            const r = parseInt(h.substring(0, 2), 16);
+            const g = parseInt(h.substring(2, 4), 16);
+            const b = parseInt(h.substring(4, 6), 16);
+            return `rgba(${{r}},${{g}},${{b}},${{alpha}})`;
+        }}
+
+        function enabledRelTypes() {{
+            const enabled = new Set();
+            document.querySelectorAll('input[data-rel]:checked').forEach(cb => enabled.add(cb.dataset.rel));
+            return enabled;
+        }}
+
+        function enabledPossibleRelTypes() {{
+            const enabled = new Set();
+            document.querySelectorAll('input[data-possible-rel]:checked').forEach(cb => enabled.add(cb.dataset.possibleRel));
+            return enabled;
+        }}
+
+        function showPossibleChecked() {{
+            return document.getElementById('show-possible').checked;
+        }}
+
+        function refresh() {{
+            const query = document.getElementById('search').value.toLowerCase();
+            const enabled = enabledRelTypes();
+            const possibleEnabled = enabledPossibleRelTypes();
+            const showPossible = showPossibleChecked();
+
+            const nodeUpdates = allNodes.map(n => ({{
+                id: n.id,
+                hidden: query ? !n.label.toLowerCase().includes(query) : false
+            }}));
+            nodes.update(nodeUpdates);
+
+            const related = new Set();
+            if (selectedNode !== null) {{
+                related.add(selectedNode);
+            }}
+
+            let possibleCount = 0;
+            const edgeUpdates = allEdges.map(e => {{
+                let visible;
+                if (e.possible) {{
+                    visible = showPossible && selectedNode !== null && possibleEnabled.has(e.label);
+                }} else {{
+                    visible = enabled.has(e.label);
+                }}
+                if (visible && selectedNode !== null) {{
+                    visible = (e.from === selectedNode || e.to === selectedNode);
+                }}
+                if (visible) {{
+                    related.add(e.from);
+                    related.add(e.to);
+                    if (e.possible) possibleCount += 1;
+                }}
+                return {{ id: e.id, hidden: !visible }};
+            }});
+            edges.update(edgeUpdates);
+
+            applyHighlight(selectedNode, related);
+            updateFocusLabel(possibleCount);
+        }}
+
+        function applyHighlight(selectedNode, related) {{
+            if (selectedNode === null) {{
+                const resets = allNodes.map(n => ({{
+                    id: n.id,
+                    color: {{
+                        background: baseColors[n.id].background,
+                        border: baseColors[n.id].border,
+                        highlight: {{ background: baseColors[n.id].background, border: '#000' }}
+                    }},
+                    font: {{ color: baseColors[n.id].font, size: 14 }},
+                    borderWidth: 2
+                }}));
+                nodes.update(resets);
+                return;
+            }}
+
+            const updates = allNodes.map(n => {{
+                const base = baseColors[n.id];
+                if (related.has(n.id)) {{
+                    return {{
+                        id: n.id,
+                        color: {{
+                            background: base.background,
+                            border: base.border,
+                            highlight: {{ background: base.background, border: '#000' }}
+                        }},
+                        font: {{ color: base.font, size: 14 }},
+                        borderWidth: n.id === selectedNode ? 4 : 2
+                    }};
+                }}
+                return {{
+                    id: n.id,
+                    color: {{
+                        background: hexToRgba(base.background, 0.15),
+                        border: hexToRgba(base.border, 0.15),
+                        highlight: {{ background: hexToRgba(base.background, 0.15), border: '#000' }}
+                    }},
+                    font: {{ color: 'rgba(255,255,255,0.35)', size: 14 }},
+                    borderWidth: 2
+                }};
+            }});
+            nodes.update(updates);
+        }}
+
+        function updateFocusLabel(possibleCount) {{
+            if (selectedNode === null) {{
+                document.getElementById('focus-label').innerHTML = '';
+                return;
+            }}
+            let html = `<b>Focus:</b> ${{selectedNode}} <span style="color:#888;">(click again to clear)</span>`;
+            if (possibleCount > 0) {{
+                html += `<br><span style="color:#AAAAAA;">${{possibleCount}} possible relation${{possibleCount > 1 ? 's' : ''}}</span>`;
+            }}
+            document.getElementById('focus-label').innerHTML = html;
+        }}
+
+        document.getElementById('search').addEventListener('input', refresh);
+        document.querySelectorAll('input[data-rel]').forEach(cb => cb.addEventListener('change', refresh));
+        document.querySelectorAll('input[data-possible-rel]').forEach(cb => cb.addEventListener('change', refresh));
+        document.getElementById('show-possible').addEventListener('change', refresh);
+
+        function switchTab(tab) {{
+            const overviewTab = document.getElementById('tab-overview');
+            const entityTab = document.getElementById('tab-entity');
+            const overviewBtn = document.getElementById('tab-btn-overview');
+            const entityBtn = document.getElementById('tab-btn-entity');
+            if (tab === 'entity') {{
+                overviewTab.style.display = 'none';
+                entityTab.style.display = 'block';
+                overviewBtn.classList.remove('active');
+                entityBtn.classList.add('active');
+            }} else {{
+                overviewTab.style.display = 'block';
+                entityTab.style.display = 'none';
+                overviewBtn.classList.add('active');
+                entityBtn.classList.remove('active');
+            }}
+        }}
+
+        document.getElementById('tab-btn-overview').addEventListener('click', function() {{ switchTab('overview'); }});
+        document.getElementById('tab-btn-entity').addEventListener('click', function() {{ switchTab('entity'); }});
+
+        let currentDetailText = '';
+
+        function escapeHtml(s) {{
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }}
+
+        // Render Markdown-style links ([label](https://...)) as clickable
+        // anchors while escaping all other HTML in the surrounding text.
+        const MARKDOWN_LINK_RE = /\\[([^\\]]+)\\]\\((https?:\\/\\/[^\\s)]+)\\)/g;
+
+        function linkify(text) {{
+            const escaped = escapeHtml(text);
+            return escaped.replace(MARKDOWN_LINK_RE, function(match, label, url) {{
+                return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+            }});
+        }}
+
+        function fmt(v) {{
+            if (v !== null && typeof v === 'object') {{ return JSON.stringify(v); }}
+            return String(v);
+        }}
+
+        function formatAttrs(obj) {{
+            if (!obj || Object.keys(obj).length === 0) {{ return '<p style="color:#888;">&mdash;</p>'; }}
+            let html = '<table class="attr-table">';
+            for (const k in obj) {{
+                const val = fmt(obj[k]);
+                html += '<tr><td class="k">' + escapeHtml(k) + '</td><td>' + linkify(val) + '</td></tr>';
+            }}
+            html += '</table>';
+            return html;
+        }}
+
+        function relationList(items) {{
+            if (!items || items.length === 0) {{ return '<p style="color:#888;">&mdash;</p>'; }}
+            let html = '<ul>';
+            items.forEach(function(i) {{ html += '<li>' + escapeHtml(i) + '</li>'; }});
+            html += '</ul>';
+            return html;
+        }}
+
+        function buildDetailText(n) {{
+            const lines = [];
+            lines.push(n.id);
+            lines.push('Schema: ' + n.schema);
+            lines.push('Namespace: ' + n.namespace);
+            lines.push('Subclasses: ' + n.subclassCount + ', Parts: ' + n.partCount + ', Instances: ' + n.instanceCount);
+            lines.push('');
+            lines.push('Definition:');
+            lines.push(n.definition || '(none)');
+            lines.push('');
+            lines.push('Description:');
+            lines.push(n.description || '(none)');
+            const ess = n.essentialAttributes || {{}};
+            if (Object.keys(ess).length) {{
+                lines.push('');
+                lines.push('Essential attributes:');
+                for (const k in ess) {{ lines.push('  ' + k + ': ' + fmt(ess[k])); }}
+            }}
+            const acc = n.accidentalAttributes || {{}};
+            if (Object.keys(acc).length) {{
+                lines.push('');
+                lines.push('Accidental attributes:');
+                for (const k in acc) {{ lines.push('  ' + k + ': ' + fmt(acc[k])); }}
+            }}
+            const feat = n.essentialFeatures || {{}};
+            if (Object.keys(feat).length) {{
+                lines.push('');
+                lines.push('Essential features:');
+                lines.push('  ' + JSON.stringify(feat));
+            }}
+            const out = n.relationsOut || [];
+            if (out.length) {{
+                lines.push('');
+                lines.push('Outgoing relations:');
+                out.forEach(function(r) {{ lines.push('  ' + r); }});
+            }}
+            const inn = n.relationsIn || [];
+            if (inn.length) {{
+                lines.push('');
+                lines.push('Incoming relations:');
+                inn.forEach(function(r) {{ lines.push('  ' + r); }});
+            }}
+            return lines.join('\\n');
+        }}
+
+        function renderEntityDetail(id) {{
+            const n = allNodes.find(function(x) {{ return x.id === id; }});
+            if (!n) {{ return; }}
+            currentDetailText = buildDetailText(n);
+            let html = '<h2>' + escapeHtml(n.id) + '</h2>';
+            html += '<div class="meta">Schema: ' + escapeHtml(n.schema) + ' &middot; Namespace: ' + escapeHtml(n.namespace) + '</div>';
+            html += '<div class="meta">Subclasses: ' + n.subclassCount + ' &middot; Parts: ' + n.partCount + ' &middot; Instances: ' + n.instanceCount + '</div>';
+            html += '<h4>Definition</h4><p>' + (linkify(n.definition) || '&mdash;') + '</p>';
+            html += '<h4>Description</h4><p style="white-space:pre-wrap;">' + (linkify(n.description) || '&mdash;') + '</p>';
+            if (Object.keys(n.essentialAttributes || {{}}).length) {{ html += '<h4>Essential Attributes</h4>' + formatAttrs(n.essentialAttributes); }}
+            if (Object.keys(n.accidentalAttributes || {{}}).length) {{ html += '<h4>Accidental Attributes</h4>' + formatAttrs(n.accidentalAttributes); }}
+            if (Object.keys(n.essentialFeatures || {{}}).length) {{ html += '<h4>Essential Features</h4>' + formatAttrs(n.essentialFeatures); }}
+            html += '<h4>Outgoing Relations</h4>' + relationList(n.relationsOut);
+            html += '<h4>Incoming Relations</h4>' + relationList(n.relationsIn);
+            document.getElementById('entity-detail').innerHTML = html;
+        }}
+
+        function showEntity(id) {{
+            renderEntityDetail(id);
+            switchTab('entity');
+        }}
+
+        function fallbackCopy(text, onDone) {{
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try {{ ok = document.execCommand('copy'); }} catch (e) {{}}
+            document.body.removeChild(ta);
+            onDone(ok);
+        }}
+
+        function copySummary() {{
+            if (!currentDetailText) {{ return; }}
+            const onDone = function(ok) {{
+                const btn = document.getElementById('copy-btn');
+                const original = btn.textContent;
+                btn.textContent = ok ? 'Copied!' : 'Copy failed';
+                setTimeout(function() {{ btn.textContent = original; }}, 2000);
+            }};
+            if (navigator.clipboard && window.isSecureContext) {{
+                navigator.clipboard.writeText(currentDetailText).then(function() {{ onDone(true); }}, function() {{ fallbackCopy(currentDetailText, onDone); }});
+            }} else {{
+                fallbackCopy(currentDetailText, onDone);
+            }}
+        }}
+
+        document.getElementById('copy-btn').addEventListener('click', copySummary);
+
+        network.on('click', function(params) {{
+            if (params.nodes.length > 0) {{
+                const id = params.nodes[0];
+                const srcEvent = params.event ? params.event.srcEvent : null;
+                if (srcEvent && (srcEvent.ctrlKey || srcEvent.metaKey)) {{
+                    if (srcEvent.preventDefault) {{ srcEvent.preventDefault(); }}
+                    showEntity(id);
+                    return;
+                }}
+                selectedNode = (selectedNode === id) ? null : id;
+                refresh();
+                renderEntityDetail(id);
+            }}
+        }});
+    </script>
+</body>
+</html>"""
+
+
+def main():
+    print("Parsing entities...")
+    entities = parse_entities()
+    print(f"  Found {len(entities)} entities")
+
+    print("Parsing relations...")
+    relations = parse_relations()
+    print(f"  Found {len(relations)} relations")
+
+    print("Filtering out instances...")
+    instances = identify_instances(relations)
+    print(f"  Excluding {len(instances)} instances: {', '.join(sorted(instances))}")
+    entities = {k: v for k, v in entities.items() if k not in instances}
+    print(f"  Remaining classes: {len(entities)}")
+
+    print("Computing hierarchical levels...")
+    levels = compute_levels(entities, relations)
+    level_dist = defaultdict(int)
+    for l in levels.values():
+        level_dist[l] += 1
+    print(f"  Level distribution: {dict(sorted(level_dist.items()))}")
+
+    print("Counting relations...")
+    subclass_counts = count_transitive_subclasses(entities, relations)
+    part_counts = count_parts(entities, relations)
+    instance_counts = count_instances(entities, relations)
+
+    total_counts = {}
+    for name in entities:
+        total_counts[name] = subclass_counts.get(name, 0) + part_counts.get(name, 0) + instance_counts.get(name, 0)
+
+    print("  Top 10 by total count:")
+    for name, count in sorted(total_counts.items(), key=lambda x: -x[1])[:10]:
+        sc = subclass_counts.get(name, 0)
+        pc = part_counts.get(name, 0)
+        ic = instance_counts.get(name, 0)
+        print(f"    {count:3d}  {name} (sub:{sc} part:{pc} inst:{ic})")
+
+    print("Computing positions...")
+    positions = compute_positions(entities, levels, total_counts)
+
+    print("Parsing relation schemas...")
+    possible_relations = parse_relation_schemas(entities)
+    print(f"  Found {len(possible_relations)} possible relations from schemas")
+
+    print("Building graph data...")
+    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations)
+
+    print("Generating HTML...")
+    html = generate_html(graph_data)
+
+    OUTPUT_HTML.parent.mkdir(parents=True, exist_ok=True)
+    with open(OUTPUT_HTML, "w") as f:
+        f.write(html)
+
+    print(f"Done! Open: {OUTPUT_HTML}")
+
+
+if __name__ == "__main__":
+    main()

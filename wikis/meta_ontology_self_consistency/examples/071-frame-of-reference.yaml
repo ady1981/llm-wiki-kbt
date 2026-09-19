@@ -1,0 +1,26 @@
+- name: physics frame of reference
+  kind: entity
+  schema: entity_schema
+  definition: The background knowledge, assumptions, and cognitive framework that shape the interpretation of physical information
+  description: |
+    - A frame of reference instance under the logical perspective of consideration
+    - A part of the perspective of consideration that provides the structure through which information is interpreted
+    - Classified as an instance of frame of reference
+
+- name: physics frame of reference instanceOf frame of reference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - physics frame of reference
+  range:
+    - frame of reference
+
+- name: frame of reference partOf perspective of consideration
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - frame of reference
+  range:
+    - perspective of consideration
+  wholeClass:
+    - perspective of consideration

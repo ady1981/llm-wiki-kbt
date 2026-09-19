@@ -1,0 +1,26 @@
+- name: scientific method
+  kind: entity
+  schema: entity_schema
+  definition: The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective of consideration
+  description: |
+    - A methodological approach instance under the logical perspective of consideration
+    - A part of the perspective of consideration
+    - Classified as an instance of methodological approach
+
+- name: scientific method instanceOf methodological approach
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - scientific method
+  range:
+    - methodological approach
+
+- name: methodological approach partOf perspective of consideration
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - methodological approach
+  range:
+    - perspective of consideration
+  wholeClass:
+    - perspective of consideration

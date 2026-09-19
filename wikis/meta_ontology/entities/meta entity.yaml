@@ -1,6 +1,10 @@
 name: meta entity
 kind: entity
-schema: entity_schema
+schema: meta_entity_schema
 definition: An entity that cannot have direct instances, disjoint from the instantiable class
 description: |
-  - Same identity as `noninstantiable` (sameIdentityAs); mutually disjoint with `instantiable`
+  - The metaclass-level counterpart that categorizes class-level entities and cannot itself be directly instantiated
+essentialAttributes:
+  admitsDirectInstances: false
+accidentalAttributes:
+  entityNamespace: meta

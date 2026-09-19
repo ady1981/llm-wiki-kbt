@@ -1,0 +1,26 @@
+- name: sunrise event
+  kind: entity
+  schema: entity_schema
+  definition: The event of the sun rising over the horizon at a particular place and time — something that happens in time with temporal boundaries
+  description: |
+    - An event instance under the logical perspective of consideration
+    - A particular instance of a phenomenon taking place in time, distinct from enduring objects
+    - Classified as an instance of event
+
+- name: sunrise event instanceOf event
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - sunrise event
+  range:
+    - event
+
+- name: event subclassOf phenomenon
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - event
+  range:
+    - phenomenon
+  superclass:
+    - phenomenon

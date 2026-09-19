@@ -1,10 +1,14 @@
 name: effect
-schema: entity_schema
+schema: effect_schema
 kind: entity
 definition: |
   A phenomenon so linked to a cause that its event is inevitably produced by the cause's event, and its elimination by the cause's elimination.
 description: |
   - Counterfactually depends on `cause`
   - Converse of the cause-effect relation; effects may serve as causes of further effects
-accidentalAttributes:
+  - Causality links a cause to an effect such that the effect is at least partly dependent on the cause; effects may in turn serve as causes ([Wikipedia: "Causality"](https://en.wikipedia.org/wiki/Causality))
+essentialAttributes:
+  isNecessitatedByCause: true
   wikidataItemID: Q926230
+accidentalAttributes:
+  entityNamespace: research

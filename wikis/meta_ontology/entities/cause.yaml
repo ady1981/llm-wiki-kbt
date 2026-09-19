@@ -1,10 +1,14 @@
 name: cause
-schema: entity_schema
+schema: cause_schema
 kind: entity
 definition: |
   A phenomenon so linked to another phenomenon (the effect) that its event inevitably leads to the effect's event, and its elimination inevitably eliminates the effect.
 description: |
   - Counterfactually grounds `effect`: removing the cause removes the effect
   - The cause-effect relation is asymmetric and irreflexive; effects may serve as causes of further effects
-accidentalAttributes:
+  - Causality is the influence by which one event or state contributes to the production of another, where the effect is at least partly dependent on the cause ([Wikipedia: "Causality"](https://en.wikipedia.org/wiki/Causality))
+essentialAttributes:
+  necessitatesEffect: true
   wikidataItemID: Q2574811
+accidentalAttributes:
+  entityNamespace: research

@@ -1,10 +1,15 @@
 name: premise
-schema: entity_schema
+schema: namespacedEntity_schema
 kind: entity
 definition: |-
-  A statement or proposition positioned as an input from which an inference proceeds.
+  A proposition positioned as an input from which an inference proceeds.
 description: |
   - The input structural role of `proposition`; complements `conclusion`
-  - Orthogonal to evidence: evidence becomes a premise only when formulated as a statement inside an inference
-accidentalAttributes:
+  - A `proposition` considered qua its structural role in an inference, not a separate kind of content
+  - Orthogonal to the logical-form classification `quantified statement`; an entity may carry both
+  - Orthogonal to evidence: evidence becomes a premise only when formulated as a proposition inside an inference
+  - A premise is a proposition offered to support a conclusion; an argument is made up of a set of premises together with a conclusion ([Wikipedia: "Premise"](https://en.wikipedia.org/wiki/Premise))
+essentialAttributes:
   wikidataItemID: Q321703
+accidentalAttributes:
+  entityNamespace: logic

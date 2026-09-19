@@ -1,8 +1,13 @@
 name: propositional argument
-schema: entity_schema
+schema: propositional_argument_schema
 kind: entity
 definition: |-
   An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.
 description: |
-  - A `system`; validity depends solely on logical form
+  - Validity depends solely on logical form
   - Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)
+  - Propositional logic deals with propositions and the relations between them, forming compound propositions with connectives such as conjunction, disjunction and implication ([Wikipedia: "Propositional logic"](https://en.wikipedia.org/wiki/Propositional_calculus))
+essentialAttributes:
+  usesPropositionalLogic: true
+accidentalAttributes:
+  entityNamespace: logic

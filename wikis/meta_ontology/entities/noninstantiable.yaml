@@ -1,7 +1,10 @@
 name: noninstantiable
-schema: entity_schema
+schema: noninstantiable_schema
 kind: entity
 description: |
   - Serves as a metaclass or structural framework; supports instantiable entities
-  - Same identity as `meta entity`
 definition: An entity that cannot have instances through the instanceOf relation
+essentialAttributes:
+  admitsDirectInstances: false
+accidentalAttributes:
+  entityNamespace: meta

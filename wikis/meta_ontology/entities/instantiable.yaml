@@ -1,6 +1,10 @@
 name: instantiable
-schema: entity_schema
+schema: instantiable_schema
 kind: entity
 description: |
-  - Disjoint from `meta entity`; partitioned into `instantiable concrete` and `instantiable abstract`
+  - Marks the ability of an entity to admit instances, i.e. to serve as a type for individual members
 definition: An entity capable of having instances through the instanceOf relation
+essentialAttributes:
+  admitsDirectInstances: true
+accidentalAttributes:
+  entityNamespace: meta
