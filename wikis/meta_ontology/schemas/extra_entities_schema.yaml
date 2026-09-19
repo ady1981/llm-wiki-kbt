@@ -10,6 +10,17 @@
         The entity namespace (group) this entity belongs to, stored as an accidental attribute under `accidentalAttributes` (e.g. `accidentalAttributes.entityNamespace: meta`). Free string.
       JSONSchema:
         type: string
+    - ruleType: hasAttribute
+      ruleParameters: essentialAttributes
+      description: |
+        Optional essential attributes shared by namespaced entities. Currently declares `wikidataItemID` (the Wikidata QID of the entity) as an optional essential attribute; concrete values live under `essentialAttributes`.
+      JSONSchema:
+        type: object
+        properties:
+          wikidataItemID:
+            type: string
+            description: The Wikidata item ID (QID) identifying the corresponding Wikidata entity.
+        additionalProperties: true
 
 - name: aspectedEntity_schema
   extends: namespacedEntity_schema
