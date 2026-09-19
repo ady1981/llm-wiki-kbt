@@ -859,3 +859,36 @@
             description: Whether the method unites several laws under one more general law.
         additionalProperties: true
 
+- name: theory_schema
+  extends: namespacedEntity_schema
+  description: |
+    - An entity schema for theory — a systematic ideational structure of broad scope that encompasses a family of laws and provides a comprehensive explanation of a broad class of phenomena, supported by a body of evidence
+    - A theory is a structured system of abstract statements (laws, hypotheses, concepts), not a single statement
+    - Guards:
+      - Guard 1 (classification): a theory MUST be a systematic structure of abstract statements, not a single statement
+      - Guard 2 (testability): a theory MUST make falsifiable or testable predictions
+      - Guard 3 (explanatory scope): a theory MUST explain a broad class of phenomena and the laws it subsumes
+      - Guard 4 (evidence): a theory MUST be supported by a body of evidence from many independent strands rather than a single foundation
+      - Guard 5 (exclusion): a theory MUST NOT be a law or a hypothesis — the classes are disjoint
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters: essentialAttributes
+      description: The essential attributes of the theory under the logical perspective of consideration
+      JSONSchema:
+        type: object
+        required:
+          - isTestable
+          - explainsPhenomena
+          - isEvidentiallySupported
+        properties:
+          isTestable:
+            type: boolean
+            description: Whether the theory makes falsifiable or testable predictions.
+          explainsPhenomena:
+            type: boolean
+            description: Whether the theory provides a comprehensive explanation of a broad class of phenomena.
+          isEvidentiallySupported:
+            type: boolean
+            description: Whether the theory is supported by a body of evidence from independent strands.
+        additionalProperties: true
+

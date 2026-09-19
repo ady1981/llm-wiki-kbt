@@ -450,3 +450,24 @@
   isSymmetric: false
   isTransitive: false
   aggregationType: union
+
+- name: explains_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity provides a systematic explanation of the range entity
+    - Meaning of "to explain": to explain something (the range, the explanandum) is to make it intelligible by giving an account of why it is so — to answer a "why" question about it by exhibiting the reasons, causes, or general laws that account for it
+    - Under the logical perspective of consideration, explanation is modeled on the deductive-nomological (covering-law) model (Hempel & Oppenheim 1948): the range item is entailed by an explanans containing at least one general law together with antecedent conditions — an item is explained when it can be deduced from or subsumed under a general law, and a law is explained when it is reduced to a more general law
+    - Domain is the explanans (the explanatory account: a theory, or a hypothesis); range is the explanandum (the item to be explained: a phenomenon, or a law)
+    - Explanation is the converse face of prediction: the covering-law model treats explanation and prediction as structurally identical, but the `explains` relation is asserted to account for an item already given rather than to forecast it
+    - A theory explains a broad class of phenomena and the laws it subsumes; a hypothesis explains the phenomenon it is proposed to account for
+    - Domain and range are broad (entity) since explanation is not restricted to one pair of classes
+    - Non-symmetric and non-transitive: explanation is a one-way relationship and explanatory chains do not compose transitively
+    - Non-functional and non-inverse-functional: one theory explains many phenomena, and one phenomenon may be explained by several theories or hypotheses
+  domain:
+    - entity
+  range:
+    - entity
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
