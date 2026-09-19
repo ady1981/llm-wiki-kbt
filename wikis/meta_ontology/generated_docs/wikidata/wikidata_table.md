@@ -36,18 +36,17 @@
 | conclusion | A statement or proposition derived from premises in accordance with an inference principle. | Q20665666 | conclusion | the proposition arrived at by logical reasoning |
 | inference principle | An abstract principle that governs the justified passage from premises to a conclusion within a logical framework. | — | — | — |
 | deduction principle | The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion (the conclusion follows by logical entailment). | — | — | — |
-| induction principle | The inference principle by which a general statement (conclusion) is inferred from particular observations (premises). | — | — | — |
+| induction principle | The inference principle by which a general statement (conclusion) is inferred from observations (premises). | — | — | — |
 | deductive law | A general statement that has been established through deductive reasoning from premises. | — | — | — |
-| induction law | A general statement that has been established through inductive reasoning from particular observations. | — | — | — |
+| induction law | A general statement that has been established through inductive reasoning from observations. | — | — | — |
 | law | A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain. | — | — | — |
-| general statement | A universal or general proposition that is the conclusion of an inference, whether established inductively from particular observations or deductively from premises. | — | — | — |
+| general statement | A universal or general proposition that is the conclusion of an inference, whether established inductively from observations or deductively from premises. | — | — | — |
 | quantified statement | A declarative statement whose truth value depends on predicates, variables, and quantifiers (universal ∀ or existential ∃) over a domain of discourse. | — | — | — |
 | quantified argument | An abstract reasoning structure where premises and/or conclusion contain quantified statements and inference proceeds via rules of quantifier logic. | — | — | — |
 | axiom | A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning. | Q17736 | axiom | statement of a theory that is taken to be true |
 | formula | A formal symbolic expression that represents a mathematical, logical, or scientific relationship. | — | — | — |
 | hypothesis | A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law. | Q41719 | hypothesis | proposed explanation for an observation, phenomenon, or scientific problem |
-| particular observation | A premise reporting an individual observed instance or case that serves as evidence for inductive generalization. | — | — | — |
-| evidence | Information (observations, data, facts) that supports or bears on the truth of a proposition within an inference. | — | — | — |
+| observation | Information obtained by noticing or perceiving a phenomenon and gathering data from direct engagement with the subject of study, which serves as evidence for inductive generalization. | — | — | — |
 | research | A systematic, organized process of inquiry aimed at discovering, interpreting, or revising knowledge, conducted through structured methods and governed by epistemic standards. | Q42240 | research | systematic study undertaken to increase knowledge |
 | experimental research | A research methodological approach where the researcher actively manipulates one or more variables to observe the effect on other variables, establishing causal relationships through controlled intervention. | — | — | — |
 | observational study | An event in which a researcher observes and records properties of a phenomenon as it naturally occurs, without any deliberate manipulation or intervention. | Q818574 | observational study | study that draws inferences from a sample to a population, in cases where the independent variable is not under the control of the researcher because of ethical concerns or logistical constraints |

@@ -35,29 +35,29 @@
       ruleParameters: accidentalFeatures
       description: The accidentalFeatures values unequivocally follow from specified perspective of consideration. The JSONSchema should be specified.
 
-- name: evidence_schema
+- name: observation_schema
   extends: aspectedEntity_schema
   description: |
-    - An entity schema for evidence — information (observations, data, facts) that supports or bears on the truth of a proposition within an inference
-    - Evidence plays an epistemic/justificatory role, contrasted with the structural premise role
-    - Every instance MUST carry at least one essential feature (guard 6 prerequisite: the law draws on these essential features); per aspectedEntity_schema this is an instance-level requirement — the class-level files (`evidence`, `particular observation`) are exempt and carry empty feature objects filled by instance entities
-    - Evidence entities are central to induction since inductive conclusions are supported rather than entailed
+    - An entity schema for observation — information obtained by noticing or perceiving a phenomenon that supports or bears on the truth of a proposition within an inference
+    - An observation plays an epistemic/justificatory role, contrasted with the structural premise role
+    - Every instance MUST carry at least one essential feature (guard 6 prerequisite: the law draws on these essential features); per aspectedEntity_schema this is an instance-level requirement — the class-level file (`observation`) is exempt and carries an empty feature object filled by instance entities
+    - Observations are central to induction since inductive conclusions are supported rather than entailed
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters: essentialFeatures
-      description: The essential features of the evidence under the logical perspective of consideration
+      description: The essential features of the observation under the logical perspective of consideration
       JSONSchema:
         type: object
         additionalProperties: true
     - ruleType: hasAttribute
       ruleParameters: accidentalFeatures
-      description: The accidental features of the evidence under the logical perspective of consideration
+      description: The accidental features of the observation under the logical perspective of consideration
       JSONSchema:
         type: object
         additionalProperties: true
     - ruleType: hasAttribute
       ruleParameters: essentialAttributes
-      description: The essential attributes of the evidence under the logical perspective of consideration
+      description: The essential attributes of the observation under the logical perspective of consideration
       JSONSchema:
         type: object
         required:
@@ -71,17 +71,17 @@
 - name: induction_law_schema
   extends: aspectedEntity_schema
   description: |
-    - An entity schema for induction law — a general statement established through inductive reasoning from particular observations
+    - An entity schema for induction law — a general statement established through inductive reasoning from observations
     - An induction law is a product of applying the induction principle (not the principle itself)
     - It is justified by evidential support rather than logical entailment (hence fallible and revisable)
-    - It stands or falls with the body of particular observations (evidence) behind it
+    - It stands or falls with the body of observations behind it
     - Guards:
       - Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning
-      - Guard 2 (evidence): an induction law MUST be supported by at least one evidence / particular observation
-      - Guard 3 (principle): an induction law MUST reference the induction principle applied to those evidences
+      - Guard 2 (observation): an induction law MUST be supported by at least one observation
+      - Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations
       - Guard 4 (exclusion): an induction law MUST NOT be an inference principle — not every instance of inference principle can become an induction law; the two classes are disjoint
-      - Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying evidences — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes.
-      - Guard 6 (evidence-schema constraint): every evidence entity linked via the hasEvidence relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)
+      - Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes.
+      - Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters: essentialFeatures

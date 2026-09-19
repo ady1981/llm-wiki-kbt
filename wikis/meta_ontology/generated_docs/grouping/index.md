@@ -104,8 +104,7 @@ Inquiry problem-solving.
 - observational research
 - experiment
 - observational study
-- evidence
-- particular observation
+- observation
 - phenomenon
 - event
 - cause

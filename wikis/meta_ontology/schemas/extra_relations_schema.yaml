@@ -108,19 +108,18 @@
   extends: hasCompositionalPart_schema
   description: The backward-directional relation to structuralPartOf
 
-- name: hasEvidence_schema
+- name: hasObservation_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity is supported by / has as evidence the range entity
-    - It enforces the evidence guard (guard 2): every induction law instance must have at least one hasEvidence link
-    - It enforces the evidence-schema constraint (guard 6): every linked evidence must conform to evidence_schema — and transitively to aspectedEntity_schema
-    - The domain is deliberately narrowed to induction law: deductive laws are justified by logical entailment rather than evidential support (see deductive law) and MUST NOT take hasEvidence links
-    - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its evidence, not necessarily to a named individual evidence; this class-name-as-range convention is chosen for hasEvidence to keep the schema robust to evidence-instance naming
+    - This relation describes a relationship where the domain entity is supported by / has as observation the range entity
+    - It enforces the observation guard (guard 2): every induction law instance must have at least one hasObservation link
+    - It enforces the observation-schema constraint (guard 6): every linked observation must conform to observation_schema — and transitively to aspectedEntity_schema
+    - The domain is deliberately narrowed to induction law: deductive laws are justified by logical entailment rather than evidential support (see deductive law) and MUST NOT take hasObservation links
+    - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its observation, not necessarily to a named individual observation; this class-name-as-range convention is chosen for hasObservation to keep the schema robust to observation-instance naming
   domain:
     - induction law
   range:
-    - evidence
-    - particular observation
+    - observation
   aggregationType: union
 
 - name: appliesInferencePrinciple_schema
@@ -136,29 +135,28 @@
 - name: isPropositionalFormulationOf_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity
-    - It makes explicit the claim of premise.yaml:10 — "evidence becomes a premise only when formulated as a proposition inside an inference": a particular observation (dual-classified as premise AND evidence) and its reformulation as a pure propositional premise are linked by this relation
-    - Non-symmetric and non-transitive: the proposition formulates the evidence, not vice versa, and formulation chains do not compose transitively
-    - Domain is given as CLASS NAMES — subclasses (e.g., particular observation, which is subclassOf premise) and premise instances satisfy the domain; an instance links to the class that types its premise, not necessarily to a named individual premise
-    - Range is given as CLASS NAMES — subclasses (e.g., particular observation, which is subclassOf evidence) and evidence instances satisfy the range; an instance links to the class that types its evidence, not necessarily to a named individual evidence
-    - NOTE: this class-name-as-range convention reuses the deliberate pattern chosen for hasEvidence_schema and appliesInferencePrinciple_schema; any subclass-of-domain / subclass-of-range is a valid value
+    - This relation describes a relationship where the domain entity is the propositional formulation of the range entity, under the logical perspective of consideration
+    - It makes explicit the claim of premise.yaml:10 — "evidence becomes a premise only when formulated as a proposition inside an inference": a premise (a proposition positioned as the input of an inference) is the propositional formulation of an observation
+    - Non-symmetric and non-transitive: the proposition formulates the observation, not vice versa, and formulation chains do not compose transitively
+    - Domain is given as CLASS NAMES — subclasses of premise and premise instances satisfy the domain; an instance links to the class that types its premise, not necessarily to a named individual premise
+    - Range is given as CLASS NAMES — subclasses of observation and observation instances satisfy the range; an instance links to the class that types its observation, not necessarily to a named individual observation
+    - NOTE: this class-name-as-range convention reuses the deliberate pattern chosen for hasObservation_schema and appliesInferencePrinciple_schema; any subclass-of-domain / subclass-of-range is a valid value
   isSymmetric: false
   isTransitive: false
   domain:
     - premise
   range:
-    - evidence
-    - particular observation
+    - observation
   aggregationType: union
 
 - name: establishedAsLaw_schema
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity is established as the lawlike range entity
-    - It makes explicit the law-vs-general-statement transition noted in general statement.yaml and induction law.yaml: a general statement, once established through inductive reasoning as a lawlike regularity, becomes a law (specifically an induction law when induced from particular observations)
+    - It makes explicit the law-vs-general-statement transition noted in general statement.yaml and induction law.yaml: a general statement, once established through inductive reasoning as a lawlike regularity, becomes a law (specifically an induction law when induced from observations)
     - Direction: domain (general statement) is the pre-law form; range (law) is the lawlike establishment of that general statement
     - Non-symmetric and non-transitive: the lawlike establishment is a one-way transition, and establishment chains do not compose transitively
-    - Range is given as CLASS NAMES — subclasses satisfy the range; an entity links to the entity that types its established law, reusing the class-name-as-range convention chosen for hasEvidence_schema and appliesInferencePrinciple_schema
+    - Range is given as CLASS NAMES — subclasses satisfy the range; an entity links to the entity that types its established law, reusing the class-name-as-range convention chosen for hasObservation_schema and appliesInferencePrinciple_schema
   isSymmetric: false
   isTransitive: false
   domain:
@@ -213,17 +211,16 @@
   isSymmetric: false
   isTransitive: false
 
-- name: hypothesisHasEvidence_schema
+- name: hypothesisHasObservation_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity is supported by / has as evidence the range entity
-    - A hypothesis is a candidate awaiting evidential support; unlike induction law, a hypothesis does not REQUIRE evidence to exist — this relation is optional
+    - This relation describes a relationship where the domain entity is supported by / has as observation the range entity
+    - A hypothesis is a candidate awaiting evidential support; unlike induction law, a hypothesis does not REQUIRE an observation to exist — this relation is optional
     - Range uses class-name-as-range convention: subclasses satisfy the range
   domain:
     - hypothesis
   range:
-    - evidence
-    - particular observation
+    - observation
   isSymmetric: false
   isTransitive: false
   isFunctional: false
@@ -247,18 +244,17 @@
   isFunctional: false
   isInverseFunctional: false
 
-- name: hypothesisHasFalsifyingEvidence_schema
+- name: hypothesisHasFalsifyingObservation_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity is falsified by / has as falsifying evidence the range entity
-    - It models the false-support direction, complementary to hypothesisHasEvidence_schema (truth support): the linked evidence counts against the truth of the hypothesis — if the hypothesis is false, this evidence is its false support
-    - Like hypothesisHasEvidence, this relation is optional: a hypothesis may exist without falsifying evidence
-    - Guard: a single evidence item MUST NOT link to the same hypothesis via both hypothesisHasEvidence and hypothesisHasFalsifyingEvidence
+    - This relation describes a relationship where the domain entity is falsified by / has as falsifying observation the range entity
+    - It models the false-support direction, complementary to hypothesisHasObservation_schema (truth support): the linked observation counts against the truth of the hypothesis — if the hypothesis is false, this observation is its false support
+    - Like hypothesisHasObservation, this relation is optional: a hypothesis may exist without falsifying observation
+    - Guard: a single observation item MUST NOT link to the same hypothesis via both hypothesisHasObservation and hypothesisHasFalsifyingObservation
   domain:
     - hypothesis
   range:
-    - evidence
-    - particular observation
+    - observation
   isSymmetric: false
   isTransitive: false
   isFunctional: false
@@ -289,7 +285,7 @@
     - This relation describes the structural parts of an argument — the premises that serve as inputs to inference (propositional or quantifier logic)
     - Extends structuralPartOf_schema because premises are essential constituents: an argument cannot function as an argument without them
     - Domain: propositional argument | quantified argument
-    - Range: premise (and subclasses like particular observation)
+    - Range: premise (and subclasses like observation)
     - Non-functional: an argument can have multiple premises
     - Non-inverse-functional: a premise can belong to multiple arguments
   domain:
