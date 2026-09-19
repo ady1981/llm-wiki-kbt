@@ -10,7 +10,7 @@ WIKI_DIR = Path(__file__).parent.parent.parent
 ENTITIES_DIR = WIKI_DIR / "entities"
 RELATIONS_DIR = WIKI_DIR / "relations"
 SCHEMAS_DIR = WIKI_DIR / "schemas"
-OUTPUT_HTML = Path(__file__).parent / "meta_ontology_graph.html"
+OUTPUT_HTML = Path(__file__).parent / "index.html"
 
 NAMESPACE_COLORS = {
     "meta": "#4A90D9",
