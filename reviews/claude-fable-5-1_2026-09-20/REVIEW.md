@@ -20,25 +20,35 @@
 
 ## Сводка
 
-| № | Важность | Находка |
-|---|---|---|
-| M1 | major | Корень таксономии противоречив: 65 классов из 70 и все 613 экземпляров невыполнимы |
-| M2 | major | Правила «strict to follow» ничем не исполняются, а сам язык схем записан в трёх несовместимых формах |
-| M3 | major | `hasPremise`, `hasConclusion`, `hasQuantifiedStatement` наследуют отношение противоположного направления |
-| m1 | minor | `axiom.yaml`: `wikidataItemID: Q21198` — это «computer science», правильный QID `Q17736` |
-| m2 | minor | После рефакторинга 12.09 не обновлены примеры, перевод и шаблон вики |
-| m3 | minor | Конвейер `self_consistency`: битые ссылки, связи «соображение → проблема» живут в Markdown, а не в графе |
-| m4 | minor | Экземпляры в `self_consistency` не используют схемы своих классов |
-| m5 | minor | Русская вики нарушает собственную схему; правило слияния одноимённых сущностей не описано |
-| m6 | minor | `generate_graph.py`: кодировка, зависание на цикле, HTML-инъекция в подсказке и ещё четыре дефекта |
-| m7 | minor | `disjointUnionOf` с несколькими значениями `range` не выражается ни одним `aggregationType` |
-| n1–n6 | nit | Мелочи, перечислены в конце |
+| № | Важность | Находка | Статус |
+|---|---|---|---|
+| M1 | major | Корень таксономии противоречив: 65 классов из 70 и все 613 экземпляров невыполнимы | решено (`e66b492`) |
+| M2 | major | Правила «strict to follow» ничем не исполняются, а сам язык схем записан в трёх несовместимых формах | частично (`24be984`) |
+| M3 | major | `hasPremise`, `hasConclusion`, `hasQuantifiedStatement` наследуют отношение противоположного направления | решено (`fa4df9d`) |
+| m1 | minor | `axiom.yaml`: `wikidataItemID: Q21198` — это «computer science», правильный QID `Q17736` | — |
+| m2 | minor | После рефакторинга 12.09 не обновлены примеры, перевод и шаблон вики | — |
+| m3 | minor | Конвейер `self_consistency`: битые ссылки, связи «соображение → проблема» живут в Markdown, а не в графе | — |
+| m4 | minor | Экземпляры в `self_consistency` не используют схемы своих классов | — |
+| m5 | minor | Русская вики нарушает собственную схему; правило слияния одноимённых сущностей не описано | — |
+| m6 | minor | `generate_graph.py`: кодировка, зависание на цикле, HTML-инъекция в подсказке и ещё четыре дефекта | — |
+| m7 | minor | `disjointUnionOf` с несколькими значениями `range` не выражается ни одним `aggregationType` | — |
+| n1–n6 | nit | Мелочи, перечислены в конце | — |
+
+> Статус проставлен 20.09.2026 после разбора коммитов `e66b492`, `24be984` и `fa4df9d`; находки без изменений помечены `—`.
 
 ---
 
 ## M1. Корень таксономии противоречив
 
-Файлы, из которых складывается противоречие (все в `wikis/meta_ontology/relations/`):
+> **Статус: решено** (коммит `e66b492` «replace meta entity/instantiable classes with admitsDirectInstances attribute»).
+> Классы `meta entity`, `instantiable`, `noninstantiable` и все отношения с их участием удалены; `admitsDirectInstances`
+> перенесён в `accidentalAttributes` (`entity`, `abstract`, `concrete`), а `instanceOf_schema` теперь проверяет это
+> свойство у `range` (см. `primary_schema.yaml:178`). Повторный прогон `etc/probes/probe_sat.py`: **0 невыполнимых
+> классов из 67 и 0 невыполнимых экземпляров из 613**. Правка соответствует варианту 1 из «Что, по-видимому, имелось в виду».
+> Остаточный хвост — примеры `self_consistency` `074-instantiable.yaml`, `076-meta-entity.yaml`,
+> `078-noninstantiable.yaml`, всё ещё ссылающиеся на удалённые сущности; это относится к m2 (примеры не обновлены).
+
+Файлы, из которых складывалось противоречие (все в `wikis/meta_ontology/relations/`):
 
 ```
 disjointWith/meta entity disjointWith instantiable.yaml
@@ -150,6 +160,18 @@ meta entity disjointWith instantiable». Утверждение выглядит
 
 ## M2. Строгие правила никто не исполняет, а язык схем записан тремя способами
 
+> **Статус: частично** (коммит `24be984` «fix JSONSchema usage»).
+> Исправлено: запись JSON-схемы сведена к одному ключу `JSONSchema` внутри `ruleParameters` (`JSON_Schema` больше не
+> встречается — `grep` даёт 0), опечатка `decription` устранена, `hasAttribute` разделён на `hasAttribute` (разрешено)
+> и `mustHaveAttribute` (обязательно) — см. `primary_schema.yaml:8-9`.
+> Не исправлено: валидатора и CI в репозитории по-прежнему нет (прогоны `etc/probes/*` по собственному README
+> «*это инструменты ревью, а не шлюз для CI*»; `README.md:67` прямо говорит, что автоматический валидатор
+> не является частью репозитория); `item_schema` всё ещё объявляет атрибут `itemSchemaRules`
+> (`primary_schema.yaml:14`), которого нет ни в одном файле; `ruleParameters` по-прежнему пишется строкой,
+> словарём с `attribute` и словарём с `attribute.oneOf`; `constructedNameTemplate` разрешён, но не используется;
+> `isTransitive`/`isSymmetric`/`domainGuard`/`aggregationType` по-прежнему объявлены в `extraItemSchemaRules`.
+> Первый пункт заголовка («никем не исполняются») остаётся в силе.
+
 `AGENTS.md`: «all schemas are strict to follow». Схемы содержат десятки требований `MUST` и «guard».
 В репозитории нет ни валидатора, ни CI — соблюдение держится на внимании автора и модели.
 Зонд на пятьсот строк находит нарушения за секунды (полные списки — в [etc/probes/](../../etc/probes/)).
@@ -200,6 +222,14 @@ meta entity disjointWith instantiable». Утверждение выглядит
    формальная семантика YAML-языка, доказательство корректности проверяющего или перепроверка модели, найденной решателем.
 
 ## M3. Три схемы наследуют отношение противоположного направления
+
+> **Статус: решено** (коммит `fa4df9d` «fix inverse part-whole schema direction and hasStructuralPart naming»).
+> `hasPremise_schema`, `hasConclusion_schema` и `hasQuantifiedStatement_schema` теперь наследуются от
+> `hasStructuralPart_schema` (обратное направление), а не от `structuralPartOf_schema`
+> (`extra_relations_schema.yaml:302,320,338`). Заодно `hasStructuralPart` переименован в `hasStructuralPart_schema`
+> (закрывает n1), а описания `wholeClass`/`is_correct` в `hasCompositionalPart_schema` развёрнуты: целое теперь
+> в `domain` (`extra_relations_schema.yaml:88,95`). Примеры `036` и `059` переведены на `hasPremise_schema`/
+> `hasConclusion_schema`/`hasQuantifiedStatement_schema`.
 
 `extra_relations_schema.yaml`:
 
