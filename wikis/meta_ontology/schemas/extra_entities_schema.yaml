@@ -1042,3 +1042,91 @@
               description: Whether truth is preserved from the premises (or provability) to the conclusion (or validity).
           additionalProperties: true
 
+- name: invariant_attribute_schema
+  extends: attribute_schema
+  description: |
+    - An entity schema for an invariant attribute — an attribute of an entity that keeps the same value against a certain modification
+    - An invariant is a property of an object that remains unchanged after operations or transformations of a certain type are applied to it ([Wikipedia: "Invariant (mathematics)"](https://en.wikipedia.org/wiki/Invariant_%28mathematics%29))
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the invariant attribute under the logical perspective of consideration
+          type: object
+          required:
+            - isPreservedUnderModification
+          properties:
+            isPreservedUnderModification:
+              type: boolean
+              description: Whether the attribute keeps the same value against the specified modification.
+          additionalProperties: true
+
+- name: symmetry_attribute_schema
+  extends: attribute_schema
+  description: |
+    - An entity schema for a symmetry attribute — an attribute expressing that an entity is mapped onto itself by a certain transformation
+    - A symmetry is a feature of a system that is preserved under some transformation ([Wikipedia: "Symmetry (physics)"](https://en.wikipedia.org/wiki/Symmetry_%28physics%29)); in geometry an object has symmetry if a transformation maps it onto itself ([Wikipedia: "Symmetry (geometry)"](https://en.wikipedia.org/wiki/Symmetry_%28geometry%29))
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the symmetry attribute under the logical perspective of consideration
+          type: object
+          required:
+            - isSelfMappingUnderTransformation
+          properties:
+            isSelfMappingUnderTransformation:
+              type: boolean
+              description: Whether a transformation maps the entity onto itself.
+          additionalProperties: true
+
+- name: transformation_schema
+  extends: namespacedEntity_schema
+  description: |
+    - An entity schema for transformation — a rule-governed mapping that carries an entity (or a system's state) from one form or state to another, and may map an entity onto itself
+    - A transformation is the abstract mapping (rule) itself; its concrete occurrence is an `event`
+    - Reciprocal roles: an `invariant attribute` is what a transformation preserves; a `symmetry attribute` is the case where a transformation maps an entity onto itself
+    - In mathematics a transformation (transform, self-map) is a function f, usually with geometric underpinning, that maps a set X to itself, f: X → X ([Wikipedia: "Transformation (function)"](https://en.wikipedia.org/wiki/Transformation_(function)))
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the transformation under the logical perspective of consideration
+          type: object
+          required:
+            - isRuleGoverned
+            - isMapping
+          properties:
+            isRuleGoverned:
+              type: boolean
+              description: Whether a rule determines the mapping from input to output.
+            isMapping:
+              type: boolean
+              description: Whether the transformation associates each input with an output.
+          additionalProperties: true
+
+- name: state_schema
+  extends: namespacedEntity_schema
+  description: |
+    - An entity schema for state — the condition of a system at a given time, determined by the stable values of its variables
+    - A state is a condition that holds over an interval; distinct from an `event`, which is something that happens
+    - A `transformation` relates an initial state to a final state; no bearer relation is modeled — the bearer is contextual
+    - A state is an abstract term that denotes the presence of stable values of a set of variables of an object ([Wikidata: "state"](https://www.wikidata.org/wiki/Q3505845))
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the state under the logical perspective of consideration
+          type: object
+          required:
+            - hasStableVariableValues
+          properties:
+            hasStableVariableValues:
+              type: boolean
+              description: Whether the condition is given by stable values of a set of variables.
+          additionalProperties: true
+

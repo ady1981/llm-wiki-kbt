@@ -14,6 +14,8 @@ The foundational classification primitives used to classify and schema every oth
 - essential attribute
 - accidental attribute
 - aspectual attribute
+- invariant attribute
+- symmetry attribute
 - ID attribute
 
 Concept semantics:
@@ -80,6 +82,11 @@ Systems:
 - system
 - conceptual system
 - theory
+
+Transformation and state:
+
+- transformation
+- state
 
 Reasoning:
 

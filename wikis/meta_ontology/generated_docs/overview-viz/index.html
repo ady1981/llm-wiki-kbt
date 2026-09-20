@@ -40,7 +40,7 @@
             </div>
             <div class="tab-content" id="tab-overview">
                 <h3>Meta-Ontology Graph</h3>
-                <p>Nodes: 74 | Edges: 223</p>
+                <p>Nodes: 78 | Edges: 234</p>
 
                 <h3>Search</h3>
                 <input type="text" id="search" placeholder="Search entity...">
@@ -92,6 +92,8 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="establishedAsLaw"> <span style="color:#AAAAAA">establishedAsLaw</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="generalizesOver"> <span style="color:#AAAAAA">generalizesOver</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasConclusion"> <span style="color:#AAAAAA">hasConclusion</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasFinalState"> <span style="color:#AAAAAA">hasFinalState</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasInitialState"> <span style="color:#AAAAAA">hasInitialState</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasObservation"> <span style="color:#AAAAAA">hasObservation</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasPremise"> <span style="color:#AAAAAA">hasPremise</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasQuantifiedStatement"> <span style="color:#AAAAAA">hasQuantifiedStatement</span></label>
@@ -101,10 +103,13 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisSupportsLaw"> <span style="color:#AAAAAA">hypothesisSupportsLaw</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="implements"> <span style="color:#AAAAAA">implements</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="isFormulaOf"> <span style="color:#AAAAAA">isFormulaOf</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="isPreservedUnder"> <span style="color:#AAAAAA">isPreservedUnder</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="isPropositionalFormulationOf"> <span style="color:#AAAAAA">isPropositionalFormulationOf</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="isSelfMappingUnder"> <span style="color:#AAAAAA">isSelfMappingUnder</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="notEscalates"> <span style="color:#AAAAAA">notEscalates</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="observes"> <span style="color:#AAAAAA">observes</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="proves"> <span style="color:#AAAAAA">proves</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="transforms"> <span style="color:#AAAAAA">transforms</span></label>
 </div>
             </div>
             <div class="tab-content" id="tab-entity">
@@ -165,7 +170,7 @@
   },
   {
     "id": "abstract",
-    "label": "abstract(65)",
+    "label": "abstract(69)",
     "x": 0,
     "y": 150,
     "fixed": {
@@ -180,7 +185,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>abstract</b> | abstract_schema<br>---<br>A non-physical entity that exists independently of space and time<br>---<br>- Examples: mathematical objects, concepts, propositions<br>- In philosophy, abstract entities contrast with concrete ones; there is no universally accepted definition, but abstracta are standardly exemplified by numbers, sets and ideas while concreta are exemplified by plants, dogs and planets ([Wikipedia: &quot;Abstract and concrete&quot;](https://en.wikipedia.org/wiki/Abstract_and_concrete))<br>---<br>Subclasses: 65, Parts: 0, Instances: 0",
+    "title": "<b>abstract</b> | abstract_schema<br>---<br>A non-physical entity that exists independently of space and time<br>---<br>- Examples: mathematical objects, concepts, propositions<br>- In philosophy, abstract entities contrast with concrete ones; there is no universally accepted definition, but abstracta are standardly exemplified by numbers, sets and ideas while concreta are exemplified by plants, dogs and planets ([Wikipedia: &quot;Abstract and concrete&quot;](https://en.wikipedia.org/wiki/Abstract_and_concrete))<br>---<br>Subclasses: 69, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -241,6 +246,7 @@
       "inference principle -> subclassOf",
       "interpolation of intermediate causal links -> subclassOf",
       "intrinsic value -> subclassOf",
+      "invariant attribute -> subclassOf",
       "law -> subclassOf",
       "methodological approach -> subclassOf",
       "methodology of approximate generalization -> subclassOf",
@@ -264,15 +270,18 @@
       "scope of consideration -> subclassOf",
       "solution -> subclassOf",
       "soundness -> subclassOf",
+      "state -> subclassOf",
+      "symmetry attribute -> subclassOf",
       "system -> subclassOf",
       "temporal dimension of consideration -> subclassOf",
       "theorem -> subclassOf",
       "theory -> subclassOf",
       "thesis -> subclassOf",
+      "transformation -> subclassOf",
       "unification of laws -> subclassOf",
       "viewpoint -> subclassOf"
     ],
-    "subclassCount": 65,
+    "subclassCount": 69,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -508,7 +517,7 @@
   },
   {
     "id": "attribute",
-    "label": "attribute(5)",
+    "label": "attribute(7)",
     "x": 400,
     "y": 300,
     "fixed": {
@@ -523,7 +532,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>attribute</b> | attribute_schema<br>---<br>A neutral characteristic or feature that an entity may possess.<br>---<br>- Neutral root: the essential-vs-accidental partition and aspect relativization are introduced only by subclasses<br>- `aspectual attribute` relativizes attribute-hood to a specific aspect of a perspective of consideration<br>- A property is a characteristic of an object; unlike an individual object it may be instantiated, and often in more than one object ([Wikipedia: &quot;Property (philosophy)&quot;](https://en.wikipedia.org/wiki/Property_%28philosophy%29))<br>---<br>Subclasses: 5, Parts: 0, Instances: 0",
+    "title": "<b>attribute</b> | attribute_schema<br>---<br>A neutral characteristic or feature that an entity may possess.<br>---<br>- Neutral root: the essential-vs-accidental partition and aspect relativization are introduced only by subclasses<br>- `aspectual attribute` relativizes attribute-hood to a specific aspect of a perspective of consideration<br>- A property is a characteristic of an object; unlike an individual object it may be instantiated, and often in more than one object ([Wikipedia: &quot;Property (philosophy)&quot;](https://en.wikipedia.org/wiki/Property_%28philosophy%29))<br>---<br>Subclasses: 7, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -551,9 +560,11 @@
       "accidental attribute -> subclassOf",
       "aspectual attribute -> subclassOf",
       "essential attribute -> subclassOf",
-      "soundness -> subclassOf"
+      "invariant attribute -> subclassOf",
+      "soundness -> subclassOf",
+      "symmetry attribute -> subclassOf"
     ],
-    "subclassCount": 5,
+    "subclassCount": 7,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -1315,7 +1326,7 @@
   },
   {
     "id": "entity",
-    "label": "entity(73)",
+    "label": "entity(77)",
     "x": 0,
     "y": 0,
     "fixed": {
@@ -1330,7 +1341,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>entity</b> | namespacedEntity_schema<br>---<br>The foundational root class that encompasses all Ideal or Real Beings<br>---<br>- Root of the subclass hierarchy: every entity is a subclass of entity by default<br>- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: &quot;Entity&quot;](https://en.wikipedia.org/wiki/Entity))<br>---<br>Subclasses: 73, Parts: 0, Instances: 0",
+    "title": "<b>entity</b> | namespacedEntity_schema<br>---<br>The foundational root class that encompasses all Ideal or Real Beings<br>---<br>- Root of the subclass hierarchy: every entity is a subclass of entity by default<br>- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: &quot;Entity&quot;](https://en.wikipedia.org/wiki/Entity))<br>---<br>Subclasses: 77, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1354,7 +1365,7 @@
       "disjointUnionOf -> abstract"
     ],
     "relationsIn": [],
-    "subclassCount": 73,
+    "subclassCount": 77,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -2155,6 +2166,52 @@
     "relationsOut": [
       "disjointWith -> extrinsic value",
       "subclassOf -> abstract"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "invariant attribute",
+    "label": "invariant at(0)",
+    "x": 2400,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>invariant attribute</b> | invariant_attribute_schema<br>---<br>An attribute that keeps the same value against a certain modification<br>---<br>- An invariant is a property of an object that remains unchanged after operations or transformations of a certain type are applied to it ([Wikipedia: &quot;Invariant (mathematics)&quot;](https://en.wikipedia.org/wiki/Invariant_%28mathematics%29))<br>- Example: the area of a triangle is an invariant with respect to isometries of the Euclidean plane<br>- The particular class of objects and the type of modification are indicated by the context in which the term is used<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "invariant_attribute_schema",
+    "namespace": "meta",
+    "definition": "An attribute that keeps the same value against a certain modification",
+    "description": "- An invariant is a property of an object that remains unchanged after operations or transformations of a certain type are applied to it ([Wikipedia: \"Invariant (mathematics)\"](https://en.wikipedia.org/wiki/Invariant_%28mathematics%29))\n- Example: the area of a triangle is an invariant with respect to isometries of the Euclidean plane\n- The particular class of objects and the type of modification are indicated by the context in which the term is used",
+    "essentialAttributes": {
+      "isAbstract": true,
+      "isPreservedUnderModification": true,
+      "wikidataItemID": "Q188211"
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> attribute"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -2985,7 +3042,7 @@
   {
     "id": "quantified statement",
     "label": "quant stmt(0)",
-    "x": 2400,
+    "x": 2600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3299,7 +3356,7 @@
   {
     "id": "soundness",
     "label": "soundness(0)",
-    "x": 2600,
+    "x": 2800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3331,6 +3388,96 @@
     },
     "accidentalAttributes": {
       "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract",
+      "subclassOf -> attribute"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "state",
+    "label": "state(0)",
+    "x": 3000,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "title": "<b>state</b> | state_schema<br>---<br>The condition of a system at a given time, determined by the stable values of its variables.<br>---<br>- A condition that holds over an interval, distinct from an `event`, which is something that happens<br>- A `transformation` relates an initial state to a final state; no bearer relation is modeled \u2014 the bearer is contextual<br>- A `problem` is characterized by a discrepancy between a current state and a desired state<br>- A state is an abstract term that denotes the presence of stable values of a set of variables of an object ([Wikidata: &quot;state&quot;](https://www.wikidata.org/wiki/Q3505845))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "state_schema",
+    "namespace": "logic",
+    "definition": "The condition of a system at a given time, determined by the stable values of its variables.",
+    "description": "- A condition that holds over an interval, distinct from an `event`, which is something that happens\n- A `transformation` relates an initial state to a final state; no bearer relation is modeled \u2014 the bearer is contextual\n- A `problem` is characterized by a discrepancy between a current state and a desired state\n- A state is an abstract term that denotes the presence of stable values of a set of variables of an object ([Wikidata: \"state\"](https://www.wikidata.org/wiki/Q3505845))",
+    "essentialAttributes": {
+      "hasStableVariableValues": true,
+      "wikidataItemID": "Q3505845"
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "symmetry attribute",
+    "label": "symmetry att(0)",
+    "x": 3000,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "title": "<b>symmetry attribute</b> | symmetry_attribute_schema<br>---<br>An attribute expressing that an entity is mapped onto itself by a certain transformation<br>---<br>- A symmetry is a feature of a system that is preserved under some transformation ([Wikipedia: &quot;Symmetry (physics)&quot;](https://en.wikipedia.org/wiki/Symmetry_%28physics%29))<br>- An object has symmetry if a transformation (translation, rotation, reflection, ...) maps it onto itself ([Wikipedia: &quot;Symmetry (geometry)&quot;](https://en.wikipedia.org/wiki/Symmetry_%28geometry%29))<br>- Example: a circle has rotational symmetry \u2014 any rotation about its centre maps it onto itself<br>- Reciprocal to invariance: symmetry names the transformation, an invariant names what the transformation preserves<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "symmetry_attribute_schema",
+    "namespace": "meta",
+    "definition": "An attribute expressing that an entity is mapped onto itself by a certain transformation",
+    "description": "- A symmetry is a feature of a system that is preserved under some transformation ([Wikipedia: \"Symmetry (physics)\"](https://en.wikipedia.org/wiki/Symmetry_%28physics%29))\n- An object has symmetry if a transformation (translation, rotation, reflection, ...) maps it onto itself ([Wikipedia: \"Symmetry (geometry)\"](https://en.wikipedia.org/wiki/Symmetry_%28geometry%29))\n- Example: a circle has rotational symmetry \u2014 any rotation about its centre maps it onto itself\n- Reciprocal to invariance: symmetry names the transformation, an invariant names what the transformation preserves",
+    "essentialAttributes": {
+      "isAbstract": true,
+      "isSelfMappingUnderTransformation": true,
+      "wikidataItemID": "Q1455736"
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "meta"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3543,7 +3690,7 @@
   {
     "id": "thesis",
     "label": "thesis(0)",
-    "x": 2800,
+    "x": 3200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3583,6 +3730,51 @@
       "proof -> dependsOn",
       "proof -> proves"
     ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "transformation",
+    "label": "transformati(0)",
+    "x": 3200,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "title": "<b>transformation</b> | transformation_schema<br>---<br>A rule-governed mapping that carries an entity (or a system&#x27;s state) from one form or state to another, and may map an entity onto itself.<br>---<br>- The abstract mapping (rule) itself, distinct from its concrete occurrence, which is an `event`<br>- Reciprocal roles: an `invariant attribute` is what a transformation preserves; a `symmetry attribute` is the case where a transformation maps an entity onto itself<br>- Examples: rotations, reflections, translations and linear maps; chemical or biological transformations are their concrete occurrences<br>- In mathematics a transformation (transform, self-map) is a function f, usually with geometric underpinning, that maps a set X to itself, f: X \u2192 X ([Wikipedia: &quot;Transformation (function)&quot;](https://en.wikipedia.org/wiki/Transformation_(function)))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "transformation_schema",
+    "namespace": "logic",
+    "definition": "A rule-governed mapping that carries an entity (or a system's state) from one form or state to another, and may map an entity onto itself.",
+    "description": "- The abstract mapping (rule) itself, distinct from its concrete occurrence, which is an `event`\n- Reciprocal roles: an `invariant attribute` is what a transformation preserves; a `symmetry attribute` is the case where a transformation maps an entity onto itself\n- Examples: rotations, reflections, translations and linear maps; chemical or biological transformations are their concrete occurrences\n- In mathematics a transformation (transform, self-map) is a function f, usually with geometric underpinning, that maps a set X to itself, f: X \u2192 X ([Wikipedia: \"Transformation (function)\"](https://en.wikipedia.org/wiki/Transformation_(function)))",
+    "essentialAttributes": {
+      "isRuleGoverned": true,
+      "isMapping": true,
+      "wikidataItemID": "Q12202238"
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -6317,6 +6509,42 @@
   {
     "id": 146,
     "from": "abstract",
+    "to": "invariant attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: invariant attribute \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false
+  },
+  {
+    "id": 147,
+    "from": "attribute",
+    "to": "invariant attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: invariant attribute \u2192 attribute",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false
+  },
+  {
+    "id": 148,
+    "from": "abstract",
     "to": "law",
     "label": "subclassOf",
     "color": {
@@ -6333,7 +6561,7 @@
     "possible": false
   },
   {
-    "id": 147,
+    "id": 149,
     "from": "conclusion",
     "to": "law",
     "label": "subclassOf",
@@ -6351,7 +6579,7 @@
     "possible": false
   },
   {
-    "id": 148,
+    "id": 150,
     "from": "general statement",
     "to": "law",
     "label": "subclassOf",
@@ -6369,7 +6597,7 @@
     "possible": false
   },
   {
-    "id": 149,
+    "id": 151,
     "from": "abstract",
     "to": "methodological approach",
     "label": "subclassOf",
@@ -6387,7 +6615,7 @@
     "possible": false
   },
   {
-    "id": 150,
+    "id": 152,
     "from": "abstract",
     "to": "methodology of approximate generalization",
     "label": "subclassOf",
@@ -6405,7 +6633,7 @@
     "possible": false
   },
   {
-    "id": 151,
+    "id": 153,
     "from": "methodological approach",
     "to": "methodology of approximate generalization",
     "label": "subclassOf",
@@ -6423,7 +6651,7 @@
     "possible": false
   },
   {
-    "id": 152,
+    "id": 154,
     "from": "abstract",
     "to": "methodology of reasoning by analogy",
     "label": "subclassOf",
@@ -6441,7 +6669,7 @@
     "possible": false
   },
   {
-    "id": 153,
+    "id": 155,
     "from": "methodological approach",
     "to": "methodology of reasoning by analogy",
     "label": "subclassOf",
@@ -6459,7 +6687,7 @@
     "possible": false
   },
   {
-    "id": 154,
+    "id": 156,
     "from": "abstract",
     "to": "observation",
     "label": "subclassOf",
@@ -6477,7 +6705,7 @@
     "possible": false
   },
   {
-    "id": 155,
+    "id": 157,
     "from": "abstract",
     "to": "observational research",
     "label": "subclassOf",
@@ -6495,7 +6723,7 @@
     "possible": false
   },
   {
-    "id": 156,
+    "id": 158,
     "from": "research",
     "to": "observational research",
     "label": "subclassOf",
@@ -6513,7 +6741,7 @@
     "possible": false
   },
   {
-    "id": 157,
+    "id": 159,
     "from": "concrete",
     "to": "observational study",
     "label": "subclassOf",
@@ -6531,7 +6759,7 @@
     "possible": false
   },
   {
-    "id": 158,
+    "id": 160,
     "from": "event",
     "to": "observational study",
     "label": "subclassOf",
@@ -6549,7 +6777,7 @@
     "possible": false
   },
   {
-    "id": 159,
+    "id": 161,
     "from": "abstract",
     "to": "perspective of consideration",
     "label": "subclassOf",
@@ -6567,7 +6795,7 @@
     "possible": false
   },
   {
-    "id": 160,
+    "id": 162,
     "from": "conceptual framework",
     "to": "perspective of consideration",
     "label": "subclassOf",
@@ -6585,7 +6813,7 @@
     "possible": false
   },
   {
-    "id": 161,
+    "id": 163,
     "from": "concrete",
     "to": "phenomenon",
     "label": "subclassOf",
@@ -6603,7 +6831,7 @@
     "possible": false
   },
   {
-    "id": 162,
+    "id": 164,
     "from": "abstract",
     "to": "premise",
     "label": "subclassOf",
@@ -6621,7 +6849,7 @@
     "possible": false
   },
   {
-    "id": 163,
+    "id": 165,
     "from": "proposition",
     "to": "premise",
     "label": "subclassOf",
@@ -6639,7 +6867,7 @@
     "possible": false
   },
   {
-    "id": 164,
+    "id": 166,
     "from": "abstract",
     "to": "principle",
     "label": "subclassOf",
@@ -6657,7 +6885,7 @@
     "possible": false
   },
   {
-    "id": 165,
+    "id": 167,
     "from": "abstract",
     "to": "problem",
     "label": "subclassOf",
@@ -6675,7 +6903,7 @@
     "possible": false
   },
   {
-    "id": 166,
+    "id": 168,
     "from": "abstract",
     "to": "proof",
     "label": "subclassOf",
@@ -6693,7 +6921,7 @@
     "possible": false
   },
   {
-    "id": 167,
+    "id": 169,
     "from": "argument",
     "to": "proof",
     "label": "subclassOf",
@@ -6711,7 +6939,7 @@
     "possible": false
   },
   {
-    "id": 168,
+    "id": 170,
     "from": "abstract",
     "to": "proposition",
     "label": "subclassOf",
@@ -6729,7 +6957,7 @@
     "possible": false
   },
   {
-    "id": 169,
+    "id": 171,
     "from": "abstract",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -6747,7 +6975,7 @@
     "possible": false
   },
   {
-    "id": 170,
+    "id": 172,
     "from": "argument",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -6765,7 +6993,7 @@
     "possible": false
   },
   {
-    "id": 171,
+    "id": 173,
     "from": "system",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -6783,7 +7011,7 @@
     "possible": false
   },
   {
-    "id": 172,
+    "id": 174,
     "from": "abstract",
     "to": "purpose of consideration",
     "label": "subclassOf",
@@ -6801,7 +7029,7 @@
     "possible": false
   },
   {
-    "id": 173,
+    "id": 175,
     "from": "abstract",
     "to": "quantified argument",
     "label": "subclassOf",
@@ -6819,7 +7047,7 @@
     "possible": false
   },
   {
-    "id": 174,
+    "id": 176,
     "from": "argument",
     "to": "quantified argument",
     "label": "subclassOf",
@@ -6837,7 +7065,7 @@
     "possible": false
   },
   {
-    "id": 175,
+    "id": 177,
     "from": "system",
     "to": "quantified argument",
     "label": "subclassOf",
@@ -6855,7 +7083,7 @@
     "possible": false
   },
   {
-    "id": 176,
+    "id": 178,
     "from": "abstract",
     "to": "quantified statement",
     "label": "subclassOf",
@@ -6873,7 +7101,7 @@
     "possible": false
   },
   {
-    "id": 177,
+    "id": 179,
     "from": "proposition",
     "to": "quantified statement",
     "label": "subclassOf",
@@ -6891,7 +7119,7 @@
     "possible": false
   },
   {
-    "id": 178,
+    "id": 180,
     "from": "abstract",
     "to": "reduction to a more general law",
     "label": "subclassOf",
@@ -6909,7 +7137,7 @@
     "possible": false
   },
   {
-    "id": 179,
+    "id": 181,
     "from": "deductive explanation of law",
     "to": "reduction to a more general law",
     "label": "subclassOf",
@@ -6927,7 +7155,7 @@
     "possible": false
   },
   {
-    "id": 180,
+    "id": 182,
     "from": "abstract",
     "to": "relational context",
     "label": "subclassOf",
@@ -6945,7 +7173,7 @@
     "possible": false
   },
   {
-    "id": 181,
+    "id": 183,
     "from": "abstract",
     "to": "research",
     "label": "subclassOf",
@@ -6963,7 +7191,7 @@
     "possible": false
   },
   {
-    "id": 182,
+    "id": 184,
     "from": "system",
     "to": "research",
     "label": "subclassOf",
@@ -6981,7 +7209,7 @@
     "possible": false
   },
   {
-    "id": 183,
+    "id": 185,
     "from": "abstract",
     "to": "rule of inference",
     "label": "subclassOf",
@@ -6999,7 +7227,7 @@
     "possible": false
   },
   {
-    "id": 184,
+    "id": 186,
     "from": "inference principle",
     "to": "rule of inference",
     "label": "subclassOf",
@@ -7017,7 +7245,7 @@
     "possible": false
   },
   {
-    "id": 185,
+    "id": 187,
     "from": "abstract",
     "to": "scope of consideration",
     "label": "subclassOf",
@@ -7035,7 +7263,7 @@
     "possible": false
   },
   {
-    "id": 186,
+    "id": 188,
     "from": "abstract",
     "to": "solution",
     "label": "subclassOf",
@@ -7053,7 +7281,7 @@
     "possible": false
   },
   {
-    "id": 187,
+    "id": 189,
     "from": "abstract",
     "to": "soundness",
     "label": "subclassOf",
@@ -7071,7 +7299,7 @@
     "possible": false
   },
   {
-    "id": 188,
+    "id": 190,
     "from": "attribute",
     "to": "soundness",
     "label": "subclassOf",
@@ -7089,7 +7317,61 @@
     "possible": false
   },
   {
-    "id": 189,
+    "id": 191,
+    "from": "abstract",
+    "to": "state",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: state \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false
+  },
+  {
+    "id": 192,
+    "from": "abstract",
+    "to": "symmetry attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: symmetry attribute \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false
+  },
+  {
+    "id": 193,
+    "from": "attribute",
+    "to": "symmetry attribute",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: symmetry attribute \u2192 attribute",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false
+  },
+  {
+    "id": 194,
     "from": "abstract",
     "to": "system",
     "label": "subclassOf",
@@ -7107,7 +7389,7 @@
     "possible": false
   },
   {
-    "id": 190,
+    "id": 195,
     "from": "abstract",
     "to": "temporal dimension of consideration",
     "label": "subclassOf",
@@ -7125,7 +7407,7 @@
     "possible": false
   },
   {
-    "id": 191,
+    "id": 196,
     "from": "abstract",
     "to": "theorem",
     "label": "subclassOf",
@@ -7143,7 +7425,7 @@
     "possible": false
   },
   {
-    "id": 192,
+    "id": 197,
     "from": "proposition",
     "to": "theorem",
     "label": "subclassOf",
@@ -7161,7 +7443,7 @@
     "possible": false
   },
   {
-    "id": 193,
+    "id": 198,
     "from": "abstract",
     "to": "theory",
     "label": "subclassOf",
@@ -7179,7 +7461,7 @@
     "possible": false
   },
   {
-    "id": 194,
+    "id": 199,
     "from": "conceptual system",
     "to": "theory",
     "label": "subclassOf",
@@ -7197,7 +7479,7 @@
     "possible": false
   },
   {
-    "id": 195,
+    "id": 200,
     "from": "abstract",
     "to": "thesis",
     "label": "subclassOf",
@@ -7215,7 +7497,7 @@
     "possible": false
   },
   {
-    "id": 196,
+    "id": 201,
     "from": "proposition",
     "to": "thesis",
     "label": "subclassOf",
@@ -7233,7 +7515,25 @@
     "possible": false
   },
   {
-    "id": 197,
+    "id": 202,
+    "from": "abstract",
+    "to": "transformation",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: transformation \u2192 abstract",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false
+  },
+  {
+    "id": 203,
     "from": "abstract",
     "to": "unification of laws",
     "label": "subclassOf",
@@ -7251,7 +7551,7 @@
     "possible": false
   },
   {
-    "id": 198,
+    "id": 204,
     "from": "deductive explanation of law",
     "to": "unification of laws",
     "label": "subclassOf",
@@ -7269,7 +7569,7 @@
     "possible": false
   },
   {
-    "id": 199,
+    "id": 205,
     "from": "abstract",
     "to": "viewpoint",
     "label": "subclassOf",
@@ -7287,7 +7587,7 @@
     "possible": false
   },
   {
-    "id": 200,
+    "id": 206,
     "from": "law",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -7309,7 +7609,7 @@
     "hidden": true
   },
   {
-    "id": 201,
+    "id": 207,
     "from": "concern",
     "to": "hypothesis",
     "label": "concernHasHypothesis",
@@ -7331,7 +7631,7 @@
     "hidden": true
   },
   {
-    "id": 202,
+    "id": 208,
     "from": "concern",
     "to": "propositional argument",
     "label": "concernIsExpressedAs",
@@ -7353,7 +7653,7 @@
     "hidden": true
   },
   {
-    "id": 203,
+    "id": 209,
     "from": "concern",
     "to": "quantified argument",
     "label": "concernIsExpressedAs",
@@ -7375,7 +7675,7 @@
     "hidden": true
   },
   {
-    "id": 204,
+    "id": 210,
     "from": "concern",
     "to": "problem",
     "label": "escalates",
@@ -7397,7 +7697,7 @@
     "hidden": true
   },
   {
-    "id": 205,
+    "id": 211,
     "from": "general statement",
     "to": "law",
     "label": "establishedAsLaw",
@@ -7419,7 +7719,7 @@
     "hidden": true
   },
   {
-    "id": 206,
+    "id": 212,
     "from": "induction law",
     "to": "law",
     "label": "generalizesOver",
@@ -7441,7 +7741,7 @@
     "hidden": true
   },
   {
-    "id": 207,
+    "id": 213,
     "from": "propositional argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -7463,7 +7763,7 @@
     "hidden": true
   },
   {
-    "id": 208,
+    "id": 214,
     "from": "quantified argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -7485,7 +7785,51 @@
     "hidden": true
   },
   {
-    "id": 209,
+    "id": 215,
+    "from": "transformation",
+    "to": "state",
+    "label": "hasFinalState",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hasFinalState (possible): transformation \u2192 state",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 216,
+    "from": "transformation",
+    "to": "state",
+    "label": "hasInitialState",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "hasInitialState (possible): transformation \u2192 state",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 217,
     "from": "induction law",
     "to": "observation",
     "label": "hasObservation",
@@ -7507,7 +7851,7 @@
     "hidden": true
   },
   {
-    "id": 210,
+    "id": 218,
     "from": "propositional argument",
     "to": "premise",
     "label": "hasPremise",
@@ -7529,7 +7873,7 @@
     "hidden": true
   },
   {
-    "id": 211,
+    "id": 219,
     "from": "quantified argument",
     "to": "premise",
     "label": "hasPremise",
@@ -7551,7 +7895,7 @@
     "hidden": true
   },
   {
-    "id": 212,
+    "id": 220,
     "from": "quantified argument",
     "to": "quantified statement",
     "label": "hasQuantifiedStatement",
@@ -7573,7 +7917,7 @@
     "hidden": true
   },
   {
-    "id": 213,
+    "id": 221,
     "from": "research",
     "to": "entity",
     "label": "hasResult",
@@ -7595,7 +7939,7 @@
     "hidden": true
   },
   {
-    "id": 214,
+    "id": 222,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasFalsifyingObservation",
@@ -7617,7 +7961,7 @@
     "hidden": true
   },
   {
-    "id": 215,
+    "id": 223,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasObservation",
@@ -7639,7 +7983,7 @@
     "hidden": true
   },
   {
-    "id": 216,
+    "id": 224,
     "from": "hypothesis",
     "to": "law",
     "label": "hypothesisSupportsLaw",
@@ -7661,7 +8005,7 @@
     "hidden": true
   },
   {
-    "id": 217,
+    "id": 225,
     "from": "event",
     "to": "research",
     "label": "implements",
@@ -7683,7 +8027,7 @@
     "hidden": true
   },
   {
-    "id": 218,
+    "id": 226,
     "from": "formula",
     "to": "abstract",
     "label": "isFormulaOf",
@@ -7705,7 +8049,29 @@
     "hidden": true
   },
   {
-    "id": 219,
+    "id": 227,
+    "from": "invariant attribute",
+    "to": "transformation",
+    "label": "isPreservedUnder",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "isPreservedUnder (possible): invariant attribute \u2192 transformation",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 228,
     "from": "premise",
     "to": "observation",
     "label": "isPropositionalFormulationOf",
@@ -7727,7 +8093,29 @@
     "hidden": true
   },
   {
-    "id": 220,
+    "id": 229,
+    "from": "symmetry attribute",
+    "to": "transformation",
+    "label": "isSelfMappingUnder",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "isSelfMappingUnder (possible): symmetry attribute \u2192 transformation",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 230,
     "from": "concern",
     "to": "problem",
     "label": "notEscalates",
@@ -7749,7 +8137,7 @@
     "hidden": true
   },
   {
-    "id": 221,
+    "id": 231,
     "from": "observation",
     "to": "phenomenon",
     "label": "observes",
@@ -7771,7 +8159,7 @@
     "hidden": true
   },
   {
-    "id": 222,
+    "id": 232,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
@@ -7784,6 +8172,28 @@
     ],
     "arrows": "to",
     "title": "proves (possible): proof \u2192 proposition",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 233,
+    "from": "transformation",
+    "to": "entity",
+    "label": "transforms",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "title": "transforms (possible): transformation \u2192 entity",
     "font": {
       "size": 10,
       "align": "middle",

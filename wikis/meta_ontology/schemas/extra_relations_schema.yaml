@@ -506,3 +506,80 @@
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
+
+- name: transforms_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a transformation) acts on and carries the range entity (its subject) into another form or state
+    - It makes explicit what a transformation transforms: the entity (or system) it is applied to
+    - Non-symmetric and non-transitive: the transformation acts on the entity, not vice versa, and acting chains do not compose transitively
+  domain:
+    - transformation
+  range:
+    - entity
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: isPreservedUnder_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (an invariant attribute) keeps the same value under the range entity (a transformation)
+    - It makes explicit the `isPreservedUnderModification` essential attribute of `invariant attribute`: the modification against which the attribute is preserved is a transformation
+    - Non-symmetric and non-transitive: the attribute is preserved under the transformation, not vice versa
+  domain:
+    - invariant attribute
+  range:
+    - transformation
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: isSelfMappingUnder_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a symmetry attribute) holds because the range entity (a transformation) maps the entity onto itself
+    - It makes explicit the `isSelfMappingUnderTransformation` essential attribute of `symmetry attribute`: the transformation under which the entity is mapped onto itself
+    - Non-symmetric and non-transitive: the attribute is the symmetry, the transformation is what realizes it, and realization chains do not compose transitively
+  domain:
+    - symmetry attribute
+  range:
+    - transformation
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: hasInitialState_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a transformation) starts from the range entity (its initial state)
+    - It makes explicit the input side of a transformation: the state a system is in before the transformation is applied
+    - Non-symmetric and non-transitive: the transformation starts from the state, not vice versa
+    - Functional: a transformation has at most one initial state; non-inverse-functional: several transformations may share an initial state
+  domain:
+    - transformation
+  range:
+    - state
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: true
+  isInverseFunctional: false
+
+- name: hasFinalState_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a transformation) ends in the range entity (its final state)
+    - It makes explicit the output side of a transformation: the state a system is in after the transformation is applied
+    - Non-symmetric and non-transitive: the transformation ends in the state, not vice versa
+    - Functional: a transformation has at most one final state; non-inverse-functional: several transformations may share a final state
+  domain:
+    - transformation
+  range:
+    - state
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: true
+  isInverseFunctional: false

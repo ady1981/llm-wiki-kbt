@@ -1,0 +1,15 @@
+name: state
+schema: state_schema
+kind: entity
+definition: |
+  The condition of a system at a given time, determined by the stable values of its variables.
+description: |
+  - A condition that holds over an interval, distinct from an `event`, which is something that happens
+  - A `transformation` relates an initial state to a final state; no bearer relation is modeled — the bearer is contextual
+  - A `problem` is characterized by a discrepancy between a current state and a desired state
+  - A state is an abstract term that denotes the presence of stable values of a set of variables of an object ([Wikidata: "state"](https://www.wikidata.org/wiki/Q3505845))
+essentialAttributes:
+  hasStableVariableValues: true
+  wikidataItemID: Q3505845
+accidentalAttributes:
+  entityNamespace: logic
