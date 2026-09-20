@@ -21,6 +21,8 @@ import yaml
 DEFAULT_DROP = ("wikis/meta_ontology/relations/subclassOf/abstract subclassOf meta entity.yaml",
                 "wikis/meta_ontology/relations/subclassOf/concrete subclassOf meta entity.yaml")
 DEFAULT_BLAME = ("law", "phenomenon")
+DEFAULT_REPAIR_TITLE = "repair experiment: drop `abstract/concrete subclassOf meta entity`"
+ENTITY_RULE = "AGENTS.md: every entity is a subclass of `entity` by default"
 
 
 def parse_args():
@@ -34,24 +36,33 @@ def parse_args():
     return ap.parse_args()
 
 
-ARGS = parse_args()
-ROOT = Path(ARGS.root).resolve() if ARGS.root else Path(__file__).resolve().parents[2]
-BASE = ROOT / "wikis" / "meta_ontology"
-
-
 def lst(v):
     return v if isinstance(v, list) else ([] if v is None else [v])
 
 
-def load_relations(wiki):
+def load_relations(root, wiki):
     out = []
     for d in sorted((wiki / "relations").iterdir()):
         if d.is_dir():
             for f in sorted(d.glob("*.yaml")):
                 r = yaml.safe_load(f.read_text(encoding="utf-8"))
                 out.append((d.name, lst(r.get("domain")), lst(r.get("range")),
-                            str(f.relative_to(ROOT)).replace("\\", "/")))
+                            str(f.relative_to(root)).replace("\\", "/")))
     return out
+
+
+def load_instances(rels):
+    inst = defaultdict(set)
+    for kind, dom, rng, _ in rels:
+        if kind == "instanceOf":
+            for a in dom:
+                inst[a].update(rng)
+    return inst
+
+
+def load_classes(wiki):
+    return {yaml.safe_load(p.read_text(encoding="utf-8")).get("name", p.stem)
+            for p in (wiki / "entities").glob("*.yaml")}
 
 
 # ---------------------------------------------------------------- tiny DPLL over int literals
@@ -115,7 +126,7 @@ def build(rels, classes):
     t = Theory()
     for c in sorted(classes):
         if c != "entity":
-            t.add("AGENTS.md: every entity is a subclass of `entity` by default", (c, False), ("entity", True))
+            t.add(ENTITY_RULE, (c, False), ("entity", True))
     for kind, dom, rng, src in rels:
         if kind == "subclassOf":
             for a in dom:
@@ -143,7 +154,7 @@ def build(rels, classes):
     return t
 
 
-def report(title, rels, classes, instances, drop=()):
+def report(title, rels, classes, instances, blame, drop=()):
     rels = [r for r in rels if r[3] not in drop]
     t0 = time.time()
     t = build(rels, classes)
@@ -155,11 +166,11 @@ def report(title, rels, classes, instances, drop=()):
     print(f"propositional variables: {len(t.ids)}, clauses: {len(t.clauses())}, time: {time.time() - t0:.2f}s")
     if bad_classes:
         print("satisfiable classes:", sorted(set(classes) - set(bad_classes)))
-        for probe in (ARGS.blame or DEFAULT_BLAME):
+        for probe in (blame or DEFAULT_BLAME):
             if probe not in classes:
                 print(f"`{probe}` is not a class of the base wiki")
             elif probe not in bad_classes:
-                if ARGS.blame:
+                if blame:
                     print(f"`{probe}` is satisfiable, nothing to blame")
             else:
                 t1 = time.time()
@@ -170,36 +181,33 @@ def report(title, rels, classes, instances, drop=()):
     return bad_classes, bad_inst
 
 
+def resolve_drop(args, rels):
+    if not args.drop:
+        return DEFAULT_DROP, DEFAULT_REPAIR_TITLE
+    drop = tuple(d.replace("\\", "/") for d in args.drop)
+    known = {r[3] for r in rels}
+    missing = [d for d in drop if d not in known]
+    if missing:
+        sys.exit("no such relation file in the base wiki:\n  " + "\n  ".join(missing))
+    return drop, f"repair experiment: drop {len(drop)} file(s)\n  " + "\n  ".join(drop)
+
+
 def main():
-    rels = load_relations(BASE)
-    names = {yaml.safe_load(p.read_text(encoding="utf-8")).get("name", p.stem)
-             for p in (BASE / "entities").glob("*.yaml")}
-    inst = defaultdict(set)
-    for kind, dom, rng, _ in rels:
-        if kind == "instanceOf":
-            for a in dom:
-                inst[a].update(rng)
-    sc = ROOT / "wikis" / "meta_ontology_self_consistency"
-    inst_sc = defaultdict(set)
-    for kind, dom, rng, _ in load_relations(sc):
-        if kind == "instanceOf":
-            for a in dom:
-                inst_sc[a].update(rng)
-    classes = names - set(inst)
+    args = parse_args()
+    root = Path(args.root).resolve() if args.root else Path(__file__).resolve().parents[2]
+    base = root / "wikis" / "meta_ontology"
+    sc = root / "wikis" / "meta_ontology_self_consistency"
+
+    rels = load_relations(root, base)
+    inst = load_instances(rels)
+    inst_sc = load_instances(load_relations(root, sc))
+
+    classes = load_classes(base) - set(inst)
     all_inst = {**inst, **inst_sc}
+    drop, title = resolve_drop(args, rels)
 
-    if ARGS.drop:
-        drop = tuple(d.replace("\\", "/") for d in ARGS.drop)
-        known = {r[3] for r in rels}
-        missing = [d for d in drop if d not in known]
-        if missing:
-            sys.exit("no such relation file in the base wiki:\n  " + "\n  ".join(missing))
-        title = f"repair experiment: drop {len(drop)} file(s)\n  " + "\n  ".join(drop)
-    else:
-        drop, title = DEFAULT_DROP, "repair experiment: drop `abstract/concrete subclassOf meta entity`"
-
-    report("as committed", rels, classes, all_inst)
-    report(title, rels, classes, all_inst, drop=drop)
+    report("as committed", rels, classes, all_inst, args.blame)
+    report(title, rels, classes, all_inst, args.blame, drop=drop)
 
 
 if __name__ == "__main__":
