@@ -9,13 +9,11 @@
 | aspectual attribute | An attribute of an entity as it appears or functions within a specific aspect of a perspective of consideration | — | — | — |
 | abstract | A non-physical entity that exists independently of space and time, such as a mathematical object, concept, or proposition | Q7048977 | abstract entity | entity that does not have a physical existence, including abstract objects and properties |
 | concrete | A physical or spatially-temporally situated entity that exists in reality | Q4406616 | concrete object | a particular or specific instance of an entity. To describe tangible or physical things |
-| instantiable | An entity capable of having instances through the instanceOf relation, serving as a type or class for specific instances | — | — | — |
-| noninstantiable | An entity that cannot have instances through the instanceOf relation, serving as a metaclass or structural framework that supports instantiable entities without being directly instantiated itself | — | — | — |
-| atomic | An abstract instantiable entity that characterizes the property of being indecomposable into parts in a given abstract direction | — | — | — |
+| atomic | An abstract entity that characterizes the property of being indecomposable into parts in a given abstract direction | — | — | — |
 | system | A set of interacting or interrelated elements that form a unified whole, bounded from its environment, with a structure and purpose expressed through its functioning. | Q58778 | system | set of interacting or interdependent components |
 | conceptual framework | An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose. | Q13600188 | conceptual framework | method of organizing information |
 | conceptual system | A system composed of non-physical objects, i.e. ideas or concepts. | Q3622126 | conceptual system | system composed of non-physical objects, i.e. ideas or concepts |
-| meta entity | An entity that axiomatically principally cannot have direct instances, mutually disjoint with the instantiable class | — | — | — |
+| theory | A systematic ideational structure of broad scope that encompasses a family of laws and provides a comprehensive explanation of a broad class of phenomena, supported by a body of evidence. | Q3239681 | scientific theory | explanation of some aspect of the natural world which can be tested and corroborated |
 | perspective of consideration | The comprehensive framework or lens through which reasoning, analysis, or evaluation is conducted. It integrates viewpoint, frame of reference, scope, evaluation criteria, temporal dimension, relational context, purpose, methodological approach, and aspect into a unified structure that determines how information is interpreted and judged. | — | — | — |
 | logical perspective of consideration | The comprehensive framework or lens through which logical reasoning, analysis, or evaluation is conducted. | — | — | — |
 | scientific perspective of consideration | The comprehensive framework or lens through which scientific reasoning, empirical analysis, or evaluation is conducted. | — | — | — |
@@ -35,18 +33,17 @@
 | conclusion | A statement or proposition derived from premises in accordance with an inference principle. | Q20665666 | conclusion | the proposition arrived at by logical reasoning |
 | inference principle | An abstract principle that governs the justified passage from premises to a conclusion within a logical framework. | — | — | — |
 | deduction principle | The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion (the conclusion follows by logical entailment). | — | — | — |
-| induction principle | The inference principle by which a general statement (conclusion) is inferred from particular observations (premises). | — | — | — |
+| induction principle | The inference principle by which a general statement (conclusion) is inferred from observations (premises). | — | — | — |
 | deductive law | A general statement that has been established through deductive reasoning from premises. | — | — | — |
-| induction law | A general statement that has been established through inductive reasoning from particular observations. | — | — | — |
+| induction law | A general statement that has been established through inductive reasoning from observations. | — | — | — |
 | law | A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain. | — | — | — |
-| general statement | A universal or general proposition that is the conclusion of an inference, whether established inductively from particular observations or deductively from premises. | — | — | — |
+| general statement | A universal or general proposition that is the conclusion of an inference, whether established inductively from observations or deductively from premises. | — | — | — |
 | quantified statement | A declarative statement whose truth value depends on predicates, variables, and quantifiers (universal ∀ or existential ∃) over a domain of discourse. | — | — | — |
 | quantified argument | An abstract reasoning structure where premises and/or conclusion contain quantified statements and inference proceeds via rules of quantifier logic. | — | — | — |
 | axiom | A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning. | Q17736 | axiom | statement of a theory that is taken to be true |
 | formula | A formal symbolic expression that represents a mathematical, logical, or scientific relationship. | — | — | — |
 | hypothesis | A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law. | Q41719 | hypothesis | proposed explanation for an observation, phenomenon, or scientific problem |
-| particular observation | A premise reporting an individual observed instance or case that serves as evidence for inductive generalization. | — | — | — |
-| evidence | Information (observations, data, facts) that supports or bears on the truth of a proposition within an inference. | — | — | — |
+| observation | Information obtained by noticing or perceiving a phenomenon and gathering data from direct engagement with the subject of study, which serves as evidence for inductive generalization. | — | — | — |
 | research | A systematic, organized process of inquiry aimed at discovering, interpreting, or revising knowledge, conducted through structured methods and governed by epistemic standards. | Q42240 | research | systematic study undertaken to increase knowledge |
 | experimental research | A research methodological approach where the researcher actively manipulates one or more variables to observe the effect on other variables, establishing causal relationships through controlled intervention. | — | — | — |
 | observational study | An event in which a researcher observes and records properties of a phenomenon as it naturally occurs, without any deliberate manipulation or intervention. | Q818574 | observational study | study that draws inferences from a sample to a population, in cases where the independent variable is not under the control of the researcher because of ethical concerns or logistical constraints |

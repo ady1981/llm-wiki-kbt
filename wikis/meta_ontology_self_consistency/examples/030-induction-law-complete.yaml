@@ -1,10 +1,10 @@
 - name: swan_observation_1
   kind: entity
-  schema: evidence_schema
+  schema: observation_schema
   definition: The observation of a white swan at Lake Zurich on 2024-01-15
   description: |
-    - A particular observation instance under the logical perspective of consideration
-    - Dual-classified as both premise and evidence
+    - An observation instance under the logical perspective of consideration
+    - Serves as evidence; becomes a premise only when propositionally formulated
     - Has essential features: isIndividualCase, observedProperty, observedValue, species, location, observationDate
     - Has accidental features: observer, weatherConditions, timeOfDay
   essentialFeatures:
@@ -21,11 +21,11 @@
 
 - name: swan_observation_2
   kind: entity
-  schema: evidence_schema
+  schema: observation_schema
   definition: The observation of a white swan at Lake Geneva on 2024-02-20
   description: |
-    - A particular observation instance under the logical perspective of consideration
-    - Dual-classified as both premise and evidence
+    - An observation instance under the logical perspective of consideration
+    - Serves as evidence; becomes a premise only when propositionally formulated
     - Has essential features: isIndividualCase, observedProperty, observedValue, species, location, observationDate
     - Has accidental features: observer, weatherConditions, timeOfDay
   essentialFeatures:
@@ -42,11 +42,11 @@
 
 - name: swan_observation_3
   kind: entity
-  schema: evidence_schema
+  schema: observation_schema
   definition: The observation of a white swan at Lake Constance on 2024-03-10
   description: |
-    - A particular observation instance under the logical perspective of consideration
-    - Dual-classified as both premise and evidence
+    - An observation instance under the logical perspective of consideration
+    - Serves as evidence; becomes a premise only when propositionally formulated
     - Has essential features: isIndividualCase, observedProperty, observedValue, species, location, observationDate
     - Has accidental features: observer, weatherConditions, timeOfDay
   essentialFeatures:
@@ -84,7 +84,7 @@
   domain:
     - all_observed_swans_are_white_premise_1
   range:
-    - particular observation
+    - observation
   isSymmetric: false
   isTransitive: false
 
@@ -111,7 +111,7 @@
   domain:
     - all_observed_swans_are_white_premise_2
   range:
-    - particular observation
+    - observation
   isSymmetric: false
   isTransitive: false
 
@@ -138,7 +138,7 @@
   domain:
     - all_observed_swans_are_white_premise_3
   range:
-    - particular observation
+    - observation
   isSymmetric: false
   isTransitive: false
 
@@ -165,10 +165,10 @@
   definition: The induction law "All swans are white" established through enumerative induction from multiple observations of white swans
   description: |
     - An induction law instance under the logical perspective of consideration
-    - Established through enumerative induction from particular observations
+    - Established through enumerative induction from observations
     - Has essential features: generalizedEssentialAttributes (swan_color, species), lawStatement, inductionType, numberOfSupportingObservations
     - Has accidental features: establishedDate, establishedBy, confidenceLevel, knownCounterexamples
-    - Must have hasEvidence links to supporting observations (Guard 2)
+    - Must have hasObservation links to supporting observations (Guard 2)
     - Must have appliesInferencePrinciple link to induction principle (Guard 3)
   essentialFeatures:
     generalizedEssentialAttributes:
@@ -241,29 +241,29 @@
   superclass:
     - abstract
 
-- name: all_swans_are_white_induction_law hasEvidence swan_observation_1
+- name: all_swans_are_white_induction_law hasObservation swan_observation_1
   kind: relation
-  schema: hasEvidence_schema
+  schema: hasObservation_schema
   domain:
     - all_swans_are_white_induction_law
   range:
-    - particular observation
+    - observation
 
-- name: all_swans_are_white_induction_law hasEvidence swan_observation_2
+- name: all_swans_are_white_induction_law hasObservation swan_observation_2
   kind: relation
-  schema: hasEvidence_schema
+  schema: hasObservation_schema
   domain:
     - all_swans_are_white_induction_law
   range:
-    - particular observation
+    - observation
 
-- name: all_swans_are_white_induction_law hasEvidence swan_observation_3
+- name: all_swans_are_white_induction_law hasObservation swan_observation_3
   kind: relation
-  schema: hasEvidence_schema
+  schema: hasObservation_schema
   domain:
     - all_swans_are_white_induction_law
   range:
-    - particular observation
+    - observation
 
 - name: all_swans_are_white_induction_law appliesInferencePrinciple induction principle
   kind: relation
@@ -320,13 +320,13 @@
   range:
     - induction law
 
-- name: kepler_first_law_induction_law hasEvidence evidence
+- name: kepler_first_law_induction_law hasObservation observation
   kind: relation
-  schema: hasEvidence_schema
+  schema: hasObservation_schema
   domain:
     - kepler_first_law_induction_law
   range:
-    - evidence
+    - observation
 
 - name: kepler_first_law_induction_law appliesInferencePrinciple induction principle
   kind: relation
@@ -375,13 +375,13 @@
   range:
     - induction law
 
-- name: ohm_law_induction_law hasEvidence evidence
+- name: ohm_law_induction_law hasObservation observation
   kind: relation
-  schema: hasEvidence_schema
+  schema: hasObservation_schema
   domain:
     - ohm_law_induction_law
   range:
-    - evidence
+    - observation
 
 - name: ohm_law_induction_law appliesInferencePrinciple induction principle
   kind: relation

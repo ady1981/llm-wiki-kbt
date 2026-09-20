@@ -161,7 +161,7 @@
 
 - name: instanceOf_schema
   extends: relation_schema
-  description: Describes that the `domain` entity is an instance of the instantiable `range` entity.
+  description: Describes that the `domain` entity is an instance of the `range` entity.
   domainGuard: instance
   rangeGuard: class
   isTransitive: false
@@ -170,7 +170,7 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: range
-        description: The range entities should be a subclass of instantiable class
+        description: The range entities should admit direct instances (must not be marked with `admitsDirectInstances` set to false)
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct

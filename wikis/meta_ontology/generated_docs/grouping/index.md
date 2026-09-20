@@ -7,9 +7,6 @@ The entities of the `meta_ontology` wiki grouped by their typical usage in pract
 The foundational classification primitives used to classify and schema every other item:
 
 - entity
-- meta entity
-- noninstantiable
-- instantiable
 - abstract
 - concrete
 - atomic
@@ -81,6 +78,7 @@ Systems:
 
 - system
 - conceptual system
+- theory
 
 Reasoning:
 
@@ -103,8 +101,7 @@ Inquiry problem-solving.
 - observational research
 - experiment
 - observational study
-- evidence
-- particular observation
+- observation
 - phenomenon
 - event
 - cause

@@ -40,7 +40,7 @@
             </div>
             <div class="tab-content" id="tab-overview">
                 <h3>Meta-Ontology Graph</h3>
-                <p>Nodes: 70 | Edges: 267</p>
+                <p>Nodes: 67 | Edges: 197</p>
 
                 <h3>Search</h3>
                 <input type="text" id="search" placeholder="Search entity...">
@@ -68,12 +68,14 @@
 </div>
 
                 <h3>Filter Relations</h3>
-                <div class="filter-section"><label style="margin-right:10px;"><input type="checkbox" checked data-rel="dependsOn"> <span style="color:#808080">dependsOn</span></label>
+                <div class="filter-section"><label style="margin-right:10px;"><input type="checkbox" checked data-rel="conceptuallyContainedIn"> <span style="color:#999">conceptuallyContainedIn</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="dependsOn"> <span style="color:#808080">dependsOn</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointUnionOf"> <span style="color:#9370DB">disjointUnionOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointWith"> <span style="color:#DC143C">disjointWith</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="explains"> <span style="color:#999">explains</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="generalizes"> <span style="color:#999">generalizes</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="hasConceptualPart"> <span style="color:#999">hasConceptualPart</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="hasPart"> <span style="color:#50C878">hasPart</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-rel="isPropFormOf"> <span style="color:#999">isPropFormOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="partOf"> <span style="color:#50C878">partOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="sameIdentityAs"> <span style="color:#000000">sameIdentityAs</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="subclassOf"> <span style="color:#4A90D9">subclassOf</span></label>
@@ -88,17 +90,18 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="establishedAsLaw"> <span style="color:#AAAAAA">establishedAsLaw</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="generalizesOver"> <span style="color:#AAAAAA">generalizesOver</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasConclusion"> <span style="color:#AAAAAA">hasConclusion</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasEvidence"> <span style="color:#AAAAAA">hasEvidence</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasObservation"> <span style="color:#AAAAAA">hasObservation</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasPremise"> <span style="color:#AAAAAA">hasPremise</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasQuantifiedStatement"> <span style="color:#AAAAAA">hasQuantifiedStatement</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasResult"> <span style="color:#AAAAAA">hasResult</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisHasEvidence"> <span style="color:#AAAAAA">hypothesisHasEvidence</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisHasFalsifyingEvidence"> <span style="color:#AAAAAA">hypothesisHasFalsifyingEvidence</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisHasFalsifyingObservation"> <span style="color:#AAAAAA">hypothesisHasFalsifyingObservation</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisHasObservation"> <span style="color:#AAAAAA">hypothesisHasObservation</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisSupportsLaw"> <span style="color:#AAAAAA">hypothesisSupportsLaw</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="implements"> <span style="color:#AAAAAA">implements</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="isFormulaOf"> <span style="color:#AAAAAA">isFormulaOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="isPropositionalFormulationOf"> <span style="color:#AAAAAA">isPropositionalFormulationOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="notEscalates"> <span style="color:#AAAAAA">notEscalates</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="observes"> <span style="color:#AAAAAA">observes</span></label>
 </div>
             </div>
             <div class="tab-content" id="tab-entity">
@@ -117,7 +120,7 @@
     "id": "propositional argument",
     "label": "prop arg(0)",
     "x": 1600,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -149,7 +152,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> abstract",
       "subclassOf -> system"
     ],
@@ -162,7 +164,7 @@
     "id": "ID attribute",
     "label": "ID attribute(1)",
     "x": 1000,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -193,8 +195,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> essential attribute",
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -205,7 +206,7 @@
     "id": "research",
     "label": "research(5)",
     "x": 400,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -242,8 +243,7 @@
       "hasPart -> perspective of consideration",
       "hasPart -> conceptual framework",
       "subclassOf -> abstract",
-      "subclassOf -> system",
-      "subclassOf -> instantiable"
+      "subclassOf -> system"
     ],
     "relationsIn": [
       "observational research -> subclassOf",
@@ -257,7 +257,7 @@
     "id": "axiom",
     "label": "axiom(7)",
     "x": 200,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -290,7 +290,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> proposition",
       "subclassOf -> abstract",
       "disjointWith -> hypothesis",
@@ -307,7 +306,7 @@
     "id": "quantified statement",
     "label": "quant stmt(0)",
     "x": 1800,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -320,7 +319,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>quantified statement</b> | namespacedEntity_schema<br>---<br>A declarative statement whose truth value depends on predicates, variables, and quantifiers (universal \u2200 or existential \u2203) over a domain of discourse.<br>---<br>- A `proposition` analyzed by quantifier logic<br>- Classifies a `proposition` by logical form (an explicit quantifier \u2200/\u2203 over a domain), orthogonal to the argument-relative roles `premise`/`conclusion`<br>- An entity may be `instanceOf` both a role class and `quantified statement` (dual classification, mirroring `particular observation` = premise + evidence)<br>- Criterion: a proposition is a `quantified statement` iff its logical form contains an explicit quantifier; singular/atomic statements are not quantified<br>- A quantifier is an operator specifying how many individuals in the domain of discourse satisfy an open formula, e.g. the universal quantifier \u2200 and the existential quantifier \u2203 ([Wikipedia: \"Quantifier (logic)\"](https://en.wikipedia.org/wiki/Quantifier_%28logic%29))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>quantified statement</b> | namespacedEntity_schema<br>---<br>A declarative statement whose truth value depends on predicates, variables, and quantifiers (universal \u2200 or existential \u2203) over a domain of discourse.<br>---<br>- A `proposition` analyzed by quantifier logic<br>- Classifies a `proposition` by logical form (an explicit quantifier \u2200/\u2203 over a domain), orthogonal to the argument-relative roles `premise`/`conclusion`<br>- An entity may be `instanceOf` both a role class and `quantified statement` (dual classification of argument role and logical form)<br>- Criterion: a proposition is a `quantified statement` iff its logical form contains an explicit quantifier; singular/atomic statements are not quantified<br>- A quantifier is an operator specifying how many individuals in the domain of discourse satisfy an open formula, e.g. the universal quantifier \u2200 and the existential quantifier \u2203 ([Wikipedia: \"Quantifier (logic)\"](https://en.wikipedia.org/wiki/Quantifier_%28logic%29))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -330,7 +329,7 @@
     "schema": "namespacedEntity_schema",
     "namespace": "logic",
     "definition": "A declarative statement whose truth value depends on predicates, variables, and quantifiers (universal \u2200 or existential \u2203) over a domain of discourse.",
-    "description": "- A `proposition` analyzed by quantifier logic\n- Classifies a `proposition` by logical form (an explicit quantifier \u2200/\u2203 over a domain), orthogonal to the argument-relative roles `premise`/`conclusion`\n- An entity may be `instanceOf` both a role class and `quantified statement` (dual classification, mirroring `particular observation` = premise + evidence)\n- Criterion: a proposition is a `quantified statement` iff its logical form contains an explicit quantifier; singular/atomic statements are not quantified\n- A quantifier is an operator specifying how many individuals in the domain of discourse satisfy an open formula, e.g. the universal quantifier \u2200 and the existential quantifier \u2203 ([Wikipedia: \"Quantifier (logic)\"](https://en.wikipedia.org/wiki/Quantifier_%28logic%29))",
+    "description": "- A `proposition` analyzed by quantifier logic\n- Classifies a `proposition` by logical form (an explicit quantifier \u2200/\u2203 over a domain), orthogonal to the argument-relative roles `premise`/`conclusion`\n- An entity may be `instanceOf` both a role class and `quantified statement` (dual classification of argument role and logical form)\n- Criterion: a proposition is a `quantified statement` iff its logical form contains an explicit quantifier; singular/atomic statements are not quantified\n- A quantifier is an operator specifying how many individuals in the domain of discourse satisfy an open formula, e.g. the universal quantifier \u2200 and the existential quantifier \u2203 ([Wikipedia: \"Quantifier (logic)\"](https://en.wikipedia.org/wiki/Quantifier_%28logic%29))",
     "essentialAttributes": {},
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -338,7 +337,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> proposition",
-      "subclassOf -> instantiable",
       "subclassOf -> abstract"
     ],
     "relationsIn": [],
@@ -350,7 +348,7 @@
     "id": "observational research",
     "label": "observ res(0)",
     "x": 1200,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -363,7 +361,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>observational research</b> | observational_research_schema<br>---<br>A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.<br>---<br>- Produces particular observations as evidence<br>- Observation in the natural sciences is the active acquisition of information from a primary source, involving noticing or perceiving phenomena and gathering data ([Wikipedia: \"Observation\"](https://en.wikipedia.org/wiki/Observation))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>observational research</b> | observational_research_schema<br>---<br>A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.<br>---<br>- Produces observations as evidence<br>- Observation in the natural sciences is the active acquisition of information from a primary source, involving noticing or perceiving phenomena and gathering data ([Wikipedia: \"Observation\"](https://en.wikipedia.org/wiki/Observation))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -373,7 +371,7 @@
     "schema": "observational_research_schema",
     "namespace": "research",
     "definition": "A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.",
-    "description": "- Produces particular observations as evidence\n- Observation in the natural sciences is the active acquisition of information from a primary source, involving noticing or perceiving phenomena and gathering data ([Wikipedia: \"Observation\"](https://en.wikipedia.org/wiki/Observation))",
+    "description": "- Produces observations as evidence\n- Observation in the natural sciences is the active acquisition of information from a primary source, involving noticing or perceiving phenomena and gathering data ([Wikipedia: \"Observation\"](https://en.wikipedia.org/wiki/Observation))",
     "essentialAttributes": {
       "avoidsIntervention": true
     },
@@ -384,7 +382,6 @@
     "relationsOut": [
       "subclassOf -> research",
       "subclassOf -> abstract",
-      "subclassOf -> instantiable",
       "disjointWith -> experimental research"
     ],
     "relationsIn": [
@@ -398,7 +395,7 @@
     "id": "methodological approach",
     "label": "method appr(5)",
     "x": 0,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -429,7 +426,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> instantiable",
       "partOf -> perspective of consideration"
     ],
     "relationsIn": [
@@ -445,8 +441,8 @@
   {
     "id": "concern",
     "label": "concern(0)",
-    "x": 1200,
-    "y": 450,
+    "x": 1000,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -479,8 +475,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "dependsOn -> purpose of consideration",
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -490,8 +485,8 @@
   {
     "id": "problem",
     "label": "problem(0)",
-    "x": 1400,
-    "y": 450,
+    "x": 1200,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -523,8 +518,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -535,7 +529,7 @@
     "id": "cause",
     "label": "cause(0)",
     "x": 600,
-    "y": 900,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -569,8 +563,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> phenomenon",
-      "subclassOf -> concrete",
-      "subclassOf -> instantiable"
+      "subclassOf -> concrete"
     ],
     "relationsIn": [
       "experimental research -> hasPart",
@@ -584,7 +577,7 @@
     "id": "concrete",
     "label": "concrete(6)",
     "x": 200,
-    "y": 300,
+    "y": 150,
     "fixed": {
       "x": true,
       "y": true
@@ -613,11 +606,11 @@
       "wikidataItemID": "Q4406616"
     },
     "accidentalAttributes": {
-      "entityNamespace": "meta"
+      "entityNamespace": "meta",
+      "admitsDirectInstances": false
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> meta entity",
       "disjointWith -> abstract"
     ],
     "relationsIn": [
@@ -635,9 +628,9 @@
   },
   {
     "id": "conceptual system",
-    "label": "concept sys(1)",
-    "x": 1200,
-    "y": 600,
+    "label": "concept sys(2)",
+    "x": 800,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -650,7 +643,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>conceptual system</b> | conceptual_system_schema<br>---<br>A system composed of non-physical objects, i.e. ideas or concepts.<br>---<br>- Exists independently of space and time<br>- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)<br>- A conceptual system is a system of abstract concepts, ranging from numbers to emotions, social roles and mental states ([Wikipedia: \"Conceptual system\"](https://en.wikipedia.org/wiki/Conceptual_system))<br>---<br>Subclasses: 0, Parts: 1, Instances: 0",
+    "title": "<b>conceptual system</b> | conceptual_system_schema<br>---<br>A system composed of non-physical objects, i.e. ideas or concepts.<br>---<br>- Exists independently of space and time<br>- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)<br>- A conceptual system is a system of abstract concepts, ranging from numbers to emotions, social roles and mental states ([Wikipedia: \"Conceptual system\"](https://en.wikipedia.org/wiki/Conceptual_system))<br>---<br>Subclasses: 1, Parts: 1, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -670,22 +663,22 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> abstract",
       "subclassOf -> system"
     ],
     "relationsIn": [
+      "theory -> subclassOf",
       "phenomenon -> partOf"
     ],
-    "subclassCount": 0,
+    "subclassCount": 1,
     "partCount": 1,
     "instanceCount": 0
   },
   {
     "id": "proposition",
-    "label": "proposition(10)",
+    "label": "proposition(9)",
     "x": 0,
-    "y": 450,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -698,7 +691,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>proposition</b> | proposition_schema<br>---<br>A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.<br>---<br>- Truth-bearing, independent of structural role<br>- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)<br>- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))<br>---<br>Subclasses: 10, Parts: 0, Instances: 0",
+    "title": "<b>proposition</b> | proposition_schema<br>---<br>A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.<br>---<br>- Truth-bearing, independent of structural role<br>- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)<br>- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))<br>---<br>Subclasses: 9, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -717,8 +710,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [
       "quantified statement -> subclassOf",
@@ -727,7 +719,7 @@
       "premise -> subclassOf",
       "general statement -> subclassOf"
     ],
-    "subclassCount": 10,
+    "subclassCount": 9,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -735,7 +727,7 @@
     "id": "conceptual framework",
     "label": "concept frm(4)",
     "x": 400,
-    "y": 450,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -768,7 +760,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> abstract"
     ],
     "relationsIn": [
@@ -784,7 +775,7 @@
   },
   {
     "id": "entity",
-    "label": "entity(69)",
+    "label": "entity(66)",
     "x": 0,
     "y": 0,
     "fixed": {
@@ -799,7 +790,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>entity</b> | namespacedEntity_schema<br>---<br>The foundational root class that encompasses all Ideal or Real Beings<br>---<br>- Root of the subclass hierarchy: every entity is a subclass of entity by default<br>- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))<br>---<br>Subclasses: 69, Parts: 0, Instances: 0",
+    "title": "<b>entity</b> | namespacedEntity_schema<br>---<br>The foundational root class that encompasses all Ideal or Real Beings<br>---<br>- Root of the subclass hierarchy: every entity is a subclass of entity by default<br>- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))<br>---<br>Subclasses: 66, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -814,25 +805,24 @@
       "wikidataItemID": "Q35120"
     },
     "accidentalAttributes": {
-      "entityNamespace": "meta"
+      "entityNamespace": "meta",
+      "admitsDirectInstances": false
     },
     "essentialFeatures": {},
     "relationsOut": [
       "disjointUnionOf -> concrete",
-      "disjointUnionOf -> abstract",
-      "disjointUnionOf -> meta entity",
-      "disjointUnionOf -> instantiable"
+      "disjointUnionOf -> abstract"
     ],
     "relationsIn": [],
-    "subclassCount": 69,
+    "subclassCount": 66,
     "partCount": 0,
     "instanceCount": 0
   },
   {
     "id": "concept intension",
     "label": "concept int(0)",
-    "x": 1600,
-    "y": 450,
+    "x": 1400,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -864,8 +854,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -876,7 +865,7 @@
     "id": "quantified argument",
     "label": "quant arg(0)",
     "x": 2000,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -909,7 +898,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> instantiable",
       "subclassOf -> system"
     ],
     "relationsIn": [],
@@ -921,7 +909,7 @@
     "id": "derived law",
     "label": "derived law(0)",
     "x": 400,
-    "y": 1050,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -954,8 +942,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "sameIdentityAs -> deductive law",
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -966,7 +953,7 @@
     "id": "experiment",
     "label": "experiment(3)",
     "x": 0,
-    "y": 1050,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -1001,10 +988,9 @@
     "essentialFeatures": {},
     "relationsOut": [
       "hasPart -> cause",
+      "hasPart -> observation",
       "hasPart -> effect",
-      "hasPart -> particular observation",
       "dependsOn -> experimental research",
-      "subclassOf -> instantiable",
       "subclassOf -> concrete",
       "subclassOf -> event",
       "disjointWith -> observational study"
@@ -1015,58 +1001,9 @@
     "instanceCount": 0
   },
   {
-    "id": "meta entity",
-    "label": "meta entity(66)",
-    "x": 0,
-    "y": 150,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
-      "highlight": {
-        "background": "#4A90D9",
-        "border": "#000"
-      }
-    },
-    "title": "<b>meta entity</b> | meta_entity_schema<br>---<br>An entity that cannot have direct instances, disjoint from the instantiable class<br>---<br>- The metaclass-level counterpart that categorizes class-level entities and cannot itself be directly instantiated<br>---<br>Subclasses: 66, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "meta_entity_schema",
-    "namespace": "meta",
-    "definition": "An entity that cannot have direct instances, disjoint from the instantiable class",
-    "description": "- The metaclass-level counterpart that categorizes class-level entities and cannot itself be directly instantiated",
-    "essentialAttributes": {
-      "admitsDirectInstances": false
-    },
-    "accidentalAttributes": {
-      "entityNamespace": "meta"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "disjointWith -> instantiable"
-    ],
-    "relationsIn": [
-      "entity -> disjointUnionOf",
-      "noninstantiable -> sameIdentityAs",
-      "concrete -> subclassOf",
-      "abstract -> subclassOf",
-      "phenomenon -> disjointWith"
-    ],
-    "subclassCount": 66,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "premise",
-    "label": "premise(2)",
-    "x": 800,
+    "id": "theory",
+    "label": "theory(0)",
+    "x": 1400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1080,7 +1017,63 @@
         "border": "#000"
       }
     },
-    "title": "<b>premise</b> | namespacedEntity_schema<br>---<br>A proposition positioned as an input from which an inference proceeds.<br>---<br>- The input structural role of `proposition`; complements `conclusion`<br>- A `proposition` considered qua its structural role in an inference, not a separate kind of content<br>- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both<br>- Orthogonal to evidence: evidence becomes a premise only when formulated as a proposition inside an inference<br>- A premise is a proposition offered to support a conclusion; an argument is made up of a set of premises together with a conclusion ([Wikipedia: \"Premise\"](https://en.wikipedia.org/wiki/Premise))<br>---<br>Subclasses: 2, Parts: 0, Instances: 0",
+    "title": "<b>theory</b> | theory_schema<br>---<br>A systematic ideational structure of broad scope that encompasses a family of laws and provides a comprehensive explanation of a broad class of phenomena, supported by a body of evidence.<br>---<br>- A theory is a structured system of abstract statements (laws, hypotheses, concepts), distinct from `conceptual system` (a theory is a specific kind of conceptual system structured as a body of lawlike statements)<br>- Requirement (testability): a theory MUST make falsifiable or testable predictions<br>- Requirement (explanatory scope): a theory MUST explain a broad class of phenomena and the laws it subsumes<br>- Requirement (evidence): a theory MUST be supported by a body of evidence from many independent strands rather than a single foundation<br>- A scientific theory is an explanation of an aspect of the natural world that can be or has been repeatedly tested and has corroborating evidence ([Wikipedia: \"Scientific theory\"](https://en.wikipedia.org/wiki/Scientific_theory))<br>- A theory may be characterized as a postulational system from which empirical laws are deducible as theorems ([Britannica: \"Scientific theory\"](https://www.britannica.com/science/scientific-theory))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "theory_schema",
+    "namespace": "logic",
+    "definition": "A systematic ideational structure of broad scope that encompasses a family of laws and provides a comprehensive explanation of a broad class of phenomena, supported by a body of evidence.",
+    "description": "- A theory is a structured system of abstract statements (laws, hypotheses, concepts), distinct from `conceptual system` (a theory is a specific kind of conceptual system structured as a body of lawlike statements)\n- Requirement (testability): a theory MUST make falsifiable or testable predictions\n- Requirement (explanatory scope): a theory MUST explain a broad class of phenomena and the laws it subsumes\n- Requirement (evidence): a theory MUST be supported by a body of evidence from many independent strands rather than a single foundation\n- A scientific theory is an explanation of an aspect of the natural world that can be or has been repeatedly tested and has corroborating evidence ([Wikipedia: \"Scientific theory\"](https://en.wikipedia.org/wiki/Scientific_theory))\n- A theory may be characterized as a postulational system from which empirical laws are deducible as theorems ([Britannica: \"Scientific theory\"](https://www.britannica.com/science/scientific-theory))",
+    "essentialAttributes": {
+      "isTestable": true,
+      "explainsPhenomena": true,
+      "isEvidentiallySupported": true,
+      "wikidataItemID": "Q3239681"
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "explains -> law",
+      "explains -> phenomenon",
+      "subclassOf -> abstract",
+      "subclassOf -> conceptual system",
+      "disjointWith -> hypothesis",
+      "disjointWith -> law",
+      "hasConceptualPart -> hypothesis",
+      "hasConceptualPart -> law"
+    ],
+    "relationsIn": [
+      "hypothesis -> conceptuallyContainedIn",
+      "law -> conceptuallyContainedIn"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "premise",
+    "label": "premise(1)",
+    "x": 1200,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "title": "<b>premise</b> | namespacedEntity_schema<br>---<br>A proposition positioned as an input from which an inference proceeds.<br>---<br>- The input structural role of `proposition`; complements `conclusion`<br>- A `proposition` considered qua its structural role in an inference, not a separate kind of content<br>- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both<br>- Orthogonal to evidence: evidence becomes a premise only when formulated as a proposition inside an inference<br>- A premise is a proposition offered to support a conclusion; an argument is made up of a set of premises together with a conclusion ([Wikipedia: \"Premise\"](https://en.wikipedia.org/wiki/Premise))<br>---<br>Subclasses: 1, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1099,15 +1092,13 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> proposition",
       "subclassOf -> abstract"
     ],
     "relationsIn": [
-      "particular observation -> subclassOf",
       "hypothesis -> subclassOf"
     ],
-    "subclassCount": 2,
+    "subclassCount": 1,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -1115,7 +1106,7 @@
     "id": "inference principle",
     "label": "infer princ(2)",
     "x": 1000,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -1145,7 +1136,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> principle",
       "subclassOf -> abstract"
     ],
@@ -1164,8 +1154,8 @@
   {
     "id": "atomic",
     "label": "atomic(0)",
-    "x": 1800,
-    "y": 450,
+    "x": 1600,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -1178,7 +1168,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>atomic</b> | atomic_schema<br>---<br>An abstract instantiable entity characterizing the property of being indecomposable into parts in a given abstract direction<br>---<br>- Serves as an essential attribute marking that an entity cannot be decomposed in this direction<br>- Atomism proposes that the universe is composed of fundamental indivisible components (\"atoms\"); analogously, an atomic entity is one that cannot be decomposed further in a given direction ([Wikipedia: \"Atomism\"](https://en.wikipedia.org/wiki/Atomism))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>atomic</b> | atomic_schema<br>---<br>An abstract entity characterizing the property of being indecomposable into parts in a given abstract direction<br>---<br>- Serves as an essential attribute marking that an entity cannot be decomposed in this direction<br>- Atomism proposes that the universe is composed of fundamental indivisible components (\"atoms\"); analogously, an atomic entity is one that cannot be decomposed further in a given direction ([Wikipedia: \"Atomism\"](https://en.wikipedia.org/wiki/Atomism))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1187,7 +1177,7 @@
     "margin": 10,
     "schema": "atomic_schema",
     "namespace": "meta",
-    "definition": "An abstract instantiable entity characterizing the property of being indecomposable into parts in a given abstract direction",
+    "definition": "An abstract entity characterizing the property of being indecomposable into parts in a given abstract direction",
     "description": "- Serves as an essential attribute marking that an entity cannot be decomposed in this direction\n- Atomism proposes that the universe is composed of fundamental indivisible components (\"atoms\"); analogously, an atomic entity is one that cannot be decomposed further in a given direction ([Wikipedia: \"Atomism\"](https://en.wikipedia.org/wiki/Atomism))",
     "essentialAttributes": {
       "markedAsIndecomposable": true
@@ -1197,7 +1187,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> abstract"
     ],
     "relationsIn": [],
@@ -1209,7 +1198,7 @@
     "id": "perspective of consideration",
     "label": "perspective(21)",
     "x": 0,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -1248,7 +1237,6 @@
       "hasPart -> purpose of consideration",
       "hasPart -> relational context",
       "hasPart -> viewpoint",
-      "subclassOf -> instantiable",
       "subclassOf -> abstract",
       "subclassOf -> conceptual framework"
     ],
@@ -1272,7 +1260,7 @@
     "id": "law",
     "label": "law(2)",
     "x": 200,
-    "y": 900,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -1305,16 +1293,19 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "conceptuallyContainedIn -> theory",
       "dependsOn -> inference principle",
       "subclassOf -> general statement",
-      "subclassOf -> instantiable",
       "subclassOf -> abstract",
       "subclassOf -> conclusion"
     ],
     "relationsIn": [
+      "theory -> explains",
       "induction law -> subclassOf",
       "deductive law -> subclassOf",
-      "axiom -> disjointWith"
+      "theory -> disjointWith",
+      "axiom -> disjointWith",
+      "theory -> hasConceptualPart"
     ],
     "subclassCount": 2,
     "partCount": 0,
@@ -1323,8 +1314,8 @@
   {
     "id": "solution",
     "label": "solution(0)",
-    "x": 2000,
-    "y": 450,
+    "x": 1800,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -1356,7 +1347,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> abstract"
     ],
     "relationsIn": [],
@@ -1367,8 +1357,8 @@
   {
     "id": "induction principle",
     "label": "induct princ(0)",
-    "x": 1400,
-    "y": 750,
+    "x": 1600,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1381,7 +1371,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>induction principle</b> | namespacedEntity_schema<br>---<br>The inference principle by which a general statement (conclusion) is inferred from particular observations (premises).<br>---<br>- Ampliative/non-monotonic: the conclusion is not guaranteed<br>- The principle applied by `induction law` via appliesInferencePrinciple<br>- Induction is inference from particular evidence to a universal conclusion, whose conclusion is at best probable given the premises ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>induction principle</b> | namespacedEntity_schema<br>---<br>The inference principle by which a general statement (conclusion) is inferred from observations (premises).<br>---<br>- Ampliative/non-monotonic: the conclusion is not guaranteed<br>- The principle applied by `induction law` via appliesInferencePrinciple<br>- Induction is inference from particular cases to a universal conclusion, whose conclusion is at best probable given the premises ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1390,8 +1380,8 @@
     "margin": 10,
     "schema": "namespacedEntity_schema",
     "namespace": "logic",
-    "definition": "The inference principle by which a general statement (conclusion) is inferred from particular observations (premises).",
-    "description": "- Ampliative/non-monotonic: the conclusion is not guaranteed\n- The principle applied by `induction law` via appliesInferencePrinciple\n- Induction is inference from particular evidence to a universal conclusion, whose conclusion is at best probable given the premises ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
+    "definition": "The inference principle by which a general statement (conclusion) is inferred from observations (premises).",
+    "description": "- Ampliative/non-monotonic: the conclusion is not guaranteed\n- The principle applied by `induction law` via appliesInferencePrinciple\n- Induction is inference from particular cases to a universal conclusion, whose conclusion is at best probable given the premises ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
     "essentialAttributes": {},
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -1399,7 +1389,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> inference principle",
-      "subclassOf -> instantiable",
       "subclassOf -> abstract"
     ],
     "relationsIn": [
@@ -1413,7 +1402,7 @@
     "id": "decompositional method",
     "label": "decomp meth(0)",
     "x": 800,
-    "y": 900,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -1446,7 +1435,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> methodological approach",
-      "subclassOf -> instantiable",
       "subclassOf -> abstract"
     ],
     "relationsIn": [],
@@ -1455,61 +1443,10 @@
     "instanceCount": 0
   },
   {
-    "id": "particular observation",
-    "label": "part observ(0)",
-    "x": 1600,
-    "y": 750,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#FF8C00",
-      "border": "#FF8C00",
-      "highlight": {
-        "background": "#FF8C00",
-        "border": "#000"
-      }
-    },
-    "title": "<b>particular observation</b> | evidence_schema<br>---<br>A premise reporting an individual observed instance or case that serves as evidence for inductive generalization.<br>---<br>- A particular observation occupies the intersection of the structural (premise) and epistemic (evidence) roles \u2014 it is both a premise (input to an inference) and evidence (information supporting a proposition)<br>- No direct relation between evidence and premise classes; the intersection is modeled only via the dual classification of particular observation<br>- Particular observations carry specified essentialFeatures and accidentalFeatures (per evidence_schema, which extends aspectedEntity_schema) so that induction laws can be grounded in their essential attributes (guard 6)<br>- An observation is the act of noticing or perceiving a phenomenon and gathering data from direct engagement with the subject of study; such observed cases serve as evidence for inductive generalization ([Wikipedia: \"Observation\"](https://en.wikipedia.org/wiki/Observation))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "evidence_schema",
-    "namespace": "research",
-    "definition": "A premise reporting an individual observed instance or case that serves as evidence for inductive generalization.",
-    "description": "- A particular observation occupies the intersection of the structural (premise) and epistemic (evidence) roles \u2014 it is both a premise (input to an inference) and evidence (information supporting a proposition)\n- No direct relation between evidence and premise classes; the intersection is modeled only via the dual classification of particular observation\n- Particular observations carry specified essentialFeatures and accidentalFeatures (per evidence_schema, which extends aspectedEntity_schema) so that induction laws can be grounded in their essential attributes (guard 6)\n- An observation is the act of noticing or perceiving a phenomenon and gathering data from direct engagement with the subject of study; such observed cases serve as evidence for inductive generalization ([Wikipedia: \"Observation\"](https://en.wikipedia.org/wiki/Observation))",
-    "essentialAttributes": {
-      "bearsOnTruth": true
-    },
-    "accidentalAttributes": {
-      "entityNamespace": "research"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "subclassOf -> abstract",
-      "subclassOf -> premise",
-      "subclassOf -> instantiable",
-      "subclassOf -> evidence",
-      "isPropositionalFormulationOf -> phenomenon",
-      "isPropositionalFormulationOf -> event"
-    ],
-    "relationsIn": [
-      "observational study -> hasPart",
-      "experiment -> hasPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
     "id": "abstract",
     "label": "abstract(58)",
     "x": 0,
-    "y": 300,
+    "y": 150,
     "fixed": {
       "x": true,
       "y": true
@@ -1538,12 +1475,11 @@
       "wikidataItemID": "Q7048977"
     },
     "accidentalAttributes": {
-      "entityNamespace": "meta"
+      "entityNamespace": "meta",
+      "admitsDirectInstances": false
     },
     "essentialFeatures": {},
-    "relationsOut": [
-      "subclassOf -> meta entity"
-    ],
+    "relationsOut": [],
     "relationsIn": [
       "entity -> disjointUnionOf",
       "principle -> subclassOf",
@@ -1554,8 +1490,8 @@
       "concept extension -> subclassOf",
       "propositional argument -> subclassOf",
       "perspective of consideration -> subclassOf",
+      "observation -> subclassOf",
       "concept intension -> subclassOf",
-      "particular observation -> subclassOf",
       "conclusion -> subclassOf",
       "accidental attribute -> subclassOf",
       "research -> subclassOf",
@@ -1567,8 +1503,8 @@
       "problem -> subclassOf",
       "observational research -> subclassOf",
       "aspect -> subclassOf",
-      "evidence -> subclassOf",
       "extrinsic value -> subclassOf",
+      "theory -> subclassOf",
       "theorem -> subclassOf",
       "viewpoint -> subclassOf",
       "facet -> subclassOf",
@@ -1616,7 +1552,7 @@
     "id": "observational study",
     "label": "observ study(1)",
     "x": 200,
-    "y": 1050,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -1649,11 +1585,10 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "hasPart -> particular observation",
+      "hasPart -> observation",
       "dependsOn -> observational research",
       "subclassOf -> concrete",
-      "subclassOf -> event",
-      "subclassOf -> instantiable"
+      "subclassOf -> event"
     ],
     "relationsIn": [
       "experiment -> disjointWith"
@@ -1666,7 +1601,7 @@
     "id": "essential attribute",
     "label": "ess attrib(1)",
     "x": 1400,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -1699,7 +1634,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> attribute",
       "subclassOf -> abstract",
       "disjointWith -> accidental attribute"
@@ -1716,7 +1650,7 @@
     "id": "unification of laws",
     "label": "unification (0)",
     "x": 600,
-    "y": 1050,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -1748,53 +1682,8 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> deductive explanation of law",
       "subclassOf -> abstract"
-    ],
-    "relationsIn": [],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "noninstantiable",
-    "label": "noninstant(0)",
-    "x": 400,
-    "y": 150,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
-      "highlight": {
-        "background": "#4A90D9",
-        "border": "#000"
-      }
-    },
-    "title": "<b>noninstantiable</b> | noninstantiable_schema<br>---<br>An entity that cannot have instances through the instanceOf relation<br>---<br>- Serves as a metaclass or structural framework; supports instantiable entities<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "noninstantiable_schema",
-    "namespace": "meta",
-    "definition": "An entity that cannot have instances through the instanceOf relation",
-    "description": "- Serves as a metaclass or structural framework; supports instantiable entities",
-    "essentialAttributes": {
-      "admitsDirectInstances": false
-    },
-    "accidentalAttributes": {
-      "entityNamespace": "meta"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "sameIdentityAs -> meta entity",
-      "disjointWith -> instantiable"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -1805,7 +1694,7 @@
     "id": "frame of reference",
     "label": "frame ref(0)",
     "x": 1800,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1835,7 +1724,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> conceptual framework",
       "subclassOf -> abstract",
       "partOf -> perspective of consideration"
@@ -1851,7 +1739,7 @@
     "id": "facet",
     "label": "facet(0)",
     "x": 1000,
-    "y": 900,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -1884,7 +1772,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> instantiable",
       "partOf -> aspect"
     ],
     "relationsIn": [
@@ -1898,7 +1785,7 @@
     "id": "experimental research",
     "label": "exper res(2)",
     "x": 600,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1933,7 +1820,6 @@
       "hasPart -> cause",
       "hasPart -> effect",
       "subclassOf -> abstract",
-      "subclassOf -> instantiable",
       "subclassOf -> research"
     ],
     "relationsIn": [
@@ -1948,7 +1834,7 @@
     "id": "reduction to a more general law",
     "label": "reduction to(0)",
     "x": 800,
-    "y": 1050,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -1981,8 +1867,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> deductive explanation of law",
-      "subclassOf -> instantiable"
+      "subclassOf -> deductive explanation of law"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -1993,7 +1878,7 @@
     "id": "aspect",
     "label": "aspect(2)",
     "x": 800,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2025,7 +1910,6 @@
     "relationsOut": [
       "hasPart -> facet",
       "subclassOf -> abstract",
-      "subclassOf -> instantiable",
       "partOf -> perspective of consideration"
     ],
     "relationsIn": [
@@ -2040,7 +1924,7 @@
     "id": "general statement",
     "label": "gen stmt(3)",
     "x": 400,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2053,7 +1937,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>general statement</b> | namespacedEntity_schema<br>---<br>A universal or general proposition that is the conclusion of an inference, whether established inductively from particular observations or deductively from premises.<br>---<br>- Deliberate stance: free-floating propositions (definitions) are excluded from this class<br>- Researchers distinguish universal from existential propositions: a general statement corresponds to the universal case, holding over all members of a domain ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))<br>---<br>Subclasses: 3, Parts: 0, Instances: 0",
+    "title": "<b>general statement</b> | namespacedEntity_schema<br>---<br>A universal or general proposition that is the conclusion of an inference, whether established inductively from observations or deductively from premises.<br>---<br>- Deliberate stance: free-floating propositions (definitions) are excluded from this class<br>- Researchers distinguish universal from existential propositions: a general statement corresponds to the universal case, holding over all members of a domain ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))<br>---<br>Subclasses: 3, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2062,7 +1946,7 @@
     "margin": 10,
     "schema": "namespacedEntity_schema",
     "namespace": "logic",
-    "definition": "A universal or general proposition that is the conclusion of an inference, whether established inductively from particular observations or deductively from premises.",
+    "definition": "A universal or general proposition that is the conclusion of an inference, whether established inductively from observations or deductively from premises.",
     "description": "- Deliberate stance: free-floating propositions (definitions) are excluded from this class\n- Researchers distinguish universal from existential propositions: a general statement corresponds to the universal case, holding over all members of a domain ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))",
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -2071,7 +1955,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> conclusion",
-      "subclassOf -> instantiable",
       "subclassOf -> abstract",
       "subclassOf -> proposition"
     ],
@@ -2086,119 +1969,10 @@
     "instanceCount": 0
   },
   {
-    "id": "instantiable",
-    "label": "instantiabl(64)",
-    "x": 200,
-    "y": 150,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#4A90D9",
-      "border": "#4A90D9",
-      "highlight": {
-        "background": "#4A90D9",
-        "border": "#000"
-      }
-    },
-    "title": "<b>instantiable</b> | instantiable_schema<br>---<br>An entity capable of having instances through the instanceOf relation<br>---<br>- Marks the ability of an entity to admit instances, i.e. to serve as a type for individual members<br>---<br>Subclasses: 64, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "instantiable_schema",
-    "namespace": "meta",
-    "definition": "An entity capable of having instances through the instanceOf relation",
-    "description": "- Marks the ability of an entity to admit instances, i.e. to serve as a type for individual members",
-    "essentialAttributes": {
-      "admitsDirectInstances": true
-    },
-    "accidentalAttributes": {
-      "entityNamespace": "meta"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [],
-    "relationsIn": [
-      "entity -> disjointUnionOf",
-      "axiom -> subclassOf",
-      "experiment -> subclassOf",
-      "propositional argument -> subclassOf",
-      "induction law -> subclassOf",
-      "evidence -> subclassOf",
-      "deduction principle -> subclassOf",
-      "conceptual system -> subclassOf",
-      "perspective of consideration -> subclassOf",
-      "conceptual framework -> subclassOf",
-      "evaluation criteria -> subclassOf",
-      "temporal dimension of consideration -> subclassOf",
-      "interpolation of intermediate causal links -> subclassOf",
-      "essential attribute -> subclassOf",
-      "quantified statement -> subclassOf",
-      "event -> subclassOf",
-      "relational context -> subclassOf",
-      "inference principle -> subclassOf",
-      "hypothesis -> subclassOf",
-      "conclusion -> subclassOf",
-      "unification of laws -> subclassOf",
-      "intrinsic value -> subclassOf",
-      "reduction to a more general law -> subclassOf",
-      "empirical law -> subclassOf",
-      "atomic -> subclassOf",
-      "concept intension -> subclassOf",
-      "decompositional method -> subclassOf",
-      "solution -> subclassOf",
-      "frame -> subclassOf",
-      "concept extension -> subclassOf",
-      "viewpoint -> subclassOf",
-      "attribute -> subclassOf",
-      "frame of reference -> subclassOf",
-      "principle -> subclassOf",
-      "observational research -> subclassOf",
-      "premise -> subclassOf",
-      "induction principle -> subclassOf",
-      "research -> subclassOf",
-      "problem -> subclassOf",
-      "cause -> subclassOf",
-      "phenomenon -> subclassOf",
-      "effect -> subclassOf",
-      "accidental attribute -> subclassOf",
-      "extrinsic value -> subclassOf",
-      "quantified argument -> subclassOf",
-      "law -> subclassOf",
-      "experimental research -> subclassOf",
-      "purpose of consideration -> subclassOf",
-      "aspect -> subclassOf",
-      "aspectual attribute -> subclassOf",
-      "ID attribute -> subclassOf",
-      "particular observation -> subclassOf",
-      "methodological approach -> subclassOf",
-      "observational study -> subclassOf",
-      "system -> subclassOf",
-      "general statement -> subclassOf",
-      "theorem -> subclassOf",
-      "derived law -> subclassOf",
-      "scope of consideration -> subclassOf",
-      "deductive law -> subclassOf",
-      "deductive explanation of law -> subclassOf",
-      "proposition -> subclassOf",
-      "concern -> subclassOf",
-      "formula -> subclassOf",
-      "facet -> subclassOf",
-      "noninstantiable -> disjointWith",
-      "meta entity -> disjointWith"
-    ],
-    "subclassCount": 64,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
     "id": "relational context",
     "label": "rel context(0)",
     "x": 2000,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2228,7 +2002,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> abstract",
       "partOf -> perspective of consideration"
     ],
@@ -2243,7 +2016,7 @@
     "id": "phenomenon",
     "label": "phenomenon(5)",
     "x": 200,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2277,19 +2050,17 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> concrete",
-      "subclassOf -> instantiable",
       "partOf -> conceptual framework",
       "partOf -> conceptual system",
-      "disjointWith -> abstract",
-      "disjointWith -> meta entity"
+      "disjointWith -> abstract"
     ],
     "relationsIn": [
+      "hypothesis -> explains",
+      "theory -> explains",
       "cause -> subclassOf",
       "event -> subclassOf",
       "effect -> subclassOf",
-      "induction law -> generalizesOver",
-      "evidence -> isPropositionalFormulationOf",
-      "particular observation -> isPropositionalFormulationOf"
+      "induction law -> generalizesOver"
     ],
     "subclassCount": 5,
     "partCount": 0,
@@ -2299,7 +2070,7 @@
     "id": "induction law",
     "label": "induct law(0)",
     "x": 1000,
-    "y": 1050,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -2312,7 +2083,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>induction law</b> | induction_law_schema<br>---<br>A general statement that has been established through inductive reasoning from particular observations.<br>---<br>- An induction law is a product of applying the induction principle (not the principle itself)<br>- It is justified by evidential support rather than logical entailment (hence fallible and revisable)<br>- It stands or falls with the body of particular observations (evidence) behind it<br>- Classic example: Kepler's laws as historically induced from observational data<br>- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning<br>- Guard 2 (evidence): an induction law MUST be supported by at least one evidence / particular observation linked via a {instance} hasEvidence {evidence} relation item<br>- Guard 3 (principle): an induction law MUST reference the induction principle applied to those evidences via an {instance} appliesInferencePrinciple {principle} relation item<br>- Guard 4 (exclusion): an induction law MUST NOT be an inference principle \u2014 the two classes are disjoint<br>- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying evidences \u2014 generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked evidences) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step<br>- Guard 6 (evidence-schema constraint): every evidence entity linked via the hasEvidence relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)<br>- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>induction law</b> | induction_law_schema<br>---<br>A general statement that has been established through inductive reasoning from observations.<br>---<br>- An induction law is a product of applying the induction principle (not the principle itself)<br>- It is justified by evidential support rather than logical entailment (hence fallible and revisable)<br>- It stands or falls with the body of observations behind it<br>- Classic example: Kepler's laws as historically induced from observational data<br>- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning<br>- Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item<br>- Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item<br>- Guard 4 (exclusion): an induction law MUST NOT be an inference principle \u2014 the two classes are disjoint<br>- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations \u2014 generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step<br>- Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)<br>- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2321,8 +2092,8 @@
     "margin": 10,
     "schema": "induction_law_schema",
     "namespace": "research",
-    "definition": "A general statement that has been established through inductive reasoning from particular observations.",
-    "description": "- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- It stands or falls with the body of particular observations (evidence) behind it\n- Classic example: Kepler's laws as historically induced from observational data\n- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning\n- Guard 2 (evidence): an induction law MUST be supported by at least one evidence / particular observation linked via a {instance} hasEvidence {evidence} relation item\n- Guard 3 (principle): an induction law MUST reference the induction principle applied to those evidences via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 4 (exclusion): an induction law MUST NOT be an inference principle \u2014 the two classes are disjoint\n- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying evidences \u2014 generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked evidences) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step\n- Guard 6 (evidence-schema constraint): every evidence entity linked via the hasEvidence relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)\n- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
+    "definition": "A general statement that has been established through inductive reasoning from observations.",
+    "description": "- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- It stands or falls with the body of observations behind it\n- Classic example: Kepler's laws as historically induced from observational data\n- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning\n- Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item\n- Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 4 (exclusion): an induction law MUST NOT be an inference principle \u2014 the two classes are disjoint\n- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations \u2014 generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step\n- Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)\n- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
     "essentialAttributes": {
       "isEvidentiallySupported": true
     },
@@ -2331,13 +2102,12 @@
     },
     "essentialFeatures": {
       "generalizedEssentialAttributes": [
-        "underlyingEvidenceEssentialAttribute"
+        "underlyingObservationEssentialAttribute"
       ]
     },
     "relationsOut": [
       "dependsOn -> inference principle",
       "subclassOf -> law",
-      "subclassOf -> instantiable",
       "subclassOf -> conclusion",
       "subclassOf -> general statement",
       "subclassOf -> abstract",
@@ -2356,7 +2126,7 @@
     "id": "viewpoint",
     "label": "viewpoint(0)",
     "x": 2200,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2387,7 +2157,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> instantiable",
       "partOf -> perspective of consideration"
     ],
     "relationsIn": [
@@ -2401,7 +2170,7 @@
     "id": "deductive law",
     "label": "deduct law(0)",
     "x": 1200,
-    "y": 1050,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -2437,7 +2206,6 @@
       "subclassOf -> conclusion",
       "subclassOf -> abstract",
       "subclassOf -> law",
-      "subclassOf -> instantiable",
       "disjointWith -> inference principle",
       "disjointWith -> induction law"
     ],
@@ -2453,7 +2221,7 @@
     "id": "temporal dimension of consideration",
     "label": "temp dim(0)",
     "x": 2400,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2483,7 +2251,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> abstract",
       "partOf -> perspective of consideration"
     ],
@@ -2498,7 +2265,7 @@
     "id": "attribute",
     "label": "attribute(4)",
     "x": 600,
-    "y": 450,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -2533,8 +2300,7 @@
     "relationsOut": [
       "disjointUnionOf -> essential attribute",
       "disjointUnionOf -> accidental attribute",
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [
       "essential attribute -> subclassOf",
@@ -2549,7 +2315,7 @@
     "id": "purpose of consideration",
     "label": "purpose(0)",
     "x": 2600,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2579,7 +2345,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> abstract",
       "partOf -> perspective of consideration"
     ],
@@ -2592,10 +2357,10 @@
     "instanceCount": 0
   },
   {
-    "id": "evidence",
-    "label": "evidence(1)",
-    "x": 1000,
-    "y": 450,
+    "id": "observation",
+    "label": "observation(0)",
+    "x": 2000,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -2608,17 +2373,17 @@
         "border": "#000"
       }
     },
-    "title": "<b>evidence</b> | evidence_schema<br>---<br>Information (observations, data, facts) that supports or bears on the truth of a proposition within an inference.<br>---<br>- Evidence plays an epistemic/justificatory role, contrasted with the structural premise role<br>- Evidence is orthogonal to premise: deductive premises can be axioms or hypotheses (no evidence needed), and evidence becomes a premise only when formulated as a statement inside an inference<br>- Evidence entities carry specified essentialFeatures and accidentalFeatures (per evidence_schema, which extends aspectedEntity_schema) so that induction laws can be grounded in the essential attributes of their evidences (guard 6)<br>- Evidence is central to induction since inductive conclusions are supported rather than entailed<br>- Evidence for a proposition is what supports it, usually understood as an indication that the proposition is true ([Wikipedia: \"Evidence\"](https://en.wikipedia.org/wiki/Evidence))<br>---<br>Subclasses: 1, Parts: 0, Instances: 0",
+    "title": "<b>observation</b> | observation_schema<br>---<br>Information obtained by noticing or perceiving a phenomenon and gathering data from direct engagement with the subject of study, which serves as evidence for inductive generalization.<br>---<br>- An observation plays an epistemic/justificatory role, contrasted with the structural premise role<br>- An observation is orthogonal to premise: deductive premises can be axioms or hypotheses (no observation needed), and an observation becomes a premise only when formulated as a statement inside an inference (via isPropositionalFormulationOf)<br>- Observation entities carry specified essentialFeatures and accidentalFeatures (per observation_schema, which extends aspectedEntity_schema) so that induction laws can be grounded in the essential attributes of their observations (guard 6)<br>- Observation is central to induction since inductive conclusions are supported rather than entailed<br>- An observation is the act of noticing or perceiving a phenomenon and gathering data from direct engagement with the subject of study; such observed cases serve as evidence for inductive generalization ([Wikipedia: \"Observation\"](https://en.wikipedia.org/wiki/Observation))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
       "size": 14
     },
     "margin": 10,
-    "schema": "evidence_schema",
+    "schema": "observation_schema",
     "namespace": "research",
-    "definition": "Information (observations, data, facts) that supports or bears on the truth of a proposition within an inference.",
-    "description": "- Evidence plays an epistemic/justificatory role, contrasted with the structural premise role\n- Evidence is orthogonal to premise: deductive premises can be axioms or hypotheses (no evidence needed), and evidence becomes a premise only when formulated as a statement inside an inference\n- Evidence entities carry specified essentialFeatures and accidentalFeatures (per evidence_schema, which extends aspectedEntity_schema) so that induction laws can be grounded in the essential attributes of their evidences (guard 6)\n- Evidence is central to induction since inductive conclusions are supported rather than entailed\n- Evidence for a proposition is what supports it, usually understood as an indication that the proposition is true ([Wikipedia: \"Evidence\"](https://en.wikipedia.org/wiki/Evidence))",
+    "definition": "Information obtained by noticing or perceiving a phenomenon and gathering data from direct engagement with the subject of study, which serves as evidence for inductive generalization.",
+    "description": "- An observation plays an epistemic/justificatory role, contrasted with the structural premise role\n- An observation is orthogonal to premise: deductive premises can be axioms or hypotheses (no observation needed), and an observation becomes a premise only when formulated as a statement inside an inference (via isPropositionalFormulationOf)\n- Observation entities carry specified essentialFeatures and accidentalFeatures (per observation_schema, which extends aspectedEntity_schema) so that induction laws can be grounded in the essential attributes of their observations (guard 6)\n- Observation is central to induction since inductive conclusions are supported rather than entailed\n- An observation is the act of noticing or perceiving a phenomenon and gathering data from direct engagement with the subject of study; such observed cases serve as evidence for inductive generalization ([Wikipedia: \"Observation\"](https://en.wikipedia.org/wiki/Observation))",
     "essentialAttributes": {
       "bearsOnTruth": true
     },
@@ -2627,14 +2392,13 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
-      "subclassOf -> abstract",
-      "isPropositionalFormulationOf -> phenomenon"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [
-      "particular observation -> subclassOf"
+      "observational study -> hasPart",
+      "experiment -> hasPart"
     ],
-    "subclassCount": 1,
+    "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -2642,7 +2406,7 @@
     "id": "interpolation of intermediate causal links",
     "label": "interpolatio(0)",
     "x": 1400,
-    "y": 1050,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -2675,7 +2439,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> deductive explanation of law",
-      "subclassOf -> instantiable",
       "subclassOf -> abstract"
     ],
     "relationsIn": [],
@@ -2687,7 +2450,7 @@
     "id": "event",
     "label": "event(2)",
     "x": 400,
-    "y": 900,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -2719,15 +2482,13 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> phenomenon",
       "subclassOf -> concrete",
       "disjointWith -> abstract"
     ],
     "relationsIn": [
       "observational study -> subclassOf",
-      "experiment -> subclassOf",
-      "particular observation -> isPropositionalFormulationOf"
+      "experiment -> subclassOf"
     ],
     "subclassCount": 2,
     "partCount": 0,
@@ -2737,7 +2498,7 @@
     "id": "theorem",
     "label": "theorem(0)",
     "x": 1600,
-    "y": 1050,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -2768,8 +2529,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "sameIdentityAs -> deductive law",
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -2780,7 +2540,7 @@
     "id": "effect",
     "label": "effect(0)",
     "x": 1200,
-    "y": 900,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -2814,7 +2574,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> concrete",
-      "subclassOf -> instantiable",
       "subclassOf -> phenomenon"
     ],
     "relationsIn": [
@@ -2829,7 +2588,7 @@
     "id": "concept extension",
     "label": "concept ext(0)",
     "x": 2200,
-    "y": 450,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -2861,8 +2620,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -2873,7 +2631,7 @@
     "id": "scope of consideration",
     "label": "scope(0)",
     "x": 2800,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2904,7 +2662,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> instantiable",
       "partOf -> perspective of consideration"
     ],
     "relationsIn": [
@@ -2918,7 +2675,7 @@
     "id": "frame",
     "label": "frame(0)",
     "x": 2200,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -2951,8 +2708,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> conceptual framework",
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -2963,7 +2719,7 @@
     "id": "intrinsic value",
     "label": "int value(0)",
     "x": 2400,
-    "y": 450,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -2996,7 +2752,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> abstract",
       "disjointWith -> extrinsic value"
     ],
@@ -3009,7 +2764,7 @@
     "id": "deductive explanation of law",
     "label": "deductive ex(3)",
     "x": 0,
-    "y": 900,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -3040,8 +2795,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> methodological approach",
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [
       "reduction to a more general law -> subclassOf",
@@ -3056,7 +2810,7 @@
     "id": "conclusion",
     "label": "conclusion(4)",
     "x": 600,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -3089,7 +2843,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> instantiable",
       "subclassOf -> proposition"
     ],
     "relationsIn": [
@@ -3107,7 +2860,7 @@
     "id": "hypothesis",
     "label": "hypothesis(0)",
     "x": 3000,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -3120,7 +2873,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>hypothesis</b> | namespacedEntity_schema<br>---<br>A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law.<br>---<br>- Plays the structural role of `premise` in deductive inference<br>- Testable/falsifiable; may be supported by evidence (hypothesisHasEvidence) or falsified by counter-evidence (hypothesisHasFalsifyingEvidence), and contribute to establishing a law (hypothesisSupportsLaw)<br>- Not yet established through inference (unlike `law`)<br>- May serve as the required content of a `concern` (concernHasHypothesis)<br>- A hypothesis is a proposed explanation for a phenomenon; a scientific hypothesis must be based on observations and make a testable, reproducible prediction ([Wikipedia: \"Hypothesis\"](https://en.wikipedia.org/wiki/Hypothesis))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>hypothesis</b> | namespacedEntity_schema<br>---<br>A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law.<br>---<br>- Plays the structural role of `premise` in deductive inference<br>- Testable/falsifiable; may be supported by an observation (hypothesisHasObservation) or falsified by counter-observation (hypothesisHasFalsifyingObservation), and contribute to establishing a law (hypothesisSupportsLaw)<br>- Not yet established through inference (unlike `law`)<br>- May serve as the required content of a `concern` (concernHasHypothesis)<br>- A hypothesis is a proposed explanation for a phenomenon; a scientific hypothesis must be based on observations and make a testable, reproducible prediction ([Wikipedia: \"Hypothesis\"](https://en.wikipedia.org/wiki/Hypothesis))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -3130,7 +2883,7 @@
     "schema": "namespacedEntity_schema",
     "namespace": "logic",
     "definition": "A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law.",
-    "description": "- Plays the structural role of `premise` in deductive inference\n- Testable/falsifiable; may be supported by evidence (hypothesisHasEvidence) or falsified by counter-evidence (hypothesisHasFalsifyingEvidence), and contribute to establishing a law (hypothesisSupportsLaw)\n- Not yet established through inference (unlike `law`)\n- May serve as the required content of a `concern` (concernHasHypothesis)\n- A hypothesis is a proposed explanation for a phenomenon; a scientific hypothesis must be based on observations and make a testable, reproducible prediction ([Wikipedia: \"Hypothesis\"](https://en.wikipedia.org/wiki/Hypothesis))",
+    "description": "- Plays the structural role of `premise` in deductive inference\n- Testable/falsifiable; may be supported by an observation (hypothesisHasObservation) or falsified by counter-observation (hypothesisHasFalsifyingObservation), and contribute to establishing a law (hypothesisSupportsLaw)\n- Not yet established through inference (unlike `law`)\n- May serve as the required content of a `concern` (concernHasHypothesis)\n- A hypothesis is a proposed explanation for a phenomenon; a scientific hypothesis must be based on observations and make a testable, reproducible prediction ([Wikipedia: \"Hypothesis\"](https://en.wikipedia.org/wiki/Hypothesis))",
     "essentialAttributes": {
       "wikidataItemID": "Q41719"
     },
@@ -3139,12 +2892,15 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
+      "conceptuallyContainedIn -> theory",
+      "explains -> phenomenon",
       "subclassOf -> premise",
       "subclassOf -> abstract"
     ],
     "relationsIn": [
-      "axiom -> disjointWith"
+      "theory -> disjointWith",
+      "axiom -> disjointWith",
+      "theory -> hasConceptualPart"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -3154,7 +2910,7 @@
     "id": "empirical law",
     "label": "empirical la(0)",
     "x": 1800,
-    "y": 1050,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -3186,13 +2942,12 @@
     },
     "essentialFeatures": {
       "generalizedEssentialAttributes": [
-        "underlyingEvidenceEssentialAttribute"
+        "underlyingObservationEssentialAttribute"
       ]
     },
     "relationsOut": [
       "sameIdentityAs -> induction law",
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -3203,7 +2958,7 @@
     "id": "formula",
     "label": "formula(0)",
     "x": 2600,
-    "y": 450,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -3235,8 +2990,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -3247,7 +3001,7 @@
     "id": "accidental attribute",
     "label": "accid attr(0)",
     "x": 2400,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -3281,7 +3035,6 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> instantiable",
       "subclassOf -> attribute"
     ],
     "relationsIn": [
@@ -3296,7 +3049,7 @@
     "id": "extrinsic value",
     "label": "ext value(0)",
     "x": 2800,
-    "y": 450,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -3328,8 +3081,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [
       "intrinsic value -> disjointWith"
@@ -3340,9 +3092,9 @@
   },
   {
     "id": "system",
-    "label": "system(6)",
+    "label": "system(7)",
     "x": 200,
-    "y": 450,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -3355,7 +3107,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>system</b> | system_schema<br>---<br>A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.<br>---<br>- Characterized by boundaries, structure, function, and emergent properties<br>- A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole, described by its boundaries, structure and purpose ([Wikipedia: \"System\"](https://en.wikipedia.org/wiki/System))<br>---<br>Subclasses: 6, Parts: 0, Instances: 0",
+    "title": "<b>system</b> | system_schema<br>---<br>A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.<br>---<br>- Characterized by boundaries, structure, function, and emergent properties<br>- A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole, described by its boundaries, structure and purpose ([Wikipedia: \"System\"](https://en.wikipedia.org/wiki/System))<br>---<br>Subclasses: 7, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -3377,8 +3129,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [
       "propositional argument -> subclassOf",
@@ -3386,7 +3137,7 @@
       "quantified argument -> subclassOf",
       "conceptual system -> subclassOf"
     ],
-    "subclassCount": 6,
+    "subclassCount": 7,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -3394,7 +3145,7 @@
     "id": "evaluation criteria",
     "label": "eval crit(0)",
     "x": 3200,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -3424,7 +3175,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> abstract",
       "partOf -> perspective of consideration"
     ],
@@ -3439,7 +3189,7 @@
     "id": "principle",
     "label": "principle(3)",
     "x": 800,
-    "y": 450,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -3469,8 +3219,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [
       "inference principle -> subclassOf"
@@ -3483,7 +3232,7 @@
     "id": "deduction principle",
     "label": "deduct princ(0)",
     "x": 3400,
-    "y": 750,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -3513,7 +3262,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> instantiable",
       "subclassOf -> inference principle",
       "subclassOf -> abstract",
       "disjointWith -> induction principle"
@@ -3527,7 +3275,7 @@
     "id": "aspectual attribute",
     "label": "aspect attr(0)",
     "x": 2600,
-    "y": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -3560,8 +3308,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> attribute",
-      "subclassOf -> abstract",
-      "subclassOf -> instantiable"
+      "subclassOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -3572,6 +3319,42 @@
         const allEdges = [
   {
     "id": 0,
+    "from": "hypothesis",
+    "to": "theory",
+    "label": "conceptuallyContainedIn",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "conceptuallyContainedIn: hypothesis \u2192 theory",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 1,
+    "from": "law",
+    "to": "theory",
+    "label": "conceptuallyContainedIn",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "conceptuallyContainedIn: law \u2192 theory",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 2,
     "from": "perspective of consideration",
     "to": "frame of reference",
     "label": "hasPart",
@@ -3589,7 +3372,7 @@
     "possible": false
   },
   {
-    "id": 1,
+    "id": 3,
     "from": "experimental research",
     "to": "cause",
     "label": "hasPart",
@@ -3607,7 +3390,7 @@
     "possible": false
   },
   {
-    "id": 2,
+    "id": 4,
     "from": "research",
     "to": "methodological approach",
     "label": "hasPart",
@@ -3625,7 +3408,7 @@
     "possible": false
   },
   {
-    "id": 3,
+    "id": 5,
     "from": "experiment",
     "to": "cause",
     "label": "hasPart",
@@ -3643,7 +3426,25 @@
     "possible": false
   },
   {
-    "id": 4,
+    "id": 6,
+    "from": "observational study",
+    "to": "observation",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: observational study \u2192 observation",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    },
+    "possible": false
+  },
+  {
+    "id": 7,
     "from": "research",
     "to": "perspective of consideration",
     "label": "hasPart",
@@ -3661,7 +3462,7 @@
     "possible": false
   },
   {
-    "id": 5,
+    "id": 8,
     "from": "perspective of consideration",
     "to": "methodological approach",
     "label": "hasPart",
@@ -3679,7 +3480,7 @@
     "possible": false
   },
   {
-    "id": 6,
+    "id": 9,
     "from": "perspective of consideration",
     "to": "scope of consideration",
     "label": "hasPart",
@@ -3697,7 +3498,7 @@
     "possible": false
   },
   {
-    "id": 7,
+    "id": 10,
     "from": "perspective of consideration",
     "to": "temporal dimension of consideration",
     "label": "hasPart",
@@ -3715,7 +3516,25 @@
     "possible": false
   },
   {
-    "id": 8,
+    "id": 11,
+    "from": "experiment",
+    "to": "observation",
+    "label": "hasPart",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "hasPart: experiment \u2192 observation",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    },
+    "possible": false
+  },
+  {
+    "id": 12,
     "from": "experimental research",
     "to": "effect",
     "label": "hasPart",
@@ -3733,7 +3552,7 @@
     "possible": false
   },
   {
-    "id": 9,
+    "id": 13,
     "from": "aspect",
     "to": "facet",
     "label": "hasPart",
@@ -3751,7 +3570,7 @@
     "possible": false
   },
   {
-    "id": 10,
+    "id": 14,
     "from": "perspective of consideration",
     "to": "aspect",
     "label": "hasPart",
@@ -3769,7 +3588,7 @@
     "possible": false
   },
   {
-    "id": 11,
+    "id": 15,
     "from": "perspective of consideration",
     "to": "evaluation criteria",
     "label": "hasPart",
@@ -3787,7 +3606,7 @@
     "possible": false
   },
   {
-    "id": 12,
+    "id": 16,
     "from": "experiment",
     "to": "effect",
     "label": "hasPart",
@@ -3805,25 +3624,7 @@
     "possible": false
   },
   {
-    "id": 13,
-    "from": "observational study",
-    "to": "particular observation",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: observational study \u2192 particular observation",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 14,
+    "id": 17,
     "from": "perspective of consideration",
     "to": "purpose of consideration",
     "label": "hasPart",
@@ -3841,25 +3642,7 @@
     "possible": false
   },
   {
-    "id": 15,
-    "from": "experiment",
-    "to": "particular observation",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: experiment \u2192 particular observation",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 16,
+    "id": 18,
     "from": "research",
     "to": "conceptual framework",
     "label": "hasPart",
@@ -3877,7 +3660,7 @@
     "possible": false
   },
   {
-    "id": 17,
+    "id": 19,
     "from": "perspective of consideration",
     "to": "relational context",
     "label": "hasPart",
@@ -3895,7 +3678,7 @@
     "possible": false
   },
   {
-    "id": 18,
+    "id": 20,
     "from": "perspective of consideration",
     "to": "viewpoint",
     "label": "hasPart",
@@ -3913,7 +3696,7 @@
     "possible": false
   },
   {
-    "id": 19,
+    "id": 21,
     "from": "concern",
     "to": "purpose of consideration",
     "label": "dependsOn",
@@ -3931,7 +3714,7 @@
     "possible": false
   },
   {
-    "id": 20,
+    "id": 22,
     "from": "law",
     "to": "inference principle",
     "label": "dependsOn",
@@ -3949,7 +3732,7 @@
     "possible": false
   },
   {
-    "id": 21,
+    "id": 23,
     "from": "observational study",
     "to": "observational research",
     "label": "dependsOn",
@@ -3967,7 +3750,7 @@
     "possible": false
   },
   {
-    "id": 22,
+    "id": 24,
     "from": "experiment",
     "to": "experimental research",
     "label": "dependsOn",
@@ -3985,7 +3768,7 @@
     "possible": false
   },
   {
-    "id": 23,
+    "id": 25,
     "from": "induction law",
     "to": "inference principle",
     "label": "dependsOn",
@@ -4003,7 +3786,7 @@
     "possible": false
   },
   {
-    "id": 24,
+    "id": 26,
     "from": "entity",
     "to": "concrete",
     "label": "disjointUnionOf",
@@ -4021,7 +3804,7 @@
     "possible": false
   },
   {
-    "id": 25,
+    "id": 27,
     "from": "entity",
     "to": "abstract",
     "label": "disjointUnionOf",
@@ -4039,7 +3822,7 @@
     "possible": false
   },
   {
-    "id": 26,
+    "id": 28,
     "from": "attribute",
     "to": "essential attribute",
     "label": "disjointUnionOf",
@@ -4057,7 +3840,7 @@
     "possible": false
   },
   {
-    "id": 27,
+    "id": 29,
     "from": "attribute",
     "to": "accidental attribute",
     "label": "disjointUnionOf",
@@ -4067,42 +3850,6 @@
     "dashes": false,
     "arrows": "to",
     "title": "disjointUnionOf: attribute \u2192 accidental attribute",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#9370DB"
-    },
-    "possible": false
-  },
-  {
-    "id": 28,
-    "from": "entity",
-    "to": "meta entity",
-    "label": "disjointUnionOf",
-    "color": {
-      "color": "#9370DB"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "disjointUnionOf: entity \u2192 meta entity",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#9370DB"
-    },
-    "possible": false
-  },
-  {
-    "id": 29,
-    "from": "entity",
-    "to": "instantiable",
-    "label": "disjointUnionOf",
-    "color": {
-      "color": "#9370DB"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "disjointUnionOf: entity \u2192 instantiable",
     "font": {
       "size": 10,
       "align": "middle",
@@ -4133,27 +3880,6 @@
   },
   {
     "id": 31,
-    "from": "noninstantiable",
-    "to": "meta entity",
-    "label": "sameIdentityAs",
-    "color": {
-      "color": "#000000"
-    },
-    "dashes": [
-      2,
-      5
-    ],
-    "arrows": "to",
-    "title": "sameIdentityAs: noninstantiable \u2192 meta entity",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#000000"
-    },
-    "possible": false
-  },
-  {
-    "id": 32,
     "from": "empirical law",
     "to": "induction law",
     "label": "sameIdentityAs",
@@ -4174,7 +3900,7 @@
     "possible": false
   },
   {
-    "id": 33,
+    "id": 32,
     "from": "derived law",
     "to": "deductive law",
     "label": "sameIdentityAs",
@@ -4195,25 +3921,61 @@
     "possible": false
   },
   {
-    "id": 34,
-    "from": "instantiable",
-    "to": "axiom",
-    "label": "subclassOf",
+    "id": 33,
+    "from": "theory",
+    "to": "law",
+    "label": "explains",
     "color": {
-      "color": "#4A90D9"
+      "color": "#999999"
     },
     "dashes": false,
     "arrows": "to",
-    "title": "subclassOf: axiom \u2192 instantiable",
+    "title": "explains: theory \u2192 law",
     "font": {
       "size": 10,
       "align": "middle",
-      "color": "#4A90D9"
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 34,
+    "from": "hypothesis",
+    "to": "phenomenon",
+    "label": "explains",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "explains: hypothesis \u2192 phenomenon",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
     },
     "possible": false
   },
   {
     "id": 35,
+    "from": "theory",
+    "to": "phenomenon",
+    "label": "explains",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "explains: theory \u2192 phenomenon",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 36,
     "from": "abstract",
     "to": "principle",
     "label": "subclassOf",
@@ -4223,24 +3985,6 @@
     "dashes": false,
     "arrows": "to",
     "title": "subclassOf: principle \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 36,
-    "from": "instantiable",
-    "to": "experiment",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: experiment \u2192 instantiable",
     "font": {
       "size": 10,
       "align": "middle",
@@ -4286,24 +4030,6 @@
   },
   {
     "id": 39,
-    "from": "instantiable",
-    "to": "propositional argument",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: propositional argument \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 40,
     "from": "abstract",
     "to": "quantified argument",
     "label": "subclassOf",
@@ -4321,43 +4047,7 @@
     "possible": false
   },
   {
-    "id": 41,
-    "from": "instantiable",
-    "to": "induction law",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: induction law \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 42,
-    "from": "instantiable",
-    "to": "evidence",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: evidence \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 43,
+    "id": 40,
     "from": "abstract",
     "to": "scope of consideration",
     "label": "subclassOf",
@@ -4375,25 +4065,7 @@
     "possible": false
   },
   {
-    "id": 44,
-    "from": "instantiable",
-    "to": "deduction principle",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: deduction principle \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 45,
+    "id": 41,
     "from": "abstract",
     "to": "empirical law",
     "label": "subclassOf",
@@ -4411,25 +4083,7 @@
     "possible": false
   },
   {
-    "id": 46,
-    "from": "instantiable",
-    "to": "conceptual system",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: conceptual system \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 47,
+    "id": 42,
     "from": "conceptual framework",
     "to": "frame",
     "label": "subclassOf",
@@ -4447,61 +4101,7 @@
     "possible": false
   },
   {
-    "id": 48,
-    "from": "instantiable",
-    "to": "perspective of consideration",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: perspective of consideration \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 49,
-    "from": "instantiable",
-    "to": "conceptual framework",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: conceptual framework \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 50,
-    "from": "instantiable",
-    "to": "evaluation criteria",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: evaluation criteria \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 51,
+    "id": 43,
     "from": "abstract",
     "to": "concept extension",
     "label": "subclassOf",
@@ -4519,7 +4119,7 @@
     "possible": false
   },
   {
-    "id": 52,
+    "id": 44,
     "from": "deductive explanation of law",
     "to": "reduction to a more general law",
     "label": "subclassOf",
@@ -4537,7 +4137,7 @@
     "possible": false
   },
   {
-    "id": 53,
+    "id": 45,
     "from": "abstract",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -4555,7 +4155,7 @@
     "possible": false
   },
   {
-    "id": 54,
+    "id": 46,
     "from": "abstract",
     "to": "perspective of consideration",
     "label": "subclassOf",
@@ -4573,16 +4173,16 @@
     "possible": false
   },
   {
-    "id": 55,
-    "from": "instantiable",
-    "to": "temporal dimension of consideration",
+    "id": 47,
+    "from": "abstract",
+    "to": "observation",
     "label": "subclassOf",
     "color": {
       "color": "#4A90D9"
     },
     "dashes": false,
     "arrows": "to",
-    "title": "subclassOf: temporal dimension of consideration \u2192 instantiable",
+    "title": "subclassOf: observation \u2192 abstract",
     "font": {
       "size": 10,
       "align": "middle",
@@ -4591,7 +4191,7 @@
     "possible": false
   },
   {
-    "id": 56,
+    "id": 48,
     "from": "conclusion",
     "to": "induction law",
     "label": "subclassOf",
@@ -4609,7 +4209,7 @@
     "possible": false
   },
   {
-    "id": 57,
+    "id": 49,
     "from": "concrete",
     "to": "effect",
     "label": "subclassOf",
@@ -4627,7 +4227,7 @@
     "possible": false
   },
   {
-    "id": 58,
+    "id": 50,
     "from": "deductive explanation of law",
     "to": "interpolation of intermediate causal links",
     "label": "subclassOf",
@@ -4645,25 +4245,7 @@
     "possible": false
   },
   {
-    "id": 59,
-    "from": "instantiable",
-    "to": "interpolation of intermediate causal links",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: interpolation of intermediate causal links \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 60,
+    "id": 51,
     "from": "methodological approach",
     "to": "decompositional method",
     "label": "subclassOf",
@@ -4681,7 +4263,7 @@
     "possible": false
   },
   {
-    "id": 61,
+    "id": 52,
     "from": "abstract",
     "to": "concept intension",
     "label": "subclassOf",
@@ -4699,7 +4281,7 @@
     "possible": false
   },
   {
-    "id": 62,
+    "id": 53,
     "from": "proposition",
     "to": "quantified statement",
     "label": "subclassOf",
@@ -4717,43 +4299,7 @@
     "possible": false
   },
   {
-    "id": 63,
-    "from": "instantiable",
-    "to": "essential attribute",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: essential attribute \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 64,
-    "from": "abstract",
-    "to": "particular observation",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: particular observation \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 65,
+    "id": 54,
     "from": "inference principle",
     "to": "induction principle",
     "label": "subclassOf",
@@ -4771,25 +4317,7 @@
     "possible": false
   },
   {
-    "id": 66,
-    "from": "instantiable",
-    "to": "quantified statement",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: quantified statement \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 67,
+    "id": 55,
     "from": "inference principle",
     "to": "deduction principle",
     "label": "subclassOf",
@@ -4807,25 +4335,7 @@
     "possible": false
   },
   {
-    "id": 68,
-    "from": "instantiable",
-    "to": "event",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: event \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 69,
+    "id": 56,
     "from": "proposition",
     "to": "axiom",
     "label": "subclassOf",
@@ -4843,25 +4353,7 @@
     "possible": false
   },
   {
-    "id": 70,
-    "from": "instantiable",
-    "to": "relational context",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: relational context \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 71,
+    "id": 57,
     "from": "abstract",
     "to": "conclusion",
     "label": "subclassOf",
@@ -4879,25 +4371,7 @@
     "possible": false
   },
   {
-    "id": 72,
-    "from": "premise",
-    "to": "particular observation",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: particular observation \u2192 premise",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 73,
+    "id": 58,
     "from": "general statement",
     "to": "deductive law",
     "label": "subclassOf",
@@ -4915,25 +4389,7 @@
     "possible": false
   },
   {
-    "id": 74,
-    "from": "instantiable",
-    "to": "inference principle",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: inference principle \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 75,
+    "id": 59,
     "from": "essential attribute",
     "to": "ID attribute",
     "label": "subclassOf",
@@ -4951,7 +4407,7 @@
     "possible": false
   },
   {
-    "id": 76,
+    "id": 60,
     "from": "principle",
     "to": "inference principle",
     "label": "subclassOf",
@@ -4969,7 +4425,7 @@
     "possible": false
   },
   {
-    "id": 77,
+    "id": 61,
     "from": "abstract",
     "to": "accidental attribute",
     "label": "subclassOf",
@@ -4987,7 +4443,7 @@
     "possible": false
   },
   {
-    "id": 78,
+    "id": 62,
     "from": "abstract",
     "to": "research",
     "label": "subclassOf",
@@ -5005,7 +4461,7 @@
     "possible": false
   },
   {
-    "id": 79,
+    "id": 63,
     "from": "abstract",
     "to": "derived law",
     "label": "subclassOf",
@@ -5023,7 +4479,7 @@
     "possible": false
   },
   {
-    "id": 80,
+    "id": 64,
     "from": "abstract",
     "to": "inference principle",
     "label": "subclassOf",
@@ -5041,7 +4497,7 @@
     "possible": false
   },
   {
-    "id": 81,
+    "id": 65,
     "from": "attribute",
     "to": "essential attribute",
     "label": "subclassOf",
@@ -5059,7 +4515,7 @@
     "possible": false
   },
   {
-    "id": 82,
+    "id": 66,
     "from": "methodological approach",
     "to": "deductive explanation of law",
     "label": "subclassOf",
@@ -5077,7 +4533,7 @@
     "possible": false
   },
   {
-    "id": 83,
+    "id": 67,
     "from": "research",
     "to": "observational research",
     "label": "subclassOf",
@@ -5095,7 +4551,7 @@
     "possible": false
   },
   {
-    "id": 84,
+    "id": 68,
     "from": "phenomenon",
     "to": "cause",
     "label": "subclassOf",
@@ -5113,7 +4569,7 @@
     "possible": false
   },
   {
-    "id": 85,
+    "id": 69,
     "from": "abstract",
     "to": "concern",
     "label": "subclassOf",
@@ -5131,7 +4587,7 @@
     "possible": false
   },
   {
-    "id": 86,
+    "id": 70,
     "from": "abstract",
     "to": "methodological approach",
     "label": "subclassOf",
@@ -5149,25 +4605,7 @@
     "possible": false
   },
   {
-    "id": 87,
-    "from": "instantiable",
-    "to": "hypothesis",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: hypothesis \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 88,
+    "id": 71,
     "from": "abstract",
     "to": "frame",
     "label": "subclassOf",
@@ -5185,7 +4623,7 @@
     "possible": false
   },
   {
-    "id": 89,
+    "id": 72,
     "from": "abstract",
     "to": "problem",
     "label": "subclassOf",
@@ -5203,7 +4641,7 @@
     "possible": false
   },
   {
-    "id": 90,
+    "id": 73,
     "from": "abstract",
     "to": "observational research",
     "label": "subclassOf",
@@ -5221,7 +4659,7 @@
     "possible": false
   },
   {
-    "id": 91,
+    "id": 74,
     "from": "abstract",
     "to": "aspect",
     "label": "subclassOf",
@@ -5239,115 +4677,7 @@
     "possible": false
   },
   {
-    "id": 92,
-    "from": "instantiable",
-    "to": "conclusion",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: conclusion \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 93,
-    "from": "instantiable",
-    "to": "unification of laws",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: unification of laws \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 94,
-    "from": "instantiable",
-    "to": "intrinsic value",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: intrinsic value \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 95,
-    "from": "instantiable",
-    "to": "reduction to a more general law",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: reduction to a more general law \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 96,
-    "from": "abstract",
-    "to": "evidence",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: evidence \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 97,
-    "from": "meta entity",
-    "to": "concrete",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: concrete \u2192 meta entity",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 98,
+    "id": 75,
     "from": "abstract",
     "to": "extrinsic value",
     "label": "subclassOf",
@@ -5365,25 +4695,7 @@
     "possible": false
   },
   {
-    "id": 99,
-    "from": "instantiable",
-    "to": "empirical law",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: empirical law \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 100,
+    "id": 76,
     "from": "phenomenon",
     "to": "event",
     "label": "subclassOf",
@@ -5401,16 +4713,16 @@
     "possible": false
   },
   {
-    "id": 101,
-    "from": "instantiable",
-    "to": "atomic",
+    "id": 77,
+    "from": "abstract",
+    "to": "theory",
     "label": "subclassOf",
     "color": {
       "color": "#4A90D9"
     },
     "dashes": false,
     "arrows": "to",
-    "title": "subclassOf: atomic \u2192 instantiable",
+    "title": "subclassOf: theory \u2192 abstract",
     "font": {
       "size": 10,
       "align": "middle",
@@ -5419,25 +4731,7 @@
     "possible": false
   },
   {
-    "id": 102,
-    "from": "instantiable",
-    "to": "concept intension",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: concept intension \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 103,
+    "id": 78,
     "from": "abstract",
     "to": "theorem",
     "label": "subclassOf",
@@ -5455,7 +4749,7 @@
     "possible": false
   },
   {
-    "id": 104,
+    "id": 79,
     "from": "conclusion",
     "to": "deductive law",
     "label": "subclassOf",
@@ -5473,25 +4767,7 @@
     "possible": false
   },
   {
-    "id": 105,
-    "from": "instantiable",
-    "to": "decompositional method",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: decompositional method \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 106,
+    "id": 80,
     "from": "abstract",
     "to": "viewpoint",
     "label": "subclassOf",
@@ -5509,7 +4785,7 @@
     "possible": false
   },
   {
-    "id": 107,
+    "id": 81,
     "from": "concrete",
     "to": "phenomenon",
     "label": "subclassOf",
@@ -5527,25 +4803,7 @@
     "possible": false
   },
   {
-    "id": 108,
-    "from": "instantiable",
-    "to": "solution",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: solution \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 109,
+    "id": 82,
     "from": "abstract",
     "to": "facet",
     "label": "subclassOf",
@@ -5563,7 +4821,7 @@
     "possible": false
   },
   {
-    "id": 110,
+    "id": 83,
     "from": "abstract",
     "to": "deductive law",
     "label": "subclassOf",
@@ -5581,7 +4839,7 @@
     "possible": false
   },
   {
-    "id": 111,
+    "id": 84,
     "from": "abstract",
     "to": "deduction principle",
     "label": "subclassOf",
@@ -5599,7 +4857,7 @@
     "possible": false
   },
   {
-    "id": 112,
+    "id": 85,
     "from": "proposition",
     "to": "conclusion",
     "label": "subclassOf",
@@ -5617,7 +4875,7 @@
     "possible": false
   },
   {
-    "id": 113,
+    "id": 86,
     "from": "law",
     "to": "deductive law",
     "label": "subclassOf",
@@ -5635,7 +4893,7 @@
     "possible": false
   },
   {
-    "id": 114,
+    "id": 87,
     "from": "concrete",
     "to": "cause",
     "label": "subclassOf",
@@ -5653,7 +4911,7 @@
     "possible": false
   },
   {
-    "id": 115,
+    "id": 88,
     "from": "abstract",
     "to": "attribute",
     "label": "subclassOf",
@@ -5671,25 +4929,7 @@
     "possible": false
   },
   {
-    "id": 116,
-    "from": "instantiable",
-    "to": "frame",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: frame \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 117,
+    "id": 89,
     "from": "abstract",
     "to": "ID attribute",
     "label": "subclassOf",
@@ -5707,61 +4947,7 @@
     "possible": false
   },
   {
-    "id": 118,
-    "from": "instantiable",
-    "to": "concept extension",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: concept extension \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 119,
-    "from": "instantiable",
-    "to": "viewpoint",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: viewpoint \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 120,
-    "from": "instantiable",
-    "to": "attribute",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: attribute \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 121,
+    "id": 90,
     "from": "abstract",
     "to": "intrinsic value",
     "label": "subclassOf",
@@ -5779,25 +4965,7 @@
     "possible": false
   },
   {
-    "id": 122,
-    "from": "instantiable",
-    "to": "frame of reference",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: frame of reference \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 123,
+    "id": 91,
     "from": "conceptual framework",
     "to": "frame of reference",
     "label": "subclassOf",
@@ -5815,7 +4983,7 @@
     "possible": false
   },
   {
-    "id": 124,
+    "id": 92,
     "from": "attribute",
     "to": "aspectual attribute",
     "label": "subclassOf",
@@ -5833,7 +5001,7 @@
     "possible": false
   },
   {
-    "id": 125,
+    "id": 93,
     "from": "general statement",
     "to": "law",
     "label": "subclassOf",
@@ -5851,7 +5019,7 @@
     "possible": false
   },
   {
-    "id": 126,
+    "id": 94,
     "from": "conceptual framework",
     "to": "perspective of consideration",
     "label": "subclassOf",
@@ -5869,25 +5037,7 @@
     "possible": false
   },
   {
-    "id": 127,
-    "from": "instantiable",
-    "to": "principle",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: principle \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 128,
+    "id": 95,
     "from": "system",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -5905,7 +5055,7 @@
     "possible": false
   },
   {
-    "id": 129,
+    "id": 96,
     "from": "abstract",
     "to": "solution",
     "label": "subclassOf",
@@ -5923,7 +5073,7 @@
     "possible": false
   },
   {
-    "id": 130,
+    "id": 97,
     "from": "abstract",
     "to": "formula",
     "label": "subclassOf",
@@ -5941,7 +5091,7 @@
     "possible": false
   },
   {
-    "id": 131,
+    "id": 98,
     "from": "abstract",
     "to": "aspectual attribute",
     "label": "subclassOf",
@@ -5959,7 +5109,7 @@
     "possible": false
   },
   {
-    "id": 132,
+    "id": 99,
     "from": "deductive explanation of law",
     "to": "unification of laws",
     "label": "subclassOf",
@@ -5977,25 +5127,7 @@
     "possible": false
   },
   {
-    "id": 133,
-    "from": "instantiable",
-    "to": "observational research",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: observational research \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 134,
+    "id": 100,
     "from": "abstract",
     "to": "temporal dimension of consideration",
     "label": "subclassOf",
@@ -6013,7 +5145,7 @@
     "possible": false
   },
   {
-    "id": 135,
+    "id": 101,
     "from": "system",
     "to": "research",
     "label": "subclassOf",
@@ -6031,7 +5163,7 @@
     "possible": false
   },
   {
-    "id": 136,
+    "id": 102,
     "from": "conclusion",
     "to": "general statement",
     "label": "subclassOf",
@@ -6049,25 +5181,7 @@
     "possible": false
   },
   {
-    "id": 137,
-    "from": "instantiable",
-    "to": "premise",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: premise \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 138,
+    "id": 103,
     "from": "abstract",
     "to": "conceptual system",
     "label": "subclassOf",
@@ -6085,25 +5199,7 @@
     "possible": false
   },
   {
-    "id": 139,
-    "from": "instantiable",
-    "to": "induction principle",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: induction principle \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 140,
+    "id": 104,
     "from": "abstract",
     "to": "evaluation criteria",
     "label": "subclassOf",
@@ -6121,7 +5217,7 @@
     "possible": false
   },
   {
-    "id": 141,
+    "id": 105,
     "from": "concrete",
     "to": "observational study",
     "label": "subclassOf",
@@ -6139,7 +5235,7 @@
     "possible": false
   },
   {
-    "id": 142,
+    "id": 106,
     "from": "abstract",
     "to": "proposition",
     "label": "subclassOf",
@@ -6157,43 +5253,7 @@
     "possible": false
   },
   {
-    "id": 143,
-    "from": "instantiable",
-    "to": "research",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: research \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 144,
-    "from": "instantiable",
-    "to": "problem",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: problem \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 145,
+    "id": 107,
     "from": "event",
     "to": "observational study",
     "label": "subclassOf",
@@ -6211,43 +5271,7 @@
     "possible": false
   },
   {
-    "id": 146,
-    "from": "instantiable",
-    "to": "cause",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: cause \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 147,
-    "from": "instantiable",
-    "to": "phenomenon",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: phenomenon \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 148,
+    "id": 108,
     "from": "abstract",
     "to": "quantified statement",
     "label": "subclassOf",
@@ -6265,7 +5289,7 @@
     "possible": false
   },
   {
-    "id": 149,
+    "id": 109,
     "from": "abstract",
     "to": "experimental research",
     "label": "subclassOf",
@@ -6283,61 +5307,7 @@
     "possible": false
   },
   {
-    "id": 150,
-    "from": "instantiable",
-    "to": "effect",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: effect \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 151,
-    "from": "instantiable",
-    "to": "accidental attribute",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: accidental attribute \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 152,
-    "from": "instantiable",
-    "to": "extrinsic value",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: extrinsic value \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 153,
+    "id": 110,
     "from": "abstract",
     "to": "relational context",
     "label": "subclassOf",
@@ -6355,25 +5325,7 @@
     "possible": false
   },
   {
-    "id": 154,
-    "from": "instantiable",
-    "to": "quantified argument",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: quantified argument \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 155,
+    "id": 111,
     "from": "abstract",
     "to": "conceptual framework",
     "label": "subclassOf",
@@ -6391,25 +5343,7 @@
     "possible": false
   },
   {
-    "id": 156,
-    "from": "instantiable",
-    "to": "law",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: law \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 157,
+    "id": 112,
     "from": "concrete",
     "to": "experiment",
     "label": "subclassOf",
@@ -6427,79 +5361,7 @@
     "possible": false
   },
   {
-    "id": 158,
-    "from": "instantiable",
-    "to": "experimental research",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: experimental research \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 159,
-    "from": "instantiable",
-    "to": "purpose of consideration",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: purpose of consideration \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 160,
-    "from": "instantiable",
-    "to": "aspect",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: aspect \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 161,
-    "from": "instantiable",
-    "to": "aspectual attribute",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: aspectual attribute \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 162,
+    "id": 113,
     "from": "general statement",
     "to": "induction law",
     "label": "subclassOf",
@@ -6517,7 +5379,7 @@
     "possible": false
   },
   {
-    "id": 163,
+    "id": 114,
     "from": "abstract",
     "to": "law",
     "label": "subclassOf",
@@ -6535,7 +5397,7 @@
     "possible": false
   },
   {
-    "id": 164,
+    "id": 115,
     "from": "premise",
     "to": "hypothesis",
     "label": "subclassOf",
@@ -6553,7 +5415,7 @@
     "possible": false
   },
   {
-    "id": 165,
+    "id": 116,
     "from": "abstract",
     "to": "deductive explanation of law",
     "label": "subclassOf",
@@ -6571,7 +5433,7 @@
     "possible": false
   },
   {
-    "id": 166,
+    "id": 117,
     "from": "abstract",
     "to": "induction law",
     "label": "subclassOf",
@@ -6589,61 +5451,7 @@
     "possible": false
   },
   {
-    "id": 167,
-    "from": "instantiable",
-    "to": "ID attribute",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: ID attribute \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 168,
-    "from": "instantiable",
-    "to": "particular observation",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: particular observation \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 169,
-    "from": "instantiable",
-    "to": "methodological approach",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: methodological approach \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 170,
+    "id": 118,
     "from": "abstract",
     "to": "system",
     "label": "subclassOf",
@@ -6661,7 +5469,25 @@
     "possible": false
   },
   {
-    "id": 171,
+    "id": 119,
+    "from": "conceptual system",
+    "to": "theory",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: theory \u2192 conceptual system",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false
+  },
+  {
+    "id": 120,
     "from": "abstract",
     "to": "induction principle",
     "label": "subclassOf",
@@ -6679,25 +5505,7 @@
     "possible": false
   },
   {
-    "id": 172,
-    "from": "instantiable",
-    "to": "observational study",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: observational study \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 173,
+    "id": 121,
     "from": "system",
     "to": "quantified argument",
     "label": "subclassOf",
@@ -6715,7 +5523,7 @@
     "possible": false
   },
   {
-    "id": 174,
+    "id": 122,
     "from": "abstract",
     "to": "unification of laws",
     "label": "subclassOf",
@@ -6733,43 +5541,7 @@
     "possible": false
   },
   {
-    "id": 175,
-    "from": "instantiable",
-    "to": "system",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: system \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 176,
-    "from": "instantiable",
-    "to": "general statement",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: general statement \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 177,
+    "id": 123,
     "from": "conclusion",
     "to": "law",
     "label": "subclassOf",
@@ -6787,25 +5559,7 @@
     "possible": false
   },
   {
-    "id": 178,
-    "from": "instantiable",
-    "to": "theorem",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: theorem \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 179,
+    "id": 124,
     "from": "abstract",
     "to": "atomic",
     "label": "subclassOf",
@@ -6823,25 +5577,7 @@
     "possible": false
   },
   {
-    "id": 180,
-    "from": "meta entity",
-    "to": "abstract",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: abstract \u2192 meta entity",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 181,
+    "id": 125,
     "from": "abstract",
     "to": "decompositional method",
     "label": "subclassOf",
@@ -6859,25 +5595,7 @@
     "possible": false
   },
   {
-    "id": 182,
-    "from": "instantiable",
-    "to": "derived law",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: derived law \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 183,
+    "id": 126,
     "from": "abstract",
     "to": "axiom",
     "label": "subclassOf",
@@ -6895,25 +5613,7 @@
     "possible": false
   },
   {
-    "id": 184,
-    "from": "instantiable",
-    "to": "scope of consideration",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: scope of consideration \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 185,
+    "id": 127,
     "from": "system",
     "to": "conceptual system",
     "label": "subclassOf",
@@ -6931,7 +5631,7 @@
     "possible": false
   },
   {
-    "id": 186,
+    "id": 128,
     "from": "abstract",
     "to": "purpose of consideration",
     "label": "subclassOf",
@@ -6949,7 +5649,7 @@
     "possible": false
   },
   {
-    "id": 187,
+    "id": 129,
     "from": "concrete",
     "to": "event",
     "label": "subclassOf",
@@ -6967,7 +5667,7 @@
     "possible": false
   },
   {
-    "id": 188,
+    "id": 130,
     "from": "abstract",
     "to": "general statement",
     "label": "subclassOf",
@@ -6985,7 +5685,7 @@
     "possible": false
   },
   {
-    "id": 189,
+    "id": 131,
     "from": "event",
     "to": "experiment",
     "label": "subclassOf",
@@ -7003,7 +5703,7 @@
     "possible": false
   },
   {
-    "id": 190,
+    "id": 132,
     "from": "phenomenon",
     "to": "effect",
     "label": "subclassOf",
@@ -7021,7 +5721,7 @@
     "possible": false
   },
   {
-    "id": 191,
+    "id": 133,
     "from": "abstract",
     "to": "hypothesis",
     "label": "subclassOf",
@@ -7039,7 +5739,7 @@
     "possible": false
   },
   {
-    "id": 192,
+    "id": 134,
     "from": "proposition",
     "to": "premise",
     "label": "subclassOf",
@@ -7057,43 +5757,7 @@
     "possible": false
   },
   {
-    "id": 193,
-    "from": "instantiable",
-    "to": "deductive law",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: deductive law \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 194,
-    "from": "instantiable",
-    "to": "deductive explanation of law",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: deductive explanation of law \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 195,
+    "id": 135,
     "from": "attribute",
     "to": "accidental attribute",
     "label": "subclassOf",
@@ -7111,25 +5775,7 @@
     "possible": false
   },
   {
-    "id": 196,
-    "from": "instantiable",
-    "to": "proposition",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: proposition \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 197,
+    "id": 136,
     "from": "proposition",
     "to": "general statement",
     "label": "subclassOf",
@@ -7147,25 +5793,7 @@
     "possible": false
   },
   {
-    "id": 198,
-    "from": "instantiable",
-    "to": "concern",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: concern \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 199,
+    "id": 137,
     "from": "abstract",
     "to": "premise",
     "label": "subclassOf",
@@ -7183,43 +5811,7 @@
     "possible": false
   },
   {
-    "id": 200,
-    "from": "instantiable",
-    "to": "formula",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: formula \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 201,
-    "from": "evidence",
-    "to": "particular observation",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: particular observation \u2192 evidence",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 202,
+    "id": 138,
     "from": "abstract",
     "to": "essential attribute",
     "label": "subclassOf",
@@ -7237,7 +5829,7 @@
     "possible": false
   },
   {
-    "id": 203,
+    "id": 139,
     "from": "abstract",
     "to": "frame of reference",
     "label": "subclassOf",
@@ -7255,7 +5847,7 @@
     "possible": false
   },
   {
-    "id": 204,
+    "id": 140,
     "from": "research",
     "to": "experimental research",
     "label": "subclassOf",
@@ -7273,25 +5865,7 @@
     "possible": false
   },
   {
-    "id": 205,
-    "from": "instantiable",
-    "to": "facet",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: facet \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 206,
+    "id": 141,
     "from": "abstract",
     "to": "interpolation of intermediate causal links",
     "label": "subclassOf",
@@ -7309,7 +5883,7 @@
     "possible": false
   },
   {
-    "id": 207,
+    "id": 142,
     "from": "conceptual framework",
     "to": "phenomenon",
     "label": "partOf",
@@ -7327,7 +5901,7 @@
     "possible": false
   },
   {
-    "id": 208,
+    "id": 143,
     "from": "perspective of consideration",
     "to": "methodological approach",
     "label": "partOf",
@@ -7345,7 +5919,7 @@
     "possible": false
   },
   {
-    "id": 209,
+    "id": 144,
     "from": "perspective of consideration",
     "to": "temporal dimension of consideration",
     "label": "partOf",
@@ -7363,7 +5937,7 @@
     "possible": false
   },
   {
-    "id": 210,
+    "id": 145,
     "from": "perspective of consideration",
     "to": "viewpoint",
     "label": "partOf",
@@ -7381,7 +5955,7 @@
     "possible": false
   },
   {
-    "id": 211,
+    "id": 146,
     "from": "perspective of consideration",
     "to": "evaluation criteria",
     "label": "partOf",
@@ -7399,7 +5973,7 @@
     "possible": false
   },
   {
-    "id": 212,
+    "id": 147,
     "from": "perspective of consideration",
     "to": "scope of consideration",
     "label": "partOf",
@@ -7417,7 +5991,7 @@
     "possible": false
   },
   {
-    "id": 213,
+    "id": 148,
     "from": "perspective of consideration",
     "to": "aspect",
     "label": "partOf",
@@ -7435,7 +6009,7 @@
     "possible": false
   },
   {
-    "id": 214,
+    "id": 149,
     "from": "perspective of consideration",
     "to": "purpose of consideration",
     "label": "partOf",
@@ -7453,7 +6027,7 @@
     "possible": false
   },
   {
-    "id": 215,
+    "id": 150,
     "from": "perspective of consideration",
     "to": "relational context",
     "label": "partOf",
@@ -7471,7 +6045,7 @@
     "possible": false
   },
   {
-    "id": 216,
+    "id": 151,
     "from": "perspective of consideration",
     "to": "frame of reference",
     "label": "partOf",
@@ -7489,7 +6063,7 @@
     "possible": false
   },
   {
-    "id": 217,
+    "id": 152,
     "from": "aspect",
     "to": "facet",
     "label": "partOf",
@@ -7507,7 +6081,7 @@
     "possible": false
   },
   {
-    "id": 218,
+    "id": 153,
     "from": "conceptual system",
     "to": "phenomenon",
     "label": "partOf",
@@ -7525,16 +6099,16 @@
     "possible": false
   },
   {
-    "id": 219,
-    "from": "noninstantiable",
-    "to": "instantiable",
+    "id": 154,
+    "from": "theory",
+    "to": "hypothesis",
     "label": "disjointWith",
     "color": {
       "color": "#DC143C"
     },
     "dashes": true,
     "arrows": "to",
-    "title": "disjointWith: noninstantiable \u2192 instantiable",
+    "title": "disjointWith: theory \u2192 hypothesis",
     "font": {
       "size": 10,
       "align": "middle",
@@ -7543,7 +6117,7 @@
     "possible": false
   },
   {
-    "id": 220,
+    "id": 155,
     "from": "observational research",
     "to": "experimental research",
     "label": "disjointWith",
@@ -7561,7 +6135,7 @@
     "possible": false
   },
   {
-    "id": 221,
+    "id": 156,
     "from": "essential attribute",
     "to": "accidental attribute",
     "label": "disjointWith",
@@ -7579,7 +6153,7 @@
     "possible": false
   },
   {
-    "id": 222,
+    "id": 157,
     "from": "deduction principle",
     "to": "induction principle",
     "label": "disjointWith",
@@ -7597,7 +6171,7 @@
     "possible": false
   },
   {
-    "id": 223,
+    "id": 158,
     "from": "experiment",
     "to": "observational study",
     "label": "disjointWith",
@@ -7615,7 +6189,25 @@
     "possible": false
   },
   {
-    "id": 224,
+    "id": 159,
+    "from": "theory",
+    "to": "law",
+    "label": "disjointWith",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "title": "disjointWith: theory \u2192 law",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false
+  },
+  {
+    "id": 160,
     "from": "axiom",
     "to": "hypothesis",
     "label": "disjointWith",
@@ -7633,7 +6225,7 @@
     "possible": false
   },
   {
-    "id": 225,
+    "id": 161,
     "from": "deductive law",
     "to": "inference principle",
     "label": "disjointWith",
@@ -7651,25 +6243,7 @@
     "possible": false
   },
   {
-    "id": 226,
-    "from": "meta entity",
-    "to": "instantiable",
-    "label": "disjointWith",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "disjointWith: meta entity \u2192 instantiable",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false
-  },
-  {
-    "id": 227,
+    "id": 162,
     "from": "phenomenon",
     "to": "abstract",
     "label": "disjointWith",
@@ -7687,7 +6261,7 @@
     "possible": false
   },
   {
-    "id": 228,
+    "id": 163,
     "from": "axiom",
     "to": "general statement",
     "label": "disjointWith",
@@ -7705,7 +6279,7 @@
     "possible": false
   },
   {
-    "id": 229,
+    "id": 164,
     "from": "deductive law",
     "to": "induction law",
     "label": "disjointWith",
@@ -7723,7 +6297,7 @@
     "possible": false
   },
   {
-    "id": 230,
+    "id": 165,
     "from": "axiom",
     "to": "law",
     "label": "disjointWith",
@@ -7741,7 +6315,7 @@
     "possible": false
   },
   {
-    "id": 231,
+    "id": 166,
     "from": "intrinsic value",
     "to": "extrinsic value",
     "label": "disjointWith",
@@ -7759,7 +6333,7 @@
     "possible": false
   },
   {
-    "id": 232,
+    "id": 167,
     "from": "induction law",
     "to": "inference principle",
     "label": "disjointWith",
@@ -7777,7 +6351,7 @@
     "possible": false
   },
   {
-    "id": 233,
+    "id": 168,
     "from": "axiom",
     "to": "conclusion",
     "label": "disjointWith",
@@ -7795,7 +6369,7 @@
     "possible": false
   },
   {
-    "id": 234,
+    "id": 169,
     "from": "event",
     "to": "abstract",
     "label": "disjointWith",
@@ -7813,7 +6387,7 @@
     "possible": false
   },
   {
-    "id": 235,
+    "id": 170,
     "from": "concrete",
     "to": "abstract",
     "label": "disjointWith",
@@ -7831,25 +6405,7 @@
     "possible": false
   },
   {
-    "id": 236,
-    "from": "phenomenon",
-    "to": "meta entity",
-    "label": "disjointWith",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "disjointWith: phenomenon \u2192 meta entity",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false
-  },
-  {
-    "id": 237,
+    "id": 171,
     "from": "induction law",
     "to": "phenomenon",
     "label": "generalizes",
@@ -7867,64 +6423,46 @@
     "possible": false
   },
   {
-    "id": 238,
-    "from": "evidence",
-    "to": "phenomenon",
-    "label": "isPropFormOf",
+    "id": 172,
+    "from": "theory",
+    "to": "hypothesis",
+    "label": "hasConceptualPart",
     "color": {
-      "color": "#008080"
+      "color": "#999999"
     },
     "dashes": false,
     "arrows": "to",
-    "title": "isPropFormOf: evidence \u2192 phenomenon",
+    "title": "hasConceptualPart: theory \u2192 hypothesis",
     "font": {
       "size": 10,
       "align": "middle",
-      "color": "#008080"
+      "color": "#999999"
     },
     "possible": false
   },
   {
-    "id": 239,
-    "from": "particular observation",
-    "to": "phenomenon",
-    "label": "isPropFormOf",
+    "id": 173,
+    "from": "theory",
+    "to": "law",
+    "label": "hasConceptualPart",
     "color": {
-      "color": "#008080"
+      "color": "#999999"
     },
     "dashes": false,
     "arrows": "to",
-    "title": "isPropFormOf: particular observation \u2192 phenomenon",
+    "title": "hasConceptualPart: theory \u2192 law",
     "font": {
       "size": 10,
       "align": "middle",
-      "color": "#008080"
+      "color": "#999999"
     },
     "possible": false
   },
   {
-    "id": 240,
-    "from": "particular observation",
-    "to": "event",
-    "label": "isPropFormOf",
-    "color": {
-      "color": "#008080"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "isPropFormOf: particular observation \u2192 event",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#008080"
-    },
-    "possible": false
-  },
-  {
-    "id": 241,
+    "id": 174,
     "from": "induction law",
-    "to": "evidence",
-    "label": "hasEvidence",
+    "to": "observation",
+    "label": "hasObservation",
     "color": {
       "color": "#AAAAAA"
     },
@@ -7933,7 +6471,7 @@
       4
     ],
     "arrows": "to",
-    "title": "hasEvidence (possible): induction law \u2192 evidence",
+    "title": "hasObservation (possible): induction law \u2192 observation",
     "font": {
       "size": 10,
       "align": "middle",
@@ -7943,29 +6481,7 @@
     "hidden": true
   },
   {
-    "id": 242,
-    "from": "induction law",
-    "to": "particular observation",
-    "label": "hasEvidence",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "title": "hasEvidence (possible): induction law \u2192 particular observation",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 243,
+    "id": 175,
     "from": "law",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -7987,9 +6503,9 @@
     "hidden": true
   },
   {
-    "id": 244,
+    "id": 176,
     "from": "premise",
-    "to": "evidence",
+    "to": "observation",
     "label": "isPropositionalFormulationOf",
     "color": {
       "color": "#AAAAAA"
@@ -7999,7 +6515,7 @@
       4
     ],
     "arrows": "to",
-    "title": "isPropositionalFormulationOf (possible): premise \u2192 evidence",
+    "title": "isPropositionalFormulationOf (possible): premise \u2192 observation",
     "font": {
       "size": 10,
       "align": "middle",
@@ -8009,10 +6525,10 @@
     "hidden": true
   },
   {
-    "id": 245,
-    "from": "premise",
-    "to": "particular observation",
-    "label": "isPropositionalFormulationOf",
+    "id": 177,
+    "from": "observation",
+    "to": "phenomenon",
+    "label": "observes",
     "color": {
       "color": "#AAAAAA"
     },
@@ -8021,7 +6537,7 @@
       4
     ],
     "arrows": "to",
-    "title": "isPropositionalFormulationOf (possible): premise \u2192 particular observation",
+    "title": "observes (possible): observation \u2192 phenomenon",
     "font": {
       "size": 10,
       "align": "middle",
@@ -8031,7 +6547,7 @@
     "hidden": true
   },
   {
-    "id": 246,
+    "id": 178,
     "from": "general statement",
     "to": "law",
     "label": "establishedAsLaw",
@@ -8053,7 +6569,7 @@
     "hidden": true
   },
   {
-    "id": 247,
+    "id": 179,
     "from": "event",
     "to": "research",
     "label": "implements",
@@ -8075,10 +6591,10 @@
     "hidden": true
   },
   {
-    "id": 248,
+    "id": 180,
     "from": "hypothesis",
-    "to": "evidence",
-    "label": "hypothesisHasEvidence",
+    "to": "observation",
+    "label": "hypothesisHasObservation",
     "color": {
       "color": "#AAAAAA"
     },
@@ -8087,7 +6603,7 @@
       4
     ],
     "arrows": "to",
-    "title": "hypothesisHasEvidence (possible): hypothesis \u2192 evidence",
+    "title": "hypothesisHasObservation (possible): hypothesis \u2192 observation",
     "font": {
       "size": 10,
       "align": "middle",
@@ -8097,29 +6613,7 @@
     "hidden": true
   },
   {
-    "id": 249,
-    "from": "hypothesis",
-    "to": "particular observation",
-    "label": "hypothesisHasEvidence",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "title": "hypothesisHasEvidence (possible): hypothesis \u2192 particular observation",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 250,
+    "id": 181,
     "from": "hypothesis",
     "to": "law",
     "label": "hypothesisSupportsLaw",
@@ -8141,10 +6635,10 @@
     "hidden": true
   },
   {
-    "id": 251,
+    "id": 182,
     "from": "hypothesis",
-    "to": "evidence",
-    "label": "hypothesisHasFalsifyingEvidence",
+    "to": "observation",
+    "label": "hypothesisHasFalsifyingObservation",
     "color": {
       "color": "#AAAAAA"
     },
@@ -8153,7 +6647,7 @@
       4
     ],
     "arrows": "to",
-    "title": "hypothesisHasFalsifyingEvidence (possible): hypothesis \u2192 evidence",
+    "title": "hypothesisHasFalsifyingObservation (possible): hypothesis \u2192 observation",
     "font": {
       "size": 10,
       "align": "middle",
@@ -8163,29 +6657,7 @@
     "hidden": true
   },
   {
-    "id": 252,
-    "from": "hypothesis",
-    "to": "particular observation",
-    "label": "hypothesisHasFalsifyingEvidence",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "title": "hypothesisHasFalsifyingEvidence (possible): hypothesis \u2192 particular observation",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 253,
+    "id": 183,
     "from": "research",
     "to": "entity",
     "label": "hasResult",
@@ -8207,7 +6679,7 @@
     "hidden": true
   },
   {
-    "id": 254,
+    "id": 184,
     "from": "propositional argument",
     "to": "premise",
     "label": "hasPremise",
@@ -8229,7 +6701,7 @@
     "hidden": true
   },
   {
-    "id": 255,
+    "id": 185,
     "from": "quantified argument",
     "to": "premise",
     "label": "hasPremise",
@@ -8251,7 +6723,7 @@
     "hidden": true
   },
   {
-    "id": 256,
+    "id": 186,
     "from": "propositional argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -8273,7 +6745,7 @@
     "hidden": true
   },
   {
-    "id": 257,
+    "id": 187,
     "from": "quantified argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -8295,7 +6767,7 @@
     "hidden": true
   },
   {
-    "id": 258,
+    "id": 188,
     "from": "quantified argument",
     "to": "quantified statement",
     "label": "hasQuantifiedStatement",
@@ -8317,7 +6789,7 @@
     "hidden": true
   },
   {
-    "id": 259,
+    "id": 189,
     "from": "concern",
     "to": "hypothesis",
     "label": "concernHasHypothesis",
@@ -8339,7 +6811,7 @@
     "hidden": true
   },
   {
-    "id": 260,
+    "id": 190,
     "from": "concern",
     "to": "propositional argument",
     "label": "concernIsExpressedAs",
@@ -8361,7 +6833,7 @@
     "hidden": true
   },
   {
-    "id": 261,
+    "id": 191,
     "from": "concern",
     "to": "quantified argument",
     "label": "concernIsExpressedAs",
@@ -8383,7 +6855,7 @@
     "hidden": true
   },
   {
-    "id": 262,
+    "id": 192,
     "from": "formula",
     "to": "abstract",
     "label": "isFormulaOf",
@@ -8405,7 +6877,7 @@
     "hidden": true
   },
   {
-    "id": 263,
+    "id": 193,
     "from": "concern",
     "to": "problem",
     "label": "escalates",
@@ -8427,7 +6899,7 @@
     "hidden": true
   },
   {
-    "id": 264,
+    "id": 194,
     "from": "concern",
     "to": "problem",
     "label": "notEscalates",
@@ -8449,7 +6921,7 @@
     "hidden": true
   },
   {
-    "id": 265,
+    "id": 195,
     "from": "induction law",
     "to": "phenomenon",
     "label": "generalizesOver",
@@ -8471,7 +6943,7 @@
     "hidden": true
   },
   {
-    "id": 266,
+    "id": 196,
     "from": "induction law",
     "to": "law",
     "label": "generalizesOver",

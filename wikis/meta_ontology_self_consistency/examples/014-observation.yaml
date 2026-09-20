@@ -1,0 +1,24 @@
+- name: a_particular_observation
+  kind: entity
+  schema: observation_schema
+  definition: An observation reporting an individual observed instance or case that serves as evidence for inductive generalization
+  description: |
+    - An abstract observation instance under the logical perspective of consideration
+    - Classified as an observation (evidence; becomes a premise only when propositionally formulated)
+    - Has essential features: isIndividualCase, observedProperty, observedValue
+    - Has accidental features: observationDate, observer
+  essentialFeatures:
+    isIndividualCase: true
+    observedProperty: swan_color
+    observedValue: white
+  accidentalFeatures:
+    observationDate: '2024-01-15'
+    observer: John Smith
+
+- name: a_particular_observation instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - a_particular_observation
+  range:
+    - observation
