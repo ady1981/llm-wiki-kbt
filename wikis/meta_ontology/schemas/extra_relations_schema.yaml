@@ -135,7 +135,7 @@
 - name: isPropositionalFormulationOf_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity is the propositional formulation of the range entity, under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity is the propositional formulation of the range entity
     - It makes explicit the claim of premise.yaml:10 — "evidence becomes a premise only when formulated as a proposition inside an inference": a premise (a proposition positioned as the input of an inference) is the propositional formulation of an observation
     - Non-symmetric and non-transitive: the proposition formulates the observation, not vice versa, and formulation chains do not compose transitively
     - Domain is given as CLASS NAMES — subclasses of premise and premise instances satisfy the domain; an instance links to the class that types its premise, not necessarily to a named individual premise
@@ -148,6 +148,27 @@
   range:
     - observation
   aggregationType: union
+
+- name: observes_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (an observation) is the noticing or perceiving of the range entity (a phenomenon)
+    - It formalizes the definition of observation as "information obtained by noticing or perceiving a phenomenon" (observation.yaml:5) and makes explicit the phenomenon an observation is evidence about
+    - Complementary to the indirect evidential path: an induction law generalizesOver a phenomenon, mediated by the observations linked to it via hasObservation
+    - The observation is an abstract, instantiable item, while the phenomenon is a concrete, observable event/fact/appearance — the relation ties the epistemic item to the concrete item it is of
+    - INSTANCE-LEVEL ONLY: domain and range are guarded to instance level; no class-to-class relation item is created by this schema (a relation schema does not assert any relation by itself)
+    - Non-symmetric and non-transitive: the observation is of the phenomenon, not vice versa, and there is no transitive composition
+    - Non-functional and non-inverse-functional: one observation may bear on several phenomena, and one phenomenon may be observed by many observations
+  domain:
+    - observation
+  range:
+    - phenomenon
+  domainGuard: instance
+  rangeGuard: instance
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
 
 - name: establishedAsLaw_schema
   extends: relation_schema
@@ -180,7 +201,7 @@
   isFunctional: false
   isInverseFunctional: false
 
-- name: consistentWith_schema
+- name: isConsistentWith_schema
   extends: relation_schema
   description: |
     Describes a relation of consistency (logical compatibility) between
@@ -200,7 +221,7 @@
 - name: implements_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a concrete event) implements the range entity (a research methodology type), under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity (a concrete event) implements the range entity (a research methodology type)
     - Connects concrete research instances to their abstract methodological types
     - Domain: concrete events (experiment, observational study)
     - Range: abstract, instantiable research methodologies (experimental research, observational research)
@@ -265,8 +286,7 @@
   extends: relation_schema
   description: |
     A relation where the domain entity has the
-    range entity as one of its atomic outputs,
-    under the logical perspective of consideration
+    range entity as one of its atomic outputs
     One research may have multiple results (non-functional)
     Domain: research
     Range: entity
@@ -359,7 +379,7 @@
 - name: concernIsExpressedAs_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a concern or its instances) is expressed as the range entity (a propositional argument or quantified argument), under the logical perspective of consideration
+    - This relation describes a relationship where the domain entity (a concern or its instances) is expressed as the range entity (a propositional argument or quantified argument)
     - Some concerns have structured hypothesis content (e.g., a concern whose hypotheses jointly imply a conclusion) — this relation captures that structure
     - Domain: concern instances
     - Range: propositional argument | quantified argument (and subclasses)
@@ -452,7 +472,7 @@
   description: |
     - This relation describes a relationship where the domain entity provides a systematic explanation of the range entity
     - Meaning of "to explain": to explain something (the range, the explanandum) is to make it intelligible by giving an account of why it is so — to answer a "why" question about it by exhibiting the reasons, causes, or general laws that account for it
-    - Under the logical perspective of consideration, explanation is modeled on the deductive-nomological (covering-law) model (Hempel & Oppenheim 1948): the range item is entailed by an explanans containing at least one general law together with antecedent conditions — an item is explained when it can be deduced from or subsumed under a general law, and a law is explained when it is reduced to a more general law
+    - Explanation is modeled on the deductive-nomological (covering-law) model (Hempel & Oppenheim 1948): the range item is entailed by an explanans containing at least one general law together with antecedent conditions — an item is explained when it can be deduced from or subsumed under a general law, and a law is explained when it is reduced to a more general law
     - Domain is the explanans (the explanatory account: a theory, or a hypothesis); range is the explanandum (the item to be explained: a phenomenon, or a law)
     - Explanation is the converse face of prediction: the covering-law model treats explanation and prediction as structurally identical, but the `explains` relation is asserted to account for an item already given rather than to forecast it
     - A theory explains a broad class of phenomena and the laws it subsumes; a hypothesis explains the phenomenon it is proposed to account for
