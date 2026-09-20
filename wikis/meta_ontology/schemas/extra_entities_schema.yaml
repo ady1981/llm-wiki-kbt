@@ -5,28 +5,31 @@
     - The entity namespace is an accidental attribute: it groups entities without affecting their identity
   extraItemSchemaRules:
     - ruleType: hasAttribute
-      ruleParameters: entityNamespace
-      description: |
-        The entity namespace (group) this entity belongs to, stored as an accidental attribute under `accidentalAttributes` (e.g. `accidentalAttributes.entityNamespace: meta`). Free string.
-      JSONSchema:
-        type: string
+      ruleParameters:
+        attribute: entityNamespace
+        JSONSchema:
+          description: |
+            The entity namespace (group) this entity belongs to, stored as an accidental attribute under `accidentalAttributes` (e.g. `accidentalAttributes.entityNamespace: meta`). Free string.
+          type: string
     - ruleType: hasAttribute
-      ruleParameters: admitsDirectInstances
-      description: |
-        Whether the entity admits direct instances, stored as an accidental attribute under `accidentalAttributes` (e.g. `accidentalAttributes.admitsDirectInstances: false`). `false` marks meta/helper classes (`entity`, `abstract`, `concrete`) that cannot be directly instantiated; when absent the entity is assumed to admit direct instances. Boolean.
-      JSONSchema:
-        type: boolean
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: |
-        Optional essential attributes shared by namespaced entities. Currently declares `wikidataItemID` (the Wikidata QID of the entity) as an optional essential attribute; concrete values live under `essentialAttributes`.
-      JSONSchema:
-        type: object
-        properties:
-          wikidataItemID:
-            type: string
-            description: The Wikidata item ID (QID) identifying the corresponding Wikidata entity.
-        additionalProperties: true
+      ruleParameters:
+        attribute: admitsDirectInstances
+        JSONSchema:
+          description: |
+            Whether the entity admits direct instances, stored as an accidental attribute under `accidentalAttributes` (e.g. `accidentalAttributes.admitsDirectInstances: false`). `false` marks meta/helper classes (`entity`, `abstract`, `concrete`) that cannot be directly instantiated; when absent the entity is assumed to admit direct instances. Boolean.
+          type: boolean
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: |
+            Essential attributes shared by namespaced entities. Every namespaced entity MUST carry this object (it may be empty); currently declares `wikidataItemID` (the Wikidata QID of the entity) as an optional essential attribute; concrete values live under `essentialAttributes`.
+          type: object
+          properties:
+            wikidataItemID:
+              type: string
+              description: The Wikidata item ID (QID) identifying the corresponding Wikidata entity.
+          additionalProperties: true
 
 - name: aspectedEntity_schema
   extends: namespacedEntity_schema
@@ -50,29 +53,32 @@
     - Observations are central to induction since inductive conclusions are supported rather than entailed
   extraItemSchemaRules:
     - ruleType: hasAttribute
-      ruleParameters: essentialFeatures
-      description: The essential features of the observation under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        additionalProperties: true
+      ruleParameters:
+        attribute: essentialFeatures
+        JSONSchema:
+          description: The essential features of the observation under the logical perspective of consideration
+          type: object
+          additionalProperties: true
     - ruleType: hasAttribute
-      ruleParameters: accidentalFeatures
-      description: The accidental features of the observation under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        additionalProperties: true
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the observation under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - bearsOnTruth
-        properties:
-          bearsOnTruth:
-            type: boolean
-            description: Whether the information bears on the truth of a proposition.
-        additionalProperties: true
+      ruleParameters:
+        attribute: accidentalFeatures
+        JSONSchema:
+          description: The accidental features of the observation under the logical perspective of consideration
+          type: object
+          additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the observation under the logical perspective of consideration
+          type: object
+          required:
+            - bearsOnTruth
+          properties:
+            bearsOnTruth:
+              type: boolean
+              description: Whether the information bears on the truth of a proposition.
+          additionalProperties: true
 
 - name: induction_law_schema
   extends: aspectedEntity_schema
@@ -90,37 +96,40 @@
       - Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)
   extraItemSchemaRules:
     - ruleType: hasAttribute
-      ruleParameters: essentialFeatures
-      description: The essential features of the induction law under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - generalizedEssentialAttributes
-        properties:
-          generalizedEssentialAttributes:
-            type: array
-            items:
-              type: string
-            minItems: 1
-        additionalProperties: true
+      ruleParameters:
+        attribute: essentialFeatures
+        JSONSchema:
+          description: The essential features of the induction law under the logical perspective of consideration
+          type: object
+          required:
+            - generalizedEssentialAttributes
+          properties:
+            generalizedEssentialAttributes:
+              type: array
+              items:
+                type: string
+              minItems: 1
+          additionalProperties: true
     - ruleType: hasAttribute
-      ruleParameters: accidentalFeatures
-      description: The accidental features of the induction law under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        additionalProperties: true
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the induction law under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isEvidentiallySupported
-        properties:
-          isEvidentiallySupported:
-            type: boolean
-            description: Whether the law is supported by evidence.
-        additionalProperties: true
+      ruleParameters:
+        attribute: accidentalFeatures
+        JSONSchema:
+          description: The accidental features of the induction law under the logical perspective of consideration
+          type: object
+          additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the induction law under the logical perspective of consideration
+          type: object
+          required:
+            - isEvidentiallySupported
+          properties:
+            isEvidentiallySupported:
+              type: boolean
+              description: Whether the law is supported by evidence.
+          additionalProperties: true
 
 - name: deductive_law_schema
   extends: aspectedEntity_schema
@@ -136,163 +145,174 @@
       - Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization
   extraItemSchemaRules:
     - ruleType: hasAttribute
-      ruleParameters: essentialFeatures
-      description: The essential features of the deductive law under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        additionalProperties: true
+      ruleParameters:
+        attribute: essentialFeatures
+        JSONSchema:
+          description: The essential features of the deductive law under the logical perspective of consideration
+          type: object
+          additionalProperties: true
     - ruleType: hasAttribute
-      ruleParameters: accidentalFeatures
-      description: The accidental features of the deductive law under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        additionalProperties: true
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the deductive law under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isLogicallyEntailed
-        properties:
-          isLogicallyEntailed:
-            type: boolean
-            description: Whether the law's truth is logically entailed by its premises.
-        additionalProperties: true
+      ruleParameters:
+        attribute: accidentalFeatures
+        JSONSchema:
+          description: The accidental features of the deductive law under the logical perspective of consideration
+          type: object
+          additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the deductive law under the logical perspective of consideration
+          type: object
+          required:
+            - isLogicallyEntailed
+          properties:
+            isLogicallyEntailed:
+              type: boolean
+              description: Whether the law's truth is logically entailed by its premises.
+          additionalProperties: true
 
 - name: proposition_schema
   extends: namespacedEntity_schema
   description: |
     An entity schema for proposition — a declarative statement that can be evaluated as true or false
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the proposition under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        properties:
-          isPropositionalAtomic:
-            type: boolean
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the proposition under the logical perspective of consideration
+          type: object
+          properties:
+            isPropositionalAtomic:
+              type: boolean
+          additionalProperties: true
 
 - name: abstract_schema
   extends: namespacedEntity_schema
   description: A non-physical entity that exists independently of space and time
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the abstract under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isSpatiotemporal
-        properties:
-          isSpatiotemporal:
-            type: boolean
-            description: Whether the entity exists in space and time.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the abstract under the logical perspective of consideration
+          type: object
+          required:
+            - isSpatiotemporal
+          properties:
+            isSpatiotemporal:
+              type: boolean
+              description: Whether the entity exists in space and time.
+          additionalProperties: true
 
 - name: concrete_schema
   extends: namespacedEntity_schema
   description: A physical or spatially-temporally situated entity that exists in reality
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the concrete under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isSpatiotemporal
-        properties:
-          isSpatiotemporal:
-            type: boolean
-            description: Whether the entity exists in space and time.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the concrete under the logical perspective of consideration
+          type: object
+          required:
+            - isSpatiotemporal
+          properties:
+            isSpatiotemporal:
+              type: boolean
+              description: Whether the entity exists in space and time.
+          additionalProperties: true
 
 - name: atomic_schema
   extends: namespacedEntity_schema
   description: An abstract entity characterizing the property of being indecomposable into parts in a given abstract direction
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the atomic under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - markedAsIndecomposable
-        properties:
-          markedAsIndecomposable:
-            type: boolean
-            description: Whether the entity is marked as indecomposable in a given abstract direction.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the atomic under the logical perspective of consideration
+          type: object
+          required:
+            - markedAsIndecomposable
+          properties:
+            markedAsIndecomposable:
+              type: boolean
+              description: Whether the entity is marked as indecomposable in a given abstract direction.
+          additionalProperties: true
 
 - name: attribute_schema
   extends: namespacedEntity_schema
   description: A neutral characteristic or feature that an entity may possess.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the attribute under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isAbstract
-        properties:
-          isAbstract:
-            type: boolean
-            description: Whether the entity is abstract (non-physical).
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the attribute under the logical perspective of consideration
+          type: object
+          required:
+            - isAbstract
+          properties:
+            isAbstract:
+              type: boolean
+              description: Whether the entity is abstract (non-physical).
+          additionalProperties: true
 
 - name: essential_attribute_schema
   extends: namespacedEntity_schema
   description: A necessary, constitutive attribute that an entity must possess to be what it is
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the essential attribute under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isIdentityConstitutive
-        properties:
-          isIdentityConstitutive:
-            type: boolean
-            description: Whether the attribute is constitutive of the bearer's identity (essential) or not (accidental).
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the essential attribute under the logical perspective of consideration
+          type: object
+          required:
+            - isIdentityConstitutive
+          properties:
+            isIdentityConstitutive:
+              type: boolean
+              description: Whether the attribute is constitutive of the bearer's identity (essential) or not (accidental).
+          additionalProperties: true
 
 - name: accidental_attribute_schema
   extends: namespacedEntity_schema
   description: A non-essential, contingent attribute that an entity may possess or lack without affecting its identity
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the accidental attribute under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isIdentityConstitutive
-        properties:
-          isIdentityConstitutive:
-            type: boolean
-            description: Whether the attribute is constitutive of the bearer's identity (essential) or not (accidental).
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the accidental attribute under the logical perspective of consideration
+          type: object
+          required:
+            - isIdentityConstitutive
+          properties:
+            isIdentityConstitutive:
+              type: boolean
+              description: Whether the attribute is constitutive of the bearer's identity (essential) or not (accidental).
+          additionalProperties: true
 
 - name: aspectual_attribute_schema
   extends: namespacedEntity_schema
   description: An attribute of an entity as it appears within a specific aspect of a perspective of consideration
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the aspectual attribute under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isAspectRelative
-        properties:
-          isAspectRelative:
-            type: boolean
-            description: Whether the attribute is relative to a specific aspect of a perspective of consideration.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the aspectual attribute under the logical perspective of consideration
+          type: object
+          required:
+            - isAspectRelative
+          properties:
+            isAspectRelative:
+              type: boolean
+              description: Whether the attribute is relative to a specific aspect of a perspective of consideration.
+          additionalProperties: true
 
 - name: ID_attribute_schema
   extends: namespacedEntity_schema
@@ -301,518 +321,547 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: IDContent
-        description: The unique identifier datum carried by an ID attribute (its value).
         JSONSchema:
+          description: The unique identifier datum carried by an ID attribute (its value).
           type: string
 
 - name: concept_intension_schema
   extends: namespacedEntity_schema
   description: The internal content (or meaning) of a concept — the set of essential attributes that constitute its definition and determine which entities fall under it.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the concept intension under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - determinesConceptExtension
-        properties:
-          determinesConceptExtension:
-            type: boolean
-            description: Whether the concept's intension determines its extension.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the concept intension under the logical perspective of consideration
+          type: object
+          required:
+            - determinesConceptExtension
+          properties:
+            determinesConceptExtension:
+              type: boolean
+              description: Whether the concept's intension determines its extension.
+          additionalProperties: true
 
 - name: concept_extension_schema
   extends: namespacedEntity_schema
   description: The set of all entities to which a concept applies.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the concept extension under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isDeterminedByConceptIntension
-        properties:
-          isDeterminedByConceptIntension:
-            type: boolean
-            description: Whether the concept's extension is determined by its intension.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the concept extension under the logical perspective of consideration
+          type: object
+          required:
+            - isDeterminedByConceptIntension
+          properties:
+            isDeterminedByConceptIntension:
+              type: boolean
+              description: Whether the concept's extension is determined by its intension.
+          additionalProperties: true
 
 - name: intrinsic_value_schema
   extends: namespacedEntity_schema
   description: A value that an entity holds for its own sake, independently of any use as a means to a further end
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the intrinsic value under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isIntrinsic
-        properties:
-          isIntrinsic:
-            type: boolean
-            description: Whether the value is held for its own sake (intrinsic) or as a means (extrinsic).
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the intrinsic value under the logical perspective of consideration
+          type: object
+          required:
+            - isIntrinsic
+          properties:
+            isIntrinsic:
+              type: boolean
+              description: Whether the value is held for its own sake (intrinsic) or as a means (extrinsic).
+          additionalProperties: true
 
 - name: extrinsic_value_schema
   extends: namespacedEntity_schema
   description: A value that an entity holds only in virtue of its usefulness as a means to attaining some further end
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the extrinsic value under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isIntrinsic
-        properties:
-          isIntrinsic:
-            type: boolean
-            description: Whether the value is held for its own sake (intrinsic) or as a means (extrinsic).
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the extrinsic value under the logical perspective of consideration
+          type: object
+          required:
+            - isIntrinsic
+          properties:
+            isIntrinsic:
+              type: boolean
+              description: Whether the value is held for its own sake (intrinsic) or as a means (extrinsic).
+          additionalProperties: true
 
 - name: frame_schema
   extends: namespacedEntity_schema
   description: A structured representational schema that organizes knowledge about a stereotyped situation into slots, defaults, and relations, used to interpret and reason about experience.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the frame under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - organizesStereotypedSituation
-        properties:
-          organizesStereotypedSituation:
-            type: boolean
-            description: Whether the frame organizes knowledge about a stereotyped situation.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the frame under the logical perspective of consideration
+          type: object
+          required:
+            - organizesStereotypedSituation
+          properties:
+            organizesStereotypedSituation:
+              type: boolean
+              description: Whether the frame organizes knowledge about a stereotyped situation.
+          additionalProperties: true
 
 - name: facet_schema
   extends: namespacedEntity_schema
   description: A specific characteristic that is part of an aspect
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the facet under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isAspectPart
-        properties:
-          isAspectPart:
-            type: boolean
-            description: Whether the entity is a part of an aspect.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the facet under the logical perspective of consideration
+          type: object
+          required:
+            - isAspectPart
+          properties:
+            isAspectPart:
+              type: boolean
+              description: Whether the entity is a part of an aspect.
+          additionalProperties: true
 
 - name: formula_schema
   extends: namespacedEntity_schema
   description: A formal symbolic expression that represents a mathematical, logical, or scientific relationship.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the formula under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isSymbolic
-        properties:
-          isSymbolic:
-            type: boolean
-            description: Whether the entity is a formal symbolic expression.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the formula under the logical perspective of consideration
+          type: object
+          required:
+            - isSymbolic
+          properties:
+            isSymbolic:
+              type: boolean
+              description: Whether the entity is a formal symbolic expression.
+          additionalProperties: true
 
 - name: system_schema
   extends: namespacedEntity_schema
   description: A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the system under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - hasBoundary
-          - hasStructure
-          - hasEmergentProperties
-        properties:
-          hasBoundary:
-            type: boolean
-            description: Whether the system has a boundary separating it from its environment.
-          hasStructure:
-            type: boolean
-            description: Whether the system has an internal structure of interacting elements.
-          hasEmergentProperties:
-            type: boolean
-            description: Whether the system exhibits emergent properties.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the system under the logical perspective of consideration
+          type: object
+          required:
+            - hasBoundary
+            - hasStructure
+            - hasEmergentProperties
+          properties:
+            hasBoundary:
+              type: boolean
+              description: Whether the system has a boundary separating it from its environment.
+            hasStructure:
+              type: boolean
+              description: Whether the system has an internal structure of interacting elements.
+            hasEmergentProperties:
+              type: boolean
+              description: Whether the system exhibits emergent properties.
+          additionalProperties: true
 
 - name: conceptual_system_schema
   extends: namespacedEntity_schema
   description: A system composed of non-physical objects, i.e. ideas or concepts.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the conceptual system under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - composedOfAbstractObjects
-        properties:
-          composedOfAbstractObjects:
-            type: boolean
-            description: Whether the system is composed of non-physical (abstract) objects.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the conceptual system under the logical perspective of consideration
+          type: object
+          required:
+            - composedOfAbstractObjects
+          properties:
+            composedOfAbstractObjects:
+              type: boolean
+              description: Whether the system is composed of non-physical (abstract) objects.
+          additionalProperties: true
 
 - name: propositional_argument_schema
   extends: namespacedEntity_schema
   description: An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the propositional argument under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - usesPropositionalLogic
-        properties:
-          usesPropositionalLogic:
-            type: boolean
-            description: Whether inference proceeds via rules of propositional logic.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the propositional argument under the logical perspective of consideration
+          type: object
+          required:
+            - usesPropositionalLogic
+          properties:
+            usesPropositionalLogic:
+              type: boolean
+              description: Whether inference proceeds via rules of propositional logic.
+          additionalProperties: true
 
 - name: quantified_argument_schema
   extends: namespacedEntity_schema
   description: An abstract reasoning structure where premises and/or conclusion contain quantified statements and inference proceeds via rules of quantifier logic.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the quantified argument under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - usesQuantifierLogic
-        properties:
-          usesQuantifierLogic:
-            type: boolean
-            description: Whether inference proceeds via rules of quantifier logic.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the quantified argument under the logical perspective of consideration
+          type: object
+          required:
+            - usesQuantifierLogic
+          properties:
+            usesQuantifierLogic:
+              type: boolean
+              description: Whether inference proceeds via rules of quantifier logic.
+          additionalProperties: true
 
 - name: law_schema
   extends: namespacedEntity_schema
   description: A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the law under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isUniversal
-          - isUnconditional
-        properties:
-          isUniversal:
-            type: boolean
-            description: Whether the law holds for every case in its scope.
-          isUnconditional:
-            type: boolean
-            description: Whether the law holds unconditionally within its scope.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the law under the logical perspective of consideration
+          type: object
+          required:
+            - isUniversal
+            - isUnconditional
+          properties:
+            isUniversal:
+              type: boolean
+              description: Whether the law holds for every case in its scope.
+            isUnconditional:
+              type: boolean
+              description: Whether the law holds unconditionally within its scope.
+          additionalProperties: true
 
 - name: research_schema
   extends: namespacedEntity_schema
   description: A systematic process of inquiry aimed at discovering, interpreting, or revising knowledge.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the research under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isSystematicInquiry
-        properties:
-          isSystematicInquiry:
-            type: boolean
-            description: Whether the process is systematic inquiry.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the research under the logical perspective of consideration
+          type: object
+          required:
+            - isSystematicInquiry
+          properties:
+            isSystematicInquiry:
+              type: boolean
+              description: Whether the process is systematic inquiry.
+          additionalProperties: true
 
 - name: experimental_research_schema
   extends: namespacedEntity_schema
   description: A research methodological approach where the researcher manipulates variables to observe their effect on other variables.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the experimental research under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - manipulatesCauses
-        properties:
-          manipulatesCauses:
-            type: boolean
-            description: Whether the research manipulates causes (independent variables) to observe effects.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the experimental research under the logical perspective of consideration
+          type: object
+          required:
+            - manipulatesCauses
+          properties:
+            manipulatesCauses:
+              type: boolean
+              description: Whether the research manipulates causes (independent variables) to observe effects.
+          additionalProperties: true
 
 - name: observational_research_schema
   extends: namespacedEntity_schema
   description: A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the observational research under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - avoidsIntervention
-        properties:
-          avoidsIntervention:
-            type: boolean
-            description: Whether the research observes without intervention.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the observational research under the logical perspective of consideration
+          type: object
+          required:
+            - avoidsIntervention
+          properties:
+            avoidsIntervention:
+              type: boolean
+              description: Whether the research observes without intervention.
+          additionalProperties: true
 
 - name: experiment_schema
   extends: namespacedEntity_schema
   description: A controlled event in which a researcher manipulates variables (causes) to observe effects, conducted to test a hypothesis or establish causal relationships.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the experiment under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isControlled
-          - manipulatesVariables
-        properties:
-          isControlled:
-            type: boolean
-            description: Whether the event is controlled by the researcher.
-          manipulatesVariables:
-            type: boolean
-            description: Whether the researcher manipulates variables.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the experiment under the logical perspective of consideration
+          type: object
+          required:
+            - isControlled
+            - manipulatesVariables
+          properties:
+            isControlled:
+              type: boolean
+              description: Whether the event is controlled by the researcher.
+            manipulatesVariables:
+              type: boolean
+              description: Whether the researcher manipulates variables.
+          additionalProperties: true
 
 - name: observational_study_schema
   extends: namespacedEntity_schema
   description: An event in which a researcher observes and records a phenomenon as it naturally occurs, without intervention.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the observational study under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - avoidsIntervention
-        properties:
-          avoidsIntervention:
-            type: boolean
-            description: Whether the research observes without intervention.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the observational study under the logical perspective of consideration
+          type: object
+          required:
+            - avoidsIntervention
+          properties:
+            avoidsIntervention:
+              type: boolean
+              description: Whether the research observes without intervention.
+          additionalProperties: true
 
 - name: phenomenon_schema
   extends: namespacedEntity_schema
   description: An observable fact, event, or appearance that manifests in experience.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the phenomenon under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isObservable
-        properties:
-          isObservable:
-            type: boolean
-            description: Whether the entity is observable.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the phenomenon under the logical perspective of consideration
+          type: object
+          required:
+            - isObservable
+          properties:
+            isObservable:
+              type: boolean
+              description: Whether the entity is observable.
+          additionalProperties: true
 
 - name: event_schema
   extends: namespacedEntity_schema
   description: Something that happens in time; a particular instance of a phenomenon taking place.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the event under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - hasTemporalBoundaries
-        properties:
-          hasTemporalBoundaries:
-            type: boolean
-            description: Whether the entity has temporal boundaries (beginning, duration, end).
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the event under the logical perspective of consideration
+          type: object
+          required:
+            - hasTemporalBoundaries
+          properties:
+            hasTemporalBoundaries:
+              type: boolean
+              description: Whether the entity has temporal boundaries (beginning, duration, end).
+          additionalProperties: true
 
 - name: cause_schema
   extends: namespacedEntity_schema
   description: A phenomenon so linked to another phenomenon (the effect) that its event inevitably leads to the effect's event, and its elimination inevitably eliminates the effect.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the cause under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - necessitatesEffect
-        properties:
-          necessitatesEffect:
-            type: boolean
-            description: Whether the cause necessitates its effect.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the cause under the logical perspective of consideration
+          type: object
+          required:
+            - necessitatesEffect
+          properties:
+            necessitatesEffect:
+              type: boolean
+              description: Whether the cause necessitates its effect.
+          additionalProperties: true
 
 - name: effect_schema
   extends: namespacedEntity_schema
   description: A phenomenon so linked to a cause that its event is inevitably produced by the cause's event, and its elimination by the cause's elimination.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the effect under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isNecessitatedByCause
-        properties:
-          isNecessitatedByCause:
-            type: boolean
-            description: Whether the effect is necessitated by its cause.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the effect under the logical perspective of consideration
+          type: object
+          required:
+            - isNecessitatedByCause
+          properties:
+            isNecessitatedByCause:
+              type: boolean
+              description: Whether the effect is necessitated by its cause.
+          additionalProperties: true
 
 - name: decompositional_method_schema
   extends: namespacedEntity_schema
   description: A methodological approach that resolves a problem by decomposing it into subproblems, solving each, and composing the results.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the decompositional method under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - decomposesProblem
-        properties:
-          decomposesProblem:
-            type: boolean
-            description: Whether the method decomposes a problem into subproblems.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the decompositional method under the logical perspective of consideration
+          type: object
+          required:
+            - decomposesProblem
+          properties:
+            decomposesProblem:
+              type: boolean
+              description: Whether the method decomposes a problem into subproblems.
+          additionalProperties: true
 
 - name: conceptual_framework_schema
   extends: namespacedEntity_schema
   description: An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the conceptual framework under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - organizesIdeas
-        properties:
-          organizesIdeas:
-            type: boolean
-            description: Whether the framework organizes ideas and conceptual distinctions.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the conceptual framework under the logical perspective of consideration
+          type: object
+          required:
+            - organizesIdeas
+          properties:
+            organizesIdeas:
+              type: boolean
+              description: Whether the framework organizes ideas and conceptual distinctions.
+          additionalProperties: true
 
 - name: concern_schema
   extends: namespacedEntity_schema
   description: A matter of interest or importance that demands attention within a perspective of consideration, carrying a hypothesis as its required content — one is concerned that the hypothesis may hold
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the concern under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - hasHypothesisContent
-        properties:
-          hasHypothesisContent:
-            type: boolean
-            description: Whether the entity carries a hypothesis as its required content.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the concern under the logical perspective of consideration
+          type: object
+          required:
+            - hasHypothesisContent
+          properties:
+            hasHypothesisContent:
+              type: boolean
+              description: Whether the entity carries a hypothesis as its required content.
+          additionalProperties: true
 
 - name: problem_schema
   extends: namespacedEntity_schema
   description: A question or gap characterized by a discrepancy between a current state and a desired state.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the problem under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - hasStateDiscrepancy
-        properties:
-          hasStateDiscrepancy:
-            type: boolean
-            description: Whether there is a discrepancy between a current and a desired state.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the problem under the logical perspective of consideration
+          type: object
+          required:
+            - hasStateDiscrepancy
+          properties:
+            hasStateDiscrepancy:
+              type: boolean
+              description: Whether there is a discrepancy between a current and a desired state.
+          additionalProperties: true
 
 - name: solution_schema
   extends: namespacedEntity_schema
   description: An outcome that resolves a problem by eliminating the discrepancy between the current and desired state.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the solution under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - resolvesProblem
-        properties:
-          resolvesProblem:
-            type: boolean
-            description: Whether the entity resolves a problem by eliminating the discrepancy.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the solution under the logical perspective of consideration
+          type: object
+          required:
+            - resolvesProblem
+          properties:
+            resolvesProblem:
+              type: boolean
+              description: Whether the entity resolves a problem by eliminating the discrepancy.
+          additionalProperties: true
 
 - name: reductionToMoreGeneralLaw_schema
   extends: namespacedEntity_schema
   description: A methodological approach that explains an empirical law by deducing it from one or more more general laws.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the reduction to a more general law under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - reducesToMoreGeneralLaw
-        properties:
-          reducesToMoreGeneralLaw:
-            type: boolean
-            description: Whether the method explains an empirical law by reducing it to a more general law.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the reduction to a more general law under the logical perspective of consideration
+          type: object
+          required:
+            - reducesToMoreGeneralLaw
+          properties:
+            reducesToMoreGeneralLaw:
+              type: boolean
+              description: Whether the method explains an empirical law by reducing it to a more general law.
+          additionalProperties: true
 
 - name: causalInterpolation_schema
   extends: namespacedEntity_schema
   description: A methodological approach that explains a causal connection between phenomena by inserting intermediate causes and effects into a chain, each link of which is subsumed under a more general law.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the causal interpolation under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - interpolatesIntermediateCausalLinks
-        properties:
-          interpolatesIntermediateCausalLinks:
-            type: boolean
-            description: Whether the method inserts intermediate causal links between a cause and its effect.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the causal interpolation under the logical perspective of consideration
+          type: object
+          required:
+            - interpolatesIntermediateCausalLinks
+          properties:
+            interpolatesIntermediateCausalLinks:
+              type: boolean
+              description: Whether the method inserts intermediate causal links between a cause and its effect.
+          additionalProperties: true
 
 - name: unificationOfLaws_schema
   extends: namespacedEntity_schema
   description: A methodological approach that explains several laws by uniting them under one more general law or concept that subsumes them.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the unification of laws under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - unifiesLaws
-        properties:
-          unifiesLaws:
-            type: boolean
-            description: Whether the method unites several laws under one more general law.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the unification of laws under the logical perspective of consideration
+          type: object
+          required:
+            - unifiesLaws
+          properties:
+            unifiesLaws:
+              type: boolean
+              description: Whether the method unites several laws under one more general law.
+          additionalProperties: true
 
 - name: theory_schema
   extends: namespacedEntity_schema
@@ -826,24 +875,25 @@
       - Guard 4 (evidence): a theory MUST be supported by a body of evidence from many independent strands rather than a single foundation
       - Guard 5 (exclusion): a theory MUST NOT be a law or a hypothesis — the classes are disjoint
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the theory under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - isTestable
-          - explainsPhenomena
-          - isEvidentiallySupported
-        properties:
-          isTestable:
-            type: boolean
-            description: Whether the theory makes falsifiable or testable predictions.
-          explainsPhenomena:
-            type: boolean
-            description: Whether the theory provides a comprehensive explanation of a broad class of phenomena.
-          isEvidentiallySupported:
-            type: boolean
-            description: Whether the theory is supported by a body of evidence from independent strands.
-        additionalProperties: true
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the theory under the logical perspective of consideration
+          type: object
+          required:
+            - isTestable
+            - explainsPhenomena
+            - isEvidentiallySupported
+          properties:
+            isTestable:
+              type: boolean
+              description: Whether the theory makes falsifiable or testable predictions.
+            explainsPhenomena:
+              type: boolean
+              description: Whether the theory provides a comprehensive explanation of a broad class of phenomena.
+            isEvidentiallySupported:
+              type: boolean
+              description: Whether the theory is supported by a body of evidence from independent strands.
+          additionalProperties: true
 

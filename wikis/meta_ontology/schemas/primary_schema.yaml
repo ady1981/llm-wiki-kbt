@@ -5,15 +5,17 @@
     - Any item inherit attribute values of its schema
     - Any item attribute value is idempotent (any overwrite is not allowed)
     - `extraItemSchemaRules` are rules for ontology items and not for schema ontology items
+    - `hasAttribute` means the item may carry the attribute value (it is permitted, not required); when present, the value must satisfy the attached JSONSchema
+    - `mustHaveAttribute` means the item must carry the attribute value; its value must satisfy the attached JSONSchema
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters: description
     - ruleType: hasAttribute
       ruleParameters: itemSchemaRules
-    - ruleType: hasAttribute
+    - ruleType: mustHaveAttribute
       ruleParameters: kind
       description: '`kind` can be only `entity` or `relation`'
-    - ruleType: hasAttribute
+    - ruleType: mustHaveAttribute
       ruleParameters: schema
       description: The item schema to apply
     - ruleType: hasAttribute
@@ -22,9 +24,10 @@
     - ruleType: allowExtraRuleParameterJSONSchema
       description: Extra JSONSchema can be specified for a rule parameter in a child schema
       example:
-        - ruleType: hasAttribute
-          ruleParameters: essentialAttributes
-          JSONSchema: {}
+        - ruleType: mustHaveAttribute
+          ruleParameters:
+            attribute: essentialAttributes
+            JSONSchema: {}
     - ruleType: allowExtraDatatypeAttributes
   itemSchemaRulesExamples: []
 
@@ -33,60 +36,62 @@
   kind: entity
   description: A root item schema for entity.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
+    - ruleType: mustHaveAttribute
       ruleParameters:
         attribute:
           oneOf:
             - name
             - constructedNameTemplate
-    - ruleType: hasAttribute
+    - ruleType: mustHaveAttribute
       ruleParameters: definition
-      decription: |
+      description: |
         The `definition` field of an entity item expresses a concept's intension. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content.
+    - ruleType: mustHaveAttribute
+      ruleParameters: description
 - name: relation_schema
   extends: item_schema
   kind: relation
   description: A root foundational item schema for relation
   extraItemSchemaRules:
-    - ruleType: hasAttribute
+    - ruleType: mustHaveAttribute
       ruleParameters:
         attribute:
           oneOf:
             - name
             - constructedNameTemplate
-    - ruleType: hasAttribute
+    - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: domain
-        description: The domain entities for this relation. The aggregation meaning of the entities in the `domain` should be describes.
-        JSON_Schema:
+        JSONSchema:
+          description: The domain entities for this relation. The aggregation meaning of the entities in the `domain` should be describes.
           type: array
           items:
             type: string
-    - ruleType: hasAttribute
+    - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: range
-        description: The range entities for this relation. The aggregation meaning of the entities in the `range` should be describes.
-        JSON_Schema:
+        JSONSchema:
+          description: The range entities for this relation. The aggregation meaning of the entities in the `range` should be describes.
           type: array
           items:
             type: string
     - ruleType: hasAttribute
       ruleParameters:
         attribute: domainGuard
-        description: |
-          Guards the abstraction level of the `domain` entities in relation items.
-          `class`: only class-level entities; `instance`: only instance-level entities; `both` (default): either is allowed.
-        JSON_Schema:
+        JSONSchema:
+          description: |
+            Guards the abstraction level of the `domain` entities in relation items.
+            `class`: only class-level entities; `instance`: only instance-level entities; `both` (default): either is allowed.
           type: string
           enum: [class, instance, both]
           default: both
     - ruleType: hasAttribute
       ruleParameters:
         attribute: rangeGuard
-        description: |
-          Guards the abstraction level of the `range` entities in relation items.
-          `class`: only class-level entities; `instance`: only instance-level entities; `both` (default): either is allowed.
-        JSON_Schema:
+        JSONSchema:
+          description: |
+            Guards the abstraction level of the `range` entities in relation items.
+            `class`: only class-level entities; `instance`: only instance-level entities; `both` (default): either is allowed.
           type: string
           enum: [class, instance, both]
           default: both
@@ -101,11 +106,11 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: aggregationType
-        description: |
-          Aggregation semantics for multiple domain/range values.
-          crossProduct (default): all domain×range combinations hold simultaneously.
-          union: any single domain→range combination is valid independently.
-        JSON_Schema:
+        JSONSchema:
+          description: |
+            Aggregation semantics for multiple domain/range values.
+            crossProduct (default): all domain×range combinations hold simultaneously.
+            union: any single domain→range combination is valid independently.
           type: string
           enum: [crossProduct, union]
           default: crossProduct
@@ -116,8 +121,8 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct
-        description: Is this a correct relation of the `domain` entity to the `range` entity?
-        JSON_Schema:
+        JSONSchema:
+          description: Is this a correct relation of the `domain` entity to the `range` entity?
           type: boolean
 
 - name: subclassOf_schema
@@ -131,8 +136,8 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: superclass
-        description: Superclass entities. Check that the `range` field have the same values
-        JSON_Schema:
+        JSONSchema:
+          description: Superclass entities. Check that the `range` field have the same values
           type: array
           items:
             type: string
@@ -149,8 +154,8 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: wholeClass
-        description: The whole class entity. Check that the `range` field have the same value
-        JSON_Schema:
+        JSONSchema:
+          description: The whole class entity. Check that the `range` field have the same value
           type: array
           items:
             type: string
