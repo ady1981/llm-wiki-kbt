@@ -1020,3 +1020,25 @@
               description: Whether the method infers a further similarity from observed similarities between two entities.
           additionalProperties: true
 
+- name: soundness_schema
+  extends: attribute_schema
+  description: |
+    - An entity schema for soundness — the property of an argument or a formal system whereby truth is preserved
+    - Soundness of an argument: the argument is valid and all its premises are true, so its conclusion is true
+    - Soundness of a formal system (or a rule of inference): every formula provable in the system is logically valid — provability implies validity, i.e. the rules preserve truth
+    - Contrasted with validity: all sound arguments are valid, but not all valid arguments are sound; the converse property is completeness
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of soundness under the logical perspective of consideration
+          type: object
+          required:
+            - isTruthPreserving
+          properties:
+            isTruthPreserving:
+              type: boolean
+              description: Whether truth is preserved from the premises (or provability) to the conclusion (or validity).
+          additionalProperties: true
+
