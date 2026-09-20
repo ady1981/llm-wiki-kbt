@@ -57,7 +57,7 @@ A wiki `wikis/{wiki}` folder consist of:
 - the pipeline is: example (`examples/*.yaml`) → discussion (`generated_docs/example_discussion/NNN.md`) → `concern`, `hypothesis`, `problem` entities → relations
 - the discussion frontmatter (`concerns[].byProblems[]`) is the source of truth for the concern → problem links: `isEscalated: true` means an `escalates` relation, `false` means `notEscalates`; a missing flag defaults to `true` (a `byProblem` states that the concern gives rise to the problem)
 - regenerate the `relations/escalates/` and `relations/notEscalates/` items from the frontmatter, and backfill missing flags, with:
-  - `python etc/generate_pipeline_relations.py`
+  - `python wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py`
 
 ## Primary Item Schema Rules
 

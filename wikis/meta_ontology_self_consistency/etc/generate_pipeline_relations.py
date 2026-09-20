@@ -11,7 +11,7 @@ is the source of truth for the `concern -> problem` links. This script:
   because `byProblems` states that the concern gives rise to the problem;
 - removes relation items that no frontmatter pair backs.
 
-Run from anywhere: `python etc/generate_pipeline_relations.py`.
+Run from anywhere: `python wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py`.
 """
 
 import re
@@ -20,8 +20,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-SC = ROOT / "wikis/meta_ontology_self_consistency"
+SC = Path(__file__).resolve().parents[1]
 DISC = SC / "generated_docs/example_discussion"
 REL = SC / "relations"
 
