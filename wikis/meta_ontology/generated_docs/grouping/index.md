@@ -56,6 +56,7 @@ Statement vocabulary:
 - proposition
 - premise
 - conclusion
+- thesis
 - general statement
 - quantified statement
 - formula
@@ -86,11 +87,16 @@ Reasoning:
 - inference principle
 - deduction principle
 - induction principle
+- rule of inference
+- argument
 - propositional argument
 - quantified argument
+- proof
 - law
 - deductive law
 - induction law
+- methodology of approximate generalization
+- methodology of reasoning by analogy
 
 ## `research`
 

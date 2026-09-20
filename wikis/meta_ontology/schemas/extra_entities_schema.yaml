@@ -897,3 +897,126 @@
               description: Whether the theory is supported by a body of evidence from independent strands.
           additionalProperties: true
 
+- name: proof_schema
+  extends: namespacedEntity_schema
+  description: |
+    - An entity schema for proof — a deductive demonstration that a proposition follows necessarily from axioms and previously established propositions by the inference rules of a deductive system
+    - Guards:
+      - Guard 1 (validity): a proof MUST be a chain of valid deductive steps — each step is an axiom, a previously established proposition, or follows from earlier steps by the rules of the deductive system
+      - Guard 2 (starting points): a proof MUST start from premises taken without proof (axioms) and/or previously established propositions; this is what contrasts it with axiom, which is taken to be true without proof
+      - Guard 3 (result): a proof establishes the truth of its thesis; when successful the proved proposition is a theorem
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the proof under the logical perspective of consideration
+          type: object
+          required:
+            - isDeductivelyValid
+          properties:
+            isDeductivelyValid:
+              type: boolean
+              description: Whether the demonstration establishes its conclusion by valid deductive steps.
+          additionalProperties: true
+
+- name: argument_schema
+  extends: namespacedEntity_schema
+  description: |
+    - An entity schema for argument — an abstract reasoning structure composed of one or more premises and a conclusion, in which the premises are offered as support for the conclusion
+    - The specific logical forms of argument are its subclasses (propositional argument, quantified argument); a proof is a deductive argument
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the argument under the logical perspective of consideration
+          type: object
+          required:
+            - isPremiseConclusionStructure
+          properties:
+            isPremiseConclusionStructure:
+              type: boolean
+              description: Whether the reasoning structure consists of premises offered as support for a conclusion.
+          additionalProperties: true
+
+- name: thesis_schema
+  extends: namespacedEntity_schema
+  description: |
+    - An entity schema for thesis — a proposition that a proof sets out to establish, the target claim the reasoning aims to prove
+    - Once established by a proof the thesis is a theorem
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the thesis under the logical perspective of consideration
+          type: object
+          required:
+            - isTargetOfProof
+          properties:
+            isTargetOfProof:
+              type: boolean
+              description: Whether the proposition is the target claim a proof aims to establish.
+          additionalProperties: true
+
+- name: rule_of_inference_schema
+  extends: namespacedEntity_schema
+  description: |
+    - An entity schema for rule of inference — a sound logical pattern that licenses the passage from one or more premises to a conclusion solely in virtue of logical form
+    - A rule of inference is an inference principle; it provides the logical structure of valid arguments
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the rule of inference under the logical perspective of consideration
+          type: object
+          required:
+            - isSound
+          properties:
+            isSound:
+              type: boolean
+              description: Whether any assignment of truth values making the rule's premises true also makes its conclusion true.
+          additionalProperties: true
+
+- name: approximateGeneralization_schema
+  extends: namespacedEntity_schema
+  description: |
+    - An entity schema for the methodology of approximate generalization — a methodological approach that generalizes from observed instances to an exception-admitting statement that holds for the most part rather than universally, yielding a probable rather than certain conclusion
+    - It is inductive (it depends on the induction principle) and is resorted to where exact universal laws cannot be established
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the methodology of approximate generalization under the logical perspective of consideration
+          type: object
+          required:
+            - generalizesApproximately
+          properties:
+            generalizesApproximately:
+              type: boolean
+              description: Whether the method generalizes to a most-part, exception-admitting statement rather than a universal one.
+          additionalProperties: true
+
+- name: reasoningByAnalogy_schema
+  extends: namespacedEntity_schema
+  description: |
+    - An entity schema for the methodology of reasoning by analogy — a methodological approach that infers, from observed similarities between two entities, a further unobserved similarity
+    - It is a special type of inductive argument (it depends on the induction principle) whose strength depends on the relevance and degree of the observed similarities
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the methodology of reasoning by analogy under the logical perspective of consideration
+          type: object
+          required:
+            - infersFromSimilarity
+          properties:
+            infersFromSimilarity:
+              type: boolean
+              description: Whether the method infers a further similarity from observed similarities between two entities.
+          additionalProperties: true
+

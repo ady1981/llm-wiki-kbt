@@ -489,3 +489,20 @@
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
+
+- name: proves_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a proof) establishes the truth of the range entity (a proposition) by deductive demonstration
+    - It makes explicit the definition of theorem — a proposition proved from axioms through deductive reasoning: a proposition becomes a theorem through a proof
+    - The proof's target is its thesis: a proof depends on its thesis and, when successful, proves it
+    - Non-symmetric and non-transitive: the proof establishes the proposition, not vice versa, and proving chains do not compose transitively
+    - Non-functional: a proof may prove several propositions (e.g. corollaries); non-inverse-functional: a proposition may have many proofs
+  domain:
+    - proof
+  range:
+    - proposition
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
