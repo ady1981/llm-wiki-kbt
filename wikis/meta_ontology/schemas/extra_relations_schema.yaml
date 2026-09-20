@@ -478,17 +478,20 @@
     - Domain is the explanans (the explanatory account: a theory, or a hypothesis); range is the explanandum (the item to be explained: a phenomenon, or a law)
     - Explanation is the converse face of prediction: the covering-law model treats explanation and prediction as structurally identical, but the `explains` relation is asserted to account for an item already given rather than to forecast it
     - A theory explains a broad class of phenomena and the laws it subsumes; a hypothesis explains the phenomenon it is proposed to account for
-    - Domain and range are broad (entity) since explanation is not restricted to one pair of classes
+    - Not restricted to a single domain/range pair: each domain→range combination holds independently (`aggregationType: union`)
     - Non-symmetric and non-transitive: explanation is a one-way relationship and explanatory chains do not compose transitively
     - Non-functional and non-inverse-functional: one theory explains many phenomena, and one phenomenon may be explained by several theories or hypotheses
   domain:
-    - entity
+    - theory
+    - hypothesis
   range:
-    - entity
+    - phenomenon
+    - law
   isSymmetric: false
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
+  aggregationType: union
 
 - name: proves_schema
   extends: relation_schema
