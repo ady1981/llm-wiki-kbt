@@ -85,14 +85,14 @@
       ruleParameters:
         attribute: wholeClass
         JSONSchema:
-          description: The whole class entity. Check that the `range` field have the same value
+          description: The whole class entity. Check that the `domain` field have the same value
           type: array
           items:
             type: string
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct
-        description: Is the `domain` compositionally part of the `range`?
+        description: Is the `domain` the whole that has the `range` as a compositional part?
 
 - name: hasSpatialPart_schema
   extends: hasPart_schema
@@ -104,9 +104,9 @@
   description: The backward-directional relation to conceptuallyContainedIn_schema
   isSymmetric: false
 
-- name: hasStructuralPart
+- name: hasStructuralPart_schema
   extends: hasCompositionalPart_schema
-  description: The backward-directional relation to structuralPartOf
+  description: The backward-directional relation to structuralPartOf_schema
 
 - name: hasObservation_schema
   extends: relation_schema
@@ -300,10 +300,10 @@
   isInverseFunctional: false
 
 - name: hasPremise_schema
-  extends: structuralPartOf_schema
+  extends: hasStructuralPart_schema
   description: |
     - This relation describes the structural parts of an argument — the premises that serve as inputs to inference (propositional or quantifier logic)
-    - Extends structuralPartOf_schema because premises are essential constituents: an argument cannot function as an argument without them
+    - Extends hasStructuralPart_schema (the backward-directional counterpart of structuralPartOf_schema) because premises are essential constituents: an argument cannot function as an argument without them
     - Domain: propositional argument | quantified argument
     - Range: premise (and subclasses like observation)
     - Non-functional: an argument can have multiple premises
@@ -318,10 +318,10 @@
   isInverseFunctional: false
 
 - name: hasConclusion_schema
-  extends: structuralPartOf_schema
+  extends: hasStructuralPart_schema
   description: |
     - This relation describes the structural parts of an argument — the conclusions derived from premises via inference (propositional or quantifier logic)
-    - Extends structuralPartOf_schema because conclusions are essential constituents: an argument cannot function as an argument without them
+    - Extends hasStructuralPart_schema (the backward-directional counterpart of structuralPartOf_schema) because conclusions are essential constituents: an argument cannot function as an argument without them
     - Domain: propositional argument | quantified argument
     - Range: conclusion (and subclasses like general statement, law, etc.)
     - Non-functional: an argument can have multiple conclusions (though typically one)
@@ -336,13 +336,14 @@
   isInverseFunctional: false
 
 - name: hasQuantifiedStatement_schema
-  extends: structuralPartOf_schema
+  extends: hasStructuralPart_schema
   description: >
     Describes a structural part relationship where the domain entity
     (a quantified argument) contains the range entity (a quantified statement)
     as one of its premises or conclusions — the quantified statement is an
     essential constituent that gives the argument its quantificational character.
-    Extends structuralPartOf because a quantified argument cannot function as
+    Extends hasStructuralPart_schema (the backward-directional counterpart of
+    structuralPartOf_schema) because a quantified argument cannot function as
     a quantified argument without quantified statements.
     Domain: quantified argument
     Range: quantified statement

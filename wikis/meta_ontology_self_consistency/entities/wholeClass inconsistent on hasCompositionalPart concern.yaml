@@ -2,8 +2,8 @@ name: wholeClass inconsistent on hasCompositionalPart concern
 schema: entity_schema
 kind: entity
 definition: |
-  A concern that on engine hasCompositionalPart piston the wholeClass attribute is set to engine even though the schema says it should mirror the range (piston), the same potential inconsistency flagged in Example 048
+  A concern (since resolved) that on engine hasCompositionalPart piston the wholeClass attribute is set to engine even though the schema said it should mirror the range (piston), the same potential inconsistency flagged in Example 048
 description: |
-  - An abstract entity representing something that matters and demands attention
-  - Its hypothesis content holds: wholeClass on compositionallyPartOf correctly mirrors the range (engine), while on hasCompositionalPart it is set to engine instead of mirroring the range (piston)
-  - Considered whether the wholeClass attribute should always mirror the range, and whether this escalates into a problem is to be determined
+  - An abstract entity representing something that mattered and demanded attention
+  - Its hypothesis content held before the fix; it is now resolved: wholeClass on compositionallyPartOf correctly mirrors the range (engine), and on hasCompositionalPart it correctly mirrors the domain (engine), so both name the whole
+  - Does not escalate into a problem because the meta ontology resolves the concern by correcting the schema description

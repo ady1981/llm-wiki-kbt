@@ -407,8 +407,16 @@ def main():
             if "superclass" in r and sorted(map(str, as_list(r["superclass"]))) != sorted(map(str, g)) \
                     and rtype == "subclassOf":
                 add("relation.superclass_ne_range", f)
-            if "wholeClass" in r and sorted(map(str, as_list(r["wholeClass"]))) != sorted(map(str, g)):
-                add("relation.wholeClass_ne_range", f)
+            forward_part = ("partOf", "compositionallyPartOf", "structuralPartOf",
+                            "conceptuallyContainedIn", "spatiallyLocatedIn")
+            inverse_part = ("hasPart", "hasCompositionalPart", "hasConceptualPart",
+                            "hasSpatialPart", "hasStructuralPart")
+            if "wholeClass" in r:
+                # wholeClass names the whole: the `range` on forward part relations,
+                # the `domain` on backward-directional has*Part relations
+                mirror = d if rtype in inverse_part else g
+                if sorted(map(str, as_list(r["wholeClass"]))) != sorted(map(str, mirror)):
+                    add("relation.wholeClass_ne_range", f)
             if r.get("is_correct") is False:
                 add("relation.is_correct_false", f)
             if rtype == "instanceOf":
@@ -420,12 +428,10 @@ def main():
             elif rtype == "superclassOf":
                 for a in g:
                     sub[a].update(d)
-            elif rtype in ("partOf", "compositionallyPartOf", "structuralPartOf",
-                           "conceptuallyContainedIn", "spatiallyLocatedIn"):
+            elif rtype in forward_part:
                 for a in d:
                     part[a].update(g)
-            elif rtype in ("hasPart", "hasCompositionalPart", "hasConceptualPart", "hasSpatialPart",
-                           "hasStructuralPart"):
+            elif rtype in inverse_part:
                 for a in d:
                     haspart[a].update(g)
             if rtype in ("disjointWith",):
