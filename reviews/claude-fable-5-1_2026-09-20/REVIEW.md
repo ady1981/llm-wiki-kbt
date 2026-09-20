@@ -6,7 +6,7 @@
 | Дата | 20.09.2026 |
 | Что смотрели | `master` @ `0381de6` — 2095 файлов: 2017 YAML, 65 Markdown, один Python-скрипт, один HTML |
 | Что не смотрели | ветка `origin/knowledge` (разошлась с `master`: 35 против 47 коммитов, другой набор вики) |
-| Как | чтение схем и `AGENTS.md`, затем четыре скрипта-зонда по всему корпусу ([probes/](probes/)) и запуск `generate_graph.py` на копии |
+| Как | чтение схем и `AGENTS.md`, затем четыре скрипта-зонда по всему корпусу ([etc/probes/](../../etc/probes/)) и запуск `generate_graph.py` на копии |
 
 Репозиторий — база знаний в виде YAML-онтологии для чтения LLM-агентами. Общий слой `wikis/meta_ontology`
 (81 сущность, 254 отношения, три файла схем) и две вики поверх него: `meta_ontology_self_consistency`
@@ -61,7 +61,7 @@ subclassOf/<64 файла> subclassOf instantiable.yaml
 - экземпляров, типизированных такими классами: **11 из 11** в `meta_ontology` и **602 из 602** в `self_consistency`.
 
 Это оценка снизу: зонд идёт только по цепочкам `subclassOf`. Полную проверку выполнимости даёт
-[probes/probe_sat.py](probes/probe_sat.py). Логика, которой вики сейчас реально пользуется (`subclassOf`, `disjointWith`,
+[etc/probes/probe_sat.py](../../etc/probes/probe_sat.py). Логика, которой вики сейчас реально пользуется (`subclassOf`, `disjointWith`,
 `disjointUnionOf`, `sameIdentityAs`, `instanceOf`), одноместная, поэтому сводится к пропозициональной задаче:
 70 переменных, 281 дизъюнкт, решается за секунду перебором с распространением единичных дизъюнктов. Результат:
 
@@ -127,7 +127,7 @@ meta entity disjointWith instantiable». Утверждение выглядит
 **Возражение автора и проверка его определения (20.09).** Автор: «meta entity — вещь понятная: это все промежуточные
 классы, которые можно „склеить“ к последнему классу, имеющему экземпляры; все классы выше этого последнего (leaf) класса
 и есть meta entity». Определение ясное, и практика ему следует. Расходится с ним запись в файлах —
-[probes/probe_meta_entity.py](probes/probe_meta_entity.py):
+[etc/probes/probe_meta_entity.py](../../etc/probes/probe_meta_entity.py):
 
 | Вопрос | Результат |
 |---|---|
@@ -152,7 +152,7 @@ meta entity disjointWith instantiable». Утверждение выглядит
 
 `AGENTS.md`: «all schemas are strict to follow». Схемы содержат десятки требований `MUST` и «guard».
 В репозитории нет ни валидатора, ни CI — соблюдение держится на внимании автора и модели.
-Зонд на пятьсот строк находит нарушения за секунды (полные списки — в [probes/](probes/)).
+Зонд на пятьсот строк находит нарушения за секунды (полные списки — в [etc/probes/](../../etc/probes/)).
 Главное из них (M1) внёс рефакторинг 12.09, и за восемь дней и 33 коммита после него оно не всплыло.
 
 Машинную проверку сейчас трудно написать однозначно, потому что сам язык схем непоследователен:
@@ -179,7 +179,7 @@ meta entity disjointWith instantiable». Утверждение выглядит
 
 **Рекомендация.** Привести запись JSON-схемы к одному ключу и одному месту, разделить `hasAttribute`
 на обязательный и допустимый, после этого положить валидатор в репозиторий и запускать его перед коммитом.
-[probes/probe_corpus.py](probes/probe_corpus.py) годится как заготовка: он уже проверяет ссылочную целостность,
+[etc/probes/probe_corpus.py](../../etc/probes/probe_corpus.py) годится как заготовка: он уже проверяет ссылочную целостность,
 соответствие имён файлам, `domainGuard`/`rangeGuard`, попадание концов отношения в `domain`/`range` схемы,
 циклы, непересекаемость, обязательные атрибуты из JSON-схем.
 
@@ -261,7 +261,7 @@ QID в файлы сущностей (коммит `baef904`). Атрибут о
 
 - **Семь битых ссылок** во фронтматтере обсуждений `013`, `037`, `041`, `059` — на файлы, которых нет
   (`premise classification boundary unresolved concern.yaml`, `instance classification boundary not clarified problem.yaml`,
-  `statement and proposition overlap concern.yaml` и другие; список — в `probes/probe_pipeline.report.json`).
+  `statement and proposition overlap concern.yaml` и другие; список — в `etc/probes/probe_pipeline.report.json`).
 - **Висячее отношение:** `relations/instanceOf/only one level of instantiation exercised concern hypothesis instanceOf hypothesis.yaml` —
   файла сущности нет, ни одно соображение на гипотезу не ссылается.
 - **Связи лежат не в графе.** Во фронтматтере 186 пар «соображение → проблема»; отношениями `escalates`/`notEscalates`
@@ -353,13 +353,13 @@ QID в файлы сущностей (коммит `baef904`). Атрибут о
 
 ```bash
 pip install pyyaml
-python reviews/claude-fable-5-1_2026-09-20/probes/probe_corpus.py      # корпус против правил репозитория
-python reviews/claude-fable-5-1_2026-09-20/probes/probe_pipeline.py    # конвейер self_consistency, примеры, таблицы
-python reviews/claude-fable-5-1_2026-09-20/probes/probe_sat.py         # выполнимость классов и экземпляров, виновные файлы, проверка починки M1
-python reviews/claude-fable-5-1_2026-09-20/probes/probe_meta_entity.py # определение meta entity, данное автором, против файлов
+python etc/probes/probe_corpus.py      # корпус против правил репозитория
+python etc/probes/probe_pipeline.py    # конвейер self_consistency, примеры, таблицы
+python etc/probes/probe_sat.py         # выполнимость классов и экземпляров, виновные файлы, проверка починки M1
+python etc/probes/probe_meta_entity.py # определение meta entity, данное автором, против файлов
 ```
 
 Скрипты только читают репозиторий и пишут отчёт рядом с собой (`*.report.json`; в отчёте по корпусу — первые 40 строк
 на каждый код находки, `--full` сохраняет списки целиком). Что проверяет каждый скрипт, какие допущения делает
-и как читать отчёты — в [probes/README.md](probes/README.md). Корень репозитория берётся от расположения скрипта
+и как читать отчёты — в [etc/probes/README.md](../../etc/probes/README.md). Корень репозитория берётся от расположения скрипта
 либо первым аргументом. Сверка QID требует сети и в скрипты не включена.
