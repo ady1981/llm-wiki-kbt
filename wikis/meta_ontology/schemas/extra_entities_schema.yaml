@@ -11,6 +11,12 @@
       JSONSchema:
         type: string
     - ruleType: hasAttribute
+      ruleParameters: admitsDirectInstances
+      description: |
+        Whether the entity admits direct instances, stored as an accidental attribute under `accidentalAttributes` (e.g. `accidentalAttributes.admitsDirectInstances: false`). `false` marks meta/helper classes (`entity`, `abstract`, `concrete`) that cannot be directly instantiated; when absent the entity is assumed to admit direct instances. Boolean.
+      JSONSchema:
+        type: boolean
+    - ruleType: hasAttribute
       ruleParameters: essentialAttributes
       description: |
         Optional essential attributes shared by namespaced entities. Currently declares `wikidataItemID` (the Wikidata QID of the entity) as an optional essential attribute; concrete values live under `essentialAttributes`.
@@ -169,57 +175,6 @@
             type: boolean
         additionalProperties: true
 
-- name: meta_entity_schema
-  extends: namespacedEntity_schema
-  description: An entity that cannot have direct instances, disjoint from the instantiable class
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the meta entity under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - admitsDirectInstances
-        properties:
-          admitsDirectInstances:
-            type: boolean
-            description: Whether the entity can have direct instances.
-        additionalProperties: true
-
-- name: noninstantiable_schema
-  extends: namespacedEntity_schema
-  description: An entity that cannot have instances through the instanceOf relation
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the noninstantiable under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - admitsDirectInstances
-        properties:
-          admitsDirectInstances:
-            type: boolean
-            description: Whether the entity can have direct instances.
-        additionalProperties: true
-
-- name: instantiable_schema
-  extends: namespacedEntity_schema
-  description: An entity capable of having instances through the instanceOf relation
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialAttributes
-      description: The essential attributes of the instantiable under the logical perspective of consideration
-      JSONSchema:
-        type: object
-        required:
-          - admitsDirectInstances
-        properties:
-          admitsDirectInstances:
-            type: boolean
-            description: Whether the entity can have direct instances.
-        additionalProperties: true
-
 - name: abstract_schema
   extends: namespacedEntity_schema
   description: A non-physical entity that exists independently of space and time
@@ -256,7 +211,7 @@
 
 - name: atomic_schema
   extends: namespacedEntity_schema
-  description: An abstract instantiable entity characterizing the property of being indecomposable into parts in a given abstract direction
+  description: An abstract entity characterizing the property of being indecomposable into parts in a given abstract direction
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters: essentialAttributes

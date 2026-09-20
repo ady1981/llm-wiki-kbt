@@ -9,14 +9,11 @@
 | aspectual attribute | An attribute of an entity as it appears or functions within a specific aspect of a perspective of consideration | — | — | — |
 | abstract | A non-physical entity that exists independently of space and time, such as a mathematical object, concept, or proposition | Q7048977 | abstract entity | entity that does not have a physical existence, including abstract objects and properties |
 | concrete | A physical or spatially-temporally situated entity that exists in reality | Q4406616 | concrete object | a particular or specific instance of an entity. To describe tangible or physical things |
-| instantiable | An entity capable of having instances through the instanceOf relation, serving as a type or class for specific instances | — | — | — |
-| noninstantiable | An entity that cannot have instances through the instanceOf relation, serving as a metaclass or structural framework that supports instantiable entities without being directly instantiated itself | — | — | — |
-| atomic | An abstract instantiable entity that characterizes the property of being indecomposable into parts in a given abstract direction | — | — | — |
+| atomic | An abstract entity that characterizes the property of being indecomposable into parts in a given abstract direction | — | — | — |
 | system | A set of interacting or interrelated elements that form a unified whole, bounded from its environment, with a structure and purpose expressed through its functioning. | Q58778 | system | set of interacting or interdependent components |
 | conceptual framework | An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose. | Q13600188 | conceptual framework | method of organizing information |
 | conceptual system | A system composed of non-physical objects, i.e. ideas or concepts. | Q3622126 | conceptual system | system composed of non-physical objects, i.e. ideas or concepts |
 | theory | A systematic ideational structure of broad scope that encompasses a family of laws and provides a comprehensive explanation of a broad class of phenomena, supported by a body of evidence. | Q3239681 | scientific theory | explanation of some aspect of the natural world which can be tested and corroborated |
-| meta entity | An entity that axiomatically principally cannot have direct instances, mutually disjoint with the instantiable class | — | — | — |
 | perspective of consideration | The comprehensive framework or lens through which reasoning, analysis, or evaluation is conducted. It integrates viewpoint, frame of reference, scope, evaluation criteria, temporal dimension, relational context, purpose, methodological approach, and aspect into a unified structure that determines how information is interpreted and judged. | — | — | — |
 | logical perspective of consideration | The comprehensive framework or lens through which logical reasoning, analysis, or evaluation is conducted. | — | — | — |
 | scientific perspective of consideration | The comprehensive framework or lens through which scientific reasoning, empirical analysis, or evaluation is conducted. | — | — | — |
