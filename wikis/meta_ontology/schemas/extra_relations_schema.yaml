@@ -266,6 +266,21 @@
   isFunctional: false
   isInverseFunctional: false
 
+- name: proofDependsOnRuleOfInference_schema
+  extends: dependsOn_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a proof instance) existentially depends on the range entity (a rule of inference instance) — each derivation step of the proof is licensed by a rule of inference
+    - INSTANCE-LEVEL ONLY: domain and range are guarded to instance level; no class-to-class relation item is created by this schema
+    - The class-level dependency is already captured by `argument dependsOn rule of inference` together with `proof subclassOf argument`, so only instance pairs are asserted here
+    - Non-symmetric and transitive: a proof depends on the rules it applies, not vice versa, and dependency chains compose transitively
+  domain:
+    - proof
+  range:
+    - rule of inference
+  domainGuard: instance
+  rangeGuard: instance
+  isSymmetric: false
+
 - name: hypothesisHasFalsifyingObservation_schema
   extends: relation_schema
   description: |
