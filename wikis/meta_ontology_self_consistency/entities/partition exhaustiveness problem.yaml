@@ -1,7 +1,11 @@
 name: partition exhaustiveness problem
-schema: entity_schema
+schema: problem_schema
 kind: entity
 definition: |
   The problem of guaranteeing that the union of all partOf relations exhausts the whole, when only a subset of the parts is listed and the whole has other parts not represented here
 description: |
   - A problem corresponding to the partitioning vs exhaustiveness concern, into which the concern can escalate
+essentialAttributes:
+  hasStateDiscrepancy: true
+accidentalAttributes:
+  entityNamespace: research

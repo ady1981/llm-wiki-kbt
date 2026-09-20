@@ -1,5 +1,5 @@
 name: no subclassOf between specific number and any intermediate kind concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that an instance is directly an instance of a top-level kind with no intermediate kinds represented, flattening the hierarchical structure that a richer ontology might want
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: the instance bypasses any intermediate kind and is linked directly to a top-level kind
   - Considered whether intermediate kinds should be introduced in the hierarchy, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

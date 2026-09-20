@@ -87,16 +87,12 @@
 
 - name: pendulum_research_result
   kind: entity
-  schema: research_result_schema
+  schema: entity_schema
   definition: The result of the pendulum experiment showing T² ∝ L with g ≈ 9.81 m/s²
   description: |
     - A research result instance under the logical perspective of consideration
     - Contains measured values from the pendulum experiment
-    - Classified as an instance of research result
-  values:
-    - 'T² = (4π²/g) × L'
-    - 'g = 9.81 ± 0.02 m/s²'
-    - 'Linear fit R² = 0.999'
+    - Values: T² = (4π²/g) × L; g = 9.81 ± 0.02 m/s²; linear fit R² = 0.999
 
 - name: pendulum_experiment hasResult pendulum_research_result
   kind: relation
@@ -104,7 +100,7 @@
   domain:
     - pendulum_experiment
   range:
-    - research result
+    - pendulum_research_result
 
 - name: bird_migration_observational_study
   kind: entity
@@ -159,16 +155,12 @@
 
 - name: bird_migration_research_result
   kind: entity
-  schema: research_result_schema
+  schema: entity_schema
   definition: The result of the Arctic tern migration study showing 70,900 km annual round-trip distance
   description: |
     - A research result instance under the logical perspective of consideration
     - Contains measured values from the migration study
-    - Classified as an instance of research result
-  values:
-    - 'Mean annual distance: 70,900 km'
-    - 'Migration duration: 3-4 months each way'
-    - 'Route fidelity: 85% repeat same path'
+    - Values: mean annual distance 70,900 km; migration duration 3-4 months each way; route fidelity 85% repeat same path
 
 - name: bird_migration_observational_study hasResult bird_migration_research_result
   kind: relation
@@ -176,4 +168,4 @@
   domain:
     - bird_migration_observational_study
   range:
-    - research result
+    - bird_migration_research_result

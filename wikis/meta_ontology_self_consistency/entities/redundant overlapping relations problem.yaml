@@ -1,7 +1,11 @@
 name: redundant overlapping relations problem
-schema: entity_schema
+schema: problem_schema
 kind: entity
 definition: |
   The problem of asserting two distinct relations with overlapping but not identical meaning for the same pair of entities, when nothing in the data indicates whether they are intended to be distinct or redundant
 description: |
   - A problem corresponding to the implements and dependsOn both asserted concern, into which the concern can escalate
+essentialAttributes:
+  hasStateDiscrepancy: true
+accidentalAttributes:
+  entityNamespace: research

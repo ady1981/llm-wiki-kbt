@@ -1,5 +1,5 @@
 name: redundant dual representation with subclassOf concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that the same fact is represented twice, as cat subclassOf mammal (Example 001) and as mammal superclassOf cat, so that nothing links the two relation items as mutual inverses and the author must keep them consistent manually
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: mammal superclassOf cat duplicates cat subclassOf mammal in reverse, and nothing links the two relation items as mutual inverses
   - Considered whether the subclassOf and superclassOf relation pair should be declared as mutual inverses, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

@@ -173,6 +173,14 @@ def satisfies(item, attrs, one_of):
     return all(present(item.get(a)) for a in attrs)
 
 
+def schema_requires(schemas, name, attr):
+    """True when the schema chain declares a `mustHaveAttribute` rule for `attr`."""
+    for _owner, attrs, _one_of in must_have_rules(schemas, name):
+        if attr in attrs:
+            return True
+    return False
+
+
 def lint_schemas(schemas, only_under=None):
     """Lint schema items; `only_under` restricts reporting to schemas declared under that path
     (a wiki that imports the base schemas must not report the base findings a second time)."""
@@ -304,11 +312,13 @@ def main():
                 add("entity.name_ne_filename", f"{f}: name={e['name']!r}")
             if e.get("kind") != "entity":
                 add("entity.kind_not_entity", f"{f}: kind={e.get('kind')!r}")
-            if not e.get("definition"):
-                add("entity.no_definition", f)
-            if not e.get("description"):
-                add("entity.no_description", f)
             sch = e.get("schema")
+            requires_definition = bool(sch in schemas and schema_requires(schemas, sch, "definition"))
+            requires_description = bool(sch in schemas and schema_requires(schemas, sch, "description"))
+            if not e.get("definition") and (requires_definition or not sch):
+                add("entity.no_definition", f)
+            if not e.get("description") and (requires_description or not sch):
+                add("entity.no_description", f)
             if not sch:
                 add("entity.no_schema", f)
             elif sch not in schemas:

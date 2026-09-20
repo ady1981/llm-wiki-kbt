@@ -1,7 +1,11 @@
 name: symmetric relation one direction assertion consistency problem
-schema: entity_schema
+schema: problem_schema
 kind: entity
 definition: |
   The problem of keeping symmetric relations consistent when only one direction is asserted, since the reverse direction must be derived from the schema-level isSymmetric declaration and cannot be detected by a validator as a missing relation item
 description: |
   - A problem corresponding to the symmetric oppositeTo asserted in one direction concern, into which the concern can escalate
+essentialAttributes:
+  hasStateDiscrepancy: true
+accidentalAttributes:
+  entityNamespace: research

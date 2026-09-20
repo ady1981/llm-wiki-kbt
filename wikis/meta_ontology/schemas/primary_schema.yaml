@@ -111,8 +111,9 @@
             Aggregation semantics for multiple domain/range values.
             crossProduct (default): all domain×range combinations hold simultaneously.
             union: any single domain→range combination is valid independently.
+            collective: the `range` values jointly form one collective value; the relation holds between the `domain` and the set of `range` values as a whole (used by `unionOf`/`disjointUnionOf`).
           type: string
-          enum: [crossProduct, union]
+          enum: [crossProduct, union, collective]
           default: crossProduct
     - ruleType: hasAttribute
       ruleParameters:

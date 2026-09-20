@@ -1,5 +1,5 @@
 name: multiple subclassOf anchors may be redundant concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that the induction law subclasses law, general statement, conclusion, instantiable abstract, and abstract directly, so that if law already transitively subclasses the others the additional edges are redundant, and if not the law has multiple independent superclasses without justification
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: the induction law has multiple direct subclassOf anchors that are redundant if the superclass hierarchy already entails them and otherwise establish multiple independent superclasses without justification
   - Considered whether the multiple subclassOf anchors should be justified or reduced to the minimal necessary hierarchy, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

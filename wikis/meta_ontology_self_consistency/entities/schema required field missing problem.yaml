@@ -1,7 +1,11 @@
 name: schema required field missing problem
-schema: entity_schema
+schema: problem_schema
 kind: entity
 definition: |
   The problem of an item that omits a field required by its own schema, so that the item is incomplete against the schema it claims to instantiate
 description: |
   - A problem corresponding to the no definition concern, into which the concern can escalate
+essentialAttributes:
+  hasStateDiscrepancy: true
+accidentalAttributes:
+  entityNamespace: research

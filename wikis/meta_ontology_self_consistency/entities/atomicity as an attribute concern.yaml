@@ -1,5 +1,5 @@
 name: atomicity as an attribute concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that the isPropositionalAtomic attribute records a treatment decision (analyze the proposition as a unit) as if it were a property of the proposition itself
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: isPropositionalAtomic: true records a treatment decision to analyze the proposition as a unit, presented as if it were a property of the proposition
   - Considered whether a treatment decision should be recorded as an attribute of the entity, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

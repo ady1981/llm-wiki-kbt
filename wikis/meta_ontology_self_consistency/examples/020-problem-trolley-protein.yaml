@@ -39,15 +39,49 @@
   description: |
     - A subproblem instance under the logical perspective of consideration
     - Focuses on utilitarian evaluation
-    - Classified as an instance of subproblem
+    - Classified as an instance of problem
 
-- name: trolley_problem_utilitarian_subproblem instanceOf subproblem
+- name: trolley_problem_utilitarian_subproblem instanceOf problem
   kind: relation
   schema: instanceOf_schema
   domain:
     - trolley_problem_utilitarian_subproblem
   range:
-    - subproblem
+    - problem
+
+- name: trolley_problem_deontological_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of evaluating the trolley problem through deontological ethics — whether diverting the trolley violates a duty not to intend harm
+  description: |
+    - A subproblem instance under the logical perspective of consideration
+    - Focuses on deontological evaluation
+    - Classified as an instance of problem
+
+- name: trolley_problem_deontological_subproblem instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - trolley_problem_deontological_subproblem
+  range:
+    - problem
+
+- name: protein_folding_energy_minimization_subproblem
+  kind: entity
+  schema: entity_schema
+  definition: The subproblem of finding the minimum-energy three-dimensional conformation of a protein from its amino acid sequence
+  description: |
+    - A subproblem instance under the logical perspective of consideration
+    - Focuses on energy minimization
+    - Classified as an instance of problem
+
+- name: protein_folding_energy_minimization_subproblem instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - protein_folding_energy_minimization_subproblem
+  range:
+    - problem
 
 - name: trolley_problem_solution_switch_pulling
   kind: entity
@@ -136,35 +170,3 @@
     - protein_folding_problem
   range:
     - protein_folding_energy_minimization_subproblem
-
-- name: trolley_problem_solution_switch_pulling solves trolley_problem
-  kind: relation
-  schema: problem_hasSolution_schema
-  domain:
-    - trolley_problem_solution_switch_pulling
-  range:
-    - trolley_problem
-
-- name: protein_folding_solution_alphafold solves protein_folding_problem
-  kind: relation
-  schema: problem_hasSolution_schema
-  domain:
-    - protein_folding_solution_alphafold
-  range:
-    - protein_folding_problem
-
-- name: problem_solution solves problem_switch_pulling
-  kind: relation
-  schema: problem_solution_solves_problem
-  domain:
-    - trolley_problem_solution_switch_pulling
-  range:
-    - trolley_problem
-
-- name: protein_folding_solution_alphafold solves protein_folding_problem_inverse
-  kind: relation
-  schema: problem_solution_solves_problem
-  domain:
-    - protein_folding_solution_alphafold
-  range:
-    - protein_folding_problem

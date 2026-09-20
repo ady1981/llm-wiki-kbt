@@ -1,5 +1,5 @@
 name: class level spatial containment concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that the spatial containment relation is asserted at class level, between kinds, so that a specific experiment in a specific laboratory is never instantiated and the actual spatial facts remain generic
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: both entities are kinds and the relation asserts that experiments of this kind are spatially located in laboratories of this kind, so actual spatial facts remain generic
   - Considered whether instance level spatial facts should be representable, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

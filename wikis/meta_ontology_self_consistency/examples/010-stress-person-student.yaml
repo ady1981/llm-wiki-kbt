@@ -3,8 +3,8 @@
   schema: entity_schema
   definition: A human being regarded as an individual with consciousness, agency, and social identity
   description: |
-    - A concrete entity kind — a living human organism as an instantiable concrete entity with psychological and social dimensions
-    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - A concrete entity kind — a living human organism as a concrete entity with psychological and social dimensions
+    - Classified as a concrete entity under the logical perspective of consideration
     - Has essential attributes: consciousness, agency, biological humanity
     - Has accidental attributes: name, age, gender, social roles, nationality
 
@@ -14,8 +14,8 @@
   definition: A person enrolled in an educational institution for the purpose of learning
   description: |
     - A role entity kind — a social status that a person can acquire
-    - Existing as an instantiable abstract entity that can be instantiated by concrete persons
-    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Existing as an abstract entity that can be instantiated by concrete persons
+    - Classified as an abstract entity under the logical perspective of consideration
     - Has essential attributes: enrollment in institution, purpose of learning
     - Has accidental attributes: institution name, field of study, enrollment status
 
@@ -29,25 +29,25 @@
     - Has essential attributes inherited from person: consciousness, agency, biological humanity
     - Has accidental attributes: specific name, specific student status (before/after enrollment)
 
-- name: person subclassOf instantiable concrete
+- name: person subclassOf concrete
   kind: relation
   schema: subclassOf_schema
   domain:
     - person
   range:
-    - instantiable concrete
+    - concrete
   superclass:
-    - instantiable concrete
+    - concrete
 
-- name: student subclassOf instantiable abstract
+- name: student subclassOf abstract
   kind: relation
   schema: subclassOf_schema
   domain:
     - student
   range:
-    - instantiable abstract
+    - abstract
   superclass:
-    - instantiable abstract
+    - abstract
 
 - name: specific person instanceOf person
   kind: relation

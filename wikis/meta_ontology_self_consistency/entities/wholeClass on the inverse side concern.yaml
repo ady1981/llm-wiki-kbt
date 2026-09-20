@@ -1,5 +1,5 @@
 name: wholeClass on the inverse side concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern (since resolved) that the inverse relation bicycle hasStructuralPart bicycle frame carries wholeClass: [bicycle], which mirrors the domain, while the schema specified that wholeClass should mirror the range (bicycle frame)
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that mattered and demanded attention
   - Its hypothesis content held before the fix; it is now resolved: the schema now specifies that wholeClass mirrors the domain on an inverse has*Part relation, so the attribute is correct
   - Does not escalate into a problem because the meta ontology resolves the concern by correcting the schema description
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

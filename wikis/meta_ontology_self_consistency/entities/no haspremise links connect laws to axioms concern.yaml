@@ -1,5 +1,5 @@
 name: no haspremise links connect laws to axioms concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that the axioms are declared as premises and listed as string content, but no hasPremise relation actually links the laws to the axioms, so that the premise structure exists only as text
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: the axioms are declared as premises but no hasPremise relation actually links them to the laws
   - Considered whether the premise structure should be materialized as hasPremise relations, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

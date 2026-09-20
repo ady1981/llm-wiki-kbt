@@ -1,5 +1,5 @@
 name: partOf hasPart chain declared non transitive but used transitively concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that hasPart and partOf are not declared transitive in the schema, yet the model builds chains (phenomenon part of framework part of system, and extensional context part of intensional context) whose meaning relies on transitive containment
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: the partOf and hasPart chains are used transitively although the schema does not declare these relations transitive
   - Considered whether the ontology should either accept manual transitive closure of the chains or treat the chains as semantically independent, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

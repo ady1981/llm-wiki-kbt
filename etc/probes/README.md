@@ -57,7 +57,9 @@ python etc/probes/probe_meta_entity.py
   (должен быть). Обязательность берётся из правил `mustHaveAttribute` по всей цепочке схем; у правила с
   `attribute.oneOf` достаточно любого из перечисленных атрибутов. Для хорошо известных атрибутов (`name`, `kind`,
   `schema`, `definition`, `description`, `domain`, `range`) остаются отдельные коды, для остальных — общий
-  `must_have_attr_missing`.
+  `must_have_attr_missing`. Коды `no_definition`/`no_description` следуют схеме: они срабатывают только когда
+  цепочка схем сущности объявляет `mustHaveAttribute` для этого атрибута (так, `translatedEntity_schema` в русской
+  вики их не требует).
 - `required` внутри JSON-схемы обязательного атрибута делает обязательными и его вложенные ключи; у допустимого
   (`hasAttribute`) атрибута `required` проверяется только когда атрибут фактически присутствует.
 - JSON-схема атрибута берётся из `ruleParameters.JSONSchema`, а имя атрибута — из `ruleParameters.attribute`

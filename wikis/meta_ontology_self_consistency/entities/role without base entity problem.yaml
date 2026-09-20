@@ -1,7 +1,11 @@
 name: role without base entity problem
-schema: entity_schema
+schema: problem_schema
 kind: entity
 definition: |
   The problem of representing an entity that is a role of another entity (such as an attribute) without linking the base entity, so that the role stands alone as the only representation of the base entity
 description: |
   - A problem corresponding to the facet is a role of the attribute but the attribute itself is absent concern, into which the concern can escalate
+essentialAttributes:
+  hasStateDiscrepancy: true
+accidentalAttributes:
+  entityNamespace: research

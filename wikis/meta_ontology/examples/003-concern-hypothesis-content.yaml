@@ -1,10 +1,65 @@
-# Conceptual example: a concern with multiple hypothesis contents
-# This demonstrates the concernHasHypothesis relation schema
-#
-# concern instance: "environmental concern"
-#   concernHasHypothesis -> hypothesis instance: "climate change is occurring"
-#   concernHasHypothesis -> hypothesis instance: "human activity causes climate change"
-#
-# Note: Actual relation instances would be separate files in
-# wikis/meta_ontology/relations/concernHasHypothesis/
-# but are not created in this phase (schema + examples only).
+- name: environmental concern
+  kind: entity
+  schema: concern_schema
+  definition: A concern that climate change is occurring and that human activity contributes to it
+  description: |
+    - A concern instance under the logical perspective of consideration
+    - Carries two hypotheses as its required content
+  essentialAttributes:
+    hasHypothesisContent: true
+
+- name: environmental concern instanceOf concern
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - environmental concern
+  range:
+    - concern
+
+- name: climate change is occurring
+  kind: entity
+  schema: namespacedEntity_schema
+  definition: The hypothesis that climate change is currently occurring
+  description: |
+    - A hypothesis instance under the logical perspective of consideration
+  essentialAttributes: {}
+
+- name: climate change is occurring instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - climate change is occurring
+  range:
+    - hypothesis
+
+- name: human activity causes climate change
+  kind: entity
+  schema: namespacedEntity_schema
+  definition: The hypothesis that human activity is a cause of climate change
+  description: |
+    - A hypothesis instance under the logical perspective of consideration
+  essentialAttributes: {}
+
+- name: human activity causes climate change instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - human activity causes climate change
+  range:
+    - hypothesis
+
+- name: environmental concern concernHasHypothesis climate change is occurring
+  kind: relation
+  schema: concernHasHypothesis_schema
+  domain:
+    - environmental concern
+  range:
+    - climate change is occurring
+
+- name: environmental concern concernHasHypothesis human activity causes climate change
+  kind: relation
+  schema: concernHasHypothesis_schema
+  domain:
+    - environmental concern
+  range:
+    - human activity causes climate change

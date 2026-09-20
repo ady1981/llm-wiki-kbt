@@ -1,5 +1,5 @@
 name: disjointness with essential attribute only mentioned not modeled concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that the mutual exclusivity of accidental attribute and essential attribute via disjointWith is claimed in the description but no disjointness relation item is present in the model
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: the description claims accidental attribute is mutually exclusive with essential attribute via the disjointWith relation, but the relation item itself is not present in the file
   - Considered whether claimed relations should always be modeled as relation items, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research
