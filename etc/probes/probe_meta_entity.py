@@ -17,7 +17,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[3]
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
 WIKIS = ROOT / "wikis"
 MARKERS = {"meta entity", "noninstantiable", "instantiable"}     # the labels themselves, not classified
 
@@ -96,8 +96,10 @@ def main():
     derived = sorted(c for c in leaf if "meta entity" in ancestors(c))
     print("\n3. encoding - leaf classes that subclassOf transitivity puts under `meta entity`")
     print(f"   {len(derived)} of {len(leaf)}")
-    for c in on_leaf:
-        print(f"      {' -> '.join(path(c, 'meta entity'))}     ({with_inst[c]} instances)")
+    for c in derived:
+        p = path(c, "meta entity")
+        if p:
+            print(f"      {' -> '.join(p)}     ({with_inst.get(c, 0)} instances)")
 
 
 if __name__ == "__main__":

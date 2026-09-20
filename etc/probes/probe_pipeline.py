@@ -9,8 +9,8 @@ from pathlib import Path
 
 import yaml
 
-# repo root: explicit argument, otherwise three levels up from reviews/<review>/probes/
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[3]
+# repo root: explicit argument, otherwise two levels up from etc/probes/
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
 SC = ROOT / "wikis" / "meta_ontology_self_consistency"
 MO = ROOT / "wikis" / "meta_ontology"
 out = {}

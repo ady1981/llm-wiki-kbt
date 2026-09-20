@@ -25,7 +25,7 @@ DEFAULT_BLAME = ("law", "phenomenon")
 
 def parse_args():
     ap = argparse.ArgumentParser(description="Class and instance satisfiability for the monadic fragment of the wiki.")
-    ap.add_argument("root", nargs="?", help="repository root (default: three levels up from this file)")
+    ap.add_argument("root", nargs="?", help="repository root (default: two levels up from this file)")
     ap.add_argument("--drop", action="append", default=[], metavar="FILE",
                     help="relation file, path relative to the repository root, to leave out in the repair "
                          "experiment; repeatable (default: the two `subclassOf meta entity` files)")
@@ -35,7 +35,7 @@ def parse_args():
 
 
 ARGS = parse_args()
-ROOT = Path(ARGS.root).resolve() if ARGS.root else Path(__file__).resolve().parents[3]
+ROOT = Path(ARGS.root).resolve() if ARGS.root else Path(__file__).resolve().parents[2]
 BASE = ROOT / "wikis" / "meta_ontology"
 
 

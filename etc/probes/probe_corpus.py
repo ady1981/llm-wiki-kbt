@@ -8,9 +8,9 @@ from pathlib import Path
 
 import yaml
 
-# repo root: explicit argument, otherwise three levels up from reviews/<review>/probes/
+# repo root: explicit argument, otherwise two levels up from etc/probes/
 _POSITIONAL = [a for a in sys.argv[1:] if not a.startswith("--")]
-ROOT = Path(_POSITIONAL[0]).resolve() if _POSITIONAL else Path(__file__).resolve().parents[3]
+ROOT = Path(_POSITIONAL[0]).resolve() if _POSITIONAL else Path(__file__).resolve().parents[2]
 FULL = "--full" in sys.argv      # keep complete finding lists in the JSON report instead of the first 40 per code
 BASE = "meta_ontology"
 
@@ -76,7 +76,16 @@ KNOWN_SCHEMA_KEYS = {
     "domain", "range", "domainGuard", "rangeGuard", "isTransitive", "isSymmetric", "isFunctional",
     "isInverseFunctional", "aggregationType",
 }
-KNOWN_RULE_KEYS = {"ruleType", "ruleParameters", "description", "JSONSchema", "example"}
+KNOWN_RULE_KEYS = {"ruleType", "ruleParameters", "description", "example"}
+KNOWN_RULE_PARAM_KEYS = {"attribute", "JSONSchema", "description"}
+# `hasAttribute` is permissive (the item may carry the attribute); `mustHaveAttribute` is
+# obligatory (the item must carry it). The other two are meta-rules of the schema language.
+KNOWN_RULE_TYPES = {"hasAttribute", "mustHaveAttribute",
+                    "allowExtraRuleParameterJSONSchema", "allowExtraDatatypeAttributes"}
+# Attributes whose presence the per-item checks below already enforce with a dedicated finding
+# code; the generic must-have sweep skips them to avoid reporting the same gap twice.
+ENTITY_SPECIFIC = {"name", "constructedNameTemplate", "kind", "schema", "definition", "description"}
+RELATION_SPECIFIC = {"name", "constructedNameTemplate", "kind", "schema", "domain", "range"}
 
 
 def load_schemas(paths):
@@ -119,6 +128,51 @@ def resolved(schemas, name, key):
     return None
 
 
+def rule_attributes(rp):
+    """Attribute names governed by a rule's `ruleParameters`; `oneOf` yields its alternatives."""
+    if isinstance(rp, str):
+        return [rp]
+    if not isinstance(rp, dict):
+        return None
+    attr = rp.get("attribute")
+    if isinstance(attr, str):
+        return [attr]
+    if isinstance(attr, dict) and isinstance(attr.get("oneOf"), list):
+        return [a for a in attr["oneOf"] if isinstance(a, str)]
+    return None
+
+
+def must_have_rules(schemas, name):
+    """(owner schema, attribute names, one_of) for every `mustHaveAttribute` rule in the chain.
+    `one_of` is True when the rule is an `attribute.oneOf` alternation (at least one is required)."""
+    out = []
+    for s in chain(schemas, name):
+        for r in s.get("extraItemSchemaRules") or []:
+            if r.get("ruleType") != "mustHaveAttribute":
+                continue
+            rp = r.get("ruleParameters")
+            attrs = rule_attributes(rp)
+            if not attrs:
+                continue
+            out.append((s["name"], attrs, isinstance(rp, dict) and isinstance(rp.get("attribute"), dict)))
+    return out
+
+
+def present(v):
+    """A required attribute counts as carried when non-null and, for strings, non-blank."""
+    if v is None:
+        return False
+    if isinstance(v, str):
+        return v.strip() != ""
+    return True
+
+
+def satisfies(item, attrs, one_of):
+    if one_of:
+        return any(present(item.get(a)) for a in attrs)
+    return all(present(item.get(a)) for a in attrs)
+
+
 def lint_schemas(schemas, only_under=None):
     """Lint schema items; `only_under` restricts reporting to schemas declared under that path
     (a wiki that imports the base schemas must not report the base findings a second time)."""
@@ -140,11 +194,18 @@ def lint_schemas(schemas, only_under=None):
             for k in r:
                 if k not in KNOWN_RULE_KEYS:
                     add("schema.rule_unknown_key", f"{f}: {n} rule key '{k}'")
+            rt = r.get("ruleType")
+            if rt not in KNOWN_RULE_TYPES:
+                add("schema.rule_unknown_type", f"{f}: {n} ruleType {rt!r}")
             rp = r.get("ruleParameters")
             if isinstance(rp, dict):
                 for k in rp:
-                    if k in ("JSON_Schema",):
-                        add("schema.json_schema_spelling", f"{f}: {n} uses '{k}' (elsewhere 'JSONSchema')")
+                    if k not in KNOWN_RULE_PARAM_KEYS:
+                        add("schema.rule_unknown_param_key", f"{f}: {n} rule parameter key '{k}'")
+                if "JSONSchema" in rp and rule_attributes(rp) is None:
+                    add("schema.json_schema_without_attribute", f"{f}: {n}")
+            if rt == "mustHaveAttribute" and not rule_attributes(rp):
+                add("schema.must_have_without_attribute", f"{f}: {n}")
         # idempotency: a child must not overwrite a value defined by an ancestor
         ch = chain(schemas, n)
         for key in ("domain", "range", "domainGuard", "rangeGuard", "isTransitive", "isSymmetric",
@@ -237,7 +298,8 @@ def main():
         for nm, e in w["entities"].items():
             f = e["__file"]
             if e.get("name") is None:
-                add("entity.no_name", f)
+                if e.get("constructedNameTemplate") is None:
+                    add("entity.no_name", f)
             elif e["name"] != e["__stem"]:
                 add("entity.name_ne_filename", f"{f}: name={e['name']!r}")
             if e.get("kind") != "entity":
@@ -259,18 +321,23 @@ def main():
                     ns = (e.get("accidentalAttributes") or {}).get("entityNamespace")
                     if not ns:
                         add("entity.no_entityNamespace", f)
-                # required essentialAttributes / essentialFeatures from JSONSchema blocks
+                # required nested keys of an attribute: `hasAttribute` is permissive, so its
+                # `required` applies only when the attribute is actually carried, while
+                # `mustHaveAttribute` makes both the attribute and its `required` keys obligatory
                 for s in chain(schemas, sch):
                     for r in s.get("extraItemSchemaRules") or []:
-                        js = r.get("JSONSchema")
-                        attr = r.get("ruleParameters")
-                        if isinstance(attr, dict):
-                            js = js or attr.get("JSONSchema") or attr.get("JSON_Schema")
-                            attr = attr.get("attribute")
+                        rt = r.get("ruleType")
+                        rp = r.get("ruleParameters")
+                        if not isinstance(rp, dict):
+                            continue
+                        js = rp.get("JSONSchema")
+                        attr = rp.get("attribute")
                         if not isinstance(js, dict) or not isinstance(attr, str):
                             continue
                         val = e.get(attr)
                         if attr == "entityNamespace":
+                            continue
+                        if rt == "hasAttribute" and not present(val):
                             continue
                         for req in js.get("required") or []:
                             if not isinstance(val, dict) or req not in val:
@@ -282,6 +349,13 @@ def main():
                                     add("entity.attr_type_mismatch", f"{f}: {attr}.{pk}={val[pk]!r} not boolean")
                                 if pk in val and pv.get("type") == "string" and not isinstance(val[pk], str):
                                     add("entity.attr_type_mismatch", f"{f}: {attr}.{pk}={val[pk]!r} not string")
+                # top-level must-have attributes, beyond those checked with a dedicated code above
+                for owner, attrs, one_of in must_have_rules(schemas, sch):
+                    if set(attrs) <= ENTITY_SPECIFIC:
+                        continue
+                    if not satisfies(e, attrs, one_of):
+                        add("entity.must_have_attr_missing",
+                            f"{f}: {'/'.join(attrs)} required by {owner}")
             if nm in rel_names:
                 add("entity.name_equals_relation_name", f"{f}: {nm}")
             if wname != BASE and nm in base["entities"]:
@@ -309,6 +383,14 @@ def main():
                 add("relation.schema_unresolved", f"{f}: {sch}")
             elif resolved(schemas, sch, "kind") != "relation":
                 add("relation.schema_is_not_relation_schema", f"{f}: {sch}")
+            if sch in schemas:
+                # top-level must-have attributes, beyond those checked with a dedicated code below
+                for owner, attrs, one_of in must_have_rules(schemas, sch):
+                    if set(attrs) <= RELATION_SPECIFIC:
+                        continue
+                    if not satisfies(r, attrs, one_of):
+                        add("relation.must_have_attr_missing",
+                            f"{f}: {'/'.join(attrs)} required by {owner}")
             rtype = sch[:-7] if sch.endswith("_schema") else sch
             if rtype != r["__dir"]:
                 add("relation.dir_ne_schema", f"{f}: schema={sch}")
