@@ -79,9 +79,24 @@ REQUIREMENTS:
   description (`compute_inverse_relations`), not from a hand-written list; a
   backward link whose direct counterpart is absent between the same pair (e.g.
   `hasPremise`/`hasConclusion`) keeps its own name.
+- The visualization MUST provide a language switcher for content: EN and RU.
+  Switching the language MUST re-render every translatable item in the chosen
+  language: node labels (meaningful, unique abbreviations derived from the
+  translated names, e.g. "геометрический объект" -> "геом. объект"), node
+  tooltips, the entity detail pane, relation link names, the
+  relation legend/filter labels, and the static UI chrome. Russian
+  translations MUST be read from the translation wikis: the geometry entities
+  (`name_translation`, `definition_translation`, `description_translation`)
+  and relation schema names come from `euclidean_geometry_russian_translation`
+  (`entities/*.yaml`, `schemas/extra_relations_schema.yaml`), and the base
+  meta_ontology dependency entities (rendered in both languages too) take
+  their names from `meta_ontology_russian_translation/entities/*.yaml`
+  (`name_translation`; it does not restate definition/description). Any item
+  or field with no Russian translation (e.g. a meta entity's definition, and
+  every rendered relation schema, which no translation wiki covers) MUST fall
+  back to English.
 """
 
-import html
 import json
 import re
 import yaml
@@ -101,6 +116,21 @@ OUTPUT_HTML = Path(__file__).parent / "index.html"
 BASE_WIKI_DIR = WIKI_DIR.parent / "meta_ontology"
 BASE_ENTITIES_DIR = BASE_WIKI_DIR / "entities"
 BASE_RELATIONS_DIR = BASE_WIKI_DIR / "relations"
+
+# The Russian translation wiki restates every euclidean_geometry entity with the
+# annotative attributes `name_translation`, `definition_translation` and
+# `description_translation`, and the geometry relation schemas with a
+# `name_translation`. It is the source for the RU content of the language
+# switcher; anything it does not cover falls back to English.
+TRANSLATION_WIKI_DIR = WIKI_DIR.parent / "euclidean_geometry_russian_translation"
+TRANSLATION_ENTITIES_DIR = TRANSLATION_WIKI_DIR / "entities"
+TRANSLATION_SCHEMAS_DIR = TRANSLATION_WIKI_DIR / "schemas"
+
+# The base meta_ontology translation wiki provides Russian names for the meta
+# entities rendered as dependencies (abstract, entity, proposition, ...). Its
+# `translatedEntity_schema` only adds the annotative `name_translation`, so
+# definitions/descriptions of meta entities keep their English fallback.
+META_TRANSLATION_ENTITIES_DIR = WIKI_DIR.parent / "meta_ontology_russian_translation" / "entities"
 
 NAMESPACE_COLORS = {
     "meta": "#4A90D9",
@@ -145,6 +175,88 @@ RELATION_STYLES = {
 }
 
 REVERSED_EDGE_TYPES = ("subclassOf", "partOf")
+
+# Static UI chrome for the language switcher. Shared by the switcher and by
+# the tooltips/detail pane so switching EN/RU localizes the whole page, not only
+# the entity content. `{n}`, `{a}`, `{b}` are filled in by the JS at render time.
+UI_TEXT = {
+    "en": {
+        "title": "Euclidean Geometry Graph",
+        "tabOverview": "Overview",
+        "tabEntity": "Entity",
+        "nodes": "Nodes",
+        "edges": "Edges",
+        "search": "Search",
+        "searchPlaceholder": "Search entity...",
+        "namespaces": "Entity Namespaces",
+        "relationTypes": "Relation Types",
+        "filterRelations": "Filter Relations",
+        "possibleRelations": "Possible Relations",
+        "shownOnFocus": "(shown on focus)",
+        "showPossible": "Show possible relations",
+        "possibleSchema": "possible (schema)",
+        "markedIncorrect": "marked incorrect (is_correct: false)",
+        "copySummary": "Copy summary",
+        "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.",
+        "hint": "Ctrl/Cmd+Click a node \u2192 details",
+        "focus": "Focus:",
+        "clearFocus": "(click again to clear)",
+        "possibleRelation": "possible relation",
+        "possibleRelationPlural": "possible relations",
+        "definition": "Definition",
+        "description": "Description",
+        "essentialAttributes": "Essential Attributes",
+        "accidentalAttributes": "Accidental Attributes",
+        "essentialFeatures": "Essential Features",
+        "outgoingRelations": "Outgoing Relations",
+        "incomingRelations": "Incoming Relations",
+        "schema": "Schema",
+        "namespace": "Namespace",
+        "subclasses": "Subclasses",
+        "parts": "Parts",
+        "instances": "Instances",
+        "copied": "Copied!",
+        "copyFailed": "Copy failed",
+    },
+    "ru": {
+        "title": "\u0413\u0440\u0430\u0444 \u0435\u0432\u043a\u043b\u0438\u0434\u043e\u0432\u043e\u0439 \u0433\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u0438",
+        "tabOverview": "\u041e\u0431\u0437\u043e\u0440",
+        "tabEntity": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c",
+        "nodes": "\u0423\u0437\u043b\u044b",
+        "edges": "\u0421\u0432\u044f\u0437\u0438",
+        "search": "\u041f\u043e\u0438\u0441\u043a",
+        "searchPlaceholder": "\u041f\u043e\u0438\u0441\u043a \u0441\u0443\u0449\u043d\u043e\u0441\u0442\u0438...",
+        "namespaces": "\u041f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u0430 \u0438\u043c\u0451\u043d \u0441\u0443\u0449\u043d\u043e\u0441\u0442\u0435\u0439",
+        "relationTypes": "\u0422\u0438\u043f\u044b \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u0439",
+        "filterRelations": "\u0424\u0438\u043b\u044c\u0442\u0440 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u0439",
+        "possibleRelations": "\u0412\u043e\u0437\u043c\u043e\u0436\u043d\u044b\u0435 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044f",
+        "shownOnFocus": "(\u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u043f\u0440\u0438 \u0444\u043e\u043a\u0443\u0441\u0435)",
+        "showPossible": "\u041f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u0432\u043e\u0437\u043c\u043e\u0436\u043d\u044b\u0435 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044f",
+        "possibleSchema": "\u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e\u0435 (\u0441\u0445\u0435\u043c\u0430)",
+        "markedIncorrect": "\u043f\u043e\u043c\u0435\u0447\u0435\u043d\u043e \u043a\u0430\u043a \u043d\u0435\u0432\u0435\u0440\u043d\u043e\u0435 (is_correct: false)",
+        "copySummary": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0441\u0432\u043e\u0434\u043a\u0443",
+        "entityHint": "Ctrl/Cmd+\u043a\u043b\u0438\u043a \u043f\u043e \u0443\u0437\u043b\u0443 \u2014 \u043f\u043e\u0434\u0440\u043e\u0431\u043d\u043e\u0441\u0442\u0438 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c.",
+        "hint": "Ctrl/Cmd+\u043a\u043b\u0438\u043a \u043f\u043e \u0443\u0437\u043b\u0443 \u2192 \u043f\u043e\u0434\u0440\u043e\u0431\u043d\u043e\u0441\u0442\u0438",
+        "focus": "\u0424\u043e\u043a\u0443\u0441:",
+        "clearFocus": "(\u043a\u043b\u0438\u043a\u043d\u0438\u0442\u0435 \u0441\u043d\u043e\u0432\u0430, \u0447\u0442\u043e\u0431\u044b \u0441\u0431\u0440\u043e\u0441\u0438\u0442\u044c)",
+        "possibleRelation": "\u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e\u0435 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u0435",
+        "possibleRelationPlural": "\u0432\u043e\u0437\u043c\u043e\u0436\u043d\u044b\u0445 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u0439",
+        "definition": "\u041e\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u0438\u0435",
+        "description": "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435",
+        "essentialAttributes": "\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0435 \u0430\u0442\u0440\u0438\u0431\u0443\u0442\u044b",
+        "accidentalAttributes": "\u0421\u043b\u0443\u0447\u0430\u0439\u043d\u044b\u0435 \u0430\u0442\u0440\u0438\u0431\u0443\u0442\u044b",
+        "essentialFeatures": "\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0435 \u043f\u0440\u0438\u0437\u043d\u0430\u043a\u0438",
+        "outgoingRelations": "\u0418\u0441\u0445\u043e\u0434\u044f\u0449\u0438\u0435 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044f",
+        "incomingRelations": "\u0412\u0445\u043e\u0434\u044f\u0449\u0438\u0435 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044f",
+        "schema": "\u0421\u0445\u0435\u043c\u0430",
+        "namespace": "\u041f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u043e \u0438\u043c\u0451\u043d",
+        "subclasses": "\u041f\u043e\u0434\u043a\u043b\u0430\u0441\u0441\u044b",
+        "parts": "\u0427\u0430\u0441\u0442\u0438",
+        "instances": "\u042d\u043a\u0437\u0435\u043c\u043f\u043b\u044f\u0440\u044b",
+        "copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e!",
+        "copyFailed": "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c",
+    },
+}
 
 # Backward relation -> direct relation, for schemas whose backward direction is
 # not stated in prose. The prose-declared pairs (hasConceptualPart,
@@ -246,6 +358,79 @@ ABBREVIATIONS = {
     "euclidean geometry perspective of consideration": "geom persp",
 }
 
+# Russian abbreviations, keyed by the English entity name. They are preferred
+# over ABBREVIATIONS when the node is rendered in Russian, and are built from the
+# translated name (see `meta_ontology_russian_translation` and
+# `euclidean_geometry_russian_translation`) so the meaning survives truncation: a
+# qualifying word is shortened to a recognizable stem with a trailing dot while
+# the head noun is kept whole, e.g. "геометрический объект" -> "геом. объект".
+# An entity without an entry (e.g. a meta entity a translation wiki does not
+# cover) falls back to its English ABBREVIATIONS value/truncation.
+RU_ABBREVIATIONS = {
+    "geometric object": "геом. объект",
+    "geometric primitive": "геом. прим.",
+    "geometric figure": "геом. фигура",
+    "point": "точка",
+    "line": "прямая",
+    "plane": "плоскость",
+    "segment": "отрезок",
+    "angle": "угол",
+    "triangle": "треугольник",
+    "circle": "окружность",
+    "modus ponens": "модус пон.",
+    "substitution": "подстановка",
+    "syllogism": "силлогизм",
+    "Euclidean deduction": "евкл. дедук.",
+    "euclidean plane geometry": "евкл. план.",
+    "euclidean geometry viewpoint": "евкл. т.зр.",
+    "euclidean geometry scope of consideration": "евкл. обл.",
+    "euclidean geometry frame of reference": "евкл. отсч.",
+    "euclidean geometry perspective of consideration": "евкл. персп.",
+    "Euclid common notion 1": "общ. пон. 1",
+    "Euclid common notion 2": "общ. пон. 2",
+    "Euclid common notion 3": "общ. пон. 3",
+    "Euclid common notion 4": "общ. пон. 4",
+    "Euclid common notion 5": "общ. пон. 5",
+    "Euclid postulate 1": "постулат 1",
+    "Euclid postulate 2": "постулат 2",
+    "Euclid postulate 3": "постулат 3",
+    "Euclid postulate 4": "постулат 4",
+    "Euclid postulate 5": "постулат 5",
+    "Euclid proposition I.1": "предл. I.1",
+    "Euclid proposition I.15": "предл. I.15",
+    "Euclid proposition I.32": "предл. I.32",
+    "Euclid proposition I.47": "предл. I.47",
+    "Euclid proposition I.1 law": "зак. I.1",
+    "Euclid proposition I.15 law": "зак. I.15",
+    "Euclid proposition I.32 law": "зак. I.32",
+    "Euclid proposition I.47 law": "зак. I.47",
+    "Euclid proposition I.1 proof": "док. I.1",
+    "Euclid proposition I.15 proof": "док. I.15",
+    # Base meta_ontology dependencies (names from
+    # `meta_ontology_russian_translation`; definition/description stay English).
+    "abstract": "абстрактный",
+    "axiom": "аксиома",
+    "conceptual framework": "концепт. фр.",
+    "conceptual system": "концепт. сис",
+    "conclusion": "заключение",
+    "deduction principle": "принцип дед.",
+    "deductive law": "дедук. закон",
+    "entity": "сущность",
+    "frame of reference": "сист. отсч.",
+    "general statement": "общее утв.",
+    "inference principle": "принцип выв.",
+    "law": "закон",
+    "perspective of consideration": "персп. рассм.",
+    "premise": "предпосылка",
+    "principle": "принцип",
+    "proposition": "суждение",
+    "propositional argument": "проп. расс.",
+    "scope of consideration": "обл. рассм.",
+    "system": "система",
+    "theorem": "теорема",
+    "viewpoint": "точка зр.",
+}
+
 NODE_SPACING = 200
 LEVEL_SEPARATION = 150
 
@@ -295,6 +480,72 @@ def parse_relations(relations_dir=None):
                     "is_correct": data.get("is_correct", True),
                 })
     return relations
+
+
+def parse_translations(entities_dir=None):
+    """Russian translations of entity content, keyed by the English name.
+
+    Reads a translation wiki's entities. A euclidean_geometry translation entity
+    is the same concept as the euclidean_geometry entity of the same name and
+    carries the annotative attributes `name_translation`, `definition_translation`
+    and `description_translation`; a meta_ontology translation entity carries
+    only `name_translation`. Returns `{name: {"name", "definition",
+    "description"}}` where a field is `None` when that wiki does not translate
+    it, so the caller can fall back to the English value per field.
+    """
+    translations = {}
+    for f in sorted((entities_dir or TRANSLATION_ENTITIES_DIR).glob("*.yaml")):
+        with open(f, encoding="utf-8") as fh:
+            data = yaml.safe_load(fh)
+        if not data or not isinstance(data, dict):
+            continue
+        name = data.get("name", f.stem)
+
+        def field(key):
+            value = data.get(key)
+            return value.strip() if value else None
+
+        translations[name] = {
+            "name": field("name_translation"),
+            "definition": field("definition_translation"),
+            "description": field("description_translation"),
+        }
+    return translations
+
+
+def load_translations():
+    """Merge the meta_ontology and euclidean_geometry Russian translations.
+
+    The base meta_ontology translation wiki supplies the Russian names of the
+    dependency entities; the euclidean_geometry translation wiki supplies the
+    full content of the geometry entities. The geometry translations are merged
+    last so they take precedence for same-named entities.
+    """
+    translations = parse_translations(META_TRANSLATION_ENTITIES_DIR)
+    translations.update(parse_translations(TRANSLATION_ENTITIES_DIR))
+    return translations
+
+
+def parse_relation_translations(schemas_dir=None):
+    """Russian names of relation schemas, keyed by relation type.
+
+    Reads `name_translation` from the translation wiki's relation schemas. A
+    relation type the translation wiki does not cover is absent from the map and
+    the renderer falls back to the English name.
+    """
+    translations = {}
+    for f in sorted((schemas_dir or TRANSLATION_SCHEMAS_DIR).glob("*.yaml")):
+        with open(f, encoding="utf-8") as fh:
+            data = yaml.safe_load(fh)
+        for s in data or []:
+            if not isinstance(s, dict) or "name" not in s:
+                continue
+            translated = s.get("name_translation")
+            if not translated:
+                continue
+            rel_type = s["name"][:-7] if s["name"].endswith("_schema") else s["name"]
+            translations[rel_type] = translated.strip()
+    return translations
 
 
 def load_schema_items(schemas_dir=None):
@@ -896,24 +1147,28 @@ def compute_entity_relations(entities, relations):
     return rels
 
 
-def compute_abbreviations(entities, total_counts):
+def compute_abbreviations(entities, total_counts, display_names=None, abbreviations=None):
     """Return a unique abbreviation for every entity.
 
     REQUIREMENT: abbreviation names for entities MUST be unique. The base
-    abbreviation for a name comes from ABBREVIATIONS, or is the first 12
-    characters of the name. Each base is truncated to the room left in the
-    node label after the "(<count>)" suffix (15 chars total). Because different
-    names can truncate to the same prefix, collisions are resolved
-    deterministically by appending an increasing numeric suffix (2, 3, ...),
-    shortening the stem as needed to preserve the label width.
+    abbreviation for a name comes from `abbreviations` (ABBREVIATIONS for
+    English), or is the first 12 characters of the `display_names` value (the
+    entity's name in the rendered language). Each base is truncated to the room
+    left in the node label after the "(<count>)" suffix (15 chars total).
+    Because different names can truncate to the same prefix, collisions are
+    resolved deterministically by appending an increasing numeric suffix
+    (2, 3, ...), shortening the stem as needed to preserve the label width.
 
     Two entities never receive the same abbreviation, so graph nodes remain
-    visually distinguishable.
+    visually distinguishable. `display_names`/`abbreviations` default to the
+    English names and ABBREVIATIONS, so the English call is unchanged.
     """
+    display_names = display_names or {name: name for name in entities}
+    abbreviations = ABBREVIATIONS if abbreviations is None else abbreviations
     max_name_len = {name: 15 - len(f"({total_counts.get(name, 0)})") for name in entities}
     candidates = {}
     for name in entities:
-        base = ABBREVIATIONS.get(name, name[:12])
+        base = abbreviations.get(name, display_names[name][:12])
         candidates[name] = base[:max_name_len[name]]
 
     used = {}
@@ -932,8 +1187,10 @@ def compute_abbreviations(entities, total_counts):
     return {name: cand for cand, name in used.items()}
 
 
-def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, dependency_node_exclusions=frozenset(), inverse_relations=None):
+def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, dependency_node_exclusions=frozenset(), inverse_relations=None, translations=None, relation_translations=None):
     inverse_relations = inverse_relations or {}
+    translations = translations or {}
+    relation_translations = relation_translations or {}
 
     def is_geometry(name):
         return entities[name]["namespace"] == "geometry"
@@ -956,12 +1213,24 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
         name: subclass_counts.get(name, 0) + part_counts.get(name, 0) + instance_counts.get(name, 0)
         for name in entities
     }
-    abbreviations = compute_abbreviations(entities, total_counts)
+    en_abbreviations = compute_abbreviations(entities, total_counts)
+    ru_names = {
+        name: (translations.get(name) or {}).get("name") or name
+        for name in entities
+    }
+    ru_abbreviation_bases = {}
+    for name in entities:
+        if name in translations:
+            ru_abbreviation_bases[name] = RU_ABBREVIATIONS.get(name, ru_names[name][:12])
+        else:
+            ru_abbreviation_bases[name] = ABBREVIATIONS.get(name, name[:12])
+    ru_abbreviations = compute_abbreviations(
+        entities, total_counts, display_names=ru_names, abbreviations=ru_abbreviation_bases
+    )
     nodes = []
     for name, ent in entities.items():
         schema = ent["schema"]
         color = NAMESPACE_COLORS.get(ent["namespace"], DEFAULT_NAMESPACE_COLOR)
-        abbrev = abbreviations[name]
 
         sc = subclass_counts.get(name, 0)
         pc = part_counts.get(name, 0)
@@ -969,34 +1238,31 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
         total = sc + pc + ic
 
         count_str = f"({total})"
-        label = f"{abbrev}{count_str}"
+        translation = translations.get(name) or {}
+        ru_definition = translation.get("definition") or ent["definition"]
+        ru_description = translation.get("description") or ent["description"]
 
         x, y = positions[name]
-        tooltip = (
-            f"<b>{html.escape(name)}</b> | {html.escape(schema)}\n"
-            f"---\n"
-            f"{html.escape(ent['definition'])}\n"
-            f"---\n"
-            f"{html.escape(ent['description'])}\n"
-            f"---\n"
-            f"Subclasses: {sc}, Parts: {pc}, Instances: {ic}"
-        ).replace("\n", "<br>")
 
         nodes.append({
             "id": name,
-            "label": label,
+            "label": f"{en_abbreviations[name]}{count_str}",
+            "labels": {
+                "en": f"{en_abbreviations[name]}{count_str}",
+                "ru": f"{ru_abbreviations[name]}{count_str}",
+            },
             "x": x,
             "y": y,
             "fixed": {"x": True, "y": True},
             "color": {"background": color, "border": color, "highlight": {"background": color, "border": "#000"}},
-            "title": tooltip,
             "shape": "box",
             "font": {"color": "#FFFFFF", "size": 14},
             "margin": 10,
             "schema": ent["schema"],
             "namespace": ent["namespace"],
-            "definition": ent["definition"],
-            "description": ent["description"],
+            "names": {"en": name, "ru": ru_names[name]},
+            "definitions": {"en": ent["definition"], "ru": ru_definition},
+            "descriptions": {"en": ent["description"], "ru": ru_description},
             "essentialAttributes": ent["essentialAttributes"],
             "accidentalAttributes": ent["accidentalAttributes"],
             "essentialFeatures": ent["essentialFeatures"],
@@ -1033,7 +1299,15 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             return direct
         return rel_type
 
-    def display_label(rel_type):
+    def display_label(rel_type, lang="en"):
+        """Relation name to print on a link, in the requested language.
+
+        Russian names come from the translation wiki's relation schemas; a
+        relation type it does not translate (every relation rendered here) keeps
+        its English style label.
+        """
+        if lang == "ru":
+            return relation_translations.get(rel_type, display_label(rel_type))
         return RELATION_STYLES.get(rel_type, {"label": rel_type})["label"]
 
     edges = []
@@ -1058,10 +1332,12 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
                         "from": frm,
                         "to": to,
                         "label": label,
+                        "labels": {"en": label, "ru": display_label(display, "ru")},
+                        "domain": d,
+                        "range": r,
                         "color": {"color": style["color"]},
                         "dashes": style["dashes"],
                         "arrows": "to",
-                        "title": f"{html.escape(label)}: {html.escape(d)} → {html.escape(r)}",
                         "font": {"size": 10, "align": "middle", "color": style["color"]},
                         "possible": False,
                     }
@@ -1069,7 +1345,6 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
                         edge["color"] = {"color": INCORRECT_COLOR}
                         edge["dashes"] = INCORRECT_DASHES
                         edge["font"]["color"] = INCORRECT_COLOR
-                        edge["title"] += " — is_correct: false"
                         edge["incorrect"] = True
                     actual_keys.add((frm, to, rel_type))
                     edges.append(edge)
@@ -1094,10 +1369,12 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             "from": frm,
             "to": to,
             "label": label,
+            "labels": {"en": label, "ru": display_label(display, "ru")},
+            "domain": d,
+            "range": r,
             "color": {"color": POSSIBLE_COLOR},
             "dashes": POSSIBLE_DASHES,
             "arrows": "to",
-            "title": f"{html.escape(label)} (possible): {html.escape(d)} → {html.escape(r)}",
             "font": {"size": 10, "align": "middle", "color": POSSIBLE_COLOR},
             "possible": True,
             "hidden": True,
@@ -1108,11 +1385,29 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
     return {"nodes": nodes, "edges": edges, "relation_types": sorted(present_types)}
 
 
-def generate_html(graph_data):
-    nodes_json = json.dumps(graph_data["nodes"], indent=2)
-    edges_json = json.dumps(graph_data["edges"], indent=2)
+def generate_html(graph_data, relation_translations=None):
+    relation_translations = relation_translations or {}
+    nodes_json = json.dumps(graph_data["nodes"], indent=2, ensure_ascii=False)
+    edges_json = json.dumps(graph_data["edges"], indent=2, ensure_ascii=False)
+    ui_text_json = json.dumps(UI_TEXT, ensure_ascii=False)
     rel_types = sorted({e["label"] for e in graph_data["edges"] if not e["possible"]})
     possible_rel_types = sorted({e["label"] for e in graph_data["edges"] if e["possible"]})
+
+    # Relation labels are keyed by the label printed on the link so the filter
+    # checkboxes (which are label-driven) can be relabeled on a language switch.
+    rel_label_translations = {}
+    possible_rel_label_translations = {}
+    for e in graph_data["edges"]:
+        target = possible_rel_label_translations if e["possible"] else rel_label_translations
+        target[e["label"]] = e["labels"]["ru"]
+    # The relation-type legend is keyed by the relation type itself.
+    rel_type_labels = {
+        rt: {"en": rt, "ru": relation_translations.get(rt, rt)}
+        for rt in graph_data["relation_types"]
+    }
+    rel_label_json = json.dumps(rel_label_translations, ensure_ascii=False)
+    possible_rel_label_json = json.dumps(possible_rel_label_translations, ensure_ascii=False)
+    rel_type_labels_json = json.dumps(rel_type_labels, ensure_ascii=False)
 
     legend_items = ""
     for namespace, color in NAMESPACE_COLORS.items():
@@ -1122,30 +1417,32 @@ def generate_html(graph_data):
     for rel_type in graph_data["relation_types"]:
         style = RELATION_STYLES.get(rel_type, {"color": "#999999", "dashes": False})
         dashes = "dashed" if style["dashes"] else "solid"
-        rel_legend += f'<div><span style="border-top:2px {dashes} {style["color"]};width:20px;display:inline-block;margin-right:5px;"></span>{rel_type}</div>\n'
-    rel_legend += f'<div><span style="border-top:2px dotted {POSSIBLE_COLOR};width:20px;display:inline-block;margin-right:5px;"></span>possible (schema)</div>\n'
+        rel_legend += f'<div><span style="border-top:2px {dashes} {style["color"]};width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="{rel_type}">{rel_type}</span></div>\n'
+    rel_legend += f'<div><span style="border-top:2px dotted {POSSIBLE_COLOR};width:20px;display:inline-block;margin-right:5px;"></span><span data-i18n="possibleSchema">possible (schema)</span></div>\n'
     if any(e.get("incorrect") for e in graph_data["edges"]):
-        rel_legend += f'<div><span style="border-top:2px dashed {INCORRECT_COLOR};width:20px;display:inline-block;margin-right:5px;"></span>marked incorrect (is_correct: false)</div>\n'
+        rel_legend += f'<div><span style="border-top:2px dashed {INCORRECT_COLOR};width:20px;display:inline-block;margin-right:5px;"></span><span data-i18n="markedIncorrect">marked incorrect (is_correct: false)</span></div>\n'
 
     label_styles = {s["label"]: s for s in RELATION_STYLES.values()}
     checkboxes = ""
     for rt in rel_types:
         style = label_styles.get(rt, {"color": "#999"})
-        checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-rel="{rt}"> <span style="color:{style["color"]}">{rt}</span></label>\n'
+        checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-rel="{rt}"> <span style="color:{style["color"]}" data-rel-label="{rt}">{rt}</span></label>\n'
 
     possible_checkboxes = ""
     for rt in possible_rel_types:
-        possible_checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="{rt}"> <span style="color:{POSSIBLE_COLOR}">{rt}</span></label>\n'
+        possible_checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="{rt}"> <span style="color:{POSSIBLE_COLOR}" data-rel-label="{rt}">{rt}</span></label>\n'
 
     return f"""<!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8">
     <title>Euclidean Geometry Graph</title>
     <script src="{VIS_NETWORK_SRC}" integrity="{VIS_NETWORK_INTEGRITY}" crossorigin="anonymous"></script>
     <style>
         body {{ font-family: Arial, sans-serif; margin: 0; padding: 0; }}
         #container {{ display: flex; height: 100vh; }}
-        #sidebar {{ width: 300px; overflow-y: auto; border-right: 1px solid #ccc; background: #f9f9f9; }}
+        #sidebar {{ width: 300px; border-right: 1px solid #ccc; background: #f9f9f9; display: flex; flex-direction: column; }}
+        #sidebar-scroll {{ flex: 1; overflow-y: auto; }}
         #graph {{ flex: 1; position: relative; }}
         h3 {{ margin-top: 15px; margin-bottom: 8px; }}
         .legend {{ font-size: 12px; margin-bottom: 10px; }}
@@ -1168,61 +1465,166 @@ def generate_html(graph_data):
         #copy-btn {{ display: block; width: 100%; padding: 8px; margin: 12px 0; background: #4A90D9; color: #fff; border: none; border-radius: 3px; cursor: pointer; font-size: 14px; }}
         #copy-btn:hover {{ background: #3a78b8; }}
         #hint {{ position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.65); color: #fff; padding: 4px 10px; border-radius: 3px; font-size: 12px; pointer-events: none; }}
+        #lang-switch {{ display: flex; gap: 6px; padding: 8px; background: #ececec; border-top: 1px solid #ccc; }}
+        #lang-switch button {{ flex: 1; padding: 6px; cursor: pointer; border: 1px solid #ccc; background: #fff; border-radius: 3px; font-size: 13px; }}
+        #lang-switch button.active {{ background: #4A90D9; color: #fff; border-color: #4A90D9; font-weight: bold; }}
     </style>
 </head>
 <body>
     <div id="container">
         <div id="sidebar">
+            <div id="sidebar-scroll">
             <div class="tabs">
-                <button class="tab active" id="tab-btn-overview" type="button">Overview</button>
-                <button class="tab" id="tab-btn-entity" type="button">Entity</button>
+                <button class="tab active" id="tab-btn-overview" type="button" data-i18n="tabOverview">Overview</button>
+                <button class="tab" id="tab-btn-entity" type="button" data-i18n="tabEntity">Entity</button>
             </div>
             <div class="tab-content" id="tab-overview">
-                <h3>Euclidean Geometry Graph</h3>
-                <p>Nodes: {len(graph_data['nodes'])} | Edges: {len(graph_data['edges'])}</p>
+                <h3 data-i18n="title">Euclidean Geometry Graph</h3>
+                <p id="stats"></p>
 
-                <h3>Search</h3>
+                <h3 data-i18n="search">Search</h3>
                 <input type="text" id="search" placeholder="Search entity...">
                 <div id="focus-label" style="min-height:1.2em;margin:5px 0;font-size:13px;"></div>
 
-                <h3>Entity Namespaces</h3>
+                <h3 data-i18n="namespaces">Entity Namespaces</h3>
                 <div class="legend">{legend_items}</div>
 
-                <h3>Relation Types</h3>
+                <h3 data-i18n="relationTypes">Relation Types</h3>
                 <div class="legend">{rel_legend}</div>
 
-                <h3>Filter Relations</h3>
+                <h3 data-i18n="filterRelations">Filter Relations</h3>
                 <div class="filter-section">{checkboxes}</div>
 
-                <h3>Possible Relations <span style="font-weight:normal;font-size:11px;">(shown on focus)</span></h3>
-                <label><input type="checkbox" id="show-possible" checked> Show possible relations</label>
+                <h3><span data-i18n="possibleRelations">Possible Relations</span> <span style="font-weight:normal;font-size:11px;" data-i18n="shownOnFocus">(shown on focus)</span></h3>
+                <label><input type="checkbox" id="show-possible" checked> <span data-i18n="showPossible">Show possible relations</span></label>
                 <div class="filter-section possible-filter">{possible_checkboxes}</div>
             </div>
             <div class="tab-content" id="tab-entity">
-                <button id="copy-btn" type="button">Copy summary</button>
-                <div id="entity-detail"><p style="color:#888;">Ctrl/Cmd+Click a node in the graph to view its details here.</p></div>
+                <button id="copy-btn" type="button" data-i18n="copySummary">Copy summary</button>
+                <div id="entity-detail"><p style="color:#888;" data-i18n="entityHint">Ctrl/Cmd+Click a node in the graph to view its details here.</p></div>
+            </div>
+            </div>
+            <div id="lang-switch">
+                <button type="button" data-lang="en" class="active">EN</button>
+                <button type="button" data-lang="ru">RU</button>
             </div>
         </div>
         <div id="graph">
-            <div id="hint">Ctrl/Cmd+Click a node &rarr; details</div>
+            <div id="hint" data-i18n="hint">Ctrl/Cmd+Click a node &rarr; details</div>
         </div>
     </div>
 
     <script>
+        const UI_TEXT = {ui_text_json};
+        const REL_LABEL_TRANSLATIONS = {rel_label_json};
+        const POSSIBLE_REL_LABEL_TRANSLATIONS = {possible_rel_label_json};
+        const REL_TYPE_LABELS = {rel_type_labels_json};
+        const NODE_COUNT = {len(graph_data['nodes'])};
+        const EDGE_COUNT = {len(graph_data['edges'])};
         const allNodes = {nodes_json};
         const allEdges = {edges_json};
 
+        let currentLang = 'en';
+
         // vis-network renders HTML tooltips only when the title is a DOM
-        // element; plain strings are inserted via innerText. Convert the
-        // generated title strings so <b>/<br> render as markup/newlines.
-        allNodes.forEach(n => {{
+        // element; plain strings are inserted via innerText. Build the title
+        // as a DOM element so <b>/<br> render as markup/newlines.
+        function titleElement(htmlText) {{
             const el = document.createElement('div');
-            el.innerHTML = n.title;
-            n.title = el;
+            el.innerHTML = htmlText;
+            return el;
+        }}
+
+        function nodeDisplayName(n, lang) {{
+            return n.names[lang] || n.names.en;
+        }}
+
+        function nodeTitleHtml(n, lang) {{
+            const t = UI_TEXT[lang];
+            return '<b>' + escapeHtml(nodeDisplayName(n, lang)) + '</b> | ' + escapeHtml(n.schema) + '<br>'
+                + '---<br>'
+                + escapeHtml(n.definitions[lang] || n.definitions.en) + '<br>'
+                + '---<br>'
+                + escapeHtml(n.descriptions[lang] || n.descriptions.en) + '<br>'
+                + '---<br>'
+                + t.subclasses + ': ' + n.subclassCount + ', '
+                + t.parts + ': ' + n.partCount + ', '
+                + t.instances + ': ' + n.instanceCount;
+        }}
+
+        function edgeTitleHtml(e, lang) {{
+            const t = UI_TEXT[lang];
+            const label = e.labels[lang] || e.labels.en;
+            let suffix = '';
+            if (e.possible) {{ suffix = ' (' + t.possibleSchema.replace(/\\s*\\(.*\\)/, '') + ')'; }}
+            if (e.incorrect) {{ suffix += ' \\u2014 ' + t.markedIncorrect; }}
+            return escapeHtml(label) + suffix + ': ' + escapeHtml(e.domain) + ' \\u2192 ' + escapeHtml(e.range);
+        }}
+
+        let nodes = null;
+        let edges = null;
+
+        function applyLanguage(lang) {{
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.querySelectorAll('#lang-switch button').forEach(function(b) {{
+                b.classList.toggle('active', b.dataset.lang === lang);
+            }});
+            document.querySelectorAll('[data-i18n]').forEach(function(el) {{
+                const key = el.dataset.i18n;
+                if (UI_TEXT[lang][key] !== undefined) {{ el.textContent = UI_TEXT[lang][key]; }}
+            }});
+            document.getElementById('search').placeholder = UI_TEXT[lang].searchPlaceholder;
+            document.getElementById('stats').textContent =
+                UI_TEXT[lang].nodes + ': ' + NODE_COUNT + ' | ' + UI_TEXT[lang].edges + ': ' + EDGE_COUNT;
+
+            if (nodes && edges) {{
+                nodes.update(allNodes.map(function(n) {{
+                    return {{
+                        id: n.id,
+                        label: n.labels[lang] || n.labels.en,
+                        title: titleElement(nodeTitleHtml(n, lang))
+                    }};
+                }}));
+                const relLabels = lang === 'ru' ? REL_LABEL_TRANSLATIONS : null;
+                const possibleLabels = lang === 'ru' ? POSSIBLE_REL_LABEL_TRANSLATIONS : null;
+                edges.update(allEdges.map(function(e) {{
+                    return {{
+                        id: e.id,
+                        label: e.labels[lang] || e.labels.en,
+                        title: edgeTitleHtml(e, lang)
+                    }};
+                }}));
+                document.querySelectorAll('[data-rel-label]').forEach(function(span) {{
+                    const key = span.dataset.relLabel;
+                    if (relLabels && relLabels[key] !== undefined) {{
+                        span.textContent = relLabels[key];
+                    }} else if (lang === 'en') {{
+                        span.textContent = key;
+                    }}
+                }});
+                document.querySelectorAll('[data-reltype-label]').forEach(function(span) {{
+                    const key = span.dataset.reltypeLabel;
+                    if (REL_TYPE_LABELS[key] && REL_TYPE_LABELS[key][lang] !== undefined) {{
+                        span.textContent = REL_TYPE_LABELS[key][lang];
+                    }}
+                }});
+            }}
+
+            if (selectedNode !== null) {{
+                renderEntityDetail(selectedNode);
+            }} else {{
+                currentDetailText = '';
+            }}
+            refresh();
+        }}
+
+        document.querySelectorAll('#lang-switch button').forEach(function(b) {{
+            b.addEventListener('click', function() {{ applyLanguage(b.dataset.lang); }});
         }});
 
-        const nodes = new vis.DataSet(allNodes);
-        const edges = new vis.DataSet(allEdges);
+        nodes = new vis.DataSet(allNodes);
+        edges = new vis.DataSet(allEdges);
 
         const container = document.getElementById('graph');
         const data = {{ nodes: nodes, edges: edges }};
@@ -1293,10 +1695,10 @@ def generate_html(graph_data):
             const possibleEnabled = enabledPossibleRelTypes();
             const showPossible = showPossibleChecked();
 
-            const nodeUpdates = allNodes.map(n => ({{
-                id: n.id,
-                hidden: query ? !n.label.toLowerCase().includes(query) : false
-            }}));
+            const nodeUpdates = allNodes.map(function(n) {{
+                const haystack = ((n.names[currentLang] || n.names.en) + ' ' + n.names.en).toLowerCase();
+                return {{ id: n.id, hidden: query ? !haystack.includes(query) : false }};
+            }});
             nodes.update(nodeUpdates);
 
             const related = new Set();
@@ -1377,9 +1779,14 @@ def generate_html(graph_data):
                 document.getElementById('focus-label').innerHTML = '';
                 return;
             }}
-            let html = `<b>Focus:</b> ${{escapeHtml(selectedNode)}} <span style="color:#888;">(click again to clear)</span>`;
+            const t = UI_TEXT[currentLang];
+            const node = allNodes.find(function(x) {{ return x.id === selectedNode; }});
+            const name = node ? nodeDisplayName(node, currentLang) : selectedNode;
+            let html = '<b>' + escapeHtml(t.focus) + '</b> ' + escapeHtml(name)
+                + ' <span style="color:#888;">' + escapeHtml(t.clearFocus) + '</span>';
             if (possibleCount > 0) {{
-                html += `<br><span style="color:#AAAAAA;">${{possibleCount}} possible relation${{possibleCount > 1 ? 's' : ''}}</span>`;
+                const word = possibleCount > 1 ? t.possibleRelationPlural : t.possibleRelation;
+                html += '<br><span style="color:#AAAAAA;">' + possibleCount + ' ' + escapeHtml(word) + '</span>';
             }}
             document.getElementById('focus-label').innerHTML = html;
         }}
@@ -1457,45 +1864,48 @@ def generate_html(graph_data):
         }}
 
         function buildDetailText(n) {{
+            const t = UI_TEXT[currentLang];
+            const definition = n.definitions[currentLang] || n.definitions.en;
+            const description = n.descriptions[currentLang] || n.descriptions.en;
             const lines = [];
-            lines.push(n.id);
-            lines.push('Schema: ' + n.schema);
-            lines.push('Namespace: ' + n.namespace);
-            lines.push('Subclasses: ' + n.subclassCount + ', Parts: ' + n.partCount + ', Instances: ' + n.instanceCount);
+            lines.push(nodeDisplayName(n, currentLang));
+            lines.push(t.schema + ': ' + n.schema);
+            lines.push(t.namespace + ': ' + n.namespace);
+            lines.push(t.subclasses + ': ' + n.subclassCount + ', ' + t.parts + ': ' + n.partCount + ', ' + t.instances + ': ' + n.instanceCount);
             lines.push('');
-            lines.push('Definition:');
-            lines.push(n.definition || '(none)');
+            lines.push(t.definition + ':');
+            lines.push(definition || '(none)');
             lines.push('');
-            lines.push('Description:');
-            lines.push(n.description || '(none)');
+            lines.push(t.description + ':');
+            lines.push(description || '(none)');
             const ess = n.essentialAttributes || {{}};
             if (Object.keys(ess).length) {{
                 lines.push('');
-                lines.push('Essential attributes:');
+                lines.push(t.essentialAttributes + ':');
                 for (const k in ess) {{ lines.push('  ' + k + ': ' + fmt(ess[k])); }}
             }}
             const acc = n.accidentalAttributes || {{}};
             if (Object.keys(acc).length) {{
                 lines.push('');
-                lines.push('Accidental attributes:');
+                lines.push(t.accidentalAttributes + ':');
                 for (const k in acc) {{ lines.push('  ' + k + ': ' + fmt(acc[k])); }}
             }}
             const feat = n.essentialFeatures || {{}};
             if (Object.keys(feat).length) {{
                 lines.push('');
-                lines.push('Essential features:');
+                lines.push(t.essentialFeatures + ':');
                 lines.push('  ' + JSON.stringify(feat));
             }}
             const out = n.relationsOut || [];
             if (out.length) {{
                 lines.push('');
-                lines.push('Outgoing relations:');
+                lines.push(t.outgoingRelations + ':');
                 out.forEach(function(r) {{ lines.push('  ' + r); }});
             }}
             const inn = n.relationsIn || [];
             if (inn.length) {{
                 lines.push('');
-                lines.push('Incoming relations:');
+                lines.push(t.incomingRelations + ':');
                 inn.forEach(function(r) {{ lines.push('  ' + r); }});
             }}
             return lines.join('\\n');
@@ -1504,17 +1914,20 @@ def generate_html(graph_data):
         function renderEntityDetail(id) {{
             const n = allNodes.find(function(x) {{ return x.id === id; }});
             if (!n) {{ return; }}
+            const t = UI_TEXT[currentLang];
+            const definition = n.definitions[currentLang] || n.definitions.en;
+            const description = n.descriptions[currentLang] || n.descriptions.en;
             currentDetailText = buildDetailText(n);
-            let html = '<h2>' + escapeHtml(n.id) + '</h2>';
-            html += '<div class="meta">Schema: ' + escapeHtml(n.schema) + ' &middot; Namespace: ' + escapeHtml(n.namespace) + '</div>';
-            html += '<div class="meta">Subclasses: ' + n.subclassCount + ' &middot; Parts: ' + n.partCount + ' &middot; Instances: ' + n.instanceCount + '</div>';
-            html += '<h4>Definition</h4><p>' + (linkify(n.definition) || '&mdash;') + '</p>';
-            html += '<h4>Description</h4><p style="white-space:pre-wrap;">' + (linkify(n.description) || '&mdash;') + '</p>';
-            if (Object.keys(n.essentialAttributes || {{}}).length) {{ html += '<h4>Essential Attributes</h4>' + formatAttrs(n.essentialAttributes); }}
-            if (Object.keys(n.accidentalAttributes || {{}}).length) {{ html += '<h4>Accidental Attributes</h4>' + formatAttrs(n.accidentalAttributes); }}
-            if (Object.keys(n.essentialFeatures || {{}}).length) {{ html += '<h4>Essential Features</h4>' + formatAttrs(n.essentialFeatures); }}
-            html += '<h4>Outgoing Relations</h4>' + relationList(n.relationsOut);
-            html += '<h4>Incoming Relations</h4>' + relationList(n.relationsIn);
+            let html = '<h2>' + escapeHtml(nodeDisplayName(n, currentLang)) + '</h2>';
+            html += '<div class="meta">' + escapeHtml(t.schema) + ': ' + escapeHtml(n.schema) + ' &middot; ' + escapeHtml(t.namespace) + ': ' + escapeHtml(n.namespace) + '</div>';
+            html += '<div class="meta">' + escapeHtml(t.subclasses) + ': ' + n.subclassCount + ' &middot; ' + escapeHtml(t.parts) + ': ' + n.partCount + ' &middot; ' + escapeHtml(t.instances) + ': ' + n.instanceCount + '</div>';
+            html += '<h4>' + escapeHtml(t.definition) + '</h4><p>' + (linkify(definition) || '&mdash;') + '</p>';
+            html += '<h4>' + escapeHtml(t.description) + '</h4><p style="white-space:pre-wrap;">' + (linkify(description) || '&mdash;') + '</p>';
+            if (Object.keys(n.essentialAttributes || {{}}).length) {{ html += '<h4>' + escapeHtml(t.essentialAttributes) + '</h4>' + formatAttrs(n.essentialAttributes); }}
+            if (Object.keys(n.accidentalAttributes || {{}}).length) {{ html += '<h4>' + escapeHtml(t.accidentalAttributes) + '</h4>' + formatAttrs(n.accidentalAttributes); }}
+            if (Object.keys(n.essentialFeatures || {{}}).length) {{ html += '<h4>' + escapeHtml(t.essentialFeatures) + '</h4>' + formatAttrs(n.essentialFeatures); }}
+            html += '<h4>' + escapeHtml(t.outgoingRelations) + '</h4>' + relationList(n.relationsOut);
+            html += '<h4>' + escapeHtml(t.incomingRelations) + '</h4>' + relationList(n.relationsIn);
             document.getElementById('entity-detail').innerHTML = html;
         }}
 
@@ -1540,8 +1953,8 @@ def generate_html(graph_data):
             if (!currentDetailText) {{ return; }}
             const onDone = function(ok) {{
                 const btn = document.getElementById('copy-btn');
-                const original = btn.textContent;
-                btn.textContent = ok ? 'Copied!' : 'Copy failed';
+                const original = UI_TEXT[currentLang].copySummary;
+                btn.textContent = ok ? UI_TEXT[currentLang].copied : UI_TEXT[currentLang].copyFailed;
                 setTimeout(function() {{ btn.textContent = original; }}, 2000);
             }};
             if (navigator.clipboard && window.isSecureContext) {{
@@ -1567,6 +1980,8 @@ def generate_html(graph_data):
                 renderEntityDetail(id);
             }}
         }});
+
+        applyLanguage('en');
     </script>
 </body>
 </html>"""
@@ -1710,11 +2125,18 @@ def main():
     inverse_relations = compute_inverse_relations()
     print(f"  Inverse pairs: {', '.join(f'{b} -> {d}' for b, d in sorted(inverse_relations.items()))}")
 
+    print("Loading Russian translations...")
+    translations = load_translations()
+    relation_translations = parse_relation_translations(TRANSLATION_SCHEMAS_DIR)
+    translated = sorted(n for n in entities if n in translations)
+    print(f"  Translated entities: {len(translated)}")
+    print(f"  Translated relation types: {', '.join(sorted(relation_translations)) or '(none)'}")
+
     print("Building graph data...")
-    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, dependency_node_exclusions, inverse_relations)
+    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, dependency_node_exclusions, inverse_relations, translations, relation_translations)
 
     print("Generating HTML...")
-    html_text = generate_html(graph_data)
+    html_text = generate_html(graph_data, relation_translations)
 
     OUTPUT_HTML.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_HTML, "w", encoding="utf-8") as f:
