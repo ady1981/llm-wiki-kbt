@@ -2,14 +2,27 @@
   extends: item_schema
   kind: entity
   description: |
-    An entity schema for items that have a Russian translation of their name
-    The name_translation field provides the Russian translation of the entity's name
-    A translated entity is the same concept as the base-wiki entity of the same name; it only adds an annotative
-    `name_translation` accidental attribute and therefore does not need to restate `definition`/`description`.
+    An entity schema for items that have a Russian translation of their name, definition and description
+    The name_translation, definition_translation and description_translation fields provide the Russian
+    translation of the entity's name, definition and description respectively
+    A translated entity is the same concept as the base-wiki entity of the same name; it only adds annotative
+    translation accidental attributes and therefore does not need to restate `definition`/`description`.
   extraItemSchemaRules:
-    - ruleType: hasAttribute
+    - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: name_translation
         JSONSchema:
           description: The Russian translation of the entity name
+          type: string
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: definition_translation
+        JSONSchema:
+          description: The Russian translation of the entity definition
+          type: string
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: description_translation
+        JSONSchema:
+          description: The Russian translation of the entity description
           type: string
