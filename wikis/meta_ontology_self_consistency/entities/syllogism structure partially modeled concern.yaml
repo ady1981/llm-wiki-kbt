@@ -1,5 +1,5 @@
 name: syllogism structure partially modeled concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that the example connects the premises and conclusion to the deduction principle via conceptual containment but does not use the hasPremise and hasConclusion relations that exist specifically for arguments, so that the argument itself is never represented as an entity
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: the premises and conclusion are connected to the principle via conceptual containment while the dedicated hasPremise and hasConclusion relations are not used and the argument itself is never an entity
   - Considered whether the syllogism should be modeled as an argument entity with its dedicated relations, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

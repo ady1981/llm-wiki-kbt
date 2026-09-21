@@ -45,6 +45,20 @@ A wiki `wikis/{wiki}` folder consist of:
 - for any relation: relation file `wikis/{wiki}/relations/{a_class} {relation} {b_class}.yaml` should not be created for `{a_class}` and `{b_class}` classes which are specified in the relation schema item: the relation schema does not create any relation by itself
 - any relation cannot have the same name as an entity
 
+### Merging same-named entities across wikis
+
+- a same-named entity in different wikis denotes the same concept (the same `entity` under the same perspective of consideration)
+- a derived wiki may not overwrite attribute values already defined by the base wiki (`wikis/meta_ontology`); attribute values are idempotent (see below)
+- a derived wiki may add accidental/annotative attributes that the base wiki does not define. `name_translation` in `wikis/meta_ontology_russian_translation` is such an attribute: a `translatedEntity_schema` item re-declares the base entity solely to attach the localized name, and this is a non-conflicting extension, not a redefinition
+- an entity that is not a same-named restatement of a base entity is a new entity of the derived wiki and must be linked to the base ontology explicitly (e.g. by `subclassOf` or `instanceOf`)
+
+### `meta_ontology_self_consistency` pipeline
+
+- the pipeline is: example (`examples/*.yaml`) → discussion (`generated_docs/example_discussion/NNN.md`) → `concern`, `hypothesis`, `problem` entities → relations
+- the discussion frontmatter (`concerns[].byProblems[]`) is the source of truth for the concern → problem links: `isEscalated: true` means an `escalates` relation, `false` means `notEscalates`; a missing flag defaults to `true` (a `byProblem` states that the concern gives rise to the problem)
+- regenerate the `relations/escalates/` and `relations/notEscalates/` items from the frontmatter, and backfill missing flags, with:
+  - `python wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py`
+
 ## Primary Item Schema Rules
 
 - all schemas are strict to follow

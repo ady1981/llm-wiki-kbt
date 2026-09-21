@@ -1,0 +1,234 @@
+# Example: proof parts — a conditional proof
+# Demonstrates `argument`, `thesis` and `rule of inference` in a conditional
+# proof: from the premises "p implies q" and "q implies r", assume p, derive q
+# and then r by modus ponens, and discharge the assumption to conclude
+# "p implies r" by implication introduction.
+#
+# Instance-level only: the classes `proof`, `argument`, `thesis`,
+# `rule of inference`, `propositional argument`, `premise`, `conclusion` and
+# `proposition` already exist in wikis/meta_ontology/entities and are not
+# redefined here.
+
+- name: conditional proof
+  kind: entity
+  schema: proof_schema
+  definition: A conditional proof of "p implies r" from the premises "p implies q" and "q implies r", assuming p, deriving r by modus ponens and discharging the assumption.
+  description: |
+    - A proof instance under the logical perspective of consideration
+    - A propositional argument: its reasoning is carried out under the temporary assumption p
+    - Classified as an instance of proof
+  essentialAttributes:
+    isDeductivelyValid: true
+
+- name: conditional proof instanceOf proof
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - conditional proof
+  range:
+    - proof
+
+- name: conditional proof instanceOf propositional argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - conditional proof
+  range:
+    - propositional argument
+
+- name: p implies r
+  kind: entity
+  schema: proposition_schema
+  definition: The proposition "p implies r" — the thesis and conclusion of the conditional proof.
+  description: |
+    - A thesis instance under the logical perspective of consideration
+    - Also the conclusion of the conditional proof
+    - Classified as an instance of thesis and of conclusion
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: p implies r instanceOf thesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - p implies r
+  range:
+    - thesis
+
+- name: p implies r instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - p implies r
+  range:
+    - conclusion
+
+- name: p implies q
+  kind: entity
+  schema: proposition_schema
+  definition: The premise "p implies q" of the conditional proof.
+  description: |
+    - A premise instance under the logical perspective of consideration
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: p implies q instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - p implies q
+  range:
+    - premise
+
+- name: q implies r
+  kind: entity
+  schema: proposition_schema
+  definition: The premise "q implies r" of the conditional proof.
+  description: |
+    - A premise instance under the logical perspective of consideration
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: q implies r instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - q implies r
+  range:
+    - premise
+
+- name: p assumed
+  kind: entity
+  schema: proposition_schema
+  definition: The temporary assumption p, made for the sake of the conditional argument and discharged when the subproof closes.
+  description: |
+    - A premise instance under the logical perspective of consideration
+    - Assumed for the sake of argument and later discharged by implication introduction
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: p assumed instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - p assumed
+  range:
+    - premise
+
+- name: q derived
+  kind: entity
+  schema: proposition_schema
+  definition: The proposition q, derived from the assumption p and the premise "p implies q" by modus ponens.
+  description: |
+    - An intermediate proposition derived within the conditional proof
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: r derived
+  kind: entity
+  schema: proposition_schema
+  definition: The proposition r, derived from the intermediate q and the premise "q implies r" by modus ponens, and the result of the subproof under the assumption p.
+  description: |
+    - An intermediate proposition derived within the conditional proof
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: modus ponens rule
+  kind: entity
+  schema: rule_of_inference_schema
+  definition: The modus ponens rule of inference — from a conditional and its antecedent, infer the consequent — applied in the conditional proof.
+  description: |
+    - A rule of inference instance under the logical perspective of consideration
+    - Sound: if "p implies q" and p are true, q is true
+  essentialAttributes:
+    isSound: true
+
+- name: modus ponens rule instanceOf rule of inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - modus ponens rule
+  range:
+    - rule of inference
+
+- name: implication introduction rule
+  kind: entity
+  schema: rule_of_inference_schema
+  definition: The implication introduction rule of inference — from a subproof deriving r under the assumption p, infer "p implies r" — applied to discharge the assumption.
+  description: |
+    - A rule of inference instance under the logical perspective of consideration
+    - Sound: a derivation of r under the assumption p establishes "p implies r"
+  essentialAttributes:
+    isSound: true
+
+- name: implication introduction rule instanceOf rule of inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - implication introduction rule
+  range:
+    - rule of inference
+
+- name: conditional proof hasPremise p implies q
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - conditional proof
+  range:
+    - p implies q
+
+- name: conditional proof hasPremise q implies r
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - conditional proof
+  range:
+    - q implies r
+
+- name: conditional proof hasPremise p assumed
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - conditional proof
+  range:
+    - p assumed
+
+- name: conditional proof hasConclusion p implies r
+  kind: relation
+  schema: hasConclusion_schema
+  domain:
+    - conditional proof
+  range:
+    - p implies r
+
+- name: conditional proof dependsOn p implies r
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - conditional proof
+  range:
+    - p implies r
+
+- name: conditional proof proves p implies r
+  kind: relation
+  schema: proves_schema
+  domain:
+    - conditional proof
+  range:
+    - p implies r
+
+- name: conditional proof dependsOn modus ponens rule
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - conditional proof
+  range:
+    - modus ponens rule
+
+- name: conditional proof dependsOn implication introduction rule
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - conditional proof
+  range:
+    - implication introduction rule

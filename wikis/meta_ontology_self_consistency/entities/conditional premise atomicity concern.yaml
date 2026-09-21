@@ -1,5 +1,5 @@
 name: conditional premise atomicity concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that the conditional premise `if it rains then the ground is wet` is declared atomic via isPropositionalAtomic although it is logically structured as a conditional, so the example blurs atomic (no internal structure) with treated as a unit
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
     - Its hypothesis content holds: the conditional premise carries the isPropositionalAtomic essential attribute while being logically structured, so atomicity is used as a treatment decision rather than a claim of no internal structure
     - Considered whether a conditional premise should be treated as atomic, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

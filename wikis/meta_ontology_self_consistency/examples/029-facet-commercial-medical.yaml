@@ -134,6 +134,74 @@
   range:
     - facet
 
+- name: buyer_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The buyer aspect — the participant role in a commercial transaction that acquires goods or services in exchange for payment
+  description: |
+    - An aspect instance under the logical perspective of consideration
+    - The acquiring side of a commercial transaction
+    - Classified as an instance of aspect
+
+- name: buyer_aspect instanceOf aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - buyer_aspect
+  range:
+    - aspect
+
+- name: seller_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The seller aspect — the participant role in a commercial transaction that transfers goods or services in exchange for payment
+  description: |
+    - An aspect instance under the logical perspective of consideration
+    - The transferring side of a commercial transaction
+    - Classified as an instance of aspect
+
+- name: seller_aspect instanceOf aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - seller_aspect
+  range:
+    - aspect
+
+- name: doctor_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The doctor aspect — the clinical role responsible for diagnosis, treatment, and prognosis in a medical encounter
+  description: |
+    - An aspect instance under the logical perspective of consideration
+    - The clinical side of a medical encounter
+    - Classified as an instance of aspect
+
+- name: doctor_aspect instanceOf aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - doctor_aspect
+  range:
+    - aspect
+
+- name: patient_aspect
+  kind: entity
+  schema: entity_schema
+  definition: The patient aspect — the care-receiving role presenting symptoms and undergoing diagnosis and treatment in a medical encounter
+  description: |
+    - An aspect instance under the logical perspective of consideration
+    - The care-receiving side of a medical encounter
+    - Classified as an instance of aspect
+
+- name: patient_aspect instanceOf aspect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - patient_aspect
+  range:
+    - aspect
+
 - name: buyer_aspect hasPart price_facet
   kind: relation
   schema: hasPart_schema

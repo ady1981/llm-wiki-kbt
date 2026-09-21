@@ -1,7 +1,11 @@
 name: argument constituent linking convention problem
-schema: entity_schema
+schema: problem_schema
 kind: entity
 definition: |
   The problem of an argument having its structural constituents linkable through several distinct structural relations, with nothing in the schema prescribing which relation applies, so that the linking convention is applied inconsistently
 description: |
   - Resolved by the role/form separation: argument constituents are linked by role via `hasPremise`/`hasConclusion`, and quantified constituents additionally by form via `hasQuantifiedStatement`
+essentialAttributes:
+  hasStateDiscrepancy: true
+accidentalAttributes:
+  entityNamespace: research

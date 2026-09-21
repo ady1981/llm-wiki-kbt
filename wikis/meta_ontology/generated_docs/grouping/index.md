@@ -14,6 +14,8 @@ The foundational classification primitives used to classify and schema every oth
 - essential attribute
 - accidental attribute
 - aspectual attribute
+- invariant attribute
+- symmetry attribute
 - ID attribute
 
 Concept semantics:
@@ -56,6 +58,7 @@ Statement vocabulary:
 - proposition
 - premise
 - conclusion
+- thesis
 - general statement
 - quantified statement
 - formula
@@ -80,17 +83,28 @@ Systems:
 - conceptual system
 - theory
 
+Transformation and state:
+
+- transformation
+- state
+
 Reasoning:
 
 - principle
 - inference principle
 - deduction principle
 - induction principle
+- rule of inference
+- argument
 - propositional argument
 - quantified argument
+- proof
+- soundness
 - law
 - deductive law
 - induction law
+- methodology of approximate generalization
+- methodology of reasoning by analogy
 
 ## `research`
 

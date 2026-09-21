@@ -1,5 +1,5 @@
 name: bidirectional pairs duplicate a symmetric relation concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that every consistentWith pair is asserted in both directions even though the relation is declared isSymmetric in its schema, so that the duplication is redundant and inflates the data with no added information
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: the consistentWith pairs are asserted twice even though the relation is declared symmetric in its schema
   - Considered whether both directions of a symmetric relation should be asserted in the data, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

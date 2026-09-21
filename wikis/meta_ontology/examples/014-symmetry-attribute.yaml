@@ -1,0 +1,28 @@
+# Example: symmetry attribute — the rotational symmetry of a circle
+# A circle rotated about its centre is mapped onto itself, so it carries a
+# rotational symmetry: an attribute expressing that a transformation maps the
+# entity onto itself. This demonstrates the `symmetry attribute` entity.
+#
+# Instance-level only: the classes `symmetry attribute`, `attribute` and
+# `abstract` already exist in wikis/meta_ontology/entities and are not
+# redefined here.
+
+- name: rotational symmetry of a circle
+  kind: entity
+  schema: symmetry_attribute_schema
+  definition: The rotational symmetry of a circle — any rotation about its centre maps the circle onto itself.
+  description: |
+    - A `symmetry attribute` instance under the logical perspective of consideration
+    - The transformation is a rotation about the centre; the circle is indistinguishable before and after it
+    - Reciprocal to invariance: the symmetry names the transformation, an invariant would name what it preserves
+  essentialAttributes:
+    isAbstract: true
+    isSelfMappingUnderTransformation: true
+
+- name: rotational symmetry of a circle instanceOf symmetry attribute
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rotational symmetry of a circle
+  range:
+    - symmetry attribute

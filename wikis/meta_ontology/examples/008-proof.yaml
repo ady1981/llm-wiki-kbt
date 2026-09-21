@@ -1,0 +1,210 @@
+# Example: proof as a deductive argument establishing a thesis
+# Demonstrates the `proof` entity together with its parts (`thesis`,
+# `rule of inference`) and the relations `proves`, `instanceDependsOn`,
+# `hasPremise` and `hasConclusion`.
+#
+# Instance-level only: the classes `proof`, `argument`, `thesis`,
+# `rule of inference`, `theorem`, `axiom`, `premise`, `conclusion` and
+# `quantified argument` already exist in wikis/meta_ontology/entities and are
+# not redefined here.
+
+- name: Euclid infinitude of primes proof
+  kind: entity
+  schema: proof_schema
+  definition: Euclid's proof that there are infinitely many primes — from the fact that every integer greater than 1 has a prime divisor, assuming a finite list of all primes, a new prime divisor of their product plus one is derived, which contradicts the assumption.
+  description: |
+    - A proof instance under the logical perspective of consideration
+    - A deductive argument whose premises are previously established propositions and whose conclusion is the theorem proved
+    - Applies the deduction principle and rules of inference (universal instantiation, modus ponens, reductio)
+    - Classified as an instance of proof
+  essentialAttributes:
+    isDeductivelyValid: true
+
+- name: Euclid infinitude of primes proof instanceOf proof
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - proof
+
+- name: Euclid infinitude of primes proof instanceOf quantified argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - quantified argument
+
+- name: every integer greater than 1 has a prime divisor
+  kind: entity
+  schema: proposition_schema
+  definition: The previously established proposition that every integer greater than 1 is divisible by some prime, used as a premise of the proof.
+  description: |
+    - A proposition instance under the logical perspective of consideration
+    - A previously established result serving as a premise of the proof
+    - Classified as an instance of theorem and of premise
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: every integer greater than 1 has a prime divisor instanceOf theorem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - every integer greater than 1 has a prime divisor
+  range:
+    - theorem
+
+- name: every integer greater than 1 has a prime divisor instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - every integer greater than 1 has a prime divisor
+  range:
+    - premise
+
+- name: there are finitely many primes
+  kind: entity
+  schema: proposition_schema
+  definition: The supposition that there are only finitely many primes, assumed for the sake of the reductio and refuted by the derivation.
+  description: |
+    - A proposition instance under the logical perspective of consideration
+    - The temporary supposition of the reductio argument, used as a premise
+    - Classified as an instance of premise
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: there are finitely many primes instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - there are finitely many primes
+  range:
+    - premise
+
+- name: there are infinitely many primes
+  kind: entity
+  schema: proposition_schema
+  definition: The proposition that there are infinitely many primes — the thesis of the proof and the theorem established by it.
+  description: |
+    - The thesis instance under the logical perspective of consideration
+    - Also the conclusion of the proof and the theorem it establishes
+    - Classified as an instance of thesis, conclusion and theorem
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: there are infinitely many primes instanceOf thesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - there are infinitely many primes
+  range:
+    - thesis
+
+- name: there are infinitely many primes instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - there are infinitely many primes
+  range:
+    - conclusion
+
+- name: there are infinitely many primes instanceOf theorem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - there are infinitely many primes
+  range:
+    - theorem
+
+- name: universal instantiation
+  kind: entity
+  schema: rule_of_inference_schema
+  definition: The rule of inference by which, from a universally quantified statement, its instance for a particular object is derived — applied in the proof.
+  description: |
+    - A rule of inference instance under the logical perspective of consideration
+    - Sound: what holds for all individuals of a domain holds for each of them
+  essentialAttributes:
+    isSound: true
+
+- name: universal instantiation instanceOf rule of inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - universal instantiation
+  range:
+    - rule of inference
+
+- name: reductio ad absurdum
+  kind: entity
+  schema: rule_of_inference_schema
+  definition: The rule of inference by which a proposition is established by deriving a contradiction from its denial — applied to refute the supposition of finitely many primes.
+  description: |
+    - A rule of inference instance under the logical perspective of consideration
+    - Sound: if a contradiction follows from a proposition, the proposition is false
+  essentialAttributes:
+    isSound: true
+
+- name: reductio ad absurdum instanceOf rule of inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - reductio ad absurdum
+  range:
+    - rule of inference
+
+- name: Euclid infinitude of primes proof hasPremise every integer greater than 1 has a prime divisor
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - every integer greater than 1 has a prime divisor
+
+- name: Euclid infinitude of primes proof hasPremise there are finitely many primes
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - there are finitely many primes
+
+- name: Euclid infinitude of primes proof hasConclusion there are infinitely many primes
+  kind: relation
+  schema: hasConclusion_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - there are infinitely many primes
+
+- name: Euclid infinitude of primes proof dependsOn there are infinitely many primes
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - there are infinitely many primes
+
+- name: Euclid infinitude of primes proof proves there are infinitely many primes
+  kind: relation
+  schema: proves_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - there are infinitely many primes
+
+- name: Euclid infinitude of primes proof dependsOn universal instantiation
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - universal instantiation
+
+- name: Euclid infinitude of primes proof dependsOn reductio ad absurdum
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - reductio ad absurdum

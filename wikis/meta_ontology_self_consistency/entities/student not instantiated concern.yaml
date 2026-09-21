@@ -1,5 +1,5 @@
 name: student not instantiated concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that only the kind student is linked to the specific person and no instance of student (the specific student status of this person) is modeled, so that the role remains at class level even though the attachment target is an individual
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: only the kind student is linked to the specific person while no instance of student is modeled, so the role remains at class level though the attachment target is an individual
   - Considered whether an instance of the student role should be modeled for the specific person, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

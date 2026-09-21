@@ -31,6 +31,7 @@
   description: Specifies that the class is equivalent to the union of several other classes
   domainGuard: class
   rangeGuard: class
+  aggregationType: collective
 
 - name: disjointUnionOf_schema
   extends: unionOf_schema
@@ -48,7 +49,21 @@
 
 - name: dependsOn_schema
   extends: relation_schema
-  description: Describes that the "domain" entity existentially depends on "range" entity in this perspective (the "domain" exists in this perspective only when the "range" exists)
+  description: |
+    - Describes that the `domain` entity existentially depends on the `range` entity in this perspective (the `domain` exists only when the `range` exists)
+    - `instanceDependsOn` relation should be declared for every dependent instance
+  domainGuard: class
+  rangeGuard: class
+  isSymmetric: false
+  isTransitive: true
+
+- name: instanceDependsOn_schema
+  extends: relation_schema
+  description: |
+    - The instance-level counterpart of `dependsOn_schema`: describes that the `domain` entity (an instance) existentially depends on the `range` entity (an instance)
+    - This is the same relation as `dependsOn` but on instance level only
+  domainGuard: instance
+  rangeGuard: instance
   isSymmetric: false
   isTransitive: true
 
@@ -63,8 +78,8 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: superclass
-        description: Superclass entities. Check that the `domain` field have the same values
-        JSON_Schema:
+        JSONSchema:
+          description: Superclass entities. Check that the `domain` field have the same values
           type: array
           items:
             type: string
@@ -84,15 +99,15 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: wholeClass
-        description: The whole class entity. Check that the `range` field have the same value
-        JSON_Schema:
+        JSONSchema:
+          description: The whole class entity. Check that the `domain` field have the same value
           type: array
           items:
             type: string
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct
-        description: Is the `domain` compositionally part of the `range`?
+        description: Is the `domain` the whole that has the `range` as a compositional part?
 
 - name: hasSpatialPart_schema
   extends: hasPart_schema
@@ -104,9 +119,9 @@
   description: The backward-directional relation to conceptuallyContainedIn_schema
   isSymmetric: false
 
-- name: hasStructuralPart
+- name: hasStructuralPart_schema
   extends: hasCompositionalPart_schema
-  description: The backward-directional relation to structuralPartOf
+  description: The backward-directional relation to structuralPartOf_schema
 
 - name: hasObservation_schema
   extends: relation_schema
@@ -300,10 +315,10 @@
   isInverseFunctional: false
 
 - name: hasPremise_schema
-  extends: structuralPartOf_schema
+  extends: hasStructuralPart_schema
   description: |
     - This relation describes the structural parts of an argument — the premises that serve as inputs to inference (propositional or quantifier logic)
-    - Extends structuralPartOf_schema because premises are essential constituents: an argument cannot function as an argument without them
+    - Extends hasStructuralPart_schema (the backward-directional counterpart of structuralPartOf_schema) because premises are essential constituents: an argument cannot function as an argument without them
     - Domain: propositional argument | quantified argument
     - Range: premise (and subclasses like observation)
     - Non-functional: an argument can have multiple premises
@@ -318,10 +333,10 @@
   isInverseFunctional: false
 
 - name: hasConclusion_schema
-  extends: structuralPartOf_schema
+  extends: hasStructuralPart_schema
   description: |
     - This relation describes the structural parts of an argument — the conclusions derived from premises via inference (propositional or quantifier logic)
-    - Extends structuralPartOf_schema because conclusions are essential constituents: an argument cannot function as an argument without them
+    - Extends hasStructuralPart_schema (the backward-directional counterpart of structuralPartOf_schema) because conclusions are essential constituents: an argument cannot function as an argument without them
     - Domain: propositional argument | quantified argument
     - Range: conclusion (and subclasses like general statement, law, etc.)
     - Non-functional: an argument can have multiple conclusions (though typically one)
@@ -336,13 +351,14 @@
   isInverseFunctional: false
 
 - name: hasQuantifiedStatement_schema
-  extends: structuralPartOf_schema
+  extends: hasStructuralPart_schema
   description: >
     Describes a structural part relationship where the domain entity
     (a quantified argument) contains the range entity (a quantified statement)
     as one of its premises or conclusions — the quantified statement is an
     essential constituent that gives the argument its quantificational character.
-    Extends structuralPartOf because a quantified argument cannot function as
+    Extends hasStructuralPart_schema (the backward-directional counterpart of
+    structuralPartOf_schema) because a quantified argument cannot function as
     a quantified argument without quantified statements.
     Domain: quantified argument
     Range: quantified statement
@@ -476,14 +492,115 @@
     - Domain is the explanans (the explanatory account: a theory, or a hypothesis); range is the explanandum (the item to be explained: a phenomenon, or a law)
     - Explanation is the converse face of prediction: the covering-law model treats explanation and prediction as structurally identical, but the `explains` relation is asserted to account for an item already given rather than to forecast it
     - A theory explains a broad class of phenomena and the laws it subsumes; a hypothesis explains the phenomenon it is proposed to account for
-    - Domain and range are broad (entity) since explanation is not restricted to one pair of classes
+    - Not restricted to a single domain/range pair: each domain→range combination holds independently (`aggregationType: union`)
     - Non-symmetric and non-transitive: explanation is a one-way relationship and explanatory chains do not compose transitively
     - Non-functional and non-inverse-functional: one theory explains many phenomena, and one phenomenon may be explained by several theories or hypotheses
   domain:
-    - entity
+    - theory
+    - hypothesis
+  range:
+    - phenomenon
+    - law
+  domainGuard: instance
+  rangeGuard: instance
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+
+- name: proves_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a proof) establishes the truth of the range entity (a proposition) by deductive demonstration
+    - It makes explicit the definition of theorem — a proposition proved from axioms through deductive reasoning: a proposition becomes a theorem through a proof
+    - The proof's target is its thesis: a proof depends on its thesis and, when successful, proves it
+    - Non-symmetric and non-transitive: the proof establishes the proposition, not vice versa, and proving chains do not compose transitively
+    - Non-functional: a proof may prove several propositions (e.g. corollaries); non-inverse-functional: a proposition may have many proofs
+  domain:
+    - proof
+  range:
+    - proposition
+  domainGuard: instance
+  rangeGuard: instance
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: transforms_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a transformation) acts on and carries the range entity (its subject) into another form or state
+    - It makes explicit what a transformation transforms: the entity (or system) it is applied to
+    - Non-symmetric and non-transitive: the transformation acts on the entity, not vice versa, and acting chains do not compose transitively
+  domain:
+    - transformation
   range:
     - entity
   isSymmetric: false
   isTransitive: false
   isFunctional: false
+  isInverseFunctional: false
+
+- name: isPreservedUnder_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (an invariant attribute) keeps the same value under the range entity (a transformation)
+    - It makes explicit the `isPreservedUnderModification` essential attribute of `invariant attribute`: the modification against which the attribute is preserved is a transformation
+    - Non-symmetric and non-transitive: the attribute is preserved under the transformation, not vice versa
+  domain:
+    - invariant attribute
+  range:
+    - transformation
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: isSelfMappingUnder_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a symmetry attribute) holds because the range entity (a transformation) maps the entity onto itself
+    - It makes explicit the `isSelfMappingUnderTransformation` essential attribute of `symmetry attribute`: the transformation under which the entity is mapped onto itself
+    - Non-symmetric and non-transitive: the attribute is the symmetry, the transformation is what realizes it, and realization chains do not compose transitively
+  domain:
+    - symmetry attribute
+  range:
+    - transformation
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+
+- name: hasInitialState_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a transformation) starts from the range entity (its initial state)
+    - It makes explicit the input side of a transformation: the state a system is in before the transformation is applied
+    - Non-symmetric and non-transitive: the transformation starts from the state, not vice versa
+    - Functional: a transformation has at most one initial state; non-inverse-functional: several transformations may share an initial state
+  domain:
+    - transformation
+  range:
+    - state
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: true
+  isInverseFunctional: false
+
+- name: hasFinalState_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a transformation) ends in the range entity (its final state)
+    - It makes explicit the output side of a transformation: the state a system is in after the transformation is applied
+    - Non-symmetric and non-transitive: the transformation ends in the state, not vice versa
+    - Functional: a transformation has at most one final state; non-inverse-functional: several transformations may share a final state
+  domain:
+    - transformation
+  range:
+    - state
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: true
   isInverseFunctional: false

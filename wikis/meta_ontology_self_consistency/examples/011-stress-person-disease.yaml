@@ -3,8 +3,8 @@
   schema: entity_schema
   definition: A human being regarded as an individual with consciousness, agency, and biological integrity
   description: |
-    - A concrete entity kind — a living human organism as an instantiable concrete entity
-    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - A concrete entity kind — a living human organism as a concrete entity
+    - Classified as a concrete entity under the logical perspective of consideration
     - Has essential attributes: consciousness, agency, biological integrity
     - Has accidental attributes: name, age, gender, health status
 
@@ -14,8 +14,8 @@
   definition: A pathological condition of a part, organ, or system of an organism resulting from various causes and characterized by an identifiable group of signs and symptoms
   description: |
     - A dependent entity kind — a pathological state that cannot exist independently but inheres in a living organism
-    - Existing as an instantiable abstract entity
-    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - Existing as an abstract entity
+    - Classified as an abstract entity under the logical perspective of consideration
     - Has essential attributes: pathological condition, identifiable signs and symptoms, causal etiology
     - Has accidental attributes: specific pathology, severity, progression
 
@@ -39,25 +39,25 @@
     - Has essential attributes inherited from disease: pathological condition, signs and symptoms
     - Has accidental attributes: specific person affected, specific onset time, specific progression
 
-- name: person subclassOf instantiable concrete
+- name: person subclassOf concrete
   kind: relation
   schema: subclassOf_schema
   domain:
     - person
   range:
-    - instantiable concrete
+    - concrete
   superclass:
-    - instantiable concrete
+    - concrete
 
-- name: disease subclassOf instantiable abstract
+- name: disease subclassOf abstract
   kind: relation
   schema: subclassOf_schema
   domain:
     - disease
   range:
-    - instantiable abstract
+    - abstract
   superclass:
-    - instantiable abstract
+    - abstract
 
 - name: specific person instanceOf person
   kind: relation

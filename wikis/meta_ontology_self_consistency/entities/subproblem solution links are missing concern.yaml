@@ -1,5 +1,5 @@
 name: subproblem solution links are missing concern
-schema: entity_schema
+schema: concern_schema
 kind: entity
 definition: |
   A concern that some declared solutions are never linked to any problem via the solves relation, and the subproblems their descriptions mention do not exist as entities in the example
@@ -7,3 +7,7 @@ description: |
   - An abstract entity representing something that matters and demands attention
   - Its hypothesis content holds: some declared solutions are never linked to any problem via the solves relation, and the subproblems they mention do not exist as entities
   - Considered whether the solutions should be linked to the problems they solve, and whether this escalates into a problem is to be determined
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: research

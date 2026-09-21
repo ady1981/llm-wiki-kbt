@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generate interactive hierarchical visualization of meta_ontology wiki."""
 
+import html
 import json
 import yaml
-from collections import defaultdict
+from collections import defaultdict, deque
 from pathlib import Path
 
 WIKI_DIR = Path(__file__).parent.parent.parent
@@ -23,6 +24,12 @@ DEFAULT_NAMESPACE_COLOR = "#CCCCCC"
 POSSIBLE_COLOR = "#AAAAAA"
 POSSIBLE_DASHES = [2, 4]
 
+INCORRECT_COLOR = "#FF4500"
+INCORRECT_DASHES = [5, 5]
+
+VIS_NETWORK_SRC = "https://unpkg.com/vis-network@10.1.2/standalone/umd/vis-network.min.js"
+VIS_NETWORK_INTEGRITY = "sha384-RDdG1CLOxjNlTHh4JYx/rnAueaMHbkBHmeHwrEyljMQw3LF0it4SkuNotIY/FPxD"
+
 RELATION_STYLES = {
     "subclassOf": {"color": "#4A90D9", "dashes": False, "label": "subclassOf"},
     "partOf": {"color": "#50C878", "dashes": False, "label": "partOf"},
@@ -31,12 +38,22 @@ RELATION_STYLES = {
     "disjointUnionOf": {"color": "#9370DB", "dashes": False, "label": "disjointUnionOf"},
     "dependsOn": {"color": "#808080", "dashes": False, "label": "dependsOn"},
     "sameIdentityAs": {"color": "#000000", "dashes": [2, 5], "label": "sameIdentityAs"},
-    "isPropositionalFormulationOf": {"color": "#008080", "dashes": False, "label": "isPropFormOf"},
     "generalizesOver": {"color": "#8B4513", "dashes": False, "label": "generalizes"},
-    "hasSolution": {"color": "#FF69B4", "dashes": False, "label": "hasSolution"},
-    "implements": {"color": "#4682B4", "dashes": False, "label": "implements"},
 }
 
+REVERSED_EDGE_TYPES = ("subclassOf", "partOf")
+
+# Explicit short labels for long entity names (e.g. "perspective of consideration"
+# -> "perspective"). ABBREVIATIONS only suggests a preferred short name; the
+# rendered abbreviation is always passed through compute_abbreviations(), which
+# guarantees that entity abbreviations are unique (see its docstring).
+#
+# REQUIREMENT: abbreviation names for entities MUST be unique.
+# Two entities must never render with the same abbreviation, so nodes in the
+# graph can be told apart at a glance. Add an explicit entry here when a name
+# is long, but do not rely on it for uniqueness: compute_abbreviations() appends
+# a numeric suffix when two entities would otherwise collide after truncation
+# to fit the node label.
 ABBREVIATIONS = {
     "law": "law",
     "axiom": "axiom",
@@ -95,6 +112,8 @@ ABBREVIATIONS = {
     "observational research": "observ res",
     "decompositional method": "decomp meth",
     "methodological approach": "method appr",
+    "methodology of approximate generalization": "meth approx",
+    "methodology of reasoning by analogy": "meth analogy",
     "scope of consideration": "scope",
     "purpose of consideration": "purpose",
     "perspective of consideration": "perspective",
@@ -107,8 +126,8 @@ LEVEL_SEPARATION = 150
 
 def parse_entities():
     entities = {}
-    for f in ENTITIES_DIR.glob("*.yaml"):
-        with open(f) as fh:
+    for f in sorted(ENTITIES_DIR.glob("*.yaml")):
+        with open(f, encoding="utf-8") as fh:
             data = yaml.safe_load(fh)
             if data and isinstance(data, dict) and data.get("kind") == "entity":
                 name = data.get("name", f.stem)
@@ -128,12 +147,12 @@ def parse_entities():
 
 def parse_relations():
     relations = []
-    for rel_dir in RELATIONS_DIR.iterdir():
+    for rel_dir in sorted(RELATIONS_DIR.iterdir()):
         if not rel_dir.is_dir():
             continue
         rel_type = rel_dir.name
-        for f in rel_dir.glob("*.yaml"):
-            with open(f) as fh:
+        for f in sorted(rel_dir.glob("*.yaml")):
+            with open(f, encoding="utf-8") as fh:
                 data = yaml.safe_load(fh)
                 if not data or not isinstance(data, dict):
                     continue
@@ -154,8 +173,8 @@ def parse_relations():
 
 def load_schema_items():
     items = {}
-    for f in SCHEMAS_DIR.glob("*.yaml"):
-        with open(f) as fh:
+    for f in sorted(SCHEMAS_DIR.glob("*.yaml")):
+        with open(f, encoding="utf-8") as fh:
             data = yaml.safe_load(fh)
         for s in data or []:
             if isinstance(s, dict) and "name" in s:
@@ -181,7 +200,7 @@ def resolve_schema_attr(schema_name, key, schemas):
 def parse_relation_schemas(entities):
     schemas = load_schema_items()
     possible_relations = []
-    for name in schemas:
+    for name in sorted(schemas):
         domain = resolve_schema_attr(name, "domain", schemas)
         range_ = resolve_schema_attr(name, "range", schemas)
         if not domain or not range_:
@@ -262,19 +281,38 @@ def compute_levels(entities, relations):
                 children[root].add(group)
 
     group_levels = {}
-    if root is not None:
-        group_levels[root] = 0
+    if root is None:
+        return {}
 
-    queue = [root] if root is not None else []
+    group_levels[root] = 0
+    indegree = defaultdict(int)
+    for kids in children.values():
+        for kid in kids:
+            indegree[kid] += 1
+
+    processed = {root}
+    queue = deque([root])
     while queue:
-        next_queue = []
-        for node in queue:
-            level = group_levels[node]
-            for child in children[node]:
-                if child not in group_levels or group_levels[child] < level + 1:
-                    group_levels[child] = level + 1
-                    next_queue.append(child)
-        queue = next_queue
+        node = queue.popleft()
+        for child in children[node]:
+            if group_levels.get(child, -1) < group_levels[node] + 1:
+                group_levels[child] = group_levels[node] + 1
+            indegree[child] -= 1
+            if indegree[child] == 0:
+                processed.add(child)
+                queue.append(child)
+
+    cyclic_groups = set(group_of.values()) - processed
+    if cyclic_groups:
+        names_by_group = defaultdict(list)
+        for name, group in group_of.items():
+            names_by_group[group].append(name)
+        affected = sorted(n for g in cyclic_groups for n in names_by_group[g])
+        print(f"  WARNING: cycle in subclassOf/partOf/disjointUnionOf affects: {', '.join(affected)}")
+        print("  These entities are placed at the bottom level; fix the cycle in the data")
+        bottom = max(group_levels.values()) + 1
+        for group in cyclic_groups:
+            group_levels[group] = bottom
 
     return {name: group_levels[group_of[name]] for name in entities if group_of[name] in group_levels}
 
@@ -339,7 +377,7 @@ def compute_positions(entities, levels, counts):
 
     positions = {}
     for level in sorted(level_groups.keys()):
-        entities_in_level = sorted(level_groups[level], key=lambda e: -counts.get(e, 0))
+        entities_in_level = sorted(level_groups[level], key=lambda e: (-counts.get(e, 0), e))
         for i, name in enumerate(entities_in_level):
             x = i * NODE_SPACING
             y = level * LEVEL_SEPARATION
@@ -360,13 +398,54 @@ def compute_entity_relations(entities, relations):
     return rels
 
 
+def compute_abbreviations(entities, total_counts):
+    """Return a unique abbreviation for every entity.
+
+    REQUIREMENT: abbreviation names for entities MUST be unique. The base
+    abbreviation for a name comes from ABBREVIATIONS, or is the first 12
+    characters of the name. Each base is truncated to the room left in the
+    node label after the "(<count>)" suffix (15 chars total). Because different
+    names can truncate to the same prefix, collisions are resolved
+    deterministically by appending an increasing numeric suffix (2, 3, ...),
+    shortening the stem as needed to preserve the label width.
+
+    Two entities never receive the same abbreviation, so graph nodes remain
+    visually distinguishable.
+    """
+    max_name_len = {name: 15 - len(f"({total_counts.get(name, 0)})") for name in entities}
+    candidates = {}
+    for name in entities:
+        base = ABBREVIATIONS.get(name, name[:12])
+        candidates[name] = base[:max_name_len[name]]
+
+    used = {}
+    for name in sorted(candidates):
+        candidate = candidates[name]
+        if candidate in used:
+            suffix = 2
+            while True:
+                tail = str(suffix)
+                trimmed = candidate[: max(0, max_name_len[name] - len(tail))] + tail
+                if trimmed not in used:
+                    candidate = trimmed
+                    break
+                suffix += 1
+        used[candidate] = name
+    return {name: cand for cand, name in used.items()}
+
+
 def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations):
     entity_relations = compute_entity_relations(entities, relations)
+    total_counts = {
+        name: subclass_counts.get(name, 0) + part_counts.get(name, 0) + instance_counts.get(name, 0)
+        for name in entities
+    }
+    abbreviations = compute_abbreviations(entities, total_counts)
     nodes = []
     for name, ent in entities.items():
         schema = ent["schema"]
         color = NAMESPACE_COLORS.get(ent["namespace"], DEFAULT_NAMESPACE_COLOR)
-        abbrev = ABBREVIATIONS.get(name, name[:12])
+        abbrev = abbreviations[name]
 
         sc = subclass_counts.get(name, 0)
         pc = part_counts.get(name, 0)
@@ -374,18 +453,15 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
         total = sc + pc + ic
 
         count_str = f"({total})"
-        max_name_len = 15 - len(count_str)
-        if len(abbrev) > max_name_len:
-            abbrev = abbrev[:max_name_len]
         label = f"{abbrev}{count_str}"
 
         x, y = positions[name]
         tooltip = (
-            f"<b>{name}</b> | {schema}\n"
+            f"<b>{html.escape(name)}</b> | {html.escape(schema)}\n"
             f"---\n"
-            f"{ent['definition']}\n"
+            f"{html.escape(ent['definition'])}\n"
             f"---\n"
-            f"{ent['description']}\n"
+            f"{html.escape(ent['description'])}\n"
             f"---\n"
             f"Subclasses: {sc}, Parts: {pc}, Instances: {ic}"
         ).replace("\n", "<br>")
@@ -417,46 +493,58 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
 
     edges = []
     edge_id = 0
+    actual_keys = set()
+    present_types = set()
     for rel in relations:
         rel_type = rel["type"]
         style = RELATION_STYLES.get(rel_type, {"color": "#999999", "dashes": False, "label": rel_type})
         for d in rel["domain"]:
             for r in rel["range"]:
                 if d in entities and r in entities:
+                    present_types.add(rel_type)
+                    frm = r if rel_type in REVERSED_EDGE_TYPES else d
+                    to = d if rel_type in REVERSED_EDGE_TYPES else r
                     edge = {
                         "id": edge_id,
-                        "from": r if rel_type in ("subclassOf", "partOf") else d,
-                        "to": d if rel_type in ("subclassOf", "partOf") else r,
+                        "from": frm,
+                        "to": to,
                         "label": style["label"],
                         "color": {"color": style["color"]},
                         "dashes": style["dashes"],
                         "arrows": "to",
-                        "title": f"{style['label']}: {d} → {r}",
+                        "title": f"{html.escape(style['label'])}: {html.escape(d)} → {html.escape(r)}",
                         "font": {"size": 10, "align": "middle", "color": style["color"]},
                         "possible": False,
                     }
+                    if not rel.get("is_correct", True):
+                        edge["color"] = {"color": INCORRECT_COLOR}
+                        edge["dashes"] = INCORRECT_DASHES
+                        edge["font"]["color"] = INCORRECT_COLOR
+                        edge["title"] += " — is_correct: false"
+                        edge["incorrect"] = True
+                    actual_keys.add((frm, to, rel_type))
                     edges.append(edge)
                     edge_id += 1
 
-    actual_keys = {(e["from"], e["to"], e["label"]) for e in edges}
     for rel in possible_relations:
         rel_type = rel["type"]
         d = rel["domain"]
         r = rel["range"]
         if d not in entities or r not in entities:
             continue
-        key = (d, r, rel_type)
-        if key in actual_keys:
+        frm = r if rel_type in REVERSED_EDGE_TYPES else d
+        to = d if rel_type in REVERSED_EDGE_TYPES else r
+        if (frm, to, rel_type) in actual_keys:
             continue
         edge = {
             "id": edge_id,
-            "from": d,
-            "to": r,
+            "from": frm,
+            "to": to,
             "label": rel_type,
             "color": {"color": POSSIBLE_COLOR},
             "dashes": POSSIBLE_DASHES,
             "arrows": "to",
-            "title": f"{rel_type} (possible): {d} → {r}",
+            "title": f"{html.escape(rel_type)} (possible): {html.escape(d)} → {html.escape(r)}",
             "font": {"size": 10, "align": "middle", "color": POSSIBLE_COLOR},
             "possible": True,
             "hidden": True,
@@ -464,7 +552,7 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
         edges.append(edge)
         edge_id += 1
 
-    return {"nodes": nodes, "edges": edges}
+    return {"nodes": nodes, "edges": edges, "relation_types": sorted(present_types)}
 
 
 def generate_html(graph_data):
@@ -478,14 +566,18 @@ def generate_html(graph_data):
         legend_items += f'<div><span style="background:{color};padding:2px 8px;margin-right:5px;">&nbsp;</span>{namespace}</div>\n'
 
     rel_legend = ""
-    for rel_type, style in RELATION_STYLES.items():
+    for rel_type in graph_data["relation_types"]:
+        style = RELATION_STYLES.get(rel_type, {"color": "#999999", "dashes": False})
         dashes = "dashed" if style["dashes"] else "solid"
         rel_legend += f'<div><span style="border-top:2px {dashes} {style["color"]};width:20px;display:inline-block;margin-right:5px;"></span>{rel_type}</div>\n'
     rel_legend += f'<div><span style="border-top:2px dotted {POSSIBLE_COLOR};width:20px;display:inline-block;margin-right:5px;"></span>possible (schema)</div>\n'
+    if any(e.get("incorrect") for e in graph_data["edges"]):
+        rel_legend += f'<div><span style="border-top:2px dashed {INCORRECT_COLOR};width:20px;display:inline-block;margin-right:5px;"></span>marked incorrect (is_correct: false)</div>\n'
 
+    label_styles = {s["label"]: s for s in RELATION_STYLES.values()}
     checkboxes = ""
     for rt in rel_types:
-        style = RELATION_STYLES.get(rt, {"color": "#999"})
+        style = label_styles.get(rt, {"color": "#999"})
         checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-rel="{rt}"> <span style="color:{style["color"]}">{rt}</span></label>\n'
 
     possible_checkboxes = ""
@@ -496,7 +588,7 @@ def generate_html(graph_data):
 <html>
 <head>
     <title>Meta-Ontology Graph</title>
-    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="{VIS_NETWORK_SRC}" integrity="{VIS_NETWORK_INTEGRITY}" crossorigin="anonymous"></script>
     <style>
         body {{ font-family: Arial, sans-serif; margin: 0; padding: 0; }}
         #container {{ display: flex; height: 100vh; }}
@@ -732,7 +824,7 @@ def generate_html(graph_data):
                 document.getElementById('focus-label').innerHTML = '';
                 return;
             }}
-            let html = `<b>Focus:</b> ${{selectedNode}} <span style="color:#888;">(click again to clear)</span>`;
+            let html = `<b>Focus:</b> ${{escapeHtml(selectedNode)}} <span style="color:#888;">(click again to clear)</span>`;
             if (possibleCount > 0) {{
                 html += `<br><span style="color:#AAAAAA;">${{possibleCount}} possible relation${{possibleCount > 1 ? 's' : ''}}</span>`;
             }}
@@ -976,11 +1068,11 @@ def main():
     graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations)
 
     print("Generating HTML...")
-    html = generate_html(graph_data)
+    html_text = generate_html(graph_data)
 
     OUTPUT_HTML.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT_HTML, "w") as f:
-        f.write(html)
+    with open(OUTPUT_HTML, "w", encoding="utf-8") as f:
+        f.write(html_text)
 
     print(f"Done! Open: {OUTPUT_HTML}")
 

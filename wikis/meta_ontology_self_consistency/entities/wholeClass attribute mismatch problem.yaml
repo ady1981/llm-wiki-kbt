@@ -1,7 +1,11 @@
 name: wholeClass attribute mismatch problem
-schema: entity_schema
+schema: problem_schema
 kind: entity
 definition: |
-  The problem of a wholeClass attribute value on an inverse part whole relation item contradicting its schema specification, which requires wholeClass to mirror the range rather than the domain
+  The problem of a wholeClass attribute value on an inverse part whole relation item contradicting its schema specification, into which the wholeClass concerns on the inverse side do not escalate
 description: |
-  - A problem corresponding to the wholeClass present on the inverse side concern, into which the concern can escalate
+  - A non-actionable problem resolved by correcting the schema description: on an inverse has*Part relation wholeClass mirrors the domain, not the range
+essentialAttributes:
+  hasStateDiscrepancy: true
+accidentalAttributes:
+  entityNamespace: research

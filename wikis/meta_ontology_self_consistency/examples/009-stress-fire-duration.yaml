@@ -4,7 +4,7 @@
   definition: A rapid oxidation process releasing heat, light, and reaction products through combustion
   description: |
     - A process entity kind — a sustained chemical reaction with temporal duration
-    - Classified as an instantiable concrete entity under the logical perspective of consideration
+    - Classified as a concrete entity under the logical perspective of consideration
     - Has essential attributes: oxidation reaction, heat release, light emission, reaction products
     - Has accidental attributes: fuel type, temperature, duration, location
 
@@ -13,8 +13,8 @@
   schema: entity_schema
   definition: A temporal interval of 3600 seconds, measuring the persistence of the fire process
   description: |
-    - A temporal entity kind — an abstract measure of duration as an instantiable abstract entity
-    - Classified as an instantiable abstract entity under the logical perspective of consideration
+    - A temporal entity kind — an abstract measure of duration as an abstract entity
+    - Classified as an abstract entity under the logical perspective of consideration
     - Has essential attributes: quantitative measure (3600 seconds), temporal interval
     - Has accidental attributes: measurement system (seconds), reference event
 
@@ -28,25 +28,25 @@
     - Has essential attributes inherited from fire: oxidation reaction, heat release, light emission
     - Has accidental attributes: specific fuel, specific duration (one hour), specific location, specific start/end time
 
-- name: fire subclassOf instantiable concrete
+- name: fire subclassOf concrete
   kind: relation
   schema: subclassOf_schema
   domain:
     - fire
   range:
-    - instantiable concrete
+    - concrete
   superclass:
-    - instantiable concrete
+    - concrete
 
-- name: one hour duration subclassOf instantiable abstract
+- name: one hour duration subclassOf abstract
   kind: relation
   schema: subclassOf_schema
   domain:
     - one hour duration
   range:
-    - instantiable abstract
+    - abstract
   superclass:
-    - instantiable abstract
+    - abstract
 
 - name: fire process instance instanceOf fire
   kind: relation

@@ -1,0 +1,15 @@
+name: rule of inference
+schema: rule_of_inference_schema
+kind: entity
+definition: |-
+  A sound logical pattern that licenses the passage from one or more premises to a conclusion solely in virtue of logical form.
+description: |
+  - An `inference principle`; examples are modus ponens, modus tollens, hypothetical syllogism and universal instantiation
+  - Soundness: any assignment of truth values that makes all the rule's premises true also makes its conclusion true
+  - Rules of inference are the essential building blocks of valid arguments — an `argument` depends on the rule of inference licensing its inference
+  - GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `argument` or a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `rule of inference` instance
+  - A rule of inference is a logical form consisting of premises and a conclusion that can be inferred from them ([Wikipedia: "Rule of inference"](https://en.wikipedia.org/wiki/Rule_of_inference))
+essentialAttributes:
+  isSound: true
+accidentalAttributes:
+  entityNamespace: logic

@@ -1,0 +1,615 @@
+#!/usr/bin/env python3
+"""Review probe for ady1981/llm-wiki-ktb: checks the YAML corpus against the rules
+the repository states about itself (AGENTS.md, primary_schema, axiom entities)."""
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
+
+# repo root: explicit argument, otherwise two levels up from etc/probes/
+_POSITIONAL = [a for a in sys.argv[1:] if not a.startswith("--")]
+ROOT = Path(_POSITIONAL[0]).resolve() if _POSITIONAL else Path(__file__).resolve().parents[2]
+FULL = "--full" in sys.argv      # keep complete finding lists in the JSON report instead of the first 40 per code
+BASE = "meta_ontology"
+
+findings = defaultdict(list)
+
+
+def add(code, msg):
+    findings[code].append(msg)
+
+
+# ---------- loader that reports duplicate mapping keys --------------------------------
+class DupLoader(yaml.SafeLoader):
+    pass
+
+
+def _construct_mapping(loader, node, deep=False):
+    seen = set()
+    for key_node, _ in node.value:
+        key = loader.construct_object(key_node, deep=deep)
+        if key in seen:
+            add("yaml.duplicate_key", f"{loader.name}: duplicate key '{key}'")
+        seen.add(key)
+    return yaml.SafeLoader.construct_mapping(loader, node, deep=deep)
+
+
+DupLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_mapping)
+
+
+def load(path):
+    try:
+        raw = path.read_bytes()
+    except OSError as e:
+        add("io.error", f"{path}: {e}")
+        return None
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as e:
+        add("yaml.not_utf8", f"{rel(path)}: {e}")
+        return None
+    if raw.startswith(b"\xef\xbb\xbf"):
+        add("yaml.bom", rel(path))
+    if b"\r\n" in raw:
+        add("yaml.crlf", rel(path))
+    try:
+        loader = DupLoader(text)
+        loader.name = rel(path)
+        try:
+            return loader.get_single_data()
+        finally:
+            loader.dispose()
+    except yaml.YAMLError as e:
+        add("yaml.parse_error", f"{rel(path)}: {str(e)[:200]}")
+        return None
+
+
+def rel(p):
+    return str(Path(p).relative_to(ROOT)).replace("\\", "/")
+
+
+# ---------- schemas -------------------------------------------------------------------
+KNOWN_SCHEMA_KEYS = {
+    "name", "extends", "kind", "description", "extraItemSchemaRules", "itemSchemaRulesExamples",
+    "domain", "range", "domainGuard", "rangeGuard", "isTransitive", "isSymmetric", "isFunctional",
+    "isInverseFunctional", "aggregationType",
+}
+KNOWN_RULE_KEYS = {"ruleType", "ruleParameters", "description", "example"}
+KNOWN_RULE_PARAM_KEYS = {"attribute", "JSONSchema", "description"}
+# `hasAttribute` is permissive (the item may carry the attribute); `mustHaveAttribute` is
+# obligatory (the item must carry it). The other two are meta-rules of the schema language.
+KNOWN_RULE_TYPES = {"hasAttribute", "mustHaveAttribute",
+                    "allowExtraRuleParameterJSONSchema", "allowExtraDatatypeAttributes"}
+# Attributes whose presence the per-item checks below already enforce with a dedicated finding
+# code; the generic must-have sweep skips them to avoid reporting the same gap twice.
+ENTITY_SPECIFIC = {"name", "constructedNameTemplate", "kind", "schema", "definition", "description"}
+RELATION_SPECIFIC = {"name", "constructedNameTemplate", "kind", "schema", "domain", "range"}
+
+
+def load_schemas(paths):
+    schemas = {}
+    for p in paths:
+        fp = ROOT / p
+        if not fp.exists():
+            add("config.missing_schema_file", p)
+            continue
+        data = load(fp) or []
+        for item in data:
+            if not isinstance(item, dict) or "name" not in item:
+                add("schema.malformed_item", f"{p}: {str(item)[:80]}")
+                continue
+            n = item["name"]
+            if n in schemas and schemas[n]["__file"] != p:
+                add("schema.duplicate_name", f"{n}: {schemas[n]['__file']} and {p}")
+            item["__file"] = p
+            schemas[n] = item
+    return schemas
+
+
+def chain(schemas, name):
+    out, seen = [], set()
+    cur = name
+    while cur and cur not in seen:
+        seen.add(cur)
+        s = schemas.get(cur)
+        if s is None:
+            break
+        out.append(s)
+        cur = s.get("extends")
+    return out
+
+
+def resolved(schemas, name, key):
+    for s in chain(schemas, name):
+        if s.get(key) is not None:
+            return s[key]
+    return None
+
+
+def rule_attributes(rp):
+    """Attribute names governed by a rule's `ruleParameters`; `oneOf` yields its alternatives."""
+    if isinstance(rp, str):
+        return [rp]
+    if not isinstance(rp, dict):
+        return None
+    attr = rp.get("attribute")
+    if isinstance(attr, str):
+        return [attr]
+    if isinstance(attr, dict) and isinstance(attr.get("oneOf"), list):
+        return [a for a in attr["oneOf"] if isinstance(a, str)]
+    return None
+
+
+def must_have_rules(schemas, name):
+    """(owner schema, attribute names, one_of) for every `mustHaveAttribute` rule in the chain.
+    `one_of` is True when the rule is an `attribute.oneOf` alternation (at least one is required)."""
+    out = []
+    for s in chain(schemas, name):
+        for r in s.get("extraItemSchemaRules") or []:
+            if r.get("ruleType") != "mustHaveAttribute":
+                continue
+            rp = r.get("ruleParameters")
+            attrs = rule_attributes(rp)
+            if not attrs:
+                continue
+            out.append((s["name"], attrs, isinstance(rp, dict) and isinstance(rp.get("attribute"), dict)))
+    return out
+
+
+def present(v):
+    """A required attribute counts as carried when non-null and, for strings, non-blank."""
+    if v is None:
+        return False
+    if isinstance(v, str):
+        return v.strip() != ""
+    return True
+
+
+def satisfies(item, attrs, one_of):
+    if one_of:
+        return any(present(item.get(a)) for a in attrs)
+    return all(present(item.get(a)) for a in attrs)
+
+
+def schema_requires(schemas, name, attr):
+    """True when the schema chain declares a `mustHaveAttribute` rule for `attr`."""
+    for _owner, attrs, _one_of in must_have_rules(schemas, name):
+        if attr in attrs:
+            return True
+    return False
+
+
+def lint_schemas(schemas, only_under=None):
+    """Lint schema items; `only_under` restricts reporting to schemas declared under that path
+    (a wiki that imports the base schemas must not report the base findings a second time)."""
+    for n, s in schemas.items():
+        f = s["__file"]
+        if only_under and only_under not in f:
+            continue
+        if not n.endswith("_schema"):
+            add("schema.name_without_suffix", f"{f}: {n}")
+        if "description" not in s:
+            add("schema.no_description", f"{f}: {n}")
+        ext = s.get("extends")
+        if ext and ext not in schemas:
+            add("schema.extends_unresolved", f"{f}: {n} extends {ext}")
+        for k in s:
+            if k not in KNOWN_SCHEMA_KEYS and not k.startswith("__"):
+                add("schema.unknown_key", f"{f}: {n}.{k}")
+        for r in s.get("extraItemSchemaRules") or []:
+            for k in r:
+                if k not in KNOWN_RULE_KEYS:
+                    add("schema.rule_unknown_key", f"{f}: {n} rule key '{k}'")
+            rt = r.get("ruleType")
+            if rt not in KNOWN_RULE_TYPES:
+                add("schema.rule_unknown_type", f"{f}: {n} ruleType {rt!r}")
+            rp = r.get("ruleParameters")
+            if isinstance(rp, dict):
+                for k in rp:
+                    if k not in KNOWN_RULE_PARAM_KEYS:
+                        add("schema.rule_unknown_param_key", f"{f}: {n} rule parameter key '{k}'")
+                if "JSONSchema" in rp and rule_attributes(rp) is None:
+                    add("schema.json_schema_without_attribute", f"{f}: {n}")
+            if rt == "mustHaveAttribute" and not rule_attributes(rp):
+                add("schema.must_have_without_attribute", f"{f}: {n}")
+        # idempotency: a child must not overwrite a value defined by an ancestor
+        ch = chain(schemas, n)
+        for key in ("domain", "range", "domainGuard", "rangeGuard", "isTransitive", "isSymmetric",
+                    "isFunctional", "isInverseFunctional", "aggregationType", "kind"):
+            if key in s:
+                for anc in ch[1:]:
+                    if key in anc and anc[key] != s[key]:
+                        add("schema.overwrites_inherited_value",
+                            f"{f}: {n}.{key}={s[key]!r} overwrites {anc['name']}.{key}={anc[key]!r}")
+                        break
+
+
+# ---------- wiki loading --------------------------------------------------------------
+def load_wiki(wdir):
+    w = {"dir": wdir, "name": wdir.name, "entities": {}, "relations": [], "config": None}
+    cfg = wdir / "wiki_config.yaml"
+    if cfg.exists():
+        w["config"] = load(cfg)
+    else:
+        add("config.missing", rel(wdir))
+    ed = wdir / "entities"
+    if ed.is_dir():
+        for fp in sorted(ed.glob("*.yaml")):
+            d = load(fp)
+            if not isinstance(d, dict):
+                add("entity.not_mapping", rel(fp))
+                continue
+            d["__file"] = rel(fp)
+            d["__stem"] = fp.stem
+            nm = d.get("name", fp.stem)
+            if nm in w["entities"]:
+                add("entity.duplicate_name_in_wiki", f"{rel(fp)} vs {w['entities'][nm]['__file']}")
+            w["entities"][nm] = d
+    rd = wdir / "relations"
+    if rd.is_dir():
+        for sub in sorted(rd.iterdir()):
+            if sub.is_dir():
+                for fp in sorted(sub.glob("*.yaml")):
+                    d = load(fp)
+                    if not isinstance(d, dict):
+                        add("relation.not_mapping", rel(fp))
+                        continue
+                    d["__file"] = rel(fp)
+                    d["__stem"] = fp.stem
+                    d["__dir"] = sub.name
+                    w["relations"].append(d)
+            elif sub.suffix == ".yaml":
+                add("relation.file_outside_type_dir", rel(sub))
+    return w
+
+
+def as_list(v):
+    if v is None:
+        return []
+    return v if isinstance(v, list) else [v]
+
+
+def main():
+    wikis = {}
+    for wdir in sorted((ROOT / "wikis").iterdir()):
+        if wdir.is_dir():
+            wikis[wdir.name] = load_wiki(wdir)
+    tpl = ROOT / "etc" / "wiki-template"
+    if tpl.is_dir():
+        wikis["__template__"] = load_wiki(tpl)
+
+    base = wikis[BASE]
+    stats = {}
+
+    for wname, w in wikis.items():
+        cfg = w["config"] or {}
+        schema_paths = cfg.get("items_schema") or []
+        schemas = load_schemas(schema_paths)
+        w["schemas"] = schemas
+        lint_schemas(schemas, only_under=f"wikis/{wname}/")
+
+        poc = cfg.get("perspective_of_consideration")
+        if poc and not (w["dir"] / "entities" / poc).exists():
+            add("config.perspective_file_missing", f"{wname}: {poc}")
+
+        # visible entity universe: own + base (wikis are 'considered under the meta_ontology')
+        universe = dict(base["entities"])
+        universe.update(w["entities"])
+        w["universe"] = universe
+
+        rel_names = {n[:-7] if n.endswith("_schema") else n for n, s in schemas.items()
+                     if resolved(schemas, n, "kind") == "relation"}
+
+        # ---- entities
+        for nm, e in w["entities"].items():
+            f = e["__file"]
+            if e.get("name") is None:
+                if e.get("constructedNameTemplate") is None:
+                    add("entity.no_name", f)
+            elif e["name"] != e["__stem"]:
+                add("entity.name_ne_filename", f"{f}: name={e['name']!r}")
+            if e.get("kind") != "entity":
+                add("entity.kind_not_entity", f"{f}: kind={e.get('kind')!r}")
+            sch = e.get("schema")
+            requires_definition = bool(sch in schemas and schema_requires(schemas, sch, "definition"))
+            requires_description = bool(sch in schemas and schema_requires(schemas, sch, "description"))
+            if not e.get("definition") and (requires_definition or not sch):
+                add("entity.no_definition", f)
+            if not e.get("description") and (requires_description or not sch):
+                add("entity.no_description", f)
+            if not sch:
+                add("entity.no_schema", f)
+            elif sch not in schemas:
+                add("entity.schema_unresolved", f"{f}: {sch}")
+            else:
+                if resolved(schemas, sch, "kind") != "entity":
+                    add("entity.schema_is_not_entity_schema", f"{f}: {sch}")
+                names = [s["name"] for s in chain(schemas, sch)]
+                if "namespacedEntity_schema" in names:
+                    ns = (e.get("accidentalAttributes") or {}).get("entityNamespace")
+                    if not ns:
+                        add("entity.no_entityNamespace", f)
+                # required nested keys of an attribute: `hasAttribute` is permissive, so its
+                # `required` applies only when the attribute is actually carried, while
+                # `mustHaveAttribute` makes both the attribute and its `required` keys obligatory
+                for s in chain(schemas, sch):
+                    for r in s.get("extraItemSchemaRules") or []:
+                        rt = r.get("ruleType")
+                        rp = r.get("ruleParameters")
+                        if not isinstance(rp, dict):
+                            continue
+                        js = rp.get("JSONSchema")
+                        attr = rp.get("attribute")
+                        if not isinstance(js, dict) or not isinstance(attr, str):
+                            continue
+                        val = e.get(attr)
+                        if attr == "entityNamespace":
+                            continue
+                        if rt == "hasAttribute" and not present(val):
+                            continue
+                        for req in js.get("required") or []:
+                            if not isinstance(val, dict) or req not in val:
+                                add("entity.required_attr_missing",
+                                    f"{f}: {attr}.{req} required by {s['name']}")
+                        if isinstance(val, dict):
+                            for pk, pv in (js.get("properties") or {}).items():
+                                if pk in val and pv.get("type") == "boolean" and not isinstance(val[pk], bool):
+                                    add("entity.attr_type_mismatch", f"{f}: {attr}.{pk}={val[pk]!r} not boolean")
+                                if pk in val and pv.get("type") == "string" and not isinstance(val[pk], str):
+                                    add("entity.attr_type_mismatch", f"{f}: {attr}.{pk}={val[pk]!r} not string")
+                # top-level must-have attributes, beyond those checked with a dedicated code above
+                for owner, attrs, one_of in must_have_rules(schemas, sch):
+                    if set(attrs) <= ENTITY_SPECIFIC:
+                        continue
+                    if not satisfies(e, attrs, one_of):
+                        add("entity.must_have_attr_missing",
+                            f"{f}: {'/'.join(attrs)} required by {owner}")
+            if nm in rel_names:
+                add("entity.name_equals_relation_name", f"{f}: {nm}")
+            if wname != BASE and nm in base["entities"]:
+                b = base["entities"][nm]
+                same = all(e.get(k) == b.get(k) for k in ("definition", "description", "schema",
+                                                           "essentialAttributes", "accidentalAttributes"))
+                add("entity.shadows_base_same" if same else "entity.shadows_base_divergent", f)
+
+        # ---- relations
+        inst_of = defaultdict(set)      # instance -> classes
+        sub = defaultdict(set)          # child -> parents
+        part = defaultdict(set)
+        haspart = defaultdict(set)
+        disjoint = []
+        for r in w["relations"]:
+            f = r["__file"]
+            sch = r.get("schema")
+            d, g = as_list(r.get("domain")), as_list(r.get("range"))
+            if r.get("kind") != "relation":
+                add("relation.kind_not_relation", f"{f}: kind={r.get('kind')!r}")
+            if not sch:
+                add("relation.no_schema", f)
+                continue
+            if sch not in schemas:
+                add("relation.schema_unresolved", f"{f}: {sch}")
+            elif resolved(schemas, sch, "kind") != "relation":
+                add("relation.schema_is_not_relation_schema", f"{f}: {sch}")
+            if sch in schemas:
+                # top-level must-have attributes, beyond those checked with a dedicated code below
+                for owner, attrs, one_of in must_have_rules(schemas, sch):
+                    if set(attrs) <= RELATION_SPECIFIC:
+                        continue
+                    if not satisfies(r, attrs, one_of):
+                        add("relation.must_have_attr_missing",
+                            f"{f}: {'/'.join(attrs)} required by {owner}")
+            rtype = sch[:-7] if sch.endswith("_schema") else sch
+            if rtype != r["__dir"]:
+                add("relation.dir_ne_schema", f"{f}: schema={sch}")
+            if r.get("name") != r["__stem"]:
+                add("relation.name_ne_filename", f"{f}: name={r.get('name')!r}")
+            expect = f"{', '.join(map(str, d))} {rtype} {', '.join(map(str, g))}"
+            if r.get("name") and r["name"] != expect:
+                add("relation.name_ne_constructed", f"{f}: expected {expect!r}")
+            if not isinstance(r.get("domain"), list) or not isinstance(r.get("range"), list):
+                add("relation.domain_or_range_not_list", f)
+            for x in d + g:
+                if x not in universe:
+                    add("relation.endpoint_unknown_entity", f"{f}: {x!r}")
+            if "superclass" in r and sorted(map(str, as_list(r["superclass"]))) != sorted(map(str, g)) \
+                    and rtype == "subclassOf":
+                add("relation.superclass_ne_range", f)
+            forward_part = ("partOf", "compositionallyPartOf", "structuralPartOf",
+                            "conceptuallyContainedIn", "spatiallyLocatedIn")
+            inverse_part = ("hasPart", "hasCompositionalPart", "hasConceptualPart",
+                            "hasSpatialPart", "hasStructuralPart")
+            if "wholeClass" in r:
+                # wholeClass names the whole: the `range` on forward part relations,
+                # the `domain` on backward-directional has*Part relations
+                mirror = d if rtype in inverse_part else g
+                if sorted(map(str, as_list(r["wholeClass"]))) != sorted(map(str, mirror)):
+                    add("relation.wholeClass_ne_range", f)
+            if r.get("is_correct") is False:
+                add("relation.is_correct_false", f)
+            if rtype == "instanceOf":
+                for a in d:
+                    inst_of[a].update(g)
+            elif rtype == "subclassOf":
+                for a in d:
+                    sub[a].update(g)
+            elif rtype == "superclassOf":
+                for a in g:
+                    sub[a].update(d)
+            elif rtype in forward_part:
+                for a in d:
+                    part[a].update(g)
+            elif rtype in inverse_part:
+                for a in d:
+                    haspart[a].update(g)
+            if rtype in ("disjointWith",):
+                for a in d:
+                    for b in g:
+                        disjoint.append((a, b, f))
+            if rtype == "disjointUnionOf":
+                for i, a in enumerate(g):
+                    for b in g[i + 1:]:
+                        disjoint.append((a, b, f))
+                for a in g:  # disjointUnionOf member subsumption axiom
+                    for c in d:
+                        sub[a].add(c)
+        w.update(inst_of=inst_of, sub=sub, part=part, haspart=haspart, disjoint=disjoint)
+
+    # ---------- semantic checks: evaluate every wiki on top of the base graph ----------
+    for wname, w in wikis.items():
+        b = base
+        sub = defaultdict(set)
+        inst_of = defaultdict(set)
+        for src in ({BASE: b, wname: w}).values():
+            for k, v in src["sub"].items():
+                sub[k] |= v
+            for k, v in src["inst_of"].items():
+                inst_of[k] |= v
+        disjoint = list(b["disjoint"]) + (list(w["disjoint"]) if wname != BASE else [])
+
+        def ancestors(x, graph=sub):
+            out, stack = set(), list(graph.get(x, ()))
+            while stack:
+                n = stack.pop()
+                if n not in out:
+                    out.add(n)
+                    stack.extend(graph.get(n, ()))
+            return out
+
+        anc = {x: ancestors(x) for x in set(sub) | set(w["universe"])}
+
+        # Report only what this wiki itself asserts: every wiki is evaluated on top of the base
+        # graph, and the base findings must not be counted again for each importing wiki.
+        own_inst = set(w["inst_of"])
+        own_classes = set(anc) if wname == BASE else set(w["sub"])
+
+        # cycles
+        for x, a in anc.items():
+            if x in a and x in own_classes:
+                add("sem.subclassOf_cycle", f"{wname}: {x}")
+
+        instances = set(inst_of)
+        classes_with_instances = {c for cs in inst_of.values() for c in cs}
+        for x in sorted(own_inst & classes_with_instances):
+            add("sem.second_order_instantiation", f"{wname}: '{x}' is an instance and also has instances")
+        for x in sorted(own_inst):
+            if sub.get(x):
+                add("sem.instance_in_subclassOf_domain", f"{wname}: instance '{x}' subclassOf {sorted(sub[x])}")
+        for child, parents in sub.items():
+            for p in parents:
+                if p in instances and child in own_classes:
+                    add("sem.instance_in_subclassOf_range", f"{wname}: '{child}' subclassOf instance '{p}'")
+
+        # instanceOf range must be subclassOf* instantiable, and not under noninstantiable / meta entity
+        for inst, classes in w["inst_of"].items():
+            for c in classes:
+                up = anc.get(c, set()) | {c}
+                if "instantiable" not in up:
+                    add("sem.instanceOf_range_not_instantiable", f"{wname}: {inst} instanceOf {c}")
+                for bad in ("noninstantiable", "meta entity"):
+                    if bad in up and c != bad:
+                        add("sem.instanceOf_range_under_" + bad.replace(" ", "_"), f"{wname}: {inst} instanceOf {c}")
+
+        # disjointness: nothing may sit under both sides
+        seen_pairs = set()
+        for a, bb, f in disjoint:
+            key = frozenset((a, bb))
+            if key in seen_pairs:
+                continue
+            seen_pairs.add(key)
+            for x, up in anc.items():
+                full = up | {x}
+                if a in full and bb in full and x not in (a, bb) and x in own_classes:
+                    add("sem.disjointness_violated_by_class", f"{wname}: '{x}' is under both '{a}' and '{bb}' ({f})")
+            if (a in (anc.get(bb, set())) or bb in (anc.get(a, set()))) and f.startswith(f"wikis/{wname}/"):
+                add("sem.disjoint_classes_in_subclass_relation", f"{wname}: '{a}' / '{bb}' ({f})")
+            for inst, classes in w["inst_of"].items():
+                full = set()
+                for c in classes:
+                    full |= anc.get(c, set()) | {c}
+                if a in full and bb in full:
+                    add("sem.disjointness_violated_by_instance", f"{wname}: instance '{inst}' under '{a}' and '{bb}' ({f})")
+
+        # partOf / hasPart duality (dual relation consistency axiom)
+        if wname != "__template__":
+            p_pairs = {(a, x) for a, xs in w["part"].items() for x in xs}
+            h_pairs = {(x, a) for a, xs in w["haspart"].items() for x in xs}  # normalised to (part, whole)
+            stats.setdefault(wname, {})["partOf_pairs"] = len(p_pairs)
+            stats[wname]["hasPart_pairs"] = len(h_pairs)
+            stats[wname]["partOf_without_hasPart"] = len(p_pairs - h_pairs)
+            stats[wname]["hasPart_without_partOf"] = len(h_pairs - p_pairs)
+            for a, x in sorted(p_pairs & h_pairs):
+                pass
+            w["dual_only_part"] = sorted(p_pairs - h_pairs)
+            w["dual_only_has"] = sorted(h_pairs - p_pairs)
+
+        # schema-level domain / range conformance
+        schemas = w["schemas"]
+        for r in w["relations"]:
+            sch = r.get("schema")
+            if sch not in schemas:
+                continue
+            for side in ("domain", "range"):
+                allowed = as_list(resolved(schemas, sch, side))
+                if not allowed or "entity" in allowed:
+                    continue
+                for x in as_list(r.get(side)):
+                    full = anc.get(x, set()) | {x}
+                    for c in inst_of.get(x, ()):
+                        full |= anc.get(c, set()) | {c}
+                    if not (full & set(allowed)):
+                        add("sem.endpoint_outside_schema_" + side, f"{r['__file']}: '{x}' not under {allowed}")
+            for side, gk in (("domain", "domainGuard"), ("range", "rangeGuard")):
+                guard = resolved(schemas, sch, gk) or "both"
+                for x in as_list(r.get(side)):
+                    is_inst = x in instances
+                    if guard == "class" and is_inst:
+                        add("sem.guard_class_violated", f"{r['__file']}: {side} '{x}' is an instance")
+                    if guard == "instance" and not is_inst:
+                        add("sem.guard_instance_violated", f"{r['__file']}: {side} '{x}' is not an instance")
+
+        # orphans: entity with no relation at all
+        touched = set()
+        for r in w["relations"]:
+            touched.update(map(str, as_list(r.get("domain"))))
+            touched.update(map(str, as_list(r.get("range"))))
+        for nm in (w["entities"] if w["relations"] else ()):
+            if nm not in touched and nm != "entity":
+                add("sem.entity_without_any_relation", f"{wname}: {nm}")
+
+        # redundant explicit subclassOf (derivable by transitivity) — practice consistency
+        direct = {(c, p) for c, ps in w["sub"].items() for p in ps}
+        redundant = 0
+        for c, p in direct:
+            others = w["sub"][c] - {p}
+            if any(p in (anc.get(o, set()) | {o}) for o in others):
+                redundant += 1
+        stats.setdefault(wname, {}).update(
+            entities=len(w["entities"]), relations=len(w["relations"]),
+            subclass_edges=len(direct), subclass_edges_redundant=redundant,
+            relation_types=dict(Counter(r["__dir"] for r in w["relations"])),
+            is_correct_present=sum(1 for r in w["relations"] if "is_correct" in r),
+            instances=len(w["inst_of"]),
+        )
+
+    out = {
+        "stats": stats,
+        "counts": {k: len(v) for k, v in sorted(findings.items())},
+        # the stored report keeps the first 40 lines per code; run with --full for complete lists
+        "findings": {k: (v[:40] + [f"... and {len(v) - 40} more"] if len(v) > 40 and not FULL else v)
+                     for k, v in ((k, sorted(v)) for k, v in sorted(findings.items()))},  # sorted: stable diffs
+        "dual": {n: {"only_partOf": w.get("dual_only_part", []), "only_hasPart": w.get("dual_only_has", [])}
+                 for n, w in wikis.items()},
+    }
+    dest = Path(__file__).with_name("probe_corpus.report.json")
+    dest.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    print(json.dumps(out["stats"], ensure_ascii=False, indent=1))
+    print("---- finding counts")
+    for k, v in out["counts"].items():
+        print(f"{v:5d}  {k}")
+
+
+if __name__ == "__main__":
+    main()

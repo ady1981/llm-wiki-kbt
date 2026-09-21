@@ -9,7 +9,7 @@
     - A proposition accepted without proof; a design statement governing reasoning-engine behavior
     - Classified as an instance of axiom
   essentialAttributes:
-    - isPropositionalAtomic
+    isPropositionalAtomic: true
 
 - name: disjointUnionOf member subsumption axiom instanceOf axiom
   kind: relation
@@ -18,6 +18,33 @@
     - disjointUnionOf member subsumption axiom
   range:
     - axiom
+
+- name: parent
+  kind: entity
+  schema: entity_schema
+  definition: A concrete entity kind representing the general category of parent, the disjoint union of mother and father
+  description: |
+    - A concrete entity kind under the logical perspective of consideration
+    - The union class of the mother and father member classes
+    - Classified as a concrete entity
+
+- name: mother
+  kind: entity
+  schema: entity_schema
+  definition: A concrete entity kind representing a female parent
+  description: |
+    - A concrete entity kind under the logical perspective of consideration
+    - A member class of the parent disjoint union
+    - Classified as a concrete entity
+
+- name: father
+  kind: entity
+  schema: entity_schema
+  definition: A concrete entity kind representing a male parent
+  description: |
+    - A concrete entity kind under the logical perspective of consideration
+    - A member class of the parent disjoint union
+    - Classified as a concrete entity
 
 - name: parent disjointUnionOf mother, father
   kind: relation
