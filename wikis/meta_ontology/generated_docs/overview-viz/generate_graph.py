@@ -43,6 +43,17 @@ RELATION_STYLES = {
 
 REVERSED_EDGE_TYPES = ("subclassOf", "partOf")
 
+# Explicit short labels for long entity names (e.g. "perspective of consideration"
+# -> "perspective"). ABBREVIATIONS only suggests a preferred short name; the
+# rendered abbreviation is always passed through compute_abbreviations(), which
+# guarantees that entity abbreviations are unique (see its docstring).
+#
+# REQUIREMENT: abbreviation names for entities MUST be unique.
+# Two entities must never render with the same abbreviation, so nodes in the
+# graph can be told apart at a glance. Add an explicit entry here when a name
+# is long, but do not rely on it for uniqueness: compute_abbreviations() appends
+# a numeric suffix when two entities would otherwise collide after truncation
+# to fit the node label.
 ABBREVIATIONS = {
     "law": "law",
     "axiom": "axiom",
@@ -101,6 +112,8 @@ ABBREVIATIONS = {
     "observational research": "observ res",
     "decompositional method": "decomp meth",
     "methodological approach": "method appr",
+    "methodology of approximate generalization": "meth approx",
+    "methodology of reasoning by analogy": "meth analogy",
     "scope of consideration": "scope",
     "purpose of consideration": "purpose",
     "perspective of consideration": "perspective",
@@ -385,13 +398,54 @@ def compute_entity_relations(entities, relations):
     return rels
 
 
+def compute_abbreviations(entities, total_counts):
+    """Return a unique abbreviation for every entity.
+
+    REQUIREMENT: abbreviation names for entities MUST be unique. The base
+    abbreviation for a name comes from ABBREVIATIONS, or is the first 12
+    characters of the name. Each base is truncated to the room left in the
+    node label after the "(<count>)" suffix (15 chars total). Because different
+    names can truncate to the same prefix, collisions are resolved
+    deterministically by appending an increasing numeric suffix (2, 3, ...),
+    shortening the stem as needed to preserve the label width.
+
+    Two entities never receive the same abbreviation, so graph nodes remain
+    visually distinguishable.
+    """
+    max_name_len = {name: 15 - len(f"({total_counts.get(name, 0)})") for name in entities}
+    candidates = {}
+    for name in entities:
+        base = ABBREVIATIONS.get(name, name[:12])
+        candidates[name] = base[:max_name_len[name]]
+
+    used = {}
+    for name in sorted(candidates):
+        candidate = candidates[name]
+        if candidate in used:
+            suffix = 2
+            while True:
+                tail = str(suffix)
+                trimmed = candidate[: max(0, max_name_len[name] - len(tail))] + tail
+                if trimmed not in used:
+                    candidate = trimmed
+                    break
+                suffix += 1
+        used[candidate] = name
+    return {name: cand for cand, name in used.items()}
+
+
 def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations):
     entity_relations = compute_entity_relations(entities, relations)
+    total_counts = {
+        name: subclass_counts.get(name, 0) + part_counts.get(name, 0) + instance_counts.get(name, 0)
+        for name in entities
+    }
+    abbreviations = compute_abbreviations(entities, total_counts)
     nodes = []
     for name, ent in entities.items():
         schema = ent["schema"]
         color = NAMESPACE_COLORS.get(ent["namespace"], DEFAULT_NAMESPACE_COLOR)
-        abbrev = ABBREVIATIONS.get(name, name[:12])
+        abbrev = abbreviations[name]
 
         sc = subclass_counts.get(name, 0)
         pc = part_counts.get(name, 0)
@@ -399,9 +453,6 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
         total = sc + pc + ic
 
         count_str = f"({total})"
-        max_name_len = 15 - len(count_str)
-        if len(abbrev) > max_name_len:
-            abbrev = abbrev[:max_name_len]
         label = f"{abbrev}{count_str}"
 
         x, y = positions[name]
