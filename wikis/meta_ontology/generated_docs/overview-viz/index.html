@@ -105,7 +105,6 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="isSelfMappingUnder"> <span style="color:#AAAAAA">isSelfMappingUnder</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="notEscalates"> <span style="color:#AAAAAA">notEscalates</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="observes"> <span style="color:#AAAAAA">observes</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="proofDependsOnRuleOfInference"> <span style="color:#AAAAAA">proofDependsOnRuleOfInference</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="proves"> <span style="color:#AAAAAA">proves</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="transforms"> <span style="color:#AAAAAA">transforms</span></label>
 </div>
@@ -348,7 +347,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>argument</b> | argument_schema<br>---<br>An abstract reasoning structure composed of one or more premises and a conclusion, in which the premises are offered as support for the conclusion.<br>---<br>- Generic reasoning structure; its specific logical forms are `propositional argument` and `quantified argument`, and a `proof` is a deductive argument<br>- The structural roles within an argument are `premise` and `conclusion`<br>- The logical structure of a valid argument is provided by `rule of inference`s; an argument depends on the rule of inference licensing its inference<br>- An argument is a connected series of statements intended to establish a proposition, divided into premises and a conclusion ([Wikipedia: &quot;Argument&quot;](https://en.wikipedia.org/wiki/Argument))<br>---<br>Subclasses: 3, Parts: 0, Instances: 0",
+    "title": "<b>argument</b> | argument_schema<br>---<br>An abstract reasoning structure composed of one or more premises and a conclusion, in which the premises are offered as support for the conclusion.<br>---<br>- Generic reasoning structure; its specific logical forms are `propositional argument` and `quantified argument`, and a `proof` is a deductive argument<br>- The structural roles within an argument are `premise` and `conclusion`<br>- The logical structure of a valid argument is provided by `rule of inference`s; an argument depends on the rule of inference licensing its inference<br>- GUARD (instance dependency): an `argument` instance MUST assert its existential dependence on a `rule of inference` instance via an `{instance} instanceDependsOn {instance}` relation item<br>- An argument is a connected series of statements intended to establish a proposition, divided into premises and a conclusion ([Wikipedia: &quot;Argument&quot;](https://en.wikipedia.org/wiki/Argument))<br>---<br>Subclasses: 3, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -358,7 +357,7 @@
     "schema": "argument_schema",
     "namespace": "logic",
     "definition": "An abstract reasoning structure composed of one or more premises and a conclusion, in which the premises are offered as support for the conclusion.",
-    "description": "- Generic reasoning structure; its specific logical forms are `propositional argument` and `quantified argument`, and a `proof` is a deductive argument\n- The structural roles within an argument are `premise` and `conclusion`\n- The logical structure of a valid argument is provided by `rule of inference`s; an argument depends on the rule of inference licensing its inference\n- An argument is a connected series of statements intended to establish a proposition, divided into premises and a conclusion ([Wikipedia: \"Argument\"](https://en.wikipedia.org/wiki/Argument))",
+    "description": "- Generic reasoning structure; its specific logical forms are `propositional argument` and `quantified argument`, and a `proof` is a deductive argument\n- The structural roles within an argument are `premise` and `conclusion`\n- The logical structure of a valid argument is provided by `rule of inference`s; an argument depends on the rule of inference licensing its inference\n- GUARD (instance dependency): an `argument` instance MUST assert its existential dependence on a `rule of inference` instance via an `{instance} instanceDependsOn {instance}` relation item\n- An argument is a connected series of statements intended to establish a proposition, divided into premises and a conclusion ([Wikipedia: \"Argument\"](https://en.wikipedia.org/wiki/Argument))",
     "essentialAttributes": {
       "isPremiseConclusionStructure": true
     },
@@ -583,7 +582,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>axiom</b> | proposition_schema<br>---<br>A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning.<br>---<br>- Plays the structural role of `premise` in deductive reasoning<br>- An axiom, postulate, or assumption is a statement taken to be true to serve as a premise or starting point for further reasoning and arguments ([Wikipedia: &quot;Axiom&quot;](https://en.wikipedia.org/wiki/Axiom))<br>---<br>Subclasses: 0, Parts: 0, Instances: 7",
+    "title": "<b>axiom</b> | proposition_schema<br>---<br>A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning.<br>---<br>- Plays the structural role of `premise` in deductive reasoning<br>- GUARD (instance dependency): the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `axiom` instance<br>- An axiom, postulate, or assumption is a statement taken to be true to serve as a premise or starting point for further reasoning and arguments ([Wikipedia: &quot;Axiom&quot;](https://en.wikipedia.org/wiki/Axiom))<br>---<br>Subclasses: 0, Parts: 0, Instances: 7",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -593,7 +592,7 @@
     "schema": "proposition_schema",
     "namespace": "logic",
     "definition": "A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning.",
-    "description": "- Plays the structural role of `premise` in deductive reasoning\n- An axiom, postulate, or assumption is a statement taken to be true to serve as a premise or starting point for further reasoning and arguments ([Wikipedia: \"Axiom\"](https://en.wikipedia.org/wiki/Axiom))",
+    "description": "- Plays the structural role of `premise` in deductive reasoning\n- GUARD (instance dependency): the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `axiom` instance\n- An axiom, postulate, or assumption is a statement taken to be true to serve as a premise or starting point for further reasoning and arguments ([Wikipedia: \"Axiom\"](https://en.wikipedia.org/wiki/Axiom))",
     "essentialAttributes": {
       "isPropositionalAtomic": true,
       "wikidataItemID": "Q17736"
@@ -866,7 +865,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>concern</b> | concern_schema<br>---<br>A matter of interest or importance that demands attention within a perspective of consideration, carrying a hypothesis as its required content \u2014 one is concerned that the hypothesis may hold<br>---<br>- Requires at least one hypothesis as its content (concernHasHypothesis); hypothesis is the only possible content type for a concern<br>- May be expressed as an argument (concernIsExpressedAs)<br>- May escalate into a `problem` (escalates relation) when its hypothesis content holds<br>- A concern is directed at propositional content, modeled as a propositional attitude \u2014 a content-bearing mental state toward a proposition ([Wikipedia: &quot;Propositional attitude&quot;](https://en.wikipedia.org/wiki/Propositional_attitude))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>concern</b> | concern_schema<br>---<br>A matter of interest or importance that demands attention within a perspective of consideration, carrying a hypothesis as its required content \u2014 one is concerned that the hypothesis may hold<br>---<br>- Requires at least one hypothesis as its content (concernHasHypothesis); hypothesis is the only possible content type for a concern<br>- May be expressed as an argument (concernIsExpressedAs)<br>- May escalate into a `problem` (escalates relation) when its hypothesis content holds<br>- GUARD (instance dependency): a `concern` instance MUST assert its existential dependence on a `purpose of consideration` instance via an `{instance} instanceDependsOn {instance}` relation item<br>- A concern is directed at propositional content, modeled as a propositional attitude \u2014 a content-bearing mental state toward a proposition ([Wikipedia: &quot;Propositional attitude&quot;](https://en.wikipedia.org/wiki/Propositional_attitude))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -876,7 +875,7 @@
     "schema": "concern_schema",
     "namespace": "research",
     "definition": "A matter of interest or importance that demands attention within a perspective of consideration, carrying a hypothesis as its required content \u2014 one is concerned that the hypothesis may hold",
-    "description": "- Requires at least one hypothesis as its content (concernHasHypothesis); hypothesis is the only possible content type for a concern\n- May be expressed as an argument (concernIsExpressedAs)\n- May escalate into a `problem` (escalates relation) when its hypothesis content holds\n- A concern is directed at propositional content, modeled as a propositional attitude \u2014 a content-bearing mental state toward a proposition ([Wikipedia: \"Propositional attitude\"](https://en.wikipedia.org/wiki/Propositional_attitude))",
+    "description": "- Requires at least one hypothesis as its content (concernHasHypothesis); hypothesis is the only possible content type for a concern\n- May be expressed as an argument (concernIsExpressedAs)\n- May escalate into a `problem` (escalates relation) when its hypothesis content holds\n- GUARD (instance dependency): a `concern` instance MUST assert its existential dependence on a `purpose of consideration` instance via an `{instance} instanceDependsOn {instance}` relation item\n- A concern is directed at propositional content, modeled as a propositional attitude \u2014 a content-bearing mental state toward a proposition ([Wikipedia: \"Propositional attitude\"](https://en.wikipedia.org/wiki/Propositional_attitude))",
     "essentialAttributes": {
       "hasHypothesisContent": true
     },
@@ -1057,7 +1056,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>deduction principle</b> | namespacedEntity_schema<br>---<br>The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion.<br>---<br>- Truth-preserving and monotonic; validity depends only on logical form (e.g. modus ponens, modus tollens)<br>- Deduction is inference whose conclusions follow necessarily from premises known or assumed true; an argument is sound if it is valid and all its premises are true ([Wikipedia: &quot;Deductive reasoning&quot;](https://en.wikipedia.org/wiki/Deductive_reasoning))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>deduction principle</b> | namespacedEntity_schema<br>---<br>The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion.<br>---<br>- Truth-preserving and monotonic; validity depends only on logical form (e.g. modus ponens, modus tollens)<br>- GUARD (instance dependency): the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `deduction principle` instance<br>- Deduction is inference whose conclusions follow necessarily from premises known or assumed true; an argument is sound if it is valid and all its premises are true ([Wikipedia: &quot;Deductive reasoning&quot;](https://en.wikipedia.org/wiki/Deductive_reasoning))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1067,7 +1066,7 @@
     "schema": "namespacedEntity_schema",
     "namespace": "logic",
     "definition": "The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion.",
-    "description": "- Truth-preserving and monotonic; validity depends only on logical form (e.g. modus ponens, modus tollens)\n- Deduction is inference whose conclusions follow necessarily from premises known or assumed true; an argument is sound if it is valid and all its premises are true ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))",
+    "description": "- Truth-preserving and monotonic; validity depends only on logical form (e.g. modus ponens, modus tollens)\n- GUARD (instance dependency): the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `deduction principle` instance\n- Deduction is inference whose conclusions follow necessarily from premises known or assumed true; an argument is sound if it is valid and all its premises are true ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))",
     "essentialAttributes": {},
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -1525,7 +1524,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>experiment</b> | experiment_schema<br>---<br>A controlled event in which a researcher manipulates variables (causes) to observe effects, conducted to test a hypothesis or establish causal relationships.<br>---<br>- Implements `experimental research` (implements relation)<br>- An experiment is a procedure carried out to support or refute a hypothesis; it always relies on a repeatable procedure and logical analysis of results ([Wikipedia: &quot;Experiment&quot;](https://en.wikipedia.org/wiki/Experiment))<br>---<br>Subclasses: 0, Parts: 3, Instances: 0",
+    "title": "<b>experiment</b> | experiment_schema<br>---<br>A controlled event in which a researcher manipulates variables (causes) to observe effects, conducted to test a hypothesis or establish causal relationships.<br>---<br>- Implements `experimental research` (implements relation)<br>- Guard (instance dependency): `dependsOn` is class-level only, so an `experiment` instance MUST assert its existential dependence on an `experimental research` instance via an `{instance} instanceDependsOn {instance}` relation item<br>- An experiment is a procedure carried out to support or refute a hypothesis; it always relies on a repeatable procedure and logical analysis of results ([Wikipedia: &quot;Experiment&quot;](https://en.wikipedia.org/wiki/Experiment))<br>---<br>Subclasses: 0, Parts: 3, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1535,7 +1534,7 @@
     "schema": "experiment_schema",
     "namespace": "research",
     "definition": "A controlled event in which a researcher manipulates variables (causes) to observe effects, conducted to test a hypothesis or establish causal relationships.",
-    "description": "- Implements `experimental research` (implements relation)\n- An experiment is a procedure carried out to support or refute a hypothesis; it always relies on a repeatable procedure and logical analysis of results ([Wikipedia: \"Experiment\"](https://en.wikipedia.org/wiki/Experiment))",
+    "description": "- Implements `experimental research` (implements relation)\n- Guard (instance dependency): `dependsOn` is class-level only, so an `experiment` instance MUST assert its existential dependence on an `experimental research` instance via an `{instance} instanceDependsOn {instance}` relation item\n- An experiment is a procedure carried out to support or refute a hypothesis; it always relies on a repeatable procedure and logical analysis of results ([Wikipedia: \"Experiment\"](https://en.wikipedia.org/wiki/Experiment))",
     "essentialAttributes": {
       "isControlled": true,
       "manipulatesVariables": true,
@@ -1576,7 +1575,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>experimental research</b> | experimental_research_schema<br>---<br>A research methodological approach where the researcher manipulates variables to observe their effect on other variables.<br>---<br>- Establishes causal (cause-effect) relationships through controlled intervention<br>- Experimentation provides insight into cause-and-effect by demonstrating what outcome occurs when a particular factor is manipulated ([Wikipedia: &quot;Experiment&quot;](https://en.wikipedia.org/wiki/Experiment))<br>---<br>Subclasses: 0, Parts: 2, Instances: 0",
+    "title": "<b>experimental research</b> | experimental_research_schema<br>---<br>A research methodological approach where the researcher manipulates variables to observe their effect on other variables.<br>---<br>- Establishes causal (cause-effect) relationships through controlled intervention<br>- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `experiment` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `experimental research` instance<br>- Experimentation provides insight into cause-and-effect by demonstrating what outcome occurs when a particular factor is manipulated ([Wikipedia: &quot;Experiment&quot;](https://en.wikipedia.org/wiki/Experiment))<br>---<br>Subclasses: 0, Parts: 2, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1586,7 +1585,7 @@
     "schema": "experimental_research_schema",
     "namespace": "research",
     "definition": "A research methodological approach where the researcher manipulates variables to observe their effect on other variables.",
-    "description": "- Establishes causal (cause-effect) relationships through controlled intervention\n- Experimentation provides insight into cause-and-effect by demonstrating what outcome occurs when a particular factor is manipulated ([Wikipedia: \"Experiment\"](https://en.wikipedia.org/wiki/Experiment))",
+    "description": "- Establishes causal (cause-effect) relationships through controlled intervention\n- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `experiment` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `experimental research` instance\n- Experimentation provides insight into cause-and-effect by demonstrating what outcome occurs when a particular factor is manipulated ([Wikipedia: \"Experiment\"](https://en.wikipedia.org/wiki/Experiment))",
     "essentialAttributes": {
       "manipulatesCauses": true
     },
@@ -1945,7 +1944,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>induction law</b> | induction_law_schema<br>---<br>A general statement that has been established through inductive reasoning from observations.<br>---<br>- An induction law is a product of applying the induction principle (not the principle itself)<br>- It is justified by evidential support rather than logical entailment (hence fallible and revisable)<br>- It stands or falls with the body of observations behind it<br>- Classic example: Kepler&#x27;s laws as historically induced from observational data<br>- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning<br>- Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item<br>- Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item<br>- Guard 4 (exclusion): an induction law MUST NOT be an inference principle \u2014 the two classes are disjoint<br>- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations \u2014 generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step<br>- Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)<br>- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: &quot;Inductive reasoning&quot;](https://en.wikipedia.org/wiki/Inductive_reasoning))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>induction law</b> | induction_law_schema<br>---<br>A general statement that has been established through inductive reasoning from observations.<br>---<br>- An induction law is a product of applying the induction principle (not the principle itself)<br>- It is justified by evidential support rather than logical entailment (hence fallible and revisable)<br>- It stands or falls with the body of observations behind it<br>- Classic example: Kepler&#x27;s laws as historically induced from observational data<br>- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning<br>- Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item<br>- Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item<br>- Guard 4 (exclusion): an induction law MUST NOT be an inference principle \u2014 the two classes are disjoint<br>- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations \u2014 generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step<br>- Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)<br>- Guard (instance dependency): `dependsOn` is class-level only, so an `induction law` instance MUST assert its existential dependence on an `inference principle` instance via an `{instance} instanceDependsOn {instance}` relation item<br>- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: &quot;Inductive reasoning&quot;](https://en.wikipedia.org/wiki/Inductive_reasoning))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1955,7 +1954,7 @@
     "schema": "induction_law_schema",
     "namespace": "research",
     "definition": "A general statement that has been established through inductive reasoning from observations.",
-    "description": "- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- It stands or falls with the body of observations behind it\n- Classic example: Kepler's laws as historically induced from observational data\n- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning\n- Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item\n- Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 4 (exclusion): an induction law MUST NOT be an inference principle \u2014 the two classes are disjoint\n- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations \u2014 generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step\n- Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)\n- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
+    "description": "- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- It stands or falls with the body of observations behind it\n- Classic example: Kepler's laws as historically induced from observational data\n- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning\n- Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item\n- Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 4 (exclusion): an induction law MUST NOT be an inference principle \u2014 the two classes are disjoint\n- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations \u2014 generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step\n- Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)\n- Guard (instance dependency): `dependsOn` is class-level only, so an `induction law` instance MUST assert its existential dependence on an `inference principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
     "essentialAttributes": {
       "isEvidentiallySupported": true
     },
@@ -2001,7 +2000,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>induction principle</b> | namespacedEntity_schema<br>---<br>The inference principle by which a general statement (conclusion) is inferred from observations (premises).<br>---<br>- Ampliative/non-monotonic: the conclusion is not guaranteed<br>- The principle applied by `induction law` via appliesInferencePrinciple<br>- Induction is inference from particular cases to a universal conclusion, whose conclusion is at best probable given the premises ([Wikipedia: &quot;Inductive reasoning&quot;](https://en.wikipedia.org/wiki/Inductive_reasoning))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>induction principle</b> | namespacedEntity_schema<br>---<br>The inference principle by which a general statement (conclusion) is inferred from observations (premises).<br>---<br>- Ampliative/non-monotonic: the conclusion is not guaranteed<br>- The principle applied by `induction law` via appliesInferencePrinciple<br>- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `methodology of approximate generalization` or a `methodology of reasoning by analogy` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `induction principle` instance<br>- Induction is inference from particular cases to a universal conclusion, whose conclusion is at best probable given the premises ([Wikipedia: &quot;Inductive reasoning&quot;](https://en.wikipedia.org/wiki/Inductive_reasoning))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2011,7 +2010,7 @@
     "schema": "namespacedEntity_schema",
     "namespace": "logic",
     "definition": "The inference principle by which a general statement (conclusion) is inferred from observations (premises).",
-    "description": "- Ampliative/non-monotonic: the conclusion is not guaranteed\n- The principle applied by `induction law` via appliesInferencePrinciple\n- Induction is inference from particular cases to a universal conclusion, whose conclusion is at best probable given the premises ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
+    "description": "- Ampliative/non-monotonic: the conclusion is not guaranteed\n- The principle applied by `induction law` via appliesInferencePrinciple\n- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `methodology of approximate generalization` or a `methodology of reasoning by analogy` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `induction principle` instance\n- Induction is inference from particular cases to a universal conclusion, whose conclusion is at best probable given the premises ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
     "essentialAttributes": {},
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -2047,7 +2046,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>inference principle</b> | namespacedEntity_schema<br>---<br>An abstract principle that governs the justified passage from premises to a conclusion within a logical framework.<br>---<br>- Normative role: prescribes which passages from premises to conclusions are justified<br>- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: &quot;Inference&quot;](https://en.wikipedia.org/wiki/Inference))<br>---<br>Subclasses: 3, Parts: 0, Instances: 0",
+    "title": "<b>inference principle</b> | namespacedEntity_schema<br>---<br>An abstract principle that governs the justified passage from premises to a conclusion within a logical framework.<br>---<br>- Normative role: prescribes which passages from premises to conclusions are justified<br>- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `induction law` or a `law` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `inference principle` instance<br>- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: &quot;Inference&quot;](https://en.wikipedia.org/wiki/Inference))<br>---<br>Subclasses: 3, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2057,7 +2056,7 @@
     "schema": "namespacedEntity_schema",
     "namespace": "logic",
     "definition": "An abstract principle that governs the justified passage from premises to a conclusion within a logical framework.",
-    "description": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))",
+    "description": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `induction law` or a `law` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `inference principle` instance\n- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))",
     "essentialAttributes": {},
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -2232,7 +2231,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>law</b> | law_schema<br>---<br>A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain.<br>---<br>- Holds necessarily (lawlike) over all instances in its domain<br>- Requirement (universality): a law MUST hold for every case in its scope \u2014 a universal regularity, not a statement about particular or enumerated cases<br>- Requirement (unconditionality): a law MUST hold unconditionally within its scope \u2014 its validity cannot depend on contingent, contextual, or ad hoc conditions<br>- Scientific laws are statements, based on repeated experiments or observations, that describe or predict a range of natural phenomena and are developed from empirical evidence ([Wikipedia: &quot;Scientific law&quot;](https://en.wikipedia.org/wiki/Scientific_law))<br>---<br>Subclasses: 2, Parts: 0, Instances: 0",
+    "title": "<b>law</b> | law_schema<br>---<br>A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain.<br>---<br>- Holds necessarily (lawlike) over all instances in its domain<br>- Requirement (universality): a law MUST hold for every case in its scope \u2014 a universal regularity, not a statement about particular or enumerated cases<br>- Requirement (unconditionality): a law MUST hold unconditionally within its scope \u2014 its validity cannot depend on contingent, contextual, or ad hoc conditions<br>- Guard (instance dependency): `dependsOn` is class-level only, so a `law` instance MUST assert its existential dependence on an `inference principle` instance via an `{instance} instanceDependsOn {instance}` relation item<br>- Scientific laws are statements, based on repeated experiments or observations, that describe or predict a range of natural phenomena and are developed from empirical evidence ([Wikipedia: &quot;Scientific law&quot;](https://en.wikipedia.org/wiki/Scientific_law))<br>---<br>Subclasses: 2, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2242,7 +2241,7 @@
     "schema": "law_schema",
     "namespace": "logic",
     "definition": "A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain.",
-    "description": "- Holds necessarily (lawlike) over all instances in its domain\n- Requirement (universality): a law MUST hold for every case in its scope \u2014 a universal regularity, not a statement about particular or enumerated cases\n- Requirement (unconditionality): a law MUST hold unconditionally within its scope \u2014 its validity cannot depend on contingent, contextual, or ad hoc conditions\n- Scientific laws are statements, based on repeated experiments or observations, that describe or predict a range of natural phenomena and are developed from empirical evidence ([Wikipedia: \"Scientific law\"](https://en.wikipedia.org/wiki/Scientific_law))",
+    "description": "- Holds necessarily (lawlike) over all instances in its domain\n- Requirement (universality): a law MUST hold for every case in its scope \u2014 a universal regularity, not a statement about particular or enumerated cases\n- Requirement (unconditionality): a law MUST hold unconditionally within its scope \u2014 its validity cannot depend on contingent, contextual, or ad hoc conditions\n- Guard (instance dependency): `dependsOn` is class-level only, so a `law` instance MUST assert its existential dependence on an `inference principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- Scientific laws are statements, based on repeated experiments or observations, that describe or predict a range of natural phenomena and are developed from empirical evidence ([Wikipedia: \"Scientific law\"](https://en.wikipedia.org/wiki/Scientific_law))",
     "essentialAttributes": {
       "isUniversal": true,
       "isUnconditional": true
@@ -2335,7 +2334,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>methodology of approximate generalization</b> | approximateGeneralization_schema<br>---<br>A methodological approach that generalizes from observed instances to an exception-admitting statement that holds for the most part rather than universally, yielding a probable rather than certain conclusion.<br>---<br>- Resorted to where exact universal laws cannot (yet) be established; its product is not a lawlike universal `general statement`<br>- Inductive: it depends on the `induction principle` (the conclusion is at best probable given the observations)<br>- Mill: the inferences called probable rest on approximate generalizations; they are less useful in science than in life, and may be converted into accurate generalizations or connected deductively with the laws of nature from which they result ([Mill: &quot;A System of Logic&quot;, Book III, Chapter XXIII &quot;Of Approximate Generalizations, and Probable Evidence&quot;](https://www.gutenberg.org/ebooks/27942))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>methodology of approximate generalization</b> | approximateGeneralization_schema<br>---<br>A methodological approach that generalizes from observed instances to an exception-admitting statement that holds for the most part rather than universally, yielding a probable rather than certain conclusion.<br>---<br>- Resorted to where exact universal laws cannot (yet) be established; its product is not a lawlike universal `general statement`<br>- Inductive: it depends on the `induction principle` (the conclusion is at best probable given the observations)<br>- Guard (instance dependency): `dependsOn` is class-level only, so a `methodology of approximate generalization` instance MUST assert its existential dependence on an `induction principle` instance via an `{instance} instanceDependsOn {instance}` relation item<br>- Mill: the inferences called probable rest on approximate generalizations; they are less useful in science than in life, and may be converted into accurate generalizations or connected deductively with the laws of nature from which they result ([Mill: &quot;A System of Logic&quot;, Book III, Chapter XXIII &quot;Of Approximate Generalizations, and Probable Evidence&quot;](https://www.gutenberg.org/ebooks/27942))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2345,7 +2344,7 @@
     "schema": "approximateGeneralization_schema",
     "namespace": "logic",
     "definition": "A methodological approach that generalizes from observed instances to an exception-admitting statement that holds for the most part rather than universally, yielding a probable rather than certain conclusion.",
-    "description": "- Resorted to where exact universal laws cannot (yet) be established; its product is not a lawlike universal `general statement`\n- Inductive: it depends on the `induction principle` (the conclusion is at best probable given the observations)\n- Mill: the inferences called probable rest on approximate generalizations; they are less useful in science than in life, and may be converted into accurate generalizations or connected deductively with the laws of nature from which they result ([Mill: \"A System of Logic\", Book III, Chapter XXIII \"Of Approximate Generalizations, and Probable Evidence\"](https://www.gutenberg.org/ebooks/27942))",
+    "description": "- Resorted to where exact universal laws cannot (yet) be established; its product is not a lawlike universal `general statement`\n- Inductive: it depends on the `induction principle` (the conclusion is at best probable given the observations)\n- Guard (instance dependency): `dependsOn` is class-level only, so a `methodology of approximate generalization` instance MUST assert its existential dependence on an `induction principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- Mill: the inferences called probable rest on approximate generalizations; they are less useful in science than in life, and may be converted into accurate generalizations or connected deductively with the laws of nature from which they result ([Mill: \"A System of Logic\", Book III, Chapter XXIII \"Of Approximate Generalizations, and Probable Evidence\"](https://www.gutenberg.org/ebooks/27942))",
     "essentialAttributes": {
       "generalizesApproximately": true
     },
@@ -2380,7 +2379,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>methodology of reasoning by analogy</b> | reasoningByAnalogy_schema<br>---<br>A methodological approach that infers, from observed similarities between two entities in specified respects, a further unobserved similarity \u2014 concluding that what holds of one probably holds of the other.<br>---<br>- The argument from analogy: P and Q are similar in respects a, b and c; P has been observed to have further property x; therefore Q probably has property x also<br>- A special type of inductive argument; the strength of the analogy depends on the relevance and degree of the observed similarities<br>- Mill examined analogical reasoning in detail and noted that its value depends on the circumstances ([Mill: &quot;A System of Logic&quot;, Book III, Chapter XX &quot;Of Analogy&quot;](https://www.gutenberg.org/ebooks/27942))<br>- An argument from analogy is a special type of inductive argument in which perceived similarities are used as a basis to infer some further similarity that has not yet been observed ([Wikipedia: &quot;Argument from analogy&quot;](https://en.wikipedia.org/wiki/Argument_from_analogy))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>methodology of reasoning by analogy</b> | reasoningByAnalogy_schema<br>---<br>A methodological approach that infers, from observed similarities between two entities in specified respects, a further unobserved similarity \u2014 concluding that what holds of one probably holds of the other.<br>---<br>- The argument from analogy: P and Q are similar in respects a, b and c; P has been observed to have further property x; therefore Q probably has property x also<br>- A special type of inductive argument; the strength of the analogy depends on the relevance and degree of the observed similarities<br>- Mill examined analogical reasoning in detail and noted that its value depends on the circumstances ([Mill: &quot;A System of Logic&quot;, Book III, Chapter XX &quot;Of Analogy&quot;](https://www.gutenberg.org/ebooks/27942))<br>- Guard (instance dependency): `dependsOn` is class-level only, so a `methodology of reasoning by analogy` instance MUST assert its existential dependence on an `induction principle` instance via an `{instance} instanceDependsOn {instance}` relation item<br>- An argument from analogy is a special type of inductive argument in which perceived similarities are used as a basis to infer some further similarity that has not yet been observed ([Wikipedia: &quot;Argument from analogy&quot;](https://en.wikipedia.org/wiki/Argument_from_analogy))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2390,7 +2389,7 @@
     "schema": "reasoningByAnalogy_schema",
     "namespace": "logic",
     "definition": "A methodological approach that infers, from observed similarities between two entities in specified respects, a further unobserved similarity \u2014 concluding that what holds of one probably holds of the other.",
-    "description": "- The argument from analogy: P and Q are similar in respects a, b and c; P has been observed to have further property x; therefore Q probably has property x also\n- A special type of inductive argument; the strength of the analogy depends on the relevance and degree of the observed similarities\n- Mill examined analogical reasoning in detail and noted that its value depends on the circumstances ([Mill: \"A System of Logic\", Book III, Chapter XX \"Of Analogy\"](https://www.gutenberg.org/ebooks/27942))\n- An argument from analogy is a special type of inductive argument in which perceived similarities are used as a basis to infer some further similarity that has not yet been observed ([Wikipedia: \"Argument from analogy\"](https://en.wikipedia.org/wiki/Argument_from_analogy))",
+    "description": "- The argument from analogy: P and Q are similar in respects a, b and c; P has been observed to have further property x; therefore Q probably has property x also\n- A special type of inductive argument; the strength of the analogy depends on the relevance and degree of the observed similarities\n- Mill examined analogical reasoning in detail and noted that its value depends on the circumstances ([Mill: \"A System of Logic\", Book III, Chapter XX \"Of Analogy\"](https://www.gutenberg.org/ebooks/27942))\n- Guard (instance dependency): `dependsOn` is class-level only, so a `methodology of reasoning by analogy` instance MUST assert its existential dependence on an `induction principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- An argument from analogy is a special type of inductive argument in which perceived similarities are used as a basis to infer some further similarity that has not yet been observed ([Wikipedia: \"Argument from analogy\"](https://en.wikipedia.org/wiki/Argument_from_analogy))",
     "essentialAttributes": {
       "infersFromSimilarity": true
     },
@@ -2471,7 +2470,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>observational research</b> | observational_research_schema<br>---<br>A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.<br>---<br>- Produces observations as evidence<br>- Observation in the natural sciences is the active acquisition of information from a primary source, involving noticing or perceiving phenomena and gathering data ([Wikipedia: &quot;Observation&quot;](https://en.wikipedia.org/wiki/Observation))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>observational research</b> | observational_research_schema<br>---<br>A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.<br>---<br>- Produces observations as evidence<br>- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `observational study` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `observational research` instance<br>- Observation in the natural sciences is the active acquisition of information from a primary source, involving noticing or perceiving phenomena and gathering data ([Wikipedia: &quot;Observation&quot;](https://en.wikipedia.org/wiki/Observation))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2481,7 +2480,7 @@
     "schema": "observational_research_schema",
     "namespace": "research",
     "definition": "A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.",
-    "description": "- Produces observations as evidence\n- Observation in the natural sciences is the active acquisition of information from a primary source, involving noticing or perceiving phenomena and gathering data ([Wikipedia: \"Observation\"](https://en.wikipedia.org/wiki/Observation))",
+    "description": "- Produces observations as evidence\n- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `observational study` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `observational research` instance\n- Observation in the natural sciences is the active acquisition of information from a primary source, involving noticing or perceiving phenomena and gathering data ([Wikipedia: \"Observation\"](https://en.wikipedia.org/wiki/Observation))",
     "essentialAttributes": {
       "avoidsIntervention": true
     },
@@ -2518,7 +2517,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>observational study</b> | observational_study_schema<br>---<br>An event in which a researcher observes and records a phenomenon as it naturally occurs, without intervention.<br>---<br>- Implements `observational research`<br>- An observational study draws conclusions without controlling the independent variable, due to ethical or practical limitations ([Wikipedia: &quot;Observational study&quot;](https://en.wikipedia.org/wiki/Observational_study))<br>---<br>Subclasses: 0, Parts: 1, Instances: 0",
+    "title": "<b>observational study</b> | observational_study_schema<br>---<br>An event in which a researcher observes and records a phenomenon as it naturally occurs, without intervention.<br>---<br>- Implements `observational research`<br>- Guard (instance dependency): `dependsOn` is class-level only, so an `observational study` instance MUST assert its existential dependence on an `observational research` instance via an `{instance} instanceDependsOn {instance}` relation item<br>- An observational study draws conclusions without controlling the independent variable, due to ethical or practical limitations ([Wikipedia: &quot;Observational study&quot;](https://en.wikipedia.org/wiki/Observational_study))<br>---<br>Subclasses: 0, Parts: 1, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2528,7 +2527,7 @@
     "schema": "observational_study_schema",
     "namespace": "research",
     "definition": "An event in which a researcher observes and records a phenomenon as it naturally occurs, without intervention.",
-    "description": "- Implements `observational research`\n- An observational study draws conclusions without controlling the independent variable, due to ethical or practical limitations ([Wikipedia: \"Observational study\"](https://en.wikipedia.org/wiki/Observational_study))",
+    "description": "- Implements `observational research`\n- Guard (instance dependency): `dependsOn` is class-level only, so an `observational study` instance MUST assert its existential dependence on an `observational research` instance via an `{instance} instanceDependsOn {instance}` relation item\n- An observational study draws conclusions without controlling the independent variable, due to ethical or practical limitations ([Wikipedia: \"Observational study\"](https://en.wikipedia.org/wiki/Observational_study))",
     "essentialAttributes": {
       "avoidsIntervention": true,
       "wikidataItemID": "Q818574"
@@ -2813,7 +2812,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>proof</b> | proof_schema<br>---<br>A deductive demonstration that a proposition follows necessarily from axioms and previously established propositions by the inference rules of a deductive system.<br>---<br>- A proof is a deductive `argument`: its premises are `axiom`s and previously established propositions, and its conclusion is the proved proposition<br>- The inferential passage is governed by the `deduction principle`; each derivation step is licensed by a `rule of inference`<br>- A proof aims at a `thesis` (the proposition to be established) and, when successful, proves it<br>- Contrasted with an `axiom`: an axiom is taken to be true without proof, whereas a proposition becomes a `theorem` through a proof<br>- A mathematical proof is an inferential argument for a mathematical statement that shows the statement follows from previously established statements such as theorems and axioms ([Wikipedia: &quot;Mathematical proof&quot;](https://en.wikipedia.org/wiki/Mathematical_proof))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>proof</b> | proof_schema<br>---<br>A deductive demonstration that a proposition follows necessarily from axioms and previously established propositions by the inference rules of a deductive system.<br>---<br>- A proof is a deductive `argument`: its premises are `axiom`s and previously established propositions, and its conclusion is the proved proposition<br>- The inferential passage is governed by the `deduction principle`; each derivation step is licensed by a `rule of inference`<br>- A proof aims at a `thesis` (the proposition to be established) and, when successful, proves it<br>- Contrasted with an `axiom`: an axiom is taken to be true without proof, whereas a proposition becomes a `theorem` through a proof<br>- Guard (instance dependency): `dependsOn` is class-level only, so a `proof` instance MUST assert its existential dependence via `{instance} instanceDependsOn {instance}` relation items on a `thesis` instance, a `deduction principle` instance, each `rule of inference` instance licensing a derivation step, and the `axiom` instances it uses<br>- Guard (instance dependency, inbound): `dependsOn` is class-level only, so the instance-level dependency of a `theorem` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is the `proof` instance that establishes it<br>- A mathematical proof is an inferential argument for a mathematical statement that shows the statement follows from previously established statements such as theorems and axioms ([Wikipedia: &quot;Mathematical proof&quot;](https://en.wikipedia.org/wiki/Mathematical_proof))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2823,7 +2822,7 @@
     "schema": "proof_schema",
     "namespace": "logic",
     "definition": "A deductive demonstration that a proposition follows necessarily from axioms and previously established propositions by the inference rules of a deductive system.",
-    "description": "- A proof is a deductive `argument`: its premises are `axiom`s and previously established propositions, and its conclusion is the proved proposition\n- The inferential passage is governed by the `deduction principle`; each derivation step is licensed by a `rule of inference`\n- A proof aims at a `thesis` (the proposition to be established) and, when successful, proves it\n- Contrasted with an `axiom`: an axiom is taken to be true without proof, whereas a proposition becomes a `theorem` through a proof\n- A mathematical proof is an inferential argument for a mathematical statement that shows the statement follows from previously established statements such as theorems and axioms ([Wikipedia: \"Mathematical proof\"](https://en.wikipedia.org/wiki/Mathematical_proof))",
+    "description": "- A proof is a deductive `argument`: its premises are `axiom`s and previously established propositions, and its conclusion is the proved proposition\n- The inferential passage is governed by the `deduction principle`; each derivation step is licensed by a `rule of inference`\n- A proof aims at a `thesis` (the proposition to be established) and, when successful, proves it\n- Contrasted with an `axiom`: an axiom is taken to be true without proof, whereas a proposition becomes a `theorem` through a proof\n- Guard (instance dependency): `dependsOn` is class-level only, so a `proof` instance MUST assert its existential dependence via `{instance} instanceDependsOn {instance}` relation items on a `thesis` instance, a `deduction principle` instance, each `rule of inference` instance licensing a derivation step, and the `axiom` instances it uses\n- Guard (instance dependency, inbound): `dependsOn` is class-level only, so the instance-level dependency of a `theorem` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is the `proof` instance that establishes it\n- A mathematical proof is an inferential argument for a mathematical statement that shows the statement follows from previously established statements such as theorems and axioms ([Wikipedia: \"Mathematical proof\"](https://en.wikipedia.org/wiki/Mathematical_proof))",
     "essentialAttributes": {
       "isDeductivelyValid": true
     },
@@ -2834,6 +2833,7 @@
     "relationsOut": [
       "dependsOn -> axiom",
       "dependsOn -> deduction principle",
+      "dependsOn -> rule of inference",
       "dependsOn -> thesis",
       "subclassOf -> abstract",
       "subclassOf -> argument"
@@ -2958,7 +2958,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>purpose of consideration</b> | namespacedEntity_schema<br>---<br>The goal or motivation that determines the direction and focus of reasoning within a perspective of consideration<br>---<br>- A goal or objective is an idea of a future or desired result that a person or group envisions, plans, and commits to achieve ([Wikipedia: &quot;Goal&quot;](https://en.wikipedia.org/wiki/Goal))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>purpose of consideration</b> | namespacedEntity_schema<br>---<br>The goal or motivation that determines the direction and focus of reasoning within a perspective of consideration<br>---<br>- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `concern` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `purpose of consideration` instance<br>- A goal or objective is an idea of a future or desired result that a person or group envisions, plans, and commits to achieve ([Wikipedia: &quot;Goal&quot;](https://en.wikipedia.org/wiki/Goal))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -2968,7 +2968,7 @@
     "schema": "namespacedEntity_schema",
     "namespace": "logic",
     "definition": "The goal or motivation that determines the direction and focus of reasoning within a perspective of consideration",
-    "description": "- A goal or objective is an idea of a future or desired result that a person or group envisions, plans, and commits to achieve ([Wikipedia: \"Goal\"](https://en.wikipedia.org/wiki/Goal))",
+    "description": "- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `concern` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `purpose of consideration` instance\n- A goal or objective is an idea of a future or desired result that a person or group envisions, plans, and commits to achieve ([Wikipedia: \"Goal\"](https://en.wikipedia.org/wiki/Goal))",
     "essentialAttributes": {},
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -3229,7 +3229,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>rule of inference</b> | rule_of_inference_schema<br>---<br>A sound logical pattern that licenses the passage from one or more premises to a conclusion solely in virtue of logical form.<br>---<br>- An `inference principle`; examples are modus ponens, modus tollens, hypothetical syllogism and universal instantiation<br>- Soundness: any assignment of truth values that makes all the rule&#x27;s premises true also makes its conclusion true<br>- Rules of inference are the essential building blocks of valid arguments \u2014 an `argument` depends on the rule of inference licensing its inference<br>- A rule of inference is a logical form consisting of premises and a conclusion that can be inferred from them ([Wikipedia: &quot;Rule of inference&quot;](https://en.wikipedia.org/wiki/Rule_of_inference))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>rule of inference</b> | rule_of_inference_schema<br>---<br>A sound logical pattern that licenses the passage from one or more premises to a conclusion solely in virtue of logical form.<br>---<br>- An `inference principle`; examples are modus ponens, modus tollens, hypothetical syllogism and universal instantiation<br>- Soundness: any assignment of truth values that makes all the rule&#x27;s premises true also makes its conclusion true<br>- Rules of inference are the essential building blocks of valid arguments \u2014 an `argument` depends on the rule of inference licensing its inference<br>- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `argument` or a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `rule of inference` instance<br>- A rule of inference is a logical form consisting of premises and a conclusion that can be inferred from them ([Wikipedia: &quot;Rule of inference&quot;](https://en.wikipedia.org/wiki/Rule_of_inference))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -3239,7 +3239,7 @@
     "schema": "rule_of_inference_schema",
     "namespace": "logic",
     "definition": "A sound logical pattern that licenses the passage from one or more premises to a conclusion solely in virtue of logical form.",
-    "description": "- An `inference principle`; examples are modus ponens, modus tollens, hypothetical syllogism and universal instantiation\n- Soundness: any assignment of truth values that makes all the rule's premises true also makes its conclusion true\n- Rules of inference are the essential building blocks of valid arguments \u2014 an `argument` depends on the rule of inference licensing its inference\n- A rule of inference is a logical form consisting of premises and a conclusion that can be inferred from them ([Wikipedia: \"Rule of inference\"](https://en.wikipedia.org/wiki/Rule_of_inference))",
+    "description": "- An `inference principle`; examples are modus ponens, modus tollens, hypothetical syllogism and universal instantiation\n- Soundness: any assignment of truth values that makes all the rule's premises true also makes its conclusion true\n- Rules of inference are the essential building blocks of valid arguments \u2014 an `argument` depends on the rule of inference licensing its inference\n- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `argument` or a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `rule of inference` instance\n- A rule of inference is a logical form consisting of premises and a conclusion that can be inferred from them ([Wikipedia: \"Rule of inference\"](https://en.wikipedia.org/wiki/Rule_of_inference))",
     "essentialAttributes": {
       "isSound": true
     },
@@ -3252,7 +3252,8 @@
       "subclassOf -> inference principle"
     ],
     "relationsIn": [
-      "argument -> dependsOn"
+      "argument -> dependsOn",
+      "proof -> dependsOn"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -3594,7 +3595,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>theorem</b> | proposition_schema<br>---<br>A proposition proved from axioms through deductive reasoning.<br>---<br>- Product of deduction (unlike `axiom`, not postulated)<br>- In mathematics and formal logic, a theorem is a statement that has been proven; its proof uses the inference rules of a deductive system to show it is a logical consequence of the axioms ([Wikipedia: &quot;Theorem&quot;](https://en.wikipedia.org/wiki/Theorem))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>theorem</b> | proposition_schema<br>---<br>A proposition proved from axioms through deductive reasoning.<br>---<br>- Product of deduction (unlike `axiom`, not postulated)<br>- GUARD (instance dependency): `dependsOn` is class-level only, so a `theorem` instance MUST assert its existential dependence on a `proof` instance via an `{instance} instanceDependsOn {instance}` relation item<br>- In mathematics and formal logic, a theorem is a statement that has been proven; its proof uses the inference rules of a deductive system to show it is a logical consequence of the axioms ([Wikipedia: &quot;Theorem&quot;](https://en.wikipedia.org/wiki/Theorem))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -3604,7 +3605,7 @@
     "schema": "proposition_schema",
     "namespace": "logic",
     "definition": "A proposition proved from axioms through deductive reasoning.",
-    "description": "- Product of deduction (unlike `axiom`, not postulated)\n- In mathematics and formal logic, a theorem is a statement that has been proven; its proof uses the inference rules of a deductive system to show it is a logical consequence of the axioms ([Wikipedia: \"Theorem\"](https://en.wikipedia.org/wiki/Theorem))",
+    "description": "- Product of deduction (unlike `axiom`, not postulated)\n- GUARD (instance dependency): `dependsOn` is class-level only, so a `theorem` instance MUST assert its existential dependence on a `proof` instance via an `{instance} instanceDependsOn {instance}` relation item\n- In mathematics and formal logic, a theorem is a statement that has been proven; its proof uses the inference rules of a deductive system to show it is a logical consequence of the axioms ([Wikipedia: \"Theorem\"](https://en.wikipedia.org/wiki/Theorem))",
     "essentialAttributes": {},
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -3692,7 +3693,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>thesis</b> | thesis_schema<br>---<br>A proposition that a proof sets out to establish \u2014 the target claim the reasoning aims to prove.<br>---<br>- The object of a proof: a proof depends on its thesis and, when successful, proves it<br>- Once established by a proof the thesis is a `theorem`<br>- Distinct from `axiom` (taken to be true without proof) and `hypothesis` (a testable premise awaiting evidential support)<br>- A thesis is a statement put forward to be maintained or proved by argument ([Wikipedia: &quot;Thesis statement&quot;](https://en.wikipedia.org/wiki/Thesis_statement))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
+    "title": "<b>thesis</b> | thesis_schema<br>---<br>A proposition that a proof sets out to establish \u2014 the target claim the reasoning aims to prove.<br>---<br>- The object of a proof: a proof depends on its thesis and, when successful, proves it<br>- Once established by a proof the thesis is a `theorem`<br>- Distinct from `axiom` (taken to be true without proof) and `hypothesis` (a testable premise awaiting evidential support)<br>- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `thesis` instance<br>- A thesis is a statement put forward to be maintained or proved by argument ([Wikipedia: &quot;Thesis statement&quot;](https://en.wikipedia.org/wiki/Thesis_statement))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -3702,7 +3703,7 @@
     "schema": "thesis_schema",
     "namespace": "logic",
     "definition": "A proposition that a proof sets out to establish \u2014 the target claim the reasoning aims to prove.",
-    "description": "- The object of a proof: a proof depends on its thesis and, when successful, proves it\n- Once established by a proof the thesis is a `theorem`\n- Distinct from `axiom` (taken to be true without proof) and `hypothesis` (a testable premise awaiting evidential support)\n- A thesis is a statement put forward to be maintained or proved by argument ([Wikipedia: \"Thesis statement\"](https://en.wikipedia.org/wiki/Thesis_statement))",
+    "description": "- The object of a proof: a proof depends on its thesis and, when successful, proves it\n- Once established by a proof the thesis is a `theorem`\n- Distinct from `axiom` (taken to be true without proof) and `hypothesis` (a testable premise awaiting evidential support)\n- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `thesis` instance\n- A thesis is a statement put forward to be maintained or proved by argument ([Wikipedia: \"Thesis statement\"](https://en.wikipedia.org/wiki/Thesis_statement))",
     "essentialAttributes": {
       "isTargetOfProof": true
     },
@@ -4075,6 +4076,24 @@
   {
     "id": 12,
     "from": "proof",
+    "to": "rule of inference",
+    "label": "dependsOn",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "dependsOn: proof \u2192 rule of inference",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false
+  },
+  {
+    "id": 13,
+    "from": "proof",
     "to": "thesis",
     "label": "dependsOn",
     "color": {
@@ -4091,7 +4110,7 @@
     "possible": false
   },
   {
-    "id": 13,
+    "id": 14,
     "from": "theorem",
     "to": "proof",
     "label": "dependsOn",
@@ -4109,7 +4128,7 @@
     "possible": false
   },
   {
-    "id": 14,
+    "id": 15,
     "from": "attribute",
     "to": "essential attribute",
     "label": "disjointUnionOf",
@@ -4127,7 +4146,7 @@
     "possible": false
   },
   {
-    "id": 15,
+    "id": 16,
     "from": "attribute",
     "to": "accidental attribute",
     "label": "disjointUnionOf",
@@ -4145,7 +4164,7 @@
     "possible": false
   },
   {
-    "id": 16,
+    "id": 17,
     "from": "entity",
     "to": "concrete",
     "label": "disjointUnionOf",
@@ -4163,7 +4182,7 @@
     "possible": false
   },
   {
-    "id": 17,
+    "id": 18,
     "from": "entity",
     "to": "abstract",
     "label": "disjointUnionOf",
@@ -4181,7 +4200,7 @@
     "possible": false
   },
   {
-    "id": 18,
+    "id": 19,
     "from": "axiom",
     "to": "conclusion",
     "label": "disjointWith",
@@ -4199,7 +4218,7 @@
     "possible": false
   },
   {
-    "id": 19,
+    "id": 20,
     "from": "axiom",
     "to": "general statement",
     "label": "disjointWith",
@@ -4217,7 +4236,7 @@
     "possible": false
   },
   {
-    "id": 20,
+    "id": 21,
     "from": "axiom",
     "to": "hypothesis",
     "label": "disjointWith",
@@ -4235,7 +4254,7 @@
     "possible": false
   },
   {
-    "id": 21,
+    "id": 22,
     "from": "axiom",
     "to": "law",
     "label": "disjointWith",
@@ -4253,7 +4272,7 @@
     "possible": false
   },
   {
-    "id": 22,
+    "id": 23,
     "from": "concrete",
     "to": "abstract",
     "label": "disjointWith",
@@ -4271,7 +4290,7 @@
     "possible": false
   },
   {
-    "id": 23,
+    "id": 24,
     "from": "deduction principle",
     "to": "induction principle",
     "label": "disjointWith",
@@ -4289,7 +4308,7 @@
     "possible": false
   },
   {
-    "id": 24,
+    "id": 25,
     "from": "deductive law",
     "to": "induction law",
     "label": "disjointWith",
@@ -4307,7 +4326,7 @@
     "possible": false
   },
   {
-    "id": 25,
+    "id": 26,
     "from": "deductive law",
     "to": "inference principle",
     "label": "disjointWith",
@@ -4325,7 +4344,7 @@
     "possible": false
   },
   {
-    "id": 26,
+    "id": 27,
     "from": "essential attribute",
     "to": "accidental attribute",
     "label": "disjointWith",
@@ -4343,7 +4362,7 @@
     "possible": false
   },
   {
-    "id": 27,
+    "id": 28,
     "from": "event",
     "to": "abstract",
     "label": "disjointWith",
@@ -4361,7 +4380,7 @@
     "possible": false
   },
   {
-    "id": 28,
+    "id": 29,
     "from": "experiment",
     "to": "observational study",
     "label": "disjointWith",
@@ -4379,7 +4398,7 @@
     "possible": false
   },
   {
-    "id": 29,
+    "id": 30,
     "from": "induction law",
     "to": "inference principle",
     "label": "disjointWith",
@@ -4397,7 +4416,7 @@
     "possible": false
   },
   {
-    "id": 30,
+    "id": 31,
     "from": "intrinsic value",
     "to": "extrinsic value",
     "label": "disjointWith",
@@ -4415,7 +4434,7 @@
     "possible": false
   },
   {
-    "id": 31,
+    "id": 32,
     "from": "observational research",
     "to": "experimental research",
     "label": "disjointWith",
@@ -4433,7 +4452,7 @@
     "possible": false
   },
   {
-    "id": 32,
+    "id": 33,
     "from": "phenomenon",
     "to": "abstract",
     "label": "disjointWith",
@@ -4451,7 +4470,7 @@
     "possible": false
   },
   {
-    "id": 33,
+    "id": 34,
     "from": "theory",
     "to": "hypothesis",
     "label": "disjointWith",
@@ -4469,7 +4488,7 @@
     "possible": false
   },
   {
-    "id": 34,
+    "id": 35,
     "from": "theory",
     "to": "law",
     "label": "disjointWith",
@@ -4487,7 +4506,7 @@
     "possible": false
   },
   {
-    "id": 35,
+    "id": 36,
     "from": "induction law",
     "to": "phenomenon",
     "label": "generalizes",
@@ -4505,7 +4524,7 @@
     "possible": false
   },
   {
-    "id": 36,
+    "id": 37,
     "from": "theory",
     "to": "hypothesis",
     "label": "hasConceptualPart",
@@ -4523,7 +4542,7 @@
     "possible": false
   },
   {
-    "id": 37,
+    "id": 38,
     "from": "theory",
     "to": "law",
     "label": "hasConceptualPart",
@@ -4541,7 +4560,7 @@
     "possible": false
   },
   {
-    "id": 38,
+    "id": 39,
     "from": "aspect",
     "to": "facet",
     "label": "hasPart",
@@ -4559,7 +4578,7 @@
     "possible": false
   },
   {
-    "id": 39,
+    "id": 40,
     "from": "experiment",
     "to": "cause",
     "label": "hasPart",
@@ -4577,7 +4596,7 @@
     "possible": false
   },
   {
-    "id": 40,
+    "id": 41,
     "from": "experiment",
     "to": "effect",
     "label": "hasPart",
@@ -4595,7 +4614,7 @@
     "possible": false
   },
   {
-    "id": 41,
+    "id": 42,
     "from": "experiment",
     "to": "observation",
     "label": "hasPart",
@@ -4613,7 +4632,7 @@
     "possible": false
   },
   {
-    "id": 42,
+    "id": 43,
     "from": "experimental research",
     "to": "cause",
     "label": "hasPart",
@@ -4631,7 +4650,7 @@
     "possible": false
   },
   {
-    "id": 43,
+    "id": 44,
     "from": "experimental research",
     "to": "effect",
     "label": "hasPart",
@@ -4649,7 +4668,7 @@
     "possible": false
   },
   {
-    "id": 44,
+    "id": 45,
     "from": "observational study",
     "to": "observation",
     "label": "hasPart",
@@ -4667,7 +4686,7 @@
     "possible": false
   },
   {
-    "id": 45,
+    "id": 46,
     "from": "perspective of consideration",
     "to": "aspect",
     "label": "hasPart",
@@ -4685,7 +4704,7 @@
     "possible": false
   },
   {
-    "id": 46,
+    "id": 47,
     "from": "perspective of consideration",
     "to": "evaluation criteria",
     "label": "hasPart",
@@ -4703,7 +4722,7 @@
     "possible": false
   },
   {
-    "id": 47,
+    "id": 48,
     "from": "perspective of consideration",
     "to": "frame of reference",
     "label": "hasPart",
@@ -4721,7 +4740,7 @@
     "possible": false
   },
   {
-    "id": 48,
+    "id": 49,
     "from": "perspective of consideration",
     "to": "methodological approach",
     "label": "hasPart",
@@ -4739,7 +4758,7 @@
     "possible": false
   },
   {
-    "id": 49,
+    "id": 50,
     "from": "perspective of consideration",
     "to": "purpose of consideration",
     "label": "hasPart",
@@ -4757,7 +4776,7 @@
     "possible": false
   },
   {
-    "id": 50,
+    "id": 51,
     "from": "perspective of consideration",
     "to": "relational context",
     "label": "hasPart",
@@ -4775,7 +4794,7 @@
     "possible": false
   },
   {
-    "id": 51,
+    "id": 52,
     "from": "perspective of consideration",
     "to": "scope of consideration",
     "label": "hasPart",
@@ -4793,7 +4812,7 @@
     "possible": false
   },
   {
-    "id": 52,
+    "id": 53,
     "from": "perspective of consideration",
     "to": "temporal dimension of consideration",
     "label": "hasPart",
@@ -4811,7 +4830,7 @@
     "possible": false
   },
   {
-    "id": 53,
+    "id": 54,
     "from": "perspective of consideration",
     "to": "viewpoint",
     "label": "hasPart",
@@ -4829,7 +4848,7 @@
     "possible": false
   },
   {
-    "id": 54,
+    "id": 55,
     "from": "research",
     "to": "conceptual framework",
     "label": "hasPart",
@@ -4847,7 +4866,7 @@
     "possible": false
   },
   {
-    "id": 55,
+    "id": 56,
     "from": "research",
     "to": "methodological approach",
     "label": "hasPart",
@@ -4865,7 +4884,7 @@
     "possible": false
   },
   {
-    "id": 56,
+    "id": 57,
     "from": "research",
     "to": "perspective of consideration",
     "label": "hasPart",
@@ -4883,7 +4902,7 @@
     "possible": false
   },
   {
-    "id": 57,
+    "id": 58,
     "from": "perspective of consideration",
     "to": "aspect",
     "label": "partOf",
@@ -4901,7 +4920,7 @@
     "possible": false
   },
   {
-    "id": 58,
+    "id": 59,
     "from": "perspective of consideration",
     "to": "evaluation criteria",
     "label": "partOf",
@@ -4919,7 +4938,7 @@
     "possible": false
   },
   {
-    "id": 59,
+    "id": 60,
     "from": "aspect",
     "to": "facet",
     "label": "partOf",
@@ -4937,7 +4956,7 @@
     "possible": false
   },
   {
-    "id": 60,
+    "id": 61,
     "from": "perspective of consideration",
     "to": "frame of reference",
     "label": "partOf",
@@ -4955,7 +4974,7 @@
     "possible": false
   },
   {
-    "id": 61,
+    "id": 62,
     "from": "perspective of consideration",
     "to": "methodological approach",
     "label": "partOf",
@@ -4973,7 +4992,7 @@
     "possible": false
   },
   {
-    "id": 62,
+    "id": 63,
     "from": "conceptual framework",
     "to": "phenomenon",
     "label": "partOf",
@@ -4991,7 +5010,7 @@
     "possible": false
   },
   {
-    "id": 63,
+    "id": 64,
     "from": "conceptual system",
     "to": "phenomenon",
     "label": "partOf",
@@ -5009,7 +5028,7 @@
     "possible": false
   },
   {
-    "id": 64,
+    "id": 65,
     "from": "perspective of consideration",
     "to": "purpose of consideration",
     "label": "partOf",
@@ -5027,7 +5046,7 @@
     "possible": false
   },
   {
-    "id": 65,
+    "id": 66,
     "from": "perspective of consideration",
     "to": "relational context",
     "label": "partOf",
@@ -5045,7 +5064,7 @@
     "possible": false
   },
   {
-    "id": 66,
+    "id": 67,
     "from": "perspective of consideration",
     "to": "scope of consideration",
     "label": "partOf",
@@ -5063,7 +5082,7 @@
     "possible": false
   },
   {
-    "id": 67,
+    "id": 68,
     "from": "perspective of consideration",
     "to": "temporal dimension of consideration",
     "label": "partOf",
@@ -5081,7 +5100,7 @@
     "possible": false
   },
   {
-    "id": 68,
+    "id": 69,
     "from": "perspective of consideration",
     "to": "viewpoint",
     "label": "partOf",
@@ -5099,7 +5118,7 @@
     "possible": false
   },
   {
-    "id": 69,
+    "id": 70,
     "from": "derived law",
     "to": "deductive law",
     "label": "sameIdentityAs",
@@ -5120,7 +5139,7 @@
     "possible": false
   },
   {
-    "id": 70,
+    "id": 71,
     "from": "empirical law",
     "to": "induction law",
     "label": "sameIdentityAs",
@@ -5141,7 +5160,7 @@
     "possible": false
   },
   {
-    "id": 71,
+    "id": 72,
     "from": "theorem",
     "to": "deductive law",
     "label": "sameIdentityAs",
@@ -5162,7 +5181,7 @@
     "possible": false
   },
   {
-    "id": 72,
+    "id": 73,
     "from": "abstract",
     "to": "ID attribute",
     "label": "subclassOf",
@@ -5180,7 +5199,7 @@
     "possible": false
   },
   {
-    "id": 73,
+    "id": 74,
     "from": "essential attribute",
     "to": "ID attribute",
     "label": "subclassOf",
@@ -5198,7 +5217,7 @@
     "possible": false
   },
   {
-    "id": 74,
+    "id": 75,
     "from": "abstract",
     "to": "accidental attribute",
     "label": "subclassOf",
@@ -5216,7 +5235,7 @@
     "possible": false
   },
   {
-    "id": 75,
+    "id": 76,
     "from": "attribute",
     "to": "accidental attribute",
     "label": "subclassOf",
@@ -5234,7 +5253,7 @@
     "possible": false
   },
   {
-    "id": 76,
+    "id": 77,
     "from": "abstract",
     "to": "argument",
     "label": "subclassOf",
@@ -5252,7 +5271,7 @@
     "possible": false
   },
   {
-    "id": 77,
+    "id": 78,
     "from": "system",
     "to": "argument",
     "label": "subclassOf",
@@ -5270,7 +5289,7 @@
     "possible": false
   },
   {
-    "id": 78,
+    "id": 79,
     "from": "abstract",
     "to": "aspect",
     "label": "subclassOf",
@@ -5288,7 +5307,7 @@
     "possible": false
   },
   {
-    "id": 79,
+    "id": 80,
     "from": "abstract",
     "to": "aspectual attribute",
     "label": "subclassOf",
@@ -5306,7 +5325,7 @@
     "possible": false
   },
   {
-    "id": 80,
+    "id": 81,
     "from": "attribute",
     "to": "aspectual attribute",
     "label": "subclassOf",
@@ -5324,7 +5343,7 @@
     "possible": false
   },
   {
-    "id": 81,
+    "id": 82,
     "from": "abstract",
     "to": "atomic",
     "label": "subclassOf",
@@ -5342,7 +5361,7 @@
     "possible": false
   },
   {
-    "id": 82,
+    "id": 83,
     "from": "abstract",
     "to": "attribute",
     "label": "subclassOf",
@@ -5360,7 +5379,7 @@
     "possible": false
   },
   {
-    "id": 83,
+    "id": 84,
     "from": "abstract",
     "to": "axiom",
     "label": "subclassOf",
@@ -5378,7 +5397,7 @@
     "possible": false
   },
   {
-    "id": 84,
+    "id": 85,
     "from": "proposition",
     "to": "axiom",
     "label": "subclassOf",
@@ -5396,7 +5415,7 @@
     "possible": false
   },
   {
-    "id": 85,
+    "id": 86,
     "from": "concrete",
     "to": "cause",
     "label": "subclassOf",
@@ -5414,7 +5433,7 @@
     "possible": false
   },
   {
-    "id": 86,
+    "id": 87,
     "from": "phenomenon",
     "to": "cause",
     "label": "subclassOf",
@@ -5432,7 +5451,7 @@
     "possible": false
   },
   {
-    "id": 87,
+    "id": 88,
     "from": "abstract",
     "to": "concept extension",
     "label": "subclassOf",
@@ -5450,7 +5469,7 @@
     "possible": false
   },
   {
-    "id": 88,
+    "id": 89,
     "from": "abstract",
     "to": "concept intension",
     "label": "subclassOf",
@@ -5468,7 +5487,7 @@
     "possible": false
   },
   {
-    "id": 89,
+    "id": 90,
     "from": "abstract",
     "to": "conceptual framework",
     "label": "subclassOf",
@@ -5486,7 +5505,7 @@
     "possible": false
   },
   {
-    "id": 90,
+    "id": 91,
     "from": "abstract",
     "to": "conceptual system",
     "label": "subclassOf",
@@ -5504,7 +5523,7 @@
     "possible": false
   },
   {
-    "id": 91,
+    "id": 92,
     "from": "system",
     "to": "conceptual system",
     "label": "subclassOf",
@@ -5522,7 +5541,7 @@
     "possible": false
   },
   {
-    "id": 92,
+    "id": 93,
     "from": "abstract",
     "to": "concern",
     "label": "subclassOf",
@@ -5540,7 +5559,7 @@
     "possible": false
   },
   {
-    "id": 93,
+    "id": 94,
     "from": "abstract",
     "to": "conclusion",
     "label": "subclassOf",
@@ -5558,7 +5577,7 @@
     "possible": false
   },
   {
-    "id": 94,
+    "id": 95,
     "from": "proposition",
     "to": "conclusion",
     "label": "subclassOf",
@@ -5576,7 +5595,7 @@
     "possible": false
   },
   {
-    "id": 95,
+    "id": 96,
     "from": "abstract",
     "to": "decompositional method",
     "label": "subclassOf",
@@ -5594,7 +5613,7 @@
     "possible": false
   },
   {
-    "id": 96,
+    "id": 97,
     "from": "methodological approach",
     "to": "decompositional method",
     "label": "subclassOf",
@@ -5612,7 +5631,7 @@
     "possible": false
   },
   {
-    "id": 97,
+    "id": 98,
     "from": "abstract",
     "to": "deduction principle",
     "label": "subclassOf",
@@ -5630,7 +5649,7 @@
     "possible": false
   },
   {
-    "id": 98,
+    "id": 99,
     "from": "inference principle",
     "to": "deduction principle",
     "label": "subclassOf",
@@ -5648,7 +5667,7 @@
     "possible": false
   },
   {
-    "id": 99,
+    "id": 100,
     "from": "abstract",
     "to": "deductive explanation of law",
     "label": "subclassOf",
@@ -5666,7 +5685,7 @@
     "possible": false
   },
   {
-    "id": 100,
+    "id": 101,
     "from": "methodological approach",
     "to": "deductive explanation of law",
     "label": "subclassOf",
@@ -5684,7 +5703,7 @@
     "possible": false
   },
   {
-    "id": 101,
+    "id": 102,
     "from": "abstract",
     "to": "deductive law",
     "label": "subclassOf",
@@ -5702,7 +5721,7 @@
     "possible": false
   },
   {
-    "id": 102,
+    "id": 103,
     "from": "conclusion",
     "to": "deductive law",
     "label": "subclassOf",
@@ -5720,7 +5739,7 @@
     "possible": false
   },
   {
-    "id": 103,
+    "id": 104,
     "from": "general statement",
     "to": "deductive law",
     "label": "subclassOf",
@@ -5738,7 +5757,7 @@
     "possible": false
   },
   {
-    "id": 104,
+    "id": 105,
     "from": "law",
     "to": "deductive law",
     "label": "subclassOf",
@@ -5756,7 +5775,7 @@
     "possible": false
   },
   {
-    "id": 105,
+    "id": 106,
     "from": "abstract",
     "to": "derived law",
     "label": "subclassOf",
@@ -5774,7 +5793,7 @@
     "possible": false
   },
   {
-    "id": 106,
+    "id": 107,
     "from": "concrete",
     "to": "effect",
     "label": "subclassOf",
@@ -5792,7 +5811,7 @@
     "possible": false
   },
   {
-    "id": 107,
+    "id": 108,
     "from": "phenomenon",
     "to": "effect",
     "label": "subclassOf",
@@ -5810,7 +5829,7 @@
     "possible": false
   },
   {
-    "id": 108,
+    "id": 109,
     "from": "abstract",
     "to": "empirical law",
     "label": "subclassOf",
@@ -5828,7 +5847,7 @@
     "possible": false
   },
   {
-    "id": 109,
+    "id": 110,
     "from": "abstract",
     "to": "essential attribute",
     "label": "subclassOf",
@@ -5846,7 +5865,7 @@
     "possible": false
   },
   {
-    "id": 110,
+    "id": 111,
     "from": "attribute",
     "to": "essential attribute",
     "label": "subclassOf",
@@ -5864,7 +5883,7 @@
     "possible": false
   },
   {
-    "id": 111,
+    "id": 112,
     "from": "abstract",
     "to": "evaluation criteria",
     "label": "subclassOf",
@@ -5882,7 +5901,7 @@
     "possible": false
   },
   {
-    "id": 112,
+    "id": 113,
     "from": "concrete",
     "to": "event",
     "label": "subclassOf",
@@ -5900,7 +5919,7 @@
     "possible": false
   },
   {
-    "id": 113,
+    "id": 114,
     "from": "phenomenon",
     "to": "event",
     "label": "subclassOf",
@@ -5918,7 +5937,7 @@
     "possible": false
   },
   {
-    "id": 114,
+    "id": 115,
     "from": "concrete",
     "to": "experiment",
     "label": "subclassOf",
@@ -5936,7 +5955,7 @@
     "possible": false
   },
   {
-    "id": 115,
+    "id": 116,
     "from": "event",
     "to": "experiment",
     "label": "subclassOf",
@@ -5954,7 +5973,7 @@
     "possible": false
   },
   {
-    "id": 116,
+    "id": 117,
     "from": "abstract",
     "to": "experimental research",
     "label": "subclassOf",
@@ -5972,7 +5991,7 @@
     "possible": false
   },
   {
-    "id": 117,
+    "id": 118,
     "from": "research",
     "to": "experimental research",
     "label": "subclassOf",
@@ -5990,7 +6009,7 @@
     "possible": false
   },
   {
-    "id": 118,
+    "id": 119,
     "from": "abstract",
     "to": "extrinsic value",
     "label": "subclassOf",
@@ -6008,7 +6027,7 @@
     "possible": false
   },
   {
-    "id": 119,
+    "id": 120,
     "from": "abstract",
     "to": "facet",
     "label": "subclassOf",
@@ -6026,7 +6045,7 @@
     "possible": false
   },
   {
-    "id": 120,
+    "id": 121,
     "from": "abstract",
     "to": "formula",
     "label": "subclassOf",
@@ -6044,7 +6063,7 @@
     "possible": false
   },
   {
-    "id": 121,
+    "id": 122,
     "from": "abstract",
     "to": "frame of reference",
     "label": "subclassOf",
@@ -6062,7 +6081,7 @@
     "possible": false
   },
   {
-    "id": 122,
+    "id": 123,
     "from": "conceptual framework",
     "to": "frame of reference",
     "label": "subclassOf",
@@ -6080,7 +6099,7 @@
     "possible": false
   },
   {
-    "id": 123,
+    "id": 124,
     "from": "abstract",
     "to": "frame",
     "label": "subclassOf",
@@ -6098,7 +6117,7 @@
     "possible": false
   },
   {
-    "id": 124,
+    "id": 125,
     "from": "conceptual framework",
     "to": "frame",
     "label": "subclassOf",
@@ -6116,7 +6135,7 @@
     "possible": false
   },
   {
-    "id": 125,
+    "id": 126,
     "from": "abstract",
     "to": "general statement",
     "label": "subclassOf",
@@ -6134,7 +6153,7 @@
     "possible": false
   },
   {
-    "id": 126,
+    "id": 127,
     "from": "conclusion",
     "to": "general statement",
     "label": "subclassOf",
@@ -6152,7 +6171,7 @@
     "possible": false
   },
   {
-    "id": 127,
+    "id": 128,
     "from": "proposition",
     "to": "general statement",
     "label": "subclassOf",
@@ -6170,7 +6189,7 @@
     "possible": false
   },
   {
-    "id": 128,
+    "id": 129,
     "from": "abstract",
     "to": "hypothesis",
     "label": "subclassOf",
@@ -6188,7 +6207,7 @@
     "possible": false
   },
   {
-    "id": 129,
+    "id": 130,
     "from": "premise",
     "to": "hypothesis",
     "label": "subclassOf",
@@ -6206,7 +6225,7 @@
     "possible": false
   },
   {
-    "id": 130,
+    "id": 131,
     "from": "abstract",
     "to": "induction law",
     "label": "subclassOf",
@@ -6224,7 +6243,7 @@
     "possible": false
   },
   {
-    "id": 131,
+    "id": 132,
     "from": "conclusion",
     "to": "induction law",
     "label": "subclassOf",
@@ -6242,7 +6261,7 @@
     "possible": false
   },
   {
-    "id": 132,
+    "id": 133,
     "from": "general statement",
     "to": "induction law",
     "label": "subclassOf",
@@ -6260,7 +6279,7 @@
     "possible": false
   },
   {
-    "id": 133,
+    "id": 134,
     "from": "law",
     "to": "induction law",
     "label": "subclassOf",
@@ -6278,7 +6297,7 @@
     "possible": false
   },
   {
-    "id": 134,
+    "id": 135,
     "from": "abstract",
     "to": "induction principle",
     "label": "subclassOf",
@@ -6296,7 +6315,7 @@
     "possible": false
   },
   {
-    "id": 135,
+    "id": 136,
     "from": "inference principle",
     "to": "induction principle",
     "label": "subclassOf",
@@ -6314,7 +6333,7 @@
     "possible": false
   },
   {
-    "id": 136,
+    "id": 137,
     "from": "abstract",
     "to": "inference principle",
     "label": "subclassOf",
@@ -6332,7 +6351,7 @@
     "possible": false
   },
   {
-    "id": 137,
+    "id": 138,
     "from": "principle",
     "to": "inference principle",
     "label": "subclassOf",
@@ -6350,7 +6369,7 @@
     "possible": false
   },
   {
-    "id": 138,
+    "id": 139,
     "from": "abstract",
     "to": "interpolation of intermediate causal links",
     "label": "subclassOf",
@@ -6368,7 +6387,7 @@
     "possible": false
   },
   {
-    "id": 139,
+    "id": 140,
     "from": "deductive explanation of law",
     "to": "interpolation of intermediate causal links",
     "label": "subclassOf",
@@ -6386,7 +6405,7 @@
     "possible": false
   },
   {
-    "id": 140,
+    "id": 141,
     "from": "abstract",
     "to": "intrinsic value",
     "label": "subclassOf",
@@ -6404,7 +6423,7 @@
     "possible": false
   },
   {
-    "id": 141,
+    "id": 142,
     "from": "abstract",
     "to": "invariant attribute",
     "label": "subclassOf",
@@ -6422,7 +6441,7 @@
     "possible": false
   },
   {
-    "id": 142,
+    "id": 143,
     "from": "attribute",
     "to": "invariant attribute",
     "label": "subclassOf",
@@ -6440,7 +6459,7 @@
     "possible": false
   },
   {
-    "id": 143,
+    "id": 144,
     "from": "abstract",
     "to": "law",
     "label": "subclassOf",
@@ -6458,7 +6477,7 @@
     "possible": false
   },
   {
-    "id": 144,
+    "id": 145,
     "from": "conclusion",
     "to": "law",
     "label": "subclassOf",
@@ -6476,7 +6495,7 @@
     "possible": false
   },
   {
-    "id": 145,
+    "id": 146,
     "from": "general statement",
     "to": "law",
     "label": "subclassOf",
@@ -6494,7 +6513,7 @@
     "possible": false
   },
   {
-    "id": 146,
+    "id": 147,
     "from": "abstract",
     "to": "methodological approach",
     "label": "subclassOf",
@@ -6512,7 +6531,7 @@
     "possible": false
   },
   {
-    "id": 147,
+    "id": 148,
     "from": "abstract",
     "to": "methodology of approximate generalization",
     "label": "subclassOf",
@@ -6530,7 +6549,7 @@
     "possible": false
   },
   {
-    "id": 148,
+    "id": 149,
     "from": "methodological approach",
     "to": "methodology of approximate generalization",
     "label": "subclassOf",
@@ -6548,7 +6567,7 @@
     "possible": false
   },
   {
-    "id": 149,
+    "id": 150,
     "from": "abstract",
     "to": "methodology of reasoning by analogy",
     "label": "subclassOf",
@@ -6566,7 +6585,7 @@
     "possible": false
   },
   {
-    "id": 150,
+    "id": 151,
     "from": "methodological approach",
     "to": "methodology of reasoning by analogy",
     "label": "subclassOf",
@@ -6584,7 +6603,7 @@
     "possible": false
   },
   {
-    "id": 151,
+    "id": 152,
     "from": "abstract",
     "to": "observation",
     "label": "subclassOf",
@@ -6602,7 +6621,7 @@
     "possible": false
   },
   {
-    "id": 152,
+    "id": 153,
     "from": "abstract",
     "to": "observational research",
     "label": "subclassOf",
@@ -6620,7 +6639,7 @@
     "possible": false
   },
   {
-    "id": 153,
+    "id": 154,
     "from": "research",
     "to": "observational research",
     "label": "subclassOf",
@@ -6638,7 +6657,7 @@
     "possible": false
   },
   {
-    "id": 154,
+    "id": 155,
     "from": "concrete",
     "to": "observational study",
     "label": "subclassOf",
@@ -6656,7 +6675,7 @@
     "possible": false
   },
   {
-    "id": 155,
+    "id": 156,
     "from": "event",
     "to": "observational study",
     "label": "subclassOf",
@@ -6674,7 +6693,7 @@
     "possible": false
   },
   {
-    "id": 156,
+    "id": 157,
     "from": "abstract",
     "to": "perspective of consideration",
     "label": "subclassOf",
@@ -6692,7 +6711,7 @@
     "possible": false
   },
   {
-    "id": 157,
+    "id": 158,
     "from": "conceptual framework",
     "to": "perspective of consideration",
     "label": "subclassOf",
@@ -6710,7 +6729,7 @@
     "possible": false
   },
   {
-    "id": 158,
+    "id": 159,
     "from": "concrete",
     "to": "phenomenon",
     "label": "subclassOf",
@@ -6728,7 +6747,7 @@
     "possible": false
   },
   {
-    "id": 159,
+    "id": 160,
     "from": "abstract",
     "to": "premise",
     "label": "subclassOf",
@@ -6746,7 +6765,7 @@
     "possible": false
   },
   {
-    "id": 160,
+    "id": 161,
     "from": "proposition",
     "to": "premise",
     "label": "subclassOf",
@@ -6764,7 +6783,7 @@
     "possible": false
   },
   {
-    "id": 161,
+    "id": 162,
     "from": "abstract",
     "to": "principle",
     "label": "subclassOf",
@@ -6782,7 +6801,7 @@
     "possible": false
   },
   {
-    "id": 162,
+    "id": 163,
     "from": "abstract",
     "to": "problem",
     "label": "subclassOf",
@@ -6800,7 +6819,7 @@
     "possible": false
   },
   {
-    "id": 163,
+    "id": 164,
     "from": "abstract",
     "to": "proof",
     "label": "subclassOf",
@@ -6818,7 +6837,7 @@
     "possible": false
   },
   {
-    "id": 164,
+    "id": 165,
     "from": "argument",
     "to": "proof",
     "label": "subclassOf",
@@ -6836,7 +6855,7 @@
     "possible": false
   },
   {
-    "id": 165,
+    "id": 166,
     "from": "abstract",
     "to": "proposition",
     "label": "subclassOf",
@@ -6854,7 +6873,7 @@
     "possible": false
   },
   {
-    "id": 166,
+    "id": 167,
     "from": "abstract",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -6872,7 +6891,7 @@
     "possible": false
   },
   {
-    "id": 167,
+    "id": 168,
     "from": "argument",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -6890,7 +6909,7 @@
     "possible": false
   },
   {
-    "id": 168,
+    "id": 169,
     "from": "system",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -6908,7 +6927,7 @@
     "possible": false
   },
   {
-    "id": 169,
+    "id": 170,
     "from": "abstract",
     "to": "purpose of consideration",
     "label": "subclassOf",
@@ -6926,7 +6945,7 @@
     "possible": false
   },
   {
-    "id": 170,
+    "id": 171,
     "from": "abstract",
     "to": "quantified argument",
     "label": "subclassOf",
@@ -6944,7 +6963,7 @@
     "possible": false
   },
   {
-    "id": 171,
+    "id": 172,
     "from": "argument",
     "to": "quantified argument",
     "label": "subclassOf",
@@ -6962,7 +6981,7 @@
     "possible": false
   },
   {
-    "id": 172,
+    "id": 173,
     "from": "system",
     "to": "quantified argument",
     "label": "subclassOf",
@@ -6980,7 +6999,7 @@
     "possible": false
   },
   {
-    "id": 173,
+    "id": 174,
     "from": "abstract",
     "to": "quantified statement",
     "label": "subclassOf",
@@ -6998,7 +7017,7 @@
     "possible": false
   },
   {
-    "id": 174,
+    "id": 175,
     "from": "proposition",
     "to": "quantified statement",
     "label": "subclassOf",
@@ -7016,7 +7035,7 @@
     "possible": false
   },
   {
-    "id": 175,
+    "id": 176,
     "from": "abstract",
     "to": "reduction to a more general law",
     "label": "subclassOf",
@@ -7034,7 +7053,7 @@
     "possible": false
   },
   {
-    "id": 176,
+    "id": 177,
     "from": "deductive explanation of law",
     "to": "reduction to a more general law",
     "label": "subclassOf",
@@ -7052,7 +7071,7 @@
     "possible": false
   },
   {
-    "id": 177,
+    "id": 178,
     "from": "abstract",
     "to": "relational context",
     "label": "subclassOf",
@@ -7070,7 +7089,7 @@
     "possible": false
   },
   {
-    "id": 178,
+    "id": 179,
     "from": "abstract",
     "to": "research",
     "label": "subclassOf",
@@ -7088,7 +7107,7 @@
     "possible": false
   },
   {
-    "id": 179,
+    "id": 180,
     "from": "system",
     "to": "research",
     "label": "subclassOf",
@@ -7106,7 +7125,7 @@
     "possible": false
   },
   {
-    "id": 180,
+    "id": 181,
     "from": "abstract",
     "to": "rule of inference",
     "label": "subclassOf",
@@ -7124,7 +7143,7 @@
     "possible": false
   },
   {
-    "id": 181,
+    "id": 182,
     "from": "inference principle",
     "to": "rule of inference",
     "label": "subclassOf",
@@ -7142,7 +7161,7 @@
     "possible": false
   },
   {
-    "id": 182,
+    "id": 183,
     "from": "abstract",
     "to": "scope of consideration",
     "label": "subclassOf",
@@ -7160,7 +7179,7 @@
     "possible": false
   },
   {
-    "id": 183,
+    "id": 184,
     "from": "abstract",
     "to": "solution",
     "label": "subclassOf",
@@ -7178,7 +7197,7 @@
     "possible": false
   },
   {
-    "id": 184,
+    "id": 185,
     "from": "abstract",
     "to": "soundness",
     "label": "subclassOf",
@@ -7196,7 +7215,7 @@
     "possible": false
   },
   {
-    "id": 185,
+    "id": 186,
     "from": "attribute",
     "to": "soundness",
     "label": "subclassOf",
@@ -7214,7 +7233,7 @@
     "possible": false
   },
   {
-    "id": 186,
+    "id": 187,
     "from": "abstract",
     "to": "state",
     "label": "subclassOf",
@@ -7232,7 +7251,7 @@
     "possible": false
   },
   {
-    "id": 187,
+    "id": 188,
     "from": "abstract",
     "to": "symmetry attribute",
     "label": "subclassOf",
@@ -7250,7 +7269,7 @@
     "possible": false
   },
   {
-    "id": 188,
+    "id": 189,
     "from": "attribute",
     "to": "symmetry attribute",
     "label": "subclassOf",
@@ -7268,7 +7287,7 @@
     "possible": false
   },
   {
-    "id": 189,
+    "id": 190,
     "from": "abstract",
     "to": "system",
     "label": "subclassOf",
@@ -7286,7 +7305,7 @@
     "possible": false
   },
   {
-    "id": 190,
+    "id": 191,
     "from": "abstract",
     "to": "temporal dimension of consideration",
     "label": "subclassOf",
@@ -7304,7 +7323,7 @@
     "possible": false
   },
   {
-    "id": 191,
+    "id": 192,
     "from": "abstract",
     "to": "theorem",
     "label": "subclassOf",
@@ -7322,7 +7341,7 @@
     "possible": false
   },
   {
-    "id": 192,
+    "id": 193,
     "from": "proposition",
     "to": "theorem",
     "label": "subclassOf",
@@ -7340,7 +7359,7 @@
     "possible": false
   },
   {
-    "id": 193,
+    "id": 194,
     "from": "abstract",
     "to": "theory",
     "label": "subclassOf",
@@ -7358,7 +7377,7 @@
     "possible": false
   },
   {
-    "id": 194,
+    "id": 195,
     "from": "conceptual system",
     "to": "theory",
     "label": "subclassOf",
@@ -7376,7 +7395,7 @@
     "possible": false
   },
   {
-    "id": 195,
+    "id": 196,
     "from": "abstract",
     "to": "thesis",
     "label": "subclassOf",
@@ -7394,7 +7413,7 @@
     "possible": false
   },
   {
-    "id": 196,
+    "id": 197,
     "from": "proposition",
     "to": "thesis",
     "label": "subclassOf",
@@ -7412,7 +7431,7 @@
     "possible": false
   },
   {
-    "id": 197,
+    "id": 198,
     "from": "abstract",
     "to": "transformation",
     "label": "subclassOf",
@@ -7430,7 +7449,7 @@
     "possible": false
   },
   {
-    "id": 198,
+    "id": 199,
     "from": "abstract",
     "to": "unification of laws",
     "label": "subclassOf",
@@ -7448,7 +7467,7 @@
     "possible": false
   },
   {
-    "id": 199,
+    "id": 200,
     "from": "deductive explanation of law",
     "to": "unification of laws",
     "label": "subclassOf",
@@ -7466,7 +7485,7 @@
     "possible": false
   },
   {
-    "id": 200,
+    "id": 201,
     "from": "abstract",
     "to": "viewpoint",
     "label": "subclassOf",
@@ -7484,7 +7503,7 @@
     "possible": false
   },
   {
-    "id": 201,
+    "id": 202,
     "from": "law",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -7506,7 +7525,7 @@
     "hidden": true
   },
   {
-    "id": 202,
+    "id": 203,
     "from": "concern",
     "to": "hypothesis",
     "label": "concernHasHypothesis",
@@ -7528,7 +7547,7 @@
     "hidden": true
   },
   {
-    "id": 203,
+    "id": 204,
     "from": "concern",
     "to": "propositional argument",
     "label": "concernIsExpressedAs",
@@ -7550,7 +7569,7 @@
     "hidden": true
   },
   {
-    "id": 204,
+    "id": 205,
     "from": "concern",
     "to": "quantified argument",
     "label": "concernIsExpressedAs",
@@ -7572,7 +7591,7 @@
     "hidden": true
   },
   {
-    "id": 205,
+    "id": 206,
     "from": "concern",
     "to": "problem",
     "label": "escalates",
@@ -7594,7 +7613,7 @@
     "hidden": true
   },
   {
-    "id": 206,
+    "id": 207,
     "from": "general statement",
     "to": "law",
     "label": "establishedAsLaw",
@@ -7616,7 +7635,7 @@
     "hidden": true
   },
   {
-    "id": 207,
+    "id": 208,
     "from": "theory",
     "to": "phenomenon",
     "label": "explains",
@@ -7638,7 +7657,7 @@
     "hidden": true
   },
   {
-    "id": 208,
+    "id": 209,
     "from": "theory",
     "to": "law",
     "label": "explains",
@@ -7660,7 +7679,7 @@
     "hidden": true
   },
   {
-    "id": 209,
+    "id": 210,
     "from": "hypothesis",
     "to": "phenomenon",
     "label": "explains",
@@ -7682,7 +7701,7 @@
     "hidden": true
   },
   {
-    "id": 210,
+    "id": 211,
     "from": "hypothesis",
     "to": "law",
     "label": "explains",
@@ -7704,7 +7723,7 @@
     "hidden": true
   },
   {
-    "id": 211,
+    "id": 212,
     "from": "induction law",
     "to": "law",
     "label": "generalizesOver",
@@ -7726,7 +7745,7 @@
     "hidden": true
   },
   {
-    "id": 212,
+    "id": 213,
     "from": "propositional argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -7748,7 +7767,7 @@
     "hidden": true
   },
   {
-    "id": 213,
+    "id": 214,
     "from": "quantified argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -7770,7 +7789,7 @@
     "hidden": true
   },
   {
-    "id": 214,
+    "id": 215,
     "from": "transformation",
     "to": "state",
     "label": "hasFinalState",
@@ -7792,7 +7811,7 @@
     "hidden": true
   },
   {
-    "id": 215,
+    "id": 216,
     "from": "transformation",
     "to": "state",
     "label": "hasInitialState",
@@ -7814,7 +7833,7 @@
     "hidden": true
   },
   {
-    "id": 216,
+    "id": 217,
     "from": "induction law",
     "to": "observation",
     "label": "hasObservation",
@@ -7836,7 +7855,7 @@
     "hidden": true
   },
   {
-    "id": 217,
+    "id": 218,
     "from": "propositional argument",
     "to": "premise",
     "label": "hasPremise",
@@ -7858,7 +7877,7 @@
     "hidden": true
   },
   {
-    "id": 218,
+    "id": 219,
     "from": "quantified argument",
     "to": "premise",
     "label": "hasPremise",
@@ -7880,7 +7899,7 @@
     "hidden": true
   },
   {
-    "id": 219,
+    "id": 220,
     "from": "quantified argument",
     "to": "quantified statement",
     "label": "hasQuantifiedStatement",
@@ -7902,7 +7921,7 @@
     "hidden": true
   },
   {
-    "id": 220,
+    "id": 221,
     "from": "research",
     "to": "entity",
     "label": "hasResult",
@@ -7924,7 +7943,7 @@
     "hidden": true
   },
   {
-    "id": 221,
+    "id": 222,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasFalsifyingObservation",
@@ -7946,7 +7965,7 @@
     "hidden": true
   },
   {
-    "id": 222,
+    "id": 223,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasObservation",
@@ -7968,7 +7987,7 @@
     "hidden": true
   },
   {
-    "id": 223,
+    "id": 224,
     "from": "hypothesis",
     "to": "law",
     "label": "hypothesisSupportsLaw",
@@ -7990,7 +8009,7 @@
     "hidden": true
   },
   {
-    "id": 224,
+    "id": 225,
     "from": "event",
     "to": "research",
     "label": "implements",
@@ -8012,7 +8031,7 @@
     "hidden": true
   },
   {
-    "id": 225,
+    "id": 226,
     "from": "formula",
     "to": "abstract",
     "label": "isFormulaOf",
@@ -8034,7 +8053,7 @@
     "hidden": true
   },
   {
-    "id": 226,
+    "id": 227,
     "from": "invariant attribute",
     "to": "transformation",
     "label": "isPreservedUnder",
@@ -8056,7 +8075,7 @@
     "hidden": true
   },
   {
-    "id": 227,
+    "id": 228,
     "from": "premise",
     "to": "observation",
     "label": "isPropositionalFormulationOf",
@@ -8078,7 +8097,7 @@
     "hidden": true
   },
   {
-    "id": 228,
+    "id": 229,
     "from": "symmetry attribute",
     "to": "transformation",
     "label": "isSelfMappingUnder",
@@ -8100,7 +8119,7 @@
     "hidden": true
   },
   {
-    "id": 229,
+    "id": 230,
     "from": "concern",
     "to": "problem",
     "label": "notEscalates",
@@ -8122,7 +8141,7 @@
     "hidden": true
   },
   {
-    "id": 230,
+    "id": 231,
     "from": "observation",
     "to": "phenomenon",
     "label": "observes",
@@ -8135,28 +8154,6 @@
     ],
     "arrows": "to",
     "title": "observes (possible): observation \u2192 phenomenon",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 231,
-    "from": "proof",
-    "to": "rule of inference",
-    "label": "proofDependsOnRuleOfInference",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "title": "proofDependsOnRuleOfInference (possible): proof \u2192 rule of inference",
     "font": {
       "size": 10,
       "align": "middle",
