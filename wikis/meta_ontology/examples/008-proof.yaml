@@ -1,7 +1,7 @@
 # Example: proof as a deductive argument establishing a thesis
 # Demonstrates the `proof` entity together with its parts (`thesis`,
-# `rule of inference`) and the relations `proves`, `dependsOn`, `hasPremise`
-# and `hasConclusion`.
+# `rule of inference`) and the relations `proves`, `instanceDependsOn`,
+# `hasPremise` and `hasConclusion`.
 #
 # Instance-level only: the classes `proof`, `argument`, `thesis`,
 # `rule of inference`, `theorem`, `axiom`, `premise`, `conclusion` and
@@ -179,7 +179,7 @@
 
 - name: Euclid infinitude of primes proof dependsOn there are infinitely many primes
   kind: relation
-  schema: dependsOn_schema
+  schema: instanceDependsOn_schema
   domain:
     - Euclid infinitude of primes proof
   range:
@@ -195,7 +195,7 @@
 
 - name: Euclid infinitude of primes proof dependsOn universal instantiation
   kind: relation
-  schema: proofDependsOnRuleOfInference_schema
+  schema: instanceDependsOn_schema
   domain:
     - Euclid infinitude of primes proof
   range:
@@ -203,7 +203,7 @@
 
 - name: Euclid infinitude of primes proof dependsOn reductio ad absurdum
   kind: relation
-  schema: proofDependsOnRuleOfInference_schema
+  schema: instanceDependsOn_schema
   domain:
     - Euclid infinitude of primes proof
   range:

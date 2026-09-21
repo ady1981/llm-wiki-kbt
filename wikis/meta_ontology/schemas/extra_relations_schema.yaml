@@ -49,7 +49,21 @@
 
 - name: dependsOn_schema
   extends: relation_schema
-  description: Describes that the "domain" entity existentially depends on "range" entity in this perspective (the "domain" exists in this perspective only when the "range" exists)
+  description: |
+    - Describes that the `domain` entity existentially depends on the `range` entity in this perspective (the `domain` exists only when the `range` exists)
+    - `instanceDependsOn` relation should be declared for every dependent instance
+  domainGuard: class
+  rangeGuard: class
+  isSymmetric: false
+  isTransitive: true
+
+- name: instanceDependsOn_schema
+  extends: relation_schema
+  description: |
+    - The instance-level counterpart of `dependsOn_schema`: describes that the `domain` entity (an instance) existentially depends on the `range` entity (an instance)
+    - This is the same relation as `dependsOn` but on instance level only
+  domainGuard: instance
+  rangeGuard: instance
   isSymmetric: false
   isTransitive: true
 
@@ -265,21 +279,6 @@
   isTransitive: false
   isFunctional: false
   isInverseFunctional: false
-
-- name: proofDependsOnRuleOfInference_schema
-  extends: dependsOn_schema
-  description: |
-    - This relation describes a relationship where the domain entity (a proof instance) existentially depends on the range entity (a rule of inference instance) — each derivation step of the proof is licensed by a rule of inference
-    - INSTANCE-LEVEL ONLY: domain and range are guarded to instance level; no class-to-class relation item is created by this schema
-    - The class-level dependency is already captured by `argument dependsOn rule of inference` together with `proof subclassOf argument`, so only instance pairs are asserted here
-    - Non-symmetric and transitive: a proof depends on the rules it applies, not vice versa, and dependency chains compose transitively
-  domain:
-    - proof
-  range:
-    - rule of inference
-  domainGuard: instance
-  rangeGuard: instance
-  isSymmetric: false
 
 - name: hypothesisHasFalsifyingObservation_schema
   extends: relation_schema

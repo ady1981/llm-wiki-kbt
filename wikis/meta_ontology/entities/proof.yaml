@@ -8,6 +8,8 @@ description: |
   - The inferential passage is governed by the `deduction principle`; each derivation step is licensed by a `rule of inference`
   - A proof aims at a `thesis` (the proposition to be established) and, when successful, proves it
   - Contrasted with an `axiom`: an axiom is taken to be true without proof, whereas a proposition becomes a `theorem` through a proof
+  - Guard (instance dependency): `dependsOn` is class-level only, so a `proof` instance MUST assert its existential dependence via `{instance} instanceDependsOn {instance}` relation items on a `thesis` instance, a `deduction principle` instance, each `rule of inference` instance licensing a derivation step, and the `axiom` instances it uses
+  - Guard (instance dependency, inbound): `dependsOn` is class-level only, so the instance-level dependency of a `theorem` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is the `proof` instance that establishes it
   - A mathematical proof is an inferential argument for a mathematical statement that shows the statement follows from previously established statements such as theorems and axioms ([Wikipedia: "Mathematical proof"](https://en.wikipedia.org/wiki/Mathematical_proof))
 essentialAttributes:
   isDeductivelyValid: true
