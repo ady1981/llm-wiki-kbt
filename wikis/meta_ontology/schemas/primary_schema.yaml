@@ -51,7 +51,9 @@
 - name: relation_schema
   extends: item_schema
   kind: relation
-  description: A root foundational item schema for relation
+  description: |
+    A root foundational item schema for relation.
+    Schema extension is subsumption for relation items: when `R_specific` extends `R_parent`, an item declared with `R_specific` also asserts the extended relation — e.g. `a conceptuallyContainedIn b` entails `a partOf b`, `a compositionallyPartOf b` entails `a partOf b`, and `b hasConceptualPart a` entails `b hasPart a`.
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
