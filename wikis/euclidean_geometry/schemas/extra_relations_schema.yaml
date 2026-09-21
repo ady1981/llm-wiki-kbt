@@ -1,0 +1,72 @@
+- name: liesOn_schema
+  extends: relation_schema
+  description: |
+    - A relation schema for incidence: the `domain` point lies on the `range` line, plane, or circle
+    - The primitive incidence relation of Euclidean geometry, left undefined but governed by the postulates
+  domain:
+    - point
+  range:
+    - line
+    - plane
+    - circle
+  isSymmetric: false
+  isTransitive: false
+
+- name: contains_schema
+  extends: relation_schema
+  description: |
+    - The backward-directional relation to `liesOn_schema`: the `domain` line, plane, or circle contains the `range` point
+  domain:
+    - line
+    - plane
+    - circle
+  range:
+    - point
+  isSymmetric: false
+  isTransitive: false
+
+- name: intersects_schema
+  extends: relation_schema
+  description: |
+    - A relation schema for two lines meeting at a common point
+  domain:
+    - line
+  range:
+    - line
+  isSymmetric: true
+  isTransitive: false
+
+- name: parallelTo_schema
+  extends: relation_schema
+  description: |
+    - A relation schema for two coplanar straight lines that do not meet however far they are produced
+  domain:
+    - line
+  range:
+    - line
+  isSymmetric: true
+  isTransitive: true
+
+- name: perpendicularTo_schema
+  extends: relation_schema
+  description: |
+    - A relation schema for two straight lines that meet at a right angle
+  domain:
+    - line
+  range:
+    - line
+  isSymmetric: true
+  isTransitive: false
+
+- name: congruentTo_schema
+  extends: relation_schema
+  description: |
+    - A relation schema for two figures that coincide when superimposed — equal segments or equal angles
+  domain:
+    - segment
+    - angle
+  range:
+    - segment
+    - angle
+  isSymmetric: true
+  isTransitive: true

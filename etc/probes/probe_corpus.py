@@ -74,7 +74,7 @@ def rel(p):
 KNOWN_SCHEMA_KEYS = {
     "name", "extends", "kind", "description", "extraItemSchemaRules", "itemSchemaRulesExamples",
     "domain", "range", "domainGuard", "rangeGuard", "isTransitive", "isSymmetric", "isFunctional",
-    "isInverseFunctional", "aggregationType",
+    "isInverseFunctional", "aggregationType", "name_translation",
 }
 KNOWN_RULE_KEYS = {"ruleType", "ruleParameters", "description", "example"}
 KNOWN_RULE_PARAM_KEYS = {"attribute", "JSONSchema", "description"}

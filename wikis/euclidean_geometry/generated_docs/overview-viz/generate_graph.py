@@ -1,0 +1,1405 @@
+#!/usr/bin/env python3
+"""Generate interactive hierarchical visualization of the euclidean_geometry wiki.
+
+Renders the geometry namespace entities together with every dependency entity
+on the chain up to the root `entity` (the base meta_ontology is read to resolve
+those dependencies). Non-geometry instances are filtered out, as in the
+meta_ontology graph; geometry-namespace entities are always kept.
+
+REQUIREMENTS:
+- All `partOf` relations MUST be rendered, including every subrelation whose
+  schema extends `partOf_schema` (e.g. `conceptuallyContainedIn`,
+  `compositionallyPartOf`, `spatiallyLocatedIn`, `structuralPartOf`); membership
+  is decided by walking the schema `extends` chain, not by a hard-coded list.
+- Both endpoints of every `partOf`-family relation MUST be present as nodes,
+  including meta_ontology entities and entities that would otherwise be filtered
+  out as instances (e.g. the wiki's perspective of consideration, or
+  `euclidean plane geometry`). The instance filter MUST NOT hide a `partOf`
+  relation or strand one of its endpoints.
+- EVERY geometry-namespace entity MUST be rendered and MUST have a link path to
+  the root `entity`. A link path is a *directed* dependency chain from the
+  entity up to `entity`: `subclassOf`/`partOf`/`conceptuallyContainedIn`/
+  `dependsOn`/`instanceDependsOn`/`instanceOf` run domain -> range, while
+  `disjointUnionOf` runs member -> union. The rendered hierarchy (`compute_levels`)
+  MUST follow these same edges, `instanceOf` included, so an entity is placed
+  under the class it is an instance of rather than directly under `entity`. For
+  example: `euclidean geometry perspective of consideration --instanceOf-->
+  perspective of consideration --subclassOf--> abstract
+  --disjointUnionOf--> entity`. A geometry entity is never dropped merely
+  because it is an instance, and it is never left dangling: when no directed
+  path to `entity` exists through the actual relations, the implicit default
+  `subclassOf entity` (AGENTS.md: all entities are subclasses of `entity`) is
+  materialized as an edge so the node joins the tree.
+- EVERY instance (`instanceOf` domain) MUST be rendered BELOW its class
+  (`instanceOf` range) in the vertical hierarchy. `compute_levels` treats
+  `instanceOf` like any other dependency edge, classes dropped by the instance
+  filter are restored, and a violated ordering (e.g. caused by a cycle) is
+  lifted so `level(instance) > level(class)` always holds.
+"""
+
+import html
+import json
+import yaml
+from collections import defaultdict, deque
+from pathlib import Path
+
+WIKI_DIR = Path(__file__).parent.parent.parent
+ENTITIES_DIR = WIKI_DIR / "entities"
+RELATIONS_DIR = WIKI_DIR / "relations"
+SCHEMAS_DIR = WIKI_DIR / "schemas"
+OUTPUT_HTML = Path(__file__).parent / "index.html"
+
+# The base ontology supplies the dependency classes the geometry entities link
+# to (abstract, entity, proposition, theorem, proof, ...). It is read only to
+# resolve those dependencies; only the geometry namespace and the dependency
+# chain that ends at `entity` are rendered.
+BASE_WIKI_DIR = WIKI_DIR.parent / "meta_ontology"
+BASE_ENTITIES_DIR = BASE_WIKI_DIR / "entities"
+BASE_RELATIONS_DIR = BASE_WIKI_DIR / "relations"
+
+NAMESPACE_COLORS = {
+    "meta": "#4A90D9",
+    "logic": "#50C878",
+    "research": "#FF8C00",
+    "geometry": "#8E44AD",
+}
+
+DEFAULT_NAMESPACE_COLOR = "#CCCCCC"
+
+POSSIBLE_COLOR = "#AAAAAA"
+POSSIBLE_DASHES = [2, 4]
+
+INCORRECT_COLOR = "#FF4500"
+INCORRECT_DASHES = [5, 5]
+
+# Relation types that form a directed dependency edge domain -> range. Together
+# with `disjointUnionOf` (member -> union) they define a "link path" to `entity`.
+DEPENDENCY_TYPES = (
+    "subclassOf", "partOf", "conceptuallyContainedIn", "dependsOn",
+    "instanceDependsOn", "instanceOf",
+)
+
+VIS_NETWORK_SRC = "https://unpkg.com/vis-network@10.1.2/standalone/umd/vis-network.min.js"
+VIS_NETWORK_INTEGRITY = "sha384-RDdG1CLOxjNlTHh4JYx/rnAueaMHbkBHmeHwrEyljMQw3LF0it4SkuNotIY/FPxD"
+
+RELATION_STYLES = {
+    "subclassOf": {"color": "#4A90D9", "dashes": False, "label": "subclassOf"},
+    "partOf": {"color": "#50C878", "dashes": False, "label": "partOf"},
+    "hasPart": {"color": "#50C878", "dashes": True, "label": "hasPart"},
+    "disjointWith": {"color": "#DC143C", "dashes": True, "label": "disjointWith"},
+    "disjointUnionOf": {"color": "#9370DB", "dashes": False, "label": "disjointUnionOf"},
+    "dependsOn": {"color": "#808080", "dashes": False, "label": "dependsOn"},
+    "sameIdentityAs": {"color": "#000000", "dashes": [2, 5], "label": "sameIdentityAs"},
+    "generalizesOver": {"color": "#8B4513", "dashes": False, "label": "generalizes"},
+}
+
+REVERSED_EDGE_TYPES = ("subclassOf", "partOf")
+
+# Explicit short labels for long entity names (e.g. "perspective of consideration"
+# -> "perspective"). ABBREVIATIONS only suggests a preferred short name; the
+# rendered abbreviation is always passed through compute_abbreviations(), which
+# guarantees that entity abbreviations are unique (see its docstring).
+#
+# REQUIREMENT: abbreviation names for entities MUST be unique.
+# Two entities must never render with the same abbreviation, so nodes in the
+# graph can be told apart at a glance. Add an explicit entry here when a name
+# is long, but do not rely on it for uniqueness: compute_abbreviations() appends
+# a numeric suffix when two entities would otherwise collide after truncation
+# to fit the node label.
+ABBREVIATIONS = {
+    "law": "law",
+    "axiom": "axiom",
+    "cause": "cause",
+    "event": "event",
+    "facet": "facet",
+    "frame": "frame",
+    "aspect": "aspect",
+    "atomic": "atomic",
+    "effect": "effect",
+    "entity": "entity",
+    "system": "system",
+    "concern": "concern",
+    "formula": "formula",
+    "premise": "premise",
+    "problem": "problem",
+    "theorem": "theorem",
+    "abstract": "abstract",
+    "concrete": "concrete",
+    "observation": "observation",
+    "research": "research",
+    "solution": "solution",
+    "attribute": "attribute",
+    "principle": "principle",
+    "viewpoint": "viewpoint",
+    "conclusion": "conclusion",
+    "experiment": "experiment",
+    "hypothesis": "hypothesis",
+    "phenomenon": "phenomenon",
+    "proposition": "proposition",
+    "consistency": "consistency",
+    "ID attribute": "ID attribute",
+    "deductive law": "deduct law",
+    "induction law": "induct law",
+    "intrinsic value": "int value",
+    "extrinsic value": "ext value",
+    "general statement": "gen stmt",
+    "conceptual system": "concept sys",
+    "concept intension": "concept int",
+    "concept extension": "concept ext",
+    "relational context": "rel context",
+    "frame of reference": "frame ref",
+    "quantified argument": "quant arg",
+    "inference principle": "infer princ",
+    "induction principle": "induct princ",
+    "evaluation criteria": "eval crit",
+    "essential attribute": "ess attrib",
+    "deduction principle": "deduct princ",
+    "aspectual attribute": "aspect attr",
+    "quantified statement": "quant stmt",
+    "conceptual framework": "concept frm",
+    "accidental attribute": "accid attr",
+    "propositional argument": "prop arg",
+    "experimental research": "exper res",
+    "observational study": "observ study",
+    "observational research": "observ res",
+    "decompositional method": "decomp meth",
+    "methodological approach": "method appr",
+    "methodology of approximate generalization": "meth approx",
+    "methodology of reasoning by analogy": "meth analogy",
+    "scope of consideration": "scope",
+    "purpose of consideration": "purpose",
+    "perspective of consideration": "perspective",
+    "temporal dimension of consideration": "temp dim",
+    "geometric object": "geom object",
+    "geometric primitive": "geom prim",
+    "geometric figure": "geom figure",
+    "euclidean geometry viewpoint": "geom view",
+    "euclidean geometry scope of consideration": "geom scope",
+    "euclidean geometry frame of reference": "geom frame",
+    "euclidean geometry perspective of consideration": "geom persp",
+}
+
+NODE_SPACING = 200
+LEVEL_SEPARATION = 150
+
+
+def parse_entities(entities_dir=None):
+    entities = {}
+    for f in sorted((entities_dir or ENTITIES_DIR).glob("*.yaml")):
+        with open(f, encoding="utf-8") as fh:
+            data = yaml.safe_load(fh)
+            if data and isinstance(data, dict) and data.get("kind") == "entity":
+                name = data.get("name", f.stem)
+                namespace = (data.get("accidentalAttributes") or {}).get("entityNamespace", "unknown")
+                entities[name] = {
+                    "name": name,
+                    "schema": data.get("schema", "entity_schema"),
+                    "namespace": namespace,
+                    "definition": (data.get("definition") or "").strip(),
+                    "description": (data.get("description") or "").strip(),
+                    "essentialAttributes": data.get("essentialAttributes") or {},
+                    "accidentalAttributes": data.get("accidentalAttributes") or {},
+                    "essentialFeatures": data.get("essentialFeatures") or {},
+                }
+    return entities
+
+
+def parse_relations(relations_dir=None):
+    relations = []
+    for rel_dir in sorted((relations_dir or RELATIONS_DIR).iterdir()):
+        if not rel_dir.is_dir():
+            continue
+        rel_type = rel_dir.name
+        for f in sorted(rel_dir.glob("*.yaml")):
+            with open(f, encoding="utf-8") as fh:
+                data = yaml.safe_load(fh)
+                if not data or not isinstance(data, dict):
+                    continue
+                domain = data.get("domain", [])
+                range_ = data.get("range", [])
+                if isinstance(domain, str):
+                    domain = [domain]
+                if isinstance(range_, str):
+                    range_ = [range_]
+                relations.append({
+                    "type": rel_type,
+                    "domain": domain,
+                    "range": range_,
+                    "is_correct": data.get("is_correct", True),
+                })
+    return relations
+
+
+def load_schema_items(schemas_dir=None):
+    items = {}
+    for f in sorted((schemas_dir or SCHEMAS_DIR).glob("*.yaml")):
+        with open(f, encoding="utf-8") as fh:
+            data = yaml.safe_load(fh)
+        for s in data or []:
+            if isinstance(s, dict) and "name" in s:
+                items[s["name"]] = s
+    return items
+
+
+def schema_extends(schemas, schema_name, ancestor_name):
+    """Whether `schema_name` equals or transitively extends `ancestor_name`."""
+    seen = set()
+    current = schema_name
+    while current and current not in seen:
+        if current == ancestor_name:
+            return True
+        seen.add(current)
+        ancestor = schemas.get(current)
+        if not ancestor:
+            return False
+        current = ancestor.get("extends")
+    return False
+
+
+def compute_part_of_family():
+    """Relation types whose schema extends `partOf_schema`, plus `partOf`.
+
+    Membership is derived from the schema `extends` chain across both the wiki
+    and the base meta_ontology, so newly declared partOf subrelations are picked
+    up automatically instead of being listed by hand.
+    """
+    schemas = {}
+    schemas.update(load_schema_items(SCHEMAS_DIR))
+    schemas.update(load_schema_items(BASE_WIKI_DIR / "schemas"))
+    family = set()
+    for name in schemas:
+        if schema_extends(schemas, name, "partOf_schema"):
+            rel_type = name[:-7] if name.endswith("_schema") else name
+            family.add(rel_type)
+    family.add("partOf")
+    return family
+
+
+def resolve_schema_attr(schema_name, key, schemas):
+    seen = set()
+    current = schema_name
+    while current and current not in seen:
+        seen.add(current)
+        schema = schemas.get(current)
+        if not schema:
+            return None
+        if schema.get(key) is not None:
+            value = schema[key]
+            return value if isinstance(value, list) else [value]
+        current = schema.get("extends")
+    return None
+
+
+def parse_relation_schemas(entities):
+    schemas = load_schema_items()
+    possible_relations = []
+    for name in sorted(schemas):
+        domain = resolve_schema_attr(name, "domain", schemas)
+        range_ = resolve_schema_attr(name, "range", schemas)
+        if not domain or not range_:
+            continue
+        rel_type = name[:-7] if name.endswith("_schema") else name
+        for d in domain:
+            for r in range_:
+                if d == r:
+                    continue
+                if d in entities and r in entities:
+                    possible_relations.append({"type": rel_type, "domain": d, "range": r})
+    return possible_relations
+
+
+def identify_instances(relations):
+    instances = set()
+    for rel in relations:
+        if rel["type"] == "instanceOf":
+            for inst in rel["domain"]:
+                instances.add(inst)
+    return instances
+
+
+def ensure_geometry_paths_to_entity(entities, relations):
+    """Guarantee every geometry-namespace entity has a link path to `entity`.
+
+    A link path is a *directed* dependency chain from the entity up to the root
+    `entity`: `DEPENDENCY_TYPES` edges run domain -> range, and
+    `disjointUnionOf` runs member -> union (so `abstract` links to `entity`).
+    For example:
+    `euclidean geometry perspective of consideration --instanceOf-->
+    perspective of consideration --subclassOf--> abstract
+    --disjointUnionOf--> entity`.
+
+    Every entity is a subclass of `entity` by default (AGENTS.md). This makes
+    the default explicit in the visualization: for each geometry-namespace
+    entity with no directed path to `entity` through the actual relations, one
+    implicit `subclassOf entity` edge is added so no geometry node is left
+    dangling. Returns `(relations, added)` where `added` names the geometry
+    entities that received such an edge.
+    """
+    if "entity" not in entities:
+        return relations, []
+
+    deps = defaultdict(set)
+    for rel in relations:
+        t = rel["type"]
+        if t in DEPENDENCY_TYPES:
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    if d in entities and r in entities:
+                        deps[d].add(r)
+        elif t == "disjointUnionOf":
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    if d in entities and r in entities:
+                        deps[r].add(d)
+
+    rev = defaultdict(set)
+    for child, parents in deps.items():
+        for parent in parents:
+            rev[parent].add(child)
+
+    can_reach = {"entity"}
+    queue = deque(["entity"])
+    while queue:
+        node = queue.popleft()
+        for child in rev[node]:
+            if child not in can_reach:
+                can_reach.add(child)
+                queue.append(child)
+
+    added = []
+    for name, ent in entities.items():
+        if name in can_reach or ent.get("namespace") != "geometry":
+            continue
+        relations = relations + [{
+            "type": "subclassOf",
+            "domain": [name],
+            "range": ["entity"],
+            "is_correct": True,
+        }]
+        added.append(name)
+
+    return relations, added
+
+
+def restore_instance_classes(entities, relations, all_entities):
+    """Restore the class node of every rendered instance.
+
+    An instance can only be placed under its class (`compute_levels`) when the
+    class is rendered. The instance filter drops non-geometry instances, which
+    may include the class of a rendered geometry instance; such classes are
+    restored here from `all_entities`, transitively, so no instance is left
+    without its class. Returns the list of restored class names.
+    """
+    restored = []
+    changed = True
+    while changed:
+        changed = False
+        for rel in relations:
+            if rel["type"] != "instanceOf":
+                continue
+            for inst in rel["domain"]:
+                if inst not in entities:
+                    continue
+                for cls in rel["range"]:
+                    if cls in entities or cls not in all_entities:
+                        continue
+                    entities[cls] = all_entities[cls]
+                    restored.append(cls)
+                    changed = True
+    return sorted(set(restored))
+
+
+def ensure_instances_below_classes(entities, relations, levels):
+    """Guarantee every rendered instance sits strictly below its class.
+
+    For every `instanceOf` relation whose instance is rendered, the instance
+    MUST have a strictly greater vertical level than its class. `compute_levels`
+    follows `instanceOf` like any other dependency edge, so this already holds
+    for the acyclic case; if a cycle pushes an instance to or above its class,
+    the instance and everything beneath it are lifted until
+    `level(instance) > level(class)`. Returns the list of lifted entity names.
+    """
+    children = defaultdict(set)
+    for rel in relations:
+        if rel["type"] in DEPENDENCY_TYPES:
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    if d in entities and r in entities:
+                        children[r].add(d)
+        elif rel["type"] == "disjointUnionOf":
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    if d in entities and r in entities:
+                        children[d].add(r)
+
+    lifted = []
+    for rel in relations:
+        if rel["type"] != "instanceOf":
+            continue
+        for inst in rel["domain"]:
+            for cls in rel["range"]:
+                if inst not in levels or cls not in levels:
+                    continue
+                if levels[inst] > levels[cls]:
+                    continue
+                seen = set()
+                queue = deque([(inst, levels[cls] + 1)])
+                while queue:
+                    node, lvl = queue.popleft()
+                    if node in seen or node not in levels:
+                        continue
+                    seen.add(node)
+                    if levels[node] < lvl:
+                        levels[node] = lvl
+                        lifted.append(node)
+                    for child in children.get(node, ()):
+                        queue.append((child, lvl + 1))
+    return sorted(set(lifted))
+
+
+def build_identity_groups(entities, relations):
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        root = x
+        while parent[root] != root:
+            root = parent[root]
+        while parent[x] != root:
+            parent[x], x = root, parent[x]
+        return root
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
+
+    for rel in relations:
+        if rel["type"] == "sameIdentityAs":
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    if d in entities and r in entities:
+                        union(d, r)
+
+    return {name: find(name) for name in entities}
+
+
+def compute_levels(entities, relations):
+    """Assign each entity a hierarchy level from the root `entity`.
+
+    The rendered tree follows the same directed dependency edges as the link
+    path to `entity` (see `ensure_geometry_paths_to_entity`): every
+    `DEPENDENCY_TYPES` relation runs child (domain) -> parent (range), including
+    `instanceOf`, so an entity that is an instance of a class is placed under
+    that class instead of being attached directly to `entity`. `disjointUnionOf`
+    runs member (range) -> union (domain).
+    """
+    group_of = build_identity_groups(entities, relations)
+
+    children = defaultdict(set)
+    groups_with_superclass = set()
+
+    for rel in relations:
+        if rel["type"] in DEPENDENCY_TYPES:
+            pairs = [(child, parent) for child in rel["domain"] for parent in rel["range"]]
+        elif rel["type"] == "disjointUnionOf":
+            parent = rel["domain"][0] if rel["domain"] else None
+            pairs = [(child, parent) for child in rel["range"]] if parent else []
+        else:
+            continue
+        for child, parent in pairs:
+            if child in entities and parent in entities:
+                child_group = group_of[child]
+                parent_group = group_of[parent]
+                groups_with_superclass.add(child_group)
+                if child_group != parent_group:
+                    children[parent_group].add(child_group)
+
+    root = group_of["entity"] if "entity" in entities else None
+    if root is not None:
+        for name in entities:
+            group = group_of[name]
+            if group != root and group not in groups_with_superclass:
+                children[root].add(group)
+
+    group_levels = {}
+    if root is None:
+        return {}
+
+    group_levels[root] = 0
+    indegree = defaultdict(int)
+    for kids in children.values():
+        for kid in kids:
+            indegree[kid] += 1
+
+    processed = {root}
+    queue = deque([root])
+    while queue:
+        node = queue.popleft()
+        for child in children[node]:
+            if group_levels.get(child, -1) < group_levels[node] + 1:
+                group_levels[child] = group_levels[node] + 1
+            indegree[child] -= 1
+            if indegree[child] == 0:
+                processed.add(child)
+                queue.append(child)
+
+    cyclic_groups = set(group_of.values()) - processed
+    if cyclic_groups:
+        names_by_group = defaultdict(list)
+        for name, group in group_of.items():
+            names_by_group[group].append(name)
+        affected = sorted(n for g in cyclic_groups for n in names_by_group[g])
+        print(f"  WARNING: cycle in subclassOf/partOf/disjointUnionOf affects: {', '.join(affected)}")
+        print("  These entities are placed at the bottom level; fix the cycle in the data")
+        bottom = max(group_levels.values()) + 1
+        for group in cyclic_groups:
+            group_levels[group] = bottom
+
+    return {name: group_levels[group_of[name]] for name in entities if group_of[name] in group_levels}
+
+
+def count_transitive_subclasses(entities, relations):
+    children = defaultdict(set)
+    for rel in relations:
+        if rel["type"] == "subclassOf":
+            for child in rel["domain"]:
+                for parent in rel["range"]:
+                    if child in entities and parent in entities:
+                        children[parent].add(child)
+
+    if "entity" in entities:
+        for name in entities:
+            if name != "entity":
+                children["entity"].add(name)
+
+    counts = {}
+    for name in entities:
+        visited = set()
+        queue = list(children[name])
+        while queue:
+            node = queue.pop(0)
+            if node not in visited and node in entities:
+                visited.add(node)
+                queue.extend(children[node])
+        counts[name] = len(visited)
+
+    return counts
+
+
+def count_parts(entities, relations):
+    counts = defaultdict(int)
+    for rel in relations:
+        if rel["type"] == "partOf":
+            for whole in rel["range"]:
+                if whole in entities:
+                    counts[whole] += 1
+        elif rel["type"] == "hasPart":
+            for whole in rel["domain"]:
+                if whole in entities:
+                    counts[whole] += 1
+    return dict(counts)
+
+
+def count_instances(entities, relations):
+    counts = defaultdict(int)
+    for rel in relations:
+        if rel["type"] == "instanceOf":
+            for class_entity in rel["range"]:
+                if class_entity in entities:
+                    counts[class_entity] += 1
+    return dict(counts)
+
+
+def compute_positions(entities, levels, counts):
+    level_groups = defaultdict(list)
+    for name, level in levels.items():
+        if name in entities:
+            level_groups[level].append(name)
+
+    positions = {}
+    for level in sorted(level_groups.keys()):
+        entities_in_level = sorted(level_groups[level], key=lambda e: (-counts.get(e, 0), e))
+        for i, name in enumerate(entities_in_level):
+            x = i * NODE_SPACING
+            y = level * LEVEL_SEPARATION
+            positions[name] = (x, y)
+
+    return positions
+
+
+def compute_entity_relations(entities, relations):
+    rels = {name: {"out": [], "in": []} for name in entities}
+    for rel in relations:
+        rel_type = rel["type"]
+        for d in rel["domain"]:
+            for r in rel["range"]:
+                if d in entities and r in entities:
+                    rels[d]["out"].append(f"{rel_type} -> {r}")
+                    rels[r]["in"].append(f"{d} -> {rel_type}")
+    return rels
+
+
+def compute_abbreviations(entities, total_counts):
+    """Return a unique abbreviation for every entity.
+
+    REQUIREMENT: abbreviation names for entities MUST be unique. The base
+    abbreviation for a name comes from ABBREVIATIONS, or is the first 12
+    characters of the name. Each base is truncated to the room left in the
+    node label after the "(<count>)" suffix (15 chars total). Because different
+    names can truncate to the same prefix, collisions are resolved
+    deterministically by appending an increasing numeric suffix (2, 3, ...),
+    shortening the stem as needed to preserve the label width.
+
+    Two entities never receive the same abbreviation, so graph nodes remain
+    visually distinguishable.
+    """
+    max_name_len = {name: 15 - len(f"({total_counts.get(name, 0)})") for name in entities}
+    candidates = {}
+    for name in entities:
+        base = ABBREVIATIONS.get(name, name[:12])
+        candidates[name] = base[:max_name_len[name]]
+
+    used = {}
+    for name in sorted(candidates):
+        candidate = candidates[name]
+        if candidate in used:
+            suffix = 2
+            while True:
+                tail = str(suffix)
+                trimmed = candidate[: max(0, max_name_len[name] - len(tail))] + tail
+                if trimmed not in used:
+                    candidate = trimmed
+                    break
+                suffix += 1
+        used[candidate] = name
+    return {name: cand for cand, name in used.items()}
+
+
+def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations):
+    entity_relations = compute_entity_relations(entities, relations)
+    total_counts = {
+        name: subclass_counts.get(name, 0) + part_counts.get(name, 0) + instance_counts.get(name, 0)
+        for name in entities
+    }
+    abbreviations = compute_abbreviations(entities, total_counts)
+    nodes = []
+    for name, ent in entities.items():
+        schema = ent["schema"]
+        color = NAMESPACE_COLORS.get(ent["namespace"], DEFAULT_NAMESPACE_COLOR)
+        abbrev = abbreviations[name]
+
+        sc = subclass_counts.get(name, 0)
+        pc = part_counts.get(name, 0)
+        ic = instance_counts.get(name, 0)
+        total = sc + pc + ic
+
+        count_str = f"({total})"
+        label = f"{abbrev}{count_str}"
+
+        x, y = positions[name]
+        tooltip = (
+            f"<b>{html.escape(name)}</b> | {html.escape(schema)}\n"
+            f"---\n"
+            f"{html.escape(ent['definition'])}\n"
+            f"---\n"
+            f"{html.escape(ent['description'])}\n"
+            f"---\n"
+            f"Subclasses: {sc}, Parts: {pc}, Instances: {ic}"
+        ).replace("\n", "<br>")
+
+        nodes.append({
+            "id": name,
+            "label": label,
+            "x": x,
+            "y": y,
+            "fixed": {"x": True, "y": True},
+            "color": {"background": color, "border": color, "highlight": {"background": color, "border": "#000"}},
+            "title": tooltip,
+            "shape": "box",
+            "font": {"color": "#FFFFFF", "size": 14},
+            "margin": 10,
+            "schema": ent["schema"],
+            "namespace": ent["namespace"],
+            "definition": ent["definition"],
+            "description": ent["description"],
+            "essentialAttributes": ent["essentialAttributes"],
+            "accidentalAttributes": ent["accidentalAttributes"],
+            "essentialFeatures": ent["essentialFeatures"],
+            "relationsOut": entity_relations[name]["out"],
+            "relationsIn": entity_relations[name]["in"],
+            "subclassCount": sc,
+            "partCount": pc,
+            "instanceCount": ic,
+        })
+
+    edges = []
+    edge_id = 0
+    actual_keys = set()
+    present_types = set()
+    for rel in relations:
+        rel_type = rel["type"]
+        style = RELATION_STYLES.get(rel_type, {"color": "#999999", "dashes": False, "label": rel_type})
+        for d in rel["domain"]:
+            for r in rel["range"]:
+                if d in entities and r in entities:
+                    present_types.add(rel_type)
+                    frm = r if rel_type in REVERSED_EDGE_TYPES else d
+                    to = d if rel_type in REVERSED_EDGE_TYPES else r
+                    edge = {
+                        "id": edge_id,
+                        "from": frm,
+                        "to": to,
+                        "label": style["label"],
+                        "color": {"color": style["color"]},
+                        "dashes": style["dashes"],
+                        "arrows": "to",
+                        "title": f"{html.escape(style['label'])}: {html.escape(d)} → {html.escape(r)}",
+                        "font": {"size": 10, "align": "middle", "color": style["color"]},
+                        "possible": False,
+                    }
+                    if not rel.get("is_correct", True):
+                        edge["color"] = {"color": INCORRECT_COLOR}
+                        edge["dashes"] = INCORRECT_DASHES
+                        edge["font"]["color"] = INCORRECT_COLOR
+                        edge["title"] += " — is_correct: false"
+                        edge["incorrect"] = True
+                    actual_keys.add((frm, to, rel_type))
+                    edges.append(edge)
+                    edge_id += 1
+
+    for rel in possible_relations:
+        rel_type = rel["type"]
+        d = rel["domain"]
+        r = rel["range"]
+        if d not in entities or r not in entities:
+            continue
+        frm = r if rel_type in REVERSED_EDGE_TYPES else d
+        to = d if rel_type in REVERSED_EDGE_TYPES else r
+        if (frm, to, rel_type) in actual_keys:
+            continue
+        edge = {
+            "id": edge_id,
+            "from": frm,
+            "to": to,
+            "label": rel_type,
+            "color": {"color": POSSIBLE_COLOR},
+            "dashes": POSSIBLE_DASHES,
+            "arrows": "to",
+            "title": f"{html.escape(rel_type)} (possible): {html.escape(d)} → {html.escape(r)}",
+            "font": {"size": 10, "align": "middle", "color": POSSIBLE_COLOR},
+            "possible": True,
+            "hidden": True,
+        }
+        edges.append(edge)
+        edge_id += 1
+
+    return {"nodes": nodes, "edges": edges, "relation_types": sorted(present_types)}
+
+
+def generate_html(graph_data):
+    nodes_json = json.dumps(graph_data["nodes"], indent=2)
+    edges_json = json.dumps(graph_data["edges"], indent=2)
+    rel_types = sorted({e["label"] for e in graph_data["edges"] if not e["possible"]})
+    possible_rel_types = sorted({e["label"] for e in graph_data["edges"] if e["possible"]})
+
+    legend_items = ""
+    for namespace, color in NAMESPACE_COLORS.items():
+        legend_items += f'<div><span style="background:{color};padding:2px 8px;margin-right:5px;">&nbsp;</span>{namespace}</div>\n'
+
+    rel_legend = ""
+    for rel_type in graph_data["relation_types"]:
+        style = RELATION_STYLES.get(rel_type, {"color": "#999999", "dashes": False})
+        dashes = "dashed" if style["dashes"] else "solid"
+        rel_legend += f'<div><span style="border-top:2px {dashes} {style["color"]};width:20px;display:inline-block;margin-right:5px;"></span>{rel_type}</div>\n'
+    rel_legend += f'<div><span style="border-top:2px dotted {POSSIBLE_COLOR};width:20px;display:inline-block;margin-right:5px;"></span>possible (schema)</div>\n'
+    if any(e.get("incorrect") for e in graph_data["edges"]):
+        rel_legend += f'<div><span style="border-top:2px dashed {INCORRECT_COLOR};width:20px;display:inline-block;margin-right:5px;"></span>marked incorrect (is_correct: false)</div>\n'
+
+    label_styles = {s["label"]: s for s in RELATION_STYLES.values()}
+    checkboxes = ""
+    for rt in rel_types:
+        style = label_styles.get(rt, {"color": "#999"})
+        checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-rel="{rt}"> <span style="color:{style["color"]}">{rt}</span></label>\n'
+
+    possible_checkboxes = ""
+    for rt in possible_rel_types:
+        possible_checkboxes += f'<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="{rt}"> <span style="color:{POSSIBLE_COLOR}">{rt}</span></label>\n'
+
+    return f"""<!DOCTYPE html>
+<html>
+<head>
+    <title>Euclidean Geometry Graph</title>
+    <script src="{VIS_NETWORK_SRC}" integrity="{VIS_NETWORK_INTEGRITY}" crossorigin="anonymous"></script>
+    <style>
+        body {{ font-family: Arial, sans-serif; margin: 0; padding: 0; }}
+        #container {{ display: flex; height: 100vh; }}
+        #sidebar {{ width: 300px; overflow-y: auto; border-right: 1px solid #ccc; background: #f9f9f9; }}
+        #graph {{ flex: 1; position: relative; }}
+        h3 {{ margin-top: 15px; margin-bottom: 8px; }}
+        .legend {{ font-size: 12px; margin-bottom: 10px; }}
+        #search {{ width: 100%; padding: 5px; margin-bottom: 10px; box-sizing: border-box; }}
+        .filter-section {{ margin-bottom: 15px; }}
+        div.vis-tooltip {{ white-space: normal !important; max-width: 450px; }}
+        .tabs {{ display: flex; border-bottom: 1px solid #ccc; background: #ececec; }}
+        .tab {{ flex: 1; padding: 10px; text-align: center; cursor: pointer; border: none; background: #ececec; font-size: 14px; }}
+        .tab.active {{ background: #f9f9f9; font-weight: bold; border-bottom: 2px solid #4A90D9; }}
+        .tab-content {{ padding: 15px; }}
+        #tab-entity {{ display: none; }}
+        #entity-detail {{ font-size: 13px; line-height: 1.4; user-select: text; }}
+        #entity-detail h2 {{ margin: 0 0 4px 0; font-size: 18px; }}
+        #entity-detail .meta {{ color: #666; font-size: 12px; margin-bottom: 10px; }}
+        #entity-detail h4 {{ margin: 12px 0 4px 0; font-size: 13px; text-transform: uppercase; color: #555; }}
+        #entity-detail ul {{ margin: 0 0 8px 0; padding-left: 18px; }}
+        #entity-detail .attr-table {{ width: 100%; border-collapse: collapse; margin-bottom: 8px; }}
+        #entity-detail .attr-table td {{ border: 1px solid #ddd; padding: 4px 6px; vertical-align: top; }}
+        #entity-detail .attr-table td.k {{ white-space: nowrap; font-weight: bold; background: #f4f4f4; width: 40%; }}
+        #copy-btn {{ display: block; width: 100%; padding: 8px; margin: 12px 0; background: #4A90D9; color: #fff; border: none; border-radius: 3px; cursor: pointer; font-size: 14px; }}
+        #copy-btn:hover {{ background: #3a78b8; }}
+        #hint {{ position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.65); color: #fff; padding: 4px 10px; border-radius: 3px; font-size: 12px; pointer-events: none; }}
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="sidebar">
+            <div class="tabs">
+                <button class="tab active" id="tab-btn-overview" type="button">Overview</button>
+                <button class="tab" id="tab-btn-entity" type="button">Entity</button>
+            </div>
+            <div class="tab-content" id="tab-overview">
+                <h3>Euclidean Geometry Graph</h3>
+                <p>Nodes: {len(graph_data['nodes'])} | Edges: {len(graph_data['edges'])}</p>
+
+                <h3>Search</h3>
+                <input type="text" id="search" placeholder="Search entity...">
+                <div id="focus-label" style="min-height:1.2em;margin:5px 0;font-size:13px;"></div>
+
+                <h3>Entity Namespaces</h3>
+                <div class="legend">{legend_items}</div>
+
+                <h3>Relation Types</h3>
+                <div class="legend">{rel_legend}</div>
+
+                <h3>Filter Relations</h3>
+                <div class="filter-section">{checkboxes}</div>
+
+                <h3>Possible Relations <span style="font-weight:normal;font-size:11px;">(shown on focus)</span></h3>
+                <label><input type="checkbox" id="show-possible" checked> Show possible relations</label>
+                <div class="filter-section possible-filter">{possible_checkboxes}</div>
+            </div>
+            <div class="tab-content" id="tab-entity">
+                <button id="copy-btn" type="button">Copy summary</button>
+                <div id="entity-detail"><p style="color:#888;">Ctrl/Cmd+Click a node in the graph to view its details here.</p></div>
+            </div>
+        </div>
+        <div id="graph">
+            <div id="hint">Ctrl/Cmd+Click a node &rarr; details</div>
+        </div>
+    </div>
+
+    <script>
+        const allNodes = {nodes_json};
+        const allEdges = {edges_json};
+
+        // vis-network renders HTML tooltips only when the title is a DOM
+        // element; plain strings are inserted via innerText. Convert the
+        // generated title strings so <b>/<br> render as markup/newlines.
+        allNodes.forEach(n => {{
+            const el = document.createElement('div');
+            el.innerHTML = n.title;
+            n.title = el;
+        }});
+
+        const nodes = new vis.DataSet(allNodes);
+        const edges = new vis.DataSet(allEdges);
+
+        const container = document.getElementById('graph');
+        const data = {{ nodes: nodes, edges: edges }};
+        const options = {{
+            layout: {{
+                hierarchical: {{ enabled: false }}
+            }},
+            physics: {{
+                enabled: false
+            }},
+            edges: {{
+                smooth: {{ type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.4 }},
+                width: 1
+            }},
+            nodes: {{
+                borderWidth: 2,
+                shadow: true
+            }},
+            interaction: {{
+                hover: true,
+                tooltipDelay: 200,
+                dragView: true,
+                zoomView: true
+            }}
+        }};
+
+        const network = new vis.Network(container, data, options);
+        network.fit();
+
+        const baseColors = {{}};
+        allNodes.forEach(n => {{
+            baseColors[n.id] = {{
+                background: n.color.background,
+                border: n.color.border,
+                font: n.font.color
+            }};
+        }});
+
+        let selectedNode = null;
+
+        function hexToRgba(hex, alpha) {{
+            const h = hex.replace('#', '');
+            const r = parseInt(h.substring(0, 2), 16);
+            const g = parseInt(h.substring(2, 4), 16);
+            const b = parseInt(h.substring(4, 6), 16);
+            return `rgba(${{r}},${{g}},${{b}},${{alpha}})`;
+        }}
+
+        function enabledRelTypes() {{
+            const enabled = new Set();
+            document.querySelectorAll('input[data-rel]:checked').forEach(cb => enabled.add(cb.dataset.rel));
+            return enabled;
+        }}
+
+        function enabledPossibleRelTypes() {{
+            const enabled = new Set();
+            document.querySelectorAll('input[data-possible-rel]:checked').forEach(cb => enabled.add(cb.dataset.possibleRel));
+            return enabled;
+        }}
+
+        function showPossibleChecked() {{
+            return document.getElementById('show-possible').checked;
+        }}
+
+        function refresh() {{
+            const query = document.getElementById('search').value.toLowerCase();
+            const enabled = enabledRelTypes();
+            const possibleEnabled = enabledPossibleRelTypes();
+            const showPossible = showPossibleChecked();
+
+            const nodeUpdates = allNodes.map(n => ({{
+                id: n.id,
+                hidden: query ? !n.label.toLowerCase().includes(query) : false
+            }}));
+            nodes.update(nodeUpdates);
+
+            const related = new Set();
+            if (selectedNode !== null) {{
+                related.add(selectedNode);
+            }}
+
+            let possibleCount = 0;
+            const edgeUpdates = allEdges.map(e => {{
+                let visible;
+                if (e.possible) {{
+                    visible = showPossible && selectedNode !== null && possibleEnabled.has(e.label);
+                }} else {{
+                    visible = enabled.has(e.label);
+                }}
+                if (visible && selectedNode !== null) {{
+                    visible = (e.from === selectedNode || e.to === selectedNode);
+                }}
+                if (visible) {{
+                    related.add(e.from);
+                    related.add(e.to);
+                    if (e.possible) possibleCount += 1;
+                }}
+                return {{ id: e.id, hidden: !visible }};
+            }});
+            edges.update(edgeUpdates);
+
+            applyHighlight(selectedNode, related);
+            updateFocusLabel(possibleCount);
+        }}
+
+        function applyHighlight(selectedNode, related) {{
+            if (selectedNode === null) {{
+                const resets = allNodes.map(n => ({{
+                    id: n.id,
+                    color: {{
+                        background: baseColors[n.id].background,
+                        border: baseColors[n.id].border,
+                        highlight: {{ background: baseColors[n.id].background, border: '#000' }}
+                    }},
+                    font: {{ color: baseColors[n.id].font, size: 14 }},
+                    borderWidth: 2
+                }}));
+                nodes.update(resets);
+                return;
+            }}
+
+            const updates = allNodes.map(n => {{
+                const base = baseColors[n.id];
+                if (related.has(n.id)) {{
+                    return {{
+                        id: n.id,
+                        color: {{
+                            background: base.background,
+                            border: base.border,
+                            highlight: {{ background: base.background, border: '#000' }}
+                        }},
+                        font: {{ color: base.font, size: 14 }},
+                        borderWidth: n.id === selectedNode ? 4 : 2
+                    }};
+                }}
+                return {{
+                    id: n.id,
+                    color: {{
+                        background: hexToRgba(base.background, 0.15),
+                        border: hexToRgba(base.border, 0.15),
+                        highlight: {{ background: hexToRgba(base.background, 0.15), border: '#000' }}
+                    }},
+                    font: {{ color: 'rgba(255,255,255,0.35)', size: 14 }},
+                    borderWidth: 2
+                }};
+            }});
+            nodes.update(updates);
+        }}
+
+        function updateFocusLabel(possibleCount) {{
+            if (selectedNode === null) {{
+                document.getElementById('focus-label').innerHTML = '';
+                return;
+            }}
+            let html = `<b>Focus:</b> ${{escapeHtml(selectedNode)}} <span style="color:#888;">(click again to clear)</span>`;
+            if (possibleCount > 0) {{
+                html += `<br><span style="color:#AAAAAA;">${{possibleCount}} possible relation${{possibleCount > 1 ? 's' : ''}}</span>`;
+            }}
+            document.getElementById('focus-label').innerHTML = html;
+        }}
+
+        document.getElementById('search').addEventListener('input', refresh);
+        document.querySelectorAll('input[data-rel]').forEach(cb => cb.addEventListener('change', refresh));
+        document.querySelectorAll('input[data-possible-rel]').forEach(cb => cb.addEventListener('change', refresh));
+        document.getElementById('show-possible').addEventListener('change', refresh);
+
+        function switchTab(tab) {{
+            const overviewTab = document.getElementById('tab-overview');
+            const entityTab = document.getElementById('tab-entity');
+            const overviewBtn = document.getElementById('tab-btn-overview');
+            const entityBtn = document.getElementById('tab-btn-entity');
+            if (tab === 'entity') {{
+                overviewTab.style.display = 'none';
+                entityTab.style.display = 'block';
+                overviewBtn.classList.remove('active');
+                entityBtn.classList.add('active');
+            }} else {{
+                overviewTab.style.display = 'block';
+                entityTab.style.display = 'none';
+                overviewBtn.classList.add('active');
+                entityBtn.classList.remove('active');
+            }}
+        }}
+
+        document.getElementById('tab-btn-overview').addEventListener('click', function() {{ switchTab('overview'); }});
+        document.getElementById('tab-btn-entity').addEventListener('click', function() {{ switchTab('entity'); }});
+
+        let currentDetailText = '';
+
+        function escapeHtml(s) {{
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }}
+
+        // Render Markdown-style links ([label](https://...)) as clickable
+        // anchors while escaping all other HTML in the surrounding text.
+        const MARKDOWN_LINK_RE = /\\[([^\\]]+)\\]\\((https?:\\/\\/[^\\s)]+)\\)/g;
+
+        function linkify(text) {{
+            const escaped = escapeHtml(text);
+            return escaped.replace(MARKDOWN_LINK_RE, function(match, label, url) {{
+                return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+            }});
+        }}
+
+        function fmt(v) {{
+            if (v !== null && typeof v === 'object') {{ return JSON.stringify(v); }}
+            return String(v);
+        }}
+
+        function formatAttrs(obj) {{
+            if (!obj || Object.keys(obj).length === 0) {{ return '<p style="color:#888;">&mdash;</p>'; }}
+            let html = '<table class="attr-table">';
+            for (const k in obj) {{
+                const val = fmt(obj[k]);
+                html += '<tr><td class="k">' + escapeHtml(k) + '</td><td>' + linkify(val) + '</td></tr>';
+            }}
+            html += '</table>';
+            return html;
+        }}
+
+        function relationList(items) {{
+            if (!items || items.length === 0) {{ return '<p style="color:#888;">&mdash;</p>'; }}
+            let html = '<ul>';
+            items.forEach(function(i) {{ html += '<li>' + escapeHtml(i) + '</li>'; }});
+            html += '</ul>';
+            return html;
+        }}
+
+        function buildDetailText(n) {{
+            const lines = [];
+            lines.push(n.id);
+            lines.push('Schema: ' + n.schema);
+            lines.push('Namespace: ' + n.namespace);
+            lines.push('Subclasses: ' + n.subclassCount + ', Parts: ' + n.partCount + ', Instances: ' + n.instanceCount);
+            lines.push('');
+            lines.push('Definition:');
+            lines.push(n.definition || '(none)');
+            lines.push('');
+            lines.push('Description:');
+            lines.push(n.description || '(none)');
+            const ess = n.essentialAttributes || {{}};
+            if (Object.keys(ess).length) {{
+                lines.push('');
+                lines.push('Essential attributes:');
+                for (const k in ess) {{ lines.push('  ' + k + ': ' + fmt(ess[k])); }}
+            }}
+            const acc = n.accidentalAttributes || {{}};
+            if (Object.keys(acc).length) {{
+                lines.push('');
+                lines.push('Accidental attributes:');
+                for (const k in acc) {{ lines.push('  ' + k + ': ' + fmt(acc[k])); }}
+            }}
+            const feat = n.essentialFeatures || {{}};
+            if (Object.keys(feat).length) {{
+                lines.push('');
+                lines.push('Essential features:');
+                lines.push('  ' + JSON.stringify(feat));
+            }}
+            const out = n.relationsOut || [];
+            if (out.length) {{
+                lines.push('');
+                lines.push('Outgoing relations:');
+                out.forEach(function(r) {{ lines.push('  ' + r); }});
+            }}
+            const inn = n.relationsIn || [];
+            if (inn.length) {{
+                lines.push('');
+                lines.push('Incoming relations:');
+                inn.forEach(function(r) {{ lines.push('  ' + r); }});
+            }}
+            return lines.join('\\n');
+        }}
+
+        function renderEntityDetail(id) {{
+            const n = allNodes.find(function(x) {{ return x.id === id; }});
+            if (!n) {{ return; }}
+            currentDetailText = buildDetailText(n);
+            let html = '<h2>' + escapeHtml(n.id) + '</h2>';
+            html += '<div class="meta">Schema: ' + escapeHtml(n.schema) + ' &middot; Namespace: ' + escapeHtml(n.namespace) + '</div>';
+            html += '<div class="meta">Subclasses: ' + n.subclassCount + ' &middot; Parts: ' + n.partCount + ' &middot; Instances: ' + n.instanceCount + '</div>';
+            html += '<h4>Definition</h4><p>' + (linkify(n.definition) || '&mdash;') + '</p>';
+            html += '<h4>Description</h4><p style="white-space:pre-wrap;">' + (linkify(n.description) || '&mdash;') + '</p>';
+            if (Object.keys(n.essentialAttributes || {{}}).length) {{ html += '<h4>Essential Attributes</h4>' + formatAttrs(n.essentialAttributes); }}
+            if (Object.keys(n.accidentalAttributes || {{}}).length) {{ html += '<h4>Accidental Attributes</h4>' + formatAttrs(n.accidentalAttributes); }}
+            if (Object.keys(n.essentialFeatures || {{}}).length) {{ html += '<h4>Essential Features</h4>' + formatAttrs(n.essentialFeatures); }}
+            html += '<h4>Outgoing Relations</h4>' + relationList(n.relationsOut);
+            html += '<h4>Incoming Relations</h4>' + relationList(n.relationsIn);
+            document.getElementById('entity-detail').innerHTML = html;
+        }}
+
+        function showEntity(id) {{
+            renderEntityDetail(id);
+            switchTab('entity');
+        }}
+
+        function fallbackCopy(text, onDone) {{
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try {{ ok = document.execCommand('copy'); }} catch (e) {{}}
+            document.body.removeChild(ta);
+            onDone(ok);
+        }}
+
+        function copySummary() {{
+            if (!currentDetailText) {{ return; }}
+            const onDone = function(ok) {{
+                const btn = document.getElementById('copy-btn');
+                const original = btn.textContent;
+                btn.textContent = ok ? 'Copied!' : 'Copy failed';
+                setTimeout(function() {{ btn.textContent = original; }}, 2000);
+            }};
+            if (navigator.clipboard && window.isSecureContext) {{
+                navigator.clipboard.writeText(currentDetailText).then(function() {{ onDone(true); }}, function() {{ fallbackCopy(currentDetailText, onDone); }});
+            }} else {{
+                fallbackCopy(currentDetailText, onDone);
+            }}
+        }}
+
+        document.getElementById('copy-btn').addEventListener('click', copySummary);
+
+        network.on('click', function(params) {{
+            if (params.nodes.length > 0) {{
+                const id = params.nodes[0];
+                const srcEvent = params.event ? params.event.srcEvent : null;
+                if (srcEvent && (srcEvent.ctrlKey || srcEvent.metaKey)) {{
+                    if (srcEvent.preventDefault) {{ srcEvent.preventDefault(); }}
+                    showEntity(id);
+                    return;
+                }}
+                selectedNode = (selectedNode === id) ? null : id;
+                refresh();
+                renderEntityDetail(id);
+            }}
+        }});
+    </script>
+</body>
+</html>"""
+
+
+def dependency_closure(seed, relations, entities):
+    """Entities reachable from `seed` by dependency edges (child -> parent),
+    transitively, plus the root `entity`. `disjointUnionOf` contributes the
+    member -> union direction so the chain reaches `entity`."""
+    deps = defaultdict(set)
+    for rel in relations:
+        t = rel["type"]
+        if t in DEPENDENCY_TYPES:
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    deps[d].add(r)
+        elif t == "disjointUnionOf":
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    deps[r].add(d)
+
+    keep = set()
+    stack = [s for s in seed if s in entities]
+    while stack:
+        x = stack.pop()
+        if x in keep:
+            continue
+        keep.add(x)
+        for p in deps.get(x, ()):
+            if p in entities and p not in keep:
+                stack.append(p)
+    if "entity" in entities:
+        keep.add("entity")
+    return keep
+
+
+def main():
+    print("Parsing entities...")
+    own_entities = parse_entities(ENTITIES_DIR)
+    base_entities = parse_entities(BASE_ENTITIES_DIR)
+    all_entities = dict(base_entities)
+    all_entities.update(own_entities)
+    print(f"  Own: {len(own_entities)}, base: {len(base_entities)}")
+
+    print("Parsing relations...")
+    relations = parse_relations(BASE_RELATIONS_DIR) + parse_relations(RELATIONS_DIR)
+    print(f"  Found {len(relations)} relations")
+
+    print("Selecting geometry namespace and its dependency closure to `entity`...")
+    seed = {n for n, e in own_entities.items() if e.get("namespace") == "geometry"}
+    keep = dependency_closure(seed, relations, all_entities)
+    entities = {n: e for n, e in all_entities.items() if n in keep}
+    print(f"  Kept {len(entities)} entities: {', '.join(sorted(entities))}")
+
+    print("Filtering out instances (geometry-namespace entities are always kept)...")
+    instances = identify_instances(relations)
+    entities = {
+        k: v for k, v in entities.items()
+        if k not in instances or v.get("namespace") == "geometry"
+    }
+    print(f"  Remaining classes: {len(entities)}")
+
+    print("Restoring all partOf endpoints (incl. subrelations and meta entities)...")
+    part_of_family = compute_part_of_family()
+    part_of_endpoints = set()
+    for rel in relations:
+        if rel["type"] in part_of_family:
+            part_of_endpoints.update(rel["domain"])
+            part_of_endpoints.update(rel["range"])
+    restored = sorted(
+        n for n in part_of_endpoints if n in all_entities and n not in entities
+    )
+    for name in restored:
+        entities[name] = all_entities[name]
+    print(f"  partOf family: {', '.join(sorted(part_of_family))}")
+    print(f"  Restored {len(restored)} endpoints")
+    missing = sorted(n for n in part_of_endpoints if n not in all_entities)
+    if missing:
+        print(f"  WARNING: partOf endpoints without an entity file: {', '.join(missing)}")
+
+    print("Restoring classes of rendered instances...")
+    restored_classes = restore_instance_classes(entities, relations, all_entities)
+    print(f"  Restored {len(restored_classes)} instance classes")
+
+    print("Ensuring every geometry entity links to `entity`...")
+    relations, dangling = ensure_geometry_paths_to_entity(entities, relations)
+    if dangling:
+        print(f"  Added implicit `subclassOf entity` for: {', '.join(sorted(dangling))}")
+    else:
+        print("  All geometry entities already reach `entity`")
+
+    geometry_names = sorted(n for n, e in entities.items() if e.get("namespace") == "geometry")
+    geometry_missing = sorted(n for n in own_entities if n not in entities)
+    print(f"  Geometry entities rendered: {len(geometry_names)}/{len(own_entities)}")
+    if geometry_missing:
+        print(f"  WARNING: geometry entities not rendered: {', '.join(geometry_missing)}")
+
+    print("Computing hierarchical levels...")
+    levels = compute_levels(entities, relations)
+    lifted = ensure_instances_below_classes(entities, relations, levels)
+    if lifted:
+        print(f"  Lifted instances above their classes: {', '.join(lifted)}")
+    else:
+        print("  All instances are below their classes")
+    level_dist = defaultdict(int)
+    for l in levels.values():
+        level_dist[l] += 1
+    print(f"  Level distribution: {dict(sorted(level_dist.items()))}")
+
+    print("Counting relations...")
+    subclass_counts = count_transitive_subclasses(entities, relations)
+    part_counts = count_parts(entities, relations)
+    instance_counts = count_instances(entities, relations)
+
+    total_counts = {}
+    for name in entities:
+        total_counts[name] = subclass_counts.get(name, 0) + part_counts.get(name, 0) + instance_counts.get(name, 0)
+
+    print("  Top 10 by total count:")
+    for name, count in sorted(total_counts.items(), key=lambda x: -x[1])[:10]:
+        sc = subclass_counts.get(name, 0)
+        pc = part_counts.get(name, 0)
+        ic = instance_counts.get(name, 0)
+        print(f"    {count:3d}  {name} (sub:{sc} part:{pc} inst:{ic})")
+
+    print("Computing positions...")
+    positions = compute_positions(entities, levels, total_counts)
+
+    print("Parsing relation schemas...")
+    possible_relations = parse_relation_schemas(entities)
+    print(f"  Found {len(possible_relations)} possible relations from schemas")
+
+    print("Building graph data...")
+    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations)
+
+    print("Generating HTML...")
+    html_text = generate_html(graph_data)
+
+    OUTPUT_HTML.parent.mkdir(parents=True, exist_ok=True)
+    with open(OUTPUT_HTML, "w", encoding="utf-8") as f:
+        f.write(html_text)
+
+    print(f"Done! Open: {OUTPUT_HTML}")
+
+
+if __name__ == "__main__":
+    main()
