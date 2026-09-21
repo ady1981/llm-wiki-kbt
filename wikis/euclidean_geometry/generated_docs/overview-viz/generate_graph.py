@@ -12,10 +12,21 @@ REQUIREMENTS:
   (e.g. `conceptuallyContainedIn`, `compositionallyPartOf`,
   `spatiallyLocatedIn`, `structuralPartOf`); membership is decided by walking
   the schema `extends` chain, not by a hard-coded list. These are rendered as
-  cross-links only: containment is NOT a dependency, so it MUST NOT pull in a
-  node, extend a link path to `entity`, or affect the hierarchy. Unrelated
-  base-ontology `partOf`-family relations (e.g. `cause compositionallyPartOf
-  experiment`) are out of scope and MUST NOT be rendered.
+  cross-links, and containment is NOT a dependency, so it MUST NOT pull in a
+  node or extend a link path to `entity`. It DOES, however, order the vertical
+  hierarchy (see the part/whole requirement below). Unrelated base-ontology
+  `partOf`-family relations (e.g. `cause compositionallyPartOf experiment`) are
+  out of scope and MUST NOT be rendered.
+- EVERY rendered part entity MUST sit strictly BELOW its whole entity in the
+  vertical hierarchy, i.e. for every geometry-connected `partOf`-family relation
+  the part (domain) MUST have a greater level than the whole (range). For
+  example `euclidean geometry frame of reference` MUST be below `euclidean
+  geometry perspective of consideration`, and `Euclid common notion 1` MUST be
+  below `euclidean plane geometry`. `compute_levels` follows containment as a
+  hierarchy edge (whole is the parent, part the child); a cycle that would push
+  a part to or above its whole is lifted so `level(part) > level(whole)` always
+  holds. Containment never adds a node: only relations whose endpoints are
+  already rendered contribute a level.
 - Both endpoints of every geometry-connected `partOf`-family relation MUST be
   present as nodes, including meta_ontology entities and entities that would
   otherwise be filtered out as instances (e.g. the wiki's perspective of
@@ -30,8 +41,10 @@ REQUIREMENTS:
   entity up to `entity`: `subclassOf`/`dependsOn`/`instanceDependsOn`/
   `instanceOf` run domain -> range, while `disjointUnionOf` runs member -> union.
   Containment (`partOf` family) is NOT a dependency and never contributes to a
-  link path, to node inclusion, or to the hierarchy. The rendered hierarchy
-  (`compute_levels`) MUST follow these same dependency edges, `instanceOf`
+  link path or to node inclusion, but it DOES order the rendered hierarchy
+  (whole above part), so `compute_levels` follows containment edges for
+  placement in addition to these dependency edges. The rendered hierarchy
+  (`compute_levels`) MUST follow the dependency edges, `instanceOf`
   included, so an entity is placed under the class it is an instance of rather
   than directly under `entity`. For example:
   `euclidean geometry perspective of consideration --instanceOf-->
@@ -41,8 +54,8 @@ REQUIREMENTS:
   path to `entity` exists through the actual dependency relations, the implicit
   default `subclassOf entity` (AGENTS.md: all entities are subclasses of
   `entity`) is materialized as an edge so the node joins the tree (this applies
-  to the geometry parts that only carry `partOf` links, e.g. `euclidean geometry
-  frame of reference`).
+  to a geometry entity that only carries `partOf` links and no dependency
+  relation).
 - EVERY instance (`instanceOf` domain) MUST be rendered BELOW its class
   (`instanceOf` range) in the vertical hierarchy. `compute_levels` treats
   `instanceOf` like any other dependency edge, classes dropped by the instance
@@ -57,10 +70,20 @@ REQUIREMENTS:
   (`compute_has_part_family`), not by a hard-coded list. Geometry edges are
   preserved (e.g. `hasPremise`/`hasConclusion` between geometry proofs, or
   `angle disjointWith circle`).
+- For a double-direction link -- a relation and its backward-directional
+  counterpart holding between the same two entities in opposite directions
+  (e.g. `hasConceptualPart`/`conceptuallyContainedIn`, `contains`/`liesOn`,
+  `hasPart`/`partOf`) -- both links are kept, but the inverse link MUST render
+  only the DIRECT relation name; the inverse name is NOT printed on the link.
+  The direct/backward pairing is derived from the schema `extends` chain and
+  description (`compute_inverse_relations`), not from a hand-written list; a
+  backward link whose direct counterpart is absent between the same pair (e.g.
+  `hasPremise`/`hasConclusion`) keeps its own name.
 """
 
 import html
 import json
+import re
 import yaml
 from collections import defaultdict, deque
 from pathlib import Path
@@ -122,6 +145,22 @@ RELATION_STYLES = {
 }
 
 REVERSED_EDGE_TYPES = ("subclassOf", "partOf")
+
+# Backward relation -> direct relation, for schemas whose backward direction is
+# not stated in prose. The prose-declared pairs (hasConceptualPart,
+# hasCompositionalPart, hasSpatialPart, hasStructuralPart, hasPremise,
+# hasConclusion, hasQuantifiedStatement, superclassOf, contains) are discovered
+# by compute_inverse_relations() instead; `hasPart` is the bare root of the
+# backward family and has no "backward-directional relation to ..." sentence.
+INVERSE_RELATION_OVERRIDES = {
+    "hasPart": "partOf",
+}
+
+# A schema description sentence of the form "the backward-directional relation
+# to `x_schema`" (or "... counterpart of x_schema") names the direct relation.
+BACKWARD_DIRECTION_RE = re.compile(
+    r"backward-directional\s+(?:relation|counterpart)\s+(?:to|of)\s+`?([A-Za-z0-9_]+)`?"
+)
 
 # Explicit short labels for long entity names (e.g. "perspective of consideration"
 # -> "perspective"). ABBREVIATIONS only suggests a preferred short name; the
@@ -269,6 +308,19 @@ def load_schema_items(schemas_dir=None):
     return items
 
 
+def load_all_schemas():
+    """Every schema item from the wiki and the base meta_ontology.
+
+    The wiki schemas are merged over the base ones so a wiki can extend or
+    restate a base schema. Used for `extends`-chain walking and for deriving
+    inverse (backward-directional) relations.
+    """
+    schemas = {}
+    schemas.update(load_schema_items(SCHEMAS_DIR))
+    schemas.update(load_schema_items(BASE_WIKI_DIR / "schemas"))
+    return schemas
+
+
 def schema_extends(schemas, schema_name, ancestor_name):
     """Whether `schema_name` equals or transitively extends `ancestor_name`."""
     seen = set()
@@ -292,9 +344,7 @@ def schema_family(ancestor_schema):
     automatically instead of being listed by hand. The ancestor relation itself
     is always included.
     """
-    schemas = {}
-    schemas.update(load_schema_items(SCHEMAS_DIR))
-    schemas.update(load_schema_items(BASE_WIKI_DIR / "schemas"))
+    schemas = load_all_schemas()
     family = set()
     for name in schemas:
         if schema_extends(schemas, name, ancestor_schema):
@@ -313,6 +363,57 @@ def compute_part_of_family():
 def compute_has_part_family():
     """Backward `hasPart` family: `hasPart` and every subrelation of `hasPart_schema`."""
     return schema_family("hasPart_schema")
+
+
+def compute_inverse_relations():
+    """Map every backward-directional relation to its direct relation.
+
+    A "double-direction link" is a pair of relations that hold between the same
+    two entities in opposite directions, one declared as the backward-directional
+    counterpart of the other (e.g. `hasConceptualPart` / `conceptuallyContainedIn`,
+    `contains` / `liesOn`, `hasPart` / `partOf`). The direct name is the one used
+    when rendering such a link.
+
+    The mapping is derived from the schema `extends` chain and the schema
+    description, not from a hand-written list: a schema whose description says
+    "the backward-directional relation to `X_schema`" is the inverse of `X`, and
+    that inverse is inherited by every schema extending it (e.g. `hasPremise`,
+    `hasConclusion` and `hasQuantifiedStatement` are backward counterparts of
+    `structuralPartOf` through `hasStructuralPart_schema`). Relations whose
+    backward direction is not stated in prose are supplied by
+    `INVERSE_RELATION_OVERRIDES`. Returns `{backward_type: direct_type}`.
+    """
+    schemas = load_all_schemas()
+
+    def as_rel_type(schema_name):
+        return schema_name[:-7] if schema_name.endswith("_schema") else schema_name
+
+    inverse_schema = {}
+    for name, schema in schemas.items():
+        match = BACKWARD_DIRECTION_RE.search(schema.get("description") or "")
+        if match:
+            target = match.group(1)
+            if not target.endswith("_schema"):
+                target += "_schema"
+            inverse_schema[name] = target
+
+    changed = True
+    while changed:
+        changed = False
+        for name, schema in schemas.items():
+            if name in inverse_schema:
+                continue
+            parent = schema.get("extends")
+            if parent in inverse_schema:
+                inverse_schema[name] = inverse_schema[parent]
+                changed = True
+
+    inverse = {
+        as_rel_type(backward): as_rel_type(direct)
+        for backward, direct in inverse_schema.items()
+    }
+    inverse.update(INVERSE_RELATION_OVERRIDES)
+    return inverse
 
 
 def geometry_connected_part_of_endpoints(relations, geometry_names, part_of_family):
@@ -364,7 +465,7 @@ def resolve_schema_attr(schema_name, key, schemas):
 
 
 def parse_relation_schemas(entities):
-    schemas = load_schema_items()
+    schemas = load_all_schemas()
     possible_relations = []
     for name in sorted(schemas):
         domain = resolve_schema_attr(name, "domain", schemas)
@@ -482,6 +583,30 @@ def restore_instance_classes(entities, relations, all_entities):
     return sorted(set(restored))
 
 
+def containment_pairs(entities, relations, part_of_family):
+    """Return unique `(part, whole)` pairs for rendered partOf-family relations.
+
+    The part is the relation `domain`, the whole the `range` (AGENTS.md: for
+    `{part} {relation} {whole}` the relation is read part -> whole). Only
+    relations whose endpoints are both rendered contribute, so containment
+    orders the hierarchy without ever pulling in a new node.
+    """
+    pairs = []
+    seen = set()
+    for rel in relations:
+        if rel["type"] not in part_of_family:
+            continue
+        for part in rel["domain"]:
+            for whole in rel["range"]:
+                if part == whole or part not in entities or whole not in entities:
+                    continue
+                key = (part, whole)
+                if key not in seen:
+                    seen.add(key)
+                    pairs.append(key)
+    return pairs
+
+
 def ensure_instances_below_classes(entities, relations, levels):
     """Guarantee every rendered instance sits strictly below its class.
 
@@ -530,6 +655,52 @@ def ensure_instances_below_classes(entities, relations, levels):
     return sorted(set(lifted))
 
 
+def ensure_parts_below_wholes(entities, relations, levels, part_of_family):
+    """Guarantee every rendered part sits strictly below its whole.
+
+    For every partOf-family relation whose endpoints are rendered, the part
+    MUST have a strictly greater vertical level than its whole. `compute_levels`
+    follows containment like a hierarchy edge, so this already holds for the
+    acyclic case; if a cycle pushes a part to or above its whole, the part and
+    everything beneath it are lifted until `level(part) > level(whole)`. Returns
+    the list of lifted entity names.
+    """
+    children = defaultdict(set)
+    for rel in relations:
+        if rel["type"] in DEPENDENCY_TYPES:
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    if d in entities and r in entities:
+                        children[r].add(d)
+        elif rel["type"] == "disjointUnionOf":
+            for d in rel["domain"]:
+                for r in rel["range"]:
+                    if d in entities and r in entities:
+                        children[d].add(r)
+    for part, whole in containment_pairs(entities, relations, part_of_family):
+        children[whole].add(part)
+
+    lifted = []
+    for part, whole in containment_pairs(entities, relations, part_of_family):
+        if part not in levels or whole not in levels:
+            continue
+        if levels[part] > levels[whole]:
+            continue
+        seen = set()
+        queue = deque([(part, levels[whole] + 1)])
+        while queue:
+            node, lvl = queue.popleft()
+            if node in seen or node not in levels:
+                continue
+            seen.add(node)
+            if levels[node] < lvl:
+                levels[node] = lvl
+                lifted.append(node)
+            for child in children.get(node, ()):
+                queue.append((child, lvl + 1))
+    return sorted(set(lifted))
+
+
 def build_identity_groups(entities, relations):
     parent = {}
 
@@ -557,7 +728,7 @@ def build_identity_groups(entities, relations):
     return {name: find(name) for name in entities}
 
 
-def compute_levels(entities, relations):
+def compute_levels(entities, relations, part_of_family=frozenset()):
     """Assign each entity a hierarchy level from the root `entity`.
 
     The rendered tree follows the same directed dependency edges as the link
@@ -566,6 +737,11 @@ def compute_levels(entities, relations):
     `instanceOf`, so an entity that is an instance of a class is placed under
     that class instead of being attached directly to `entity`. `disjointUnionOf`
     runs member (range) -> union (domain).
+
+    Containment also orders the tree: for every rendered partOf-family relation
+    the part (domain) is a child of its whole (range), so a part is always
+    placed below its whole. Containment never adds a node, since both endpoints
+    must already be rendered.
     """
     group_of = build_identity_groups(entities, relations)
 
@@ -587,6 +763,13 @@ def compute_levels(entities, relations):
                 groups_with_superclass.add(child_group)
                 if child_group != parent_group:
                     children[parent_group].add(child_group)
+
+    for part, whole in containment_pairs(entities, relations, part_of_family):
+        part_group = group_of[part]
+        whole_group = group_of[whole]
+        groups_with_superclass.add(part_group)
+        if part_group != whole_group:
+            children[whole_group].add(part_group)
 
     root = group_of["entity"] if "entity" in entities else None
     if root is not None:
@@ -623,7 +806,7 @@ def compute_levels(entities, relations):
         for name, group in group_of.items():
             names_by_group[group].append(name)
         affected = sorted(n for g in cyclic_groups for n in names_by_group[g])
-        print(f"  WARNING: cycle in subclassOf/instanceOf/dependsOn/disjointUnionOf affects: {', '.join(affected)}")
+        print(f"  WARNING: cycle in subclassOf/instanceOf/dependsOn/disjointUnionOf/partOf affects: {', '.join(affected)}")
         print("  These entities are placed at the bottom level; fix the cycle in the data")
         bottom = max(group_levels.values()) + 1
         for group in cyclic_groups:
@@ -749,7 +932,9 @@ def compute_abbreviations(entities, total_counts):
     return {name: cand for cand, name in used.items()}
 
 
-def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, dependency_node_exclusions=frozenset()):
+def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, dependency_node_exclusions=frozenset(), inverse_relations=None):
+    inverse_relations = inverse_relations or {}
+
     def is_geometry(name):
         return entities[name]["namespace"] == "geometry"
 
@@ -822,6 +1007,35 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             "instanceCount": ic,
         })
 
+    # Every relation that will actually be rendered, keyed by unordered endpoint
+    # pair and relation type. Used to decide whether a backward-directional link
+    # has its direct counterpart between the same two entities.
+    relation_pairs = set()
+    for rel in relations:
+        for d in rel["domain"]:
+            for r in rel["range"]:
+                if d in entities and r in entities and not suppress_dependency_link(rel["type"], d, r):
+                    relation_pairs.add((frozenset((d, r)), rel["type"]))
+    for rel in possible_relations:
+        d, r = rel["domain"], rel["range"]
+        if d in entities and r in entities and not suppress_dependency_link(rel["type"], d, r):
+            relation_pairs.add((frozenset((d, r)), rel["type"]))
+
+    def display_type(rel_type, d, r):
+        """Name a link with its direct relation when the inverse is also present.
+
+        For a double-direction link (e.g. `hasConceptualPart` /
+        `conceptuallyContainedIn`, `contains` / `liesOn`) the backward link
+        renders only the direct relation name; the inverse name is not printed.
+        """
+        direct = inverse_relations.get(rel_type)
+        if direct and (frozenset((d, r)), direct) in relation_pairs:
+            return direct
+        return rel_type
+
+    def display_label(rel_type):
+        return RELATION_STYLES.get(rel_type, {"label": rel_type})["label"]
+
     edges = []
     edge_id = 0
     actual_keys = set()
@@ -834,18 +1048,20 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
                 if d in entities and r in entities:
                     if suppress_dependency_link(rel_type, d, r):
                         continue
-                    present_types.add(rel_type)
+                    display = display_type(rel_type, d, r)
+                    label = display_label(display)
+                    present_types.add(display)
                     frm = r if rel_type in REVERSED_EDGE_TYPES else d
                     to = d if rel_type in REVERSED_EDGE_TYPES else r
                     edge = {
                         "id": edge_id,
                         "from": frm,
                         "to": to,
-                        "label": style["label"],
+                        "label": label,
                         "color": {"color": style["color"]},
                         "dashes": style["dashes"],
                         "arrows": "to",
-                        "title": f"{html.escape(style['label'])}: {html.escape(d)} → {html.escape(r)}",
+                        "title": f"{html.escape(label)}: {html.escape(d)} → {html.escape(r)}",
                         "font": {"size": 10, "align": "middle", "color": style["color"]},
                         "possible": False,
                     }
@@ -867,6 +1083,8 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             continue
         if suppress_dependency_link(rel_type, d, r):
             continue
+        display = display_type(rel_type, d, r)
+        label = display_label(display)
         frm = r if rel_type in REVERSED_EDGE_TYPES else d
         to = d if rel_type in REVERSED_EDGE_TYPES else r
         if (frm, to, rel_type) in actual_keys:
@@ -875,11 +1093,11 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             "id": edge_id,
             "from": frm,
             "to": to,
-            "label": rel_type,
+            "label": label,
             "color": {"color": POSSIBLE_COLOR},
             "dashes": POSSIBLE_DASHES,
             "arrows": "to",
-            "title": f"{html.escape(rel_type)} (possible): {html.escape(d)} → {html.escape(r)}",
+            "title": f"{html.escape(label)} (possible): {html.escape(d)} → {html.escape(r)}",
             "font": {"size": 10, "align": "middle", "color": POSSIBLE_COLOR},
             "possible": True,
             "hidden": True,
@@ -1445,12 +1663,17 @@ def main():
         print(f"  WARNING: geometry entities not rendered: {', '.join(geometry_missing)}")
 
     print("Computing hierarchical levels...")
-    levels = compute_levels(entities, relations)
+    levels = compute_levels(entities, relations, part_of_family)
     lifted = ensure_instances_below_classes(entities, relations, levels)
     if lifted:
         print(f"  Lifted instances above their classes: {', '.join(lifted)}")
     else:
         print("  All instances are below their classes")
+    lifted_parts = ensure_parts_below_wholes(entities, relations, levels, part_of_family)
+    if lifted_parts:
+        print(f"  Lifted parts above their wholes: {', '.join(lifted_parts)}")
+    else:
+        print("  All parts are below their wholes")
     level_dist = defaultdict(int)
     for l in levels.values():
         level_dist[l] += 1
@@ -1483,8 +1706,12 @@ def main():
     dependency_node_exclusions = compute_has_part_family() | {"disjointWith"}
     print(f"  Excluded between dependency-only nodes: {', '.join(sorted(dependency_node_exclusions))}")
 
+    print("Computing inverse (backward-directional) relations...")
+    inverse_relations = compute_inverse_relations()
+    print(f"  Inverse pairs: {', '.join(f'{b} -> {d}' for b, d in sorted(inverse_relations.items()))}")
+
     print("Building graph data...")
-    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, dependency_node_exclusions)
+    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, dependency_node_exclusions, inverse_relations)
 
     print("Generating HTML...")
     html_text = generate_html(graph_data)
