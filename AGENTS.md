@@ -66,3 +66,4 @@ A wiki `wikis/{wiki}` folder consist of:
 - Every item inherits attribute values from its schema
 - Attribute values are **idempotent** - no overwrites allowed (it's allowed to overwrite undefined values)
 - Schema extension is allowed (without overwriting of existing defined attribute values)
+- Schema extension is subsumption for relation items: an item declared with an extending relation schema also asserts the extended relation (e.g. `a conceptuallyContainedIn b` entails `a partOf b`; `b hasConceptualPart a` entails `b hasPart a`), so the generic relation item is not duplicated alongside the specific one
