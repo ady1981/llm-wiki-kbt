@@ -1,5 +1,27 @@
 #!/usr/bin/env python3
-"""Generate interactive hierarchical visualization of meta_ontology wiki."""
+"""Generate interactive hierarchical visualization of meta_ontology wiki.
+
+REQUIREMENT: for a double-direction link (a relation and its inverse between the
+same two entities, e.g. partOf / hasPart) render only the direct relation name
+on the link; the inverse relation name MUST NOT be printed. The inverse edge is
+kept but its label is blanked (its tooltip still names the relation). Inverse
+relation types are derived from the schema lineage (see INVERSE_BASE_SCHEMAS).
+
+REQUIREMENT: every part entity MUST be placed under its whole entity in the
+hierarchy (e.g. "aspect" under "perspective of consideration"). A relation is a
+part relationship when its schema transitively extends a part base schema:
+PART_BASE_SCHEMAS (partOf lineage: domain is the part, range is the whole) or
+HAS_PART_BASE_SCHEMAS (hasPart lineage: domain is the whole, range is the part).
+Part relationship types are derived from the schema lineage, like the inverse
+ones, so newly added partOf-like relations keep parts below wholes automatically.
+
+REQUIREMENT: when several distinct relations connect the same two nodes in the
+same direction (e.g. both "subclassOf" and "disjointUnionOf" between "attribute"
+and "essential attribute"), only the most important one MUST be rendered.
+Importance is given by RELATION_PRIORITY (most important first) and is derived
+through the schema lineage, so sub-relations inherit their parent's importance;
+the less important edges are dropped from the graph entirely.
+"""
 
 import html
 import json
@@ -41,7 +63,50 @@ RELATION_STYLES = {
     "generalizesOver": {"color": "#8B4513", "dashes": False, "label": "generalizes"},
 }
 
-REVERSED_EDGE_TYPES = ("subclassOf", "partOf")
+# REQUIREMENT: every part entity MUST be placed under its whole entity in the
+# hierarchy (e.g. "aspect" under "perspective of consideration"). Part relation
+# types are derived from the schema lineage, never hardcoded:
+#   - a schema transitively extending partOf_schema places its domain (the part)
+#     under its range (the whole);
+#   - a schema transitively extending hasPart_schema places its range (the part)
+#     under its domain (the whole).
+# compute_levels() uses both lineages to give every part a strictly greater
+# depth than its whole, and build_graph_data() draws part/whole edges from whole
+# to part (subclassOf is always drawn this way too) so the part renders below.
+PART_BASE_SCHEMAS = ("partOf_schema",)
+HAS_PART_BASE_SCHEMAS = ("hasPart_schema",)
+REVERSED_EDGE_TYPES = ("subclassOf",)
+
+# REQUIREMENT: for a double-direction link (a relation and its inverse between
+# the same two entities, e.g. partOf / hasPart) render only the direct relation
+# name on the link; the inverse relation name MUST NOT be printed. The inverse
+# edge is kept but its label is blanked, so an inverse edge stays visible and
+# toggleable while the direct relation name is the only one shown.
+#
+# A relation type is inverse when its schema transitively extends one of these
+# backward-directional base schemas. This is derived from the schema lineage
+# rather than a hardcoded name list, so newly added has* relations are covered.
+INVERSE_BASE_SCHEMAS = ("hasPart_schema", "superclassOf_schema")
+
+# REQUIREMENT: when several distinct relations connect the same two nodes in the
+# same direction (e.g. both "subclassOf" and "disjointUnionOf" between "attribute"
+# and "essential attribute"), only the most important one MUST be rendered.
+#
+# Importance comes from this ordered list of base schemas (most important first).
+# A relation type inherits the rank of the first schema in its lineage that
+# appears here, so sub-relations (e.g. hasConceptualPart_schema via
+# hasPart_schema) rank together with their parent. Relation types outside every
+# prioritized lineage rank last.
+RELATION_PRIORITY = (
+    "subclassOf_schema",
+    "partOf_schema",
+    "hasPart_schema",
+    "disjointUnionOf_schema",
+    "disjointWith_schema",
+    "dependsOn_schema",
+    "sameIdentityAs_schema",
+    "generalizesOver_schema",
+)
 
 # Explicit short labels for long entity names (e.g. "perspective of consideration"
 # -> "perspective"). ABBREVIATIONS only suggests a preferred short name; the
@@ -197,6 +262,65 @@ def resolve_schema_attr(schema_name, key, schemas):
     return None
 
 
+def schema_lineage_reaches(schema_name, base_schemas, schemas):
+    seen = set()
+    current = schema_name
+    while current and current not in seen:
+        if current in base_schemas:
+            return True
+        seen.add(current)
+        schema = schemas.get(current)
+        if not schema:
+            return False
+        current = schema.get("extends")
+    return False
+
+
+def compute_relation_types_reaching(base_schemas):
+    schemas = load_schema_items()
+    types = set()
+    for name in schemas:
+        if name.endswith("_schema") and schema_lineage_reaches(name, base_schemas, schemas):
+            types.add(name[:-7])
+    return types
+
+
+def compute_inverse_relation_types():
+    return compute_relation_types_reaching(INVERSE_BASE_SCHEMAS)
+
+
+def compute_part_relation_types():
+    return (
+        compute_relation_types_reaching(PART_BASE_SCHEMAS),
+        compute_relation_types_reaching(HAS_PART_BASE_SCHEMAS),
+    )
+
+
+def compute_relation_priorities():
+    """Map every relation type to its importance rank (lower is more important).
+
+    The rank is the index of the first schema in RELATION_PRIORITY reached while
+    walking the schema's `extends` lineage, so sub-relations rank together with
+    their prioritized parent. Relation types outside every prioritized lineage
+    get the lowest rank (len(RELATION_PRIORITY)).
+    """
+    schemas = load_schema_items()
+    priorities = {}
+    for name in schemas:
+        if not name.endswith("_schema"):
+            continue
+        rank = len(RELATION_PRIORITY)
+        current = name
+        seen = set()
+        while current and current not in seen:
+            if current in RELATION_PRIORITY:
+                rank = min(rank, RELATION_PRIORITY.index(current))
+            seen.add(current)
+            current = (schemas.get(current) or {}).get("extends")
+        priorities[name[:-7]] = rank
+    return priorities
+
+
 def parse_relation_schemas(entities):
     schemas = load_schema_items()
     possible_relations = []
@@ -251,16 +375,19 @@ def build_identity_groups(entities, relations):
     return {name: find(name) for name in entities}
 
 
-def compute_levels(entities, relations):
+def compute_levels(entities, relations, part_of_types, has_part_types):
     group_of = build_identity_groups(entities, relations)
 
     children = defaultdict(set)
     groups_with_superclass = set()
 
     for rel in relations:
-        if rel["type"] in ("subclassOf", "partOf"):
+        rel_type = rel["type"]
+        if rel_type == "subclassOf" or rel_type in part_of_types:
             pairs = [(child, parent) for child in rel["domain"] for parent in rel["range"]]
-        elif rel["type"] == "disjointUnionOf":
+        elif rel_type in has_part_types:
+            pairs = [(child, parent) for child in rel["range"] for parent in rel["domain"]]
+        elif rel_type == "disjointUnionOf":
             parent = rel["domain"][0] if rel["domain"] else None
             pairs = [(child, parent) for child in rel["range"]] if parent else []
         else:
@@ -345,18 +472,21 @@ def count_transitive_subclasses(entities, relations):
     return counts
 
 
-def count_parts(entities, relations):
-    counts = defaultdict(int)
+def count_parts(entities, relations, part_of_types, has_part_types):
+    parts_by_whole = defaultdict(set)
     for rel in relations:
-        if rel["type"] == "partOf":
-            for whole in rel["range"]:
-                if whole in entities:
-                    counts[whole] += 1
-        elif rel["type"] == "hasPart":
+        rel_type = rel["type"]
+        if rel_type in part_of_types:
+            for part in rel["domain"]:
+                for whole in rel["range"]:
+                    if whole in entities and part in entities:
+                        parts_by_whole[whole].add(part)
+        elif rel_type in has_part_types:
             for whole in rel["domain"]:
-                if whole in entities:
-                    counts[whole] += 1
-    return dict(counts)
+                for part in rel["range"]:
+                    if whole in entities and part in entities:
+                        parts_by_whole[whole].add(part)
+    return {whole: len(parts) for whole, parts in parts_by_whole.items()}
 
 
 def count_instances(entities, relations):
@@ -434,7 +564,7 @@ def compute_abbreviations(entities, total_counts):
     return {name: cand for cand, name in used.items()}
 
 
-def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations):
+def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, inverse_types, reversed_types):
     entity_relations = compute_entity_relations(entities, relations)
     total_counts = {
         name: subclass_counts.get(name, 0) + part_counts.get(name, 0) + instance_counts.get(name, 0)
@@ -495,20 +625,39 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
     edge_id = 0
     actual_keys = set()
     present_types = set()
+    relation_priorities = compute_relation_priorities()
+
+    # Domain/range pairs of direct (non-inverse) relations. An inverse relation
+    # whose own pair is the swap of one of these forms a double-direction link.
+    direct_pairs = set()
     for rel in relations:
-        rel_type = rel["type"]
-        style = RELATION_STYLES.get(rel_type, {"color": "#999999", "dashes": False, "label": rel_type})
+        if rel["type"] in inverse_types:
+            continue
         for d in rel["domain"]:
             for r in rel["range"]:
                 if d in entities and r in entities:
-                    present_types.add(rel_type)
-                    frm = r if rel_type in REVERSED_EDGE_TYPES else d
-                    to = d if rel_type in REVERSED_EDGE_TYPES else r
+                    direct_pairs.add((d, r))
+
+    # REQUIREMENT: when several distinct relations connect the same two nodes in
+    # the same direction, only the most important one is rendered. Candidates are
+    # collected first, then the best (lowest rank) per directed pair is kept;
+    # ties keep the first relation encountered.
+    candidates = []
+    for rel in relations:
+        rel_type = rel["type"]
+        style = RELATION_STYLES.get(rel_type, {"color": "#999999", "dashes": False, "label": rel_type})
+        priority = relation_priorities.get(rel_type, len(RELATION_PRIORITY))
+        for d in rel["domain"]:
+            for r in rel["range"]:
+                if d in entities and r in entities:
+                    frm = r if rel_type in reversed_types else d
+                    to = d if rel_type in reversed_types else r
+                    double_direction = rel_type in inverse_types and (r, d) in direct_pairs
                     edge = {
-                        "id": edge_id,
                         "from": frm,
                         "to": to,
-                        "label": style["label"],
+                        "label": "" if double_direction else style["label"],
+                        "relType": rel_type,
                         "color": {"color": style["color"]},
                         "dashes": style["dashes"],
                         "arrows": "to",
@@ -523,8 +672,20 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
                         edge["title"] += " — is_correct: false"
                         edge["incorrect"] = True
                     actual_keys.add((frm, to, rel_type))
-                    edges.append(edge)
-                    edge_id += 1
+                    candidates.append((edge, priority))
+
+    best_by_pair = {}
+    for edge, priority in candidates:
+        key = (edge["from"], edge["to"])
+        current = best_by_pair.get(key)
+        if current is None or priority < current[1]:
+            best_by_pair[key] = (edge, priority)
+
+    for edge, _ in best_by_pair.values():
+        edge["id"] = edge_id
+        edge_id += 1
+        present_types.add(edge["relType"])
+        edges.append(edge)
 
     for rel in possible_relations:
         rel_type = rel["type"]
@@ -532,8 +693,8 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
         r = rel["range"]
         if d not in entities or r not in entities:
             continue
-        frm = r if rel_type in REVERSED_EDGE_TYPES else d
-        to = d if rel_type in REVERSED_EDGE_TYPES else r
+        frm = r if rel_type in reversed_types else d
+        to = d if rel_type in reversed_types else r
         if (frm, to, rel_type) in actual_keys:
             continue
         edge = {
@@ -541,6 +702,7 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             "from": frm,
             "to": to,
             "label": rel_type,
+            "relType": rel_type,
             "color": {"color": POSSIBLE_COLOR},
             "dashes": POSSIBLE_DASHES,
             "arrows": "to",
@@ -558,8 +720,8 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
 def generate_html(graph_data):
     nodes_json = json.dumps(graph_data["nodes"], indent=2)
     edges_json = json.dumps(graph_data["edges"], indent=2)
-    rel_types = sorted({e["label"] for e in graph_data["edges"] if not e["possible"]})
-    possible_rel_types = sorted({e["label"] for e in graph_data["edges"] if e["possible"]})
+    rel_types = sorted({e["relType"] for e in graph_data["edges"] if not e["possible"]})
+    possible_rel_types = sorted({e["relType"] for e in graph_data["edges"] if e["possible"]})
 
     legend_items = ""
     for namespace, color in NAMESPACE_COLORS.items():
@@ -755,9 +917,9 @@ def generate_html(graph_data):
             const edgeUpdates = allEdges.map(e => {{
                 let visible;
                 if (e.possible) {{
-                    visible = showPossible && selectedNode !== null && possibleEnabled.has(e.label);
+                    visible = showPossible && selectedNode !== null && possibleEnabled.has(e.relType);
                 }} else {{
-                    visible = enabled.has(e.label);
+                    visible = enabled.has(e.relType);
                 }}
                 if (visible && selectedNode !== null) {{
                     visible = (e.from === selectedNode || e.to === selectedNode);
@@ -1034,8 +1196,15 @@ def main():
     entities = {k: v for k, v in entities.items() if k not in instances}
     print(f"  Remaining classes: {len(entities)}")
 
+    print("Deriving part and inverse relation types from schemas...")
+    part_of_types, has_part_types = compute_part_relation_types()
+    print(f"  Part relation types (schema lineage): {', '.join(sorted(part_of_types | has_part_types))}")
+    inverse_types = compute_inverse_relation_types()
+    print(f"  Inverse relation types (schema lineage): {', '.join(sorted(inverse_types))}")
+    reversed_types = set(REVERSED_EDGE_TYPES) | part_of_types
+
     print("Computing hierarchical levels...")
-    levels = compute_levels(entities, relations)
+    levels = compute_levels(entities, relations, part_of_types, has_part_types)
     level_dist = defaultdict(int)
     for l in levels.values():
         level_dist[l] += 1
@@ -1043,7 +1212,7 @@ def main():
 
     print("Counting relations...")
     subclass_counts = count_transitive_subclasses(entities, relations)
-    part_counts = count_parts(entities, relations)
+    part_counts = count_parts(entities, relations, part_of_types, has_part_types)
     instance_counts = count_instances(entities, relations)
 
     total_counts = {}
@@ -1065,7 +1234,7 @@ def main():
     print(f"  Found {len(possible_relations)} possible relations from schemas")
 
     print("Building graph data...")
-    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations)
+    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, inverse_types, reversed_types)
 
     print("Generating HTML...")
     html_text = generate_html(graph_data)
