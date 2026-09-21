@@ -143,10 +143,13 @@
   description: |
     - This relation describes a relationship where the domain entity applies the range entity to its evidences or premises
     - It enforces the principle guard (guard 3): every induction law instance must name the inference principle applied to its evidences via exactly one appliesInferencePrinciple link, where the named range is a subclass of inference principle (an induction-type principle); symmetrically, every deductive law instance names a subclass of inference principle (a deduction-type principle) applied to its premises
+    - A proof applies the deduction principle: like a deductive law, the proof names the deduction-type principle governing its inferential passage
   domain:
     - law
+    - proof
   range:
     - principle
+  aggregationType: union
 
 - name: isPropositionalFormulationOf_schema
   extends: relation_schema
