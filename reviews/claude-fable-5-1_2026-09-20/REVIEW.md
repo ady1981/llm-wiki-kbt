@@ -25,16 +25,17 @@
 | M1 | major | Корень таксономии противоречив: 65 классов из 70 и все 613 экземпляров невыполнимы | решено (`e66b492`) |
 | M2 | major | Правила «strict to follow» ничем не исполняются, а сам язык схем записан в трёх несовместимых формах | частично (`24be984`) |
 | M3 | major | `hasPremise`, `hasConclusion`, `hasQuantifiedStatement` наследуют отношение противоположного направления | решено (`fa4df9d`) |
-| m1 | minor | `axiom.yaml`: `wikidataItemID: Q21198` — это «computer science», правильный QID `Q17736` | — |
-| m2 | minor | После рефакторинга 12.09 не обновлены примеры, перевод и шаблон вики | — |
-| m3 | minor | Конвейер `self_consistency`: битые ссылки, связи «соображение → проблема» живут в Markdown, а не в графе | — |
-| m4 | minor | Экземпляры в `self_consistency` не используют схемы своих классов | — |
-| m5 | minor | Русская вики нарушает собственную схему; правило слияния одноимённых сущностей не описано | — |
-| m6 | minor | `generate_graph.py`: кодировка, зависание на цикле, HTML-инъекция в подсказке и ещё четыре дефекта | — |
-| m7 | minor | `disjointUnionOf` с несколькими значениями `range` не выражается ни одним `aggregationType` | — |
+| m1 | minor | `axiom.yaml`: `wikidataItemID: Q21198` — это «computer science», правильный QID `Q17736` | решено (`7379649`) |
+| m2 | minor | После рефакторинга 12.09 не обновлены примеры, перевод и шаблон вики | решено (`7379649`) |
+| m3 | minor | Конвейер `self_consistency`: битые ссылки, связи «соображение → проблема» живут в Markdown, а не в графе | решено (`7379649`) |
+| m4 | minor | Экземпляры в `self_consistency` не используют схемы своих классов | решено (`7379649`) |
+| m5 | minor | Русская вики нарушает собственную схему; правило слияния одноимённых сущностей не описано | решено (`7379649`) |
+| m6 | minor | `generate_graph.py`: кодировка, зависание на цикле, HTML-инъекция в подсказке и ещё четыре дефекта | решено (`5701ed0`) |
+| m7 | minor | `disjointUnionOf` с несколькими значениями `range` не выражается ни одним `aggregationType` | решено (`7379649`) |
 | n1–n6 | nit | Мелочи, перечислены в конце | — |
 
-> Статус проставлен 20.09.2026 после разбора коммитов `e66b492`, `24be984` и `fa4df9d`; находки без изменений помечены `—`.
+> Статус проставлен 20.09.2026 после разбора коммитов `e66b492`, `24be984`, `fa4df9d`, `7379649` и `5701ed0`;
+> находки без изменений помечены `—`. Все находки уровня `minor` (m1–m7) закрыты.
 
 ---
 
@@ -260,6 +261,10 @@ meta entity disjointWith instantiable». Утверждение выглядит
 
 ## m1. Неверный QID у `axiom`
 
+> **Статус: решено** (коммит `7379649` «fix review findings m1-m5 and m7»). `wikidataItemID` у `axiom` исправлен
+> на `Q17736` (`wikis/meta_ontology/entities/axiom.yaml:11`); у остальных 27 сущностей с QID расхождений нет
+> (`probe_pipeline.py`: `wikidata_QID_malformed: []`).
+
 `wikis/meta_ontology/entities/axiom.yaml` → `wikidataItemID: Q21198`. Запрос к API Wikidata 20.09.2026:
 `Q21198` — «computer science», `Q17736` — «axiom: statement of a theory that is taken to be true».
 Остальные 22 идентификатора сверены тем же запросом, все совпали с названиями сущностей.
@@ -267,6 +272,12 @@ meta entity disjointWith instantiable». Утверждение выглядит
 QID в файлы сущностей (коммит `baef904`). Атрибут объявлен существенным, то есть задающим идентичность.
 
 ## m2. После рефакторинга 12.09 не обновлены зависимые части
+
+> **Статус: решено** (коммит `7379649`). Примеры `self_consistency` приведены в соответствие с рефакторингом 12.09
+> (ссылок на удалённые `instantiable abstract`/`instantiable concrete`/`consistency`/`isPropositionalAtomic` не осталось;
+> `probe_pipeline.py`: `example_issue_count: 0`), перевод дополнен до 82 сущностей, шаблон
+> `etc/wiki-template/entities/logical perspective of consideration.yaml` получил `kind: entity`, `schema: namespacedEntity_schema`
+> и `entityNamespace: logic`, четыре «пустых» примера `meta_ontology` (`003`, `004`, `005`, `007`) наполнены содержимым.
 
 12.09.2026 из базовой вики удалены `instantiable abstract`, `instantiable concrete` (`05ca317`), `consistency` (`6d3b754`),
 `isPropositionalAtomic` (`c32b39d`). Остались ссылки на них:
@@ -287,6 +298,12 @@ QID в файлы сущностей (коммит `baef904`). Атрибут о
 
 ## m3. Конвейер `self_consistency`
 
+> **Статус: решено** (коммит `7379649`). Фронтматтер обсуждений объявлен источником истины для связей
+> «соображение → проблема», добавлен генератор `etc/generate_pipeline_relations.py` (позже перенесён в
+> `wikis/meta_ontology_self_consistency/etc/`, коммит `4189aa6`), примеры `063`–`086` обсуждены.
+> `probe_pipeline.py` теперь даёт: битых ссылок во фронтматтере — 0, пар «соображение → проблема» — 207,
+> все 207 присутствуют файлами отношений (`frontmatter_pairs_only_in_markdown: 0`), обсуждённых примеров — 82 из 82.
+
 Схема работы: пример → обсуждение `generated_docs/example_discussion/NNN.md` → сущности «соображение», «гипотеза», «проблема» → отношения.
 
 - **Семь битых ссылок** во фронтматтере обсуждений `013`, `037`, `041`, `059` — на файлы, которых нет
@@ -305,6 +322,9 @@ QID в файлы сущностей (коммит `baef904`). Атрибут о
 
 ## m4. Экземпляры не используют схемы своих классов
 
+> **Статус: решено** (коммит `7379649`). Экземпляры `self_consistency` переведены на схемы своих классов:
+> `schema: concern_schema` — у 211 файлов, `schema: problem_schema` — у 140; на `entity_schema` остались 4 файла.
+
 В базовой вики экземпляр берёт схему класса: аксиомы — `proposition_schema`, `wikidataItemID` — `ID_attribute_schema`.
 В `self_consistency` все 601 сущность записаны с `schema: entity_schema`. У `concern` схема `concern_schema` с обязательным
 `essentialAttributes.hasHypothesisContent`, у `problem` — `problem_schema` с обязательным `hasStateDiscrepancy`;
@@ -312,6 +332,11 @@ QID в файлы сущностей (коммит `baef904`). Атрибут о
 этих атрибутов нет, как нет и `entityNamespace`.
 
 ## m5. Русская вики и слияние вики между собой
+
+> **Статус: решено** (коммит `7379649`). `translatedEntity_schema` переведён на `extends: item_schema` и больше
+> не требует `definition`/`description`, а правило слияния одноимённых сущностей описано в `AGENTS.md`
+> (раздел «Merging same-named entities across wikis»: перевод — неконфликтующее расширение аннотативным
+> атрибутом `name_translation`).
 
 `translatedEntity_schema extends entity_schema`, а `entity_schema` требует `definition`. Все 77 файлов перевода
 состоят из `name`, `schema`, `kind`, `name_translation` — без `definition` и `description`.
@@ -322,6 +347,13 @@ QID в файлы сущностей (коммит `baef904`). Атрибут о
 отдельной сущностью со ссылкой на оригинал.
 
 ## m6. `generate_graph.py`
+
+> **Статус: решено** (коммит `5701ed0` «improve graph generator: cycle detection, is_correct edges, html escaping»).
+> Исправлены все семь пунктов: `open(..., encoding="utf-8")`; обнаружение циклов в `compute_levels` с печатью
+> затронутых групп вместо зависания; отношения с `is_correct: false` рисуются отдельным стилем и подписью;
+> `html.escape` для подсказок и `escapeHtml` в JS; `vis-network` зафиксирован на `@10.1.2` и подключён с SRI
+> (`generate_graph.py:30-31,540`); все `glob` обёрнуты в `sorted(...)`; «возможные» рёбра дедуплицируются
+> по ключу `(frm, to, rel_type)`, а не по подписи, и устаревшие типы из `RELATION_STYLES` удалены.
 
 Закоммиченный `index.html` совпадает с данными: после перегенерации те же 70 узлов и 269 рёбер, содержимое идентично.
 Дефекты в самом скрипте:
@@ -343,6 +375,11 @@ QID в файлы сущностей (коммит `baef904`). Атрибут о
    В `RELATION_STYLES` остались типы без единого файла: `hasSolution` (нет и схемы), `implements`, `isPropositionalFormulationOf`.
 
 ## m7. `disjointUnionOf` и `aggregationType`
+
+> **Статус: решено** (коммит `7379649`). Введён третий вид агрегации `collective` для отношений, у которых
+> `range` — множество целиком; `unionOf_schema` и `disjointUnionOf_schema` переопределяют его на `collective`
+> вместо унаследованного `crossProduct` (`extra_relations_schema.yaml:34`), а для «независимых» комбинаций
+> оставлен `union` (`extra_relations_schema.yaml:124` и далее).
 
 `relation_schema` задаёт по умолчанию `aggregationType: crossProduct` — «all domain×range combinations hold simultaneously».
 `unionOf_schema` и `disjointUnionOf_schema` его не переопределяют. Тогда `entity disjointUnionOf concrete, abstract`
