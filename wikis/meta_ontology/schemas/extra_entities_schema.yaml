@@ -1108,6 +1108,27 @@
               description: Whether the transformation associates each input with an output.
           additionalProperties: true
 
+- name: abstraction_schema
+  extends: transformation_schema
+  description: |
+    - An entity schema for abstraction — a rule-governed mapping that carries one or more particular entities (examples, instances) to a general concept or rule subsuming them, discarding the features irrelevant for the purpose
+    - An abstraction is a special `transformation` (it preserves `isRuleGoverned` and `isMapping`); it is contrasted with the concrete particulars it is drawn from
+    - In philosophy and mathematics abstraction is the process of generalizing rules and concepts from specific examples ([Wikipedia: "Abstraction"](https://en.wikipedia.org/wiki/Abstraction))
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the abstraction under the logical perspective of consideration
+          type: object
+          required:
+            - derivesGeneralFromParticular
+          properties:
+            derivesGeneralFromParticular:
+              type: boolean
+              description: Whether the mapping derives a general concept or rule from particular examples.
+          additionalProperties: true
+
 - name: state_schema
   extends: namespacedEntity_schema
   description: |
