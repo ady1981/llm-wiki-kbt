@@ -7,34 +7,56 @@ those dependencies). Non-geometry instances are filtered out, as in the
 meta_ontology graph; geometry-namespace entities are always kept.
 
 REQUIREMENTS:
-- All `partOf` relations MUST be rendered, including every subrelation whose
-  schema extends `partOf_schema` (e.g. `conceptuallyContainedIn`,
-  `compositionallyPartOf`, `spatiallyLocatedIn`, `structuralPartOf`); membership
-  is decided by walking the schema `extends` chain, not by a hard-coded list.
-- Both endpoints of every `partOf`-family relation MUST be present as nodes,
-  including meta_ontology entities and entities that would otherwise be filtered
-  out as instances (e.g. the wiki's perspective of consideration, or
-  `euclidean plane geometry`). The instance filter MUST NOT hide a `partOf`
-  relation or strand one of its endpoints.
+- Within the geometry-connected subgraph, all `partOf` relations MUST be
+  rendered, including every subrelation whose schema extends `partOf_schema`
+  (e.g. `conceptuallyContainedIn`, `compositionallyPartOf`,
+  `spatiallyLocatedIn`, `structuralPartOf`); membership is decided by walking
+  the schema `extends` chain, not by a hard-coded list. These are rendered as
+  cross-links only: containment is NOT a dependency, so it MUST NOT pull in a
+  node, extend a link path to `entity`, or affect the hierarchy. Unrelated
+  base-ontology `partOf`-family relations (e.g. `cause compositionallyPartOf
+  experiment`) are out of scope and MUST NOT be rendered.
+- Both endpoints of every geometry-connected `partOf`-family relation MUST be
+  present as nodes, including meta_ontology entities and entities that would
+  otherwise be filtered out as instances (e.g. the wiki's perspective of
+  consideration, or `euclidean plane geometry`). The instance filter MUST NOT
+  hide such a `partOf` relation or strand one of its endpoints. Endpoints are
+  collected by transitive reachability from the geometry namespace over the
+  `partOf` family; a base-ontology `partOf`-family relation with no geometry
+  connection (e.g. `cause compositionallyPartOf experiment`) is excluded, so its
+  entities are not dragged into the geometry graph.
 - EVERY geometry-namespace entity MUST be rendered and MUST have a link path to
   the root `entity`. A link path is a *directed* dependency chain from the
-  entity up to `entity`: `subclassOf`/`partOf`/`conceptuallyContainedIn`/
-  `dependsOn`/`instanceDependsOn`/`instanceOf` run domain -> range, while
-  `disjointUnionOf` runs member -> union. The rendered hierarchy (`compute_levels`)
-  MUST follow these same edges, `instanceOf` included, so an entity is placed
-  under the class it is an instance of rather than directly under `entity`. For
-  example: `euclidean geometry perspective of consideration --instanceOf-->
+  entity up to `entity`: `subclassOf`/`dependsOn`/`instanceDependsOn`/
+  `instanceOf` run domain -> range, while `disjointUnionOf` runs member -> union.
+  Containment (`partOf` family) is NOT a dependency and never contributes to a
+  link path, to node inclusion, or to the hierarchy. The rendered hierarchy
+  (`compute_levels`) MUST follow these same dependency edges, `instanceOf`
+  included, so an entity is placed under the class it is an instance of rather
+  than directly under `entity`. For example:
+  `euclidean geometry perspective of consideration --instanceOf-->
   perspective of consideration --subclassOf--> abstract
   --disjointUnionOf--> entity`. A geometry entity is never dropped merely
   because it is an instance, and it is never left dangling: when no directed
-  path to `entity` exists through the actual relations, the implicit default
-  `subclassOf entity` (AGENTS.md: all entities are subclasses of `entity`) is
-  materialized as an edge so the node joins the tree.
+  path to `entity` exists through the actual dependency relations, the implicit
+  default `subclassOf entity` (AGENTS.md: all entities are subclasses of
+  `entity`) is materialized as an edge so the node joins the tree (this applies
+  to the geometry parts that only carry `partOf` links, e.g. `euclidean geometry
+  frame of reference`).
 - EVERY instance (`instanceOf` domain) MUST be rendered BELOW its class
   (`instanceOf` range) in the vertical hierarchy. `compute_levels` treats
   `instanceOf` like any other dependency edge, classes dropped by the instance
   filter are restored, and a violated ordering (e.g. caused by a cycle) is
   lifted so `level(instance) > level(class)` always holds.
+- Backward `hasPart`-family relations (`hasPart`, `hasCompositionalPart`,
+  `hasConceptualPart`, `hasSpatialPart`, `hasStructuralPart`, `hasPremise`,
+  `hasConclusion`, `hasQuantifiedStatement`) and `disjointWith` MUST NOT be
+  rendered as links between dependency-only nodes, i.e. when neither endpoint
+  belongs to the geometry namespace: they add no geometric structure. Membership
+  in the `hasPart` family is decided by walking the schema `extends` chain
+  (`compute_has_part_family`), not by a hard-coded list. Geometry edges are
+  preserved (e.g. `hasPremise`/`hasConclusion` between geometry proofs, or
+  `angle disjointWith circle`).
 """
 
 import html
@@ -73,10 +95,16 @@ INCORRECT_COLOR = "#FF4500"
 INCORRECT_DASHES = [5, 5]
 
 # Relation types that form a directed dependency edge domain -> range. Together
-# with `disjointUnionOf` (member -> union) they define a "link path" to `entity`.
+# with `disjointUnionOf` (member -> union) they define a "link path" to `entity`,
+# pull dependency nodes into the graph, and define the rendered hierarchy.
+# Containment (the `partOf` family: `partOf`, `compositionallyPartOf`,
+# `structuralPartOf`, `spatiallyLocatedIn`, `conceptuallyContainedIn`) is
+# deliberately excluded: a whole does not make its conceptual parts existential
+# dependencies, so following containment drags unrelated base-ontology concepts
+# (e.g. `research`, `theory`) into the geometry graph. Containment still renders
+# as a cross-link among included nodes, but never adds a node or a level.
 DEPENDENCY_TYPES = (
-    "subclassOf", "partOf", "conceptuallyContainedIn", "dependsOn",
-    "instanceDependsOn", "instanceOf",
+    "subclassOf", "dependsOn", "instanceDependsOn", "instanceOf",
 )
 
 VIS_NETWORK_SRC = "https://unpkg.com/vis-network@10.1.2/standalone/umd/vis-network.min.js"
@@ -256,23 +284,68 @@ def schema_extends(schemas, schema_name, ancestor_name):
     return False
 
 
-def compute_part_of_family():
-    """Relation types whose schema extends `partOf_schema`, plus `partOf`.
+def schema_family(ancestor_schema):
+    """Relation types whose schema equals or transitively extends `ancestor_schema`.
 
     Membership is derived from the schema `extends` chain across both the wiki
-    and the base meta_ontology, so newly declared partOf subrelations are picked
-    up automatically instead of being listed by hand.
+    and the base meta_ontology, so newly declared subrelations are picked up
+    automatically instead of being listed by hand. The ancestor relation itself
+    is always included.
     """
     schemas = {}
     schemas.update(load_schema_items(SCHEMAS_DIR))
     schemas.update(load_schema_items(BASE_WIKI_DIR / "schemas"))
     family = set()
     for name in schemas:
-        if schema_extends(schemas, name, "partOf_schema"):
+        if schema_extends(schemas, name, ancestor_schema):
             rel_type = name[:-7] if name.endswith("_schema") else name
             family.add(rel_type)
-    family.add("partOf")
+    ancestor_type = ancestor_schema[:-7] if ancestor_schema.endswith("_schema") else ancestor_schema
+    family.add(ancestor_type)
     return family
+
+
+def compute_part_of_family():
+    """Forward `partOf` family: `partOf` and every subrelation of `partOf_schema`."""
+    return schema_family("partOf_schema")
+
+
+def compute_has_part_family():
+    """Backward `hasPart` family: `hasPart` and every subrelation of `hasPart_schema`."""
+    return schema_family("hasPart_schema")
+
+
+def geometry_connected_part_of_endpoints(relations, geometry_names, part_of_family):
+    """Endpoints of partOf-family relations transitively connected to geometry.
+
+    The geometry graph only renders `partOf` endpoints that belong to its own
+    subgraph. Starting from the geometry-namespace entities, this walks the
+    partOf-family relations (undirected: parent and child are equally endpoints)
+    to collect every endpoint reachable through that family. Restoring exactly
+    this set keeps the "never strand a partOf endpoint" guarantee for the
+    geometry graph without dragging in unrelated base-ontology partOf relations
+    (e.g. `cause compositionallyPartOf experiment`, where neither endpoint has
+    any connection to geometry).
+    """
+    adjacency = defaultdict(set)
+    for rel in relations:
+        if rel["type"] not in part_of_family:
+            continue
+        nodes = list(rel["domain"]) + list(rel["range"])
+        for a in nodes:
+            for b in nodes:
+                if a != b:
+                    adjacency[a].add(b)
+
+    reachable = set(geometry_names)
+    stack = list(geometry_names)
+    while stack:
+        node = stack.pop()
+        for neighbor in adjacency[node]:
+            if neighbor not in reachable:
+                reachable.add(neighbor)
+                stack.append(neighbor)
+    return reachable
 
 
 def resolve_schema_attr(schema_name, key, schemas):
@@ -550,7 +623,7 @@ def compute_levels(entities, relations):
         for name, group in group_of.items():
             names_by_group[group].append(name)
         affected = sorted(n for g in cyclic_groups for n in names_by_group[g])
-        print(f"  WARNING: cycle in subclassOf/partOf/disjointUnionOf affects: {', '.join(affected)}")
+        print(f"  WARNING: cycle in subclassOf/instanceOf/dependsOn/disjointUnionOf affects: {', '.join(affected)}")
         print("  These entities are placed at the bottom level; fix the cycle in the data")
         bottom = max(group_levels.values()) + 1
         for group in cyclic_groups:
@@ -676,7 +749,23 @@ def compute_abbreviations(entities, total_counts):
     return {name: cand for cand, name in used.items()}
 
 
-def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations):
+def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, dependency_node_exclusions=frozenset()):
+    def is_geometry(name):
+        return entities[name]["namespace"] == "geometry"
+
+    def suppress_dependency_link(rel_type, d, r):
+        """Drop backward/symmetric links between dependency-only nodes.
+
+        Backward `hasPart`-family relations and `disjointWith` add no geometric
+        structure when neither endpoint belongs to the geometry namespace, so
+        they are not rendered as links between dependency nodes. Geometry edges
+        (e.g. `hasPremise`/`hasConclusion`, `angle disjointWith circle`) are
+        preserved.
+        """
+        if rel_type not in dependency_node_exclusions:
+            return False
+        return not (is_geometry(d) or is_geometry(r))
+
     entity_relations = compute_entity_relations(entities, relations)
     total_counts = {
         name: subclass_counts.get(name, 0) + part_counts.get(name, 0) + instance_counts.get(name, 0)
@@ -743,6 +832,8 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
         for d in rel["domain"]:
             for r in rel["range"]:
                 if d in entities and r in entities:
+                    if suppress_dependency_link(rel_type, d, r):
+                        continue
                     present_types.add(rel_type)
                     frm = r if rel_type in REVERSED_EDGE_TYPES else d
                     to = d if rel_type in REVERSED_EDGE_TYPES else r
@@ -773,6 +864,8 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
         d = rel["domain"]
         r = rel["range"]
         if d not in entities or r not in entities:
+            continue
+        if suppress_dependency_link(rel_type, d, r):
             continue
         frm = r if rel_type in REVERSED_EDGE_TYPES else d
         to = d if rel_type in REVERSED_EDGE_TYPES else r
@@ -1318,13 +1411,11 @@ def main():
     }
     print(f"  Remaining classes: {len(entities)}")
 
-    print("Restoring all partOf endpoints (incl. subrelations and meta entities)...")
+    print("Restoring geometry-connected partOf endpoints (incl. subrelations and meta entities)...")
     part_of_family = compute_part_of_family()
-    part_of_endpoints = set()
-    for rel in relations:
-        if rel["type"] in part_of_family:
-            part_of_endpoints.update(rel["domain"])
-            part_of_endpoints.update(rel["range"])
+    part_of_endpoints = geometry_connected_part_of_endpoints(
+        relations, seed, part_of_family
+    )
     restored = sorted(
         n for n in part_of_endpoints if n in all_entities and n not in entities
     )
@@ -1388,8 +1479,12 @@ def main():
     possible_relations = parse_relation_schemas(entities)
     print(f"  Found {len(possible_relations)} possible relations from schemas")
 
+    print("Computing dependency-node link exclusions...")
+    dependency_node_exclusions = compute_has_part_family() | {"disjointWith"}
+    print(f"  Excluded between dependency-only nodes: {', '.join(sorted(dependency_node_exclusions))}")
+
     print("Building graph data...")
-    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations)
+    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, dependency_node_exclusions)
 
     print("Generating HTML...")
     html_text = generate_html(graph_data)

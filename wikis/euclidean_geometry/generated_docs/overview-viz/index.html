@@ -40,7 +40,7 @@
             </div>
             <div class="tab-content" id="tab-overview">
                 <h3>Euclidean Geometry Graph</h3>
-                <p>Nodes: 74 | Edges: 212</p>
+                <p>Nodes: 61 | Edges: 167</p>
 
                 <h3>Search</h3>
                 <input type="text" id="search" placeholder="Search entity...">
@@ -59,9 +59,7 @@
 <div><span style="border-top:2px solid #808080;width:20px;display:inline-block;margin-right:5px;"></span>dependsOn</div>
 <div><span style="border-top:2px solid #9370DB;width:20px;display:inline-block;margin-right:5px;"></span>disjointUnionOf</div>
 <div><span style="border-top:2px dashed #DC143C;width:20px;display:inline-block;margin-right:5px;"></span>disjointWith</div>
-<div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span>hasConceptualPart</div>
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span>hasConclusion</div>
-<div><span style="border-top:2px dashed #50C878;width:20px;display:inline-block;margin-right:5px;"></span>hasPart</div>
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span>hasPremise</div>
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span>instanceDependsOn</div>
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span>instanceOf</div>
@@ -78,9 +76,7 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="dependsOn"> <span style="color:#808080">dependsOn</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointUnionOf"> <span style="color:#9370DB">disjointUnionOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointWith"> <span style="color:#DC143C">disjointWith</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-rel="hasConceptualPart"> <span style="color:#999">hasConceptualPart</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="hasConclusion"> <span style="color:#999">hasConclusion</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-rel="hasPart"> <span style="color:#50C878">hasPart</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="hasPremise"> <span style="color:#999">hasPremise</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="instanceDependsOn"> <span style="color:#999">instanceDependsOn</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="instanceOf"> <span style="color:#999">instanceOf</span></label>
@@ -111,7 +107,7 @@
         const allNodes = [
   {
     "id": "abstract",
-    "label": "abstract(42)",
+    "label": "abstract(30)",
     "x": 0,
     "y": 150,
     "fixed": {
@@ -126,7 +122,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>abstract</b> | abstract_schema<br>---<br>A non-physical entity that exists independently of space and time<br>---<br>- Examples: mathematical objects, concepts, propositions<br>- In philosophy, abstract entities contrast with concrete ones; there is no universally accepted definition, but abstracta are standardly exemplified by numbers, sets and ideas while concreta are exemplified by plants, dogs and planets ([Wikipedia: &quot;Abstract and concrete&quot;](https://en.wikipedia.org/wiki/Abstract_and_concrete))<br>---<br>Subclasses: 42, Parts: 0, Instances: 0",
+    "title": "<b>abstract</b> | abstract_schema<br>---<br>A non-physical entity that exists independently of space and time<br>---<br>- Examples: mathematical objects, concepts, propositions<br>- In philosophy, abstract entities contrast with concrete ones; there is no universally accepted definition, but abstracta are standardly exemplified by numbers, sets and ideas while concreta are exemplified by plants, dogs and planets ([Wikipedia: &quot;Abstract and concrete&quot;](https://en.wikipedia.org/wiki/Abstract_and_concrete))<br>---<br>Subclasses: 30, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -149,42 +145,29 @@
     "relationsOut": [],
     "relationsIn": [
       "entity -> disjointUnionOf",
-      "phenomenon -> disjointWith",
       "argument -> subclassOf",
-      "aspect -> subclassOf",
       "axiom -> subclassOf",
       "conceptual framework -> subclassOf",
       "conceptual system -> subclassOf",
       "conclusion -> subclassOf",
       "deduction principle -> subclassOf",
       "deductive law -> subclassOf",
-      "evaluation criteria -> subclassOf",
-      "facet -> subclassOf",
-      "frame of reference -> subclassOf",
       "general statement -> subclassOf",
-      "hypothesis -> subclassOf",
       "inference principle -> subclassOf",
       "law -> subclassOf",
-      "methodological approach -> subclassOf",
       "perspective of consideration -> subclassOf",
       "premise -> subclassOf",
       "principle -> subclassOf",
       "proof -> subclassOf",
       "proposition -> subclassOf",
       "propositional argument -> subclassOf",
-      "purpose of consideration -> subclassOf",
-      "relational context -> subclassOf",
       "rule of inference -> subclassOf",
-      "scope of consideration -> subclassOf",
       "system -> subclassOf",
-      "temporal dimension of consideration -> subclassOf",
       "theorem -> subclassOf",
-      "theory -> subclassOf",
       "thesis -> subclassOf",
-      "viewpoint -> subclassOf",
       "geometric object -> subclassOf"
     ],
-    "subclassCount": 42,
+    "subclassCount": 30,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -239,7 +222,7 @@
   {
     "id": "axiom",
     "label": "axiom(17)",
-    "x": 200,
+    "x": 0,
     "y": 450,
     "fixed": {
       "x": true,
@@ -275,7 +258,6 @@
     "relationsOut": [
       "disjointWith -> conclusion",
       "disjointWith -> general statement",
-      "disjointWith -> hypothesis",
       "disjointWith -> law",
       "subclassOf -> abstract",
       "subclassOf -> proposition"
@@ -299,8 +281,8 @@
   },
   {
     "id": "conceptual framework",
-    "label": "concept frm(3)",
-    "x": 600,
+    "label": "concept frm(1)",
+    "x": 800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -314,7 +296,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>conceptual framework</b> | conceptual_framework_schema<br>---<br>An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose.<br>---<br>- Distinct from `conceptual system`: a framework organizes ideas toward a purpose; a system is the set of non-physical objects itself<br>- A conceptual framework is an analytical tool used to make conceptual distinctions and organize ideas, capturing something real in a way that is easy to remember and apply ([Wikipedia: &quot;Conceptual framework&quot;](https://en.wikipedia.org/wiki/Conceptual_framework))<br>---<br>Subclasses: 2, Parts: 1, Instances: 0",
+    "title": "<b>conceptual framework</b> | conceptual_framework_schema<br>---<br>An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose.<br>---<br>- Distinct from `conceptual system`: a framework organizes ideas toward a purpose; a system is the set of non-physical objects itself<br>- A conceptual framework is an analytical tool used to make conceptual distinctions and organize ideas, capturing something real in a way that is easy to remember and apply ([Wikipedia: &quot;Conceptual framework&quot;](https://en.wikipedia.org/wiki/Conceptual_framework))<br>---<br>Subclasses: 1, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -337,18 +319,16 @@
       "subclassOf -> abstract"
     ],
     "relationsIn": [
-      "phenomenon -> partOf",
-      "frame of reference -> subclassOf",
       "perspective of consideration -> subclassOf"
     ],
-    "subclassCount": 2,
-    "partCount": 1,
+    "subclassCount": 1,
+    "partCount": 0,
     "instanceCount": 0
   },
   {
     "id": "conceptual system",
-    "label": "concept sys(2)",
-    "x": 1400,
+    "label": "concept sys(1)",
+    "x": 1600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -362,7 +342,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>conceptual system</b> | conceptual_system_schema<br>---<br>A system composed of non-physical objects, i.e. ideas or concepts.<br>---<br>- Exists independently of space and time<br>- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)<br>- A conceptual system is a system of abstract concepts, ranging from numbers to emotions, social roles and mental states ([Wikipedia: &quot;Conceptual system&quot;](https://en.wikipedia.org/wiki/Conceptual_system))<br>---<br>Subclasses: 1, Parts: 0, Instances: 1",
+    "title": "<b>conceptual system</b> | conceptual_system_schema<br>---<br>A system composed of non-physical objects, i.e. ideas or concepts.<br>---<br>- Exists independently of space and time<br>- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)<br>- A conceptual system is a system of abstract concepts, ranging from numbers to emotions, social roles and mental states ([Wikipedia: &quot;Conceptual system&quot;](https://en.wikipedia.org/wiki/Conceptual_system))<br>---<br>Subclasses: 0, Parts: 0, Instances: 1",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -386,17 +366,16 @@
       "subclassOf -> system"
     ],
     "relationsIn": [
-      "theory -> subclassOf",
       "euclidean plane geometry -> instanceOf"
     ],
-    "subclassCount": 1,
+    "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 1
   },
   {
     "id": "conclusion",
     "label": "conclusion(7)",
-    "x": 600,
+    "x": 400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -449,7 +428,7 @@
   {
     "id": "deduction principle",
     "label": "deduct princ(1)",
-    "x": 800,
+    "x": 600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -546,7 +525,7 @@
   },
   {
     "id": "entity",
-    "label": "entity(73)",
+    "label": "entity(60)",
     "x": 0,
     "y": 0,
     "fixed": {
@@ -561,7 +540,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>entity</b> | namespacedEntity_schema<br>---<br>The foundational root class that encompasses all Ideal or Real Beings<br>---<br>- Root of the subclass hierarchy: every entity is a subclass of entity by default<br>- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: &quot;Entity&quot;](https://en.wikipedia.org/wiki/Entity))<br>---<br>Subclasses: 73, Parts: 0, Instances: 0",
+    "title": "<b>entity</b> | namespacedEntity_schema<br>---<br>The foundational root class that encompasses all Ideal or Real Beings<br>---<br>- Root of the subclass hierarchy: every entity is a subclass of entity by default<br>- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: &quot;Entity&quot;](https://en.wikipedia.org/wiki/Entity))<br>---<br>Subclasses: 60, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -583,15 +562,19 @@
     "relationsOut": [
       "disjointUnionOf -> abstract"
     ],
-    "relationsIn": [],
-    "subclassCount": 73,
+    "relationsIn": [
+      "euclidean geometry frame of reference -> subclassOf",
+      "euclidean geometry scope of consideration -> subclassOf",
+      "euclidean geometry viewpoint -> subclassOf"
+    ],
+    "subclassCount": 60,
     "partCount": 0,
     "instanceCount": 0
   },
   {
     "id": "general statement",
     "label": "gen stmt(2)",
-    "x": 600,
+    "x": 400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -638,7 +621,7 @@
   {
     "id": "inference principle",
     "label": "infer princ(2)",
-    "x": 1600,
+    "x": 1400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -719,7 +702,6 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "conceptuallyContainedIn -> theory",
       "dependsOn -> inference principle",
       "subclassOf -> abstract",
       "subclassOf -> conclusion",
@@ -727,8 +709,6 @@
     ],
     "relationsIn": [
       "axiom -> disjointWith",
-      "theory -> disjointWith",
-      "theory -> hasConceptualPart",
       "deductive law -> subclassOf"
     ],
     "subclassCount": 1,
@@ -737,8 +717,8 @@
   },
   {
     "id": "perspective of consideration",
-    "label": "perspective(22)",
-    "x": 0,
+    "label": "perspective(4)",
+    "x": 800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -752,7 +732,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>perspective of consideration</b> | namespacedEntity_schema<br>---<br>The comprehensive framework through which reasoning or evaluation is conducted, integrating nine components into a unified structure that determines how information is interpreted.<br>---<br>- Different perspectives yield different valid interpretations of the same phenomenon<br>- A perspective is a specific attitude or point of view through which something is regarded, shaping how information is interpreted ([Wikipedia: &quot;Point of view (philosophy)&quot;](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))<br>---<br>Subclasses: 0, Parts: 18, Instances: 4",
+    "title": "<b>perspective of consideration</b> | namespacedEntity_schema<br>---<br>The comprehensive framework through which reasoning or evaluation is conducted, integrating nine components into a unified structure that determines how information is interpreted.<br>---<br>- Different perspectives yield different valid interpretations of the same phenomenon<br>- A perspective is a specific attitude or point of view through which something is regarded, shaping how information is interpreted ([Wikipedia: &quot;Point of view (philosophy)&quot;](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))<br>---<br>Subclasses: 0, Parts: 0, Instances: 4",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -769,38 +749,20 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "hasPart -> aspect",
-      "hasPart -> evaluation criteria",
-      "hasPart -> frame of reference",
-      "hasPart -> methodological approach",
-      "hasPart -> purpose of consideration",
-      "hasPart -> relational context",
-      "hasPart -> scope of consideration",
-      "hasPart -> temporal dimension of consideration",
-      "hasPart -> viewpoint",
       "subclassOf -> abstract",
       "subclassOf -> conceptual framework"
     ],
     "relationsIn": [
-      "aspect -> partOf",
-      "evaluation criteria -> partOf",
-      "frame of reference -> partOf",
-      "methodological approach -> partOf",
-      "purpose of consideration -> partOf",
-      "relational context -> partOf",
-      "scope of consideration -> partOf",
-      "temporal dimension of consideration -> partOf",
-      "viewpoint -> partOf",
       "euclidean geometry perspective of consideration -> instanceOf"
     ],
     "subclassCount": 0,
-    "partCount": 18,
+    "partCount": 0,
     "instanceCount": 4
   },
   {
     "id": "premise",
-    "label": "premise(11)",
-    "x": 400,
+    "label": "premise(10)",
+    "x": 200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -814,7 +776,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>premise</b> | namespacedEntity_schema<br>---<br>A proposition positioned as an input from which an inference proceeds.<br>---<br>- The input structural role of `proposition`; complements `conclusion`<br>- A `proposition` considered qua its structural role in an inference, not a separate kind of content<br>- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both<br>- Orthogonal to evidence: evidence becomes a premise only when formulated as a proposition inside an inference<br>- A premise is a proposition offered to support a conclusion; an argument is made up of a set of premises together with a conclusion ([Wikipedia: &quot;Premise&quot;](https://en.wikipedia.org/wiki/Premise))<br>---<br>Subclasses: 1, Parts: 0, Instances: 10",
+    "title": "<b>premise</b> | namespacedEntity_schema<br>---<br>A proposition positioned as an input from which an inference proceeds.<br>---<br>- The input structural role of `proposition`; complements `conclusion`<br>- A `proposition` considered qua its structural role in an inference, not a separate kind of content<br>- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both<br>- Orthogonal to evidence: evidence becomes a premise only when formulated as a proposition inside an inference<br>- A premise is a proposition offered to support a conclusion; an argument is made up of a set of premises together with a conclusion ([Wikipedia: &quot;Premise&quot;](https://en.wikipedia.org/wiki/Premise))<br>---<br>Subclasses: 0, Parts: 0, Instances: 10",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -837,7 +799,6 @@
       "subclassOf -> proposition"
     ],
     "relationsIn": [
-      "hypothesis -> subclassOf",
       "Euclid common notion 1 -> instanceOf",
       "Euclid common notion 2 -> instanceOf",
       "Euclid common notion 3 -> instanceOf",
@@ -849,14 +810,14 @@
       "Euclid postulate 4 -> instanceOf",
       "Euclid postulate 5 -> instanceOf"
     ],
-    "subclassCount": 1,
+    "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 10
   },
   {
     "id": "principle",
     "label": "principle(3)",
-    "x": 800,
+    "x": 600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -950,7 +911,7 @@
   },
   {
     "id": "proposition",
-    "label": "proposition(9)",
+    "label": "proposition(8)",
     "x": 200,
     "y": 300,
     "fixed": {
@@ -965,7 +926,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>proposition</b> | proposition_schema<br>---<br>A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.<br>---<br>- Truth-bearing, independent of structural role<br>- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)<br>- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: &quot;Proposition&quot;](https://en.wikipedia.org/wiki/Proposition))<br>---<br>Subclasses: 9, Parts: 0, Instances: 0",
+    "title": "<b>proposition</b> | proposition_schema<br>---<br>A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.<br>---<br>- Truth-bearing, independent of structural role<br>- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)<br>- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: &quot;Proposition&quot;](https://en.wikipedia.org/wiki/Proposition))<br>---<br>Subclasses: 8, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -994,7 +955,7 @@
       "theorem -> subclassOf",
       "thesis -> subclassOf"
     ],
-    "subclassCount": 9,
+    "subclassCount": 8,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -1098,7 +1059,7 @@
   },
   {
     "id": "system",
-    "label": "system(5)",
+    "label": "system(4)",
     "x": 400,
     "y": 300,
     "fixed": {
@@ -1113,7 +1074,7 @@
         "border": "#000"
       }
     },
-    "title": "<b>system</b> | system_schema<br>---<br>A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.<br>---<br>- Characterized by boundaries, structure, function, and emergent properties<br>- A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole, described by its boundaries, structure and purpose ([Wikipedia: &quot;System&quot;](https://en.wikipedia.org/wiki/System))<br>---<br>Subclasses: 5, Parts: 0, Instances: 0",
+    "title": "<b>system</b> | system_schema<br>---<br>A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.<br>---<br>- Characterized by boundaries, structure, function, and emergent properties<br>- A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole, described by its boundaries, structure and purpose ([Wikipedia: &quot;System&quot;](https://en.wikipedia.org/wiki/System))<br>---<br>Subclasses: 4, Parts: 0, Instances: 0",
     "shape": "box",
     "font": {
       "color": "#FFFFFF",
@@ -1142,7 +1103,7 @@
       "conceptual system -> subclassOf",
       "propositional argument -> subclassOf"
     ],
-    "subclassCount": 5,
+    "subclassCount": 4,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -1194,60 +1155,6 @@
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 4
-  },
-  {
-    "id": "theory",
-    "label": "theory(0)",
-    "x": 3800,
-    "y": 600,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>theory</b> | theory_schema<br>---<br>A systematic ideational structure of broad scope that encompasses a family of laws and provides a comprehensive explanation of a broad class of phenomena, supported by a body of evidence.<br>---<br>- A theory is a structured system of abstract statements (laws, hypotheses, concepts), distinct from `conceptual system` (a theory is a specific kind of conceptual system structured as a body of lawlike statements)<br>- Requirement (testability): a theory MUST make falsifiable or testable predictions<br>- Requirement (explanatory scope): a theory MUST explain a broad class of phenomena and the laws it subsumes<br>- Requirement (evidence): a theory MUST be supported by a body of evidence from many independent strands rather than a single foundation<br>- A scientific theory is an explanation of an aspect of the natural world that can be or has been repeatedly tested and has corroborating evidence ([Wikipedia: &quot;Scientific theory&quot;](https://en.wikipedia.org/wiki/Scientific_theory))<br>- A theory may be characterized as a postulational system from which empirical laws are deducible as theorems ([Britannica: &quot;Scientific theory&quot;](https://www.britannica.com/science/scientific-theory))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "theory_schema",
-    "namespace": "logic",
-    "definition": "A systematic ideational structure of broad scope that encompasses a family of laws and provides a comprehensive explanation of a broad class of phenomena, supported by a body of evidence.",
-    "description": "- A theory is a structured system of abstract statements (laws, hypotheses, concepts), distinct from `conceptual system` (a theory is a specific kind of conceptual system structured as a body of lawlike statements)\n- Requirement (testability): a theory MUST make falsifiable or testable predictions\n- Requirement (explanatory scope): a theory MUST explain a broad class of phenomena and the laws it subsumes\n- Requirement (evidence): a theory MUST be supported by a body of evidence from many independent strands rather than a single foundation\n- A scientific theory is an explanation of an aspect of the natural world that can be or has been repeatedly tested and has corroborating evidence ([Wikipedia: \"Scientific theory\"](https://en.wikipedia.org/wiki/Scientific_theory))\n- A theory may be characterized as a postulational system from which empirical laws are deducible as theorems ([Britannica: \"Scientific theory\"](https://www.britannica.com/science/scientific-theory))",
-    "essentialAttributes": {
-      "isTestable": true,
-      "explainsPhenomena": true,
-      "isEvidentiallySupported": true,
-      "wikidataItemID": "Q3239681"
-    },
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "disjointWith -> hypothesis",
-      "disjointWith -> law",
-      "hasConceptualPart -> hypothesis",
-      "hasConceptualPart -> law",
-      "subclassOf -> abstract",
-      "subclassOf -> conceptual system"
-    ],
-    "relationsIn": [
-      "hypothesis -> conceptuallyContainedIn",
-      "law -> conceptuallyContainedIn"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
   },
   {
     "id": "thesis",
@@ -1302,8 +1209,8 @@
   {
     "id": "Euclid common notion 1",
     "label": "Euclid commo(0)",
-    "x": 400,
-    "y": 750,
+    "x": 800,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1351,8 +1258,8 @@
   {
     "id": "Euclid common notion 2",
     "label": "Euclid comm2(0)",
-    "x": 600,
-    "y": 750,
+    "x": 1000,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1397,8 +1304,8 @@
   {
     "id": "Euclid common notion 3",
     "label": "Euclid comm3(0)",
-    "x": 800,
-    "y": 750,
+    "x": 1200,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1446,8 +1353,8 @@
   {
     "id": "Euclid common notion 4",
     "label": "Euclid comm4(0)",
-    "x": 1000,
-    "y": 750,
+    "x": 1400,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1492,8 +1399,8 @@
   {
     "id": "Euclid common notion 5",
     "label": "Euclid comm5(0)",
-    "x": 1200,
-    "y": 750,
+    "x": 1600,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1538,8 +1445,8 @@
   {
     "id": "Euclid postulate 1",
     "label": "Euclid postu(0)",
-    "x": 1400,
-    "y": 750,
+    "x": 1800,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1587,8 +1494,8 @@
   {
     "id": "Euclid postulate 2",
     "label": "Euclid post2(0)",
-    "x": 1600,
-    "y": 750,
+    "x": 2000,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1633,8 +1540,8 @@
   {
     "id": "Euclid postulate 3",
     "label": "Euclid post3(0)",
-    "x": 1800,
-    "y": 750,
+    "x": 2200,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1682,8 +1589,8 @@
   {
     "id": "Euclid postulate 4",
     "label": "Euclid post4(0)",
-    "x": 2000,
-    "y": 750,
+    "x": 2400,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1728,8 +1635,8 @@
   {
     "id": "Euclid postulate 5",
     "label": "Euclid post5(0)",
-    "x": 2200,
-    "y": 750,
+    "x": 2600,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2262,7 +2169,7 @@
   {
     "id": "Euclidean deduction",
     "label": "Euclidean de(0)",
-    "x": 2400,
+    "x": 400,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2310,7 +2217,7 @@
   {
     "id": "angle",
     "label": "angle(0)",
-    "x": 1000,
+    "x": 2800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -2359,7 +2266,7 @@
   {
     "id": "circle",
     "label": "circle(0)",
-    "x": 1200,
+    "x": 3000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -2408,8 +2315,8 @@
   {
     "id": "euclidean geometry frame of reference",
     "label": "geom frame(0)",
-    "x": 2600,
-    "y": 750,
+    "x": 200,
+    "y": 150,
     "fixed": {
       "x": true,
       "y": true
@@ -2441,7 +2348,8 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "partOf -> euclidean geometry perspective of consideration"
+      "partOf -> euclidean geometry perspective of consideration",
+      "subclassOf -> entity"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -2498,8 +2406,8 @@
   {
     "id": "euclidean geometry scope of consideration",
     "label": "geom scope(0)",
-    "x": 2800,
-    "y": 750,
+    "x": 400,
+    "y": 150,
     "fixed": {
       "x": true,
       "y": true
@@ -2529,7 +2437,8 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "partOf -> euclidean geometry perspective of consideration"
+      "partOf -> euclidean geometry perspective of consideration",
+      "subclassOf -> entity"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -2539,8 +2448,8 @@
   {
     "id": "euclidean geometry viewpoint",
     "label": "geom view(0)",
-    "x": 3000,
-    "y": 750,
+    "x": 600,
+    "y": 150,
     "fixed": {
       "x": true,
       "y": true
@@ -2570,7 +2479,8 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "partOf -> euclidean geometry perspective of consideration"
+      "partOf -> euclidean geometry perspective of consideration",
+      "subclassOf -> entity"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -2580,7 +2490,7 @@
   {
     "id": "euclidean plane geometry",
     "label": "euclidean pl(0)",
-    "x": 1400,
+    "x": 3200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -2639,7 +2549,7 @@
   {
     "id": "geometric figure",
     "label": "geom figure(4)",
-    "x": 800,
+    "x": 600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -2785,7 +2695,7 @@
   {
     "id": "line",
     "label": "line(0)",
-    "x": 2000,
+    "x": 3400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -2833,7 +2743,7 @@
   {
     "id": "modus ponens",
     "label": "modus ponens(0)",
-    "x": 3600,
+    "x": 600,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2876,7 +2786,7 @@
   {
     "id": "plane",
     "label": "plane(0)",
-    "x": 2400,
+    "x": 3600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -2924,7 +2834,7 @@
   {
     "id": "point",
     "label": "point(0)",
-    "x": 2600,
+    "x": 3800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -2971,7 +2881,7 @@
   {
     "id": "segment",
     "label": "segment(0)",
-    "x": 3400,
+    "x": 4000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -3019,7 +2929,7 @@
   {
     "id": "substitution",
     "label": "substitution(0)",
-    "x": 3800,
+    "x": 800,
     "y": 750,
     "fixed": {
       "x": true,
@@ -3062,7 +2972,7 @@
   {
     "id": "syllogism",
     "label": "syllogism(0)",
-    "x": 4000,
+    "x": 1000,
     "y": 750,
     "fixed": {
       "x": true,
@@ -3105,7 +3015,7 @@
   {
     "id": "triangle",
     "label": "triangle(0)",
-    "x": 4000,
+    "x": 4200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -3150,586 +3060,11 @@
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
-  },
-  {
-    "id": "aspect",
-    "label": "aspect(2)",
-    "x": 400,
-    "y": 600,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>aspect</b> | namespacedEntity_schema<br>---<br>A distinct feature of something made salient when viewed from a particular angle within a perspective of consideration<br>---<br>- A facet of a `[[frame]]` made salient by a given `[[perspective of consideration]]`; co-defined by the frame&#x27;s slots and relations<br>- An aspect is a manner through which something is regarded; a point of view is a specific attitude or manner through which a person thinks about something ([Wikipedia: &quot;Point of view (philosophy)&quot;](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))<br>---<br>Subclasses: 0, Parts: 2, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "namespacedEntity_schema",
-    "namespace": "logic",
-    "definition": "A distinct feature of something made salient when viewed from a particular angle within a perspective of consideration",
-    "description": "- A facet of a `[[frame]]` made salient by a given `[[perspective of consideration]]`; co-defined by the frame's slots and relations\n- An aspect is a manner through which something is regarded; a point of view is a specific attitude or manner through which a person thinks about something ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))",
-    "essentialAttributes": {},
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "hasPart -> facet",
-      "partOf -> perspective of consideration",
-      "subclassOf -> abstract"
-    ],
-    "relationsIn": [
-      "perspective of consideration -> hasPart",
-      "facet -> partOf"
-    ],
-    "subclassCount": 0,
-    "partCount": 2,
-    "instanceCount": 0
-  },
-  {
-    "id": "evaluation criteria",
-    "label": "eval crit(0)",
-    "x": 1600,
-    "y": 600,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>evaluation criteria</b> | namespacedEntity_schema<br>---<br>The standards or principles used to judge significance, relevance, quality, or value within a perspective of consideration.<br>---<br>- Shaped by purpose and frame of reference<br>- Evaluation is a systematic determination of a subject&#x27;s merit and worth, using criteria governed by a set of standards ([Wikipedia: &quot;Evaluation&quot;](https://en.wikipedia.org/wiki/Evaluation))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "namespacedEntity_schema",
-    "namespace": "logic",
-    "definition": "The standards or principles used to judge significance, relevance, quality, or value within a perspective of consideration.",
-    "description": "- Shaped by purpose and frame of reference\n- Evaluation is a systematic determination of a subject's merit and worth, using criteria governed by a set of standards ([Wikipedia: \"Evaluation\"](https://en.wikipedia.org/wiki/Evaluation))",
-    "essentialAttributes": {},
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "partOf -> perspective of consideration",
-      "subclassOf -> abstract"
-    ],
-    "relationsIn": [
-      "perspective of consideration -> hasPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "facet",
-    "label": "facet(0)",
-    "x": 3200,
-    "y": 750,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>facet</b> | facet_schema<br>---<br>A specific characteristic that is part of an aspect<br>---<br>- Together, facets define the character and scope of an aspect<br>- Facets are flat faces on geometric shapes whose organization reflects underlying structure; by extension, a facet is one of several aspects into which a whole can be divided ([Wikipedia: &quot;Facet&quot;](https://en.wikipedia.org/wiki/Facet))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "facet_schema",
-    "namespace": "logic",
-    "definition": "A specific characteristic that is part of an aspect",
-    "description": "- Together, facets define the character and scope of an aspect\n- Facets are flat faces on geometric shapes whose organization reflects underlying structure; by extension, a facet is one of several aspects into which a whole can be divided ([Wikipedia: \"Facet\"](https://en.wikipedia.org/wiki/Facet))",
-    "essentialAttributes": {
-      "isAspectPart": true
-    },
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "partOf -> aspect",
-      "subclassOf -> abstract"
-    ],
-    "relationsIn": [
-      "aspect -> hasPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "frame of reference",
-    "label": "frame ref(0)",
-    "x": 1800,
-    "y": 600,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>frame of reference</b> | namespacedEntity_schema<br>---<br>The background knowledge, assumptions, and cognitive framework that shape interpretation of information.<br>---<br>- Provides the structure through which information is interpreted<br>- A frame of reference is an abstract coordinate system whose origin, orientation and scale are specified, against which observations and measurements are made ([Wikipedia: &quot;Frame of reference&quot;](https://en.wikipedia.org/wiki/Frame_of_reference))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "namespacedEntity_schema",
-    "namespace": "logic",
-    "definition": "The background knowledge, assumptions, and cognitive framework that shape interpretation of information.",
-    "description": "- Provides the structure through which information is interpreted\n- A frame of reference is an abstract coordinate system whose origin, orientation and scale are specified, against which observations and measurements are made ([Wikipedia: \"Frame of reference\"](https://en.wikipedia.org/wiki/Frame_of_reference))",
-    "essentialAttributes": {},
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "partOf -> perspective of consideration",
-      "subclassOf -> abstract",
-      "subclassOf -> conceptual framework"
-    ],
-    "relationsIn": [
-      "perspective of consideration -> hasPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "hypothesis",
-    "label": "hypothesis(0)",
-    "x": 3400,
-    "y": 750,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>hypothesis</b> | namespacedEntity_schema<br>---<br>A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law.<br>---<br>- Plays the structural role of `premise` in deductive inference<br>- Testable/falsifiable; may be supported by an observation (hypothesisHasObservation) or falsified by counter-observation (hypothesisHasFalsifyingObservation), and contribute to establishing a law (hypothesisSupportsLaw)<br>- Not yet established through inference (unlike `law`)<br>- May serve as the required content of a `concern` (concernHasHypothesis)<br>- A hypothesis is a proposed explanation for a phenomenon; a scientific hypothesis must be based on observations and make a testable, reproducible prediction ([Wikipedia: &quot;Hypothesis&quot;](https://en.wikipedia.org/wiki/Hypothesis))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "namespacedEntity_schema",
-    "namespace": "logic",
-    "definition": "A proposed explanation or testable proposition that serves as a premise in deductive reasoning and can be supported by evidence to contribute to establishing a law.",
-    "description": "- Plays the structural role of `premise` in deductive inference\n- Testable/falsifiable; may be supported by an observation (hypothesisHasObservation) or falsified by counter-observation (hypothesisHasFalsifyingObservation), and contribute to establishing a law (hypothesisSupportsLaw)\n- Not yet established through inference (unlike `law`)\n- May serve as the required content of a `concern` (concernHasHypothesis)\n- A hypothesis is a proposed explanation for a phenomenon; a scientific hypothesis must be based on observations and make a testable, reproducible prediction ([Wikipedia: \"Hypothesis\"](https://en.wikipedia.org/wiki/Hypothesis))",
-    "essentialAttributes": {
-      "wikidataItemID": "Q41719"
-    },
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "conceptuallyContainedIn -> theory",
-      "subclassOf -> abstract",
-      "subclassOf -> premise"
-    ],
-    "relationsIn": [
-      "axiom -> disjointWith",
-      "theory -> disjointWith",
-      "theory -> hasConceptualPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "methodological approach",
-    "label": "method appr(0)",
-    "x": 2200,
-    "y": 600,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>methodological approach</b> | namespacedEntity_schema<br>---<br>The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective.<br>---<br>- Methodology is the study of research methods and the structured procedures for bringing about a goal such as acquiring knowledge; a method involves steps like choosing a sample, collecting data, and interpreting it ([Wikipedia: &quot;Methodology&quot;](https://en.wikipedia.org/wiki/Methodology))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "namespacedEntity_schema",
-    "namespace": "logic",
-    "definition": "The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective.",
-    "description": "- Methodology is the study of research methods and the structured procedures for bringing about a goal such as acquiring knowledge; a method involves steps like choosing a sample, collecting data, and interpreting it ([Wikipedia: \"Methodology\"](https://en.wikipedia.org/wiki/Methodology))",
-    "essentialAttributes": {},
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "partOf -> perspective of consideration",
-      "subclassOf -> abstract"
-    ],
-    "relationsIn": [
-      "perspective of consideration -> hasPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "phenomenon",
-    "label": "phenomenon(0)",
-    "x": 1800,
-    "y": 450,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#FF8C00",
-      "border": "#FF8C00",
-      "highlight": {
-        "background": "#FF8C00",
-        "border": "#000"
-      }
-    },
-    "title": "<b>phenomenon</b> | phenomenon_schema<br>---<br>An observable fact, event, or appearance that manifests in experience.<br>---<br>- The object of possible experience (Kantian sense)<br>- A phenomenon is an observable event; the term entered modern philosophy through Kant, who contrasted it with the noumenon, which cannot be directly observed ([Wikipedia: &quot;Phenomenon&quot;](https://en.wikipedia.org/wiki/Phenomenon))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "phenomenon_schema",
-    "namespace": "research",
-    "definition": "An observable fact, event, or appearance that manifests in experience.",
-    "description": "- The object of possible experience (Kantian sense)\n- A phenomenon is an observable event; the term entered modern philosophy through Kant, who contrasted it with the noumenon, which cannot be directly observed ([Wikipedia: \"Phenomenon\"](https://en.wikipedia.org/wiki/Phenomenon))",
-    "essentialAttributes": {
-      "isObservable": true,
-      "wikidataItemID": "Q483247"
-    },
-    "accidentalAttributes": {
-      "entityNamespace": "research"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "disjointWith -> abstract",
-      "partOf -> conceptual framework"
-    ],
-    "relationsIn": [],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "purpose of consideration",
-    "label": "purpose(0)",
-    "x": 2800,
-    "y": 600,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>purpose of consideration</b> | namespacedEntity_schema<br>---<br>The goal or motivation that determines the direction and focus of reasoning within a perspective of consideration<br>---<br>- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `concern` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `purpose of consideration` instance<br>- A goal or objective is an idea of a future or desired result that a person or group envisions, plans, and commits to achieve ([Wikipedia: &quot;Goal&quot;](https://en.wikipedia.org/wiki/Goal))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "namespacedEntity_schema",
-    "namespace": "logic",
-    "definition": "The goal or motivation that determines the direction and focus of reasoning within a perspective of consideration",
-    "description": "- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `concern` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `purpose of consideration` instance\n- A goal or objective is an idea of a future or desired result that a person or group envisions, plans, and commits to achieve ([Wikipedia: \"Goal\"](https://en.wikipedia.org/wiki/Goal))",
-    "essentialAttributes": {},
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "partOf -> perspective of consideration",
-      "subclassOf -> abstract"
-    ],
-    "relationsIn": [
-      "perspective of consideration -> hasPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "relational context",
-    "label": "rel context(0)",
-    "x": 3000,
-    "y": 600,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>relational context</b> | namespacedEntity_schema<br>---<br>The network of relationships an entity has with other entities within which it is interpreted.<br>---<br>- Contextualism emphasizes the context in which an action, utterance, or expression occurs, holding that they can only be understood relative to that context ([Wikipedia: &quot;Contextualism&quot;](https://en.wikipedia.org/wiki/Contextualism))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "namespacedEntity_schema",
-    "namespace": "logic",
-    "definition": "The network of relationships an entity has with other entities within which it is interpreted.",
-    "description": "- Contextualism emphasizes the context in which an action, utterance, or expression occurs, holding that they can only be understood relative to that context ([Wikipedia: \"Contextualism\"](https://en.wikipedia.org/wiki/Contextualism))",
-    "essentialAttributes": {},
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "partOf -> perspective of consideration",
-      "subclassOf -> abstract"
-    ],
-    "relationsIn": [
-      "perspective of consideration -> hasPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "scope of consideration",
-    "label": "scope(0)",
-    "x": 3200,
-    "y": 600,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>scope of consideration</b> | namespacedEntity_schema<br>---<br>The limits or range of what is considered in an analysis.<br>---<br>- In logic and formal semantics, scope is the range to which an operator (a quantifier or connective) applies, determining what falls inside or outside its application ([Wikipedia: &quot;Scope (formal semantics)&quot;](https://en.wikipedia.org/wiki/Scope_%28formal_semantics%29))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "namespacedEntity_schema",
-    "namespace": "logic",
-    "definition": "The limits or range of what is considered in an analysis.",
-    "description": "- In logic and formal semantics, scope is the range to which an operator (a quantifier or connective) applies, determining what falls inside or outside its application ([Wikipedia: \"Scope (formal semantics)\"](https://en.wikipedia.org/wiki/Scope_%28formal_semantics%29))",
-    "essentialAttributes": {},
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "partOf -> perspective of consideration",
-      "subclassOf -> abstract"
-    ],
-    "relationsIn": [
-      "perspective of consideration -> hasPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "temporal dimension of consideration",
-    "label": "temp dim(0)",
-    "x": 3600,
-    "y": 600,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>temporal dimension of consideration</b> | namespacedEntity_schema<br>---<br>The temporal framework within which a perspective of consideration is applied (past, present, or future orientation).<br>---<br>- Time is the continuous progression of existence in an apparently irreversible succession from the past, through the present, and into the future ([Wikipedia: &quot;Time&quot;](https://en.wikipedia.org/wiki/Time))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "namespacedEntity_schema",
-    "namespace": "logic",
-    "definition": "The temporal framework within which a perspective of consideration is applied (past, present, or future orientation).",
-    "description": "- Time is the continuous progression of existence in an apparently irreversible succession from the past, through the present, and into the future ([Wikipedia: \"Time\"](https://en.wikipedia.org/wiki/Time))",
-    "essentialAttributes": {},
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "partOf -> perspective of consideration",
-      "subclassOf -> abstract"
-    ],
-    "relationsIn": [
-      "perspective of consideration -> hasPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
-    "id": "viewpoint",
-    "label": "viewpoint(0)",
-    "x": 4200,
-    "y": 600,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#50C878",
-      "border": "#50C878",
-      "highlight": {
-        "background": "#50C878",
-        "border": "#000"
-      }
-    },
-    "title": "<b>viewpoint</b> | namespacedEntity_schema<br>---<br>The position or angle from which something is observed or evaluated.<br>---<br>- A point of view is a specific attitude or manner through which a person thinks about something, influencing perception and judgement ([Wikipedia: &quot;Point of view (philosophy)&quot;](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))<br>---<br>Subclasses: 0, Parts: 0, Instances: 0",
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "namespacedEntity_schema",
-    "namespace": "logic",
-    "definition": "The position or angle from which something is observed or evaluated.",
-    "description": "- A point of view is a specific attitude or manner through which a person thinks about something, influencing perception and judgement ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))",
-    "essentialAttributes": {},
-    "accidentalAttributes": {
-      "entityNamespace": "logic"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "partOf -> perspective of consideration",
-      "subclassOf -> abstract"
-    ],
-    "relationsIn": [
-      "perspective of consideration -> hasPart"
-    ],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
   }
 ];
         const allEdges = [
   {
     "id": 0,
-    "from": "hypothesis",
-    "to": "theory",
-    "label": "conceptuallyContainedIn",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "conceptuallyContainedIn: hypothesis \u2192 theory",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
-    "id": 1,
-    "from": "law",
-    "to": "theory",
-    "label": "conceptuallyContainedIn",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "conceptuallyContainedIn: law \u2192 theory",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
-    "id": 2,
     "from": "argument",
     "to": "rule of inference",
     "label": "dependsOn",
@@ -3747,7 +3082,7 @@
     "possible": false
   },
   {
-    "id": 3,
+    "id": 1,
     "from": "law",
     "to": "inference principle",
     "label": "dependsOn",
@@ -3765,7 +3100,7 @@
     "possible": false
   },
   {
-    "id": 4,
+    "id": 2,
     "from": "proof",
     "to": "axiom",
     "label": "dependsOn",
@@ -3783,7 +3118,7 @@
     "possible": false
   },
   {
-    "id": 5,
+    "id": 3,
     "from": "proof",
     "to": "deduction principle",
     "label": "dependsOn",
@@ -3801,7 +3136,7 @@
     "possible": false
   },
   {
-    "id": 6,
+    "id": 4,
     "from": "proof",
     "to": "rule of inference",
     "label": "dependsOn",
@@ -3819,7 +3154,7 @@
     "possible": false
   },
   {
-    "id": 7,
+    "id": 5,
     "from": "proof",
     "to": "thesis",
     "label": "dependsOn",
@@ -3837,7 +3172,7 @@
     "possible": false
   },
   {
-    "id": 8,
+    "id": 6,
     "from": "theorem",
     "to": "proof",
     "label": "dependsOn",
@@ -3855,7 +3190,7 @@
     "possible": false
   },
   {
-    "id": 9,
+    "id": 7,
     "from": "entity",
     "to": "abstract",
     "label": "disjointUnionOf",
@@ -3873,565 +3208,7 @@
     "possible": false
   },
   {
-    "id": 10,
-    "from": "axiom",
-    "to": "conclusion",
-    "label": "disjointWith",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "disjointWith: axiom \u2192 conclusion",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false
-  },
-  {
-    "id": 11,
-    "from": "axiom",
-    "to": "general statement",
-    "label": "disjointWith",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "disjointWith: axiom \u2192 general statement",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false
-  },
-  {
-    "id": 12,
-    "from": "axiom",
-    "to": "hypothesis",
-    "label": "disjointWith",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "disjointWith: axiom \u2192 hypothesis",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false
-  },
-  {
-    "id": 13,
-    "from": "axiom",
-    "to": "law",
-    "label": "disjointWith",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "disjointWith: axiom \u2192 law",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false
-  },
-  {
-    "id": 14,
-    "from": "deductive law",
-    "to": "inference principle",
-    "label": "disjointWith",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "disjointWith: deductive law \u2192 inference principle",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false
-  },
-  {
-    "id": 15,
-    "from": "phenomenon",
-    "to": "abstract",
-    "label": "disjointWith",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "disjointWith: phenomenon \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false
-  },
-  {
-    "id": 16,
-    "from": "theory",
-    "to": "hypothesis",
-    "label": "disjointWith",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "disjointWith: theory \u2192 hypothesis",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false
-  },
-  {
-    "id": 17,
-    "from": "theory",
-    "to": "law",
-    "label": "disjointWith",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "disjointWith: theory \u2192 law",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false
-  },
-  {
-    "id": 18,
-    "from": "theory",
-    "to": "hypothesis",
-    "label": "hasConceptualPart",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "hasConceptualPart: theory \u2192 hypothesis",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
-    "id": 19,
-    "from": "theory",
-    "to": "law",
-    "label": "hasConceptualPart",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "hasConceptualPart: theory \u2192 law",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
-    "id": 20,
-    "from": "aspect",
-    "to": "facet",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: aspect \u2192 facet",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 21,
-    "from": "perspective of consideration",
-    "to": "aspect",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: perspective of consideration \u2192 aspect",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 22,
-    "from": "perspective of consideration",
-    "to": "evaluation criteria",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: perspective of consideration \u2192 evaluation criteria",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 23,
-    "from": "perspective of consideration",
-    "to": "frame of reference",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: perspective of consideration \u2192 frame of reference",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 24,
-    "from": "perspective of consideration",
-    "to": "methodological approach",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: perspective of consideration \u2192 methodological approach",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 25,
-    "from": "perspective of consideration",
-    "to": "purpose of consideration",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: perspective of consideration \u2192 purpose of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 26,
-    "from": "perspective of consideration",
-    "to": "relational context",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: perspective of consideration \u2192 relational context",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 27,
-    "from": "perspective of consideration",
-    "to": "scope of consideration",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: perspective of consideration \u2192 scope of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 28,
-    "from": "perspective of consideration",
-    "to": "temporal dimension of consideration",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: perspective of consideration \u2192 temporal dimension of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 29,
-    "from": "perspective of consideration",
-    "to": "viewpoint",
-    "label": "hasPart",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "title": "hasPart: perspective of consideration \u2192 viewpoint",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 30,
-    "from": "perspective of consideration",
-    "to": "aspect",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: aspect \u2192 perspective of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 31,
-    "from": "perspective of consideration",
-    "to": "evaluation criteria",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: evaluation criteria \u2192 perspective of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 32,
-    "from": "aspect",
-    "to": "facet",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: facet \u2192 aspect",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 33,
-    "from": "perspective of consideration",
-    "to": "frame of reference",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: frame of reference \u2192 perspective of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 34,
-    "from": "perspective of consideration",
-    "to": "methodological approach",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: methodological approach \u2192 perspective of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 35,
-    "from": "conceptual framework",
-    "to": "phenomenon",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: phenomenon \u2192 conceptual framework",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 36,
-    "from": "perspective of consideration",
-    "to": "purpose of consideration",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: purpose of consideration \u2192 perspective of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 37,
-    "from": "perspective of consideration",
-    "to": "relational context",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: relational context \u2192 perspective of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 38,
-    "from": "perspective of consideration",
-    "to": "scope of consideration",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: scope of consideration \u2192 perspective of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 39,
-    "from": "perspective of consideration",
-    "to": "temporal dimension of consideration",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: temporal dimension of consideration \u2192 perspective of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 40,
-    "from": "perspective of consideration",
-    "to": "viewpoint",
-    "label": "partOf",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "partOf: viewpoint \u2192 perspective of consideration",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false
-  },
-  {
-    "id": 41,
+    "id": 8,
     "from": "theorem",
     "to": "deductive law",
     "label": "sameIdentityAs",
@@ -4452,7 +3229,7 @@
     "possible": false
   },
   {
-    "id": 42,
+    "id": 9,
     "from": "abstract",
     "to": "argument",
     "label": "subclassOf",
@@ -4470,7 +3247,7 @@
     "possible": false
   },
   {
-    "id": 43,
+    "id": 10,
     "from": "system",
     "to": "argument",
     "label": "subclassOf",
@@ -4488,25 +3265,7 @@
     "possible": false
   },
   {
-    "id": 44,
-    "from": "abstract",
-    "to": "aspect",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: aspect \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 45,
+    "id": 11,
     "from": "abstract",
     "to": "axiom",
     "label": "subclassOf",
@@ -4524,7 +3283,7 @@
     "possible": false
   },
   {
-    "id": 46,
+    "id": 12,
     "from": "proposition",
     "to": "axiom",
     "label": "subclassOf",
@@ -4542,7 +3301,7 @@
     "possible": false
   },
   {
-    "id": 47,
+    "id": 13,
     "from": "abstract",
     "to": "conceptual framework",
     "label": "subclassOf",
@@ -4560,7 +3319,7 @@
     "possible": false
   },
   {
-    "id": 48,
+    "id": 14,
     "from": "abstract",
     "to": "conceptual system",
     "label": "subclassOf",
@@ -4578,7 +3337,7 @@
     "possible": false
   },
   {
-    "id": 49,
+    "id": 15,
     "from": "system",
     "to": "conceptual system",
     "label": "subclassOf",
@@ -4596,7 +3355,7 @@
     "possible": false
   },
   {
-    "id": 50,
+    "id": 16,
     "from": "abstract",
     "to": "conclusion",
     "label": "subclassOf",
@@ -4614,7 +3373,7 @@
     "possible": false
   },
   {
-    "id": 51,
+    "id": 17,
     "from": "proposition",
     "to": "conclusion",
     "label": "subclassOf",
@@ -4632,7 +3391,7 @@
     "possible": false
   },
   {
-    "id": 52,
+    "id": 18,
     "from": "abstract",
     "to": "deduction principle",
     "label": "subclassOf",
@@ -4650,7 +3409,7 @@
     "possible": false
   },
   {
-    "id": 53,
+    "id": 19,
     "from": "inference principle",
     "to": "deduction principle",
     "label": "subclassOf",
@@ -4668,7 +3427,7 @@
     "possible": false
   },
   {
-    "id": 54,
+    "id": 20,
     "from": "abstract",
     "to": "deductive law",
     "label": "subclassOf",
@@ -4686,7 +3445,7 @@
     "possible": false
   },
   {
-    "id": 55,
+    "id": 21,
     "from": "conclusion",
     "to": "deductive law",
     "label": "subclassOf",
@@ -4704,7 +3463,7 @@
     "possible": false
   },
   {
-    "id": 56,
+    "id": 22,
     "from": "general statement",
     "to": "deductive law",
     "label": "subclassOf",
@@ -4722,7 +3481,7 @@
     "possible": false
   },
   {
-    "id": 57,
+    "id": 23,
     "from": "law",
     "to": "deductive law",
     "label": "subclassOf",
@@ -4740,79 +3499,7 @@
     "possible": false
   },
   {
-    "id": 58,
-    "from": "abstract",
-    "to": "evaluation criteria",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: evaluation criteria \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 59,
-    "from": "abstract",
-    "to": "facet",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: facet \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 60,
-    "from": "abstract",
-    "to": "frame of reference",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: frame of reference \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 61,
-    "from": "conceptual framework",
-    "to": "frame of reference",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: frame of reference \u2192 conceptual framework",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 62,
+    "id": 24,
     "from": "abstract",
     "to": "general statement",
     "label": "subclassOf",
@@ -4830,7 +3517,7 @@
     "possible": false
   },
   {
-    "id": 63,
+    "id": 25,
     "from": "conclusion",
     "to": "general statement",
     "label": "subclassOf",
@@ -4848,7 +3535,7 @@
     "possible": false
   },
   {
-    "id": 64,
+    "id": 26,
     "from": "proposition",
     "to": "general statement",
     "label": "subclassOf",
@@ -4866,43 +3553,7 @@
     "possible": false
   },
   {
-    "id": 65,
-    "from": "abstract",
-    "to": "hypothesis",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: hypothesis \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 66,
-    "from": "premise",
-    "to": "hypothesis",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: hypothesis \u2192 premise",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 67,
+    "id": 27,
     "from": "abstract",
     "to": "inference principle",
     "label": "subclassOf",
@@ -4920,7 +3571,7 @@
     "possible": false
   },
   {
-    "id": 68,
+    "id": 28,
     "from": "principle",
     "to": "inference principle",
     "label": "subclassOf",
@@ -4938,7 +3589,7 @@
     "possible": false
   },
   {
-    "id": 69,
+    "id": 29,
     "from": "abstract",
     "to": "law",
     "label": "subclassOf",
@@ -4956,7 +3607,7 @@
     "possible": false
   },
   {
-    "id": 70,
+    "id": 30,
     "from": "conclusion",
     "to": "law",
     "label": "subclassOf",
@@ -4974,7 +3625,7 @@
     "possible": false
   },
   {
-    "id": 71,
+    "id": 31,
     "from": "general statement",
     "to": "law",
     "label": "subclassOf",
@@ -4992,25 +3643,7 @@
     "possible": false
   },
   {
-    "id": 72,
-    "from": "abstract",
-    "to": "methodological approach",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: methodological approach \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 73,
+    "id": 32,
     "from": "abstract",
     "to": "perspective of consideration",
     "label": "subclassOf",
@@ -5028,7 +3661,7 @@
     "possible": false
   },
   {
-    "id": 74,
+    "id": 33,
     "from": "conceptual framework",
     "to": "perspective of consideration",
     "label": "subclassOf",
@@ -5046,7 +3679,7 @@
     "possible": false
   },
   {
-    "id": 75,
+    "id": 34,
     "from": "abstract",
     "to": "premise",
     "label": "subclassOf",
@@ -5064,7 +3697,7 @@
     "possible": false
   },
   {
-    "id": 76,
+    "id": 35,
     "from": "proposition",
     "to": "premise",
     "label": "subclassOf",
@@ -5082,7 +3715,7 @@
     "possible": false
   },
   {
-    "id": 77,
+    "id": 36,
     "from": "abstract",
     "to": "principle",
     "label": "subclassOf",
@@ -5100,7 +3733,7 @@
     "possible": false
   },
   {
-    "id": 78,
+    "id": 37,
     "from": "abstract",
     "to": "proof",
     "label": "subclassOf",
@@ -5118,7 +3751,7 @@
     "possible": false
   },
   {
-    "id": 79,
+    "id": 38,
     "from": "argument",
     "to": "proof",
     "label": "subclassOf",
@@ -5136,7 +3769,7 @@
     "possible": false
   },
   {
-    "id": 80,
+    "id": 39,
     "from": "abstract",
     "to": "proposition",
     "label": "subclassOf",
@@ -5154,7 +3787,7 @@
     "possible": false
   },
   {
-    "id": 81,
+    "id": 40,
     "from": "abstract",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -5172,7 +3805,7 @@
     "possible": false
   },
   {
-    "id": 82,
+    "id": 41,
     "from": "argument",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -5190,7 +3823,7 @@
     "possible": false
   },
   {
-    "id": 83,
+    "id": 42,
     "from": "system",
     "to": "propositional argument",
     "label": "subclassOf",
@@ -5208,43 +3841,7 @@
     "possible": false
   },
   {
-    "id": 84,
-    "from": "abstract",
-    "to": "purpose of consideration",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: purpose of consideration \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 85,
-    "from": "abstract",
-    "to": "relational context",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: relational context \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 86,
+    "id": 43,
     "from": "abstract",
     "to": "rule of inference",
     "label": "subclassOf",
@@ -5262,7 +3859,7 @@
     "possible": false
   },
   {
-    "id": 87,
+    "id": 44,
     "from": "inference principle",
     "to": "rule of inference",
     "label": "subclassOf",
@@ -5280,25 +3877,7 @@
     "possible": false
   },
   {
-    "id": 88,
-    "from": "abstract",
-    "to": "scope of consideration",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: scope of consideration \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 89,
+    "id": 45,
     "from": "abstract",
     "to": "system",
     "label": "subclassOf",
@@ -5316,25 +3895,7 @@
     "possible": false
   },
   {
-    "id": 90,
-    "from": "abstract",
-    "to": "temporal dimension of consideration",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: temporal dimension of consideration \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 91,
+    "id": 46,
     "from": "abstract",
     "to": "theorem",
     "label": "subclassOf",
@@ -5352,7 +3913,7 @@
     "possible": false
   },
   {
-    "id": 92,
+    "id": 47,
     "from": "proposition",
     "to": "theorem",
     "label": "subclassOf",
@@ -5370,43 +3931,7 @@
     "possible": false
   },
   {
-    "id": 93,
-    "from": "abstract",
-    "to": "theory",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: theory \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 94,
-    "from": "conceptual system",
-    "to": "theory",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: theory \u2192 conceptual system",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 95,
+    "id": 48,
     "from": "abstract",
     "to": "thesis",
     "label": "subclassOf",
@@ -5424,7 +3949,7 @@
     "possible": false
   },
   {
-    "id": 96,
+    "id": 49,
     "from": "proposition",
     "to": "thesis",
     "label": "subclassOf",
@@ -5442,25 +3967,7 @@
     "possible": false
   },
   {
-    "id": 97,
-    "from": "abstract",
-    "to": "viewpoint",
-    "label": "subclassOf",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "title": "subclassOf: viewpoint \u2192 abstract",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false
-  },
-  {
-    "id": 98,
+    "id": 50,
     "from": "Euclid proposition I.1 law",
     "to": "Euclidean deduction",
     "label": "appliesInferencePrinciple",
@@ -5478,7 +3985,7 @@
     "possible": false
   },
   {
-    "id": 99,
+    "id": 51,
     "from": "Euclid proposition I.15 law",
     "to": "Euclidean deduction",
     "label": "appliesInferencePrinciple",
@@ -5496,7 +4003,7 @@
     "possible": false
   },
   {
-    "id": 100,
+    "id": 52,
     "from": "Euclid proposition I.32 law",
     "to": "Euclidean deduction",
     "label": "appliesInferencePrinciple",
@@ -5514,7 +4021,7 @@
     "possible": false
   },
   {
-    "id": 101,
+    "id": 53,
     "from": "Euclid proposition I.47 law",
     "to": "Euclidean deduction",
     "label": "appliesInferencePrinciple",
@@ -5532,7 +4039,7 @@
     "possible": false
   },
   {
-    "id": 102,
+    "id": 54,
     "from": "Euclid common notion 1",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5550,7 +4057,7 @@
     "possible": false
   },
   {
-    "id": 103,
+    "id": 55,
     "from": "Euclid common notion 2",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5568,7 +4075,7 @@
     "possible": false
   },
   {
-    "id": 104,
+    "id": 56,
     "from": "Euclid common notion 3",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5586,7 +4093,7 @@
     "possible": false
   },
   {
-    "id": 105,
+    "id": 57,
     "from": "Euclid common notion 4",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5604,7 +4111,7 @@
     "possible": false
   },
   {
-    "id": 106,
+    "id": 58,
     "from": "Euclid common notion 5",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5622,7 +4129,7 @@
     "possible": false
   },
   {
-    "id": 107,
+    "id": 59,
     "from": "Euclid postulate 1",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5640,7 +4147,7 @@
     "possible": false
   },
   {
-    "id": 108,
+    "id": 60,
     "from": "Euclid postulate 2",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5658,7 +4165,7 @@
     "possible": false
   },
   {
-    "id": 109,
+    "id": 61,
     "from": "Euclid postulate 3",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5676,7 +4183,7 @@
     "possible": false
   },
   {
-    "id": 110,
+    "id": 62,
     "from": "Euclid postulate 4",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5694,7 +4201,7 @@
     "possible": false
   },
   {
-    "id": 111,
+    "id": 63,
     "from": "Euclid postulate 5",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5712,7 +4219,7 @@
     "possible": false
   },
   {
-    "id": 112,
+    "id": 64,
     "from": "Euclid proposition I.1",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5730,7 +4237,7 @@
     "possible": false
   },
   {
-    "id": 113,
+    "id": 65,
     "from": "Euclid proposition I.15",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5748,7 +4255,7 @@
     "possible": false
   },
   {
-    "id": 114,
+    "id": 66,
     "from": "Euclid proposition I.32",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5766,7 +4273,7 @@
     "possible": false
   },
   {
-    "id": 115,
+    "id": 67,
     "from": "Euclid proposition I.47",
     "to": "euclidean plane geometry",
     "label": "conceptuallyContainedIn",
@@ -5784,7 +4291,7 @@
     "possible": false
   },
   {
-    "id": 116,
+    "id": 68,
     "from": "angle",
     "to": "circle",
     "label": "disjointWith",
@@ -5802,7 +4309,7 @@
     "possible": false
   },
   {
-    "id": 117,
+    "id": 69,
     "from": "angle",
     "to": "triangle",
     "label": "disjointWith",
@@ -5820,7 +4327,7 @@
     "possible": false
   },
   {
-    "id": 118,
+    "id": 70,
     "from": "line",
     "to": "plane",
     "label": "disjointWith",
@@ -5838,7 +4345,7 @@
     "possible": false
   },
   {
-    "id": 119,
+    "id": 71,
     "from": "point",
     "to": "line",
     "label": "disjointWith",
@@ -5856,7 +4363,7 @@
     "possible": false
   },
   {
-    "id": 120,
+    "id": 72,
     "from": "point",
     "to": "plane",
     "label": "disjointWith",
@@ -5874,7 +4381,7 @@
     "possible": false
   },
   {
-    "id": 121,
+    "id": 73,
     "from": "segment",
     "to": "angle",
     "label": "disjointWith",
@@ -5892,7 +4399,7 @@
     "possible": false
   },
   {
-    "id": 122,
+    "id": 74,
     "from": "segment",
     "to": "circle",
     "label": "disjointWith",
@@ -5910,7 +4417,7 @@
     "possible": false
   },
   {
-    "id": 123,
+    "id": 75,
     "from": "segment",
     "to": "triangle",
     "label": "disjointWith",
@@ -5928,7 +4435,7 @@
     "possible": false
   },
   {
-    "id": 124,
+    "id": 76,
     "from": "triangle",
     "to": "circle",
     "label": "disjointWith",
@@ -5946,7 +4453,7 @@
     "possible": false
   },
   {
-    "id": 125,
+    "id": 77,
     "from": "Euclid proposition I.1 proof",
     "to": "Euclid proposition I.1",
     "label": "hasConclusion",
@@ -5964,7 +4471,7 @@
     "possible": false
   },
   {
-    "id": 126,
+    "id": 78,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid proposition I.15",
     "label": "hasConclusion",
@@ -5982,7 +4489,7 @@
     "possible": false
   },
   {
-    "id": 127,
+    "id": 79,
     "from": "Euclid proposition I.1 proof",
     "to": "Euclid postulate 1",
     "label": "hasPremise",
@@ -6000,7 +4507,7 @@
     "possible": false
   },
   {
-    "id": 128,
+    "id": 80,
     "from": "Euclid proposition I.1 proof",
     "to": "Euclid postulate 3",
     "label": "hasPremise",
@@ -6018,7 +4525,7 @@
     "possible": false
   },
   {
-    "id": 129,
+    "id": 81,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid common notion 1",
     "label": "hasPremise",
@@ -6036,7 +4543,7 @@
     "possible": false
   },
   {
-    "id": 130,
+    "id": 82,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid common notion 3",
     "label": "hasPremise",
@@ -6054,7 +4561,7 @@
     "possible": false
   },
   {
-    "id": 131,
+    "id": 83,
     "from": "Euclid proposition I.1 proof",
     "to": "Euclid postulate 1",
     "label": "instanceDependsOn",
@@ -6072,7 +4579,7 @@
     "possible": false
   },
   {
-    "id": 132,
+    "id": 84,
     "from": "Euclid proposition I.1 proof",
     "to": "Euclid postulate 3",
     "label": "instanceDependsOn",
@@ -6090,7 +4597,7 @@
     "possible": false
   },
   {
-    "id": 133,
+    "id": 85,
     "from": "Euclid proposition I.1 proof",
     "to": "Euclid proposition I.1",
     "label": "instanceDependsOn",
@@ -6108,7 +4615,7 @@
     "possible": false
   },
   {
-    "id": 134,
+    "id": 86,
     "from": "Euclid proposition I.1 proof",
     "to": "Euclidean deduction",
     "label": "instanceDependsOn",
@@ -6126,7 +4633,7 @@
     "possible": false
   },
   {
-    "id": 135,
+    "id": 87,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid common notion 1",
     "label": "instanceDependsOn",
@@ -6144,7 +4651,7 @@
     "possible": false
   },
   {
-    "id": 136,
+    "id": 88,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid common notion 3",
     "label": "instanceDependsOn",
@@ -6162,7 +4669,7 @@
     "possible": false
   },
   {
-    "id": 137,
+    "id": 89,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid proposition I.15",
     "label": "instanceDependsOn",
@@ -6180,7 +4687,7 @@
     "possible": false
   },
   {
-    "id": 138,
+    "id": 90,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclidean deduction",
     "label": "instanceDependsOn",
@@ -6198,7 +4705,7 @@
     "possible": false
   },
   {
-    "id": 139,
+    "id": 91,
     "from": "Euclid common notion 1",
     "to": "axiom",
     "label": "instanceOf",
@@ -6216,7 +4723,7 @@
     "possible": false
   },
   {
-    "id": 140,
+    "id": 92,
     "from": "Euclid common notion 1",
     "to": "premise",
     "label": "instanceOf",
@@ -6234,7 +4741,7 @@
     "possible": false
   },
   {
-    "id": 141,
+    "id": 93,
     "from": "Euclid common notion 2",
     "to": "axiom",
     "label": "instanceOf",
@@ -6252,7 +4759,7 @@
     "possible": false
   },
   {
-    "id": 142,
+    "id": 94,
     "from": "Euclid common notion 2",
     "to": "premise",
     "label": "instanceOf",
@@ -6270,7 +4777,7 @@
     "possible": false
   },
   {
-    "id": 143,
+    "id": 95,
     "from": "Euclid common notion 3",
     "to": "axiom",
     "label": "instanceOf",
@@ -6288,7 +4795,7 @@
     "possible": false
   },
   {
-    "id": 144,
+    "id": 96,
     "from": "Euclid common notion 3",
     "to": "premise",
     "label": "instanceOf",
@@ -6306,7 +4813,7 @@
     "possible": false
   },
   {
-    "id": 145,
+    "id": 97,
     "from": "Euclid common notion 4",
     "to": "axiom",
     "label": "instanceOf",
@@ -6324,7 +4831,7 @@
     "possible": false
   },
   {
-    "id": 146,
+    "id": 98,
     "from": "Euclid common notion 4",
     "to": "premise",
     "label": "instanceOf",
@@ -6342,7 +4849,7 @@
     "possible": false
   },
   {
-    "id": 147,
+    "id": 99,
     "from": "Euclid common notion 5",
     "to": "axiom",
     "label": "instanceOf",
@@ -6360,7 +4867,7 @@
     "possible": false
   },
   {
-    "id": 148,
+    "id": 100,
     "from": "Euclid common notion 5",
     "to": "premise",
     "label": "instanceOf",
@@ -6378,7 +4885,7 @@
     "possible": false
   },
   {
-    "id": 149,
+    "id": 101,
     "from": "Euclid postulate 1",
     "to": "axiom",
     "label": "instanceOf",
@@ -6396,7 +4903,7 @@
     "possible": false
   },
   {
-    "id": 150,
+    "id": 102,
     "from": "Euclid postulate 1",
     "to": "premise",
     "label": "instanceOf",
@@ -6414,7 +4921,7 @@
     "possible": false
   },
   {
-    "id": 151,
+    "id": 103,
     "from": "Euclid postulate 2",
     "to": "axiom",
     "label": "instanceOf",
@@ -6432,7 +4939,7 @@
     "possible": false
   },
   {
-    "id": 152,
+    "id": 104,
     "from": "Euclid postulate 2",
     "to": "premise",
     "label": "instanceOf",
@@ -6450,7 +4957,7 @@
     "possible": false
   },
   {
-    "id": 153,
+    "id": 105,
     "from": "Euclid postulate 3",
     "to": "axiom",
     "label": "instanceOf",
@@ -6468,7 +4975,7 @@
     "possible": false
   },
   {
-    "id": 154,
+    "id": 106,
     "from": "Euclid postulate 3",
     "to": "premise",
     "label": "instanceOf",
@@ -6486,7 +4993,7 @@
     "possible": false
   },
   {
-    "id": 155,
+    "id": 107,
     "from": "Euclid postulate 4",
     "to": "axiom",
     "label": "instanceOf",
@@ -6504,7 +5011,7 @@
     "possible": false
   },
   {
-    "id": 156,
+    "id": 108,
     "from": "Euclid postulate 4",
     "to": "premise",
     "label": "instanceOf",
@@ -6522,7 +5029,7 @@
     "possible": false
   },
   {
-    "id": 157,
+    "id": 109,
     "from": "Euclid postulate 5",
     "to": "axiom",
     "label": "instanceOf",
@@ -6540,7 +5047,7 @@
     "possible": false
   },
   {
-    "id": 158,
+    "id": 110,
     "from": "Euclid postulate 5",
     "to": "premise",
     "label": "instanceOf",
@@ -6558,7 +5065,7 @@
     "possible": false
   },
   {
-    "id": 159,
+    "id": 111,
     "from": "Euclid proposition I.1",
     "to": "conclusion",
     "label": "instanceOf",
@@ -6576,7 +5083,7 @@
     "possible": false
   },
   {
-    "id": 160,
+    "id": 112,
     "from": "Euclid proposition I.1",
     "to": "theorem",
     "label": "instanceOf",
@@ -6594,7 +5101,7 @@
     "possible": false
   },
   {
-    "id": 161,
+    "id": 113,
     "from": "Euclid proposition I.1",
     "to": "thesis",
     "label": "instanceOf",
@@ -6612,7 +5119,7 @@
     "possible": false
   },
   {
-    "id": 162,
+    "id": 114,
     "from": "Euclid proposition I.1 law",
     "to": "deductive law",
     "label": "instanceOf",
@@ -6630,7 +5137,7 @@
     "possible": false
   },
   {
-    "id": 163,
+    "id": 115,
     "from": "Euclid proposition I.1 proof",
     "to": "proof",
     "label": "instanceOf",
@@ -6648,7 +5155,7 @@
     "possible": false
   },
   {
-    "id": 164,
+    "id": 116,
     "from": "Euclid proposition I.1 proof",
     "to": "propositional argument",
     "label": "instanceOf",
@@ -6666,7 +5173,7 @@
     "possible": false
   },
   {
-    "id": 165,
+    "id": 117,
     "from": "Euclid proposition I.15",
     "to": "conclusion",
     "label": "instanceOf",
@@ -6684,7 +5191,7 @@
     "possible": false
   },
   {
-    "id": 166,
+    "id": 118,
     "from": "Euclid proposition I.15",
     "to": "theorem",
     "label": "instanceOf",
@@ -6702,7 +5209,7 @@
     "possible": false
   },
   {
-    "id": 167,
+    "id": 119,
     "from": "Euclid proposition I.15",
     "to": "thesis",
     "label": "instanceOf",
@@ -6720,7 +5227,7 @@
     "possible": false
   },
   {
-    "id": 168,
+    "id": 120,
     "from": "Euclid proposition I.15 law",
     "to": "deductive law",
     "label": "instanceOf",
@@ -6738,7 +5245,7 @@
     "possible": false
   },
   {
-    "id": 169,
+    "id": 121,
     "from": "Euclid proposition I.15 proof",
     "to": "proof",
     "label": "instanceOf",
@@ -6756,7 +5263,7 @@
     "possible": false
   },
   {
-    "id": 170,
+    "id": 122,
     "from": "Euclid proposition I.15 proof",
     "to": "propositional argument",
     "label": "instanceOf",
@@ -6774,7 +5281,7 @@
     "possible": false
   },
   {
-    "id": 171,
+    "id": 123,
     "from": "Euclid proposition I.32",
     "to": "conclusion",
     "label": "instanceOf",
@@ -6792,7 +5299,7 @@
     "possible": false
   },
   {
-    "id": 172,
+    "id": 124,
     "from": "Euclid proposition I.32",
     "to": "theorem",
     "label": "instanceOf",
@@ -6810,7 +5317,7 @@
     "possible": false
   },
   {
-    "id": 173,
+    "id": 125,
     "from": "Euclid proposition I.32",
     "to": "thesis",
     "label": "instanceOf",
@@ -6828,7 +5335,7 @@
     "possible": false
   },
   {
-    "id": 174,
+    "id": 126,
     "from": "Euclid proposition I.32 law",
     "to": "deductive law",
     "label": "instanceOf",
@@ -6846,7 +5353,7 @@
     "possible": false
   },
   {
-    "id": 175,
+    "id": 127,
     "from": "Euclid proposition I.47",
     "to": "conclusion",
     "label": "instanceOf",
@@ -6864,7 +5371,7 @@
     "possible": false
   },
   {
-    "id": 176,
+    "id": 128,
     "from": "Euclid proposition I.47",
     "to": "theorem",
     "label": "instanceOf",
@@ -6882,7 +5389,7 @@
     "possible": false
   },
   {
-    "id": 177,
+    "id": 129,
     "from": "Euclid proposition I.47",
     "to": "thesis",
     "label": "instanceOf",
@@ -6900,7 +5407,7 @@
     "possible": false
   },
   {
-    "id": 178,
+    "id": 130,
     "from": "Euclid proposition I.47 law",
     "to": "deductive law",
     "label": "instanceOf",
@@ -6918,7 +5425,7 @@
     "possible": false
   },
   {
-    "id": 179,
+    "id": 131,
     "from": "Euclidean deduction",
     "to": "deduction principle",
     "label": "instanceOf",
@@ -6936,7 +5443,7 @@
     "possible": false
   },
   {
-    "id": 180,
+    "id": 132,
     "from": "euclidean geometry perspective of consideration",
     "to": "perspective of consideration",
     "label": "instanceOf",
@@ -6954,7 +5461,7 @@
     "possible": false
   },
   {
-    "id": 181,
+    "id": 133,
     "from": "euclidean plane geometry",
     "to": "conceptual system",
     "label": "instanceOf",
@@ -6972,7 +5479,7 @@
     "possible": false
   },
   {
-    "id": 182,
+    "id": 134,
     "from": "modus ponens",
     "to": "rule of inference",
     "label": "instanceOf",
@@ -6990,7 +5497,7 @@
     "possible": false
   },
   {
-    "id": 183,
+    "id": 135,
     "from": "substitution",
     "to": "rule of inference",
     "label": "instanceOf",
@@ -7008,7 +5515,7 @@
     "possible": false
   },
   {
-    "id": 184,
+    "id": 136,
     "from": "syllogism",
     "to": "rule of inference",
     "label": "instanceOf",
@@ -7026,7 +5533,7 @@
     "possible": false
   },
   {
-    "id": 185,
+    "id": 137,
     "from": "euclidean geometry perspective of consideration",
     "to": "euclidean geometry frame of reference",
     "label": "partOf",
@@ -7044,7 +5551,7 @@
     "possible": false
   },
   {
-    "id": 186,
+    "id": 138,
     "from": "euclidean geometry perspective of consideration",
     "to": "euclidean geometry scope of consideration",
     "label": "partOf",
@@ -7062,7 +5569,7 @@
     "possible": false
   },
   {
-    "id": 187,
+    "id": 139,
     "from": "euclidean geometry perspective of consideration",
     "to": "euclidean geometry viewpoint",
     "label": "partOf",
@@ -7080,7 +5587,7 @@
     "possible": false
   },
   {
-    "id": 188,
+    "id": 140,
     "from": "Euclid proposition I.1 proof",
     "to": "Euclid proposition I.1",
     "label": "proves",
@@ -7098,7 +5605,7 @@
     "possible": false
   },
   {
-    "id": 189,
+    "id": 141,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid proposition I.15",
     "label": "proves",
@@ -7116,7 +5623,7 @@
     "possible": false
   },
   {
-    "id": 190,
+    "id": 142,
     "from": "Euclid proposition I.1",
     "to": "Euclid proposition I.1 law",
     "label": "sameIdentityAs",
@@ -7137,7 +5644,7 @@
     "possible": false
   },
   {
-    "id": 191,
+    "id": 143,
     "from": "Euclid proposition I.15",
     "to": "Euclid proposition I.15 law",
     "label": "sameIdentityAs",
@@ -7158,7 +5665,7 @@
     "possible": false
   },
   {
-    "id": 192,
+    "id": 144,
     "from": "Euclid proposition I.32",
     "to": "Euclid proposition I.32 law",
     "label": "sameIdentityAs",
@@ -7179,7 +5686,7 @@
     "possible": false
   },
   {
-    "id": 193,
+    "id": 145,
     "from": "Euclid proposition I.47",
     "to": "Euclid proposition I.47 law",
     "label": "sameIdentityAs",
@@ -7200,7 +5707,7 @@
     "possible": false
   },
   {
-    "id": 194,
+    "id": 146,
     "from": "geometric figure",
     "to": "angle",
     "label": "subclassOf",
@@ -7218,7 +5725,7 @@
     "possible": false
   },
   {
-    "id": 195,
+    "id": 147,
     "from": "geometric figure",
     "to": "circle",
     "label": "subclassOf",
@@ -7236,7 +5743,7 @@
     "possible": false
   },
   {
-    "id": 196,
+    "id": 148,
     "from": "geometric object",
     "to": "geometric figure",
     "label": "subclassOf",
@@ -7254,7 +5761,7 @@
     "possible": false
   },
   {
-    "id": 197,
+    "id": 149,
     "from": "abstract",
     "to": "geometric object",
     "label": "subclassOf",
@@ -7272,7 +5779,7 @@
     "possible": false
   },
   {
-    "id": 198,
+    "id": 150,
     "from": "geometric object",
     "to": "geometric primitive",
     "label": "subclassOf",
@@ -7290,7 +5797,7 @@
     "possible": false
   },
   {
-    "id": 199,
+    "id": 151,
     "from": "geometric primitive",
     "to": "line",
     "label": "subclassOf",
@@ -7308,7 +5815,7 @@
     "possible": false
   },
   {
-    "id": 200,
+    "id": 152,
     "from": "geometric primitive",
     "to": "plane",
     "label": "subclassOf",
@@ -7326,7 +5833,7 @@
     "possible": false
   },
   {
-    "id": 201,
+    "id": 153,
     "from": "geometric primitive",
     "to": "point",
     "label": "subclassOf",
@@ -7344,7 +5851,7 @@
     "possible": false
   },
   {
-    "id": 202,
+    "id": 154,
     "from": "geometric figure",
     "to": "segment",
     "label": "subclassOf",
@@ -7362,7 +5869,7 @@
     "possible": false
   },
   {
-    "id": 203,
+    "id": 155,
     "from": "geometric figure",
     "to": "triangle",
     "label": "subclassOf",
@@ -7380,7 +5887,61 @@
     "possible": false
   },
   {
-    "id": 204,
+    "id": 156,
+    "from": "entity",
+    "to": "euclidean geometry frame of reference",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: euclidean geometry frame of reference \u2192 entity",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false
+  },
+  {
+    "id": 157,
+    "from": "entity",
+    "to": "euclidean geometry scope of consideration",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: euclidean geometry scope of consideration \u2192 entity",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false
+  },
+  {
+    "id": 158,
+    "from": "entity",
+    "to": "euclidean geometry viewpoint",
+    "label": "subclassOf",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "title": "subclassOf: euclidean geometry viewpoint \u2192 entity",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false
+  },
+  {
+    "id": 159,
     "from": "segment",
     "to": "angle",
     "label": "congruentTo",
@@ -7402,7 +5963,7 @@
     "hidden": true
   },
   {
-    "id": 205,
+    "id": 160,
     "from": "angle",
     "to": "segment",
     "label": "congruentTo",
@@ -7424,7 +5985,7 @@
     "hidden": true
   },
   {
-    "id": 206,
+    "id": 161,
     "from": "line",
     "to": "point",
     "label": "contains",
@@ -7446,7 +6007,7 @@
     "hidden": true
   },
   {
-    "id": 207,
+    "id": 162,
     "from": "plane",
     "to": "point",
     "label": "contains",
@@ -7468,7 +6029,7 @@
     "hidden": true
   },
   {
-    "id": 208,
+    "id": 163,
     "from": "circle",
     "to": "point",
     "label": "contains",
@@ -7490,7 +6051,7 @@
     "hidden": true
   },
   {
-    "id": 209,
+    "id": 164,
     "from": "point",
     "to": "line",
     "label": "liesOn",
@@ -7512,7 +6073,7 @@
     "hidden": true
   },
   {
-    "id": 210,
+    "id": 165,
     "from": "point",
     "to": "plane",
     "label": "liesOn",
@@ -7534,7 +6095,7 @@
     "hidden": true
   },
   {
-    "id": 211,
+    "id": 166,
     "from": "point",
     "to": "circle",
     "label": "liesOn",
