@@ -380,7 +380,6 @@ RU_ABBREVIATIONS = {
     "modus ponens": "модус пон.",
     "substitution": "подстановка",
     "syllogism": "силлогизм",
-    "Euclidean deduction": "евкл. дедук.",
     "euclidean plane geometry": "евкл. план.",
     "euclidean geometry viewpoint": "евкл. т.зр.",
     "euclidean geometry scope of consideration": "евкл. обл.",
