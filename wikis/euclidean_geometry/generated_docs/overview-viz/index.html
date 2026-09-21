@@ -122,7 +122,7 @@
         const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "congruentTo": "конгруэнтна", "liesOn": "лежит на", "establishedAsLaw": "establishedAsLaw", "proves": "proves"};
         const REL_TYPE_LABELS = {"appliesInferencePrinciple": {"en": "appliesInferencePrinciple", "ru": "appliesInferencePrinciple"}, "conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "hasConclusion": {"en": "hasConclusion", "ru": "hasConclusion"}, "hasPremise": {"en": "hasPremise", "ru": "hasPremise"}, "instanceDependsOn": {"en": "instanceDependsOn", "ru": "instanceDependsOn"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "partOf": {"en": "partOf", "ru": "partOf"}, "proves": {"en": "proves", "ru": "proves"}, "sameIdentityAs": {"en": "sameIdentityAs", "ru": "sameIdentityAs"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
         const NODE_COUNT = 64;
-        const EDGE_COUNT = 177;
+        const EDGE_COUNT = 179;
         const allNodes = [
   {
     "id": "abstract",
@@ -159,11 +159,11 @@
     },
     "definitions": {
       "en": "A non-physical entity that exists independently of space and time",
-      "ru": "A non-physical entity that exists independently of space and time"
+      "ru": "Нематериальная сущность, существующая независимо от пространства и времени"
     },
     "descriptions": {
       "en": "- Examples: mathematical objects, concepts, propositions\n- In philosophy, abstract entities contrast with concrete ones; there is no universally accepted definition, but abstracta are standardly exemplified by numbers, sets and ideas while concreta are exemplified by plants, dogs and planets ([Wikipedia: \"Abstract and concrete\"](https://en.wikipedia.org/wiki/Abstract_and_concrete))",
-      "ru": "- Examples: mathematical objects, concepts, propositions\n- In philosophy, abstract entities contrast with concrete ones; there is no universally accepted definition, but abstracta are standardly exemplified by numbers, sets and ideas while concreta are exemplified by plants, dogs and planets ([Wikipedia: \"Abstract and concrete\"](https://en.wikipedia.org/wiki/Abstract_and_concrete))"
+      "ru": "- Примеры: математические объекты, понятия, суждения\n- В философии абстрактные сущности противопоставляются конкретным; общепринятого определения нет, но абстрактное стандартно представлено числами, множествами и идеями, тогда как конкретное — растениями, собаками и планетами ([Wikipedia: \"Abstract and concrete\"](https://en.wikipedia.org/wiki/Abstract_and_concrete))"
     },
     "essentialAttributes": {
       "isSpatiotemporal": false,
@@ -211,7 +211,7 @@
     "label": "argument(2)",
     "labels": {
       "en": "argument(2)",
-      "ru": "argument(2)"
+      "ru": "аргумент(2)"
     },
     "x": 0,
     "y": 750,
@@ -237,15 +237,15 @@
     "namespace": "logic",
     "names": {
       "en": "argument",
-      "ru": "argument"
+      "ru": "аргумент"
     },
     "definitions": {
       "en": "An abstract reasoning structure composed of one or more premises and a conclusion, in which the premises are offered as support for the conclusion.",
-      "ru": "An abstract reasoning structure composed of one or more premises and a conclusion, in which the premises are offered as support for the conclusion."
+      "ru": "Абстрактная структура рассуждения, состоящая из одной или нескольких предпосылок и заключения, в которой предпосылки предлагаются в качестве поддержки заключения."
     },
     "descriptions": {
       "en": "- Generic reasoning structure; its specific logical forms are `propositional argument` and `quantified argument`, and a `proof` is a deductive argument\n- The structural roles within an argument are `premise` and `conclusion`\n- The logical structure of a valid argument is provided by `rule of inference`s; an argument depends on the rule of inference licensing its inference\n- GUARD (instance dependency): an `argument` instance MUST assert its existential dependence on a `rule of inference` instance via an `{instance} instanceDependsOn {instance}` relation item\n- An argument is a connected series of statements intended to establish a proposition, divided into premises and a conclusion ([Wikipedia: \"Argument\"](https://en.wikipedia.org/wiki/Argument))",
-      "ru": "- Generic reasoning structure; its specific logical forms are `propositional argument` and `quantified argument`, and a `proof` is a deductive argument\n- The structural roles within an argument are `premise` and `conclusion`\n- The logical structure of a valid argument is provided by `rule of inference`s; an argument depends on the rule of inference licensing its inference\n- GUARD (instance dependency): an `argument` instance MUST assert its existential dependence on a `rule of inference` instance via an `{instance} instanceDependsOn {instance}` relation item\n- An argument is a connected series of statements intended to establish a proposition, divided into premises and a conclusion ([Wikipedia: \"Argument\"](https://en.wikipedia.org/wiki/Argument))"
+      "ru": "- Общая структура рассуждения; её конкретные логические формы — `propositional argument` и `quantified argument`, а `proof` является дедуктивным рассуждением\n- Структурные роли внутри рассуждения — `premise` и `conclusion`\n- Логическую структуру корректного рассуждения задают `rule of inference`; рассуждение зависит от правила вывода, санкционирующего его вывод\n- GUARD (зависимость экземпляра): экземпляр `argument` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `rule of inference` через элемент отношения `{instance} instanceDependsOn {instance}`\n- Рассуждение — это связная последовательность утверждений, предназначенная установить суждение, разделённая на предпосылки и заключение ([Wikipedia: \"Argument\"](https://en.wikipedia.org/wiki/Argument))"
     },
     "essentialAttributes": {
       "isPremiseConclusionStructure": true
@@ -302,11 +302,11 @@
     },
     "definitions": {
       "en": "A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning.",
-      "ru": "A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning."
+      "ru": "Суждение, принимаемое истинным без доказательства и служащее отправной точкой дедуктивного рассуждения."
     },
     "descriptions": {
       "en": "- Plays the structural role of `premise` in deductive reasoning\n- GUARD (instance dependency): the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `axiom` instance\n- An axiom, postulate, or assumption is a statement taken to be true to serve as a premise or starting point for further reasoning and arguments ([Wikipedia: \"Axiom\"](https://en.wikipedia.org/wiki/Axiom))",
-      "ru": "- Plays the structural role of `premise` in deductive reasoning\n- GUARD (instance dependency): the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `axiom` instance\n- An axiom, postulate, or assumption is a statement taken to be true to serve as a premise or starting point for further reasoning and arguments ([Wikipedia: \"Axiom\"](https://en.wikipedia.org/wiki/Axiom))"
+      "ru": "- Играет структурную роль `premise` в дедуктивном рассуждении\n- GUARD (зависимость экземпляра): зависимость экземпляра `proof` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `axiom`\n- Аксиома, постулат или допущение — это утверждение, принимаемое истинным, чтобы служить предпосылкой или отправной точкой для дальнейших рассуждений и аргументов ([Wikipedia: \"Axiom\"](https://en.wikipedia.org/wiki/Axiom))"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -375,11 +375,11 @@
     },
     "definitions": {
       "en": "An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose.",
-      "ru": "An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose."
+      "ru": "Аналитический инструмент, используемый для организации идей, проведения концептуальных различий и структурирования рассуждения или исследования в направлении цели."
     },
     "descriptions": {
       "en": "- Distinct from `conceptual system`: a framework organizes ideas toward a purpose; a system is the set of non-physical objects itself\n- A conceptual framework is an analytical tool used to make conceptual distinctions and organize ideas, capturing something real in a way that is easy to remember and apply ([Wikipedia: \"Conceptual framework\"](https://en.wikipedia.org/wiki/Conceptual_framework))",
-      "ru": "- Distinct from `conceptual system`: a framework organizes ideas toward a purpose; a system is the set of non-physical objects itself\n- A conceptual framework is an analytical tool used to make conceptual distinctions and organize ideas, capturing something real in a way that is easy to remember and apply ([Wikipedia: \"Conceptual framework\"](https://en.wikipedia.org/wiki/Conceptual_framework))"
+      "ru": "- Отличается от `conceptual system`: фреймворк организует идеи в направлении цели; система — это сам набор нематериальных объектов\n- Концептуальный фреймворк — это аналитический инструмент, используемый для проведения концептуальных различий и организации идей, схватывающий нечто реальное так, чтобы это было легко запомнить и применить ([Wikipedia: \"Conceptual framework\"](https://en.wikipedia.org/wiki/Conceptual_framework))"
     },
     "essentialAttributes": {
       "organizesIdeas": true,
@@ -435,11 +435,11 @@
     },
     "definitions": {
       "en": "A system composed of non-physical objects, i.e. ideas or concepts.",
-      "ru": "A system composed of non-physical objects, i.e. ideas or concepts."
+      "ru": "Система, состоящая из нематериальных объектов, то есть идей или понятий."
     },
     "descriptions": {
       "en": "- Exists independently of space and time\n- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)\n- A conceptual system is a system of abstract concepts, ranging from numbers to emotions, social roles and mental states ([Wikipedia: \"Conceptual system\"](https://en.wikipedia.org/wiki/Conceptual_system))",
-      "ru": "- Exists independently of space and time\n- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)\n- A conceptual system is a system of abstract concepts, ranging from numbers to emotions, social roles and mental states ([Wikipedia: \"Conceptual system\"](https://en.wikipedia.org/wiki/Conceptual_system))"
+      "ru": "- Существует независимо от пространства и времени\n- Отличается от `conceptual framework` (аналитический инструмент, а не сам набор объектов)\n- Концептуальная система — это система абстрактных понятий, от чисел до эмоций, социальных ролей и психических состояний ([Wikipedia: \"Conceptual system\"](https://en.wikipedia.org/wiki/Conceptual_system))"
     },
     "essentialAttributes": {
       "composedOfAbstractObjects": true,
@@ -495,11 +495,11 @@
     },
     "definitions": {
       "en": "A proposition derived from premises in accordance with an inference principle.",
-      "ru": "A proposition derived from premises in accordance with an inference principle."
+      "ru": "Суждение, выведенное из предпосылок в соответствии с принципом вывода."
     },
     "descriptions": {
       "en": "- The output structural role of `proposition`; complements `premise`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both\n- In a valid argument the conclusion is entailed by the premises; the conclusion is the proposition arrived at by logical reasoning ([Wikipedia: \"Logical consequence\"](https://en.wikipedia.org/wiki/Logical_consequence))",
-      "ru": "- The output structural role of `proposition`; complements `premise`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both\n- In a valid argument the conclusion is entailed by the premises; the conclusion is the proposition arrived at by logical reasoning ([Wikipedia: \"Logical consequence\"](https://en.wikipedia.org/wiki/Logical_consequence))"
+      "ru": "- Выходная структурная роль `proposition`; дополняет `premise`\n- `proposition`, рассматриваемое с точки зрения своей структурной роли в выводе, а не отдельный вид содержания\n- Ортогонально классификации логической формы `quantified statement`; сущность может нести обе\n- В корректном рассуждении заключение логически следует из предпосылок; заключение — это суждение, полученное путём логического рассуждения ([Wikipedia: \"Logical consequence\"](https://en.wikipedia.org/wiki/Logical_consequence))"
     },
     "essentialAttributes": {
       "wikidataItemID": "Q20665666"
@@ -561,11 +561,11 @@
     },
     "definitions": {
       "en": "The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion.",
-      "ru": "The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion."
+      "ru": "Принцип вывода, посредством которого заключение выводится из предпосылок так, что истинность предпосылок с необходимостью влечёт истинность заключения."
     },
     "descriptions": {
       "en": "- Truth-preserving and monotonic; validity depends only on logical form (e.g. modus ponens, modus tollens)\n- GUARD (instance dependency): the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `deduction principle` instance\n- Deduction is inference whose conclusions follow necessarily from premises known or assumed true; an argument is sound if it is valid and all its premises are true ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))",
-      "ru": "- Truth-preserving and monotonic; validity depends only on logical form (e.g. modus ponens, modus tollens)\n- GUARD (instance dependency): the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `deduction principle` instance\n- Deduction is inference whose conclusions follow necessarily from premises known or assumed true; an argument is sound if it is valid and all its premises are true ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))"
+      "ru": "- Сохраняет истину и монотонен; корректность зависит только от логической формы (например, modus ponens, modus tollens)\n- GUARD (зависимость экземпляра): зависимость экземпляра `proof` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `deduction principle`\n- Дедукция — это вывод, заключения которого с необходимостью следуют из предпосылок, известных или принимаемых истинными; рассуждение корректно, если оно валидно и все его предпосылки истинны ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -619,11 +619,11 @@
     },
     "definitions": {
       "en": "A general statement that has been established through deductive reasoning from premises.",
-      "ru": "A general statement that has been established through deductive reasoning from premises."
+      "ru": "Общее утверждение, установленное посредством дедуктивного рассуждения из предпосылок."
     },
     "descriptions": {
       "en": "- A deductive law is a product of applying the deduction principle (not the principle itself)\n- It is justified by logical entailment rather than evidential support (hence necessary and non-revisable within its logical framework)\n- It stands or falls with the logical validity of the deduction and the truth of its premises\n- Classic example: mathematical theorems derived from axioms\n- Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning\n- Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 3 (exclusion): a deductive law MUST NOT be an inference principle — the two classes are disjoint\n- Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization\n- Deductive validity means it is impossible for the premises to be true and the conclusion false, so the conclusion is entailed by the premises ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))",
-      "ru": "- A deductive law is a product of applying the deduction principle (not the principle itself)\n- It is justified by logical entailment rather than evidential support (hence necessary and non-revisable within its logical framework)\n- It stands or falls with the logical validity of the deduction and the truth of its premises\n- Classic example: mathematical theorems derived from axioms\n- Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning\n- Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 3 (exclusion): a deductive law MUST NOT be an inference principle — the two classes are disjoint\n- Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization\n- Deductive validity means it is impossible for the premises to be true and the conclusion false, so the conclusion is entailed by the premises ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))"
+      "ru": "- Дедуктивный закон — продукт применения принципа дедукции (а не сам принцип)\n- Он обоснован логическим следованием, а не эвиденциальной поддержкой (отсюда его необходимость и непересматриваемость в рамках его логической системы)\n- Он держится или падает вместе с логической корректностью дедукции и истинностью её предпосылок\n- Классический пример: математические теоремы, выводимые из аксиом\n- Ограничение 1 (классификация): дедуктивный закон ОБЯЗАН быть законоподобным общим утверждением, установленным посредством дедуктивного рассуждения\n- Ограничение 2 (принцип): дедуктивный закон ОБЯЗАН ссылаться на принцип дедукции, применённый к его предпосылкам, через элемент отношения {instance} appliesInferencePrinciple {principle}\n- Ограничение 3 (исключение): дедуктивный закон НЕ ДОЛЖЕН быть принципом вывода — эти два класса не пересекаются\n- Ограничение 4 (следование): дедуктивный закон ДОЛЖЕН быть таким, чтобы его истинность логически следовала из его предпосылок — заключение следует из предпосылок с необходимостью по логической форме, а не путём эмпирического обобщения\n- Дедуктивная корректность означает, что невозможно, чтобы предпосылки были истинны, а заключение ложно, поэтому заключение следует из предпосылок ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))"
     },
     "essentialAttributes": {
       "isLogicallyEntailed": true
@@ -685,11 +685,11 @@
     },
     "definitions": {
       "en": "The foundational root class that encompasses all Ideal or Real Beings",
-      "ru": "The foundational root class that encompasses all Ideal or Real Beings"
+      "ru": "Основополагающий корневой класс, охватывающий все Идеальные или Реальные Сущие"
     },
     "descriptions": {
       "en": "- Root of the subclass hierarchy: every entity is a subclass of entity by default\n- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))",
-      "ru": "- Root of the subclass hierarchy: every entity is a subclass of entity by default\n- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))"
+      "ru": "- Корень иерархии подклассов: каждая сущность по умолчанию является подклассом entity\n- Сущность — это нечто существующее; в самом широком смысле это наиболее общая категория бытия, охватывающая живые существа, объекты, места, события, идеи, числа, свойства и отношения ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))"
     },
     "essentialAttributes": {
       "wikidataItemID": "Q35120"
@@ -742,11 +742,11 @@
     },
     "definitions": {
       "en": "The background knowledge, assumptions, and cognitive framework that shape interpretation of information.",
-      "ru": "The background knowledge, assumptions, and cognitive framework that shape interpretation of information."
+      "ru": "Фоновое знание, допущения и познавательная рамка, формирующие интерпретацию информации."
     },
     "descriptions": {
       "en": "- Provides the structure through which information is interpreted\n- A frame of reference is an abstract coordinate system whose origin, orientation and scale are specified, against which observations and measurements are made ([Wikipedia: \"Frame of reference\"](https://en.wikipedia.org/wiki/Frame_of_reference))",
-      "ru": "- Provides the structure through which information is interpreted\n- A frame of reference is an abstract coordinate system whose origin, orientation and scale are specified, against which observations and measurements are made ([Wikipedia: \"Frame of reference\"](https://en.wikipedia.org/wiki/Frame_of_reference))"
+      "ru": "- Обеспечивает структуру, через которую интерпретируется информация\n- Система отсчёта — это абстрактная система координат, начало, ориентация и масштаб которой заданы, относительно которой производятся наблюдения и измерения ([Wikipedia: \"Frame of reference\"](https://en.wikipedia.org/wiki/Frame_of_reference))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -801,11 +801,11 @@
     },
     "definitions": {
       "en": "A universal or general proposition that is the conclusion of an inference, whether established inductively from observations or deductively from premises.",
-      "ru": "A universal or general proposition that is the conclusion of an inference, whether established inductively from observations or deductively from premises."
+      "ru": "Универсальное или общее суждение, являющееся заключением вывода, установленное индуктивно из наблюдений или дедуктивно из предпосылок."
     },
     "descriptions": {
       "en": "- Deliberate stance: free-floating propositions (definitions) are excluded from this class\n- Researchers distinguish universal from existential propositions: a general statement corresponds to the universal case, holding over all members of a domain ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))",
-      "ru": "- Deliberate stance: free-floating propositions (definitions) are excluded from this class\n- Researchers distinguish universal from existential propositions: a general statement corresponds to the universal case, holding over all members of a domain ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
+      "ru": "- Сознательная позиция: свободно плавающие суждения (определения) исключены из этого класса\n- Исследователи различают универсальные и экзистенциальные суждения: общее утверждение соответствует универсальному случаю, справедливому для всех членов домена ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -861,11 +861,11 @@
     },
     "definitions": {
       "en": "An abstract principle that governs the justified passage from premises to a conclusion within a logical framework.",
-      "ru": "An abstract principle that governs the justified passage from premises to a conclusion within a logical framework."
+      "ru": "Абстрактный принцип, управляющий обоснованным переходом от предпосылок к заключению в рамках логической системы."
     },
     "descriptions": {
       "en": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `induction law` or a `law` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `inference principle` instance\n- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))",
-      "ru": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `induction law` or a `law` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `inference principle` instance\n- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))"
+      "ru": "- Нормативная роль: предписывает, какие переходы от предпосылок к заключениям обоснованы\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому зависимость экземпляра `induction law` или `law` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `inference principle`\n- Вывод традиционно делится на дедукцию и индукцию, различение восходящее как минимум к Аристотелю ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -921,11 +921,11 @@
     },
     "definitions": {
       "en": "A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain.",
-      "ru": "A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain."
+      "ru": "Универсальное законоподобное общее утверждение, выражающее устойчивое отношение между определёнными явлениями как инвариантную регулярность для всех экземпляров в своём домене."
     },
     "descriptions": {
       "en": "- Holds necessarily (lawlike) over all instances in its domain\n- Requirement (universality): a law MUST hold for every case in its scope — a universal regularity, not a statement about particular or enumerated cases\n- Requirement (unconditionality): a law MUST hold unconditionally within its scope — its validity cannot depend on contingent, contextual, or ad hoc conditions\n- Guard (instance dependency): `dependsOn` is class-level only, so a `law` instance MUST assert its existential dependence on an `inference principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- Scientific laws are statements, based on repeated experiments or observations, that describe or predict a range of natural phenomena and are developed from empirical evidence ([Wikipedia: \"Scientific law\"](https://en.wikipedia.org/wiki/Scientific_law))",
-      "ru": "- Holds necessarily (lawlike) over all instances in its domain\n- Requirement (universality): a law MUST hold for every case in its scope — a universal regularity, not a statement about particular or enumerated cases\n- Requirement (unconditionality): a law MUST hold unconditionally within its scope — its validity cannot depend on contingent, contextual, or ad hoc conditions\n- Guard (instance dependency): `dependsOn` is class-level only, so a `law` instance MUST assert its existential dependence on an `inference principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- Scientific laws are statements, based on repeated experiments or observations, that describe or predict a range of natural phenomena and are developed from empirical evidence ([Wikipedia: \"Scientific law\"](https://en.wikipedia.org/wiki/Scientific_law))"
+      "ru": "- Держится необходимо (законоподобно) для всех экземпляров в своём домене\n- Требование (универсальность): закон ДОЛЖЕН выполняться для каждого случая в своей области — универсальная регулярность, а не утверждение о конкретных или перечисленных случаях\n- Требование (безусловность): закон ДОЛЖЕН выполняться безусловно в своей области — его корректность не может зависеть от случайных, контекстуальных или ad hoc условий\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `law` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `inference principle` через элемент отношения `{instance} instanceDependsOn {instance}`\n- Научные законы — это утверждения, основанные на повторяющихся экспериментах или наблюдениях, которые описывают или предсказывают диапазон природных явлений и вырабатываются из эмпирических свидетельств ([Wikipedia: \"Scientific law\"](https://en.wikipedia.org/wiki/Scientific_law))"
     },
     "essentialAttributes": {
       "isUniversal": true,
@@ -984,11 +984,11 @@
     },
     "definitions": {
       "en": "The comprehensive framework through which reasoning or evaluation is conducted, integrating nine components into a unified structure that determines how information is interpreted.",
-      "ru": "The comprehensive framework through which reasoning or evaluation is conducted, integrating nine components into a unified structure that determines how information is interpreted."
+      "ru": "Всеобъемлющая рамка, в которой проводится рассуждение или оценивание, объединяющая девять компонентов в единую структуру, определяющую, как интерпретируется информация."
     },
     "descriptions": {
       "en": "- Different perspectives yield different valid interpretations of the same phenomenon\n- A perspective is a specific attitude or point of view through which something is regarded, shaping how information is interpreted ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))",
-      "ru": "- Different perspectives yield different valid interpretations of the same phenomenon\n- A perspective is a specific attitude or point of view through which something is regarded, shaping how information is interpreted ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))"
+      "ru": "- Разные перспективы дают разные корректные интерпретации одного и того же явления\n- Перспектива — это конкретная позиция или точка зрения, через которую нечто рассматривается, формирующая то, как интерпретируется информация ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -1047,11 +1047,11 @@
     },
     "definitions": {
       "en": "A proposition positioned as an input from which an inference proceeds.",
-      "ru": "A proposition positioned as an input from which an inference proceeds."
+      "ru": "Суждение, позиционированное как вход, из которого исходит вывод."
     },
     "descriptions": {
       "en": "- The input structural role of `proposition`; complements `conclusion`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both\n- Orthogonal to evidence: evidence becomes a premise only when formulated as a proposition inside an inference\n- A premise is a proposition offered to support a conclusion; an argument is made up of a set of premises together with a conclusion ([Wikipedia: \"Premise\"](https://en.wikipedia.org/wiki/Premise))",
-      "ru": "- The input structural role of `proposition`; complements `conclusion`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both\n- Orthogonal to evidence: evidence becomes a premise only when formulated as a proposition inside an inference\n- A premise is a proposition offered to support a conclusion; an argument is made up of a set of premises together with a conclusion ([Wikipedia: \"Premise\"](https://en.wikipedia.org/wiki/Premise))"
+      "ru": "- Входная структурная роль `proposition`; дополняет `conclusion`\n- `proposition`, рассматриваемое с точки зрения своей структурной роли в выводе, а не отдельный вид содержания\n- Ортогонально классификации логической формы `quantified statement`; сущность может нести обе\n- Ортогонально свидетельству: свидетельство становится предпосылкой только будучи сформулированным как суждение внутри вывода\n- Предпосылка — это суждение, предлагаемое в поддержку заключения; рассуждение состоит из набора предпосылок вместе с заключением ([Wikipedia: \"Premise\"](https://en.wikipedia.org/wiki/Premise))"
     },
     "essentialAttributes": {
       "wikidataItemID": "Q321703"
@@ -1115,11 +1115,11 @@
     },
     "definitions": {
       "en": "An abstract entity serving as a fundamental rule or truth from which others are derived.",
-      "ru": "An abstract entity serving as a fundamental rule or truth from which others are derived."
+      "ru": "Абстрактная сущность, служащая фундаментальным правилом или истиной, из которых выводятся другие."
     },
     "descriptions": {
       "en": "- Normative/foundational role; not itself a law\n- Encompasses `inference principle` (and its `induction`/`deduction` specializations) and other governing rules\n- A principle is a fundamental truth or proposition that serves as the foundation for a system of beliefs, behavior, or a chain of reasoning ([Wikipedia: \"Principle\"](https://en.wikipedia.org/wiki/Principle))",
-      "ru": "- Normative/foundational role; not itself a law\n- Encompasses `inference principle` (and its `induction`/`deduction` specializations) and other governing rules\n- A principle is a fundamental truth or proposition that serves as the foundation for a system of beliefs, behavior, or a chain of reasoning ([Wikipedia: \"Principle\"](https://en.wikipedia.org/wiki/Principle))"
+      "ru": "- Нормативная/основополагающая роль; сам по себе не является законом\n- Охватывает `inference principle` (и его специализации `induction`/`deduction`) и другие управляющие правила\n- Принцип — это фундаментальная истина или суждение, служащее основанием для системы убеждений, поведения или цепи рассуждений ([Wikipedia: \"Principle\"](https://en.wikipedia.org/wiki/Principle))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -1141,7 +1141,7 @@
     "label": "proof(2)",
     "labels": {
       "en": "proof(2)",
-      "ru": "proof(2)"
+      "ru": "доказательст(2)"
     },
     "x": 0,
     "y": 900,
@@ -1167,15 +1167,15 @@
     "namespace": "logic",
     "names": {
       "en": "proof",
-      "ru": "proof"
+      "ru": "доказательство"
     },
     "definitions": {
       "en": "A deductive demonstration that a proposition follows necessarily from axioms and previously established propositions by the inference rules of a deductive system.",
-      "ru": "A deductive demonstration that a proposition follows necessarily from axioms and previously established propositions by the inference rules of a deductive system."
+      "ru": "Дедуктивная демонстрация того, что суждение с необходимостью следует из аксиом и ранее установленных суждений по правилам вывода дедуктивной системы."
     },
     "descriptions": {
       "en": "- A proof is a deductive `argument`: its premises are `axiom`s and previously established propositions, and its conclusion is the proved proposition\n- The inferential passage is governed by the `deduction principle`; each derivation step is licensed by a `rule of inference`\n- A proof aims at a `thesis` (the proposition to be established) and, when successful, proves it\n- Contrasted with an `axiom`: an axiom is taken to be true without proof, whereas a proposition becomes a `theorem` through a proof\n- Guard (instance dependency): `dependsOn` is class-level only, so a `proof` instance MUST assert its existential dependence via `{instance} instanceDependsOn {instance}` relation items on a `thesis` instance, a `deduction principle` instance, each `rule of inference` instance licensing a derivation step, and the `axiom` instances it uses\n- Guard (instance dependency, inbound): `dependsOn` is class-level only, so the instance-level dependency of a `theorem` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is the `proof` instance that establishes it\n- A mathematical proof is an inferential argument for a mathematical statement that shows the statement follows from previously established statements such as theorems and axioms ([Wikipedia: \"Mathematical proof\"](https://en.wikipedia.org/wiki/Mathematical_proof))",
-      "ru": "- A proof is a deductive `argument`: its premises are `axiom`s and previously established propositions, and its conclusion is the proved proposition\n- The inferential passage is governed by the `deduction principle`; each derivation step is licensed by a `rule of inference`\n- A proof aims at a `thesis` (the proposition to be established) and, when successful, proves it\n- Contrasted with an `axiom`: an axiom is taken to be true without proof, whereas a proposition becomes a `theorem` through a proof\n- Guard (instance dependency): `dependsOn` is class-level only, so a `proof` instance MUST assert its existential dependence via `{instance} instanceDependsOn {instance}` relation items on a `thesis` instance, a `deduction principle` instance, each `rule of inference` instance licensing a derivation step, and the `axiom` instances it uses\n- Guard (instance dependency, inbound): `dependsOn` is class-level only, so the instance-level dependency of a `theorem` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is the `proof` instance that establishes it\n- A mathematical proof is an inferential argument for a mathematical statement that shows the statement follows from previously established statements such as theorems and axioms ([Wikipedia: \"Mathematical proof\"](https://en.wikipedia.org/wiki/Mathematical_proof))"
+      "ru": "- Доказательство — это дедуктивное `argument`: его предпосылки — `axiom` и ранее установленные суждения, а заключение — доказываемое суждение\n- Выводный переход управляется `deduction principle`; каждый шаг вывода санкционируется `rule of inference`\n- Доказательство нацелено на `thesis` (суждение, которое нужно установить) и, будучи успешным, доказывает его\n- В противопоставление `axiom`: аксиома принимается истинной без доказательства, тогда как суждение становится `theorem` через доказательство\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `proof` ОБЯЗАН утверждать свою экзистенциальную зависимость через элементы отношения `{instance} instanceDependsOn {instance}` от экземпляра `thesis`, экземпляра `deduction principle`, каждого экземпляра `rule of inference`, санкционирующего шаг вывода, и используемых им экземпляров `axiom`\n- Guard (зависимость экземпляра, входящая): `dependsOn` существует только на уровне класса, поэтому зависимость экземпляра `theorem` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `proof`, который его устанавливает\n- Математическое доказательство — это выводное рассуждение для математического утверждения, показывающее, что утверждение следует из ранее установленных утверждений, таких как теоремы и аксиомы ([Wikipedia: \"Mathematical proof\"](https://en.wikipedia.org/wiki/Mathematical_proof))"
     },
     "essentialAttributes": {
       "isDeductivelyValid": true
@@ -1236,11 +1236,11 @@
     },
     "definitions": {
       "en": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.",
-      "ru": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false."
+      "ru": "Декларативное утверждение или заверение, выражающее законченную мысль и могущее быть оценённым как истинное или ложное."
     },
     "descriptions": {
       "en": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))",
-      "ru": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
+      "ru": "- Несёт истинностное значение, независимо от структурной роли\n- Два ортогональных измерения классификации: роль в рассуждении (`premise`/`conclusion`) и логическая форма (`quantified statement`)\n- Суждения — это значения декларативных предложений, объекты убеждений и носители истинностных значений ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
     },
     "essentialAttributes": {
       "wikidataItemID": "Q108163"
@@ -1299,11 +1299,11 @@
     },
     "definitions": {
       "en": "An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.",
-      "ru": "An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic."
+      "ru": "Абстрактная структура рассуждения, в которой предпосылки и заключение являются суждениями, а вывод идёт по правилам пропозициональной логики."
     },
     "descriptions": {
       "en": "- Validity depends solely on logical form\n- Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)\n- Propositional logic deals with propositions and the relations between them, forming compound propositions with connectives such as conjunction, disjunction and implication ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))",
-      "ru": "- Validity depends solely on logical form\n- Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)\n- Propositional logic deals with propositions and the relations between them, forming compound propositions with connectives such as conjunction, disjunction and implication ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))"
+      "ru": "- Корректность зависит исключительно от логической формы\n- Состоит из `premise` (hasPremise) и `conclusion` (hasConclusion)\n- Пропозициональная логика имеет дело с суждениями и отношениями между ними, образуя составные суждения с помощью связок, таких как конъюнкция, дизъюнкция и импликация ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))"
     },
     "essentialAttributes": {
       "usesPropositionalLogic": true
@@ -1330,7 +1330,7 @@
     "label": "rule of infe(3)",
     "labels": {
       "en": "rule of infe(3)",
-      "ru": "rule of infe(3)"
+      "ru": "правило выво(3)"
     },
     "x": 200,
     "y": 600,
@@ -1356,15 +1356,15 @@
     "namespace": "logic",
     "names": {
       "en": "rule of inference",
-      "ru": "rule of inference"
+      "ru": "правило вывода"
     },
     "definitions": {
       "en": "A sound logical pattern that licenses the passage from one or more premises to a conclusion solely in virtue of logical form.",
-      "ru": "A sound logical pattern that licenses the passage from one or more premises to a conclusion solely in virtue of logical form."
+      "ru": "Корректная логическая схема, санкционирующая переход от одной или нескольких предпосылок к заключению исключительно в силу логической формы."
     },
     "descriptions": {
       "en": "- An `inference principle`; examples are modus ponens, modus tollens, hypothetical syllogism and universal instantiation\n- Soundness: any assignment of truth values that makes all the rule's premises true also makes its conclusion true\n- Rules of inference are the essential building blocks of valid arguments — an `argument` depends on the rule of inference licensing its inference\n- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `argument` or a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `rule of inference` instance\n- A rule of inference is a logical form consisting of premises and a conclusion that can be inferred from them ([Wikipedia: \"Rule of inference\"](https://en.wikipedia.org/wiki/Rule_of_inference))",
-      "ru": "- An `inference principle`; examples are modus ponens, modus tollens, hypothetical syllogism and universal instantiation\n- Soundness: any assignment of truth values that makes all the rule's premises true also makes its conclusion true\n- Rules of inference are the essential building blocks of valid arguments — an `argument` depends on the rule of inference licensing its inference\n- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `argument` or a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `rule of inference` instance\n- A rule of inference is a logical form consisting of premises and a conclusion that can be inferred from them ([Wikipedia: \"Rule of inference\"](https://en.wikipedia.org/wiki/Rule_of_inference))"
+      "ru": "- `inference principle`; примеры — modus ponens, modus tollens, гипотетический силлогизм и универсальная инстанциация\n- Корректность: любое приписывание истинностных значений, делающее все предпосылки правила истинными, делает истинным и его заключение\n- Правила вывода — это существенные строительные блоки корректных рассуждений; `argument` зависит от правила вывода, санкционирующего его вывод\n- GUARD (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому зависимость экземпляра `argument` или `proof` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `rule of inference`\n- Правило вывода — это логическая форма, состоящая из предпосылок и заключения, которое может быть выведено из них ([Wikipedia: \"Rule of inference\"](https://en.wikipedia.org/wiki/Rule_of_inference))"
     },
     "essentialAttributes": {
       "isSound": true
@@ -1423,11 +1423,11 @@
     },
     "definitions": {
       "en": "The limits or range of what is considered in an analysis.",
-      "ru": "The limits or range of what is considered in an analysis."
+      "ru": "Границы или диапазон того, что рассматривается в анализе."
     },
     "descriptions": {
       "en": "- In logic and formal semantics, scope is the range to which an operator (a quantifier or connective) applies, determining what falls inside or outside its application ([Wikipedia: \"Scope (formal semantics)\"](https://en.wikipedia.org/wiki/Scope_%28formal_semantics%29))",
-      "ru": "- In logic and formal semantics, scope is the range to which an operator (a quantifier or connective) applies, determining what falls inside or outside its application ([Wikipedia: \"Scope (formal semantics)\"](https://en.wikipedia.org/wiki/Scope_%28formal_semantics%29))"
+      "ru": "- В логике и формальной семантике область действия — это диапазон, к которому применяется оператор (квантор или связка), определяющий, что входит в его применение, а что нет ([Wikipedia: \"Scope (formal semantics)\"](https://en.wikipedia.org/wiki/Scope_%28formal_semantics%29))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -1481,11 +1481,11 @@
     },
     "definitions": {
       "en": "A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.",
-      "ru": "A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose."
+      "ru": "Набор взаимодействующих элементов, образующих единое целое, ограниченное от своего окружения, со структурой и целью."
     },
     "descriptions": {
       "en": "- Characterized by boundaries, structure, function, and emergent properties\n- A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole, described by its boundaries, structure and purpose ([Wikipedia: \"System\"](https://en.wikipedia.org/wiki/System))",
-      "ru": "- Characterized by boundaries, structure, function, and emergent properties\n- A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole, described by its boundaries, structure and purpose ([Wikipedia: \"System\"](https://en.wikipedia.org/wiki/System))"
+      "ru": "- Характеризуется границами, структурой, функцией и эмерджентными свойствами\n- Система — это группа взаимодействующих или взаимосвязанных элементов, действующих по набору правил и образующих единое целое, описываемое своими границами, структурой и целью ([Wikipedia: \"System\"](https://en.wikipedia.org/wiki/System))"
     },
     "essentialAttributes": {
       "hasBoundary": true,
@@ -1544,11 +1544,11 @@
     },
     "definitions": {
       "en": "A proposition proved from axioms through deductive reasoning.",
-      "ru": "A proposition proved from axioms through deductive reasoning."
+      "ru": "Суждение, доказанное из аксиом посредством дедуктивного рассуждения."
     },
     "descriptions": {
       "en": "- Product of deduction (unlike `axiom`, not postulated)\n- GUARD (instance dependency): `dependsOn` is class-level only, so a `theorem` instance MUST assert its existential dependence on a `proof` instance via an `{instance} instanceDependsOn {instance}` relation item\n- In mathematics and formal logic, a theorem is a statement that has been proven; its proof uses the inference rules of a deductive system to show it is a logical consequence of the axioms ([Wikipedia: \"Theorem\"](https://en.wikipedia.org/wiki/Theorem))",
-      "ru": "- Product of deduction (unlike `axiom`, not postulated)\n- GUARD (instance dependency): `dependsOn` is class-level only, so a `theorem` instance MUST assert its existential dependence on a `proof` instance via an `{instance} instanceDependsOn {instance}` relation item\n- In mathematics and formal logic, a theorem is a statement that has been proven; its proof uses the inference rules of a deductive system to show it is a logical consequence of the axioms ([Wikipedia: \"Theorem\"](https://en.wikipedia.org/wiki/Theorem))"
+      "ru": "- Продукт дедукции (в отличие от `axiom`, не постулируется)\n- GUARD (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `theorem` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `proof` через элемент отношения `{instance} instanceDependsOn {instance}`\n- В математике и формальной логике теорема — это утверждение, которое было доказано; её доказательство использует правила вывода дедуктивной системы, чтобы показать, что она является логическим следствием аксиом ([Wikipedia: \"Theorem\"](https://en.wikipedia.org/wiki/Theorem))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -1576,7 +1576,7 @@
     "label": "thesis(4)",
     "labels": {
       "en": "thesis(4)",
-      "ru": "thesis(4)"
+      "ru": "тезис(4)"
     },
     "x": 1000,
     "y": 450,
@@ -1602,15 +1602,15 @@
     "namespace": "logic",
     "names": {
       "en": "thesis",
-      "ru": "thesis"
+      "ru": "тезис"
     },
     "definitions": {
       "en": "A proposition that a proof sets out to establish — the target claim the reasoning aims to prove.",
-      "ru": "A proposition that a proof sets out to establish — the target claim the reasoning aims to prove."
+      "ru": "Суждение, которое доказательство ставит своей целью установить — целевое утверждение, которое рассуждение стремится доказать."
     },
     "descriptions": {
       "en": "- The object of a proof: a proof depends on its thesis and, when successful, proves it\n- Once established by a proof the thesis is a `theorem`\n- Distinct from `axiom` (taken to be true without proof) and `hypothesis` (a testable premise awaiting evidential support)\n- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `thesis` instance\n- A thesis is a statement put forward to be maintained or proved by argument ([Wikipedia: \"Thesis statement\"](https://en.wikipedia.org/wiki/Thesis_statement))",
-      "ru": "- The object of a proof: a proof depends on its thesis and, when successful, proves it\n- Once established by a proof the thesis is a `theorem`\n- Distinct from `axiom` (taken to be true without proof) and `hypothesis` (a testable premise awaiting evidential support)\n- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `thesis` instance\n- A thesis is a statement put forward to be maintained or proved by argument ([Wikipedia: \"Thesis statement\"](https://en.wikipedia.org/wiki/Thesis_statement))"
+      "ru": "- Объект доказательства: доказательство зависит от своего тезиса и, будучи успешным, доказывает его\n- Однажды установленный доказательством, тезис становится `theorem`\n- Отличается от `axiom` (принимается истинным без доказательства) и `hypothesis` (проверяемая предпосылка, ожидающая эвиденциальной поддержки)\n- GUARD (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому зависимость экземпляра `proof` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `thesis`\n- Тезис — это утверждение, выдвигаемое для того, чтобы его отстаивали или доказывали аргументацией ([Wikipedia: \"Thesis statement\"](https://en.wikipedia.org/wiki/Thesis_statement))"
     },
     "essentialAttributes": {
       "isTargetOfProof": true
@@ -1669,11 +1669,11 @@
     },
     "definitions": {
       "en": "The position or angle from which something is observed or evaluated.",
-      "ru": "The position or angle from which something is observed or evaluated."
+      "ru": "Позиция или угол, с которого нечто наблюдается или оценивается."
     },
     "descriptions": {
       "en": "- A point of view is a specific attitude or manner through which a person thinks about something, influencing perception and judgement ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))",
-      "ru": "- A point of view is a specific attitude or manner through which a person thinks about something, influencing perception and judgement ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))"
+      "ru": "- Точка зрения — это конкретная позиция или способ, которым человек мыслит о чём-либо, влияющие на восприятие и суждение ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -2410,6 +2410,7 @@
       "instanceDependsOn -> Euclid postulate 3",
       "instanceDependsOn -> Euclid proposition I.1",
       "instanceDependsOn -> Euclidean deduction",
+      "instanceDependsOn -> syllogism",
       "instanceOf -> proof",
       "instanceOf -> propositional argument",
       "proves -> Euclid proposition I.1"
@@ -2599,6 +2600,7 @@
       "instanceDependsOn -> Euclid common notion 3",
       "instanceDependsOn -> Euclid proposition I.15",
       "instanceDependsOn -> Euclidean deduction",
+      "instanceDependsOn -> substitution",
       "instanceOf -> proof",
       "instanceOf -> propositional argument",
       "proves -> Euclid proposition I.15"
@@ -3931,7 +3933,9 @@
     "relationsOut": [
       "instanceOf -> rule of inference"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "Euclid proposition I.15 proof -> instanceDependsOn"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -3987,7 +3991,9 @@
     "relationsOut": [
       "instanceOf -> rule of inference"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "Euclid proposition I.1 proof -> instanceDependsOn"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -6223,6 +6229,29 @@
   },
   {
     "id": 94,
+    "from": "Euclid proposition I.1 proof",
+    "to": "syllogism",
+    "label": "instanceDependsOn",
+    "labels": {
+      "en": "instanceDependsOn",
+      "ru": "instanceDependsOn"
+    },
+    "domain": "Euclid proposition I.1 proof",
+    "range": "syllogism",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 95,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid common notion 1",
     "label": "instanceDependsOn",
@@ -6245,7 +6274,7 @@
     "possible": false
   },
   {
-    "id": 95,
+    "id": 96,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid common notion 3",
     "label": "instanceDependsOn",
@@ -6268,7 +6297,7 @@
     "possible": false
   },
   {
-    "id": 96,
+    "id": 97,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid proposition I.15",
     "label": "instanceDependsOn",
@@ -6291,7 +6320,7 @@
     "possible": false
   },
   {
-    "id": 97,
+    "id": 98,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclidean deduction",
     "label": "instanceDependsOn",
@@ -6314,39 +6343,16 @@
     "possible": false
   },
   {
-    "id": 98,
-    "from": "Euclid common notion 1",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "domain": "Euclid common notion 1",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
     "id": 99,
-    "from": "Euclid common notion 1",
-    "to": "premise",
-    "label": "instanceOf",
+    "from": "Euclid proposition I.15 proof",
+    "to": "substitution",
+    "label": "instanceDependsOn",
     "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
+      "en": "instanceDependsOn",
+      "ru": "instanceDependsOn"
     },
-    "domain": "Euclid common notion 1",
-    "range": "premise",
+    "domain": "Euclid proposition I.15 proof",
+    "range": "substitution",
     "color": {
       "color": "#999999"
     },
@@ -6361,14 +6367,14 @@
   },
   {
     "id": 100,
-    "from": "Euclid common notion 2",
+    "from": "Euclid common notion 1",
     "to": "axiom",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
-    "domain": "Euclid common notion 2",
+    "domain": "Euclid common notion 1",
     "range": "axiom",
     "color": {
       "color": "#999999"
@@ -6384,6 +6390,52 @@
   },
   {
     "id": 101,
+    "from": "Euclid common notion 1",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "domain": "Euclid common notion 1",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 102,
+    "from": "Euclid common notion 2",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "domain": "Euclid common notion 2",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 103,
     "from": "Euclid common notion 2",
     "to": "premise",
     "label": "instanceOf",
@@ -6406,61 +6458,15 @@
     "possible": false
   },
   {
-    "id": 102,
-    "from": "Euclid common notion 3",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "domain": "Euclid common notion 3",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
-    "id": 103,
-    "from": "Euclid common notion 3",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "domain": "Euclid common notion 3",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
     "id": 104,
-    "from": "Euclid common notion 4",
+    "from": "Euclid common notion 3",
     "to": "axiom",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
-    "domain": "Euclid common notion 4",
+    "domain": "Euclid common notion 3",
     "range": "axiom",
     "color": {
       "color": "#999999"
@@ -6476,6 +6482,52 @@
   },
   {
     "id": 105,
+    "from": "Euclid common notion 3",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "domain": "Euclid common notion 3",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 106,
+    "from": "Euclid common notion 4",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "domain": "Euclid common notion 4",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 107,
     "from": "Euclid common notion 4",
     "to": "premise",
     "label": "instanceOf",
@@ -6498,61 +6550,15 @@
     "possible": false
   },
   {
-    "id": 106,
-    "from": "Euclid common notion 5",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "domain": "Euclid common notion 5",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
-    "id": 107,
-    "from": "Euclid common notion 5",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "domain": "Euclid common notion 5",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
     "id": 108,
-    "from": "Euclid postulate 1",
+    "from": "Euclid common notion 5",
     "to": "axiom",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
-    "domain": "Euclid postulate 1",
+    "domain": "Euclid common notion 5",
     "range": "axiom",
     "color": {
       "color": "#999999"
@@ -6568,6 +6574,52 @@
   },
   {
     "id": 109,
+    "from": "Euclid common notion 5",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "domain": "Euclid common notion 5",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 110,
+    "from": "Euclid postulate 1",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "domain": "Euclid postulate 1",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 111,
     "from": "Euclid postulate 1",
     "to": "premise",
     "label": "instanceOf",
@@ -6590,61 +6642,15 @@
     "possible": false
   },
   {
-    "id": 110,
-    "from": "Euclid postulate 2",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "domain": "Euclid postulate 2",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
-    "id": 111,
-    "from": "Euclid postulate 2",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "domain": "Euclid postulate 2",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
     "id": 112,
-    "from": "Euclid postulate 3",
+    "from": "Euclid postulate 2",
     "to": "axiom",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
-    "domain": "Euclid postulate 3",
+    "domain": "Euclid postulate 2",
     "range": "axiom",
     "color": {
       "color": "#999999"
@@ -6660,6 +6666,52 @@
   },
   {
     "id": 113,
+    "from": "Euclid postulate 2",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "domain": "Euclid postulate 2",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 114,
+    "from": "Euclid postulate 3",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "domain": "Euclid postulate 3",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 115,
     "from": "Euclid postulate 3",
     "to": "premise",
     "label": "instanceOf",
@@ -6682,61 +6734,15 @@
     "possible": false
   },
   {
-    "id": 114,
-    "from": "Euclid postulate 4",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "domain": "Euclid postulate 4",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
-    "id": 115,
-    "from": "Euclid postulate 4",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "domain": "Euclid postulate 4",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false
-  },
-  {
     "id": 116,
-    "from": "Euclid postulate 5",
+    "from": "Euclid postulate 4",
     "to": "axiom",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
-    "domain": "Euclid postulate 5",
+    "domain": "Euclid postulate 4",
     "range": "axiom",
     "color": {
       "color": "#999999"
@@ -6752,6 +6758,52 @@
   },
   {
     "id": 117,
+    "from": "Euclid postulate 4",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "domain": "Euclid postulate 4",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 118,
+    "from": "Euclid postulate 5",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "domain": "Euclid postulate 5",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false
+  },
+  {
+    "id": 119,
     "from": "Euclid postulate 5",
     "to": "premise",
     "label": "instanceOf",
@@ -6774,7 +6826,7 @@
     "possible": false
   },
   {
-    "id": 118,
+    "id": 120,
     "from": "Euclid proposition I.1",
     "to": "conclusion",
     "label": "instanceOf",
@@ -6797,7 +6849,7 @@
     "possible": false
   },
   {
-    "id": 119,
+    "id": 121,
     "from": "Euclid proposition I.1",
     "to": "theorem",
     "label": "instanceOf",
@@ -6820,7 +6872,7 @@
     "possible": false
   },
   {
-    "id": 120,
+    "id": 122,
     "from": "Euclid proposition I.1",
     "to": "thesis",
     "label": "instanceOf",
@@ -6843,7 +6895,7 @@
     "possible": false
   },
   {
-    "id": 121,
+    "id": 123,
     "from": "Euclid proposition I.1 law",
     "to": "deductive law",
     "label": "instanceOf",
@@ -6866,7 +6918,7 @@
     "possible": false
   },
   {
-    "id": 122,
+    "id": 124,
     "from": "Euclid proposition I.1 proof",
     "to": "proof",
     "label": "instanceOf",
@@ -6889,7 +6941,7 @@
     "possible": false
   },
   {
-    "id": 123,
+    "id": 125,
     "from": "Euclid proposition I.1 proof",
     "to": "propositional argument",
     "label": "instanceOf",
@@ -6912,7 +6964,7 @@
     "possible": false
   },
   {
-    "id": 124,
+    "id": 126,
     "from": "Euclid proposition I.15",
     "to": "conclusion",
     "label": "instanceOf",
@@ -6935,7 +6987,7 @@
     "possible": false
   },
   {
-    "id": 125,
+    "id": 127,
     "from": "Euclid proposition I.15",
     "to": "theorem",
     "label": "instanceOf",
@@ -6958,7 +7010,7 @@
     "possible": false
   },
   {
-    "id": 126,
+    "id": 128,
     "from": "Euclid proposition I.15",
     "to": "thesis",
     "label": "instanceOf",
@@ -6981,7 +7033,7 @@
     "possible": false
   },
   {
-    "id": 127,
+    "id": 129,
     "from": "Euclid proposition I.15 law",
     "to": "deductive law",
     "label": "instanceOf",
@@ -7004,7 +7056,7 @@
     "possible": false
   },
   {
-    "id": 128,
+    "id": 130,
     "from": "Euclid proposition I.15 proof",
     "to": "proof",
     "label": "instanceOf",
@@ -7027,7 +7079,7 @@
     "possible": false
   },
   {
-    "id": 129,
+    "id": 131,
     "from": "Euclid proposition I.15 proof",
     "to": "propositional argument",
     "label": "instanceOf",
@@ -7050,7 +7102,7 @@
     "possible": false
   },
   {
-    "id": 130,
+    "id": 132,
     "from": "Euclid proposition I.32",
     "to": "conclusion",
     "label": "instanceOf",
@@ -7073,7 +7125,7 @@
     "possible": false
   },
   {
-    "id": 131,
+    "id": 133,
     "from": "Euclid proposition I.32",
     "to": "theorem",
     "label": "instanceOf",
@@ -7096,7 +7148,7 @@
     "possible": false
   },
   {
-    "id": 132,
+    "id": 134,
     "from": "Euclid proposition I.32",
     "to": "thesis",
     "label": "instanceOf",
@@ -7119,7 +7171,7 @@
     "possible": false
   },
   {
-    "id": 133,
+    "id": 135,
     "from": "Euclid proposition I.32 law",
     "to": "deductive law",
     "label": "instanceOf",
@@ -7142,7 +7194,7 @@
     "possible": false
   },
   {
-    "id": 134,
+    "id": 136,
     "from": "Euclid proposition I.47",
     "to": "conclusion",
     "label": "instanceOf",
@@ -7165,7 +7217,7 @@
     "possible": false
   },
   {
-    "id": 135,
+    "id": 137,
     "from": "Euclid proposition I.47",
     "to": "theorem",
     "label": "instanceOf",
@@ -7188,7 +7240,7 @@
     "possible": false
   },
   {
-    "id": 136,
+    "id": 138,
     "from": "Euclid proposition I.47",
     "to": "thesis",
     "label": "instanceOf",
@@ -7211,7 +7263,7 @@
     "possible": false
   },
   {
-    "id": 137,
+    "id": 139,
     "from": "Euclid proposition I.47 law",
     "to": "deductive law",
     "label": "instanceOf",
@@ -7234,7 +7286,7 @@
     "possible": false
   },
   {
-    "id": 138,
+    "id": 140,
     "from": "Euclidean deduction",
     "to": "deduction principle",
     "label": "instanceOf",
@@ -7257,7 +7309,7 @@
     "possible": false
   },
   {
-    "id": 139,
+    "id": 141,
     "from": "euclidean geometry frame of reference",
     "to": "frame of reference",
     "label": "instanceOf",
@@ -7280,7 +7332,7 @@
     "possible": false
   },
   {
-    "id": 140,
+    "id": 142,
     "from": "euclidean geometry perspective of consideration",
     "to": "perspective of consideration",
     "label": "instanceOf",
@@ -7303,7 +7355,7 @@
     "possible": false
   },
   {
-    "id": 141,
+    "id": 143,
     "from": "euclidean geometry scope of consideration",
     "to": "scope of consideration",
     "label": "instanceOf",
@@ -7326,7 +7378,7 @@
     "possible": false
   },
   {
-    "id": 142,
+    "id": 144,
     "from": "euclidean geometry viewpoint",
     "to": "viewpoint",
     "label": "instanceOf",
@@ -7349,7 +7401,7 @@
     "possible": false
   },
   {
-    "id": 143,
+    "id": 145,
     "from": "euclidean plane geometry",
     "to": "conceptual system",
     "label": "instanceOf",
@@ -7372,7 +7424,7 @@
     "possible": false
   },
   {
-    "id": 144,
+    "id": 146,
     "from": "modus ponens",
     "to": "rule of inference",
     "label": "instanceOf",
@@ -7395,7 +7447,7 @@
     "possible": false
   },
   {
-    "id": 145,
+    "id": 147,
     "from": "substitution",
     "to": "rule of inference",
     "label": "instanceOf",
@@ -7418,7 +7470,7 @@
     "possible": false
   },
   {
-    "id": 146,
+    "id": 148,
     "from": "syllogism",
     "to": "rule of inference",
     "label": "instanceOf",
@@ -7441,7 +7493,7 @@
     "possible": false
   },
   {
-    "id": 147,
+    "id": 149,
     "from": "euclidean geometry perspective of consideration",
     "to": "euclidean geometry frame of reference",
     "label": "partOf",
@@ -7464,7 +7516,7 @@
     "possible": false
   },
   {
-    "id": 148,
+    "id": 150,
     "from": "euclidean geometry perspective of consideration",
     "to": "euclidean geometry scope of consideration",
     "label": "partOf",
@@ -7487,7 +7539,7 @@
     "possible": false
   },
   {
-    "id": 149,
+    "id": 151,
     "from": "euclidean geometry perspective of consideration",
     "to": "euclidean geometry viewpoint",
     "label": "partOf",
@@ -7510,7 +7562,7 @@
     "possible": false
   },
   {
-    "id": 150,
+    "id": 152,
     "from": "Euclid proposition I.1 proof",
     "to": "Euclid proposition I.1",
     "label": "proves",
@@ -7533,7 +7585,7 @@
     "possible": false
   },
   {
-    "id": 151,
+    "id": 153,
     "from": "Euclid proposition I.15 proof",
     "to": "Euclid proposition I.15",
     "label": "proves",
@@ -7556,7 +7608,7 @@
     "possible": false
   },
   {
-    "id": 152,
+    "id": 154,
     "from": "Euclid proposition I.1",
     "to": "Euclid proposition I.1 law",
     "label": "sameIdentityAs",
@@ -7582,7 +7634,7 @@
     "possible": false
   },
   {
-    "id": 153,
+    "id": 155,
     "from": "Euclid proposition I.15",
     "to": "Euclid proposition I.15 law",
     "label": "sameIdentityAs",
@@ -7608,7 +7660,7 @@
     "possible": false
   },
   {
-    "id": 154,
+    "id": 156,
     "from": "Euclid proposition I.32",
     "to": "Euclid proposition I.32 law",
     "label": "sameIdentityAs",
@@ -7634,7 +7686,7 @@
     "possible": false
   },
   {
-    "id": 155,
+    "id": 157,
     "from": "Euclid proposition I.47",
     "to": "Euclid proposition I.47 law",
     "label": "sameIdentityAs",
@@ -7660,7 +7712,7 @@
     "possible": false
   },
   {
-    "id": 156,
+    "id": 158,
     "from": "geometric figure",
     "to": "angle",
     "label": "subclassOf",
@@ -7683,7 +7735,7 @@
     "possible": false
   },
   {
-    "id": 157,
+    "id": 159,
     "from": "geometric figure",
     "to": "circle",
     "label": "subclassOf",
@@ -7706,7 +7758,7 @@
     "possible": false
   },
   {
-    "id": 158,
+    "id": 160,
     "from": "geometric object",
     "to": "geometric figure",
     "label": "subclassOf",
@@ -7729,7 +7781,7 @@
     "possible": false
   },
   {
-    "id": 159,
+    "id": 161,
     "from": "abstract",
     "to": "geometric object",
     "label": "subclassOf",
@@ -7752,7 +7804,7 @@
     "possible": false
   },
   {
-    "id": 160,
+    "id": 162,
     "from": "geometric object",
     "to": "geometric primitive",
     "label": "subclassOf",
@@ -7775,7 +7827,7 @@
     "possible": false
   },
   {
-    "id": 161,
+    "id": 163,
     "from": "geometric primitive",
     "to": "line",
     "label": "subclassOf",
@@ -7798,7 +7850,7 @@
     "possible": false
   },
   {
-    "id": 162,
+    "id": 164,
     "from": "geometric primitive",
     "to": "plane",
     "label": "subclassOf",
@@ -7821,7 +7873,7 @@
     "possible": false
   },
   {
-    "id": 163,
+    "id": 165,
     "from": "geometric primitive",
     "to": "point",
     "label": "subclassOf",
@@ -7844,7 +7896,7 @@
     "possible": false
   },
   {
-    "id": 164,
+    "id": 166,
     "from": "geometric figure",
     "to": "segment",
     "label": "subclassOf",
@@ -7867,7 +7919,7 @@
     "possible": false
   },
   {
-    "id": 165,
+    "id": 167,
     "from": "geometric figure",
     "to": "triangle",
     "label": "subclassOf",
@@ -7890,7 +7942,7 @@
     "possible": false
   },
   {
-    "id": 166,
+    "id": 168,
     "from": "law",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -7917,7 +7969,7 @@
     "hidden": true
   },
   {
-    "id": 167,
+    "id": 169,
     "from": "segment",
     "to": "angle",
     "label": "congruentTo",
@@ -7944,7 +7996,7 @@
     "hidden": true
   },
   {
-    "id": 168,
+    "id": 170,
     "from": "angle",
     "to": "segment",
     "label": "congruentTo",
@@ -7971,7 +8023,7 @@
     "hidden": true
   },
   {
-    "id": 169,
+    "id": 171,
     "from": "line",
     "to": "point",
     "label": "liesOn",
@@ -7998,7 +8050,7 @@
     "hidden": true
   },
   {
-    "id": 170,
+    "id": 172,
     "from": "plane",
     "to": "point",
     "label": "liesOn",
@@ -8025,7 +8077,7 @@
     "hidden": true
   },
   {
-    "id": 171,
+    "id": 173,
     "from": "circle",
     "to": "point",
     "label": "liesOn",
@@ -8052,7 +8104,7 @@
     "hidden": true
   },
   {
-    "id": 172,
+    "id": 174,
     "from": "general statement",
     "to": "law",
     "label": "establishedAsLaw",
@@ -8079,7 +8131,7 @@
     "hidden": true
   },
   {
-    "id": 173,
+    "id": 175,
     "from": "point",
     "to": "line",
     "label": "liesOn",
@@ -8106,7 +8158,7 @@
     "hidden": true
   },
   {
-    "id": 174,
+    "id": 176,
     "from": "point",
     "to": "plane",
     "label": "liesOn",
@@ -8133,7 +8185,7 @@
     "hidden": true
   },
   {
-    "id": 175,
+    "id": 177,
     "from": "point",
     "to": "circle",
     "label": "liesOn",
@@ -8160,7 +8212,7 @@
     "hidden": true
   },
   {
-    "id": 176,
+    "id": 178,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
