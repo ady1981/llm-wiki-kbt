@@ -290,6 +290,15 @@ def main():
         w["schemas"] = schemas
         lint_schemas(schemas, only_under=f"wikis/{wname}/")
 
+        # A translated entity restates a base entity through annotative
+        # `translatedEntity_schema` attributes only; it is connected through the
+        # base wiki's relation items and is not a divergent shadow.
+        w["translated"] = {
+            nm for nm, e in w["entities"].items()
+            if e.get("schema") in schemas
+            and any(s["name"] == "translatedEntity_schema" for s in chain(schemas, e["schema"]))
+        }
+
         poc = cfg.get("perspective_of_consideration")
         if poc and not (w["dir"] / "entities" / poc).exists():
             add("config.perspective_file_missing", f"{wname}: {poc}")
@@ -368,7 +377,7 @@ def main():
                             f"{f}: {'/'.join(attrs)} required by {owner}")
             if nm in rel_names:
                 add("entity.name_equals_relation_name", f"{f}: {nm}")
-            if wname != BASE and nm in base["entities"]:
+            if wname != BASE and nm in base["entities"] and nm not in w["translated"]:
                 b = base["entities"][nm]
                 same = all(e.get(k) == b.get(k) for k in ("definition", "description", "schema",
                                                            "essentialAttributes", "accidentalAttributes"))
@@ -502,15 +511,14 @@ def main():
                 if p in instances and child in own_classes:
                     add("sem.instance_in_subclassOf_range", f"{wname}: '{child}' subclassOf instance '{p}'")
 
-        # instanceOf range must be subclassOf* instantiable, and not under noninstantiable / meta entity
+        # instanceOf range must be a class that admits direct instances: the range
+        # itself must not be marked `accidentalAttributes.admitsDirectInstances: false`
+        # (meta/helper classes such as entity, abstract, concrete)
         for inst, classes in w["inst_of"].items():
             for c in classes:
-                up = anc.get(c, set()) | {c}
-                if "instantiable" not in up:
+                ent = base["entities"].get(c) or w["entities"].get(c) or {}
+                if (ent.get("accidentalAttributes") or {}).get("admitsDirectInstances") is False:
                     add("sem.instanceOf_range_not_instantiable", f"{wname}: {inst} instanceOf {c}")
-                for bad in ("noninstantiable", "meta entity"):
-                    if bad in up and c != bad:
-                        add("sem.instanceOf_range_under_" + bad.replace(" ", "_"), f"{wname}: {inst} instanceOf {c}")
 
         # disjointness: nothing may sit under both sides
         seen_pairs = set()
@@ -576,7 +584,7 @@ def main():
             touched.update(map(str, as_list(r.get("domain"))))
             touched.update(map(str, as_list(r.get("range"))))
         for nm in (w["entities"] if w["relations"] else ()):
-            if nm not in touched and nm != "entity":
+            if nm not in touched and nm != "entity" and nm not in w["translated"]:
                 add("sem.entity_without_any_relation", f"{wname}: {nm}")
 
         # redundant explicit subclassOf (derivable by transitivity) — practice consistency
