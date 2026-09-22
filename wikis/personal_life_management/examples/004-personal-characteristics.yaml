@@ -1,0 +1,108 @@
+- name: Ivan's personal characteristic
+  kind: entity
+  schema: personalLifeEntity_schema
+  definition: |
+    A particular instance of `personal characteristic` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `personal characteristic` under the personal information management frame of reference
+  essentialAttributes: {}
+  accidentalAttributes:
+    entityNamespace: personal_life_management
+
+- name: Ivan's personal characteristic instanceOf personal characteristic
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's personal characteristic
+  range:
+    - personal characteristic
+  is_correct: true
+
+- name: Ivan's conscientiousness
+  kind: entity
+  schema: personalLifeEntity_schema
+  definition: |
+    A particular instance of `personality trait` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `personality trait` under the personal information management frame of reference
+  essentialAttributes: {}
+  accidentalAttributes:
+    entityNamespace: personal_life_management
+
+- name: Ivan's conscientiousness instanceOf personality trait
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's conscientiousness
+  range:
+    - personality trait
+  is_correct: true
+
+- name: Ivan's family value
+  kind: entity
+  schema: personalLifeEntity_schema
+  definition: |
+    A particular instance of `personal value` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `personal value` under the personal information management frame of reference
+  essentialAttributes: {}
+  accidentalAttributes:
+    entityNamespace: personal_life_management
+
+- name: Ivan's family value instanceOf personal value
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's family value
+  range:
+    - personal value
+  is_correct: true
+
+- name: Ivan's carpentry skill
+  kind: entity
+  schema: personalLifeEntity_schema
+  definition: |
+    A particular instance of `skill` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `skill` under the personal information management frame of reference
+  essentialAttributes: {}
+  accidentalAttributes:
+    entityNamespace: personal_life_management
+
+- name: Ivan's carpentry skill instanceOf skill
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's carpentry skill
+  range:
+    - skill
+  is_correct: true
+
+- name: Ivan's hypertension
+  kind: entity
+  schema: personalLifeEntity_schema
+  definition: |
+    A particular instance of `health condition` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `health condition` under the personal information management frame of reference
+  essentialAttributes: {}
+  accidentalAttributes:
+    entityNamespace: personal_life_management
+
+- name: Ivan's hypertension instanceOf health condition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's hypertension
+  range:
+    - health condition
+  is_correct: true
+
+- name: Ivan Ivanovich Ivanov hasCharacteristic Ivan's conscientiousness
+  kind: relation
+  schema: hasCharacteristic_schema
+  domain:
+    - Ivan Ivanovich Ivanov
+  range:
+    - Ivan's conscientiousness
+  is_correct: true

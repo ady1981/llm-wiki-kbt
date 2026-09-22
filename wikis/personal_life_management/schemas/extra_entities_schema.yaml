@@ -1,0 +1,23 @@
+- name: personalLifeEntity_schema
+  extends: namespacedEntity_schema
+  description: |
+    - An entity schema for personal-life-management entities, considered under this wiki's perspective of consideration
+    - Every entity carries the accidental attribute `entityNamespace`
+    - `source` is an optional authoritative web source URL, used by entities whose content is derived only from external web sources
+    - `noteSourceFilepath` is an optional list of repo-relative source-note paths (`raw/{wiki}/{YYYYMMDDHHMMSS}.note.md`) recording the notes the facts of the entity were taken from; it is required by convention for every entity whose definition or description is derived from source notes
+    - When facts fill an entity definition or description, each fact-bearing line keeps an inline citation to its source note in the form `[source: raw/{wiki}/{YYYYMMDDHHMMSS}.note.md]`, and `accidentalAttributes.noteSourceFilepath` lists those note paths
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: source
+        JSONSchema:
+          description: The authoritative web source URL for this entity (Wikipedia, Wikidata, or another reference).
+          type: string
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: noteSourceFilepath
+        JSONSchema:
+          description: The repo-relative paths of the source-note files the facts of this entity were taken from (raw/{wiki}/{YYYYMMDDHHMMSS}.note.md). Required by convention for entities whose definition and description are derived from source notes; stored under accidentalAttributes.
+          type: array
+          items:
+            type: string
