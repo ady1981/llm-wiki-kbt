@@ -45,6 +45,14 @@ A wiki `wikis/{wiki}` folder consist of:
 - for any relation: relation file `wikis/{wiki}/relations/{a_class} {relation} {b_class}.yaml` should not be created for `{a_class}` and `{b_class}` classes which are specified in the relation schema item: the relation schema does not create any relation by itself
 - any relation cannot have the same name as an entity
 
+### Entity creation necessity justification
+
+- the necessity of an entity creation must be justified
+- the mere existence of an entity is not enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition)
+- an entity that only restates its name, definition, relations, adding nothing specific, is not justified
+- the requirement is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`) and checked by `etc/probes/probe_corpus.py` (code `entity.necessity_unjustified`)
+- entities declared via `translatedEntity_schema` are exempt: they restate a base entity whose necessity is already justified
+
 ### `sameIdentityAs` synonym/origin convention
 
 - in a `sameIdentityAs` relation item the `domain` entity is the synonym term and the `range` entity is the origin (canonical) term
