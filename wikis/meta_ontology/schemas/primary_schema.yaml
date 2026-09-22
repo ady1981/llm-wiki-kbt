@@ -186,7 +186,10 @@
 
 - name: sameIdentityAs_schema
   extends: relation_schema
-  description: Describes that the `domain` term is same as the `range` term and both correspond to the same concept or instance
+  description: |
+    - Describes that the `domain` term (the synonym) is the same as the `range` term (the origin) and both correspond to the same concept or instance
+    - Synonym/origin convention: the `domain` entity must be almost equal to the `range` entity — `definition` and `description` must be completely equal, and all relations except `subclassOf` must be completely equal (the same relation set, in the same direction); only `subclassOf` relations may differ, because the two names may occupy different taxonomic positions
+    - If the synonym gives extra essential information, it must be described in the origin entity; the synonym then restates the origin
   isSymmetric: true
   isTransitive: true
   extraItemSchemaRules:

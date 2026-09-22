@@ -2,11 +2,22 @@ name: empirical law
 schema: induction_law_schema
 kind: entity
 definition: |-
-  An induction law that is established inductively but cannot yet be deduced from a more general law, and so stands unexplained.
+  A general statement that has been established through inductive reasoning from observations.
 description: |
-  - An empirical law is a law found by induction that cannot by deduction be derived from any other more general or higher law (induction by simple enumeration)
-  - Once explained by reduction to a more general law, an empirical law ceases to be empirical and becomes a derived law
-  - The explanation of an empirical law consists in reducing it to a more general law
+  - An induction law is a product of applying the induction principle (not the principle itself)
+  - It is justified by evidential support rather than logical entailment (hence fallible and revisable)
+  - It stands or falls with the body of observations behind it
+  - Classic example: Kepler's laws as historically induced from observational data
+  - Synonym (empirical law): an induction law may be an empirical law — a law found by induction that cannot yet be deduced from any more general or higher law, and so stands unexplained (induction by simple enumeration)
+  - Synonym (empirical law): once explained by reduction to a more general law, an empirical law ceases to be empirical and becomes a derived law; the explanation of an empirical law consists in reducing it to a more general law
+  - Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning
+  - Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item
+  - Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item
+  - Guard 4 (exclusion): an induction law MUST NOT be an inference principle — the two classes are disjoint
+  - Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step
+  - Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)
+  - Guard (instance dependency): `dependsOn` is class-level only, so an `induction law` instance MUST assert its existential dependence on an `inference principle` instance via an `{instance} instanceDependsOn {instance}` relation item
+  - Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: "Inductive reasoning"](https://en.wikipedia.org/wiki/Inductive_reasoning))
 essentialFeatures:
   generalizedEssentialAttributes:
     - underlyingObservationEssentialAttribute

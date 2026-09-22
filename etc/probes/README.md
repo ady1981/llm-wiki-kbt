@@ -38,7 +38,7 @@ python etc/probes/probe_sat.py
 | `schema.*` | `malformed_item`, `duplicate_name`, `name_without_suffix`, `no_description`, `extends_unresolved`, `unknown_key`, `rule_unknown_key`, `rule_unknown_type`, `rule_unknown_param_key`, `must_have_without_attribute`, `json_schema_without_attribute`, `overwrites_inherited_value` | `item_schema` в `primary_schema.yaml` (правила `hasAttribute`/`mustHaveAttribute`); правило «every relation should be specified via `{relation}_schema`»; запрет перезаписи унаследованных значений |
 | `entity.*` | `not_mapping`, `no_name`, `name_ne_filename`, `duplicate_name_in_wiki`, `kind_not_entity`, `no_schema`, `schema_unresolved`, `schema_is_not_entity_schema`, `no_definition`, `no_description`, `no_entityNamespace`, `required_attr_missing`, `must_have_attr_missing`, `attr_type_mismatch`, `name_equals_relation_name`, `shadows_base_same`, `shadows_base_divergent` | `entity_schema`, `namespacedEntity_schema`, правила `mustHaveAttribute` и блоки `JSONSchema` в `extra_entities_schema.yaml`; правило «any relation cannot have the same name as an entity» |
 | `relation.*` | `not_mapping`, `file_outside_type_dir`, `kind_not_relation`, `no_schema`, `schema_unresolved`, `schema_is_not_relation_schema`, `dir_ne_schema`, `name_ne_filename`, `name_ne_constructed`, `domain_or_range_not_list`, `must_have_attr_missing`, `endpoint_unknown_entity`, `superclass_ne_range`, `wholeClass_ne_range`, `is_correct_false` | раскладка `relations/{relation_type}/` из `AGENTS.md`; `relation_schema`, `subclassOf_schema`, `partOf_schema`, правила `mustHaveAttribute` |
-| `sem.*` | `subclassOf_cycle`, `second_order_instantiation`, `instance_in_subclassOf_domain`, `instance_in_subclassOf_range`, `disjointness_violated_by_class`, `disjointness_violated_by_instance`, `disjoint_classes_in_subclass_relation`, `endpoint_outside_schema_domain`, `endpoint_outside_schema_range`, `guard_class_violated`, `guard_instance_violated`, `entity_without_any_relation` | сущности-аксиомы базовой вики (`second order instantiation axiom`, `disjointUnionOf member subsumption axiom` и другие), `domainGuard`/`rangeGuard`, `domain`/`range` в схемах отношений, описание `instanceOf_schema` |
+| `sem.*` | `subclassOf_cycle`, `second_order_instantiation`, `instance_in_subclassOf_domain`, `instance_in_subclassOf_range`, `disjointness_violated_by_class`, `disjointness_violated_by_instance`, `disjoint_classes_in_subclass_relation`, `endpoint_outside_schema_domain`, `endpoint_outside_schema_range`, `guard_class_violated`, `guard_instance_violated`, `sameIdentityAs_definition_divergent`, `sameIdentityAs_description_divergent`, `sameIdentityAs_relations_divergent`, `entity_without_any_relation` | сущности-аксиомы базовой вики (`second order instantiation axiom`, `disjointUnionOf member subsumption axiom` и другие), `domainGuard`/`rangeGuard`, `domain`/`range` в схемах отношений, описание `instanceOf_schema`, конвенция `sameIdentityAs` «синоним/оригинал» из `AGENTS.md` |
 
 Два кода — не нарушения, а сведения: `relation.is_correct_false` (такое отношение есть) и `entity.shadows_base_*`
 (вики объявляет сущность с именем из базовой; `divergent` — содержимое при этом отличается).
@@ -66,7 +66,13 @@ python etc/probes/probe_sat.py
   (`instance kind distinction axiom`).
 - `disjointUnionOf` делает члены объединения подклассами объединяющего класса и попарно непересекающимися.
 - Конец отношения соответствует `domain`/`range` схемы, если в списке схемы есть он сам, его предок по `subclassOf`
-  либо — для экземпляра — его класс или предок класса. `entity` в списке схемы значит «что угодно».
+  либо — для экземпляра — его класс или предок класса. `entity` в списке схемы значит «что угодно». Термин
+  проходит эту проверку и тогда, когда её проходит любой термин из его класса эквивалентности по `sameIdentityAs`.
+- `sameIdentityAs` — эквивалентность: у синонима (`domain`) и оригинала (`range`) должны совпадать `definition`,
+  `description` и все отношения, кроме `subclassOf` (конвенция «синоним/оригинал» из `AGENTS.md`). Эквивалентность
+  замыкается транзитивно, а концы отношений приводятся к представителю класса эквивалентности, поэтому рёбра внутри
+  класса не выглядят расхождением; `subclassOf` из сравнения исключён — двум именам одного концепта разрешено
+  занимать разные таксономические позиции.
 - Ключ схемы считается неизвестным относительно списка `KNOWN_SCHEMA_KEYS` в начале скрипта.
 
 **Чего зонд не делает.** Не проверяет требования замкнутого мира вроде «у экземпляра induction law есть хотя бы одно

@@ -2,11 +2,20 @@ name: theorem
 schema: proposition_schema
 kind: entity
 definition: |-
-  A proposition proved from axioms through deductive reasoning.
+  A general statement that has been established through deductive reasoning from premises.
 description: |
-  - Product of deduction (unlike `axiom`, not postulated)
-  - GUARD (instance dependency): `dependsOn` is class-level only, so a `theorem` instance MUST assert its existential dependence on a `proof` instance via an `{instance} instanceDependsOn {instance}` relation item
-  - In mathematics and formal logic, a theorem is a statement that has been proven; its proof uses the inference rules of a deductive system to show it is a logical consequence of the axioms ([Wikipedia: "Theorem"](https://en.wikipedia.org/wiki/Theorem))
-essentialAttributes: {}
+  - A deductive law is a product of applying the deduction principle (not the principle itself)
+  - It is justified by logical entailment rather than evidential support (hence necessary and non-revisable within its logical framework)
+  - It stands or falls with the logical validity of the deduction and the truth of its premises
+  - Classic example: mathematical theorems derived from axioms
+  - Synonym (derived law): a deductive law may be an empirical law once explained by reduction to a more general law, becoming deductively derived; it is obtained by reducing an empirical law to a more general law, so that it can now be deduced from that law (the explanation of an empirical law consists in reducing it to a more general law)
+  - Synonym (theorem): a deductive law corresponds to a theorem — a proposition proved from axioms through deductive reasoning; it is a product of deduction (unlike `axiom`, not postulated), and its proof uses the inference rules of a deductive system to show it is a logical consequence of the axioms ([Wikipedia: "Theorem"](https://en.wikipedia.org/wiki/Theorem))
+  - Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning
+  - Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises via an {instance} appliesInferencePrinciple {principle} relation item
+  - Guard 3 (exclusion): a deductive law MUST NOT be an inference principle — the two classes are disjoint
+  - Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization
+  - Deductive validity means it is impossible for the premises to be true and the conclusion false, so the conclusion is entailed by the premises ([Wikipedia: "Deductive reasoning"](https://en.wikipedia.org/wiki/Deductive_reasoning))
+essentialAttributes:
+  isLogicallyEntailed: true
 accidentalAttributes:
   entityNamespace: logic
