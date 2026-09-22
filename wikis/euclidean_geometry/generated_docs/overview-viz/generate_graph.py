@@ -73,12 +73,24 @@ REQUIREMENTS:
 - For a double-direction link -- a relation and its backward-directional
   counterpart holding between the same two entities in opposite directions
   (e.g. `hasConceptualPart`/`conceptuallyContainedIn`, `contains`/`liesOn`,
-  `hasPart`/`partOf`) -- both links are kept, but the inverse link MUST render
-  only the DIRECT relation name; the inverse name is NOT printed on the link.
-  The direct/backward pairing is derived from the schema `extends` chain and
-  description (`compute_inverse_relations`), not from a hand-written list; a
-  backward link whose direct counterpart is absent between the same pair (e.g.
-  `hasPremise`/`hasConclusion`) keeps its own name.
+  `hasPart`/`partOf`) -- the inverse link MUST render only the DIRECT relation
+  name; the inverse name is NOT printed on the link. The direct/backward pairing
+  is derived from the schema `extends` chain and description
+  (`compute_inverse_relations`), not from a hand-written list; a backward link
+  whose direct counterpart is absent between the same pair (e.g.
+  `hasPremise`/`hasConclusion`) keeps its own name. When the direct and the
+  inverse are drawn over the same directed pair, the priority rule below keeps
+  only the direct one.
+- When several distinct relations are drawn over the same directed node pair
+  (e.g. `subclassOf` and `disjointUnionOf` from the union/whole to the
+  member/part), only the most important one MUST be rendered, so a
+  lower-priority label can never overwrite a higher-priority one -- in
+  particular, `disjointUnionOf` MUST NOT overwrite the `subclassOf` label.
+  Importance is given by `RELATION_PRIORITY` (most important first:
+  `subclassOf`, `partOf`, `hasPart`, `disjointUnionOf`, `disjointWith`,
+  `dependsOn`, `sameIdentityAs`, `generalizesOver`) and is derived through the
+  schema `extends` chain (`compute_relation_priorities`), so sub-relations
+  inherit their parent's importance.
 - The visualization MUST provide a language switcher for content: EN and RU.
   Switching the language MUST re-render every translatable item in the chosen
   language: node labels (meaningful, unique abbreviations derived from the
@@ -175,6 +187,27 @@ RELATION_STYLES = {
 }
 
 REVERSED_EDGE_TYPES = ("subclassOf", "partOf")
+
+# REQUIREMENT: when several distinct relations connect the same two nodes in the
+# same direction (e.g. `subclassOf` and `disjointUnionOf` both drawn from the
+# union/whole to the member/part, e.g. `entity` and `concrete`, or
+# `life-management strategy` and `selection` in a personal-life graph), only the
+# most important one MUST be rendered, so a lower-priority label (e.g.
+# `disjointUnionOf`) can never overwrite the `subclassOf` label on the link.
+# Importance comes from this ordered list of base schemas (most important first);
+# a relation type inherits the rank of the first schema in its lineage that
+# appears here, so sub-relations rank together with their parent. Relation types
+# outside every prioritized lineage rank last.
+RELATION_PRIORITY = (
+    "subclassOf_schema",
+    "partOf_schema",
+    "hasPart_schema",
+    "disjointUnionOf_schema",
+    "disjointWith_schema",
+    "dependsOn_schema",
+    "sameIdentityAs_schema",
+    "generalizesOver_schema",
+)
 
 # Static UI chrome for the language switcher. Shared by the switcher and by
 # the tooltips/detail pane so switching EN/RU localizes the whole page, not only
@@ -660,6 +693,33 @@ def compute_inverse_relations():
     }
     inverse.update(INVERSE_RELATION_OVERRIDES)
     return inverse
+
+
+def compute_relation_priorities():
+    """Map every relation type to its importance rank (lower is more important).
+
+    The rank is the index of the first schema in `RELATION_PRIORITY` reached
+    while walking the schema `extends` lineage, so sub-relations rank together
+    with their prioritized parent. Relation types outside every prioritized
+    lineage get the lowest rank (`len(RELATION_PRIORITY)`). Used to render only
+    the most important relation per directed node pair, so e.g. a `subclassOf`
+    label is never overwritten by a `disjointUnionOf` label.
+    """
+    schemas = load_all_schemas()
+    priorities = {}
+    for name in schemas:
+        if not name.endswith("_schema"):
+            continue
+        rank = len(RELATION_PRIORITY)
+        current = name
+        seen = set()
+        while current and current not in seen:
+            if current in RELATION_PRIORITY:
+                rank = min(rank, RELATION_PRIORITY.index(current))
+            seen.add(current)
+            current = (schemas.get(current) or {}).get("extends")
+        priorities[name[:-7]] = rank
+    return priorities
 
 
 def geometry_connected_part_of_endpoints(relations, geometry_names, part_of_family):
@@ -1305,13 +1365,12 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             return relation_translations.get(rel_type, display_label(rel_type))
         return RELATION_STYLES.get(rel_type, {"label": rel_type})["label"]
 
-    edges = []
-    edge_id = 0
-    actual_keys = set()
-    present_types = set()
+    relation_priorities = compute_relation_priorities()
+    candidates = []
     for rel in relations:
         rel_type = rel["type"]
         style = RELATION_STYLES.get(rel_type, {"color": "#999999", "dashes": False, "label": rel_type})
+        priority = relation_priorities.get(rel_type, len(RELATION_PRIORITY))
         for d in rel["domain"]:
             for r in rel["range"]:
                 if d in entities and r in entities:
@@ -1319,15 +1378,14 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
                         continue
                     display = display_type(rel_type, d, r)
                     label = display_label(display)
-                    present_types.add(display)
                     frm = r if rel_type in REVERSED_EDGE_TYPES else d
                     to = d if rel_type in REVERSED_EDGE_TYPES else r
                     edge = {
-                        "id": edge_id,
                         "from": frm,
                         "to": to,
                         "label": label,
                         "labels": {"en": label, "ru": display_label(display, "ru")},
+                        "relType": rel_type,
                         "domain": d,
                         "range": r,
                         "color": {"color": style["color"]},
@@ -1341,9 +1399,29 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
                         edge["dashes"] = INCORRECT_DASHES
                         edge["font"]["color"] = INCORRECT_COLOR
                         edge["incorrect"] = True
-                    actual_keys.add((frm, to, rel_type))
-                    edges.append(edge)
-                    edge_id += 1
+                    candidates.append((edge, priority, display))
+
+    # REQUIREMENT: only the most important relation per directed node pair is
+    # rendered (see RELATION_PRIORITY), so a lower-priority label such as
+    # `disjointUnionOf` can never overwrite the `subclassOf` label on the same
+    # link. Ties keep the first relation encountered.
+    best_by_pair = {}
+    for edge, priority, display in candidates:
+        key = (edge["from"], edge["to"])
+        current = best_by_pair.get(key)
+        if current is None or priority < current[1]:
+            best_by_pair[key] = (edge, priority, display)
+
+    edges = []
+    edge_id = 0
+    actual_keys = set()
+    present_types = set()
+    for edge, _, display in best_by_pair.values():
+        edge["id"] = edge_id
+        edge_id += 1
+        actual_keys.add((edge["from"], edge["to"], edge["relType"]))
+        present_types.add(display)
+        edges.append(edge)
 
     for rel in possible_relations:
         rel_type = rel["type"]
