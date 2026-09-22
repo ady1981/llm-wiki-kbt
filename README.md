@@ -1,16 +1,16 @@
-# Schema-based wiki knowledge bases for LLM agents
+# Schema-based wiki knowledge bases for an LLM agent
 
 Русская версия: [README.ru.md](README.ru.md) · 简体中文: [README.zh-CN.md](README.zh-CN.md)
 
-Knowledge bases for LLM agents, kept in git. They follow the LLM Wiki pattern with one difference: every page is a typed YAML item — an entity or a relation — that obeys a schema and a shared base ontology. Concepts are defined through their essential attributes, so an agent can add knowledge under explicit rules and a program can check it for contradictions.
+Knowledge bases for an LLM agent, kept in git. The approach follows the spirit of the LLM Wiki pattern with one difference: every page is a typed YAML item — an entity or a relation — that obeys a schema and a shared base ontology. Concepts are defined through their essential attributes, so an agent can add knowledge under explicit rules and a program can check it for contradictions.
 
-**Keywords:** LLM wiki, knowledge base, ontology, meta-ontology, knowledge graph, knowledge representation, YAML, schema, LLM agents, coding agents, agent memory, AGENTS.md, essential attributes, taxonomy, self-consistency, RAG alternative
+**Keywords:** LLM wiki, knowledge base, ontology, meta-ontology, knowledge graph, knowledge representation, schema, LLM agent, agent memory, essential attribute, taxonomy, self-consistency, RAG alternative
 
 ## What it is
 
 Knowledge bases ("wikis") stored as plain YAML files in git, written so that LLM coding agents can read and maintain them.
 
-The project follows the [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): an agent builds a wiki from the sources once and keeps it current, so a new question does not send it back to the raw documents. Here the pages are typed, and there are two kinds of item:
+The project follows the spirit of the [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): an agent builds a wiki from the sources once and keeps it current, so a new question does not send it back to the raw documents. Here the pages are typed, and there are two kinds of item:
 
 - an **entity** — a concept with a definition and attributes;
 - a **relation** between entities, one per file: `subclassOf`, `partOf`, `instanceOf`, `disjointWith` and others.
@@ -21,9 +21,8 @@ Every item follows a schema. All wikis share a small base ontology, `wikis/meta_
 
 An LLM answers a domain question from whatever text it retrieves and works the answer out again each time. Nothing accumulates, a term means one thing in one answer and another in the next, and two pages can contradict each other unnoticed, because prose cannot be checked by a program.
 
-A free-form markdown wiki solves the first of these. Typed entities and relations under explicit rules address the rest: a term has one definition in one file, and a statement such as "A is a kind of B" or "A and B never overlap" becomes data that a program can test against every other statement.
-
-## What it is for
+The llm-wiki-kbt approach breaks textual information down into consistent entities and relations exactly as the wiki's user sees it (the user's perspective of consideration is specified in advance). The consistency of the knowledge system is checked algorithmically. Such a knowledge system opens up the possibility of obtaining new knowledge — deductively (algorithmically exactly, when a deductive inference engine is connected) — and of discovering new knowledge — inductively.
+This approach is especially important in domains where the cost of error is very high and every decision made requires a rigorous proof.
 
 The working goal is to describe every entity through its **essential attributes** — the properties that make it what it is. Once a domain is described this way, an entity is identified by the values of those attributes, and logical questions about the domain — is X a kind of Y, can something be both X and Y, what follows if Z holds — can be answered by an algorithm. The LLM reads sources and proposes entries; it stops being the only judge of whether they are right.
 
