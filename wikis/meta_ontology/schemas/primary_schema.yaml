@@ -34,7 +34,12 @@
 - name: entity_schema
   extends: item_schema
   kind: entity
-  description: A root item schema for entity.
+  description: |
+    A root item schema for entity.
+    Entity creation necessity requirement:
+    - The necessity of an entity must be justified: before creating an entity, establish why it is needed rather than assuming its name or mere existence calls for it.
+    - The existence of the entity is not by itself enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition).
+    - An entity that only restates its name, definition or relation, adding nothing specific, is not justified.
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:

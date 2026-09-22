@@ -382,6 +382,16 @@ def main():
                 add("entity.no_definition", f)
             if not e.get("description") and (requires_description or not sch):
                 add("entity.no_description", f)
+            # entity-creation necessity: the entity must carry extra specific information,
+            # either via a non-empty `essentialAttributes` or via a `description` that
+            # supplements the definition (translated entities restate a justified base entity)
+            if nm not in w["translated"]:
+                ea = e.get("essentialAttributes")
+                desc = (e.get("description") or "").strip()
+                defn = (e.get("definition") or "").strip()
+                justified = (isinstance(ea, dict) and bool(ea)) or (bool(desc) and desc != defn)
+                if not justified:
+                    add("entity.necessity_unjustified", f)
             if not sch:
                 add("entity.no_schema", f)
             elif sch not in schemas:
