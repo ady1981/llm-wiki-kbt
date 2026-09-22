@@ -133,7 +133,7 @@ python probe_sat.py --blame law --blame phenomenon
 python probe_sat.py --drop "wikis/meta_ontology/relations/disjointWith/theory disjointWith law.yaml"
 ```
 
-Без опций скрипт проверяет закоммиченное состояние и затем починку по умолчанию (`DEFAULT_DROP`). Проверить можно
+Без опций скрипт проверяет закоммиченное состояние; починку он прогоняет только при `--drop`. Проверить можно
 только удаление файлов; чтобы проверить добавление аксиомы, файл отношения нужно положить в
 `wikis/meta_ontology/relations/` и запустить скрипт заново.
 
