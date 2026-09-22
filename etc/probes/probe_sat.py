@@ -9,7 +9,8 @@ No theorem prover, no LLM, no dependencies besides PyYAML.
 
 Usage:
   probe_sat.py [ROOT] [--drop FILE ...] [--blame CLASS ...]
-Without options it reports the committed state and then one repair experiment (DEFAULT_DROP)."""
+Without options it reports the committed state; with `--drop FILE` it also evaluates a repair experiment
+that leaves the named relation files out."""
 import argparse
 import sys
 import time
@@ -18,10 +19,7 @@ from pathlib import Path
 
 import yaml
 
-DEFAULT_DROP = ("wikis/meta_ontology/relations/subclassOf/abstract subclassOf meta entity.yaml",
-                "wikis/meta_ontology/relations/subclassOf/concrete subclassOf meta entity.yaml")
 DEFAULT_BLAME = ("law", "phenomenon")
-DEFAULT_REPAIR_TITLE = "repair experiment: drop `abstract/concrete subclassOf meta entity`"
 ENTITY_RULE = "AGENTS.md: every entity is a subclass of `entity` by default"
 
 
@@ -30,7 +28,7 @@ def parse_args():
     ap.add_argument("root", nargs="?", help="repository root (default: two levels up from this file)")
     ap.add_argument("--drop", action="append", default=[], metavar="FILE",
                     help="relation file, path relative to the repository root, to leave out in the repair "
-                         "experiment; repeatable (default: the two `subclassOf meta entity` files)")
+                         "experiment; repeatable")
     ap.add_argument("--blame", action="append", default=[], metavar="CLASS",
                     help="class to explain with a minimal blame set; repeatable (default: law, phenomenon)")
     return ap.parse_args()
@@ -182,8 +180,6 @@ def report(title, rels, classes, instances, blame, drop=()):
 
 
 def resolve_drop(args, rels):
-    if not args.drop:
-        return DEFAULT_DROP, DEFAULT_REPAIR_TITLE
     drop = tuple(d.replace("\\", "/") for d in args.drop)
     known = {r[3] for r in rels}
     missing = [d for d in drop if d not in known]
@@ -204,10 +200,11 @@ def main():
 
     classes = load_classes(base) - set(inst)
     all_inst = {**inst, **inst_sc}
-    drop, title = resolve_drop(args, rels)
 
     report("as committed", rels, classes, all_inst, args.blame)
-    report(title, rels, classes, all_inst, args.blame, drop=drop)
+    if args.drop:
+        drop, title = resolve_drop(args, rels)
+        report(title, rels, classes, all_inst, args.blame, drop=drop)
 
 
 if __name__ == "__main__":

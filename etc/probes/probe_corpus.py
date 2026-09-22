@@ -271,6 +271,60 @@ def as_list(v):
     return v if isinstance(v, list) else [v]
 
 
+def identity_reps(relations):
+    """Canonical representative for every entity named in a `sameIdentityAs` item.
+
+    `sameIdentityAs` is an equivalence, so the pair graph is closed transitively: the two
+    terms of a pair and every term connected to them share one representative. Entities that
+    do not participate in any `sameIdentityAs` item map to themselves (`reps.get(x, x)`)."""
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for r in relations:
+        if r.get("__dir") != "sameIdentityAs":
+            continue
+        for a in as_list(r.get("domain")):
+            for b in as_list(r.get("range")):
+                ra, rb = find(str(a)), find(str(b))
+                if ra != rb:
+                    parent[ra] = rb
+    return {x: find(x) for x in parent}
+
+
+def rel_neighborhood(relations, x, reps, sym_types):
+    """Relation signatures of `x` over `relations`, excluding `subclassOf`.
+
+    Each signature records the relation type, the role of `x` (or `symmetric` for symmetric
+    relation types) and the other endpoints. Endpoints are normalised through `reps`, so the
+    edges inside an identity group do not make its members look divergent (`subclassOf` is the
+    only relation the convention allows to differ)."""
+    def rep(y):
+        return reps.get(y, y)
+
+    sigs = set()
+    for r in relations:
+        rtype = r.get("__dir")
+        if rtype == "subclassOf":
+            continue
+        d = [str(y) for y in as_list(r.get("domain"))]
+        g = [str(y) for y in as_list(r.get("range"))]
+        if x not in d and x not in g:
+            continue
+        others = tuple(sorted({rep(y) for y in d + g if y != x}))
+        if rtype in sym_types:
+            sigs.add((rtype, "symmetric", others))
+        else:
+            role = "both" if (x in d and x in g) else ("domain" if x in d else "range")
+            sigs.add((rtype, role, others))
+    return sigs
+
+
 def main():
     wikis = {}
     for wdir in sorted((ROOT / "wikis").iterdir()):
@@ -389,6 +443,7 @@ def main():
         part = defaultdict(set)
         haspart = defaultdict(set)
         disjoint = []
+        sameid = []
         for r in w["relations"]:
             f = r["__file"]
             sch = r.get("schema")
@@ -464,7 +519,12 @@ def main():
                 for a in g:  # disjointUnionOf member subsumption axiom
                     for c in d:
                         sub[a].add(c)
-        w.update(inst_of=inst_of, sub=sub, part=part, haspart=haspart, disjoint=disjoint)
+            if rtype == "sameIdentityAs":
+                for a in d:
+                    for b in g:
+                        sameid.append((a, b, f))
+        w.update(inst_of=inst_of, sub=sub, part=part, haspart=haspart, disjoint=disjoint,
+                 sameid=sameid)
 
     # ---------- semantic checks: evaluate every wiki on top of the base graph ----------
     for wname, w in wikis.items():
@@ -555,6 +615,11 @@ def main():
 
         # schema-level domain / range conformance
         schemas = w["schemas"]
+        combined = list(base["relations"]) if wname == BASE else list(base["relations"]) + list(w["relations"])
+        reps = identity_reps(combined)
+        groups = defaultdict(set)
+        for e, rp in reps.items():
+            groups[rp].add(e)
         for r in w["relations"]:
             sch = r.get("schema")
             if sch not in schemas:
@@ -564,7 +629,10 @@ def main():
                 if not allowed or "entity" in allowed:
                     continue
                 for x in as_list(r.get(side)):
-                    full = anc.get(x, set()) | {x}
+                    # sameIdentityAs is an equivalence: a term conforms if an identical term does
+                    full = anc.get(x, set()) | {x} | set(groups.get(reps.get(x, x), ()))
+                    for y in groups.get(reps.get(x, x), ()):
+                        full |= anc.get(y, set())
                     for c in inst_of.get(x, ()):
                         full |= anc.get(c, set()) | {c}
                     if not (full & set(allowed)):
@@ -577,6 +645,29 @@ def main():
                         add("sem.guard_class_violated", f"{r['__file']}: {side} '{x}' is an instance")
                     if guard == "instance" and not is_inst:
                         add("sem.guard_instance_violated", f"{r['__file']}: {side} '{x}' is not an instance")
+
+        # sameIdentityAs synonym/origin convention: the domain (synonym) and the range (origin)
+        # must share definition, description and every relation except subclassOf
+        if w["sameid"]:
+            sym_types = {n[:-7] for n, s in schemas.items()
+                         if resolved(schemas, n, "isSymmetric") is True}
+            for a, bb, f in w["sameid"]:
+                if not f.startswith(f"wikis/{wname}/"):
+                    continue
+                ea = w["universe"].get(a)
+                eb = w["universe"].get(bb)
+                if not isinstance(ea, dict) or not isinstance(eb, dict):
+                    continue
+                if ea.get("definition") != eb.get("definition"):
+                    add("sem.sameIdentityAs_definition_divergent", f"{wname}: {a} / {bb} ({f})")
+                if ea.get("description") != eb.get("description"):
+                    add("sem.sameIdentityAs_description_divergent", f"{wname}: {a} / {bb} ({f})")
+                na = rel_neighborhood(combined, a, reps, sym_types)
+                nb = rel_neighborhood(combined, bb, reps, sym_types)
+                if na != nb:
+                    add("sem.sameIdentityAs_relations_divergent",
+                        f"{wname}: {a} / {bb} ({f}): only in {a}: {sorted(na - nb)}; "
+                        f"only in {bb}: {sorted(nb - na)}")
 
         # orphans: entity with no relation at all
         touched = set()

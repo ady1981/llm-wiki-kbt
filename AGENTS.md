@@ -45,6 +45,17 @@ A wiki `wikis/{wiki}` folder consist of:
 - for any relation: relation file `wikis/{wiki}/relations/{a_class} {relation} {b_class}.yaml` should not be created for `{a_class}` and `{b_class}` classes which are specified in the relation schema item: the relation schema does not create any relation by itself
 - any relation cannot have the same name as an entity
 
+### `sameIdentityAs` synonym/origin convention
+
+- in a `sameIdentityAs` relation item the `domain` entity is the synonym term and the `range` entity is the origin (canonical) term
+- the synonym entity must be almost equal to the origin entity:
+  - `definition` and `description` must be completely equal
+  - all relations except `subclassOf` must be completely equal (the same relation set, in the same direction)
+  - `subclassOf` relations may differ, because the two names may occupy different taxonomic positions
+- if the synonym gives extra essential information, it must be described in the origin entity; the synonym then restates the origin
+- reason: `sameIdentityAs` asserts that both terms denote one and the same concept, so divergent definitions, descriptions or non-taxonomic relations are a modeling inconsistency; only the naming/taxonomic placement is allowed to differ
+- the convention is checked by `etc/probes/probe_corpus.py` (codes `sem.sameIdentityAs_definition_divergent`, `sem.sameIdentityAs_description_divergent`, `sem.sameIdentityAs_relations_divergent`)
+
 ### Merging same-named entities across wikis
 
 - a same-named entity in different wikis denotes the same concept (the same `entity` under the same perspective of consideration)
@@ -52,12 +63,16 @@ A wiki `wikis/{wiki}` folder consist of:
 - a derived wiki may add accidental/annotative attributes that the base wiki does not define. `name_translation` in `wikis/meta_ontology_russian_translation` is such an attribute: a `translatedEntity_schema` item re-declares the base entity solely to attach the localized name, and this is a non-conflicting extension, not a redefinition
 - an entity that is not a same-named restatement of a base entity is a new entity of the derived wiki and must be linked to the base ontology explicitly (e.g. by `subclassOf` or `instanceOf`)
 
-### `meta_ontology_self_consistency` pipeline
+### Verification probes
 
-- the pipeline is: example (`examples/*.yaml`) → discussion (`generated_docs/example_discussion/NNN.md`) → `concern`, `hypothesis`, `problem` entities → relations
-- the discussion frontmatter (`concerns[].byProblems[]`) is the source of truth for the concern → problem links: `isEscalated: true` means an `escalates` relation, `false` means `notEscalates`; a missing flag defaults to `true` (a `byProblem` states that the concern gives rise to the problem)
-- regenerate the `relations/escalates/` and `relations/notEscalates/` items from the frontmatter, and backfill missing flags, with:
-  - `python wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py`
+- probes live in `etc/probes/`; detailed notes and finding codes — `etc/probes/README.md`
+- requires `PyYAML`; run them after changing any schema, entity, relation or example:
+  - `python3 etc/probes/probe_corpus.py` — checks the YAML corpus against the rules the repository states about itself (`AGENTS.md`, `primary_schema.yaml`, axiom entities); writes `etc/probes/probe_corpus.report.json`; `--full` keeps the complete finding lists (otherwise the first 40 lines per code)
+  - `python3 etc/probes/probe_pipeline.py` — checks the `meta_ontology_self_consistency` pipeline (example → discussion → concern/hypothesis/problem → relations) and the generated tables; writes `etc/probes/probe_pipeline.report.json`
+  - `python3 etc/probes/probe_sat.py` — decides class/instance satisfiability in the monadic fragment the wikis use (`subclassOf`, `disjointWith`, `disjointUnionOf`, `sameIdentityAs`, `instanceOf`) and names minimal blame files when a class is unsatisfiable; stdout only
+- each probe takes an optional repository root as its first argument
+- all probes always exit 0 — they are review tools, not a CI gate; to gate, fail when the counts of chosen finding codes are non-zero
+- finding codes are grouped as `io.*`, `yaml.*`, `config.*`, `schema.*`, `entity.*`, `relation.*`, `sem.*` (documented in `etc/probes/README.md`)
 
 ## Primary Item Schema Rules
 
@@ -67,3 +82,10 @@ A wiki `wikis/{wiki}` folder consist of:
 - Attribute values are **idempotent** - no overwrites allowed (it's allowed to overwrite undefined values)
 - Schema extension is allowed (without overwriting of existing defined attribute values)
 - Schema extension is subsumption for relation items: an item declared with an extending relation schema also asserts the extended relation (e.g. `a conceptuallyContainedIn b` entails `a partOf b`; `b hasConceptualPart a` entails `b hasPart a`), so the generic relation item is not duplicated alongside the specific one
+
+### `meta_ontology_self_consistency` pipeline
+
+- the pipeline is: example (`examples/*.yaml`) → discussion (`generated_docs/example_discussion/NNN.md`) → `concern`, `hypothesis`, `problem` entities → relations
+- the discussion frontmatter (`concerns[].byProblems[]`) is the source of truth for the concern → problem links: `isEscalated: true` means an `escalates` relation, `false` means `notEscalates`; a missing flag defaults to `true` (a `byProblem` states that the concern gives rise to the problem)
+- regenerate the `relations/escalates/` and `relations/notEscalates/` items from the frontmatter, and backfill missing flags, with:
+  - `python wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py`
