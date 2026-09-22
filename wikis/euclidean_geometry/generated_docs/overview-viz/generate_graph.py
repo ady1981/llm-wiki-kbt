@@ -399,10 +399,6 @@ RU_ABBREVIATIONS = {
     "Euclid proposition I.15": "предл. I.15",
     "Euclid proposition I.32": "предл. I.32",
     "Euclid proposition I.47": "предл. I.47",
-    "Euclid proposition I.1 law": "зак. I.1",
-    "Euclid proposition I.15 law": "зак. I.15",
-    "Euclid proposition I.32 law": "зак. I.32",
-    "Euclid proposition I.47 law": "зак. I.47",
     "Euclid proposition I.1 proof": "док. I.1",
     "Euclid proposition I.15 proof": "док. I.15",
     # Base meta_ontology dependencies (names from
