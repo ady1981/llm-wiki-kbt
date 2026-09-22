@@ -1,0 +1,37 @@
+- name: Ivan's life course instanceOf life course
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's life course
+  range:
+    - life course
+  is_correct: true
+
+- name: Ivan's birth instanceOf birth
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's birth
+  range:
+    - birth
+  is_correct: true
+
+- name: Ivan's birth partOf Ivan's life course
+  kind: relation
+  schema: partOf_schema
+  domain:
+    - Ivan's birth
+  range:
+    - Ivan's life course
+  wholeClass:
+    - Ivan's life course
+  is_correct: true
+
+- name: Ivan Ivanovich Ivanov experiencesEvent Ivan's birth
+  kind: relation
+  schema: experiencesEvent_schema
+  domain:
+    - Ivan Ivanovich Ivanov
+  range:
+    - Ivan's birth
+  is_correct: true
