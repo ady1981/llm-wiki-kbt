@@ -97,6 +97,8 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="explains"> <span style="color:#AAAAAA">explains</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="generalizesOver"> <span style="color:#AAAAAA">generalizesOver</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasConclusion"> <span style="color:#AAAAAA">hasConclusion</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasCurrentState"> <span style="color:#AAAAAA">hasCurrentState</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasDesiredState"> <span style="color:#AAAAAA">hasDesiredState</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasFinalState"> <span style="color:#AAAAAA">hasFinalState</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasInitialState"> <span style="color:#AAAAAA">hasInitialState</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasObservation"> <span style="color:#AAAAAA">hasObservation</span></label>
@@ -135,7 +137,7 @@
     <script>
         const UI_TEXT = {"en": {"title": "Meta-Ontology Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф мета-онтологии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные признаки", "accidentalAttributes": "Случайные признаки", "essentialFeatures": "Существенные свойства", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
         const NODE_COUNT = 94;
-        const EDGE_COUNT = 258;
+        const EDGE_COUNT = 257;
         const allNodes = [
   {
     "id": "ID attribute",
@@ -581,12 +583,15 @@
     "relationsOut": [
       "dependsOn -> rule of inference",
       "subclassOf -> abstract",
-      "subclassOf -> system"
+      "subclassOf -> system",
+      "hasConclusion -> conclusion",
+      "hasPremise -> premise"
     ],
     "relationsIn": [
       "proof -> subclassOf",
       "propositional argument -> subclassOf",
-      "quantified argument -> subclassOf"
+      "quantified argument -> subclassOf",
+      "concern -> concernIsExpressedAs"
     ],
     "subclassCount": 3,
     "partCount": 0,
@@ -1382,8 +1387,7 @@
       "dependsOn -> purpose of consideration",
       "subclassOf -> abstract",
       "concernHasHypothesis -> hypothesis",
-      "concernIsExpressedAs -> propositional argument",
-      "concernIsExpressedAs -> quantified argument",
+      "concernIsExpressedAs -> argument",
       "escalates -> problem",
       "notEscalates -> problem"
     ],
@@ -1455,8 +1459,7 @@
       "general statement -> subclassOf",
       "induction law -> subclassOf",
       "law -> subclassOf",
-      "propositional argument -> hasConclusion",
-      "quantified argument -> hasConclusion",
+      "argument -> hasConclusion",
       "conclusion -> isConsistentWith"
     ],
     "subclassCount": 4,
@@ -4212,8 +4215,7 @@
     ],
     "relationsIn": [
       "hypothesis -> subclassOf",
-      "propositional argument -> hasPremise",
-      "quantified argument -> hasPremise"
+      "argument -> hasPremise"
     ],
     "subclassCount": 3,
     "partCount": 0,
@@ -4315,7 +4317,7 @@
       "ru": "Вопрос или разрыв, характеризуемый несоответствием между текущим состоянием и желаемым состоянием."
     },
     "descriptions": {
-      "en": "- May be decomposed into subproblems via `decompositional method`; may have one or more `solution`s\n- Problem solving is the process of achieving a goal by overcoming obstacles, ranging from simple personal tasks to complex issues with multiple interrelated obstacles ([Wikipedia: \"Problem solving\"](https://en.wikipedia.org/wiki/Problem_solving))",
+      "en": "- May be decomposed into subproblems via `decompositional method`; may have one or more `solution`s\n- The two `state`s of the discrepancy — the current state and the desired state — are linked explicitly via `hasCurrentState` and `hasDesiredState`\n- Problem solving is the process of achieving a goal by overcoming obstacles, ranging from simple personal tasks to complex issues with multiple interrelated obstacles ([Wikipedia: \"Problem solving\"](https://en.wikipedia.org/wiki/Problem_solving))",
       "ru": "- Может быть декомпозирована на подпроблемы через `decompositional method`; может иметь одно или несколько `solution`\n- Решение проблем — это процесс достижения цели путём преодоления препятствий, от простых личных задач до сложных вопросов с множеством взаимосвязанных препятствий ([Wikipedia: \"Problem solving\"](https://en.wikipedia.org/wiki/Problem_solving))"
     },
     "essentialAttributes": {
@@ -4326,7 +4328,9 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract"
+      "subclassOf -> abstract",
+      "hasCurrentState -> state",
+      "hasDesiredState -> state"
     ],
     "relationsIn": [
       "concern -> escalates",
@@ -4588,13 +4592,9 @@
     "relationsOut": [
       "subclassOf -> abstract",
       "subclassOf -> argument",
-      "subclassOf -> system",
-      "hasConclusion -> conclusion",
-      "hasPremise -> premise"
+      "subclassOf -> system"
     ],
-    "relationsIn": [
-      "concern -> concernIsExpressedAs"
-    ],
+    "relationsIn": [],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -4709,13 +4709,9 @@
       "subclassOf -> abstract",
       "subclassOf -> argument",
       "subclassOf -> system",
-      "hasConclusion -> conclusion",
-      "hasPremise -> premise",
       "hasQuantifiedStatement -> quantified statement"
     ],
-    "relationsIn": [
-      "concern -> concernIsExpressedAs"
-    ],
+    "relationsIn": [],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -5513,6 +5509,8 @@
       "subclassOf -> abstract"
     ],
     "relationsIn": [
+      "problem -> hasCurrentState",
+      "problem -> hasDesiredState",
       "transformation -> hasFinalState",
       "transformation -> hasInitialState"
     ],
@@ -5993,10 +5991,10 @@
       "y": true
     },
     "color": {
-      "background": "#50C878",
-      "border": "#50C878",
+      "background": "#4A90D9",
+      "border": "#4A90D9",
       "highlight": {
-        "background": "#50C878",
+        "background": "#4A90D9",
         "border": "#000"
       }
     },
@@ -6007,7 +6005,7 @@
     },
     "margin": 10,
     "schema": "truth_schema",
-    "namespace": "logic",
+    "namespace": "meta",
     "names": {
       "en": "truth",
       "ru": "truth"
@@ -6030,7 +6028,7 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic"
+      "entityNamespace": "meta"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -12540,7 +12538,7 @@
   {
     "id": 227,
     "from": "concern",
-    "to": "propositional argument",
+    "to": "argument",
     "label": "concernIsExpressedAs",
     "labels": {
       "en": "concernIsExpressedAs",
@@ -12552,7 +12550,7 @@
     },
     "relType": "concernIsExpressedAs",
     "domain": "concern",
-    "range": "propositional argument",
+    "range": "argument",
     "color": {
       "color": "#AAAAAA"
     },
@@ -12571,38 +12569,6 @@
   },
   {
     "id": 228,
-    "from": "concern",
-    "to": "quantified argument",
-    "label": "concernIsExpressedAs",
-    "labels": {
-      "en": "concernIsExpressedAs",
-      "ru": "concernIsExpressedAs"
-    },
-    "titleLabels": {
-      "en": "concernIsExpressedAs",
-      "ru": "concernIsExpressedAs"
-    },
-    "relType": "concernIsExpressedAs",
-    "domain": "concern",
-    "range": "quantified argument",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 229,
     "from": "concern",
     "to": "problem",
     "label": "escalates",
@@ -12634,7 +12600,7 @@
     "hidden": true
   },
   {
-    "id": 230,
+    "id": 229,
     "from": "general statement",
     "to": "law",
     "label": "establishedAsLaw",
@@ -12666,7 +12632,7 @@
     "hidden": true
   },
   {
-    "id": 231,
+    "id": 230,
     "from": "theory",
     "to": "phenomenon",
     "label": "explains",
@@ -12698,7 +12664,7 @@
     "hidden": true
   },
   {
-    "id": 232,
+    "id": 231,
     "from": "theory",
     "to": "law",
     "label": "explains",
@@ -12713,6 +12679,38 @@
     "relType": "explains",
     "domain": "theory",
     "range": "law",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 232,
+    "from": "hypothesis",
+    "to": "phenomenon",
+    "label": "explains",
+    "labels": {
+      "en": "explains",
+      "ru": "explains"
+    },
+    "titleLabels": {
+      "en": "explains",
+      "ru": "explains"
+    },
+    "relType": "explains",
+    "domain": "hypothesis",
+    "range": "phenomenon",
     "color": {
       "color": "#AAAAAA"
     },
@@ -12732,38 +12730,6 @@
   {
     "id": 233,
     "from": "hypothesis",
-    "to": "phenomenon",
-    "label": "explains",
-    "labels": {
-      "en": "explains",
-      "ru": "explains"
-    },
-    "titleLabels": {
-      "en": "explains",
-      "ru": "explains"
-    },
-    "relType": "explains",
-    "domain": "hypothesis",
-    "range": "phenomenon",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 234,
-    "from": "hypothesis",
     "to": "law",
     "label": "explains",
     "labels": {
@@ -12794,7 +12760,7 @@
     "hidden": true
   },
   {
-    "id": 235,
+    "id": 234,
     "from": "induction law",
     "to": "law",
     "label": "generalizes",
@@ -12826,8 +12792,8 @@
     "hidden": true
   },
   {
-    "id": 236,
-    "from": "propositional argument",
+    "id": 235,
+    "from": "argument",
     "to": "conclusion",
     "label": "hasConclusion",
     "labels": {
@@ -12839,7 +12805,7 @@
       "ru": "hasConclusion"
     },
     "relType": "hasConclusion",
-    "domain": "propositional argument",
+    "domain": "argument",
     "range": "conclusion",
     "color": {
       "color": "#AAAAAA"
@@ -12858,21 +12824,53 @@
     "hidden": true
   },
   {
-    "id": 237,
-    "from": "quantified argument",
-    "to": "conclusion",
-    "label": "hasConclusion",
+    "id": 236,
+    "from": "problem",
+    "to": "state",
+    "label": "hasCurrentState",
     "labels": {
-      "en": "hasConclusion",
-      "ru": "hasConclusion"
+      "en": "hasCurrentState",
+      "ru": "hasCurrentState"
     },
     "titleLabels": {
-      "en": "hasConclusion",
-      "ru": "hasConclusion"
+      "en": "hasCurrentState",
+      "ru": "hasCurrentState"
     },
-    "relType": "hasConclusion",
-    "domain": "quantified argument",
-    "range": "conclusion",
+    "relType": "hasCurrentState",
+    "domain": "problem",
+    "range": "state",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 237,
+    "from": "problem",
+    "to": "state",
+    "label": "hasDesiredState",
+    "labels": {
+      "en": "hasDesiredState",
+      "ru": "hasDesiredState"
+    },
+    "titleLabels": {
+      "en": "hasDesiredState",
+      "ru": "hasDesiredState"
+    },
+    "relType": "hasDesiredState",
+    "domain": "problem",
+    "range": "state",
     "color": {
       "color": "#AAAAAA"
     },
@@ -12987,7 +12985,7 @@
   },
   {
     "id": 241,
-    "from": "propositional argument",
+    "from": "argument",
     "to": "premise",
     "label": "hasPremise",
     "labels": {
@@ -12999,7 +12997,7 @@
       "ru": "hasPremise"
     },
     "relType": "hasPremise",
-    "domain": "propositional argument",
+    "domain": "argument",
     "range": "premise",
     "color": {
       "color": "#AAAAAA"
@@ -13019,38 +13017,6 @@
   },
   {
     "id": 242,
-    "from": "quantified argument",
-    "to": "premise",
-    "label": "hasPremise",
-    "labels": {
-      "en": "hasPremise",
-      "ru": "hasPremise"
-    },
-    "titleLabels": {
-      "en": "hasPremise",
-      "ru": "hasPremise"
-    },
-    "relType": "hasPremise",
-    "domain": "quantified argument",
-    "range": "premise",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 243,
     "from": "quantified argument",
     "to": "quantified statement",
     "label": "hasQuantifiedStatement",
@@ -13082,7 +13048,7 @@
     "hidden": true
   },
   {
-    "id": 244,
+    "id": 243,
     "from": "research",
     "to": "entity",
     "label": "hasResult",
@@ -13114,7 +13080,7 @@
     "hidden": true
   },
   {
-    "id": 245,
+    "id": 244,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasFalsifyingObservation",
@@ -13146,7 +13112,7 @@
     "hidden": true
   },
   {
-    "id": 246,
+    "id": 245,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasObservation",
@@ -13178,7 +13144,7 @@
     "hidden": true
   },
   {
-    "id": 247,
+    "id": 246,
     "from": "hypothesis",
     "to": "law",
     "label": "hypothesisSupportsLaw",
@@ -13210,7 +13176,7 @@
     "hidden": true
   },
   {
-    "id": 248,
+    "id": 247,
     "from": "event",
     "to": "research",
     "label": "implements",
@@ -13242,7 +13208,7 @@
     "hidden": true
   },
   {
-    "id": 249,
+    "id": 248,
     "from": "formula",
     "to": "rule",
     "label": "isFormulaOf",
@@ -13274,7 +13240,7 @@
     "hidden": true
   },
   {
-    "id": 250,
+    "id": 249,
     "from": "formula",
     "to": "abstract",
     "label": "isFormulaOf",
@@ -13306,7 +13272,7 @@
     "hidden": true
   },
   {
-    "id": 251,
+    "id": 250,
     "from": "invariant attribute",
     "to": "transformation",
     "label": "isPreservedUnder",
@@ -13338,7 +13304,7 @@
     "hidden": true
   },
   {
-    "id": 252,
+    "id": 251,
     "from": "premise",
     "to": "observation",
     "label": "isPropositionalFormulationOf",
@@ -13370,7 +13336,7 @@
     "hidden": true
   },
   {
-    "id": 253,
+    "id": 252,
     "from": "symmetry attribute",
     "to": "transformation",
     "label": "isSelfMappingUnder",
@@ -13402,7 +13368,7 @@
     "hidden": true
   },
   {
-    "id": 254,
+    "id": 253,
     "from": "concern",
     "to": "problem",
     "label": "notEscalates",
@@ -13434,7 +13400,7 @@
     "hidden": true
   },
   {
-    "id": 255,
+    "id": 254,
     "from": "observation",
     "to": "phenomenon",
     "label": "observes",
@@ -13466,7 +13432,7 @@
     "hidden": true
   },
   {
-    "id": 256,
+    "id": 255,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
@@ -13498,7 +13464,7 @@
     "hidden": true
   },
   {
-    "id": 257,
+    "id": 256,
     "from": "transformation",
     "to": "entity",
     "label": "transforms",

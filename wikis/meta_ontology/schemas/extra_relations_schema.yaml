@@ -323,13 +323,10 @@
   description: |
     - This relation describes the structural parts of an argument — the premises that serve as inputs to inference (propositional or quantifier logic)
     - Extends hasStructuralPart_schema (the backward-directional counterpart of structuralPartOf_schema) because premises are essential constituents: an argument cannot function as an argument without them
-    - Domain: propositional argument | quantified argument
-    - Range: premise (and subclasses like observation)
     - Non-functional: an argument can have multiple premises
     - Non-inverse-functional: a premise can belong to multiple arguments
   domain:
-    - propositional argument
-    - quantified argument
+    - argument
   range:
     - premise
   aggregationType: union
@@ -341,13 +338,12 @@
   description: |
     - This relation describes the structural parts of an argument — the conclusions derived from premises via inference (propositional or quantifier logic)
     - Extends hasStructuralPart_schema (the backward-directional counterpart of structuralPartOf_schema) because conclusions are essential constituents: an argument cannot function as an argument without them
-    - Domain: propositional argument | quantified argument
+    - Domain: argument — the generic reasoning structure whose essential mark is `isPremiseConclusionStructure`; its specific logical forms (`propositional argument`, `quantified argument`) satisfy the domain as subclasses
     - Range: conclusion (and subclasses like general statement, law, etc.)
     - Non-functional: an argument can have multiple conclusions (though typically one)
     - Non-inverse-functional: a conclusion can belong to multiple arguments
   domain:
-    - propositional argument
-    - quantified argument
+    - argument
   range:
     - conclusion
   aggregationType: union
@@ -385,7 +381,7 @@
     - REQUIREMENT GUARD (content presence): every concern instance MUST have at least one concernHasHypothesis link — a concern cannot exist without hypothesis content. This is a soft constraint enforced at instance validation time.
     - Non-symmetric, non-transitive, non-functional: a concern may carry multiple hypotheses
     - AGGREGATION: union (multiple range values = any one valid, not cross-product)
-    - GUARD (content-argument alignment): If the concern also has a concernIsExpressedAs link to a propositional argument or quantified argument, the hypotheses linked via concernHasHypothesis SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of that argument. This is a soft constraint enforced at instance validation time.
+    - GUARD (content-argument alignment): If the concern also has a concernIsExpressedAs link to an argument, the hypotheses linked via concernHasHypothesis SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of that argument. This is a soft constraint enforced at instance validation time.
   domain:
     - concern
   range:
@@ -399,10 +395,8 @@
 - name: concernIsExpressedAs_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a concern or its instances) is expressed as the range entity (a propositional argument or quantified argument)
+    - This relation describes a relationship where the domain entity (a concern or its instances) is expressed as the range entity (an argument)
     - Some concerns have structured hypothesis content (e.g., a concern whose hypotheses jointly imply a conclusion) — this relation captures that structure
-    - Domain: concern instances
-    - Range: propositional argument | quantified argument (and subclasses)
     - Non-symmetric, non-transitive
     - Range uses CLASS NAMES convention
     - FUNCTIONAL: Exactly one structured expression per concern (isFunctional: true)
@@ -411,8 +405,7 @@
   domain:
     - concern
   range:
-    - propositional argument
-    - quantified argument
+    - argument
   aggregationType: union
   isSymmetric: false
   isTransitive: false
