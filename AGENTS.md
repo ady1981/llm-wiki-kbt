@@ -93,6 +93,12 @@ A wiki `wikis/{wiki}` folder consist of:
 - all probes always exit 0 — they are review tools, not a CI gate; to gate, fail when the counts of chosen finding codes are non-zero
 - finding codes are grouped as `io.*`, `yaml.*`, `config.*`, `schema.*`, `entity.*`, `relation.*`, `sem.*` (documented in `etc/probes/README.md`)
 
+### Entity control utility
+
+- `etc/entity_ctr.py` is a read-only inspection utility for entity items (requires `PyYAML`; stdout only, changes nothing):
+  - `python3 etc/entity_ctr.py expand '<entity>' [yaml|json] [--wiki <wiki>] [--root <path>]` — prints the entity with its collected schema stack and parameter values
+  - `python3 etc/entity_ctr.py get_classes '<entity>' [yaml|json] [--wiki <wiki>] [--root <path>]` — prints the transitive superclass names of the entity as a sorted array (the entity itself is not included)
+
 ## Primary Item Schema Rules
 
 - all schemas are strict to follow
