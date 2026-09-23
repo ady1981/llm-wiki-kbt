@@ -31,6 +31,9 @@
 | methodological approach | The systematic framework of methods, techniques, and procedures used to analyze, interpret, and reason about a subject within a specific perspective. | — | — | — |
 | aspect | A distinct feature, character, or element of something that can be considered or examined separately. Aspects represent the ways in which a thing manifests or reveals itself when viewed from a particular angle within a perspective of consideration. | — | — | — |
 | facet | A specific facet or characteristic that belongs to or is part of an aspect | — | — | — |
+| role | A relationally specified position, status or function that an entity has with respect to other entities within a context or process, determined by those relations rather than by intrinsic features of its bearer; the bearer can gain or lose the role without changing its identity | Q4897819 | role | identity of an item in relation to another specified item |
+| bearer | The entity that carries or possesses a role (or another had entity such as an attribute), the subject to which the role is attributed | — | — | — |
+| context | The setting or circumstances within which an entity exists, occurs, or is considered, and relative to which its roles and meanings are determined | — | — | — |
 | proposition | A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false. | Q108163 | proposition | idea that is true or false and may be expressed in a declarative sentence |
 | claim | A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false. | Q108163 | proposition | idea that is true or false and may be expressed in a declarative sentence |
 | propositional argument | An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic. | — | — | — |

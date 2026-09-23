@@ -54,6 +54,12 @@ Perspective framework:
 - aspect
 - facet
 
+Roles and their anchoring:
+
+- role
+- bearer
+- context
+
 Statement vocabulary:
 
 - proposition

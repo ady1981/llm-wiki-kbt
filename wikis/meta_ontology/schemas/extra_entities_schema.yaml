@@ -1199,3 +1199,21 @@
               type: boolean
               description: Whether the object can be described using mathematical concepts or properties.
 
+- name: role_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isRelationallyDependent` (boolean)
+    - A role is a relationally specified status: its identity is constituted by its relations to its `bearer` and its `relational context`, not by intrinsic features
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the role under the logical perspective of consideration
+          required:
+            - isRelationallyDependent
+          properties:
+            isRelationallyDependent:
+              type: boolean
+              description: Whether the entity is what it is only in relation to other entities within a context, rather than by intrinsic features of its bearer.
+
