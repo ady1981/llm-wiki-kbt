@@ -47,10 +47,8 @@
 - name: observation_schema
   extends: aspectedEntity_schema
   description: |
-    - An entity schema for observation — information obtained by noticing or perceiving a phenomenon that supports or bears on the truth of a proposition within an inference
-    - An observation plays an epistemic/justificatory role, contrasted with the structural premise role
+    - Adds to `aspectedEntity_schema` the requirement that `essentialAttributes.bearsOnTruth` (boolean) be carried
     - Every instance MUST carry at least one essential feature (guard 6 prerequisite: the law draws on these essential features); per aspectedEntity_schema this is an instance-level requirement — the class-level file (`observation`) is exempt and carries an empty feature object filled by instance entities
-    - Observations are central to induction since inductive conclusions are supported rather than entailed
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
@@ -83,10 +81,7 @@
 - name: induction_law_schema
   extends: aspectedEntity_schema
   description: |
-    - An entity schema for induction law — a general statement established through inductive reasoning from observations
-    - An induction law is a product of applying the induction principle (not the principle itself)
-    - It is justified by evidential support rather than logical entailment (hence fallible and revisable)
-    - It stands or falls with the body of observations behind it
+    - Adds to `aspectedEntity_schema` the requirements `essentialFeatures.generalizedEssentialAttributes` (non-empty string array) and `essentialAttributes.isEvidentiallySupported` (boolean)
     - Guards:
       - Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning
       - Guard 2 (observation): an induction law MUST be supported by at least one observation
@@ -134,10 +129,7 @@
 - name: deductive_law_schema
   extends: aspectedEntity_schema
   description: |
-    - An entity schema for deductive law — a general statement established through deductive reasoning from premises
-    - A deductive law is a product of applying the deduction principle (not the principle itself)
-    - It is justified by logical entailment rather than evidential support (hence necessary and non-revisable within its logical framework)
-    - It stands or falls with the logical validity of the deduction and the truth of its premises
+    - Adds to `aspectedEntity_schema` the requirement that `essentialAttributes.isLogicallyEntailed` (boolean) be carried
     - Guards:
       - Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning
       - Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises
@@ -175,7 +167,7 @@
 - name: proposition_schema
   extends: namespacedEntity_schema
   description: |
-    An entity schema for proposition — a declarative statement that can be evaluated as true or false
+    Adds the optional `essentialAttributes.isPropositionalAtomic` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -190,7 +182,7 @@
 
 - name: abstract_schema
   extends: namespacedEntity_schema
-  description: A non-physical entity that exists independently of space and time
+  description: Requires `essentialAttributes.isSpatiotemporal` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -208,7 +200,7 @@
 
 - name: concrete_schema
   extends: namespacedEntity_schema
-  description: A physical or spatially-temporally situated entity that exists in reality
+  description: Requires `essentialAttributes.isSpatiotemporal` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -226,7 +218,7 @@
 
 - name: atomic_schema
   extends: namespacedEntity_schema
-  description: An abstract entity characterizing the property of being indecomposable into parts in a given abstract direction
+  description: Requires `essentialAttributes.markedAsIndecomposable` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -244,7 +236,7 @@
 
 - name: attribute_schema
   extends: namespacedEntity_schema
-  description: A neutral characteristic or feature that an entity may possess.
+  description: Requires `essentialAttributes.isAbstract` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -262,7 +254,7 @@
 
 - name: essential_attribute_schema
   extends: namespacedEntity_schema
-  description: A necessary, constitutive attribute that an entity must possess to be what it is
+  description: Requires `essentialAttributes.isIdentityConstitutive` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -280,7 +272,7 @@
 
 - name: accidental_attribute_schema
   extends: namespacedEntity_schema
-  description: A non-essential, contingent attribute that an entity may possess or lack without affecting its identity
+  description: Requires `essentialAttributes.isIdentityConstitutive` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -298,7 +290,7 @@
 
 - name: aspectual_attribute_schema
   extends: namespacedEntity_schema
-  description: An attribute of an entity as it appears within a specific aspect of a perspective of consideration
+  description: Requires `essentialAttributes.isAspectRelative` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -316,7 +308,7 @@
 
 - name: ID_attribute_schema
   extends: namespacedEntity_schema
-  description: An essential attribute whose value uniquely identifies an entity
+  description: Adds the optional `IDContent` (string) attribute
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
@@ -327,7 +319,7 @@
 
 - name: concept_intension_schema
   extends: namespacedEntity_schema
-  description: The internal content (or meaning) of a concept — the set of essential attributes that constitute its definition and determine which entities fall under it.
+  description: Requires `essentialAttributes.determinesConceptExtension` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -345,7 +337,7 @@
 
 - name: concept_extension_schema
   extends: namespacedEntity_schema
-  description: The set of all entities to which a concept applies.
+  description: Requires `essentialAttributes.isDeterminedByConceptIntension` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -363,7 +355,7 @@
 
 - name: intrinsic_value_schema
   extends: namespacedEntity_schema
-  description: A value that an entity holds for its own sake, independently of any use as a means to a further end
+  description: Requires `essentialAttributes.isIntrinsic` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -381,7 +373,7 @@
 
 - name: extrinsic_value_schema
   extends: namespacedEntity_schema
-  description: A value that an entity holds only in virtue of its usefulness as a means to attaining some further end
+  description: Requires `essentialAttributes.isIntrinsic` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -399,7 +391,7 @@
 
 - name: frame_schema
   extends: namespacedEntity_schema
-  description: A structured representational schema that organizes knowledge about a stereotyped situation into slots, defaults, and relations, used to interpret and reason about experience.
+  description: Requires `essentialAttributes.organizesStereotypedSituation` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -417,7 +409,7 @@
 
 - name: facet_schema
   extends: namespacedEntity_schema
-  description: A specific characteristic that is part of an aspect
+  description: Requires `essentialAttributes.isAspectPart` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -435,7 +427,7 @@
 
 - name: formula_schema
   extends: namespacedEntity_schema
-  description: A formal symbolic expression that represents a mathematical, logical, or scientific relationship.
+  description: Requires `essentialAttributes.isSymbolic` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -453,7 +445,7 @@
 
 - name: system_schema
   extends: namespacedEntity_schema
-  description: A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.
+  description: Requires `essentialAttributes.hasBoundary`, `hasStructure`, `hasEmergentProperties` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -479,7 +471,7 @@
 
 - name: conceptual_system_schema
   extends: namespacedEntity_schema
-  description: A system composed of non-physical objects, i.e. ideas or concepts.
+  description: Requires `essentialAttributes.composedOfAbstractObjects` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -497,7 +489,7 @@
 
 - name: propositional_argument_schema
   extends: namespacedEntity_schema
-  description: An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.
+  description: Requires `essentialAttributes.usesPropositionalLogic` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -515,7 +507,7 @@
 
 - name: quantified_argument_schema
   extends: namespacedEntity_schema
-  description: An abstract reasoning structure where premises and/or conclusion contain quantified statements and inference proceeds via rules of quantifier logic.
+  description: Requires `essentialAttributes.usesQuantifierLogic` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -533,7 +525,7 @@
 
 - name: law_schema
   extends: namespacedEntity_schema
-  description: A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain.
+  description: Requires `essentialAttributes.isUniversal`, `isUnconditional` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -555,7 +547,7 @@
 
 - name: research_schema
   extends: namespacedEntity_schema
-  description: A systematic process of inquiry aimed at discovering, interpreting, or revising knowledge.
+  description: Requires `essentialAttributes.isSystematicInquiry` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -573,7 +565,7 @@
 
 - name: experimental_research_schema
   extends: namespacedEntity_schema
-  description: A research methodological approach where the researcher manipulates variables to observe their effect on other variables.
+  description: Requires `essentialAttributes.manipulatesCauses` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -591,7 +583,7 @@
 
 - name: observational_research_schema
   extends: namespacedEntity_schema
-  description: A research methodological approach where a phenomenon is studied without arbitrary changes, by observation.
+  description: Requires `essentialAttributes.avoidsIntervention` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -609,7 +601,7 @@
 
 - name: experiment_schema
   extends: namespacedEntity_schema
-  description: A controlled event in which a researcher manipulates variables (causes) to observe effects, conducted to test a hypothesis or establish causal relationships.
+  description: Requires `essentialAttributes.isControlled`, `manipulatesVariables` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -631,7 +623,7 @@
 
 - name: observational_study_schema
   extends: namespacedEntity_schema
-  description: An event in which a researcher observes and records a phenomenon as it naturally occurs, without intervention.
+  description: Requires `essentialAttributes.avoidsIntervention` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -649,7 +641,7 @@
 
 - name: phenomenon_schema
   extends: namespacedEntity_schema
-  description: An observable fact, event, or appearance that manifests in experience.
+  description: Requires `essentialAttributes.isObservable` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -667,7 +659,7 @@
 
 - name: event_schema
   extends: namespacedEntity_schema
-  description: Something that happens in time; a particular instance of a phenomenon taking place.
+  description: Requires `essentialAttributes.hasTemporalBoundaries` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -685,7 +677,7 @@
 
 - name: cause_schema
   extends: namespacedEntity_schema
-  description: A phenomenon so linked to another phenomenon (the effect) that its event inevitably leads to the effect's event, and its elimination inevitably eliminates the effect.
+  description: Requires `essentialAttributes.necessitatesEffect` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -703,7 +695,7 @@
 
 - name: effect_schema
   extends: namespacedEntity_schema
-  description: A phenomenon so linked to a cause that its event is inevitably produced by the cause's event, and its elimination by the cause's elimination.
+  description: Requires `essentialAttributes.isNecessitatedByCause` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -721,7 +713,7 @@
 
 - name: decompositional_method_schema
   extends: namespacedEntity_schema
-  description: A methodological approach that resolves a problem by decomposing it into subproblems, solving each, and composing the results.
+  description: Requires `essentialAttributes.decomposesProblem` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -739,7 +731,7 @@
 
 - name: conceptual_framework_schema
   extends: namespacedEntity_schema
-  description: An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose.
+  description: Requires `essentialAttributes.organizesIdeas` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -757,7 +749,7 @@
 
 - name: concern_schema
   extends: namespacedEntity_schema
-  description: A matter of interest or importance that demands attention within a perspective of consideration, carrying a hypothesis as its required content — one is concerned that the hypothesis may hold
+  description: Requires `essentialAttributes.hasHypothesisContent` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -775,7 +767,7 @@
 
 - name: problem_schema
   extends: namespacedEntity_schema
-  description: A question or gap characterized by a discrepancy between a current state and a desired state.
+  description: Requires `essentialAttributes.hasStateDiscrepancy` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -793,7 +785,7 @@
 
 - name: solution_schema
   extends: namespacedEntity_schema
-  description: An outcome that resolves a problem by eliminating the discrepancy between the current and desired state.
+  description: Requires `essentialAttributes.resolvesProblem` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -811,7 +803,7 @@
 
 - name: reductionToMoreGeneralLaw_schema
   extends: namespacedEntity_schema
-  description: A methodological approach that explains an empirical law by deducing it from one or more more general laws.
+  description: Requires `essentialAttributes.reducesToMoreGeneralLaw` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -829,7 +821,7 @@
 
 - name: causalInterpolation_schema
   extends: namespacedEntity_schema
-  description: A methodological approach that explains a causal connection between phenomena by inserting intermediate causes and effects into a chain, each link of which is subsumed under a more general law.
+  description: Requires `essentialAttributes.interpolatesIntermediateCausalLinks` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -847,7 +839,7 @@
 
 - name: unificationOfLaws_schema
   extends: namespacedEntity_schema
-  description: A methodological approach that explains several laws by uniting them under one more general law or concept that subsumes them.
+  description: Requires `essentialAttributes.unifiesLaws` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -866,8 +858,7 @@
 - name: theory_schema
   extends: namespacedEntity_schema
   description: |
-    - An entity schema for theory — a systematic ideational structure of broad scope that encompasses a family of laws and provides a comprehensive explanation of a broad class of phenomena, supported by a body of evidence
-    - A theory is a structured system of abstract statements (laws, hypotheses, concepts), not a single statement
+    - Adds to `namespacedEntity_schema` the requirements `essentialAttributes.isTestable`, `explainsPhenomena`, `isEvidentiallySupported` (boolean)
     - Guards:
       - Guard 1 (classification): a theory MUST be a systematic structure of abstract statements, not a single statement
       - Guard 2 (testability): a theory MUST make falsifiable or testable predictions
@@ -900,7 +891,7 @@
 - name: proof_schema
   extends: namespacedEntity_schema
   description: |
-    - An entity schema for proof — a deductive demonstration that a proposition follows necessarily from axioms and previously established propositions by the inference rules of a deductive system
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isDeductivelyValid` (boolean)
     - Guards:
       - Guard 1 (validity): a proof MUST be a chain of valid deductive steps — each step is an axiom, a previously established proposition, or follows from earlier steps by the rules of the deductive system
       - Guard 2 (starting points): a proof MUST start from premises taken without proof (axioms) and/or previously established propositions; this is what contrasts it with axiom, which is taken to be true without proof
@@ -923,8 +914,7 @@
 - name: argument_schema
   extends: namespacedEntity_schema
   description: |
-    - An entity schema for argument — an abstract reasoning structure composed of one or more premises and a conclusion, in which the premises are offered as support for the conclusion
-    - The specific logical forms of argument are its subclasses (propositional argument, quantified argument); a proof is a deductive argument
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isPremiseConclusionStructure` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -943,8 +933,7 @@
 - name: thesis_schema
   extends: namespacedEntity_schema
   description: |
-    - An entity schema for thesis — a proposition that a proof sets out to establish, the target claim the reasoning aims to prove
-    - Once established by a proof the thesis is a theorem
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isTargetOfProof` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -963,8 +952,7 @@
 - name: rule_of_inference_schema
   extends: namespacedEntity_schema
   description: |
-    - An entity schema for rule of inference — a sound logical pattern that licenses the passage from one or more premises to a conclusion solely in virtue of logical form
-    - A rule of inference is an inference principle; it provides the logical structure of valid arguments
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isSound` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -983,8 +971,7 @@
 - name: approximateGeneralization_schema
   extends: namespacedEntity_schema
   description: |
-    - An entity schema for the methodology of approximate generalization — a methodological approach that generalizes from observed instances to an exception-admitting statement that holds for the most part rather than universally, yielding a probable rather than certain conclusion
-    - It is inductive (it depends on the induction principle) and is resorted to where exact universal laws cannot be established
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.generalizesApproximately` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -1003,8 +990,7 @@
 - name: reasoningByAnalogy_schema
   extends: namespacedEntity_schema
   description: |
-    - An entity schema for the methodology of reasoning by analogy — a methodological approach that infers, from observed similarities between two entities, a further unobserved similarity
-    - It is a special type of inductive argument (it depends on the induction principle) whose strength depends on the relevance and degree of the observed similarities
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.infersFromSimilarity` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -1023,10 +1009,7 @@
 - name: soundness_schema
   extends: attribute_schema
   description: |
-    - An entity schema for soundness — the property of an argument or a formal system whereby truth is preserved
-    - Soundness of an argument: the argument is valid and all its premises are true, so its conclusion is true
-    - Soundness of a formal system (or a rule of inference): every formula provable in the system is logically valid — provability implies validity, i.e. the rules preserve truth
-    - Contrasted with validity: all sound arguments are valid, but not all valid arguments are sound; the converse property is completeness
+    - Extends `attribute_schema` and adds the requirement `essentialAttributes.isTruthPreserving` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -1045,8 +1028,7 @@
 - name: invariant_attribute_schema
   extends: attribute_schema
   description: |
-    - An entity schema for an invariant attribute — an attribute of an entity that keeps the same value against a certain modification
-    - An invariant is a property of an object that remains unchanged after operations or transformations of a certain type are applied to it ([Wikipedia: "Invariant (mathematics)"](https://en.wikipedia.org/wiki/Invariant_%28mathematics%29))
+    - Extends `attribute_schema` and adds the requirement `essentialAttributes.isPreservedUnderModification` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -1065,8 +1047,7 @@
 - name: symmetry_attribute_schema
   extends: attribute_schema
   description: |
-    - An entity schema for a symmetry attribute — an attribute expressing that an entity is mapped onto itself by a certain transformation
-    - A symmetry is a feature of a system that is preserved under some transformation ([Wikipedia: "Symmetry (physics)"](https://en.wikipedia.org/wiki/Symmetry_%28physics%29)); in geometry an object has symmetry if a transformation maps it onto itself ([Wikipedia: "Symmetry (geometry)"](https://en.wikipedia.org/wiki/Symmetry_%28geometry%29))
+    - Extends `attribute_schema` and adds the requirement `essentialAttributes.isSelfMappingUnderTransformation` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -1085,10 +1066,7 @@
 - name: transformation_schema
   extends: namespacedEntity_schema
   description: |
-    - An entity schema for transformation — a rule-governed mapping that carries an entity (or a system's state) from one form or state to another, and may map an entity onto itself
-    - A transformation is the abstract mapping (rule) itself; its concrete occurrence is an `event`
-    - Reciprocal roles: an `invariant attribute` is what a transformation preserves; a `symmetry attribute` is the case where a transformation maps an entity onto itself
-    - In mathematics a transformation (transform, self-map) is a function f, usually with geometric underpinning, that maps a set X to itself, f: X → X ([Wikipedia: "Transformation (function)"](https://en.wikipedia.org/wiki/Transformation_(function)))
+    - Adds to `namespacedEntity_schema` the requirements `essentialAttributes.isRuleGoverned`, `isMapping` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -1111,9 +1089,7 @@
 - name: abstraction_schema
   extends: transformation_schema
   description: |
-    - An entity schema for abstraction — a rule-governed mapping that carries one or more particular entities (examples, instances) to a general concept or rule subsuming them, discarding the features irrelevant for the purpose
-    - An abstraction is a special `transformation` (it preserves `isRuleGoverned` and `isMapping`); it is contrasted with the concrete particulars it is drawn from
-    - In philosophy and mathematics abstraction is the process of generalizing rules and concepts from specific examples ([Wikipedia: "Abstraction"](https://en.wikipedia.org/wiki/Abstraction))
+    - Extends `transformation_schema` and adds the requirement `essentialAttributes.derivesGeneralFromParticular` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -1132,10 +1108,7 @@
 - name: state_schema
   extends: namespacedEntity_schema
   description: |
-    - An entity schema for state — the condition of a system at a given time, determined by the stable values of its variables
-    - A state is a condition that holds over an interval; distinct from an `event`, which is something that happens
-    - A `transformation` relates an initial state to a final state; no bearer relation is modeled — the bearer is contextual
-    - A state is an abstract term that denotes the presence of stable values of a set of variables of an object ([Wikidata: "state"](https://www.wikidata.org/wiki/Q3505845))
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.hasStableVariableValues` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -1149,5 +1122,24 @@
             hasStableVariableValues:
               type: boolean
               description: Whether the condition is given by stable values of a set of variables.
+          additionalProperties: true
+
+- name: rule_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isNormative` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the rule under the logical perspective of consideration
+          type: object
+          required:
+            - isNormative
+          properties:
+            isNormative:
+              type: boolean
+              description: Whether the item prescribes or determines how something is to be done, generated, or evaluated (as opposed to describing how it is).
           additionalProperties: true
 
