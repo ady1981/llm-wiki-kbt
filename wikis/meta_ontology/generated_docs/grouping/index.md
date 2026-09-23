@@ -94,6 +94,7 @@ Reasoning:
 - inference principle
 - deduction principle
 - induction principle
+- rule
 - rule of inference
 - argument
 - propositional argument

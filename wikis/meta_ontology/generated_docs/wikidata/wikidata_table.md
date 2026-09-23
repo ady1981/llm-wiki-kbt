@@ -38,6 +38,7 @@
 | inference principle | An abstract principle that governs the justified passage from premises to a conclusion within a logical framework. | — | — | — |
 | deduction principle | The inference principle by which a conclusion is inferred from premises such that the truth of the premises necessitates the truth of the conclusion (the conclusion follows by logical entailment). | — | — | — |
 | induction principle | The inference principle by which a general statement (conclusion) is inferred from observations (premises). | — | — | — |
+| rule | An abstract normative pattern that prescribes or determines how something is to be done, generated, or evaluated within a framework. | Q1151067 | rule | prescription, including laws, regulations, instructions, guidelines, and social conventions; determinate method for performing any operation |
 | deductive law | A general statement that has been established through deductive reasoning from premises. | — | — | — |
 | induction law | A general statement that has been established through inductive reasoning from observations. | — | — | — |
 | law | A universal lawlike general statement expressing a persistent relationship between certain phenomena as an invariant regularity over all instances in its domain. | — | — | — |
