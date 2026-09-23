@@ -681,31 +681,9 @@ def main():
                         f"{wname}: {a} / {bb} ({f}): only in {a}: {sorted(na - nb)}; "
                         f"only in {bb}: {sorted(nb - na)}")
 
-        # entity identification by essential attributes: an entity that opts in
-        # (`essentialAttributes.isIdentifiedByEssentialAttributes: true`) commits to being
-        # uniquely identified by the values of its essential attributes within its class.
-        # A `sameIdentityAs` synonym and its origin are one entity, so the identity group
-        # counts once (collapsed through `reps`) and is never a duplicate of itself.
-        opted = {}
-        for nm, e in w["entities"].items():
-            if nm in w["translated"]:
-                continue
-            if (e.get("essentialAttributes") or {}).get("isIdentifiedByEssentialAttributes") is True:
-                opted.setdefault(e.get("schema"), {}).setdefault(reps.get(nm, nm), e)
-        for sch, by_rep in sorted(opted.items()):
-            for r1, e1 in sorted(by_rep.items()):
-                peers = sorted(by_rep[r2]["__file"] for r2 in by_rep
-                               if r2 != r1 and by_rep[r2].get("essentialAttributes") == e1.get("essentialAttributes"))
-                if peers:
-                    add("entity.essential_values_not_unique",
-                        f"{e1['__file']}: same essentialAttributes as {', '.join(peers)}")
-
-        # identification commitment propagation: `isIdentifiedByEssentialAttributes: true`
-        # set on a class is inherited by every subclass and by every instance of the class
-        # or of any subclass — the flag is itself an essential attribute, so an explicit
-        # `false` under a committed class overwrites an inherited defined value. An explicit
-        # `true` below a committed class is an idempotent restatement (not a finding). The
-        # flag is looked up base-first: a base entity re-declared as a translated item must
+        # identification commitment: `isIdentifiedByEssentialAttributes: true` set on a class
+        # is inherited by every subclass and by every instance of the class or of any subclass.
+        # The flag is looked up base-first: a base entity re-declared as a translated item must
         # not mask the base commitment.
         flagged = set()
         for nm2 in set(base["entities"]) | set(w["entities"]):
@@ -728,6 +706,35 @@ def main():
                 hit |= (anc.get(c, ()) or set()) & flagged
             return hit
 
+        def is_committed(nm2):
+            return nm2 in flagged or bool(committed_above(nm2))
+
+        # entity identification by essential attributes: every entity whose commitment is in
+        # effect — the flag set explicitly, or inherited through the subclass/instance channel
+        # — is uniquely identified by the values of its essential attributes within its class.
+        # A `sameIdentityAs` synonym and its origin are one entity, so the identity group counts
+        # once (collapsed through `reps`) and is never a duplicate of itself. The flag itself is
+        # an essential attribute but is normalised away: it is effective on every compared entity.
+        def essential_values(e):
+            return {k: v for k, v in (e.get("essentialAttributes") or {}).items()
+                    if k != "isIdentifiedByEssentialAttributes"}
+
+        committed = {}
+        for nm, e in w["entities"].items():
+            if nm in w["translated"] or not is_committed(nm):
+                continue
+            committed.setdefault(e.get("schema"), {}).setdefault(reps.get(nm, nm), (nm, e))
+        for sch, by_rep in sorted(committed.items()):
+            for r1, (_, e1) in sorted(by_rep.items()):
+                peers = sorted(f"{by_rep[r2][0]} ({by_rep[r2][1]['__file']})" for r2 in by_rep
+                               if r2 != r1 and essential_values(by_rep[r2][1]) == essential_values(e1))
+                if peers:
+                    inherited = "" if (e1.get("essentialAttributes") or {}).get(
+                        "isIdentifiedByEssentialAttributes") is True else " (commitment inherited)"
+                    add("entity.essential_values_not_unique",
+                        f"{e1['__file']}: same essential values as {', '.join(peers)}{inherited}")
+
+        # an explicit `false` under a committed class overwrites an inherited defined value
         for nm2, e2 in w["entities"].items():
             if nm2 in w["translated"]:
                 continue

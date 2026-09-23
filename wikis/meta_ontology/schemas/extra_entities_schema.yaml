@@ -277,14 +277,17 @@
 
 - name: ID_attribute_schema
   extends: namespacedEntity_schema
-  description: Adds the optional `IDContent` (string) attribute
+  description: Adds the optional `essentialAttributes.IDContent` (string) attribute
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
-        attribute: IDContent
+        attribute: essentialAttributes
         JSONSchema:
-          description: The unique identifier datum carried by an ID attribute (its value).
-          type: string
+          description: The essential attributes of the ID attribute under the logical perspective of consideration
+          properties:
+            IDContent:
+              type: string
+              description: The unique identifier datum carried by an ID attribute (its value).
 
 - name: concept_intension_schema
   extends: namespacedEntity_schema
