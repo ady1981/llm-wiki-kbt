@@ -672,12 +672,33 @@ def main():
                     add("sem.sameIdentityAs_definition_divergent", f"{wname}: {a} / {bb} ({f})")
                 if ea.get("description") != eb.get("description"):
                     add("sem.sameIdentityAs_description_divergent", f"{wname}: {a} / {bb} ({f})")
+                if ea.get("essentialAttributes") != eb.get("essentialAttributes"):
+                    add("sem.sameIdentityAs_essentials_divergent", f"{wname}: {a} / {bb} ({f})")
                 na = rel_neighborhood(combined, a, reps, sym_types)
                 nb = rel_neighborhood(combined, bb, reps, sym_types)
                 if na != nb:
                     add("sem.sameIdentityAs_relations_divergent",
                         f"{wname}: {a} / {bb} ({f}): only in {a}: {sorted(na - nb)}; "
                         f"only in {bb}: {sorted(nb - na)}")
+
+        # entity identification by essential attributes: an entity that opts in
+        # (`essentialAttributes.isIdentifiedByEssentialAttributes: true`) commits to being
+        # uniquely identified by the values of its essential attributes within its class.
+        # A `sameIdentityAs` synonym and its origin are one entity, so the identity group
+        # counts once (collapsed through `reps`) and is never a duplicate of itself.
+        opted = {}
+        for nm, e in w["entities"].items():
+            if nm in w["translated"]:
+                continue
+            if (e.get("essentialAttributes") or {}).get("isIdentifiedByEssentialAttributes") is True:
+                opted.setdefault(e.get("schema"), {}).setdefault(reps.get(nm, nm), e)
+        for sch, by_rep in sorted(opted.items()):
+            for r1, e1 in sorted(by_rep.items()):
+                peers = sorted(by_rep[r2]["__file"] for r2 in by_rep
+                               if r2 != r1 and by_rep[r2].get("essentialAttributes") == e1.get("essentialAttributes"))
+                if peers:
+                    add("entity.essential_values_not_unique",
+                        f"{e1['__file']}: same essentialAttributes as {', '.join(peers)}")
 
         # orphans: entity with no relation at all
         touched = set()

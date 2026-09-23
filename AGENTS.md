@@ -3,7 +3,7 @@
 ## Structure
 
 Wiki knowledge bases:
-- `wikis/meta_ontology` - a folder with a schema-based proto-ontology wiki inspired an ontological method with the three most primary categories: entity (a Being, Ideal or Real), attribute of a Being and relation between Beings. We use the only items with two primary `kind`s (`entity` and `relation`) and the schema items to specify `entity` and `relation` schemas. Entity's attribute is considered as an attribute inside the entity and therefore the attributes should be specified in the extra entities schemas as a part of essential or accidental attributes.
+- `wikis/meta_ontology` - a folder with a schema-based proto-ontology wiki inspired an ontological method with the three most primary categories: entity (a Being, Ideal or Real), attribute of a Being and relation between Beings. We use the only items with two primary `kind`s (`entity` and `relation`) and the schema items to specify `entity` and `relation` schemas. Entity's attribute is considered as an attribute inside the entity and therefore the attributes should be specified in the extra entities schemas as a part of essential or accidental attributes. The `essentialAttributes` and `accidentalAttributes` containers themselves are declared in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`): `essentialAttributes` is required (it may be empty), `accidentalAttributes` is permitted; extra entity schemas specialize their content via `allowExtraRuleParameterJSONSchema`.
 - `wikis/{wiki}` - a folder with an extensible ontology-based wiki about `{wiki}` strictly considered under the `meta_ontology` and the `{wiki}` perspective of consideration
 
 A wiki `wikis/{wiki}` folder consist of:
@@ -53,16 +53,26 @@ A wiki `wikis/{wiki}` folder consist of:
 - the requirement is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`) and checked by `etc/probes/probe_corpus.py` (code `entity.necessity_unjustified`)
 - entities declared via `translatedEntity_schema` are exempt: they restate a base entity whose necessity is already justified
 
+### Entity identification by essential attributes
+
+- an entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it
+- a name does not identify an entity: the same concept may carry different names (`sameIdentityAs` synonym/origin, translated names)
+- an entity opts in to the strict form of the rule via the essential attribute `essentialAttributes.isIdentifiedByEssentialAttributes: true` (declared in `entity_schema`): within one class (the same `schema`), no two opted-in entities may share the same values of all essential attributes; an entity identified by a single ID essential attribute (e.g. `IDContent` in `ID_attribute_schema`) satisfies the rule through that value alone (see `identity and persistence via ID essential attribute axiom`)
+- changing the value of a defined essential attribute changes the entity's identity — the item becomes a different entity; this is why overwriting a defined attribute value is not allowed (idempotence) and why a derived wiki may add only accidental attributes to a base entity
+- the rules apply equally to entity synonyms: a `sameIdentityAs` synonym is the same concept as its origin and carries completely equal `essentialAttributes` (including the opt-in flag); the uniqueness requirement counts the identity group as one entity — a synonym and its origin are not duplicates of each other
+- the rule is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`)
+
 ### `sameIdentityAs` synonym/origin convention
 
 - in a `sameIdentityAs` relation item the `domain` entity is the synonym term and the `range` entity is the origin (canonical) term
 - the synonym entity must be almost equal to the origin entity:
   - `definition` and `description` must be completely equal
   - all relations except `subclassOf` must be completely equal (the same relation set, in the same direction)
+  - `essentialAttributes` must be completely equal — an entity is identified by the values of its essential attributes, and a synonym shares its origin's identity, so divergent essential values would assert one identity carried by two different entities
   - `subclassOf` relations may differ, because the two names may occupy different taxonomic positions
 - if the synonym gives extra essential information, it must be described in the origin entity; the synonym then restates the origin
-- reason: `sameIdentityAs` asserts that both terms denote one and the same concept, so divergent definitions, descriptions or non-taxonomic relations are a modeling inconsistency; only the naming/taxonomic placement is allowed to differ
-- the convention is checked by `etc/probes/probe_corpus.py` (codes `sem.sameIdentityAs_definition_divergent`, `sem.sameIdentityAs_description_divergent`, `sem.sameIdentityAs_relations_divergent`)
+- reason: `sameIdentityAs` asserts that both terms denote one and the same concept, so divergent definitions, descriptions, essential attribute values or non-taxonomic relations are a modeling inconsistency; only the naming/taxonomic placement is allowed to differ
+- the convention is checked by `etc/probes/probe_corpus.py` (codes `sem.sameIdentityAs_definition_divergent`, `sem.sameIdentityAs_description_divergent`, `sem.sameIdentityAs_relations_divergent`, `sem.sameIdentityAs_essentials_divergent`)
 
 ### Merging same-named entities across wikis
 
