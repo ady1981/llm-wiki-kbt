@@ -700,6 +700,49 @@ def main():
                     add("entity.essential_values_not_unique",
                         f"{e1['__file']}: same essentialAttributes as {', '.join(peers)}")
 
+        # identification commitment propagation: `isIdentifiedByEssentialAttributes: true`
+        # set on a class is inherited by every subclass and by every instance of the class
+        # or of any subclass — the flag is itself an essential attribute, so an explicit
+        # `false` under a committed class overwrites an inherited defined value. An explicit
+        # `true` below a committed class is an idempotent restatement (not a finding). The
+        # flag is looked up base-first: a base entity re-declared as a translated item must
+        # not mask the base commitment.
+        flagged = set()
+        for nm2 in set(base["entities"]) | set(w["entities"]):
+            ent2 = base["entities"].get(nm2) or w["entities"].get(nm2) or {}
+            if (ent2.get("essentialAttributes") or {}).get("isIdentifiedByEssentialAttributes") is True:
+                flagged.add(nm2)
+        growing = True
+        while growing:                                    # close downward over subclassOf
+            growing = False
+            for child, parents in sub.items():
+                if child not in flagged and set(parents) & flagged:
+                    flagged.add(child)
+                    growing = True
+
+        def committed_above(nm2):
+            hit = set(anc.get(nm2, ()) or set()) & flagged           # class channel
+            for c in inst_of.get(nm2, ()):                           # instance channel
+                if c in flagged:
+                    hit.add(c)
+                hit |= (anc.get(c, ()) or set()) & flagged
+            return hit
+
+        for nm2, e2 in w["entities"].items():
+            if nm2 in w["translated"]:
+                continue
+            if (e2.get("essentialAttributes") or {}).get("isIdentifiedByEssentialAttributes") is not False:
+                continue
+            # the commitment is shared identity-wide: a synonym is checked together with its origin
+            group = [nm2] + [m for m, r2 in reps.items() if r2 == reps.get(nm2, nm2) and m != nm2]
+            hit = set()
+            for m in group:
+                hit |= committed_above(m)
+            if hit:
+                add("sem.identification_optout_violated",
+                    f"{e2['__file']}: '{nm2}' sets isIdentifiedByEssentialAttributes: false "
+                    f"under committed class(es) {sorted(hit)}")
+
         # orphans: entity with no relation at all
         touched = set()
         for r in w["relations"]:

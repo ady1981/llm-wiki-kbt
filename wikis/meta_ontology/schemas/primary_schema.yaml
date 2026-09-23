@@ -73,7 +73,7 @@
             isIdentifiedByEssentialAttributes:
               type: boolean
               description: |
-                Whether the entity commits to being identified by the values of its essential attributes — when true, no other entity of the same class may share the same values of all essential attributes; absent or false exempts the entity. The commitment is shared identity-wide: an entity's `sameIdentityAs` synonyms must carry the same flag and the same essential attribute values.
+                Whether the entity commits to being identified by the values of its essential attributes — when true, no other entity of the same class may share the same values of all essential attributes; absent or false exempts the entity. The commitment is shared identity-wide: an entity's `sameIdentityAs` synonyms must carry the same flag and the same essential attribute values. The commitment also propagates down the class hierarchy: when true on a class, every subclass and every instance of the class or of any subclass is also identified by its essential attributes (an explicit `true` below is an idempotent restatement; an explicit `false` contradicts the inherited value).
           additionalProperties: true
     - ruleType: hasAttribute
       ruleParameters:
