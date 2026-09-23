@@ -1029,3 +1029,190 @@
               type: boolean
               description: Whether the item prescribes or determines how something is to be done, generated, or evaluated (as opposed to describing how it is).
 
+- name: occurrence_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.hasTemporalOccurrence` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the occurrence under the logical perspective of consideration
+          required:
+            - hasTemporalOccurrence
+          properties:
+            hasTemporalOccurrence:
+              type: boolean
+              description: Whether the entity takes place in time (something that happens rather than a thing that persists).
+
+- name: process_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.unfoldsOverTime` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the process under the logical perspective of consideration
+          required:
+            - unfoldsOverTime
+          properties:
+            unfoldsOverTime:
+              type: boolean
+              description: Whether the entity consists of a series of events occurring over an extended period of time.
+
+- name: function_schema
+  extends: transformation_schema
+  description: |
+    - Extends `transformation_schema` (so `isRuleGoverned` and `isMapping` are already required) and adds the requirement `essentialAttributes.assignsUniqueOutput` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the function under the logical perspective of consideration
+          required:
+            - assignsUniqueOutput
+          properties:
+            assignsUniqueOutput:
+              type: boolean
+              description: Whether the mapping associates exactly one output with each input.
+
+- name: truth_schema
+  extends: attribute_schema
+  description: |
+    - Extends `attribute_schema` (so `isAbstract` is already required) and adds the requirement `essentialAttributes.correspondsToReality` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of truth under the logical perspective of consideration
+          required:
+            - correspondsToReality
+          properties:
+            correspondsToReality:
+              type: boolean
+              description: Whether the item is in accord with fact or reality.
+
+- name: scientific_method_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.testsHypotheses` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the scientific method under the logical perspective of consideration
+          required:
+            - testsHypotheses
+          properties:
+            testsHypotheses:
+              type: boolean
+              description: Whether the method constructs and tests scientific hypotheses.
+
+- name: scientific_hypothesis_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isFalsifiable` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the scientific hypothesis under the logical perspective of consideration
+          required:
+            - isFalsifiable
+          properties:
+            isFalsifiable:
+              type: boolean
+              description: Whether the hypothesis makes predictions that can be shown false by observation or experiment.
+
+- name: ad_hoc_hypothesis_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.resistsFalsification` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the ad hoc hypothesis under the logical perspective of consideration
+          required:
+            - resistsFalsification
+          properties:
+            resistsFalsification:
+              type: boolean
+              description: Whether the hypothesis is introduced to save a theory from being falsified without adding independent testable content.
+
+- name: thought_experiment_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isImagined` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the thought experiment under the logical perspective of consideration
+          required:
+            - isImagined
+          properties:
+            isImagined:
+              type: boolean
+              description: Whether the experiment is carried out in imagination rather than in physical reality.
+
+- name: lemma_schema
+  extends: proposition_schema
+  description: |
+    - Extends `proposition_schema` and adds the requirement `essentialAttributes.supportsLargerTheorem` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the lemma under the logical perspective of consideration
+          required:
+            - supportsLargerTheorem
+          properties:
+            supportsLargerTheorem:
+              type: boolean
+              description: Whether the lemma is a subsidiary theorem used to prove a more complex theorem.
+
+- name: mathematical_concept_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isMathematical` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the mathematical concept under the logical perspective of consideration
+          required:
+            - isMathematical
+          properties:
+            isMathematical:
+              type: boolean
+              description: Whether the concept belongs to mathematics (an abstract entity studied mathematically).
+
+- name: mathematical_object_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isMathematicallyDescribable` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the mathematical object under the logical perspective of consideration
+          required:
+            - isMathematicallyDescribable
+          properties:
+            isMathematicallyDescribable:
+              type: boolean
+              description: Whether the object can be described using mathematical concepts or properties.
+

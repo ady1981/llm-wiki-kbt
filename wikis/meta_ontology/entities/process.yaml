@@ -1,0 +1,17 @@
+name: process
+schema: process_schema
+kind: entity
+definition: |
+  A series of events that occur over an extended period of time, developing through successive stages.
+description: |
+  - A subclass of `occurrence`: every process is an occurrence, but an occurrence may be instantaneous while a process has temporal extension
+  - Carries causal roles: a process is caused by prior occurrences and produces `effect`s
+  - Distinct from a `state`, which is a stable condition rather than an unfolding series
+  - A process is a series of events which occur over an extended period of time ([Wikidata: "process"](https://www.wikidata.org/wiki/Q3249551))
+essentialAttributes:
+  unfoldsOverTime: true
+  wikidataItemIDStack:
+    process:
+      ID: Q3249551
+accidentalAttributes:
+  entityNamespace: logic

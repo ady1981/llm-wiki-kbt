@@ -17,6 +17,7 @@ The foundational classification primitives used to classify and schema every oth
 - invariant attribute
 - symmetry attribute
 - ID attribute
+- wikidataItemID
 
 Concept semantics:
 
@@ -56,6 +57,7 @@ Perspective framework:
 Statement vocabulary:
 
 - proposition
+- claim
 - premise
 - conclusion
 - thesis
@@ -65,7 +67,14 @@ Statement vocabulary:
 - consistency
 - axiom
 - theorem
+- lemma
 - hypothesis
+- truth
+
+Mathematics:
+
+- function
+- abstraction
 
 Design axioms:
 
@@ -87,6 +96,8 @@ Transformation and state:
 
 - transformation
 - state
+- occurrence
+- process
 
 Reasoning:
 
@@ -104,8 +115,21 @@ Reasoning:
 - law
 - deductive law
 - induction law
+- derived law
+- empirical law
+- deductive explanation of law
+- reduction to a more general law
+- interpolation of intermediate causal links
+- unification of laws
 - methodology of approximate generalization
 - methodology of reasoning by analogy
+
+## `mathematical`
+
+Abstract entities studied in mathematics.
+
+- mathematical concept
+- mathematical object
 
 ## `research`
 
@@ -115,12 +139,16 @@ Inquiry problem-solving.
 - experimental research
 - observational research
 - experiment
+- thought experiment
 - observational study
 - observation
 - phenomenon
 - event
 - cause
 - effect
+- scientific method
+- scientific hypothesis
+- ad hoc hypothesis
 - decompositional method
 - conceptual framework
 - concern
