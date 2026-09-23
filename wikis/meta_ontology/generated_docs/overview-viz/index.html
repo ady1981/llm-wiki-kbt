@@ -135,7 +135,7 @@
     <script>
         const UI_TEXT = {"en": {"title": "Meta-Ontology Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф мета-онтологии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные признаки", "accidentalAttributes": "Случайные признаки", "essentialFeatures": "Существенные свойства", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
         const NODE_COUNT = 94;
-        const EDGE_COUNT = 257;
+        const EDGE_COUNT = 258;
         const allNodes = [
   {
     "id": "ID attribute",
@@ -248,7 +248,9 @@
       "admitsDirectInstances": false
     },
     "essentialFeatures": {},
-    "relationsOut": [],
+    "relationsOut": [
+      "conceptuallyContainedIn -> abstract"
+    ],
     "relationsIn": [
       "entity -> disjointUnionOf",
       "concrete -> disjointWith",
@@ -327,7 +329,9 @@
       "thesis -> subclassOf",
       "transformation -> subclassOf",
       "unification of laws -> subclassOf",
-      "viewpoint -> subclassOf"
+      "viewpoint -> subclassOf",
+      "abstract -> conceptuallyContainedIn",
+      "formula -> isFormulaOf"
     ],
     "subclassCount": 82,
     "partCount": 0,
@@ -1376,7 +1380,12 @@
     "essentialFeatures": {},
     "relationsOut": [
       "dependsOn -> purpose of consideration",
-      "subclassOf -> abstract"
+      "subclassOf -> abstract",
+      "concernHasHypothesis -> hypothesis",
+      "concernIsExpressedAs -> propositional argument",
+      "concernIsExpressedAs -> quantified argument",
+      "escalates -> problem",
+      "notEscalates -> problem"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -1437,14 +1446,18 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> proposition"
+      "subclassOf -> proposition",
+      "isConsistentWith -> conclusion"
     ],
     "relationsIn": [
       "axiom -> disjointWith",
       "deductive law -> subclassOf",
       "general statement -> subclassOf",
       "induction law -> subclassOf",
-      "law -> subclassOf"
+      "law -> subclassOf",
+      "propositional argument -> hasConclusion",
+      "quantified argument -> hasConclusion",
+      "conclusion -> isConsistentWith"
     ],
     "subclassCount": 4,
     "partCount": 0,
@@ -1506,7 +1519,8 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "disjointWith -> abstract"
+      "disjointWith -> abstract",
+      "spatiallyLocatedIn -> concrete"
     ],
     "relationsIn": [
       "entity -> disjointUnionOf",
@@ -1515,7 +1529,8 @@
       "event -> subclassOf",
       "experiment -> subclassOf",
       "observational study -> subclassOf",
-      "phenomenon -> subclassOf"
+      "phenomenon -> subclassOf",
+      "concrete -> spatiallyLocatedIn"
     ],
     "subclassCount": 8,
     "partCount": 0,
@@ -2068,10 +2083,16 @@
     "essentialFeatures": {},
     "relationsOut": [
       "disjointUnionOf -> concrete",
-      "disjointUnionOf -> abstract"
+      "disjointUnionOf -> abstract",
+      "causes -> entity",
+      "oppositeTo -> entity"
     ],
     "relationsIn": [
-      "bearer -> subclassOf"
+      "bearer -> subclassOf",
+      "entity -> causes",
+      "research -> hasResult",
+      "entity -> oppositeTo",
+      "transformation -> transforms"
     ],
     "subclassCount": 93,
     "partCount": 0,
@@ -2254,7 +2275,8 @@
       "disjointWith -> abstract",
       "subclassOf -> concrete",
       "subclassOf -> occurrence",
-      "subclassOf -> phenomenon"
+      "subclassOf -> phenomenon",
+      "implements -> research"
     ],
     "relationsIn": [
       "process -> hasCompositionalPart",
@@ -2567,7 +2589,9 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract"
+      "subclassOf -> abstract",
+      "isFormulaOf -> rule",
+      "isFormulaOf -> abstract"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -2738,7 +2762,8 @@
     "relationsOut": [
       "subclassOf -> abstract",
       "subclassOf -> conclusion",
-      "subclassOf -> proposition"
+      "subclassOf -> proposition",
+      "establishedAsLaw -> law"
     ],
     "relationsIn": [
       "axiom -> disjointWith",
@@ -2805,14 +2830,20 @@
     "relationsOut": [
       "conceptuallyContainedIn -> theory",
       "subclassOf -> abstract",
-      "subclassOf -> premise"
+      "subclassOf -> premise",
+      "explains -> phenomenon",
+      "explains -> law",
+      "hypothesisHasFalsifyingObservation -> observation",
+      "hypothesisHasObservation -> observation",
+      "hypothesisSupportsLaw -> law"
     ],
     "relationsIn": [
       "axiom -> disjointWith",
       "theory -> disjointWith",
       "theory -> hasConceptualPart",
       "ad hoc hypothesis -> subclassOf",
-      "scientific hypothesis -> subclassOf"
+      "scientific hypothesis -> subclassOf",
+      "concern -> concernHasHypothesis"
     ],
     "subclassCount": 2,
     "partCount": 0,
@@ -2877,7 +2908,9 @@
       "subclassOf -> abstract",
       "subclassOf -> conclusion",
       "subclassOf -> general statement",
-      "subclassOf -> law"
+      "subclassOf -> law",
+      "generalizesOver -> law",
+      "hasObservation -> observation"
     ],
     "relationsIn": [
       "deductive law -> disjointWith",
@@ -3190,7 +3223,8 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> attribute"
+      "subclassOf -> attribute",
+      "isPreservedUnder -> transformation"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -3251,7 +3285,8 @@
       "dependsOn -> inference principle",
       "subclassOf -> abstract",
       "subclassOf -> conclusion",
-      "subclassOf -> general statement"
+      "subclassOf -> general statement",
+      "appliesInferencePrinciple -> principle"
     ],
     "relationsIn": [
       "axiom -> disjointWith",
@@ -3259,7 +3294,12 @@
       "theory -> disjointWith",
       "theory -> hasConceptualPart",
       "deductive law -> subclassOf",
-      "induction law -> subclassOf"
+      "induction law -> subclassOf",
+      "general statement -> establishedAsLaw",
+      "theory -> explains",
+      "hypothesis -> explains",
+      "induction law -> generalizesOver",
+      "hypothesis -> hypothesisSupportsLaw"
     ],
     "subclassCount": 2,
     "partCount": 0,
@@ -3758,12 +3798,17 @@
     "relationsOut": [
       "compositionallyPartOf -> experiment",
       "compositionallyPartOf -> observational study",
-      "subclassOf -> abstract"
+      "subclassOf -> abstract",
+      "observes -> phenomenon"
     ],
     "relationsIn": [
       "experiment -> hasCompositionalPart",
       "observational study -> hasCompositionalPart",
-      "scientific hypothesis -> hypothesisHasObservation"
+      "scientific hypothesis -> hypothesisHasObservation",
+      "induction law -> hasObservation",
+      "hypothesis -> hypothesisHasFalsifyingObservation",
+      "hypothesis -> hypothesisHasObservation",
+      "premise -> isPropositionalFormulationOf"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -4099,7 +4144,10 @@
       "cause -> subclassOf",
       "effect -> subclassOf",
       "event -> subclassOf",
-      "occurrence -> subclassOf"
+      "occurrence -> subclassOf",
+      "theory -> explains",
+      "hypothesis -> explains",
+      "observation -> observes"
     ],
     "subclassCount": 7,
     "partCount": 0,
@@ -4159,10 +4207,13 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> proposition"
+      "subclassOf -> proposition",
+      "isPropositionalFormulationOf -> observation"
     ],
     "relationsIn": [
-      "hypothesis -> subclassOf"
+      "hypothesis -> subclassOf",
+      "propositional argument -> hasPremise",
+      "quantified argument -> hasPremise"
     ],
     "subclassCount": 3,
     "partCount": 0,
@@ -4218,7 +4269,9 @@
       "subclassOf -> abstract"
     ],
     "relationsIn": [
-      "inference principle -> subclassOf"
+      "inference principle -> subclassOf",
+      "law -> appliesInferencePrinciple",
+      "proof -> appliesInferencePrinciple"
     ],
     "subclassCount": 4,
     "partCount": 0,
@@ -4275,7 +4328,10 @@
     "relationsOut": [
       "subclassOf -> abstract"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "concern -> escalates",
+      "concern -> notEscalates"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -4398,7 +4454,9 @@
       "dependsOn -> rule of inference",
       "dependsOn -> thesis",
       "subclassOf -> abstract",
-      "subclassOf -> argument"
+      "subclassOf -> argument",
+      "appliesInferencePrinciple -> principle",
+      "proves -> proposition"
     ],
     "relationsIn": [
       "deductive law -> dependsOn",
@@ -4472,7 +4530,8 @@
       "premise -> subclassOf",
       "quantified statement -> subclassOf",
       "theorem -> subclassOf",
-      "thesis -> subclassOf"
+      "thesis -> subclassOf",
+      "proof -> proves"
     ],
     "subclassCount": 14,
     "partCount": 0,
@@ -4529,9 +4588,13 @@
     "relationsOut": [
       "subclassOf -> abstract",
       "subclassOf -> argument",
-      "subclassOf -> system"
+      "subclassOf -> system",
+      "hasConclusion -> conclusion",
+      "hasPremise -> premise"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "concern -> concernIsExpressedAs"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -4645,9 +4708,14 @@
     "relationsOut": [
       "subclassOf -> abstract",
       "subclassOf -> argument",
-      "subclassOf -> system"
+      "subclassOf -> system",
+      "hasConclusion -> conclusion",
+      "hasPremise -> premise",
+      "hasQuantifiedStatement -> quantified statement"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "concern -> concernIsExpressedAs"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -4702,7 +4770,9 @@
       "subclassOf -> abstract",
       "subclassOf -> proposition"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "quantified argument -> hasQuantifiedStatement"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -4881,14 +4951,16 @@
       "hasConceptualPart -> methodological approach",
       "hasConceptualPart -> perspective of consideration",
       "subclassOf -> abstract",
-      "subclassOf -> system"
+      "subclassOf -> system",
+      "hasResult -> entity"
     ],
     "relationsIn": [
       "conceptual framework -> conceptuallyContainedIn",
       "methodological approach -> conceptuallyContainedIn",
       "perspective of consideration -> conceptuallyContainedIn",
       "experimental research -> subclassOf",
-      "observational research -> subclassOf"
+      "observational research -> subclassOf",
+      "event -> implements"
     ],
     "subclassCount": 2,
     "partCount": 3,
@@ -5077,7 +5149,8 @@
     ],
     "relationsIn": [
       "transformation -> dependsOn",
-      "rule of inference -> subclassOf"
+      "rule of inference -> subclassOf",
+      "formula -> isFormulaOf"
     ],
     "subclassCount": 1,
     "partCount": 0,
@@ -5439,7 +5512,10 @@
     "relationsOut": [
       "subclassOf -> abstract"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "transformation -> hasFinalState",
+      "transformation -> hasInitialState"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -5500,7 +5576,8 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> attribute"
+      "subclassOf -> attribute",
+      "isSelfMappingUnder -> transformation"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -5759,7 +5836,9 @@
       "hasConceptualPart -> hypothesis",
       "hasConceptualPart -> law",
       "subclassOf -> abstract",
-      "subclassOf -> conceptual system"
+      "subclassOf -> conceptual system",
+      "explains -> phenomenon",
+      "explains -> law"
     ],
     "relationsIn": [
       "hypothesis -> conceptuallyContainedIn",
@@ -5885,11 +5964,16 @@
     "essentialFeatures": {},
     "relationsOut": [
       "dependsOn -> rule",
-      "subclassOf -> abstract"
+      "subclassOf -> abstract",
+      "hasFinalState -> state",
+      "hasInitialState -> state",
+      "transforms -> entity"
     ],
     "relationsIn": [
       "abstraction -> subclassOf",
-      "mathematical function -> subclassOf"
+      "mathematical function -> subclassOf",
+      "invariant attribute -> isPreservedUnder",
+      "symmetry attribute -> isSelfMappingUnder"
     ],
     "subclassCount": 2,
     "partCount": 0,
@@ -13160,6 +13244,38 @@
   {
     "id": 249,
     "from": "formula",
+    "to": "rule",
+    "label": "isFormulaOf",
+    "labels": {
+      "en": "isFormulaOf",
+      "ru": "isFormulaOf"
+    },
+    "titleLabels": {
+      "en": "isFormulaOf",
+      "ru": "isFormulaOf"
+    },
+    "relType": "isFormulaOf",
+    "domain": "formula",
+    "range": "rule",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 250,
+    "from": "formula",
     "to": "abstract",
     "label": "isFormulaOf",
     "labels": {
@@ -13190,7 +13306,7 @@
     "hidden": true
   },
   {
-    "id": 250,
+    "id": 251,
     "from": "invariant attribute",
     "to": "transformation",
     "label": "isPreservedUnder",
@@ -13222,7 +13338,7 @@
     "hidden": true
   },
   {
-    "id": 251,
+    "id": 252,
     "from": "premise",
     "to": "observation",
     "label": "isPropositionalFormulationOf",
@@ -13254,7 +13370,7 @@
     "hidden": true
   },
   {
-    "id": 252,
+    "id": 253,
     "from": "symmetry attribute",
     "to": "transformation",
     "label": "isSelfMappingUnder",
@@ -13286,7 +13402,7 @@
     "hidden": true
   },
   {
-    "id": 253,
+    "id": 254,
     "from": "concern",
     "to": "problem",
     "label": "notEscalates",
@@ -13318,7 +13434,7 @@
     "hidden": true
   },
   {
-    "id": 254,
+    "id": 255,
     "from": "observation",
     "to": "phenomenon",
     "label": "observes",
@@ -13350,7 +13466,7 @@
     "hidden": true
   },
   {
-    "id": 255,
+    "id": 256,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
@@ -13382,7 +13498,7 @@
     "hidden": true
   },
   {
-    "id": 256,
+    "id": 257,
     "from": "transformation",
     "to": "entity",
     "label": "transforms",

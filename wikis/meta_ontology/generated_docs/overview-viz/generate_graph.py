@@ -32,6 +32,20 @@ Russian entity content MUST be read from `meta_ontology_russian_translation`
 `description_translation`), the translation wiki of this ontology. Any item or
 field with no Russian translation (and every relation name, which the
 translation wiki does not cover) MUST fall back to English.
+
+REQUIREMENT: for every entity the detail pane's "Outgoing Relations" and
+"Incoming Relations" MUST contain all relation schema items specified for the
+entity, not only the asserted relation items. A relation schema item is
+specified for an entity when its resolved `domain` names the entity (outgoing)
+or its resolved `range` names the entity (incoming): e.g. `isFormulaOf_schema`
+(domain `formula`, range `abstract`) puts "isFormulaOf -> abstract" into
+`formula`'s outgoing and "formula -> isFormulaOf" into `abstract`'s incoming,
+even though no isFormulaOf relation item exists. Schema items are merged with
+the asserted relation items in the same unmarked lists (actual items first),
+and a schema pair identical to an asserted item's (type, domain, range) triple
+is listed once. Schema self-pairs (domain == range, e.g. `isConsistentWith` on
+`conclusion`) are included in the lists, unlike in the graph edges, where the
+"possible (schema)" edges still skip self-pairs.
 """
 
 import json
@@ -574,7 +588,14 @@ def compute_relation_priorities():
     return priorities
 
 
-def parse_relation_schemas(entities):
+def parse_relation_schemas(entities, include_self=False):
+    """Cross-product of every schema's resolved domain and range.
+
+    `include_self` controls schema self-pairs (domain == range): the graph's
+    "possible (schema)" edges keep them out (`False`, the default), while the
+    entity detail lists need them (`True`) so "all specified relation schema
+    items for the entity" are shown.
+    """
     schemas = load_schema_items()
     possible_relations = []
     for name in sorted(schemas):
@@ -585,7 +606,7 @@ def parse_relation_schemas(entities):
         rel_type = name[:-7] if name.endswith("_schema") else name
         for d in domain:
             for r in range_:
-                if d == r:
+                if d == r and not include_self:
                     continue
                 if d in entities and r in entities:
                     possible_relations.append({"type": rel_type, "domain": d, "range": r})
@@ -769,15 +790,33 @@ def compute_positions(entities, levels, counts):
     return positions
 
 
-def compute_entity_relations(entities, relations):
+def compute_entity_relations(entities, relations, schema_relations):
+    """Outgoing/incoming relation strings for every entity.
+
+    Asserted relation items come first; then every schema-specified pair
+    (`schema_relations`, see parse_relation_schemas(include_self=True)) that is
+    not already asserted as the same (type, domain, range) triple is merged in.
+    Schema items are unmarked and include self-pairs, so the lists carry all
+    relation schema items specified for the entity.
+    """
     rels = {name: {"out": [], "in": []} for name in entities}
+    asserted = set()
     for rel in relations:
         rel_type = rel["type"]
         for d in rel["domain"]:
             for r in rel["range"]:
                 if d in entities and r in entities:
+                    asserted.add((rel_type, d, r))
                     rels[d]["out"].append(f"{rel_type} -> {r}")
                     rels[r]["in"].append(f"{d} -> {rel_type}")
+    for rel in schema_relations:
+        rel_type = rel["type"]
+        d = rel["domain"]
+        r = rel["range"]
+        if (rel_type, d, r) in asserted:
+            continue
+        rels[d]["out"].append(f"{rel_type} -> {r}")
+        rels[r]["in"].append(f"{d} -> {rel_type}")
     return rels
 
 
@@ -822,7 +861,7 @@ def compute_abbreviations(entities, total_counts, display_names=None, abbreviati
     return {name: cand for cand, name in used.items()}
 
 
-def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, inverse_types, reversed_types, translations=None, relation_translations=None):
+def build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, inverse_types, reversed_types, translations=None, relation_translations=None, schema_relations=None):
     translations = translations or {}
     relation_translations = relation_translations or {}
 
@@ -837,7 +876,9 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             return relation_translations.get(rel_type, display_label(rel_type))
         return RELATION_STYLES.get(rel_type, {"label": rel_type})["label"]
 
-    entity_relations = compute_entity_relations(entities, relations)
+    if schema_relations is None:
+        schema_relations = possible_relations
+    entity_relations = compute_entity_relations(entities, relations, schema_relations)
     total_counts = {
         name: subclass_counts.get(name, 0) + part_counts.get(name, 0) + instance_counts.get(name, 0)
         for name in entities
@@ -1623,8 +1664,10 @@ def main():
     positions = compute_positions(entities, levels, total_counts)
 
     print("Parsing relation schemas...")
-    possible_relations = parse_relation_schemas(entities)
+    schema_relations = parse_relation_schemas(entities, include_self=True)
+    possible_relations = [p for p in schema_relations if p["domain"] != p["range"]]
     print(f"  Found {len(possible_relations)} possible relations from schemas")
+    print(f"  Schema-specified pairs for entity lists: {len(schema_relations)} (incl. {len(schema_relations) - len(possible_relations)} self-pairs)")
 
     print("Loading Russian translations...")
     translations = load_translations()
@@ -1634,7 +1677,7 @@ def main():
     print(f"  Translated relation types: {', '.join(sorted(relation_translations)) or '(none)'}")
 
     print("Building graph data...")
-    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, inverse_types, reversed_types, translations, relation_translations)
+    graph_data = build_graph_data(entities, relations, levels, subclass_counts, part_counts, instance_counts, positions, possible_relations, inverse_types, reversed_types, translations, relation_translations, schema_relations)
 
     print("Generating HTML...")
     html_text = generate_html(graph_data)

@@ -429,12 +429,14 @@
   domain:
     - formula
   range:
+    - rule
     - abstract
   domainGuard: instance
   isTransitive: false
   isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
+  aggregationType: union
 
 - name: escalates_schema
   extends: relation_schema
@@ -602,6 +604,40 @@
     - Functional: a transformation has at most one final state; non-inverse-functional: several transformations may share a final state
   domain:
     - transformation
+  range:
+    - state
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: true
+  isInverseFunctional: false
+
+- name: hasCurrentState_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a problem) is characterized by the range entity (its current state) — the state the system is actually in
+    - It makes explicit the current-state side of the problem definition (problem.yaml): a problem is a question or gap characterized by a discrepancy between a current state and a desired state; a `solution` resolves the problem by eliminating that discrepancy
+    - Parallel to hasInitialState_schema (the input side of a transformation): the current state is the "where we are" pole of the discrepancy
+    - Non-symmetric and non-transitive: the problem is characterized by the state, not vice versa
+    - Functional: a problem has at most one current state; non-inverse-functional: several problems may share a current state
+  domain:
+    - problem
+  range:
+    - state
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: true
+  isInverseFunctional: false
+
+- name: hasDesiredState_schema
+  extends: relation_schema
+  description: |
+    - This relation describes a relationship where the domain entity (a problem) is characterized by the range entity (its desired state) — the state the system is to be brought into
+    - It makes explicit the desired-state side of the problem definition (problem.yaml): a problem is a question or gap characterized by a discrepancy between a current state and a desired state; a `solution` resolves the problem by eliminating that discrepancy
+    - Parallel to hasFinalState_schema (the output side of a transformation): the desired state is the "where we want to be" pole of the discrepancy
+    - Non-symmetric and non-transitive: the problem is characterized by the state, not vice versa
+    - Functional: a problem has at most one desired state; non-inverse-functional: several problems may share a desired state
+  domain:
+    - problem
   range:
     - state
   isSymmetric: false

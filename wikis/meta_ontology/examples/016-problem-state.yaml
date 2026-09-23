@@ -1,0 +1,86 @@
+# Example: problem — the discrepancy between a current state and a desired state
+# A problem is characterized by a discrepancy between a current state and a
+# desired state (problem.yaml). This example makes the two states explicit:
+# the room is currently at 15 degrees, and the desired state of the room is
+# 21 degrees. Demonstrates the `problem` and `state` entities together with
+# the relations `hasCurrentState` and `hasDesiredState`.
+#
+# Instance-level only: the classes `problem` and `state` already exist in
+# wikis/meta_ontology/entities and are not redefined here.
+
+- name: room at 15 degrees problem
+  kind: entity
+  schema: problem_schema
+  definition: The problem of the room being at 15 degrees while it is desired to be at 21 degrees.
+  description: |
+    - A problem instance under the logical perspective of consideration
+    - The gap consists in the discrepancy between the room's current state (15 degrees) and its desired state (21 degrees)
+    - Resolved by a solution that eliminates the discrepancy
+  essentialAttributes:
+    hasStateDiscrepancy: true
+  accidentalAttributes:
+    entityNamespace: research
+
+- name: room at 15 degrees problem instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - room at 15 degrees problem
+  range:
+    - problem
+
+- name: room at 15 degrees state
+  kind: entity
+  schema: state_schema
+  definition: The state given by the room's temperature holding the stable value of 15 degrees.
+  description: |
+    - A state instance under the logical perspective of consideration
+    - The current state of the problem
+  essentialAttributes:
+    hasStableVariableValues: true
+  accidentalAttributes:
+    entityNamespace: logic
+
+- name: room at 15 degrees state instanceOf state
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - room at 15 degrees state
+  range:
+    - state
+
+- name: room at 21 degrees state
+  kind: entity
+  schema: state_schema
+  definition: The state given by the room's temperature holding the stable value of 21 degrees.
+  description: |
+    - A state instance under the logical perspective of consideration
+    - The desired state of the problem
+  essentialAttributes:
+    hasStableVariableValues: true
+  accidentalAttributes:
+    entityNamespace: logic
+
+- name: room at 21 degrees state instanceOf state
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - room at 21 degrees state
+  range:
+    - state
+
+- name: room at 15 degrees problem hasCurrentState room at 15 degrees state
+  kind: relation
+  schema: hasCurrentState_schema
+  domain:
+    - room at 15 degrees problem
+  range:
+    - room at 15 degrees state
+
+- name: room at 15 degrees problem hasDesiredState room at 21 degrees state
+  kind: relation
+  schema: hasDesiredState_schema
+  domain:
+    - room at 15 degrees problem
+  range:
+    - room at 21 degrees state
