@@ -24,6 +24,21 @@ def lst(v):
     return v if isinstance(v, list) else ([] if v is None else [v])
 
 
+def qids_of(ea):
+    """QIDs recorded by an entity: `wikidataItemID` (an instance) plus every
+    `wikidataItemIDStack.*.ID` (a class's QID at each subclassOf chain position)."""
+    qids = []
+    if isinstance(ea, dict):
+        if ea.get("wikidataItemID"):
+            qids.append(ea["wikidataItemID"])
+        stack = ea.get("wikidataItemIDStack")
+        if isinstance(stack, dict):
+            for entry in stack.values():
+                if isinstance(entry, dict) and entry.get("ID"):
+                    qids.append(entry["ID"])
+    return qids
+
+
 # ---- instances and their classes
 inst = defaultdict(set)
 rels = defaultdict(list)
@@ -172,14 +187,16 @@ out["example_issues_sample"] = ex_issues[:25]
 
 # ---- generated tables vs entities
 wd = (MO / "generated_docs" / "wikidata" / "wikidata_table.md").read_text(encoding="utf-8")
-with_qid = {n for n in base_entities
-            if (y(MO / "entities" / f"{n}.yaml").get("essentialAttributes") or {}).get("wikidataItemID")}
+entity_qids = {n: qids_of((y(MO / "entities" / f"{n}.yaml").get("essentialAttributes") or {}))
+               for n in base_entities}
+with_qid = {n for n, qs in entity_qids.items() if qs}
 rows = set(re.findall(r"^\|\s*`?([^|`]+?)`?\s*\|", wd, re.M))
 out["wikidata_entities_with_QID"] = len(with_qid)
 out["wikidata_QID_entities_missing_from_table"] = sorted(n for n in with_qid if n not in wd)
 qids = defaultdict(list)
 for n in with_qid:
-    qids[(y(MO / "entities" / f"{n}.yaml")["essentialAttributes"]["wikidataItemID"])].append(n)
+    for q in dict.fromkeys(entity_qids[n]):
+        qids[q].append(n)
 out["wikidata_QID_shared_by_several_entities"] = {q: v for q, v in qids.items() if len(v) > 1}
 out["wikidata_QID_malformed"] = sorted(q for q in qids if not re.fullmatch(r"Q[1-9]\d*", str(q)))
 gi = (MO / "generated_docs" / "grouping" / "index.md").read_text(encoding="utf-8")

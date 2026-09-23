@@ -1,10 +1,10 @@
 name: wikidataItemID
 schema: ID_attribute_schema
 kind: entity
-definition: The essential attribute that carries the Wikidata item ID (QID) identifying the corresponding Wikidata entity.
+definition: |-
+  The essential attribute that carries the Wikidata item ID (QID) identifying the corresponding Wikidata item: an instance of a class records its QID via this attribute, while a class records its own QID via the `wikidataItemIDStack` essential attribute keyed by its `subclassOf` chains.
 description: |
-  - An ID attribute: its value uniquely identifies an entity within Wikidata
-  - Optional essential attribute of namespaced entities (see `namespacedEntity_schema`)
+  - An ID attribute: its value uniquely identifies an item within Wikidata
   - Every class that maps to a Wikidata concept records its QID via this attribute
 IDContent: QID
 essentialAttributes:
