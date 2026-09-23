@@ -96,8 +96,8 @@ A wiki `wikis/{wiki}` folder consist of:
 ### Entity control utility
 
 - `etc/entity_ctr.py` is a read-only inspection utility for entity items (stdout only):
-  - `python3 etc/entity_ctr.py expand '<entity>' [yaml|json] [--wiki <wiki>] [--root <path>]` — prints the entity with its collected schema stack and parameter values (including `essentialAttributes` and `accidentalAttributes`)
-  - `python3 etc/entity_ctr.py get_classes '<entity>' [yaml|json] [--wiki <wiki>] [--root <path>]` — prints the transitive superclass names of the entity as a sorted array (the entity itself is not included)
+  - `python3 etc/entity_ctr.py expand '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]` — prints the entity with its collected schema stack and parameter values (including `essentialAttributes` and `accidentalAttributes`)
+  - `python3 etc/entity_ctr.py get_classes '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]` — prints the transitive superclass names of the entity as a sorted array (the entity itself is not included)
 
 ## Primary Item Schema Rules
 

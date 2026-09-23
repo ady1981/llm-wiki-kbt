@@ -130,8 +130,8 @@
 
     <script>
         const UI_TEXT = {"en": {"title": "Meta-Ontology Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф мета-онтологии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные признаки", "accidentalAttributes": "Случайные признаки", "essentialFeatures": "Существенные свойства", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
-        const NODE_COUNT = 80;
-        const EDGE_COUNT = 230;
+        const NODE_COUNT = 81;
+        const EDGE_COUNT = 232;
         const allNodes = [
   {
     "id": "ID attribute",
@@ -192,10 +192,10 @@
   },
   {
     "id": "abstract",
-    "label": "abstract(71)",
+    "label": "abstract(72)",
     "labels": {
-      "en": "abstract(71)",
-      "ru": "абстрактный(71)"
+      "en": "abstract(72)",
+      "ru": "абстрактный(72)"
     },
     "x": 0,
     "y": 150,
@@ -258,6 +258,7 @@
       "atomic -> subclassOf",
       "attribute -> subclassOf",
       "axiom -> subclassOf",
+      "claim -> subclassOf",
       "concept extension -> subclassOf",
       "concept intension -> subclassOf",
       "conceptual framework -> subclassOf",
@@ -321,7 +322,7 @@
       "unification of laws -> subclassOf",
       "viewpoint -> subclassOf"
     ],
-    "subclassCount": 71,
+    "subclassCount": 72,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -903,13 +904,74 @@
     "instanceCount": 0
   },
   {
+    "id": "claim",
+    "label": "claim(0)",
+    "labels": {
+      "en": "claim(0)",
+      "ru": "claim(0)"
+    },
+    "x": 1600,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "proposition_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "claim",
+      "ru": "claim"
+    },
+    "definitions": {
+      "en": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.",
+      "ru": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false."
+    },
+    "descriptions": {
+      "en": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Synonym (claim): a proposition may be called a claim",
+      "ru": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Synonym (claim): a proposition may be called a claim"
+    },
+    "essentialAttributes": {
+      "wikidataItemIDStack": {
+        "1_3": {
+          "ID": "Q108163"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "sameIdentityAs -> proposition",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "concept extension",
     "label": "concept ext(0)",
     "labels": {
       "en": "concept ext(0)",
       "ru": "объём понят(0)"
     },
-    "x": 1600,
+    "x": 1800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -965,7 +1027,7 @@
       "en": "concept int(0)",
       "ru": "содерж. пон(0)"
     },
-    "x": 1800,
+    "x": 2000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1155,7 +1217,7 @@
       "en": "concern(0)",
       "ru": "соображение(0)"
     },
-    "x": 2000,
+    "x": 2200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1785,10 +1847,10 @@
   },
   {
     "id": "entity",
-    "label": "entity(79)",
+    "label": "entity(80)",
     "labels": {
-      "en": "entity(79)",
-      "ru": "сущность(79)"
+      "en": "entity(80)",
+      "ru": "сущность(80)"
     },
     "x": 0,
     "y": 0,
@@ -1841,7 +1903,7 @@
       "disjointUnionOf -> abstract"
     ],
     "relationsIn": [],
-    "subclassCount": 79,
+    "subclassCount": 80,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -2182,7 +2244,7 @@
       "en": "ext value(0)",
       "ru": "внеш. ценн(0)"
     },
-    "x": 2200,
+    "x": 2400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2299,7 +2361,7 @@
       "en": "formula(0)",
       "ru": "формула(0)"
     },
-    "x": 2400,
+    "x": 2600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2857,7 +2919,7 @@
       "en": "int value(0)",
       "ru": "внутр. ценн(0)"
     },
-    "x": 2600,
+    "x": 2800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -3692,7 +3754,7 @@
       "en": "problem(0)",
       "ru": "проблема(0)"
     },
-    "x": 2800,
+    "x": 3000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -3844,7 +3906,7 @@
       "ru": "Декларативное утверждение или заверение, выражающее законченную мысль и могущее быть оценённым как истинное или ложное."
     },
     "descriptions": {
-      "en": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))",
+      "en": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Synonym (claim): a proposition may be called a claim",
       "ru": "- Несёт истинностное значение, независимо от структурной роли\n- Два ортогональных измерения классификации: роль в рассуждении (`premise`/`conclusion`) и логическая форма (`quantified statement`)\n- Суждения — это значения декларативных предложений, объекты убеждений и носители истинностных значений ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
     },
     "essentialAttributes": {
@@ -3862,6 +3924,7 @@
       "subclassOf -> abstract"
     ],
     "relationsIn": [
+      "claim -> sameIdentityAs",
       "axiom -> subclassOf",
       "conclusion -> subclassOf",
       "general statement -> subclassOf",
@@ -4481,7 +4544,7 @@
       "en": "solution(0)",
       "ru": "решение(0)"
     },
-    "x": 3000,
+    "x": 3200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -4603,7 +4666,7 @@
       "en": "state(0)",
       "ru": "состояние(0)"
     },
-    "x": 3200,
+    "x": 3400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -7021,6 +7084,37 @@
     "id": 63
   },
   {
+    "from": "claim",
+    "to": "proposition",
+    "label": "sameIdentityAs",
+    "labels": {
+      "en": "sameIdentityAs",
+      "ru": "sameIdentityAs"
+    },
+    "titleLabels": {
+      "en": "sameIdentityAs",
+      "ru": "sameIdentityAs"
+    },
+    "relType": "sameIdentityAs",
+    "domain": "claim",
+    "range": "proposition",
+    "color": {
+      "color": "#000000"
+    },
+    "dashes": [
+      2,
+      5
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#000000"
+    },
+    "possible": false,
+    "id": 64
+  },
+  {
     "from": "derived law",
     "to": "deductive law",
     "label": "sameIdentityAs",
@@ -7049,7 +7143,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 64
+    "id": 65
   },
   {
     "from": "empirical law",
@@ -7080,7 +7174,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 65
+    "id": 66
   },
   {
     "from": "theorem",
@@ -7111,7 +7205,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 66
+    "id": 67
   },
   {
     "from": "abstract",
@@ -7139,7 +7233,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 67
+    "id": 68
   },
   {
     "from": "essential attribute",
@@ -7167,7 +7261,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 68
+    "id": 69
   },
   {
     "from": "transformation",
@@ -7195,7 +7289,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 69
+    "id": 70
   },
   {
     "from": "abstract",
@@ -7223,7 +7317,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 70
+    "id": 71
   },
   {
     "from": "abstract",
@@ -7251,7 +7345,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 71
+    "id": 72
   },
   {
     "from": "system",
@@ -7279,7 +7373,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 72
+    "id": 73
   },
   {
     "from": "abstract",
@@ -7307,7 +7401,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 73
+    "id": 74
   },
   {
     "from": "abstract",
@@ -7335,7 +7429,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 74
+    "id": 75
   },
   {
     "from": "attribute",
@@ -7363,7 +7457,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 75
+    "id": 76
   },
   {
     "from": "abstract",
@@ -7391,7 +7485,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 76
+    "id": 77
   },
   {
     "from": "abstract",
@@ -7419,7 +7513,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 77
+    "id": 78
   },
   {
     "from": "abstract",
@@ -7447,7 +7541,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 78
+    "id": 79
   },
   {
     "from": "proposition",
@@ -7475,7 +7569,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 79
+    "id": 80
   },
   {
     "from": "concrete",
@@ -7503,7 +7597,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 80
+    "id": 81
   },
   {
     "from": "phenomenon",
@@ -7531,7 +7625,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 81
+    "id": 82
+  },
+  {
+    "from": "abstract",
+    "to": "claim",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "claim",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 83
   },
   {
     "from": "abstract",
@@ -7559,7 +7681,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 82
+    "id": 84
   },
   {
     "from": "abstract",
@@ -7587,7 +7709,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 83
+    "id": 85
   },
   {
     "from": "abstract",
@@ -7615,7 +7737,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 84
+    "id": 86
   },
   {
     "from": "abstract",
@@ -7643,7 +7765,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 85
+    "id": 87
   },
   {
     "from": "system",
@@ -7671,7 +7793,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 86
+    "id": 88
   },
   {
     "from": "abstract",
@@ -7699,7 +7821,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 87
+    "id": 89
   },
   {
     "from": "abstract",
@@ -7727,7 +7849,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 88
+    "id": 90
   },
   {
     "from": "proposition",
@@ -7755,7 +7877,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 89
+    "id": 91
   },
   {
     "from": "abstract",
@@ -7783,7 +7905,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 90
+    "id": 92
   },
   {
     "from": "methodological approach",
@@ -7811,7 +7933,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 91
+    "id": 93
   },
   {
     "from": "abstract",
@@ -7839,7 +7961,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 92
+    "id": 94
   },
   {
     "from": "inference principle",
@@ -7867,7 +7989,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 93
+    "id": 95
   },
   {
     "from": "abstract",
@@ -7895,7 +8017,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 94
+    "id": 96
   },
   {
     "from": "methodological approach",
@@ -7923,7 +8045,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 95
+    "id": 97
   },
   {
     "from": "abstract",
@@ -7951,7 +8073,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 96
+    "id": 98
   },
   {
     "from": "conclusion",
@@ -7979,7 +8101,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 97
+    "id": 99
   },
   {
     "from": "general statement",
@@ -8007,7 +8129,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 98
+    "id": 100
   },
   {
     "from": "law",
@@ -8035,7 +8157,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 99
+    "id": 101
   },
   {
     "from": "abstract",
@@ -8063,7 +8185,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 100
+    "id": 102
   },
   {
     "from": "concrete",
@@ -8091,7 +8213,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 101
+    "id": 103
   },
   {
     "from": "phenomenon",
@@ -8119,7 +8241,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 102
+    "id": 104
   },
   {
     "from": "abstract",
@@ -8147,7 +8269,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 103
+    "id": 105
   },
   {
     "from": "abstract",
@@ -8175,7 +8297,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 104
+    "id": 106
   },
   {
     "from": "abstract",
@@ -8203,7 +8325,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 105
+    "id": 107
   },
   {
     "from": "concrete",
@@ -8231,7 +8353,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 106
+    "id": 108
   },
   {
     "from": "phenomenon",
@@ -8259,7 +8381,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 107
+    "id": 109
   },
   {
     "from": "concrete",
@@ -8287,7 +8409,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 108
+    "id": 110
   },
   {
     "from": "event",
@@ -8315,7 +8437,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 109
+    "id": 111
   },
   {
     "from": "abstract",
@@ -8343,7 +8465,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 110
+    "id": 112
   },
   {
     "from": "research",
@@ -8371,7 +8493,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 111
+    "id": 113
   },
   {
     "from": "abstract",
@@ -8399,7 +8521,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 112
+    "id": 114
   },
   {
     "from": "abstract",
@@ -8427,7 +8549,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 113
+    "id": 115
   },
   {
     "from": "abstract",
@@ -8455,67 +8577,11 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 114
-  },
-  {
-    "from": "abstract",
-    "to": "frame of reference",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "titleLabels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "frame of reference",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 115
-  },
-  {
-    "from": "conceptual framework",
-    "to": "frame of reference",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "titleLabels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "frame of reference",
-    "range": "conceptual framework",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
     "id": 116
   },
   {
     "from": "abstract",
-    "to": "frame",
+    "to": "frame of reference",
     "label": "subclassOf",
     "labels": {
       "en": "subclassOf",
@@ -8526,7 +8592,7 @@
       "ru": "subclassOf"
     },
     "relType": "subclassOf",
-    "domain": "frame",
+    "domain": "frame of reference",
     "range": "abstract",
     "color": {
       "color": "#4A90D9"
@@ -8543,6 +8609,62 @@
   },
   {
     "from": "conceptual framework",
+    "to": "frame of reference",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "frame of reference",
+    "range": "conceptual framework",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 118
+  },
+  {
+    "from": "abstract",
+    "to": "frame",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "frame",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 119
+  },
+  {
+    "from": "conceptual framework",
     "to": "frame",
     "label": "subclassOf",
     "labels": {
@@ -8567,7 +8689,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 118
+    "id": 120
   },
   {
     "from": "abstract",
@@ -8595,7 +8717,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 119
+    "id": 121
   },
   {
     "from": "conclusion",
@@ -8623,7 +8745,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 120
+    "id": 122
   },
   {
     "from": "proposition",
@@ -8651,7 +8773,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 121
+    "id": 123
   },
   {
     "from": "abstract",
@@ -8679,7 +8801,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 122
+    "id": 124
   },
   {
     "from": "premise",
@@ -8707,7 +8829,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 123
+    "id": 125
   },
   {
     "from": "abstract",
@@ -8735,7 +8857,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 124
+    "id": 126
   },
   {
     "from": "conclusion",
@@ -8763,7 +8885,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 125
+    "id": 127
   },
   {
     "from": "general statement",
@@ -8791,7 +8913,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 126
+    "id": 128
   },
   {
     "from": "law",
@@ -8819,7 +8941,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 127
+    "id": 129
   },
   {
     "from": "abstract",
@@ -8847,7 +8969,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 128
+    "id": 130
   },
   {
     "from": "inference principle",
@@ -8875,7 +8997,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 129
+    "id": 131
   },
   {
     "from": "abstract",
@@ -8903,7 +9025,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 130
+    "id": 132
   },
   {
     "from": "principle",
@@ -8931,7 +9053,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 131
+    "id": 133
   },
   {
     "from": "abstract",
@@ -8959,7 +9081,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 132
+    "id": 134
   },
   {
     "from": "deductive explanation of law",
@@ -8987,7 +9109,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 133
+    "id": 135
   },
   {
     "from": "abstract",
@@ -9015,7 +9137,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 134
+    "id": 136
   },
   {
     "from": "abstract",
@@ -9043,7 +9165,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 135
+    "id": 137
   },
   {
     "from": "attribute",
@@ -9071,7 +9193,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 136
+    "id": 138
   },
   {
     "from": "abstract",
@@ -9099,7 +9221,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 137
+    "id": 139
   },
   {
     "from": "conclusion",
@@ -9127,7 +9249,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 138
+    "id": 140
   },
   {
     "from": "general statement",
@@ -9155,7 +9277,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 139
+    "id": 141
   },
   {
     "from": "abstract",
@@ -9183,67 +9305,11 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 140
-  },
-  {
-    "from": "abstract",
-    "to": "methodology of approximate generalization",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "titleLabels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "methodology of approximate generalization",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 141
-  },
-  {
-    "from": "methodological approach",
-    "to": "methodology of approximate generalization",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "titleLabels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "methodology of approximate generalization",
-    "range": "methodological approach",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
     "id": 142
   },
   {
     "from": "abstract",
-    "to": "methodology of reasoning by analogy",
+    "to": "methodology of approximate generalization",
     "label": "subclassOf",
     "labels": {
       "en": "subclassOf",
@@ -9254,7 +9320,7 @@
       "ru": "subclassOf"
     },
     "relType": "subclassOf",
-    "domain": "methodology of reasoning by analogy",
+    "domain": "methodology of approximate generalization",
     "range": "abstract",
     "color": {
       "color": "#4A90D9"
@@ -9271,6 +9337,62 @@
   },
   {
     "from": "methodological approach",
+    "to": "methodology of approximate generalization",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "methodology of approximate generalization",
+    "range": "methodological approach",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 144
+  },
+  {
+    "from": "abstract",
+    "to": "methodology of reasoning by analogy",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "methodology of reasoning by analogy",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 145
+  },
+  {
+    "from": "methodological approach",
     "to": "methodology of reasoning by analogy",
     "label": "subclassOf",
     "labels": {
@@ -9295,7 +9417,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 144
+    "id": 146
   },
   {
     "from": "abstract",
@@ -9323,7 +9445,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 145
+    "id": 147
   },
   {
     "from": "abstract",
@@ -9351,7 +9473,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 146
+    "id": 148
   },
   {
     "from": "research",
@@ -9379,7 +9501,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 147
+    "id": 149
   },
   {
     "from": "concrete",
@@ -9407,7 +9529,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 148
+    "id": 150
   },
   {
     "from": "event",
@@ -9435,7 +9557,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 149
+    "id": 151
   },
   {
     "from": "abstract",
@@ -9463,7 +9585,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 150
+    "id": 152
   },
   {
     "from": "conceptual framework",
@@ -9491,7 +9613,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 151
+    "id": 153
   },
   {
     "from": "concrete",
@@ -9519,7 +9641,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 152
+    "id": 154
   },
   {
     "from": "abstract",
@@ -9547,7 +9669,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 153
+    "id": 155
   },
   {
     "from": "proposition",
@@ -9575,7 +9697,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 154
+    "id": 156
   },
   {
     "from": "abstract",
@@ -9603,7 +9725,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 155
+    "id": 157
   },
   {
     "from": "abstract",
@@ -9631,7 +9753,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 156
+    "id": 158
   },
   {
     "from": "abstract",
@@ -9659,7 +9781,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 157
+    "id": 159
   },
   {
     "from": "argument",
@@ -9687,7 +9809,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 158
+    "id": 160
   },
   {
     "from": "abstract",
@@ -9715,7 +9837,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 159
+    "id": 161
   },
   {
     "from": "abstract",
@@ -9743,7 +9865,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 160
+    "id": 162
   },
   {
     "from": "argument",
@@ -9771,7 +9893,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 161
+    "id": 163
   },
   {
     "from": "system",
@@ -9799,7 +9921,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 162
+    "id": 164
   },
   {
     "from": "abstract",
@@ -9827,7 +9949,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 163
+    "id": 165
   },
   {
     "from": "abstract",
@@ -9855,7 +9977,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 164
+    "id": 166
   },
   {
     "from": "argument",
@@ -9883,7 +10005,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 165
+    "id": 167
   },
   {
     "from": "system",
@@ -9911,7 +10033,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 166
+    "id": 168
   },
   {
     "from": "abstract",
@@ -9939,7 +10061,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 167
+    "id": 169
   },
   {
     "from": "proposition",
@@ -9967,7 +10089,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 168
+    "id": 170
   },
   {
     "from": "abstract",
@@ -9995,7 +10117,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 169
+    "id": 171
   },
   {
     "from": "deductive explanation of law",
@@ -10023,7 +10145,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 170
+    "id": 172
   },
   {
     "from": "abstract",
@@ -10051,7 +10173,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 171
+    "id": 173
   },
   {
     "from": "abstract",
@@ -10079,7 +10201,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 172
+    "id": 174
   },
   {
     "from": "system",
@@ -10107,7 +10229,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 173
+    "id": 175
   },
   {
     "from": "abstract",
@@ -10135,7 +10257,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 174
+    "id": 176
   },
   {
     "from": "inference principle",
@@ -10163,7 +10285,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 175
+    "id": 177
   },
   {
     "from": "rule",
@@ -10191,7 +10313,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 176
+    "id": 178
   },
   {
     "from": "abstract",
@@ -10219,7 +10341,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 177
+    "id": 179
   },
   {
     "from": "abstract",
@@ -10247,7 +10369,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 178
+    "id": 180
   },
   {
     "from": "abstract",
@@ -10275,7 +10397,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 179
+    "id": 181
   },
   {
     "from": "abstract",
@@ -10303,7 +10425,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 180
+    "id": 182
   },
   {
     "from": "attribute",
@@ -10331,7 +10453,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 181
+    "id": 183
   },
   {
     "from": "abstract",
@@ -10359,7 +10481,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 182
+    "id": 184
   },
   {
     "from": "abstract",
@@ -10387,7 +10509,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 183
+    "id": 185
   },
   {
     "from": "attribute",
@@ -10415,7 +10537,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 184
+    "id": 186
   },
   {
     "from": "abstract",
@@ -10443,7 +10565,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 185
+    "id": 187
   },
   {
     "from": "abstract",
@@ -10471,7 +10593,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 186
+    "id": 188
   },
   {
     "from": "abstract",
@@ -10499,7 +10621,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 187
+    "id": 189
   },
   {
     "from": "proposition",
@@ -10527,7 +10649,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 188
+    "id": 190
   },
   {
     "from": "abstract",
@@ -10555,7 +10677,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 189
+    "id": 191
   },
   {
     "from": "conceptual system",
@@ -10583,7 +10705,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 190
+    "id": 192
   },
   {
     "from": "abstract",
@@ -10611,7 +10733,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 191
+    "id": 193
   },
   {
     "from": "proposition",
@@ -10639,7 +10761,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 192
+    "id": 194
   },
   {
     "from": "abstract",
@@ -10667,7 +10789,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 193
+    "id": 195
   },
   {
     "from": "abstract",
@@ -10695,7 +10817,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 194
+    "id": 196
   },
   {
     "from": "deductive explanation of law",
@@ -10723,7 +10845,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 195
+    "id": 197
   },
   {
     "from": "abstract",
@@ -10751,10 +10873,10 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 196
+    "id": 198
   },
   {
-    "id": 197,
+    "id": 199,
     "from": "law",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -10786,7 +10908,7 @@
     "hidden": true
   },
   {
-    "id": 198,
+    "id": 200,
     "from": "proof",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -10818,7 +10940,7 @@
     "hidden": true
   },
   {
-    "id": 199,
+    "id": 201,
     "from": "concern",
     "to": "hypothesis",
     "label": "concernHasHypothesis",
@@ -10850,7 +10972,7 @@
     "hidden": true
   },
   {
-    "id": 200,
+    "id": 202,
     "from": "concern",
     "to": "propositional argument",
     "label": "concernIsExpressedAs",
@@ -10882,7 +11004,7 @@
     "hidden": true
   },
   {
-    "id": 201,
+    "id": 203,
     "from": "concern",
     "to": "quantified argument",
     "label": "concernIsExpressedAs",
@@ -10914,7 +11036,7 @@
     "hidden": true
   },
   {
-    "id": 202,
+    "id": 204,
     "from": "concern",
     "to": "problem",
     "label": "escalates",
@@ -10946,7 +11068,7 @@
     "hidden": true
   },
   {
-    "id": 203,
+    "id": 205,
     "from": "general statement",
     "to": "law",
     "label": "establishedAsLaw",
@@ -10978,72 +11100,8 @@
     "hidden": true
   },
   {
-    "id": 204,
-    "from": "theory",
-    "to": "phenomenon",
-    "label": "explains",
-    "labels": {
-      "en": "explains",
-      "ru": "explains"
-    },
-    "titleLabels": {
-      "en": "explains",
-      "ru": "explains"
-    },
-    "relType": "explains",
-    "domain": "theory",
-    "range": "phenomenon",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 205,
-    "from": "theory",
-    "to": "law",
-    "label": "explains",
-    "labels": {
-      "en": "explains",
-      "ru": "explains"
-    },
-    "titleLabels": {
-      "en": "explains",
-      "ru": "explains"
-    },
-    "relType": "explains",
-    "domain": "theory",
-    "range": "law",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
     "id": 206,
-    "from": "hypothesis",
+    "from": "theory",
     "to": "phenomenon",
     "label": "explains",
     "labels": {
@@ -11055,7 +11113,7 @@
       "ru": "explains"
     },
     "relType": "explains",
-    "domain": "hypothesis",
+    "domain": "theory",
     "range": "phenomenon",
     "color": {
       "color": "#AAAAAA"
@@ -11075,6 +11133,70 @@
   },
   {
     "id": 207,
+    "from": "theory",
+    "to": "law",
+    "label": "explains",
+    "labels": {
+      "en": "explains",
+      "ru": "explains"
+    },
+    "titleLabels": {
+      "en": "explains",
+      "ru": "explains"
+    },
+    "relType": "explains",
+    "domain": "theory",
+    "range": "law",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 208,
+    "from": "hypothesis",
+    "to": "phenomenon",
+    "label": "explains",
+    "labels": {
+      "en": "explains",
+      "ru": "explains"
+    },
+    "titleLabels": {
+      "en": "explains",
+      "ru": "explains"
+    },
+    "relType": "explains",
+    "domain": "hypothesis",
+    "range": "phenomenon",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 209,
     "from": "hypothesis",
     "to": "law",
     "label": "explains",
@@ -11106,7 +11228,7 @@
     "hidden": true
   },
   {
-    "id": 208,
+    "id": 210,
     "from": "induction law",
     "to": "law",
     "label": "generalizes",
@@ -11138,7 +11260,7 @@
     "hidden": true
   },
   {
-    "id": 209,
+    "id": 211,
     "from": "propositional argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -11170,7 +11292,7 @@
     "hidden": true
   },
   {
-    "id": 210,
+    "id": 212,
     "from": "quantified argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -11202,7 +11324,7 @@
     "hidden": true
   },
   {
-    "id": 211,
+    "id": 213,
     "from": "transformation",
     "to": "state",
     "label": "hasFinalState",
@@ -11234,7 +11356,7 @@
     "hidden": true
   },
   {
-    "id": 212,
+    "id": 214,
     "from": "transformation",
     "to": "state",
     "label": "hasInitialState",
@@ -11266,7 +11388,7 @@
     "hidden": true
   },
   {
-    "id": 213,
+    "id": 215,
     "from": "induction law",
     "to": "observation",
     "label": "hasObservation",
@@ -11298,7 +11420,7 @@
     "hidden": true
   },
   {
-    "id": 214,
+    "id": 216,
     "from": "propositional argument",
     "to": "premise",
     "label": "hasPremise",
@@ -11330,7 +11452,7 @@
     "hidden": true
   },
   {
-    "id": 215,
+    "id": 217,
     "from": "quantified argument",
     "to": "premise",
     "label": "hasPremise",
@@ -11362,7 +11484,7 @@
     "hidden": true
   },
   {
-    "id": 216,
+    "id": 218,
     "from": "quantified argument",
     "to": "quantified statement",
     "label": "hasQuantifiedStatement",
@@ -11394,7 +11516,7 @@
     "hidden": true
   },
   {
-    "id": 217,
+    "id": 219,
     "from": "research",
     "to": "entity",
     "label": "hasResult",
@@ -11426,7 +11548,7 @@
     "hidden": true
   },
   {
-    "id": 218,
+    "id": 220,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasFalsifyingObservation",
@@ -11458,7 +11580,7 @@
     "hidden": true
   },
   {
-    "id": 219,
+    "id": 221,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasObservation",
@@ -11490,7 +11612,7 @@
     "hidden": true
   },
   {
-    "id": 220,
+    "id": 222,
     "from": "hypothesis",
     "to": "law",
     "label": "hypothesisSupportsLaw",
@@ -11522,7 +11644,7 @@
     "hidden": true
   },
   {
-    "id": 221,
+    "id": 223,
     "from": "event",
     "to": "research",
     "label": "implements",
@@ -11554,7 +11676,7 @@
     "hidden": true
   },
   {
-    "id": 222,
+    "id": 224,
     "from": "formula",
     "to": "abstract",
     "label": "isFormulaOf",
@@ -11586,7 +11708,7 @@
     "hidden": true
   },
   {
-    "id": 223,
+    "id": 225,
     "from": "invariant attribute",
     "to": "transformation",
     "label": "isPreservedUnder",
@@ -11618,7 +11740,7 @@
     "hidden": true
   },
   {
-    "id": 224,
+    "id": 226,
     "from": "premise",
     "to": "observation",
     "label": "isPropositionalFormulationOf",
@@ -11650,7 +11772,7 @@
     "hidden": true
   },
   {
-    "id": 225,
+    "id": 227,
     "from": "symmetry attribute",
     "to": "transformation",
     "label": "isSelfMappingUnder",
@@ -11682,7 +11804,7 @@
     "hidden": true
   },
   {
-    "id": 226,
+    "id": 228,
     "from": "concern",
     "to": "problem",
     "label": "notEscalates",
@@ -11714,7 +11836,7 @@
     "hidden": true
   },
   {
-    "id": 227,
+    "id": 229,
     "from": "observation",
     "to": "phenomenon",
     "label": "observes",
@@ -11746,7 +11868,7 @@
     "hidden": true
   },
   {
-    "id": 228,
+    "id": 230,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
@@ -11778,7 +11900,7 @@
     "hidden": true
   },
   {
-    "id": 229,
+    "id": 231,
     "from": "transformation",
     "to": "entity",
     "label": "transforms",

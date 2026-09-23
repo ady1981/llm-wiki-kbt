@@ -10,12 +10,12 @@ Requirements
 
 Usage
 -----
-    ./etc/entity_ctr.py expand '<entity>' [yaml|json] [--wiki <wiki>] [--root <path>]
-    ./etc/entity_ctr.py get_classes '<entity>' [yaml|json] [--wiki <wiki>] [--root <path>]
+    ./etc/entity_ctr.py expand '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
+    ./etc/entity_ctr.py get_classes '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
 
     # examples
-    ./etc/entity_ctr.py expand 'subclass essential attribute inheritance axiom' yaml --wiki 'meta_ontology' --root .
-    ./etc/entity_ctr.py get_classes 'phenomenon' json --wiki 'meta_ontology'
+    ./etc/entity_ctr.py expand 'subclass essential attribute inheritance axiom' --format yaml --wiki 'meta_ontology' --root .
+    ./etc/entity_ctr.py get_classes 'phenomenon' --format json --wiki 'meta_ontology'
 
 Default superclass rule
 -----------------------
@@ -25,7 +25,7 @@ Default superclass rule
   no explicit ``X subclassOf entity`` relation items).
 - Consequently ``entity`` is a superclass of ``concrete`` and of every other
   class, so ``entity``'s essential attribute values (e.g.
-  ``essentialAttributes.wikidataItemIDStack."1_1": {ID: Q35120}``) must be
+  ``essentialAttributes.wikidataItemIDStack.entity: {ID: Q35120}``) must be
   present in the expanded essential attributes of every class.
 - Instances (the domains of ``instanceOf`` items) are exempt: an instance is
   not a subclass, and per ``entity_schema`` instances do not use the
@@ -414,8 +414,8 @@ def build_parser():
     )
     expand.add_argument("entity", help="entity name")
     expand.add_argument(
-        "format",
-        nargs="?",
+        "--format",
+        dest="format",
         default="yaml",
         type=str.lower,
         help="output format: yaml (default) or json",
@@ -429,8 +429,8 @@ def build_parser():
     )
     get_classes_cmd.add_argument("entity", help="entity name")
     get_classes_cmd.add_argument(
-        "format",
-        nargs="?",
+        "--format",
+        dest="format",
         default="yaml",
         type=str.lower,
         help="output format: yaml (default) or json",

@@ -26,7 +26,7 @@ def lst(v):
 
 def qids_of(ea):
     """QIDs recorded by an entity: `wikidataItemID` (an instance) plus every
-    `wikidataItemIDStack.*.ID` (a class's QID at each subclassOf chain position)."""
+    `wikidataItemIDStack.*.ID` (a class's QID keyed by the class name)."""
     qids = []
     if isinstance(ea, dict):
         if ea.get("wikidataItemID"):

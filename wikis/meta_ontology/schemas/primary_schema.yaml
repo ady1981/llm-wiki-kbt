@@ -74,19 +74,18 @@
             wikidataItemIDStack:
               type: object
               description: |
-                The Wikidata item ID (QID) stack of a class, keyed by `{chainIndex}_{classLevel}`:
-                `entity` has classLevel 1 and every deeper subclass in a chain adds 1; each distinct
-                `subclassOf` chain from `entity` to the class gets its own `chainIndex` (1 for the
-                first chain), and the class records its own QID at its position in every chain.
+                The Wikidata item ID (QID) stack of a class, keyed by the name of the class that
+                carries the QID: a class records its own QID under its own name, and a `sameIdentityAs`
+                synonym records it under the origin (canonical) name, since the synonym shares the
+                origin's identity. Through `subclassOf` essential-attribute inheritance the stack of a
+                class also collects the QIDs of its transitive superclasses, each keyed by its own name.
                 Instances do not use the stack: an instance of a class records its QID in `wikidataItemID`.
-              propertyNames:
-                pattern: "^[1-9][0-9]*_[1-9][0-9]*$"
               additionalProperties:
                 type: object
                 properties:
                   ID:
                     type: string
-                    description: The Wikidata item ID (QID) at this chain position.
+                    description: The Wikidata item ID (QID) of the class named by this key.
                 required: [ID]
                 additionalProperties: false
             isIdentifiedByEssentialAttributes:
