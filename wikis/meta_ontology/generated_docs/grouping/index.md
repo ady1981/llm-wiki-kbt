@@ -73,7 +73,7 @@ Statement vocabulary:
 
 Mathematics:
 
-- function
+- mathematical function
 - abstraction
 
 Design axioms:
@@ -139,7 +139,6 @@ Inquiry problem-solving.
 - experimental research
 - observational research
 - experiment
-- thought experiment
 - observational study
 - observation
 - phenomenon

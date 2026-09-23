@@ -1063,7 +1063,7 @@
               type: boolean
               description: Whether the entity consists of a series of events occurring over an extended period of time.
 
-- name: function_schema
+- name: mathematical_function_schema
   extends: transformation_schema
   description: |
     - Extends `transformation_schema` (so `isRuleGoverned` and `isMapping` are already required) and adds the requirement `essentialAttributes.assignsUniqueOutput` (boolean)
@@ -1072,7 +1072,7 @@
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the function under the logical perspective of consideration
+          description: The essential attributes of the mathematical function under the logical perspective of consideration
           required:
             - assignsUniqueOutput
           properties:
@@ -1147,23 +1147,6 @@
             resistsFalsification:
               type: boolean
               description: Whether the hypothesis is introduced to save a theory from being falsified without adding independent testable content.
-
-- name: thought_experiment_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isImagined` (boolean)
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          description: The essential attributes of the thought experiment under the logical perspective of consideration
-          required:
-            - isImagined
-          properties:
-            isImagined:
-              type: boolean
-              description: Whether the experiment is carried out in imagination rather than in physical reality.
 
 - name: lemma_schema
   extends: proposition_schema

@@ -66,8 +66,10 @@
 <div><span style="border-top:2px solid #9370DB;width:20px;display:inline-block;margin-right:5px;"></span>disjointUnionOf</div>
 <div><span style="border-top:2px dashed #DC143C;width:20px;display:inline-block;margin-right:5px;"></span>disjointWith</div>
 <div><span style="border-top:2px solid #8B4513;width:20px;display:inline-block;margin-right:5px;"></span>generalizesOver</div>
+<div><span style="border-top:2px solid #2E8B57;width:20px;display:inline-block;margin-right:5px;"></span>hypothesisHasObservation</div>
 <div><span style="border-top:2px dashed #000000;width:20px;display:inline-block;margin-right:5px;"></span>sameIdentityAs</div>
 <div><span style="border-top:2px solid #4A90D9;width:20px;display:inline-block;margin-right:5px;"></span>subclassOf</div>
+<div><span style="border-top:2px solid #8A2BE2;width:20px;display:inline-block;margin-right:5px;"></span>transforms</div>
 <div><span style="border-top:2px dotted #AAAAAA;width:20px;display:inline-block;margin-right:5px;"></span><span data-i18n="possibleSchema">possible (schema)</span></div>
 </div>
 
@@ -79,8 +81,10 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointUnionOf"> <span style="color:#9370DB">disjointUnionOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointWith"> <span style="color:#DC143C">disjointWith</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="generalizesOver"> <span style="color:#999">generalizesOver</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="hypothesisHasObservation"> <span style="color:#2E8B57">hypothesisHasObservation</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="sameIdentityAs"> <span style="color:#000000">sameIdentityAs</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="subclassOf"> <span style="color:#4A90D9">subclassOf</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="transforms"> <span style="color:#8A2BE2">transforms</span></label>
 </div>
 
                 <h3><span data-i18n="possibleRelations">Possible Relations</span> <span style="font-weight:normal;font-size:11px;" data-i18n="shownOnFocus">(shown on focus)</span></h3>
@@ -130,8 +134,8 @@
 
     <script>
         const UI_TEXT = {"en": {"title": "Meta-Ontology Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф мета-онтологии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные признаки", "accidentalAttributes": "Случайные признаки", "essentialFeatures": "Существенные свойства", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
-        const NODE_COUNT = 92;
-        const EDGE_COUNT = 243;
+        const NODE_COUNT = 91;
+        const EDGE_COUNT = 252;
         const allNodes = [
   {
     "id": "ID attribute",
@@ -510,9 +514,13 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> hypothesis"
+      "subclassOf -> hypothesis",
+      "dependsOn -> theory",
+      "disjointWith -> scientific hypothesis"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "scientific hypothesis -> disjointWith"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -1686,7 +1694,8 @@
       "subclassOf -> abstract",
       "subclassOf -> conclusion",
       "subclassOf -> general statement",
-      "subclassOf -> law"
+      "subclassOf -> law",
+      "dependsOn -> lemma"
     ],
     "relationsIn": [
       "empirical law -> disjointWith",
@@ -1751,7 +1760,8 @@
       "disjointWith -> induction law",
       "disjointWith -> inference principle",
       "sameIdentityAs -> deductive law",
-      "subclassOf -> abstract"
+      "subclassOf -> abstract",
+      "dependsOn -> lemma"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -2127,7 +2137,9 @@
     "relationsOut": [
       "disjointWith -> abstract",
       "subclassOf -> concrete",
-      "subclassOf -> phenomenon"
+      "subclassOf -> phenomenon",
+      "compositionallyPartOf -> process",
+      "subclassOf -> occurrence"
     ],
     "relationsIn": [
       "experiment -> subclassOf",
@@ -2203,10 +2215,9 @@
     "relationsIn": [
       "cause -> compositionallyPartOf",
       "effect -> compositionallyPartOf",
-      "observation -> compositionallyPartOf",
-      "thought experiment -> subclassOf"
+      "observation -> compositionallyPartOf"
     ],
-    "subclassCount": 1,
+    "subclassCount": 0,
     "partCount": 3,
     "instanceCount": 0
   },
@@ -2563,11 +2574,11 @@
     "instanceCount": 0
   },
   {
-    "id": "function",
-    "label": "function(0)",
+    "id": "mathematical function",
+    "label": "mathematical function(0)",
     "labels": {
-      "en": "function(0)",
-      "ru": "function(0)"
+      "en": "mathematical function(0)",
+      "ru": "mathematical function(0)"
     },
     "x": 2600,
     "y": 450,
@@ -2589,11 +2600,11 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "function_schema",
+    "schema": "mathematical_function_schema",
     "namespace": "logic",
     "names": {
-      "en": "function",
-      "ru": "function"
+      "en": "mathematical function",
+      "ru": "mathematical function"
     },
     "definitions": {
       "en": "A rule-governed mapping that associates exactly one output with each input.",
@@ -2608,7 +2619,7 @@
       "isMapping": true,
       "assignsUniqueOutput": true,
       "wikidataItemIDStack": {
-        "function": {
+        "mathematical function": {
           "ID": "Q11348"
         }
       }
@@ -2618,7 +2629,9 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> transformation"
+      "subclassOf -> transformation",
+      "subclassOf -> mathematical concept",
+      "transforms -> mathematical object"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -3257,7 +3270,11 @@
     "relationsOut": [
       "subclassOf -> theorem"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "theorem -> dependsOn",
+      "deductive law -> dependsOn",
+      "derived law -> dependsOn"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -3319,9 +3336,10 @@
       "subclassOf -> abstract"
     ],
     "relationsIn": [
-      "mathematical object -> subclassOf"
+      "mathematical object -> subclassOf",
+      "mathematical function -> subclassOf"
     ],
-    "subclassCount": 1,
+    "subclassCount": 2,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -3381,7 +3399,9 @@
     "relationsOut": [
       "subclassOf -> mathematical concept"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "mathematical function -> transforms"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -3626,7 +3646,8 @@
     ],
     "relationsIn": [
       "experiment -> hasCompositionalPart",
-      "observational study -> hasCompositionalPart"
+      "observational study -> hasCompositionalPart",
+      "scientific hypothesis -> hypothesisHasObservation"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -3816,9 +3837,10 @@
       "subclassOf -> phenomenon"
     ],
     "relationsIn": [
-      "process -> subclassOf"
+      "process -> subclassOf",
+      "event -> subclassOf"
     ],
-    "subclassCount": 1,
+    "subclassCount": 2,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -4196,11 +4218,14 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> occurrence"
+      "subclassOf -> occurrence",
+      "hasCompositionalPart -> event"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "event -> compositionallyPartOf"
+    ],
     "subclassCount": 0,
-    "partCount": 0,
+    "partCount": 1,
     "instanceCount": 0
   },
   {
@@ -4931,9 +4956,13 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> hypothesis"
+      "subclassOf -> hypothesis",
+      "disjointWith -> ad hoc hypothesis",
+      "hypothesisHasObservation -> observation"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "ad hoc hypothesis -> disjointWith"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -5480,7 +5509,8 @@
       "disjointWith -> inference principle",
       "sameIdentityAs -> deductive law",
       "subclassOf -> abstract",
-      "subclassOf -> proposition"
+      "subclassOf -> proposition",
+      "dependsOn -> lemma"
     ],
     "relationsIn": [
       "lemma -> subclassOf"
@@ -5554,7 +5584,8 @@
     ],
     "relationsIn": [
       "hypothesis -> conceptuallyContainedIn",
-      "law -> conceptuallyContainedIn"
+      "law -> conceptuallyContainedIn",
+      "ad hoc hypothesis -> dependsOn"
     ],
     "subclassCount": 0,
     "partCount": 2,
@@ -5620,67 +5651,6 @@
     "instanceCount": 0
   },
   {
-    "id": "thought experiment",
-    "label": "thought expe(0)",
-    "labels": {
-      "en": "thought expe(0)",
-      "ru": "thought expe(0)"
-    },
-    "x": 1400,
-    "y": 750,
-    "fixed": {
-      "x": true,
-      "y": true
-    },
-    "color": {
-      "background": "#FF8C00",
-      "border": "#FF8C00",
-      "highlight": {
-        "background": "#FF8C00",
-        "border": "#000"
-      }
-    },
-    "shape": "box",
-    "font": {
-      "color": "#FFFFFF",
-      "size": 14
-    },
-    "margin": 10,
-    "schema": "thought_experiment_schema",
-    "namespace": "research",
-    "names": {
-      "en": "thought experiment",
-      "ru": "thought experiment"
-    },
-    "definitions": {
-      "en": "An experiment carried out in imagination, in which a hypothesis, theory, or principle is considered in order to think through its consequences.",
-      "ru": "An experiment carried out in imagination, in which a hypothesis, theory, or principle is considered in order to think through its consequences."
-    },
-    "descriptions": {
-      "en": "- A subclass of `experiment`: a thought experiment shares the experimental reasoning but is performed mentally rather than physically\n- Because it is carried out in imagination it turns on `abstract` entities (hypotheses, theories, principles) rather than physical manipulation\n- A thought experiment is the consideration of a hypothesis, theory, or principle for the purpose of thinking through its consequences ([Wikidata: \"thought experiment\"](https://www.wikidata.org/wiki/Q147027))",
-      "ru": "- A subclass of `experiment`: a thought experiment shares the experimental reasoning but is performed mentally rather than physically\n- Because it is carried out in imagination it turns on `abstract` entities (hypotheses, theories, principles) rather than physical manipulation\n- A thought experiment is the consideration of a hypothesis, theory, or principle for the purpose of thinking through its consequences ([Wikidata: \"thought experiment\"](https://www.wikidata.org/wiki/Q147027))"
-    },
-    "essentialAttributes": {
-      "isImagined": true,
-      "wikidataItemIDStack": {
-        "thought experiment": {
-          "ID": "Q147027"
-        }
-      }
-    },
-    "accidentalAttributes": {
-      "entityNamespace": "research"
-    },
-    "essentialFeatures": {},
-    "relationsOut": [
-      "subclassOf -> experiment"
-    ],
-    "relationsIn": [],
-    "subclassCount": 0,
-    "partCount": 0,
-    "instanceCount": 0
-  },
-  {
     "id": "transformation",
     "label": "transformati(2)",
     "labels": {
@@ -5740,7 +5710,7 @@
     ],
     "relationsIn": [
       "abstraction -> subclassOf",
-      "function -> subclassOf"
+      "mathematical function -> subclassOf"
     ],
     "subclassCount": 2,
     "partCount": 0,
@@ -9354,7 +9324,7 @@
   },
   {
     "from": "transformation",
-    "to": "function",
+    "to": "mathematical function",
     "label": "subclassOf",
     "labels": {
       "en": "subclassOf",
@@ -9365,7 +9335,7 @@
       "ru": "subclassOf"
     },
     "relType": "subclassOf",
-    "domain": "function",
+    "domain": "mathematical function",
     "range": "transformation",
     "color": {
       "color": "#4A90D9"
@@ -11649,34 +11619,6 @@
     "id": 203
   },
   {
-    "from": "experiment",
-    "to": "thought experiment",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "titleLabels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "thought experiment",
-    "range": "experiment",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 204
-  },
-  {
     "from": "abstract",
     "to": "transformation",
     "label": "subclassOf",
@@ -12871,6 +12813,286 @@
     },
     "possible": true,
     "hidden": true
+  },
+  {
+    "from": "occurrence",
+    "to": "event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "event",
+    "range": "occurrence",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 243
+  },
+  {
+    "from": "mathematical concept",
+    "to": "mathematical function",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "mathematical function",
+    "range": "mathematical concept",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 244
+  },
+  {
+    "from": "ad hoc hypothesis",
+    "to": "theory",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "titleLabels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "ad hoc hypothesis",
+    "range": "theory",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 245
+  },
+  {
+    "from": "theorem",
+    "to": "lemma",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "titleLabels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "theorem",
+    "range": "lemma",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 246
+  },
+  {
+    "from": "scientific hypothesis",
+    "to": "ad hoc hypothesis",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "titleLabels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "scientific hypothesis",
+    "range": "ad hoc hypothesis",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 247
+  },
+  {
+    "from": "process",
+    "to": "event",
+    "label": "compositionallyPartOf",
+    "labels": {
+      "en": "compositionallyPartOf",
+      "ru": "compositionallyPartOf"
+    },
+    "titleLabels": {
+      "en": "compositionallyPartOf",
+      "ru": "compositionallyPartOf"
+    },
+    "relType": "compositionallyPartOf",
+    "domain": "event",
+    "range": "process",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 248
+  },
+  {
+    "from": "scientific hypothesis",
+    "to": "observation",
+    "label": "hypothesisHasObservation",
+    "labels": {
+      "en": "hypothesisHasObservation",
+      "ru": "hypothesisHasObservation"
+    },
+    "titleLabels": {
+      "en": "hypothesisHasObservation",
+      "ru": "hypothesisHasObservation"
+    },
+    "relType": "hypothesisHasObservation",
+    "domain": "scientific hypothesis",
+    "range": "observation",
+    "color": {
+      "color": "#2E8B57"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#2E8B57"
+    },
+    "possible": false,
+    "id": 249
+  },
+  {
+    "from": "mathematical function",
+    "to": "mathematical object",
+    "label": "transforms",
+    "labels": {
+      "en": "transforms",
+      "ru": "transforms"
+    },
+    "titleLabels": {
+      "en": "transforms",
+      "ru": "transforms"
+    },
+    "relType": "transforms",
+    "domain": "mathematical function",
+    "range": "mathematical object",
+    "color": {
+      "color": "#8A2BE2"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#8A2BE2"
+    },
+    "possible": false,
+    "id": 250
+  },
+  {
+    "from": "deductive law",
+    "to": "lemma",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "titleLabels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "deductive law",
+    "range": "lemma",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 251
+  },
+  {
+    "from": "derived law",
+    "to": "lemma",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "titleLabels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "derived law",
+    "range": "lemma",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 252
   }
 ];
 
