@@ -64,6 +64,7 @@
 <div><span style="border-top:2px solid #808080;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="dependsOn">dependsOn</span></div>
 <div><span style="border-top:2px solid #9370DB;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="disjointUnionOf">disjointUnionOf</span></div>
 <div><span style="border-top:2px dashed #DC143C;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="disjointWith">disjointWith</span></div>
+<div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="instanceDependsOn">instanceDependsOn</span></div>
 <div><span style="border-top:2px solid #7F8C8D;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="instanceOf">instanceOf</span></div>
 <div><span style="border-top:2px solid #50C878;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="partOf">partOf</span></div>
 <div><span style="border-top:2px solid #4A90D9;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="subclassOf">subclassOf</span></div>
@@ -75,6 +76,7 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="dependsOn"> <span style="color:#808080" data-rel-label="dependsOn">dependsOn</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointUnionOf"> <span style="color:#9370DB" data-rel-label="disjointUnionOf">disjointUnionOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointWith"> <span style="color:#DC143C" data-rel-label="disjointWith">disjointWith</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="instanceDependsOn"> <span style="color:#999" data-rel-label="instanceDependsOn">instanceDependsOn</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="instanceOf"> <span style="color:#7F8C8D" data-rel-label="instanceOf">instanceOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="partOf"> <span style="color:#50C878" data-rel-label="partOf">partOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="subclassOf"> <span style="color:#4A90D9" data-rel-label="subclassOf">subclassOf</span></label>
@@ -83,6 +85,7 @@
                 <h3><span data-i18n="possibleRelations">Possible Relations</span> <span style="font-weight:normal;font-size:11px;" data-i18n="shownOnFocus">(shown on focus)</span></h3>
                 <label><input type="checkbox" id="show-possible" checked> <span data-i18n="showPossible">Show possible relations</span></label>
                 <div class="filter-section possible-filter"><label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="experiencesEvent"> <span style="color:#AAAAAA" data-rel-label="experiencesEvent">experiencesEvent</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="owns"> <span style="color:#AAAAAA" data-rel-label="owns">owns</span></label>
 </div>
             </div>
             <div class="tab-content" id="tab-entity">
@@ -102,11 +105,11 @@
 
     <script>
         const UI_TEXT = {"en": {"title": "Personal Life Management Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф управления личной жизнью", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
-        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "disjointUnionOf": "disjointUnionOf", "subclassOf": "subclassOf", "dependsOn": "dependsOn", "disjointWith": "disjointWith", "partOf": "partOf", "instanceOf": "instanceOf"};
-        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"experiencesEvent": "experiencesEvent"};
-        const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "partOf": {"en": "partOf", "ru": "partOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
-        const NODE_COUNT = 39;
-        const EDGE_COUNT = 52;
+        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "disjointUnionOf": "disjointUnionOf", "subclassOf": "subclassOf", "dependsOn": "dependsOn", "disjointWith": "disjointWith", "partOf": "partOf", "instanceDependsOn": "instanceDependsOn", "instanceOf": "instanceOf"};
+        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"experiencesEvent": "experiencesEvent", "owns": "owns"};
+        const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "instanceDependsOn": {"en": "instanceDependsOn", "ru": "instanceDependsOn"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "partOf": {"en": "partOf", "ru": "partOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
+        const NODE_COUNT = 41;
+        const EDGE_COUNT = 57;
         const allNodes = [
   {
     "id": "abstract",
@@ -244,10 +247,10 @@
   },
   {
     "id": "concrete",
-    "label": "concrete(23)",
+    "label": "concrete(24)",
     "labels": {
-      "en": "concrete(23)",
-      "ru": "конкретный(23)"
+      "en": "concrete(24)",
+      "ru": "конкретный(24)"
     },
     "x": 0,
     "y": 150,
@@ -304,18 +307,19 @@
       "entity -> disjointUnionOf",
       "event -> subclassOf",
       "phenomenon -> subclassOf",
-      "person -> subclassOf"
+      "person -> subclassOf",
+      "thing -> subclassOf"
     ],
-    "subclassCount": 23,
+    "subclassCount": 24,
     "partCount": 0,
     "instanceCount": 0
   },
   {
     "id": "entity",
-    "label": "entity(38)",
+    "label": "entity(40)",
     "labels": {
-      "en": "entity(38)",
-      "ru": "сущность(38)"
+      "en": "entity(40)",
+      "ru": "сущность(40)"
     },
     "x": 0,
     "y": 0,
@@ -368,7 +372,7 @@
       "disjointUnionOf -> abstract"
     ],
     "relationsIn": [],
-    "subclassCount": 38,
+    "subclassCount": 40,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -499,7 +503,7 @@
       "en": "method appr(4)",
       "ru": "метод. подх.(4)"
     },
-    "x": 200,
+    "x": 400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -801,12 +805,12 @@
   },
   {
     "id": "Ivan Ivanovich Ivanov perspective of consideration",
-    "label": "I.I. persp(2)",
+    "label": "I.I. persp(4)",
     "labels": {
-      "en": "I.I. persp(2)",
-      "ru": "персп. И.И.(2)"
+      "en": "I.I. persp(4)",
+      "ru": "персп. И.И.(4)"
     },
-    "x": 400,
+    "x": 200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -846,14 +850,79 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "hasPart -> Ivan Ivanovich Ivanov viewpoint",
       "hasPart -> personal information management frame of reference",
       "instanceOf -> perspective of consideration"
     ],
     "relationsIn": [
+      "Ivan Ivanovich Ivanov viewpoint -> partOf",
       "personal information management frame of reference -> partOf"
     ],
     "subclassCount": 0,
-    "partCount": 2,
+    "partCount": 4,
+    "instanceCount": 0
+  },
+  {
+    "id": "Ivan Ivanovich Ivanov viewpoint",
+    "label": "Ivan Ivanovi(0)",
+    "labels": {
+      "en": "Ivan Ivanovi(0)",
+      "ru": "Ivan Ivanovi(0)"
+    },
+    "x": 800,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalViewpoint_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "Ivan Ivanovich Ivanov viewpoint",
+      "ru": "Ivan Ivanovich Ivanov viewpoint"
+    },
+    "definitions": {
+      "en": "The personal viewpoint of Ivan Ivanovich Ivanov: the standpoint from which he holds and ranks his values and evaluates what matters in his life.",
+      "ru": "The personal viewpoint of Ivan Ivanovich Ivanov: the standpoint from which he holds and ranks his values and evaluates what matters in his life."
+    },
+    "descriptions": {
+      "en": "- The bearer of Ivan Ivanovich Ivanov's personal values; a value is held from, and relativized to, this viewpoint\n- Exists only as long as Ivan Ivanovich Ivanov does (see `personal viewpoint dependsOn person`)",
+      "ru": "- The bearer of Ivan Ivanovich Ivanov's personal values; a value is held from, and relativized to, this viewpoint\n- Exists only as long as Ivan Ivanovich Ivanov does (see `personal viewpoint dependsOn person`)"
+    },
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management",
+      "personalValue": [
+        "family",
+        "honesty",
+        "health"
+      ]
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "instanceDependsOn -> Ivan Ivanovich Ivanov",
+      "instanceOf -> personal viewpoint",
+      "partOf -> Ivan Ivanovich Ivanov perspective of consideration"
+    ],
+    "relationsIn": [
+      "Ivan Ivanovich Ivanov perspective of consideration -> hasPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
     "instanceCount": 0
   },
   {
@@ -955,7 +1024,9 @@
     "relationsOut": [
       "instanceOf -> person"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "Ivan Ivanovich Ivanov viewpoint -> instanceDependsOn"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -1081,7 +1152,7 @@
       "en": "compensation(0)",
       "ru": "компенсация(0)"
     },
-    "x": 800,
+    "x": 1000,
     "y": 900,
     "fixed": {
       "x": true,
@@ -1427,7 +1498,7 @@
       "en": "financial ev(0)",
       "ru": "фин. соб.(0)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 900,
     "fixed": {
       "x": true,
@@ -1539,7 +1610,7 @@
       "en": "health event(0)",
       "ru": "соб. здоровь(0)"
     },
-    "x": 1200,
+    "x": 1400,
     "y": 900,
     "fixed": {
       "x": true,
@@ -1595,7 +1666,7 @@
       "en": "identity ev(0)",
       "ru": "соб. идентич(0)"
     },
-    "x": 1400,
+    "x": 1600,
     "y": 900,
     "fixed": {
       "x": true,
@@ -1651,7 +1722,7 @@
       "en": "legal event(0)",
       "ru": "юрид. соб.(0)"
     },
-    "x": 1600,
+    "x": 1800,
     "y": 900,
     "fixed": {
       "x": true,
@@ -1838,7 +1909,7 @@
       "en": "lifestyle ch(0)",
       "ru": "соб. смены о(0)"
     },
-    "x": 1800,
+    "x": 2000,
     "y": 900,
     "fixed": {
       "x": true,
@@ -1950,7 +2021,7 @@
       "en": "optimization(0)",
       "ru": "оптимизация(0)"
     },
-    "x": 2000,
+    "x": 2200,
     "y": 900,
     "fixed": {
       "x": true,
@@ -2068,7 +2139,7 @@
       "en": "PIM frame(0)",
       "ru": "сист. отсч. (0)"
     },
-    "x": 400,
+    "x": 600,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2120,12 +2191,12 @@
   },
   {
     "id": "personal viewpoint",
-    "label": "pers viewpt(0)",
+    "label": "pers viewpt(1)",
     "labels": {
-      "en": "pers viewpt(0)",
-      "ru": "личн. т. зр.(0)"
+      "en": "pers viewpt(1)",
+      "ru": "личн. т. зр.(1)"
     },
-    "x": 600,
+    "x": 400,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2168,10 +2239,12 @@
       "dependsOn -> person",
       "subclassOf -> viewpoint"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "Ivan Ivanovich Ivanov viewpoint -> instanceOf"
+    ],
     "subclassCount": 0,
     "partCount": 0,
-    "instanceCount": 0
+    "instanceCount": 1
   },
   {
     "id": "relationship event",
@@ -2180,7 +2253,7 @@
       "en": "relationship(0)",
       "ru": "соб. отношен(0)"
     },
-    "x": 2200,
+    "x": 2400,
     "y": 900,
     "fixed": {
       "x": true,
@@ -2236,7 +2309,7 @@
       "en": "relocation(0)",
       "ru": "соб. переезд(0)"
     },
-    "x": 2400,
+    "x": 2600,
     "y": 900,
     "fixed": {
       "x": true,
@@ -2348,7 +2421,7 @@
       "en": "selection(0)",
       "ru": "селекция(0)"
     },
-    "x": 2600,
+    "x": 2800,
     "y": 900,
     "fixed": {
       "x": true,
@@ -2406,7 +2479,7 @@
       "en": "societal ev(0)",
       "ru": "обществ. соб(0)"
     },
-    "x": 2800,
+    "x": 3000,
     "y": 900,
     "fixed": {
       "x": true,
@@ -2449,6 +2522,62 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> life event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "thing",
+    "label": "thing(0)",
+    "labels": {
+      "en": "thing(0)",
+      "ru": "thing(0)"
+    },
+    "x": 600,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "thing",
+      "ru": "thing"
+    },
+    "definitions": {
+      "en": "A concrete, inanimate entity that a person can possess, use, or exchange.",
+      "ru": "A concrete, inanimate entity that a person can possess, use, or exchange."
+    },
+    "descriptions": {
+      "en": "- A physical object owned or used by a person; complements `person` (the owner/bearer) among the concrete entities of this wiki\n- Introduced as the range of the `owns` relation",
+      "ru": "- A physical object owned or used by a person; complements `person` (the owner/bearer) among the concrete entities of this wiki\n- Introduced as the range of the `owns` relation"
+    },
+    "essentialAttributes": {
+      "isPhysicalObject": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> concrete"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -3059,6 +3188,30 @@
   },
   {
     "from": "Ivan Ivanovich Ivanov perspective of consideration",
+    "to": "Ivan Ivanovich Ivanov viewpoint",
+    "label": "partOf",
+    "labels": {
+      "en": "partOf",
+      "ru": "partOf"
+    },
+    "relType": "partOf",
+    "domain": "Ivan Ivanovich Ivanov viewpoint",
+    "range": "Ivan Ivanovich Ivanov perspective of consideration",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    },
+    "possible": false,
+    "id": 25
+  },
+  {
+    "from": "Ivan Ivanovich Ivanov perspective of consideration",
     "to": "personal information management frame of reference",
     "label": "partOf",
     "labels": {
@@ -3079,7 +3232,31 @@
       "color": "#50C878"
     },
     "possible": false,
-    "id": 25
+    "id": 26
+  },
+  {
+    "from": "Ivan Ivanovich Ivanov viewpoint",
+    "to": "Ivan Ivanovich Ivanov",
+    "label": "instanceDependsOn",
+    "labels": {
+      "en": "instanceDependsOn",
+      "ru": "instanceDependsOn"
+    },
+    "relType": "instanceDependsOn",
+    "domain": "Ivan Ivanovich Ivanov viewpoint",
+    "range": "Ivan Ivanovich Ivanov",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 27
   },
   {
     "from": "Ivan Ivanovich Ivanov",
@@ -3103,7 +3280,7 @@
       "color": "#7F8C8D"
     },
     "possible": false,
-    "id": 26
+    "id": 28
   },
   {
     "from": "Ivan Ivanovich Ivanov perspective of consideration",
@@ -3127,7 +3304,31 @@
       "color": "#7F8C8D"
     },
     "possible": false,
-    "id": 27
+    "id": 29
+  },
+  {
+    "from": "Ivan Ivanovich Ivanov viewpoint",
+    "to": "personal viewpoint",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Ivan Ivanovich Ivanov viewpoint",
+    "range": "personal viewpoint",
+    "color": {
+      "color": "#7F8C8D"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#7F8C8D"
+    },
+    "possible": false,
+    "id": 30
   },
   {
     "from": "personal information management frame of reference",
@@ -3151,7 +3352,7 @@
       "color": "#7F8C8D"
     },
     "possible": false,
-    "id": 28
+    "id": 31
   },
   {
     "from": "family relationship event",
@@ -3175,7 +3376,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 29
+    "id": 32
   },
   {
     "from": "life event",
@@ -3199,7 +3400,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 30
+    "id": 33
   },
   {
     "from": "life event",
@@ -3223,7 +3424,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 31
+    "id": 34
   },
   {
     "from": "death event",
@@ -3247,7 +3448,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 32
+    "id": 35
   },
   {
     "from": "family relationship event",
@@ -3271,7 +3472,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 33
+    "id": 36
   },
   {
     "from": "life event",
@@ -3295,7 +3496,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 34
+    "id": 37
   },
   {
     "from": "life event",
@@ -3319,7 +3520,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 35
+    "id": 38
   },
   {
     "from": "life event",
@@ -3343,7 +3544,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 36
+    "id": 39
   },
   {
     "from": "education event",
@@ -3367,7 +3568,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 37
+    "id": 40
   },
   {
     "from": "life event",
@@ -3391,7 +3592,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 38
+    "id": 41
   },
   {
     "from": "life event",
@@ -3415,7 +3616,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 39
+    "id": 42
   },
   {
     "from": "life event",
@@ -3439,7 +3640,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 40
+    "id": 43
   },
   {
     "from": "event",
@@ -3463,7 +3664,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 41
+    "id": 44
   },
   {
     "from": "methodological approach",
@@ -3487,7 +3688,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 42
+    "id": 45
   },
   {
     "from": "life event",
@@ -3511,7 +3712,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 43
+    "id": 46
   },
   {
     "from": "family relationship event",
@@ -3535,7 +3736,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 44
+    "id": 47
   },
   {
     "from": "concrete",
@@ -3559,7 +3760,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 45
+    "id": 48
   },
   {
     "from": "viewpoint",
@@ -3583,7 +3784,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 46
+    "id": 49
   },
   {
     "from": "life event",
@@ -3607,7 +3808,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 47
+    "id": 50
   },
   {
     "from": "life event",
@@ -3631,7 +3832,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 48
+    "id": 51
   },
   {
     "from": "career event",
@@ -3655,7 +3856,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 49
+    "id": 52
   },
   {
     "from": "life event",
@@ -3679,10 +3880,34 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 50
+    "id": 53
   },
   {
-    "id": 51,
+    "from": "concrete",
+    "to": "thing",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "thing",
+    "range": "concrete",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 54
+  },
+  {
+    "id": 55,
     "from": "person",
     "to": "life event",
     "label": "experiencesEvent",
@@ -3692,6 +3917,33 @@
     },
     "domain": "person",
     "range": "life event",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 56,
+    "from": "person",
+    "to": "thing",
+    "label": "owns",
+    "labels": {
+      "en": "owns",
+      "ru": "owns"
+    },
+    "domain": "person",
+    "range": "thing",
     "color": {
       "color": "#AAAAAA"
     },
