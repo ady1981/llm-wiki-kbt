@@ -1,41 +1,41 @@
 For personal_life_management and personal_life_management_russian_translation wikis:
 - main instruction:
-    - read a note file content about personal facts: {{note_file_path}}
+    - read the content of a note file about personal facts: {{note_file_path}}
     - refactor the wiki for the note content:
       - create required instances for existing entities
       - create required relations for existing entities
-      - read the note file content again and decide: is it possible for every statement in the content to address an entity (to which the statement can be addressed)?
+      - read the note file content again and decide: is it possible for every statement in the content to address an entity (an entity to which the statement can be addressed)?
           - yes:
-            - implement the 'update the addressed entity' sub-instruction (for the addressed entity and the statement)
-            - if the all content is interpreted (covered) without information lost?
-              - yes: stop
+            - implement the 'update the addressed entity' sub-instruction (for every addressed entity and statement)
+            - if all the content is interpreted (covered) without loss of information?
+              - yes: stop with success
               - no:
-                - explain why the content cannot be covered?
-                - stop
+                - explain why the content cannot be covered
+                - stop with error
           - no:
-              - reason and create new required class entities for the uncovered information
-              - reason and create new required instances for the uncovered information
-              - reason and create new required relations for the new entities for the uncovered information
-              - read the note file content again and decide: is it possible for every statement in the content to address an entity (to which the statement can be addressed)?
+              - reason about and create new required class entities for the uncovered information
+              - reason about and create new required instances for the uncovered information
+              - reason about and create new required relations for the new entities for the uncovered information
+              - read the note file content again and decide: is it possible for every statement in the content to address an entity (an entity to which the statement can be addressed)?
                   - yes:
                     - implement the 'update the addressed entity' sub-instruction (for the addressed entity and the statement)
-                    - if the all content is interpreted (covered) without information lost?
-                      - yes: stop
+                    - if all the content is interpreted (covered) without loss of information?
+                      - yes: stop with success
                       - no:
-                        - explain why the content cannot be covered?
-                        - stop
+                        - explain why the content cannot be covered
+                        - stop with error
                   - no:
-                      - explain why the content cannot be covered?
-                      - stop
+                      - explain why the content cannot be covered
+                      - stop with error
 - 'update the addressed entity' sub-instruction (for an addressed entity and a statement):
-  - if the statement contradicts to the existing entity description?
+  - if the statement contradicts the existing entity description?
     - yes: raise an error
     - no: the statement modifies the existing entity description?
       - yes: modify the existing entity description
-      - no: merge the statement with the existing entity description
-  - in this sub-instruction: write the note facts into entities (don't need to create extra entities)
+      - no: append the statement to the existing entity description
+  - in this sub-instruction: write the note facts into existing entities (no need to create entities)
   - return
-- don't ask extra questions (raise an error with detailed explanation if you cannot proceed without extra decision)
+- do not ask extra questions (raise an error with detailed explanation if you cannot proceed without an extra decision)
 - you can ONLY read files in:
   - @wikis/personal_life_management/
   - @wikis/personal_life_management_russian_translation/
@@ -45,5 +45,6 @@ For personal_life_management and personal_life_management_russian_translation wi
 - you can ONLY write files in:
   - @wikis/personal_life_management/
   - @wikis/personal_life_management_russian_translation/
-- don't read the git history
+- do not read the git history
+- on error: output to 'stderr' + nonzero exit
 {{result_filepath_block}}
