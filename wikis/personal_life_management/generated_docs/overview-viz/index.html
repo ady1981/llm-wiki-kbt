@@ -82,7 +82,8 @@
 
                 <h3><span data-i18n="possibleRelations">Possible Relations</span> <span style="font-weight:normal;font-size:11px;" data-i18n="shownOnFocus">(shown on focus)</span></h3>
                 <label><input type="checkbox" id="show-possible" checked> <span data-i18n="showPossible">Show possible relations</span></label>
-                <div class="filter-section possible-filter"></div>
+                <div class="filter-section possible-filter"><label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="experiencesEvent"> <span style="color:#AAAAAA" data-rel-label="experiencesEvent">experiencesEvent</span></label>
+</div>
             </div>
             <div class="tab-content" id="tab-entity">
                 <button id="copy-btn" type="button" data-i18n="copySummary">Copy summary</button>
@@ -102,10 +103,10 @@
     <script>
         const UI_TEXT = {"en": {"title": "Personal Life Management Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф управления личной жизнью", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
         const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "disjointUnionOf": "disjointUnionOf", "subclassOf": "subclassOf", "dependsOn": "dependsOn", "disjointWith": "disjointWith", "partOf": "partOf", "instanceOf": "instanceOf"};
-        const POSSIBLE_REL_LABEL_TRANSLATIONS = {};
+        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"experiencesEvent": "experiencesEvent"};
         const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "partOf": {"en": "partOf", "ru": "partOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
-        const NODE_COUNT = 17;
-        const EDGE_COUNT = 27;
+        const NODE_COUNT = 39;
+        const EDGE_COUNT = 52;
         const allNodes = [
   {
     "id": "abstract",
@@ -114,7 +115,7 @@
       "en": "abstract(10)",
       "ru": "абстрактный(10)"
     },
-    "x": 0,
+    "x": 200,
     "y": 150,
     "fixed": {
       "x": true,
@@ -165,6 +166,8 @@
     "relationsIn": [
       "entity -> disjointUnionOf",
       "concrete -> disjointWith",
+      "event -> disjointWith",
+      "phenomenon -> disjointWith",
       "conceptual framework -> subclassOf",
       "frame of reference -> subclassOf",
       "methodological approach -> subclassOf",
@@ -182,7 +185,7 @@
       "en": "concept frm(2)",
       "ru": "концепт. фр.(2)"
     },
-    "x": 0,
+    "x": 200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -241,12 +244,12 @@
   },
   {
     "id": "concrete",
-    "label": "concrete(1)",
+    "label": "concrete(23)",
     "labels": {
-      "en": "concrete(1)",
-      "ru": "конкретный(1)"
+      "en": "concrete(23)",
+      "ru": "конкретный(23)"
     },
-    "x": 200,
+    "x": 0,
     "y": 150,
     "fixed": {
       "x": true,
@@ -299,18 +302,20 @@
     ],
     "relationsIn": [
       "entity -> disjointUnionOf",
+      "event -> subclassOf",
+      "phenomenon -> subclassOf",
       "person -> subclassOf"
     ],
-    "subclassCount": 1,
+    "subclassCount": 23,
     "partCount": 0,
     "instanceCount": 0
   },
   {
     "id": "entity",
-    "label": "entity(16)",
+    "label": "entity(38)",
     "labels": {
-      "en": "entity(16)",
-      "ru": "сущность(16)"
+      "en": "entity(38)",
+      "ru": "сущность(38)"
     },
     "x": 0,
     "y": 0,
@@ -363,7 +368,68 @@
       "disjointUnionOf -> abstract"
     ],
     "relationsIn": [],
-    "subclassCount": 16,
+    "subclassCount": 38,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "event",
+    "label": "event(19)",
+    "labels": {
+      "en": "event(19)",
+      "ru": "событие(19)"
+    },
+    "x": 0,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "event_schema",
+    "namespace": "research",
+    "names": {
+      "en": "event",
+      "ru": "событие"
+    },
+    "definitions": {
+      "en": "Something that happens in time; a particular instance of a phenomenon taking place.",
+      "ru": "Нечто происходящее во времени; конкретный экземпляр происходящего явления."
+    },
+    "descriptions": {
+      "en": "- Has temporal boundaries (beginning, duration, end); distinct from enduring objects\n- In philosophy, events are particulars in time or instantiations of properties in objects, often understood as involving an object, a time and a property exemplified at that time ([Wikipedia: \"Event (philosophy)\"](https://en.wikipedia.org/wiki/Event_%28philosophy%29))",
+      "ru": "- Имеет временные границы (начало, длительность, конец); отличается от длящихся объектов\n- В философии события — это частности во времени или инстанциации свойств в объектах, часто понимаемые как включающие объект, время и свойство, воплощаемое в это время ([Wikipedia: \"Event (philosophy)\"](https://en.wikipedia.org/wiki/Event_%28philosophy%29))"
+    },
+    "essentialAttributes": {
+      "hasTemporalBoundaries": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "disjointWith -> abstract",
+      "subclassOf -> concrete",
+      "subclassOf -> occurrence",
+      "subclassOf -> phenomenon"
+    ],
+    "relationsIn": [
+      "life event -> subclassOf"
+    ],
+    "subclassCount": 19,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -374,7 +440,7 @@
       "en": "frame ref(1)",
       "ru": "сист. отсч.(1)"
     },
-    "x": 400,
+    "x": 600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -433,7 +499,7 @@
       "en": "method appr(4)",
       "ru": "метод. подх.(4)"
     },
-    "x": 0,
+    "x": 200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -485,13 +551,76 @@
     "instanceCount": 0
   },
   {
+    "id": "occurrence",
+    "label": "occurrence(20)",
+    "labels": {
+      "en": "occurrence(20)",
+      "ru": "occurrence(20)"
+    },
+    "x": 0,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "occurrence_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "occurrence",
+      "ru": "occurrence"
+    },
+    "definitions": {
+      "en": "An event or happening considered as something that takes place, including its participating agents and the activities that transpire.",
+      "ru": "An event or happening considered as something that takes place, including its participating agents and the activities that transpire."
+    },
+    "descriptions": {
+      "en": "- A temporal entity (something that happens), contrasted with a `state` (a condition that holds over an interval)\n- Broader than `event`: an occurrence is any taking-place, of which a bounded event is a specific case\n- Stands in causal relations: an occurrence may have a `cause` and bring about `effect`s\n- An occurrence is an event or the recorded history of events, including participating agents and transpired activities ([Wikidata: \"occurrence\"](https://www.wikidata.org/wiki/Q1190554))",
+      "ru": "- A temporal entity (something that happens), contrasted with a `state` (a condition that holds over an interval)\n- Broader than `event`: an occurrence is any taking-place, of which a bounded event is a specific case\n- Stands in causal relations: an occurrence may have a `cause` and bring about `effect`s\n- An occurrence is an event or the recorded history of events, including participating agents and transpired activities ([Wikidata: \"occurrence\"](https://www.wikidata.org/wiki/Q1190554))"
+    },
+    "essentialAttributes": {
+      "hasTemporalOccurrence": true,
+      "wikidataItemIDStack": {
+        "occurrence": {
+          "ID": "Q1190554"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> phenomenon"
+    ],
+    "relationsIn": [
+      "event -> subclassOf"
+    ],
+    "subclassCount": 20,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "perspective of consideration",
     "label": "perspective(4)",
     "labels": {
       "en": "perspective(4)",
       "ru": "персп. рассм(4)"
     },
-    "x": 0,
+    "x": 200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -548,13 +677,78 @@
     "instanceCount": 4
   },
   {
+    "id": "phenomenon",
+    "label": "phenomenon(21)",
+    "labels": {
+      "en": "phenomenon(21)",
+      "ru": "явление(21)"
+    },
+    "x": 0,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "phenomenon_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "phenomenon",
+      "ru": "явление"
+    },
+    "definitions": {
+      "en": "An observable fact, event, or appearance that manifests in experience.",
+      "ru": "Наблюдаемый факт, событие или проявление, манифестирующееся в опыте."
+    },
+    "descriptions": {
+      "en": "- The object of possible experience (Kantian sense)\n- A phenomenon is an observable event; the term entered modern philosophy through Kant, who contrasted it with the noumenon, which cannot be directly observed ([Wikipedia: \"Phenomenon\"](https://en.wikipedia.org/wiki/Phenomenon))",
+      "ru": "- Объект возможного опыта (в кантовском смысле)\n- Явление — это наблюдаемое событие; термин вошёл в современную философию через Канта, который противопоставил его ноумену, который не может быть непосредственно наблюдаем ([Wikipedia: \"Phenomenon\"](https://en.wikipedia.org/wiki/Phenomenon))"
+    },
+    "essentialAttributes": {
+      "isObservable": true,
+      "wikidataItemIDStack": {
+        "phenomenon": {
+          "ID": "Q483247"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "disjointWith -> abstract",
+      "subclassOf -> concrete"
+    ],
+    "relationsIn": [
+      "event -> subclassOf",
+      "occurrence -> subclassOf"
+    ],
+    "subclassCount": 21,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "viewpoint",
     "label": "viewpoint(1)",
     "labels": {
       "en": "viewpoint(1)",
       "ru": "точка зрения(1)"
     },
-    "x": 600,
+    "x": 800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -612,7 +806,7 @@
       "en": "I.I. persp(2)",
       "ru": "персп. И.И.(2)"
     },
-    "x": 200,
+    "x": 400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -669,7 +863,7 @@
       "en": "I.I. Ivanov(0)",
       "ru": "И.И. Иванов(0)"
     },
-    "x": 200,
+    "x": 400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -767,13 +961,127 @@
     "instanceCount": 0
   },
   {
+    "id": "birth",
+    "label": "birth(0)",
+    "labels": {
+      "en": "birth(0)",
+      "ru": "рождение(0)"
+    },
+    "x": 0,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "birth",
+      "ru": "рождение"
+    },
+    "definitions": {
+      "en": "The life event of a person entering into life.",
+      "ru": "Жизненное событие вступления человека в жизнь."
+    },
+    "descriptions": {
+      "en": "- A core BIO individual event\n- The first life event of a person's life course",
+      "ru": "- Ключевое индивидуальное событие BIO\n- Первое жизненное событие в жизненном пути человека"
+    },
+    "essentialAttributes": {
+      "isEntryIntoLife": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> family relationship event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "career event",
+    "label": "career event(1)",
+    "labels": {
+      "en": "career event(1)",
+      "ru": "карьер. соб.(1)"
+    },
+    "x": 200,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "career event",
+      "ru": "карьерное событие"
+    },
+    "definitions": {
+      "en": "A life event concerning the person's working life, such as starting a job, a promotion, a job loss, a career change or retirement.",
+      "ru": "Жизненное событие, касающееся трудовой жизни человека: начало работы, повышение, потеря работы, смена профессии или выход на пенсию."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsWorkingLife": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [
+      "retirement -> subclassOf"
+    ],
+    "subclassCount": 1,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "compensation",
     "label": "compensation(0)",
     "labels": {
       "en": "compensation(0)",
       "ru": "компенсация(0)"
     },
-    "x": 0,
+    "x": 800,
     "y": 900,
     "fixed": {
       "x": true,
@@ -825,13 +1133,650 @@
     "instanceCount": 0
   },
   {
+    "id": "death event",
+    "label": "death event(1)",
+    "labels": {
+      "en": "death event(1)",
+      "ru": "соб. смерти(1)"
+    },
+    "x": 400,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "death event",
+      "ru": "событие смерти"
+    },
+    "definitions": {
+      "en": "A life event concerning the death of the person or of someone close to them, including bereavement and funerals.",
+      "ru": "Жизненное событие, касающееся смерти самого человека или близкого ему человека, включая утрату и похороны."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsDeath": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [
+      "death -> subclassOf"
+    ],
+    "subclassCount": 1,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "death",
+    "label": "death(0)",
+    "labels": {
+      "en": "death(0)",
+      "ru": "смерть(0)"
+    },
+    "x": 200,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "death",
+      "ru": "смерть"
+    },
+    "definitions": {
+      "en": "The life event of a person's life ending.",
+      "ru": "Жизненное событие окончания жизни человека."
+    },
+    "descriptions": {
+      "en": "- A core BIO individual event\n- The last life event of a person's life course",
+      "ru": "- Ключевое индивидуальное событие BIO\n- Последнее жизненное событие в жизненном пути человека"
+    },
+    "essentialAttributes": {
+      "isExitFromLife": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> death event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "divorce",
+    "label": "divorce(0)",
+    "labels": {
+      "en": "divorce(0)",
+      "ru": "развод(0)"
+    },
+    "x": 400,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "divorce",
+      "ru": "развод"
+    },
+    "definitions": {
+      "en": "The life event of a marriage being legally dissolved.",
+      "ru": "Жизненное событие юридического расторжения брака."
+    },
+    "descriptions": {
+      "en": "- A core BIO family event",
+      "ru": "- Ключевое семейное событие BIO"
+    },
+    "essentialAttributes": {
+      "dissolvesMarriage": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> family relationship event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "education event",
+    "label": "education ev(1)",
+    "labels": {
+      "en": "education ev(1)",
+      "ru": "образ. соб.(1)"
+    },
+    "x": 600,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "education event",
+      "ru": "образовательное событие"
+    },
+    "definitions": {
+      "en": "A life event concerning the person's education, such as enrolling in or leaving a school, graduating, obtaining a certification or taking an examination.",
+      "ru": "Жизненное событие, касающееся образования человека: поступление в учебное заведение или его окончание, выпуск, получение сертификата или сдача экзамена."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsEducation": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [
+      "graduation -> subclassOf"
+    ],
+    "subclassCount": 1,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "family relationship event",
+    "label": "family relat(3)",
+    "labels": {
+      "en": "family relat(3)",
+      "ru": "сем. соб.(3)"
+    },
+    "x": 0,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "family relationship event",
+      "ru": "событие семейных отношений"
+    },
+    "definitions": {
+      "en": "A life event concerning the person's family, such as a marriage, a divorce, a birth, an adoption or the death of a family member.",
+      "ru": "Жизненное событие, касающееся семьи человека: брак, развод, рождение, усыновление или смерть члена семьи."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsFamilyRelationships": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [
+      "birth -> subclassOf",
+      "divorce -> subclassOf",
+      "marriage -> subclassOf"
+    ],
+    "subclassCount": 3,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "financial event",
+    "label": "financial ev(0)",
+    "labels": {
+      "en": "financial ev(0)",
+      "ru": "фин. соб.(0)"
+    },
+    "x": 1000,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "financial event",
+      "ru": "финансовое событие"
+    },
+    "definitions": {
+      "en": "A life event concerning a person's financial situation, such as a change of income, a purchase, a debt, an inheritance or major financial difficulty.",
+      "ru": "Жизненное событие, касающееся финансового положения человека: изменение дохода, покупка, долг, наследство или серьёзные финансовые трудности."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsFinances": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "graduation",
+    "label": "graduation(0)",
+    "labels": {
+      "en": "graduation(0)",
+      "ru": "выпуск(0)"
+    },
+    "x": 600,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "graduation",
+      "ru": "выпуск"
+    },
+    "definitions": {
+      "en": "The life event of a person completing a stage of education and receiving a degree, diploma or certificate.",
+      "ru": "Жизненное событие завершения человеком этапа образования и получения степени, диплома или сертификата."
+    },
+    "descriptions": {
+      "en": "- A core BIO event\n- Belongs to the education-event category",
+      "ru": "- Ключевое событие BIO\n- Относится к категории образовательных событий"
+    },
+    "essentialAttributes": {
+      "completesEducationStage": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> education event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "health event",
+    "label": "health event(0)",
+    "labels": {
+      "en": "health event(0)",
+      "ru": "соб. здоровь(0)"
+    },
+    "x": 1200,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "health event",
+      "ru": "событие здоровья"
+    },
+    "definitions": {
+      "en": "A life event concerning a person's physical or mental health, such as an illness, a diagnosis, an accident, an injury or a medical treatment.",
+      "ru": "Жизненное событие, касающееся физического или психического здоровья человека: болезнь, диагноз, несчастный случай, травма или лечение."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsHealth": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "identity event",
+    "label": "identity ev(0)",
+    "labels": {
+      "en": "identity ev(0)",
+      "ru": "соб. идентич(0)"
+    },
+    "x": 1400,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "identity event",
+      "ru": "событие идентичности"
+    },
+    "definitions": {
+      "en": "A life event in which a person's identity changes, such as a change of name, coming out, a gender transition or becoming disabled.",
+      "ru": "Жизненное событие, при котором меняется идентичность человека: смена имени, каминг-аут, гендерный переход или приобретение инвалидности."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsIdentity": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "legal event",
+    "label": "legal event(0)",
+    "labels": {
+      "en": "legal event(0)",
+      "ru": "юрид. соб.(0)"
+    },
+    "x": 1600,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "legal event",
+      "ru": "юридическое событие"
+    },
+    "definitions": {
+      "en": "A life event concerning the law or legal status, such as naturalization, going to prison, a lawsuit or obtaining identity documents.",
+      "ru": "Жизненное событие, касающееся закона или правового статуса: натурализация, лишение свободы, судебный процесс или получение документов, удостоверяющих личность."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsLegalStatus": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "life event",
+    "label": "life event(18)",
+    "labels": {
+      "en": "life event(18)",
+      "ru": "жизн. соб.(18)"
+    },
+    "x": 0,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "life event",
+      "ru": "жизненное событие"
+    },
+    "definitions": {
+      "en": "A particular occurrence in a person's life that changes the state of affairs for that person, such as a birth, a marriage, a graduation or a retirement.",
+      "ru": "Конкретное происшествие в жизни человека, изменяющее положение дел для этого человека: рождение, брак, выпуск, выход на пенсию."
+    },
+    "descriptions": {
+      "en": "- Root class of the person-centric life-course events (the BIO approach)\n- Every life event has temporal boundaries and is an event in the meta sense",
+      "ru": "- Корневой класс ориентированных на человека событий жизненного пути (подход BIO)\n- У каждого жизненного события есть временные границы; это событие в метасмысле"
+    },
+    "essentialAttributes": {
+      "isLifeEvent": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> event"
+    ],
+    "relationsIn": [
+      "career event -> subclassOf",
+      "death event -> subclassOf",
+      "education event -> subclassOf",
+      "family relationship event -> subclassOf",
+      "financial event -> subclassOf",
+      "health event -> subclassOf",
+      "identity event -> subclassOf",
+      "legal event -> subclassOf",
+      "lifestyle change event -> subclassOf",
+      "relationship event -> subclassOf",
+      "relocation event -> subclassOf",
+      "societal event -> subclassOf"
+    ],
+    "subclassCount": 18,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "life-management strategy",
     "label": "life-mgmt st(3)",
     "labels": {
       "en": "life-mgmt st(3)",
       "ru": "страт. управ(3)"
     },
-    "x": 0,
+    "x": 200,
     "y": 750,
     "fixed": {
       "x": true,
@@ -887,13 +1832,125 @@
     "instanceCount": 0
   },
   {
+    "id": "lifestyle change event",
+    "label": "lifestyle ch(0)",
+    "labels": {
+      "en": "lifestyle ch(0)",
+      "ru": "соб. смены о(0)"
+    },
+    "x": 1800,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "lifestyle change event",
+      "ru": "событие смены образа жизни"
+    },
+    "definitions": {
+      "en": "A life event in which a person changes their habits or daily routine, such as a change in physical habits, recreation, social activities or living conditions.",
+      "ru": "Жизненное событие, при котором человек меняет привычки или повседневный распорядок: изменение физических привычек, досуга, социальной активности или условий жизни."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsLifestyle": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "marriage",
+    "label": "marriage(0)",
+    "labels": {
+      "en": "marriage(0)",
+      "ru": "брак(0)"
+    },
+    "x": 800,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "marriage",
+      "ru": "брак"
+    },
+    "definitions": {
+      "en": "The life event of two people entering into a legally or socially recognized union.",
+      "ru": "Жизненное событие вступления двух людей в юридически или социально признанный союз."
+    },
+    "descriptions": {
+      "en": "- A core BIO family event",
+      "ru": "- Ключевое семейное событие BIO"
+    },
+    "essentialAttributes": {
+      "establishesMarriage": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> family relationship event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "optimization",
     "label": "optimization(0)",
     "labels": {
       "en": "optimization(0)",
       "ru": "оптимизация(0)"
     },
-    "x": 200,
+    "x": 2000,
     "y": 900,
     "fixed": {
       "x": true,
@@ -951,7 +2008,7 @@
       "en": "person(1)",
       "ru": "человек(1)"
     },
-    "x": 200,
+    "x": 400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1011,7 +2068,7 @@
       "en": "PIM frame(0)",
       "ru": "сист. отсч. (0)"
     },
-    "x": 200,
+    "x": 400,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1068,7 +2125,7 @@
       "en": "pers viewpt(0)",
       "ru": "личн. т. зр.(0)"
     },
-    "x": 400,
+    "x": 600,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1117,13 +2174,181 @@
     "instanceCount": 0
   },
   {
+    "id": "relationship event",
+    "label": "relationship(0)",
+    "labels": {
+      "en": "relationship(0)",
+      "ru": "соб. отношен(0)"
+    },
+    "x": 2200,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "relationship event",
+      "ru": "событие отношений"
+    },
+    "definitions": {
+      "en": "A life event concerning a person's relationships with others, such as beginning or ending a romantic relationship, an engagement or a friendship change.",
+      "ru": "Жизненное событие, касающееся отношений человека с другими: начало или окончание романтических отношений, помолвка или изменение дружбы."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsRelationships": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "relocation event",
+    "label": "relocation(0)",
+    "labels": {
+      "en": "relocation(0)",
+      "ru": "соб. переезд(0)"
+    },
+    "x": 2400,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "relocation event",
+      "ru": "событие переезда"
+    },
+    "definitions": {
+      "en": "A life event in which a person changes their place of living, such as moving home, moving to another town or country, or becoming homeless.",
+      "ru": "Жизненное событие, при котором человек меняет место жительства: переезд в другой дом, город или страну, или утрата жилья."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "concernsPlaceOfLiving": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "retirement",
+    "label": "retirement(0)",
+    "labels": {
+      "en": "retirement(0)",
+      "ru": "пенсия(0)"
+    },
+    "x": 1000,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "retirement",
+      "ru": "выход на пенсию"
+    },
+    "definitions": {
+      "en": "The life event of a person permanently leaving paid employment.",
+      "ru": "Жизненное событие окончательного прекращения человеком оплачиваемой работы."
+    },
+    "descriptions": {
+      "en": "- A core BIO event\n- Belongs to the career-event category",
+      "ru": "- Ключевое событие BIO\n- Относится к категории карьерных событий"
+    },
+    "essentialAttributes": {
+      "endsPaidEmployment": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> career event"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "selection",
     "label": "selection(0)",
     "labels": {
       "en": "selection(0)",
       "ru": "селекция(0)"
     },
-    "x": 400,
+    "x": 2600,
     "y": 900,
     "fixed": {
       "x": true,
@@ -1170,6 +2395,62 @@
     "relationsIn": [
       "life-management strategy -> disjointUnionOf"
     ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "societal event",
+    "label": "societal ev(0)",
+    "labels": {
+      "en": "societal ev(0)",
+      "ru": "обществ. соб(0)"
+    },
+    "x": 2800,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "personalLifeEntity_schema",
+    "namespace": "personal_life_management",
+    "names": {
+      "en": "societal event",
+      "ru": "общественное событие"
+    },
+    "definitions": {
+      "en": "A life event arising from the wider society, such as political turmoil, war, a natural disaster, discrimination or a pandemic.",
+      "ru": "Жизненное событие, возникающее в более широком обществе: политические потрясения, война, стихийное бедствие, дискриминация или пандемия."
+    },
+    "descriptions": {
+      "en": "- One of the twelve major life-event categories",
+      "ru": "- Одна из двенадцати основных категорий жизненных событий"
+    },
+    "essentialAttributes": {
+      "arisesFromSociety": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> life event"
+    ],
+    "relationsIn": [],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -1321,6 +2602,78 @@
     "id": 5
   },
   {
+    "from": "concrete",
+    "to": "event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "event",
+    "range": "concrete",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 6
+  },
+  {
+    "from": "occurrence",
+    "to": "event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "event",
+    "range": "occurrence",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 7
+  },
+  {
+    "from": "phenomenon",
+    "to": "event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "event",
+    "range": "phenomenon",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 8
+  },
+  {
     "from": "abstract",
     "to": "frame of reference",
     "label": "subclassOf",
@@ -1342,7 +2695,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 6
+    "id": 9
   },
   {
     "from": "conceptual framework",
@@ -1366,7 +2719,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 7
+    "id": 10
   },
   {
     "from": "abstract",
@@ -1390,7 +2743,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 8
+    "id": 11
+  },
+  {
+    "from": "phenomenon",
+    "to": "occurrence",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "occurrence",
+    "range": "phenomenon",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 12
   },
   {
     "from": "abstract",
@@ -1414,7 +2791,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 9
+    "id": 13
   },
   {
     "from": "conceptual framework",
@@ -1438,7 +2815,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 10
+    "id": 14
+  },
+  {
+    "from": "concrete",
+    "to": "phenomenon",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "phenomenon",
+    "range": "concrete",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 15
   },
   {
     "from": "abstract",
@@ -1462,7 +2863,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 11
+    "id": 16
   },
   {
     "from": "life-management strategy",
@@ -1486,7 +2887,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 12
+    "id": 17
   },
   {
     "from": "personal viewpoint",
@@ -1510,7 +2911,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 13
+    "id": 18
   },
   {
     "from": "life-management strategy",
@@ -1534,7 +2935,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 14
+    "id": 19
   },
   {
     "from": "life-management strategy",
@@ -1558,7 +2959,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 15
+    "id": 20
   },
   {
     "from": "life-management strategy",
@@ -1582,7 +2983,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 16
+    "id": 21
   },
   {
     "from": "optimization",
@@ -1606,7 +3007,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 17
+    "id": 22
   },
   {
     "from": "selection",
@@ -1630,7 +3031,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 18
+    "id": 23
   },
   {
     "from": "selection",
@@ -1654,7 +3055,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 19
+    "id": 24
   },
   {
     "from": "Ivan Ivanovich Ivanov perspective of consideration",
@@ -1678,7 +3079,7 @@
       "color": "#50C878"
     },
     "possible": false,
-    "id": 20
+    "id": 25
   },
   {
     "from": "Ivan Ivanovich Ivanov",
@@ -1702,7 +3103,7 @@
       "color": "#7F8C8D"
     },
     "possible": false,
-    "id": 21
+    "id": 26
   },
   {
     "from": "Ivan Ivanovich Ivanov perspective of consideration",
@@ -1726,7 +3127,7 @@
       "color": "#7F8C8D"
     },
     "possible": false,
-    "id": 22
+    "id": 27
   },
   {
     "from": "personal information management frame of reference",
@@ -1750,7 +3151,319 @@
       "color": "#7F8C8D"
     },
     "possible": false,
-    "id": 23
+    "id": 28
+  },
+  {
+    "from": "family relationship event",
+    "to": "birth",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "birth",
+    "range": "family relationship event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 29
+  },
+  {
+    "from": "life event",
+    "to": "career event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "career event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 30
+  },
+  {
+    "from": "life event",
+    "to": "death event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "death event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 31
+  },
+  {
+    "from": "death event",
+    "to": "death",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "death",
+    "range": "death event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 32
+  },
+  {
+    "from": "family relationship event",
+    "to": "divorce",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "divorce",
+    "range": "family relationship event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 33
+  },
+  {
+    "from": "life event",
+    "to": "education event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "education event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 34
+  },
+  {
+    "from": "life event",
+    "to": "family relationship event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "family relationship event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 35
+  },
+  {
+    "from": "life event",
+    "to": "financial event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "financial event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 36
+  },
+  {
+    "from": "education event",
+    "to": "graduation",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "graduation",
+    "range": "education event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 37
+  },
+  {
+    "from": "life event",
+    "to": "health event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "health event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 38
+  },
+  {
+    "from": "life event",
+    "to": "identity event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "identity event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 39
+  },
+  {
+    "from": "life event",
+    "to": "legal event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "legal event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 40
+  },
+  {
+    "from": "event",
+    "to": "life event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "life event",
+    "range": "event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 41
   },
   {
     "from": "methodological approach",
@@ -1774,7 +3487,55 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 24
+    "id": 42
+  },
+  {
+    "from": "life event",
+    "to": "lifestyle change event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "lifestyle change event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 43
+  },
+  {
+    "from": "family relationship event",
+    "to": "marriage",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "marriage",
+    "range": "family relationship event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 44
   },
   {
     "from": "concrete",
@@ -1798,7 +3559,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 25
+    "id": 45
   },
   {
     "from": "viewpoint",
@@ -1822,7 +3583,130 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 26
+    "id": 46
+  },
+  {
+    "from": "life event",
+    "to": "relationship event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "relationship event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 47
+  },
+  {
+    "from": "life event",
+    "to": "relocation event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "relocation event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 48
+  },
+  {
+    "from": "career event",
+    "to": "retirement",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "retirement",
+    "range": "career event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 49
+  },
+  {
+    "from": "life event",
+    "to": "societal event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "societal event",
+    "range": "life event",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 50
+  },
+  {
+    "id": 51,
+    "from": "person",
+    "to": "life event",
+    "label": "experiencesEvent",
+    "labels": {
+      "en": "experiencesEvent",
+      "ru": "experiencesEvent"
+    },
+    "domain": "person",
+    "range": "life event",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
   }
 ];
 
