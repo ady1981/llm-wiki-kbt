@@ -185,8 +185,6 @@ RELATION_STYLES = {
     "friendOf": {"color": "#2980B9", "dashes": False, "label": "friendOf"},
     "colleagueOf": {"color": "#16A085", "dashes": False, "label": "colleagueOf"},
     "knows": {"color": "#7D3C98", "dashes": False, "label": "knows"},
-    "hasCharacteristic": {"color": "#F39C12", "dashes": False, "label": "hasCharacteristic"},
-    "pursuesGoal": {"color": "#C0392B", "dashes": False, "label": "pursuesGoal"},
     "experiencesEvent": {"color": "#8E44AD", "dashes": False, "label": "experiencesEvent"},
 }
 
@@ -340,10 +338,9 @@ ABBREVIATIONS = {
     "life event": "life event",
     "life stage": "life stage",
     "life-management strategy": "life-mgmt str",
-    "personal characteristic": "pers charact",
-    "personal goal": "pers. goal",
     "well-being dimension": "well-being dm",
     "person": "person",
+    "personal viewpoint": "pers viewpt",
     "Ivan Ivanovich Ivanov": "I.I. Ivanov",
     "Ivan Ivanovich Ivanov perspective of consideration": "I.I. persp",
     "personal information management frame of reference": "PIM frame",
@@ -390,11 +387,6 @@ ABBREVIATIONS = {
     "graduation": "graduation",
     "marriage": "marriage",
     "retirement": "retirement",
-    # Personal characteristics.
-    "personality trait": "personality",
-    "personal value": "pers value",
-    "skill": "skill",
-    "health condition": "health cond",
 }
 
 # Russian abbreviations, keyed by the English entity name. They are preferred
@@ -423,10 +415,9 @@ RU_ABBREVIATIONS = {
     "life event": "жизн. соб.",
     "life stage": "жизн. этап",
     "life-management strategy": "страт. управ.",
-    "personal characteristic": "личн. хар.",
-    "personal goal": "личн. цель",
     "well-being dimension": "изм. благоп.",
     "person": "человек",
+    "personal viewpoint": "личн. т. зр.",
     "Ivan Ivanovich Ivanov": "И.И. Иванов",
     "Ivan Ivanovich Ivanov perspective of consideration": "персп. И.И.",
     "personal information management frame of reference": "сист. отсч. ЛИ",
@@ -473,11 +464,6 @@ RU_ABBREVIATIONS = {
     "graduation": "выпуск",
     "marriage": "брак",
     "retirement": "пенсия",
-    # Personal characteristics.
-    "personality trait": "черта личн.",
-    "personal value": "личн. ценность",
-    "skill": "навык",
-    "health condition": "сост. здоровья",
 }
 
 NODE_SPACING = 200

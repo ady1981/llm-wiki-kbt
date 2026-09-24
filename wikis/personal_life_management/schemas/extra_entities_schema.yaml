@@ -21,3 +21,126 @@
           type: array
           items:
             type: string
+
+- name: person_schema
+  extends: entity_schema
+  description: |
+    - An entity schema for the personal-life `person` entity and its instances
+    - Adds the accidental attributes that record a person's enduring characteristics, goals, life course and well-being as data, replacing the former `personal characteristic`, `personal goal`, `life course` and `well-being dimension` entity classes and their relations
+    - `personalCharacteristic` is an object grouped by kind; `personalGoal` is a list of the goals the person aims to achieve
+    - `lifeCourse` is an object grouped by part (`lifeStage`, `lifeDomain`, `lifeEvent`); `wellBeingDimension` is an object keyed by Ryff's six dimensions of positive psychological functioning
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: accidentalAttributes
+        JSONSchema:
+          description: |
+            The characteristics and goals a person carries as data rather than as linked entities.
+          properties:
+            personalCharacteristic:
+              type: object
+              description: |
+                The person's enduring characteristics, grouped by kind.
+              properties:
+                personalityTrait:
+                  type: array
+                  description: The person's personality traits.
+                  items:
+                    type: string
+                skill:
+                  type: array
+                  description: The person's learned abilities.
+                  items:
+                    type: string
+                healthCondition:
+                  type: array
+                  description: The person's physical or mental health conditions.
+                  items:
+                    type: string
+                interest:
+                  type: array
+                  description: The person's enduring interests.
+                  items:
+                    type: string
+            personalGoal:
+              type: array
+              description: |
+                The desired states or outcomes the person aims to achieve.
+              items:
+                type: string
+            lifeCourse:
+              type: object
+              description: |
+                The person's life course as data rather than as linked entities: the life stages, life domains and life events that form it.
+              properties:
+                lifeStage:
+                  type: array
+                  description: |
+                    The life stages of the person's life course, from prenatal and infancy through aging (the Charting the LifeCourse life stages, https://spinconference.org/wp-content/uploads/2021/05/CtLC-Framework_Infographic_2020.pdf).
+                  items:
+                    type: string
+                lifeDomain:
+                  type: array
+                  description: |
+                    The life domains of the person's life course: daily life and employment, community living, healthy living, safety and security, social and spirituality, advocacy and engagement (the Charting the LifeCourse life domains, https://dhhs.ne.gov/DD%20Documents/6.%20Domain%20Taxonomy.pdf).
+                  items:
+                    type: string
+                lifeEvent:
+                  type: array
+                  description: |
+                    The life events of the person's life course: birth, death, marriage, divorce, graduation, retirement and other occurrences that change the person's state of affairs.
+                  items:
+                    type: string
+              additionalProperties: true
+            wellBeingDimension:
+              type: object
+              description: |
+                The person's standing on the six dimensions of positive psychological functioning (Ryff's psychological well-being model, https://en.wikipedia.org/wiki/Six-factor_Model_of_Psychological_Well-being).
+              properties:
+                selfAcceptance:
+                  type: string
+                  description: |
+                    The well-being dimension of holding a positive attitude toward oneself, acknowledging and accepting the good and bad qualities of oneself and one's past life.
+                positiveRelationsWithOthers:
+                  type: string
+                  description: |
+                    The well-being dimension of having warm, satisfying and trusting relationships with others, with empathy, affection and intimacy.
+                autonomy:
+                  type: string
+                  description: |
+                    The well-being dimension of being self-determining and independent, able to resist social pressures and regulate behavior from within.
+                environmentalMastery:
+                  type: string
+                  description: |
+                    The well-being dimension of having a sense of mastery and competence in managing one's environment, activities and opportunities.
+                purposeInLife:
+                  type: string
+                  description: |
+                    The well-being dimension of having goals, a sense of directedness and the belief that life is meaningful.
+                personalGrowth:
+                  type: string
+                  description: |
+                    The well-being dimension of continued development, openness to new experience and realization of one's potential.
+              additionalProperties: true
+          additionalProperties: true
+
+- name: personalViewpoint_schema
+  extends: personalLifeEntity_schema
+  description: |
+    - An entity schema for the `personal viewpoint` entity and its instances
+    - Adds the accidental attribute `personalValue` recording the values held from that viewpoint, replacing the former `personal value` entity class
+  extraItemSchemaRules:
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: accidentalAttributes
+        JSONSchema:
+          description: |
+            The values held from this personal viewpoint.
+          properties:
+            personalValue:
+              type: array
+              description: |
+                The enduring beliefs about what is important or desirable held from this viewpoint.
+              items:
+                type: string
+          additionalProperties: true
