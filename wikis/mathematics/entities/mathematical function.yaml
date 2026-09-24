@@ -1,0 +1,19 @@
+name: mathematical function
+schema: mathematical_function_schema
+kind: entity
+definition: |
+  A rule-governed mapping that associates exactly one output with each input.
+description: |
+  - A special case of `transformation`: every function is a mapping, but a transformation need not be single-valued
+  - A function is `isRuleGoverned` and `isMapping` (inherited from `transformation_schema`) and additionally `assignsUniqueOutput`
+  - The arguments and values of a function are `mathematical object` instances
+  - A function is an association of a single output to each input ([Wikidata: "function"](https://www.wikidata.org/wiki/Q11348))
+essentialAttributes:
+  isRuleGoverned: true
+  isMapping: true
+  assignsUniqueOutput: true
+  wikidataItemIDStack:
+    mathematical function:
+      ID: Q11348
+accidentalAttributes:
+  entityNamespace: mathematics

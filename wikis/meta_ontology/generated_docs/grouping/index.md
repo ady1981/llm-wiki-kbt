@@ -17,6 +17,7 @@ The foundational classification primitives used to classify and schema every oth
 - invariant attribute
 - symmetry attribute
 - ID attribute
+- wikidataItemID
 
 Concept semantics:
 
@@ -53,9 +54,16 @@ Perspective framework:
 - aspect
 - facet
 
+Roles and their anchoring:
+
+- role
+- bearer
+- context
+
 Statement vocabulary:
 
 - proposition
+- claim
 - premise
 - conclusion
 - thesis
@@ -65,7 +73,9 @@ Statement vocabulary:
 - consistency
 - axiom
 - theorem
+- lemma
 - hypothesis
+- truth
 
 Design axioms:
 
@@ -86,7 +96,10 @@ Systems:
 Transformation and state:
 
 - transformation
+- abstraction
 - state
+- occurrence
+- process
 
 Reasoning:
 
@@ -94,6 +107,7 @@ Reasoning:
 - inference principle
 - deduction principle
 - induction principle
+- rule
 - rule of inference
 - argument
 - propositional argument
@@ -103,6 +117,12 @@ Reasoning:
 - law
 - deductive law
 - induction law
+- derived law
+- empirical law
+- deductive explanation of law
+- reduction to a more general law
+- interpolation of intermediate causal links
+- unification of laws
 - methodology of approximate generalization
 - methodology of reasoning by analogy
 
@@ -120,6 +140,9 @@ Inquiry problem-solving.
 - event
 - cause
 - effect
+- scientific method
+- scientific hypothesis
+- ad hoc hypothesis
 - decompositional method
 - conceptual framework
 - concern

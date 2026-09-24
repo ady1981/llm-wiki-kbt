@@ -40,6 +40,13 @@
     - The necessity of an entity must be justified: before creating an entity, establish why it is needed rather than assuming its name or mere existence calls for it.
     - The existence of the entity is not by itself enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition).
     - An entity that only restates its name, definition or relation, adding nothing specific, is not justified.
+    Entity identification by essential attributes:
+    - An entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it.
+    - An entity opts in to the strict form of the rule via `essentialAttributes.isIdentifiedByEssentialAttributes: true`: no other entity of the same class whose commitment is in effect may then share the same values of all essential attributes. The comparison uses the declared essential attribute values; the flag itself is effective on every compared entity, so it is not part of the comparison.
+    - The commitment propagates down the class hierarchy: when true on a class, every subclass, every instance of the class and every instance of any subclass is also identified by its essential attributes and must satisfy the uniqueness requirement like an explicitly opted-in entity.
+    - Changing the value of a defined essential attribute changes the entity's identity (the item becomes a different entity); this grounds the idempotence rule (no overwrites of defined attribute values).
+    - A name does not identify an entity (the same concept may carry different names: `sameIdentityAs`, translations); an ID essential attribute (e.g. `essentialAttributes.IDContent`) is the special case where a single essential attribute value identifies the entity and models its persistence.
+    - The identification rules apply equally to entity synonyms: a synonym (`sameIdentityAs` domain) is the same concept as its origin (range), must carry completely equal `essentialAttributes` (an opted-in origin's flag is part of those values, so the commitment is shared), and the uniqueness requirement counts the identity group as one entity.
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
@@ -53,6 +60,47 @@
         The `definition` field of an entity item expresses a concept's intension. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content.
     - ruleType: mustHaveAttribute
       ruleParameters: description
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: |
+            The essential attributes of the entity: the attribute values that constitute the entity's identity (see the identification rules above). The object may be empty; child entity schemas specify the concrete essential attribute keys as extra JSONSchema extensions (`allowExtraRuleParameterJSONSchema`).
+          type: object
+          properties:
+            wikidataItemID:
+              type: string
+              description: The Wikidata item ID (QID) identifying the corresponding Wikidata entity.
+            wikidataItemIDStack:
+              type: object
+              description: |
+                The Wikidata item ID (QID) stack of a class, keyed by the name of the class that
+                carries the QID: a class records its own QID under its own name, and a `sameIdentityAs`
+                synonym records it under the origin (canonical) name, since the synonym shares the
+                origin's identity. Through `subclassOf` essential-attribute inheritance the stack of a
+                class also collects the QIDs of its transitive superclasses, each keyed by its own name.
+                Instances do not use the stack: an instance of a class records its QID in `wikidataItemID`.
+              additionalProperties:
+                type: object
+                properties:
+                  ID:
+                    type: string
+                    description: The Wikidata item ID (QID) of the class named by this key.
+                required: [ID]
+                additionalProperties: false
+            isIdentifiedByEssentialAttributes:
+              type: boolean
+              description: |
+                Whether the entity commits to being identified by the values of its essential attributes — when true, no other entity of the same class whose commitment is in effect may share the same values of all essential attributes; absent or false exempts the entity. The comparison uses the declared essential attribute values, with the flag itself effective on every compared entity. The commitment is shared identity-wide: an entity's `sameIdentityAs` synonyms must carry the same flag and the same essential attribute values. The commitment also propagates down the class hierarchy: when true on a class, every subclass and every instance of the class or of any subclass is also identified by its essential attributes and must satisfy the uniqueness requirement (an explicit `true` below is an idempotent restatement; an explicit `false` contradicts the inherited value).
+          additionalProperties: true
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: accidentalAttributes
+        JSONSchema:
+          description: |
+            The accidental attributes of the entity: attribute values that do not affect the entity's identity (e.g. `entityNamespace`, `admitsDirectInstances`). The object may be empty; child entity schemas specify the concrete accidental attribute keys as extra JSONSchema extensions (`allowExtraRuleParameterJSONSchema`).
+          type: object
+          additionalProperties: true
 - name: relation_schema
   extends: item_schema
   kind: relation
@@ -194,6 +242,7 @@
   description: |
     - Describes that the `domain` term (the synonym) is the same as the `range` term (the origin) and both correspond to the same concept or instance
     - Synonym/origin convention: the `domain` entity must be almost equal to the `range` entity — `definition` and `description` must be completely equal, and all relations except `subclassOf` must be completely equal (the same relation set, in the same direction); only `subclassOf` relations may differ, because the two names may occupy different taxonomic positions
+    - The essential attribute values (`essentialAttributes`) must be completely equal: an entity is identified by the values of its essential attributes, and a synonym shares its origin's identity, so divergent essential values would assert one identity carried by two different entities
     - If the synonym gives extra essential information, it must be described in the origin entity; the synonym then restates the origin
   isSymmetric: true
   isTransitive: true
