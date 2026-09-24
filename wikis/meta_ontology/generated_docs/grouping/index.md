@@ -77,11 +77,6 @@ Statement vocabulary:
 - hypothesis
 - truth
 
-Mathematics:
-
-- mathematical function
-- abstraction
-
 Design axioms:
 
 - disjointUnionOf member subsumption axiom
@@ -101,6 +96,7 @@ Systems:
 Transformation and state:
 
 - transformation
+- abstraction
 - state
 - occurrence
 - process
@@ -129,13 +125,6 @@ Reasoning:
 - unification of laws
 - methodology of approximate generalization
 - methodology of reasoning by analogy
-
-## `mathematical`
-
-Abstract entities studied in mathematics.
-
-- mathematical concept
-- mathematical object
 
 ## `research`
 

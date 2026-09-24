@@ -1063,23 +1063,6 @@
               type: boolean
               description: Whether the entity consists of a series of events occurring over an extended period of time.
 
-- name: mathematical_function_schema
-  extends: transformation_schema
-  description: |
-    - Extends `transformation_schema` (so `isRuleGoverned` and `isMapping` are already required) and adds the requirement `essentialAttributes.assignsUniqueOutput` (boolean)
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          description: The essential attributes of the mathematical function under the logical perspective of consideration
-          required:
-            - assignsUniqueOutput
-          properties:
-            assignsUniqueOutput:
-              type: boolean
-              description: Whether the mapping associates exactly one output with each input.
-
 - name: truth_schema
   extends: attribute_schema
   description: |
@@ -1164,40 +1147,6 @@
             supportsLargerTheorem:
               type: boolean
               description: Whether the lemma is a subsidiary theorem used to prove a more complex theorem.
-
-- name: mathematical_concept_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isMathematical` (boolean)
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          description: The essential attributes of the mathematical concept under the logical perspective of consideration
-          required:
-            - isMathematical
-          properties:
-            isMathematical:
-              type: boolean
-              description: Whether the concept belongs to mathematics (an abstract entity studied mathematically).
-
-- name: mathematical_object_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isMathematicallyDescribable` (boolean)
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          description: The essential attributes of the mathematical object under the logical perspective of consideration
-          required:
-            - isMathematicallyDescribable
-          properties:
-            isMathematicallyDescribable:
-              type: boolean
-              description: Whether the object can be described using mathematical concepts or properties.
 
 - name: role_schema
   extends: namespacedEntity_schema

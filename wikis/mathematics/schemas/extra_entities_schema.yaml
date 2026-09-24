@@ -1,0 +1,50 @@
+- name: mathematical_function_schema
+  extends: transformation_schema
+  description: |
+    - Extends `transformation_schema` (so `isRuleGoverned` and `isMapping` are already required) and adds the requirement `essentialAttributes.assignsUniqueOutput` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the mathematical function under the mathematics perspective of consideration
+          required:
+            - assignsUniqueOutput
+          properties:
+            assignsUniqueOutput:
+              type: boolean
+              description: Whether the mapping associates exactly one output with each input.
+
+- name: mathematical_concept_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isMathematical` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the mathematical concept under the mathematics perspective of consideration
+          required:
+            - isMathematical
+          properties:
+            isMathematical:
+              type: boolean
+              description: Whether the concept belongs to mathematics (an abstract entity studied mathematically).
+
+- name: mathematical_object_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isMathematicallyDescribable` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the mathematical object under the mathematics perspective of consideration
+          required:
+            - isMathematicallyDescribable
+          properties:
+            isMathematicallyDescribable:
+              type: boolean
+              description: Whether the object can be described using mathematical concepts or properties.
