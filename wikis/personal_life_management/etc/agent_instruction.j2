@@ -3,10 +3,10 @@ For personal_life_management and personal_life_management_russian_translation wi
     - read the content of a note file about personal facts: {{note_file_path}}
     - refactor the wiki for the note content:
       - create required instances for existing entities
-      - create required relations for existing entities
+      - create required relations (not relation schema items) for existing entities
       - read the note file content again and decide: is it possible for every statement in the content to address an entity (an entity to which the statement can be addressed)?
           - yes:
-            - implement the 'update the addressed entity' sub-instruction (for every addressed entity and statement)
+            - execute the 'update the addressed entity' sub-instruction (for every addressed entity and statement)
             - if all the content is interpreted (covered) without loss of information?
               - yes: stop with success
               - no:
@@ -15,10 +15,10 @@ For personal_life_management and personal_life_management_russian_translation wi
           - no:
               - reason about and create new required class entities for the uncovered information
               - reason about and create new required instances for the uncovered information
-              - reason about and create new required relations for the new entities for the uncovered information
+              - reason about and create new required relation schema items and relations for the new entities for the uncovered information
               - read the note file content again and decide: is it possible for every statement in the content to address an entity (an entity to which the statement can be addressed)?
                   - yes:
-                    - implement the 'update the addressed entity' sub-instruction (for the addressed entity and the statement)
+                    - execute the 'update the addressed entity' sub-instruction (for every addressed entity and the statement)
                     - if all the content is interpreted (covered) without loss of information?
                       - yes: stop with success
                       - no:
@@ -28,12 +28,11 @@ For personal_life_management and personal_life_management_russian_translation wi
                       - explain why the content cannot be covered
                       - stop with error
 - 'update the addressed entity' sub-instruction (for an addressed entity and a statement):
-  - if the statement contradicts the existing entity description?
+  - if the statement contradicts with the existing entity description?
     - yes: raise an error
-    - no: the statement modifies the existing entity description?
+    - no: if the statement modifies the existing entity description?
       - yes: modify the existing entity description
       - no: append the statement to the existing entity description
-  - in this sub-instruction: write the note facts into existing entities (no need to create entities)
   - return
 - do not ask extra questions (raise an error with detailed explanation if you cannot proceed without an extra decision)
 - you can ONLY read files in:
