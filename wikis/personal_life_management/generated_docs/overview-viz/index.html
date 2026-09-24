@@ -61,6 +61,7 @@
 
                 <h3 data-i18n="relationTypes">Relation Types</h3>
                 <div class="legend"><div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="conceptuallyContainedIn">conceptuallyContainedIn</span></div>
+<div><span style="border-top:2px solid #808080;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="dependsOn">dependsOn</span></div>
 <div><span style="border-top:2px solid #9370DB;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="disjointUnionOf">disjointUnionOf</span></div>
 <div><span style="border-top:2px dashed #DC143C;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="disjointWith">disjointWith</span></div>
 <div><span style="border-top:2px solid #7F8C8D;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="instanceOf">instanceOf</span></div>
@@ -71,6 +72,7 @@
 
                 <h3 data-i18n="filterRelations">Filter Relations</h3>
                 <div class="filter-section"><label style="margin-right:10px;"><input type="checkbox" checked data-rel="conceptuallyContainedIn"> <span style="color:#999" data-rel-label="conceptuallyContainedIn">conceptuallyContainedIn</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="dependsOn"> <span style="color:#808080" data-rel-label="dependsOn">dependsOn</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointUnionOf"> <span style="color:#9370DB" data-rel-label="disjointUnionOf">disjointUnionOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointWith"> <span style="color:#DC143C" data-rel-label="disjointWith">disjointWith</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="instanceOf"> <span style="color:#7F8C8D" data-rel-label="instanceOf">instanceOf</span></label>
@@ -102,18 +104,18 @@
 
     <script>
         const UI_TEXT = {"en": {"title": "Personal Life Management Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф управления личной жизнью", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
-        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "disjointUnionOf": "disjointUnionOf", "subclassOf": "subclassOf", "disjointWith": "disjointWith", "instanceOf": "instanceOf", "partOf": "partOf"};
+        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "disjointUnionOf": "disjointUnionOf", "subclassOf": "subclassOf", "dependsOn": "dependsOn", "disjointWith": "disjointWith", "partOf": "partOf", "instanceOf": "instanceOf"};
         const POSSIBLE_REL_LABEL_TRANSLATIONS = {"experiencesEvent": "переживает событие", "hasCharacteristic": "обладает характеристикой", "pursuesGoal": "преследует цель"};
-        const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "partOf": {"en": "partOf", "ru": "partOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
-        const NODE_COUNT = 65;
-        const EDGE_COUNT = 131;
+        const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "partOf": {"en": "partOf", "ru": "partOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
+        const NODE_COUNT = 67;
+        const EDGE_COUNT = 146;
         const allNodes = [
   {
     "id": "abstract",
-    "label": "abstract(37)",
+    "label": "abstract(38)",
     "labels": {
-      "en": "abstract(37)",
-      "ru": "абстрактный(37)"
+      "en": "abstract(38)",
+      "ru": "абстрактный(38)"
     },
     "x": 0,
     "y": 150,
@@ -151,7 +153,11 @@
     },
     "essentialAttributes": {
       "isSpatiotemporal": false,
-      "wikidataItemID": "Q7048977"
+      "wikidataItemIDStack": {
+        "abstract": {
+          "ID": "Q7048977"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "meta",
@@ -165,6 +171,7 @@
       "event -> disjointWith",
       "phenomenon -> disjointWith",
       "conceptual framework -> subclassOf",
+      "context -> subclassOf",
       "frame of reference -> subclassOf",
       "methodological approach -> subclassOf",
       "perspective of consideration -> subclassOf",
@@ -175,7 +182,7 @@
       "personal goal -> subclassOf",
       "well-being dimension -> subclassOf"
     ],
-    "subclassCount": 37,
+    "subclassCount": 38,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -186,7 +193,7 @@
       "en": "concept frm(2)",
       "ru": "концепт. фр.(2)"
     },
-    "x": 1000,
+    "x": 400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -222,7 +229,11 @@
     },
     "essentialAttributes": {
       "organizesIdeas": true,
-      "wikidataItemID": "Q13600188"
+      "wikidataItemIDStack": {
+        "conceptual framework": {
+          "ID": "Q13600188"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -241,10 +252,10 @@
   },
   {
     "id": "concrete",
-    "label": "concrete(22)",
+    "label": "concrete(23)",
     "labels": {
-      "en": "concrete(22)",
-      "ru": "конкретный(22)"
+      "en": "concrete(23)",
+      "ru": "конкретный(23)"
     },
     "x": 200,
     "y": 150,
@@ -281,8 +292,13 @@
       "ru": "- Конкретные объекты стандартно представлены растениями, собаками и планетами, в противоположность абстрактным объектам, таким как числа, множества и идеи ([Wikipedia: \"Abstract and concrete\"](https://en.wikipedia.org/wiki/Abstract_and_concrete))"
     },
     "essentialAttributes": {
+      "isIdentifiedByEssentialAttributes": true,
       "isSpatiotemporal": true,
-      "wikidataItemID": "Q4406616"
+      "wikidataItemIDStack": {
+        "concrete": {
+          "ID": "Q4406616"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "meta",
@@ -298,16 +314,72 @@
       "phenomenon -> subclassOf",
       "person -> subclassOf"
     ],
-    "subclassCount": 22,
+    "subclassCount": 23,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "context",
+    "label": "context(7)",
+    "labels": {
+      "en": "context(7)",
+      "ru": "context(7)"
+    },
+    "x": 200,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "context",
+      "ru": "context"
+    },
+    "definitions": {
+      "en": "The setting or circumstances within which an entity exists, occurs, or is considered, and relative to which its roles and meanings are determined.",
+      "ru": "The setting or circumstances within which an entity exists, occurs, or is considered, and relative to which its roles and meanings are determined."
+    },
+    "descriptions": {
+      "en": "- Contextualism emphasizes the context in which an action, utterance, or expression occurs, holding that they can only be understood relative to that context ([Wikipedia: \"Contextualism\"](https://en.wikipedia.org/wiki/Contextualism))",
+      "ru": "- Contextualism emphasizes the context in which an action, utterance, or expression occurs, holding that they can only be understood relative to that context ([Wikipedia: \"Contextualism\"](https://en.wikipedia.org/wiki/Contextualism))"
+    },
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "life domain -> subclassOf"
+    ],
+    "subclassCount": 7,
     "partCount": 0,
     "instanceCount": 0
   },
   {
     "id": "entity",
-    "label": "entity(64)",
+    "label": "entity(66)",
     "labels": {
-      "en": "entity(64)",
-      "ru": "сущность(64)"
+      "en": "entity(66)",
+      "ru": "сущность(66)"
     },
     "x": 0,
     "y": 0,
@@ -344,7 +416,11 @@
       "ru": "- Корень иерархии подклассов: каждая сущность по умолчанию является подклассом entity\n- Сущность — это нечто существующее; в самом широком смысле это наиболее общая категория бытия, охватывающая живые существа, объекты, места, события, идеи, числа, свойства и отношения ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))"
     },
     "essentialAttributes": {
-      "wikidataItemID": "Q35120"
+      "wikidataItemIDStack": {
+        "entity": {
+          "ID": "Q35120"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "meta",
@@ -356,7 +432,7 @@
       "disjointUnionOf -> abstract"
     ],
     "relationsIn": [],
-    "subclassCount": 64,
+    "subclassCount": 66,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -368,7 +444,7 @@
       "ru": "событие(19)"
     },
     "x": 0,
-    "y": 450,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -411,6 +487,7 @@
     "relationsOut": [
       "disjointWith -> abstract",
       "subclassOf -> concrete",
+      "subclassOf -> occurrence",
       "subclassOf -> phenomenon"
     ],
     "relationsIn": [
@@ -427,7 +504,7 @@
       "en": "frame ref(1)",
       "ru": "сист. отсч.(1)"
     },
-    "x": 600,
+    "x": 1000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -486,8 +563,66 @@
       "en": "method appr(4)",
       "ru": "метод. подх.(4)"
     },
-    "x": 200,
+    "x": 600,
     "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "namespacedEntity_schema",
+    "namespace": "research",
+    "names": {
+      "en": "methodological approach",
+      "ru": "методологический подход"
+    },
+    "definitions": {
+      "en": "The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective.",
+      "ru": "Систематическая рамка методов, приёмов и процедур, используемых для рассуждения о предмете в рамках перспективы."
+    },
+    "descriptions": {
+      "en": "- Methodology is the study of research methods and the structured procedures for bringing about a goal such as acquiring knowledge; a method involves steps like choosing a sample, collecting data, and interpreting it ([Wikipedia: \"Methodology\"](https://en.wikipedia.org/wiki/Methodology))",
+      "ru": "- Методология — это изучение методов исследования и структурированных процедур достижения цели, такой как приобретение знания; метод включает шаги, например выбор выборки, сбор данных и их интерпретацию ([Wikipedia: \"Methodology\"](https://en.wikipedia.org/wiki/Methodology))"
+    },
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "conceptuallyContainedIn -> perspective of consideration",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "perspective of consideration -> hasConceptualPart",
+      "life-management strategy -> subclassOf"
+    ],
+    "subclassCount": 4,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "occurrence",
+    "label": "occurrence(20)",
+    "labels": {
+      "en": "occurrence(20)",
+      "ru": "occurrence(20)"
+    },
+    "x": 0,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -506,34 +641,39 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "occurrence_schema",
     "namespace": "logic",
     "names": {
-      "en": "methodological approach",
-      "ru": "методологический подход"
+      "en": "occurrence",
+      "ru": "occurrence"
     },
     "definitions": {
-      "en": "The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective.",
-      "ru": "Систематическая рамка методов, приёмов и процедур, используемых для рассуждения о предмете в рамках перспективы."
+      "en": "An event or happening considered as something that takes place, including its participating agents and the activities that transpire.",
+      "ru": "An event or happening considered as something that takes place, including its participating agents and the activities that transpire."
     },
     "descriptions": {
-      "en": "- Methodology is the study of research methods and the structured procedures for bringing about a goal such as acquiring knowledge; a method involves steps like choosing a sample, collecting data, and interpreting it ([Wikipedia: \"Methodology\"](https://en.wikipedia.org/wiki/Methodology))",
-      "ru": "- Методология — это изучение методов исследования и структурированных процедур достижения цели, такой как приобретение знания; метод включает шаги, например выбор выборки, сбор данных и их интерпретацию ([Wikipedia: \"Methodology\"](https://en.wikipedia.org/wiki/Methodology))"
+      "en": "- A temporal entity (something that happens), contrasted with a `state` (a condition that holds over an interval)\n- Broader than `event`: an occurrence is any taking-place, of which a bounded event is a specific case\n- Stands in causal relations: an occurrence may have a `cause` and bring about `effect`s\n- An occurrence is an event or the recorded history of events, including participating agents and transpired activities ([Wikidata: \"occurrence\"](https://www.wikidata.org/wiki/Q1190554))",
+      "ru": "- A temporal entity (something that happens), contrasted with a `state` (a condition that holds over an interval)\n- Broader than `event`: an occurrence is any taking-place, of which a bounded event is a specific case\n- Stands in causal relations: an occurrence may have a `cause` and bring about `effect`s\n- An occurrence is an event or the recorded history of events, including participating agents and transpired activities ([Wikidata: \"occurrence\"](https://www.wikidata.org/wiki/Q1190554))"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "hasTemporalOccurrence": true,
+      "wikidataItemIDStack": {
+        "occurrence": {
+          "ID": "Q1190554"
+        }
+      }
+    },
     "accidentalAttributes": {
       "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "conceptuallyContainedIn -> perspective of consideration",
-      "subclassOf -> abstract"
+      "subclassOf -> phenomenon"
     ],
     "relationsIn": [
-      "perspective of consideration -> hasConceptualPart",
-      "life-management strategy -> subclassOf"
+      "event -> subclassOf"
     ],
-    "subclassCount": 4,
+    "subclassCount": 20,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -544,7 +684,7 @@
       "en": "perspective(4)",
       "ru": "персп. рассм(4)"
     },
-    "x": 200,
+    "x": 800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -600,10 +740,10 @@
   },
   {
     "id": "phenomenon",
-    "label": "phenomenon(20)",
+    "label": "phenomenon(21)",
     "labels": {
-      "en": "phenomenon(20)",
-      "ru": "явление(20)"
+      "en": "phenomenon(21)",
+      "ru": "явление(21)"
     },
     "x": 0,
     "y": 300,
@@ -612,10 +752,10 @@
       "y": true
     },
     "color": {
-      "background": "#FF8C00",
-      "border": "#FF8C00",
+      "background": "#50C878",
+      "border": "#50C878",
       "highlight": {
-        "background": "#FF8C00",
+        "background": "#50C878",
         "border": "#000"
       }
     },
@@ -626,7 +766,7 @@
     },
     "margin": 10,
     "schema": "phenomenon_schema",
-    "namespace": "research",
+    "namespace": "logic",
     "names": {
       "en": "phenomenon",
       "ru": "явление"
@@ -641,10 +781,14 @@
     },
     "essentialAttributes": {
       "isObservable": true,
-      "wikidataItemID": "Q483247"
+      "wikidataItemIDStack": {
+        "phenomenon": {
+          "ID": "Q483247"
+        }
+      }
     },
     "accidentalAttributes": {
-      "entityNamespace": "research"
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -652,20 +796,21 @@
       "subclassOf -> concrete"
     ],
     "relationsIn": [
-      "event -> subclassOf"
+      "event -> subclassOf",
+      "occurrence -> subclassOf"
     ],
-    "subclassCount": 20,
+    "subclassCount": 21,
     "partCount": 0,
     "instanceCount": 0
   },
   {
     "id": "Ivan Ivanovich Ivanov perspective of consideration",
-    "label": "I.I. persp(1)",
+    "label": "I.I. persp(2)",
     "labels": {
-      "en": "I.I. persp(1)",
-      "ru": "персп. И.И.(1)"
+      "en": "I.I. persp(2)",
+      "ru": "персп. И.И.(2)"
     },
-    "x": 400,
+    "x": 800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -696,7 +841,7 @@
       "ru": "Всеобъемлющая рамка, через которую жизнь Ивана Ивановича Иванова наблюдается, записывается, упорядочивается, осмысляется и оценивается как одно интегрированное целое — по его устойчивым характеристикам, жизненным доменам, отношениям и событиям жизненного пути."
     },
     "descriptions": {
-      "en": "- Instance of `perspective of consideration` (this wiki's own perspective)\n- Subject/bearer: the person `Ivan Ivanovich Ivanov`\n- Frame of reference: personal information management and life-domain frameworks — Charting the LifeCourse Domain Taxonomy (University of Missouri, 2024); Ryff's psychological well-being dimensions; Freund & Baltes' selection-optimization-compensation (SOC) life-management strategies; and the FOAF, BIO, and OntoLife vocabularies for people, relationships, and biographical events",
+      "en": "- Frame of reference: personal information management and life-domain frameworks — Charting the LifeCourse Domain Taxonomy (University of Missouri, 2024); Ryff's psychological well-being dimensions; Freund & Baltes' selection-optimization-compensation (SOC) life-management strategies; and the FOAF, BIO, and OntoLife vocabularies for people, relationships, and biographical events",
       "ru": "- Субъект/носитель: человек `Ivan Ivanovich Ivanov`\n- Система отсчёта: управление личной информацией и рамки жизненных доменов — таксономия доменов Charting the LifeCourse (Университет Миссури, 2024); измерения психологического благополучия Райфф; стратегии управления жизнью «селекция–оптимизация–компенсация» (SOC) Фройнда и Балтеса; словари FOAF, BIO и OntoLife для людей, отношений и биографических событий"
     },
     "essentialAttributes": {},
@@ -705,13 +850,14 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "hasPart -> personal information management frame of reference",
       "instanceOf -> perspective of consideration"
     ],
     "relationsIn": [
       "personal information management frame of reference -> partOf"
     ],
     "subclassCount": 0,
-    "partCount": 1,
+    "partCount": 2,
     "instanceCount": 0
   },
   {
@@ -721,7 +867,7 @@
       "en": "I.I. Ivanov(0)",
       "ru": "И.И. Иванов(0)"
     },
-    "x": 400,
+    "x": 1000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -755,12 +901,13 @@
       "en": "- Instance of `person`\n- Given name: Ivan; patronymic: Ivanovich; surname: Ivanov\n- The concrete individual whose life facts this wiki records",
       "ru": "- Имя: Иван; отчество: Иванович; фамилия: Иванов\n- Конкретный индивид, факты жизни которого записывает эта вики"
     },
-    "essentialAttributes": {},
-    "accidentalAttributes": {
-      "entityNamespace": "personal_life_management",
+    "essentialAttributes": {
       "givenName": "Ivan",
       "patronymic": "Ivanovich",
       "surname": "Ivanov"
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -778,8 +925,8 @@
       "en": "adulthood(0)",
       "ru": "взрослость(0)"
     },
-    "x": 600,
-    "y": 450,
+    "x": 400,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -839,8 +986,8 @@
       "en": "advocacy(0)",
       "ru": "самоадвок.(0)"
     },
-    "x": 800,
-    "y": 450,
+    "x": 600,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -900,8 +1047,8 @@
       "en": "aging(0)",
       "ru": "старение(0)"
     },
-    "x": 1000,
-    "y": 450,
+    "x": 800,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -962,7 +1109,7 @@
       "ru": "автономия(0)"
     },
     "x": 1200,
-    "y": 450,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1023,7 +1170,7 @@
       "ru": "рождение(0)"
     },
     "x": 0,
-    "y": 900,
+    "y": 1050,
     "fixed": {
       "x": true,
       "y": true
@@ -1056,7 +1203,9 @@
       "en": "- A core BIO individual event\n- The first life event of a person's life course",
       "ru": "- Ключевое индивидуальное событие BIO\n- Первое жизненное событие в жизненном пути человека"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "isEntryIntoLife": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1076,8 +1225,8 @@
       "en": "career event(1)",
       "ru": "карьер. соб.(1)"
     },
-    "x": 400,
-    "y": 750,
+    "x": 200,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -1110,7 +1259,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsWorkingLife": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1132,8 +1283,8 @@
       "en": "comm living(0)",
       "ru": "в сообществе(0)"
     },
-    "x": 1400,
-    "y": 450,
+    "x": 1000,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -1193,7 +1344,7 @@
       "en": "compensation(0)",
       "ru": "компенсация(0)"
     },
-    "x": 200,
+    "x": 800,
     "y": 900,
     "fixed": {
       "x": true,
@@ -1251,8 +1402,8 @@
       "en": "daily life(0)",
       "ru": "повс. жизнь(0)"
     },
-    "x": 1600,
-    "y": 450,
+    "x": 1200,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -1312,8 +1463,8 @@
       "en": "death event(1)",
       "ru": "соб. смерти(1)"
     },
-    "x": 600,
-    "y": 750,
+    "x": 400,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -1346,7 +1497,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsDeath": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1368,8 +1521,8 @@
       "en": "death(0)",
       "ru": "смерть(0)"
     },
-    "x": 400,
-    "y": 900,
+    "x": 200,
+    "y": 1050,
     "fixed": {
       "x": true,
       "y": true
@@ -1402,7 +1555,9 @@
       "en": "- A core BIO individual event\n- The last life event of a person's life course",
       "ru": "- Ключевое индивидуальное событие BIO\n- Последнее жизненное событие в жизненном пути человека"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "isExitFromLife": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1422,8 +1577,8 @@
       "en": "divorce(0)",
       "ru": "развод(0)"
     },
-    "x": 600,
-    "y": 900,
+    "x": 400,
+    "y": 1050,
     "fixed": {
       "x": true,
       "y": true
@@ -1456,7 +1611,9 @@
       "en": "- A core BIO family event",
       "ru": "- Ключевое семейное событие BIO"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "dissolvesMarriage": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1476,8 +1633,8 @@
       "en": "early childh(0)",
       "ru": "ран. детство(0)"
     },
-    "x": 1800,
-    "y": 450,
+    "x": 1400,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -1537,8 +1694,8 @@
       "en": "education ev(1)",
       "ru": "образ. соб.(1)"
     },
-    "x": 800,
-    "y": 750,
+    "x": 600,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -1571,7 +1728,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsEducation": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1593,8 +1752,8 @@
       "en": "env master(0)",
       "ru": "упр. средой(0)"
     },
-    "x": 2000,
-    "y": 450,
+    "x": 1400,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1655,7 +1814,7 @@
       "ru": "сем. соб.(3)"
     },
     "x": 0,
-    "y": 750,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -1688,7 +1847,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsFamilyRelationships": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1713,7 +1874,7 @@
       "ru": "фин. соб.(0)"
     },
     "x": 1000,
-    "y": 750,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -1746,7 +1907,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsFinances": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1766,8 +1929,8 @@
       "en": "graduation(0)",
       "ru": "выпуск(0)"
     },
-    "x": 800,
-    "y": 900,
+    "x": 600,
+    "y": 1050,
     "fixed": {
       "x": true,
       "y": true
@@ -1800,7 +1963,9 @@
       "en": "- A core BIO event\n- Belongs to the education-event category",
       "ru": "- Ключевое событие BIO\n- Относится к категории образовательных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "completesEducationStage": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1820,8 +1985,8 @@
       "en": "health cond(0)",
       "ru": "сост. здоров(0)"
     },
-    "x": 2200,
-    "y": 450,
+    "x": 1600,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -1881,7 +2046,7 @@
       "ru": "соб. здоровь(0)"
     },
     "x": 1200,
-    "y": 750,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -1914,7 +2079,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsHealth": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1934,8 +2101,8 @@
       "en": "healthy liv(0)",
       "ru": "здоровье(0)"
     },
-    "x": 2400,
-    "y": 450,
+    "x": 1600,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -1996,7 +2163,7 @@
       "ru": "соб. идентич(0)"
     },
     "x": 1400,
-    "y": 750,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -2029,7 +2196,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsIdentity": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -2049,8 +2218,8 @@
       "en": "interest(0)",
       "ru": "interest(0)"
     },
-    "x": 2600,
-    "y": 450,
+    "x": 1800,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2110,7 +2279,7 @@
       "ru": "юрид. соб.(0)"
     },
     "x": 1600,
-    "y": 750,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -2143,7 +2312,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsLegalStatus": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -2158,13 +2329,13 @@
   },
   {
     "id": "life course",
-    "label": "life course(0)",
+    "label": "life course(6)",
     "labels": {
-      "en": "life course(0)",
-      "ru": "жизн. путь(0)"
+      "en": "life course(6)",
+      "ru": "жизн. путь(6)"
     },
-    "x": 1400,
-    "y": 300,
+    "x": 200,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -2203,11 +2374,22 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "dependsOn -> person",
+      "hasPart -> life domain",
+      "hasPart -> life event",
+      "hasPart -> life stage",
       "subclassOf -> abstract"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "life domain -> dependsOn",
+      "life event -> dependsOn",
+      "life stage -> dependsOn",
+      "life domain -> partOf",
+      "life event -> partOf",
+      "life stage -> partOf"
+    ],
     "subclassCount": 0,
-    "partCount": 0,
+    "partCount": 6,
     "instanceCount": 0
   },
   {
@@ -2218,7 +2400,7 @@
       "ru": "жизн. домен(6)"
     },
     "x": 200,
-    "y": 300,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2257,15 +2439,19 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "dependsOn -> life course",
       "disjointUnionOf -> daily life and employment",
       "disjointUnionOf -> community living",
       "disjointUnionOf -> healthy living",
       "disjointUnionOf -> safety and security",
       "disjointUnionOf -> social and spirituality",
       "disjointUnionOf -> advocacy and engagement",
-      "subclassOf -> abstract"
+      "partOf -> life course",
+      "subclassOf -> abstract",
+      "subclassOf -> context"
     ],
     "relationsIn": [
+      "life course -> hasPart",
       "advocacy and engagement -> subclassOf",
       "community living -> subclassOf",
       "daily life and employment -> subclassOf",
@@ -2285,7 +2471,7 @@
       "ru": "жизн. соб.(18)"
     },
     "x": 0,
-    "y": 600,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -2318,15 +2504,20 @@
       "en": "- Root class of the person-centric life-course events (the BIO approach)\n- Every life event has temporal boundaries and is an event in the meta sense",
       "ru": "- Корневой класс ориентированных на человека событий жизненного пути (подход BIO)\n- У каждого жизненного события есть временные границы; это событие в метасмысле"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "isLifeEvent": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "dependsOn -> life course",
+      "partOf -> life course",
       "subclassOf -> event"
     ],
     "relationsIn": [
+      "life course -> hasPart",
       "career event -> subclassOf",
       "death event -> subclassOf",
       "education event -> subclassOf",
@@ -2352,7 +2543,7 @@
       "ru": "жизн. этап(6)"
     },
     "x": 400,
-    "y": 300,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2391,15 +2582,18 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "dependsOn -> life course",
       "disjointUnionOf -> prenatal and infancy",
       "disjointUnionOf -> early childhood",
       "disjointUnionOf -> school age",
       "disjointUnionOf -> transition to adulthood",
       "disjointUnionOf -> adulthood",
       "disjointUnionOf -> aging",
+      "partOf -> life course",
       "subclassOf -> abstract"
     ],
     "relationsIn": [
+      "life course -> hasPart",
       "adulthood -> subclassOf",
       "aging -> subclassOf",
       "early childhood -> subclassOf",
@@ -2458,6 +2652,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "dependsOn -> person",
       "disjointUnionOf -> selection",
       "disjointUnionOf -> optimization",
       "disjointUnionOf -> compensation",
@@ -2480,7 +2675,7 @@
       "ru": "соб. смены о(0)"
     },
     "x": 1800,
-    "y": 750,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -2513,7 +2708,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsLifestyle": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -2533,8 +2730,8 @@
       "en": "marriage(0)",
       "ru": "брак(0)"
     },
-    "x": 1000,
-    "y": 900,
+    "x": 800,
+    "y": 1050,
     "fixed": {
       "x": true,
       "y": true
@@ -2567,7 +2764,9 @@
       "en": "- A core BIO family event",
       "ru": "- Ключевое семейное событие BIO"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "establishesMarriage": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -2587,7 +2786,7 @@
       "en": "optimization(0)",
       "ru": "оптимизация(0)"
     },
-    "x": 1200,
+    "x": 2000,
     "y": 900,
     "fixed": {
       "x": true,
@@ -2645,7 +2844,7 @@
       "en": "person(1)",
       "ru": "человек(1)"
     },
-    "x": 1200,
+    "x": 600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2679,7 +2878,9 @@
       "en": "- A concrete, instantiable entity kind introduced for this wiki\n- The bearer of a life course; individual persons are instances of this kind\n- Aligns with the person notion of the FOAF vocabulary",
       "ru": "- Конкретный, инстанцируемый вид сущности, введённый для этой вики\n- Носитель жизненного пути; отдельные люди — экземпляры этого вида\n- Соответствует понятию person в словаре FOAF"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "isHuman": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -2688,6 +2889,11 @@
       "subclassOf -> concrete"
     ],
     "relationsIn": [
+      "life course -> dependsOn",
+      "life-management strategy -> dependsOn",
+      "personal characteristic -> dependsOn",
+      "personal goal -> dependsOn",
+      "well-being dimension -> dependsOn",
       "Ivan Ivanovich Ivanov -> instanceOf"
     ],
     "subclassCount": 0,
@@ -2701,8 +2907,8 @@
       "en": "pers charact(5)",
       "ru": "личн. хар.(5)"
     },
-    "x": 800,
-    "y": 300,
+    "x": 600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -2741,6 +2947,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "dependsOn -> person",
       "disjointUnionOf -> personality trait",
       "disjointUnionOf -> personal value",
       "disjointUnionOf -> skill",
@@ -2766,8 +2973,8 @@
       "en": "pers. goal(0)",
       "ru": "личн. цель(0)"
     },
-    "x": 1600,
-    "y": 300,
+    "x": 1200,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -2806,6 +3013,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "dependsOn -> person",
       "subclassOf -> abstract"
     ],
     "relationsIn": [],
@@ -2820,8 +3028,8 @@
       "en": "pers growth(0)",
       "ru": "личн. рост(0)"
     },
-    "x": 2800,
-    "y": 450,
+    "x": 2000,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2881,7 +3089,7 @@
       "en": "PIM frame(0)",
       "ru": "сист. отсч. (0)"
     },
-    "x": 2000,
+    "x": 1800,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2924,7 +3132,9 @@
       "instanceOf -> frame of reference",
       "partOf -> Ivan Ivanovich Ivanov perspective of consideration"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "Ivan Ivanovich Ivanov perspective of consideration -> hasPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -2936,8 +3146,8 @@
       "en": "pers value(0)",
       "ru": "личн. ценнос(0)"
     },
-    "x": 3000,
-    "y": 450,
+    "x": 2200,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -2996,8 +3206,8 @@
       "en": "personality(0)",
       "ru": "черта личн.(0)"
     },
-    "x": 3200,
-    "y": 450,
+    "x": 2400,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -3056,8 +3266,8 @@
       "en": "pos relation(0)",
       "ru": "поз. отн.(0)"
     },
-    "x": 3400,
-    "y": 450,
+    "x": 2600,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -3117,8 +3327,8 @@
       "en": "prenatal(0)",
       "ru": "пренат. пер.(0)"
     },
-    "x": 3600,
-    "y": 450,
+    "x": 2000,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -3178,8 +3388,8 @@
       "en": "purpose(0)",
       "ru": "цель в жиз.(0)"
     },
-    "x": 3800,
-    "y": 450,
+    "x": 2800,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -3240,7 +3450,7 @@
       "ru": "соб. отношен(0)"
     },
     "x": 2200,
-    "y": 750,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -3273,7 +3483,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsRelationships": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -3294,7 +3506,7 @@
       "ru": "соб. переезд(0)"
     },
     "x": 2400,
-    "y": 750,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -3327,7 +3539,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "concernsPlaceOfLiving": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -3347,8 +3561,8 @@
       "en": "retirement(0)",
       "ru": "пенсия(0)"
     },
-    "x": 1400,
-    "y": 900,
+    "x": 1000,
+    "y": 1050,
     "fixed": {
       "x": true,
       "y": true
@@ -3381,7 +3595,9 @@
       "en": "- A core BIO event\n- Belongs to the career-event category",
       "ru": "- Ключевое событие BIO\n- Относится к категории карьерных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "endsPaidEmployment": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -3401,8 +3617,8 @@
       "en": "safety & sec(0)",
       "ru": "безопасность(0)"
     },
-    "x": 4000,
-    "y": 450,
+    "x": 2200,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -3462,8 +3678,8 @@
       "en": "school age(0)",
       "ru": "школ. возр.(0)"
     },
-    "x": 4200,
-    "y": 450,
+    "x": 2400,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -3523,7 +3739,7 @@
       "en": "selection(0)",
       "ru": "селекция(0)"
     },
-    "x": 1600,
+    "x": 2600,
     "y": 900,
     "fixed": {
       "x": true,
@@ -3581,8 +3797,8 @@
       "en": "self-accept(0)",
       "ru": "самопринятие(0)"
     },
-    "x": 4400,
-    "y": 450,
+    "x": 3000,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -3642,8 +3858,8 @@
       "en": "skill(0)",
       "ru": "навык(0)"
     },
-    "x": 4600,
-    "y": 450,
+    "x": 3200,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -3702,8 +3918,8 @@
       "en": "soc & spirit(0)",
       "ru": "духовность(0)"
     },
-    "x": 4800,
-    "y": 450,
+    "x": 2600,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -3763,8 +3979,8 @@
       "en": "societal ev(0)",
       "ru": "обществ. соб(0)"
     },
-    "x": 2600,
-    "y": 750,
+    "x": 2800,
+    "y": 900,
     "fixed": {
       "x": true,
       "y": true
@@ -3797,7 +4013,9 @@
       "en": "- One of the twelve major life-event categories",
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "arisesFromSociety": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -3817,8 +4035,8 @@
       "en": "to adulthood(0)",
       "ru": "переход в вз(0)"
     },
-    "x": 5000,
-    "y": 450,
+    "x": 2800,
+    "y": 750,
     "fixed": {
       "x": true,
       "y": true
@@ -3878,8 +4096,8 @@
       "en": "well-being d(6)",
       "ru": "изм. благоп.(6)"
     },
-    "x": 600,
-    "y": 300,
+    "x": 400,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -3918,6 +4136,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "dependsOn -> person",
       "disjointUnionOf -> self-acceptance",
       "disjointUnionOf -> positive relations with others",
       "disjointUnionOf -> autonomy",
@@ -4061,6 +4280,30 @@
     "id": 4
   },
   {
+    "from": "abstract",
+    "to": "context",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "context",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 5
+  },
+  {
     "from": "concrete",
     "to": "event",
     "label": "subclassOf",
@@ -4082,7 +4325,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 5
+    "id": 6
+  },
+  {
+    "from": "occurrence",
+    "to": "event",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "event",
+    "range": "occurrence",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 7
   },
   {
     "from": "phenomenon",
@@ -4106,7 +4373,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 6
+    "id": 8
   },
   {
     "from": "abstract",
@@ -4130,7 +4397,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 7
+    "id": 9
   },
   {
     "from": "conceptual framework",
@@ -4154,7 +4421,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 8
+    "id": 10
   },
   {
     "from": "abstract",
@@ -4178,7 +4445,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 9
+    "id": 11
+  },
+  {
+    "from": "phenomenon",
+    "to": "occurrence",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "occurrence",
+    "range": "phenomenon",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 12
   },
   {
     "from": "abstract",
@@ -4202,7 +4493,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 10
+    "id": 13
   },
   {
     "from": "conceptual framework",
@@ -4226,7 +4517,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 11
+    "id": 14
   },
   {
     "from": "concrete",
@@ -4250,7 +4541,199 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 12
+    "id": 15
+  },
+  {
+    "from": "life course",
+    "to": "person",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "life course",
+    "range": "person",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 16
+  },
+  {
+    "from": "life domain",
+    "to": "life course",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "life domain",
+    "range": "life course",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 17
+  },
+  {
+    "from": "life event",
+    "to": "life course",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "life event",
+    "range": "life course",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 18
+  },
+  {
+    "from": "life stage",
+    "to": "life course",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "life stage",
+    "range": "life course",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 19
+  },
+  {
+    "from": "life-management strategy",
+    "to": "person",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "life-management strategy",
+    "range": "person",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 20
+  },
+  {
+    "from": "personal characteristic",
+    "to": "person",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "personal characteristic",
+    "range": "person",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 21
+  },
+  {
+    "from": "personal goal",
+    "to": "person",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "personal goal",
+    "range": "person",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 22
+  },
+  {
+    "from": "well-being dimension",
+    "to": "person",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "well-being dimension",
+    "range": "person",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 23
   },
   {
     "from": "life domain",
@@ -4274,7 +4757,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 13
+    "id": 24
   },
   {
     "from": "life domain",
@@ -4298,7 +4781,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 14
+    "id": 25
   },
   {
     "from": "life domain",
@@ -4322,7 +4805,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 15
+    "id": 26
   },
   {
     "from": "life domain",
@@ -4346,7 +4829,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 16
+    "id": 27
   },
   {
     "from": "life domain",
@@ -4370,7 +4853,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 17
+    "id": 28
   },
   {
     "from": "life domain",
@@ -4394,7 +4877,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 18
+    "id": 29
   },
   {
     "from": "life stage",
@@ -4418,7 +4901,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 19
+    "id": 30
   },
   {
     "from": "life stage",
@@ -4442,7 +4925,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 20
+    "id": 31
   },
   {
     "from": "life stage",
@@ -4466,7 +4949,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 21
+    "id": 32
   },
   {
     "from": "life stage",
@@ -4490,7 +4973,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 22
+    "id": 33
   },
   {
     "from": "life stage",
@@ -4514,7 +4997,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 23
+    "id": 34
   },
   {
     "from": "life stage",
@@ -4538,7 +5021,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 24
+    "id": 35
   },
   {
     "from": "life-management strategy",
@@ -4562,7 +5045,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 25
+    "id": 36
   },
   {
     "from": "life-management strategy",
@@ -4586,7 +5069,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 26
+    "id": 37
   },
   {
     "from": "life-management strategy",
@@ -4610,7 +5093,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 27
+    "id": 38
   },
   {
     "from": "personal characteristic",
@@ -4634,7 +5117,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 28
+    "id": 39
   },
   {
     "from": "personal characteristic",
@@ -4658,7 +5141,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 29
+    "id": 40
   },
   {
     "from": "personal characteristic",
@@ -4682,7 +5165,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 30
+    "id": 41
   },
   {
     "from": "personal characteristic",
@@ -4706,7 +5189,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 31
+    "id": 42
   },
   {
     "from": "personal characteristic",
@@ -4730,7 +5213,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 32
+    "id": 43
   },
   {
     "from": "well-being dimension",
@@ -4754,7 +5237,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 33
+    "id": 44
   },
   {
     "from": "well-being dimension",
@@ -4778,7 +5261,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 34
+    "id": 45
   },
   {
     "from": "well-being dimension",
@@ -4802,7 +5285,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 35
+    "id": 46
   },
   {
     "from": "well-being dimension",
@@ -4826,7 +5309,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 36
+    "id": 47
   },
   {
     "from": "well-being dimension",
@@ -4850,7 +5333,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 37
+    "id": 48
   },
   {
     "from": "well-being dimension",
@@ -4874,7 +5357,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 38
+    "id": 49
   },
   {
     "from": "adulthood",
@@ -4898,7 +5381,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 39
+    "id": 50
   },
   {
     "from": "autonomy",
@@ -4922,7 +5405,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 40
+    "id": 51
   },
   {
     "from": "autonomy",
@@ -4946,7 +5429,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 41
+    "id": 52
   },
   {
     "from": "autonomy",
@@ -4970,7 +5453,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 42
+    "id": 53
   },
   {
     "from": "community living",
@@ -4994,7 +5477,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 43
+    "id": 54
   },
   {
     "from": "community living",
@@ -5018,7 +5501,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 44
+    "id": 55
   },
   {
     "from": "community living",
@@ -5042,7 +5525,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 45
+    "id": 56
   },
   {
     "from": "community living",
@@ -5066,7 +5549,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 46
+    "id": 57
   },
   {
     "from": "daily life and employment",
@@ -5090,7 +5573,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 47
+    "id": 58
   },
   {
     "from": "daily life and employment",
@@ -5114,7 +5597,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 48
+    "id": 59
   },
   {
     "from": "daily life and employment",
@@ -5138,7 +5621,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 49
+    "id": 60
   },
   {
     "from": "daily life and employment",
@@ -5162,7 +5645,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 50
+    "id": 61
   },
   {
     "from": "daily life and employment",
@@ -5186,7 +5669,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 51
+    "id": 62
   },
   {
     "from": "early childhood",
@@ -5210,7 +5693,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 52
+    "id": 63
   },
   {
     "from": "early childhood",
@@ -5234,7 +5717,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 53
+    "id": 64
   },
   {
     "from": "early childhood",
@@ -5258,7 +5741,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 54
+    "id": 65
   },
   {
     "from": "early childhood",
@@ -5282,7 +5765,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 55
+    "id": 66
   },
   {
     "from": "environmental mastery",
@@ -5306,7 +5789,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 56
+    "id": 67
   },
   {
     "from": "environmental mastery",
@@ -5330,7 +5813,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 57
+    "id": 68
   },
   {
     "from": "healthy living",
@@ -5354,7 +5837,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 58
+    "id": 69
   },
   {
     "from": "healthy living",
@@ -5378,7 +5861,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 59
+    "id": 70
   },
   {
     "from": "healthy living",
@@ -5402,7 +5885,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 60
+    "id": 71
   },
   {
     "from": "interest",
@@ -5426,7 +5909,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 61
+    "id": 72
   },
   {
     "from": "interest",
@@ -5450,7 +5933,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 62
+    "id": 73
   },
   {
     "from": "interest",
@@ -5474,7 +5957,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 63
+    "id": 74
   },
   {
     "from": "interest",
@@ -5498,7 +5981,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 64
+    "id": 75
   },
   {
     "from": "optimization",
@@ -5522,7 +6005,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 65
+    "id": 76
   },
   {
     "from": "personal value",
@@ -5546,7 +6029,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 66
+    "id": 77
   },
   {
     "from": "personal value",
@@ -5570,7 +6053,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 67
+    "id": 78
   },
   {
     "from": "personality trait",
@@ -5594,7 +6077,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 68
+    "id": 79
   },
   {
     "from": "personality trait",
@@ -5618,7 +6101,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 69
+    "id": 80
   },
   {
     "from": "personality trait",
@@ -5642,7 +6125,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 70
+    "id": 81
   },
   {
     "from": "positive relations with others",
@@ -5666,7 +6149,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 71
+    "id": 82
   },
   {
     "from": "positive relations with others",
@@ -5690,7 +6173,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 72
+    "id": 83
   },
   {
     "from": "positive relations with others",
@@ -5714,7 +6197,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 73
+    "id": 84
   },
   {
     "from": "positive relations with others",
@@ -5738,7 +6221,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 74
+    "id": 85
   },
   {
     "from": "prenatal and infancy",
@@ -5762,7 +6245,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 75
+    "id": 86
   },
   {
     "from": "prenatal and infancy",
@@ -5786,7 +6269,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 76
+    "id": 87
   },
   {
     "from": "prenatal and infancy",
@@ -5810,7 +6293,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 77
+    "id": 88
   },
   {
     "from": "prenatal and infancy",
@@ -5834,7 +6317,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 78
+    "id": 89
   },
   {
     "from": "prenatal and infancy",
@@ -5858,7 +6341,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 79
+    "id": 90
   },
   {
     "from": "purpose in life",
@@ -5882,7 +6365,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 80
+    "id": 91
   },
   {
     "from": "safety and security",
@@ -5906,7 +6389,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 81
+    "id": 92
   },
   {
     "from": "safety and security",
@@ -5930,7 +6413,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 82
+    "id": 93
   },
   {
     "from": "school age",
@@ -5954,7 +6437,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 83
+    "id": 94
   },
   {
     "from": "school age",
@@ -5978,7 +6461,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 84
+    "id": 95
   },
   {
     "from": "school age",
@@ -6002,7 +6485,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 85
+    "id": 96
   },
   {
     "from": "selection",
@@ -6026,7 +6509,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 86
+    "id": 97
   },
   {
     "from": "selection",
@@ -6050,7 +6533,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 87
+    "id": 98
   },
   {
     "from": "self-acceptance",
@@ -6074,7 +6557,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 88
+    "id": 99
   },
   {
     "from": "self-acceptance",
@@ -6098,7 +6581,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 89
+    "id": 100
   },
   {
     "from": "self-acceptance",
@@ -6122,7 +6605,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 90
+    "id": 101
   },
   {
     "from": "self-acceptance",
@@ -6146,7 +6629,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 91
+    "id": 102
   },
   {
     "from": "self-acceptance",
@@ -6170,7 +6653,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 92
+    "id": 103
   },
   {
     "from": "skill",
@@ -6194,7 +6677,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 93
+    "id": 104
   },
   {
     "from": "social and spirituality",
@@ -6218,7 +6701,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 94
+    "id": 105
   },
   {
     "from": "transition to adulthood",
@@ -6242,7 +6725,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 95
+    "id": 106
   },
   {
     "from": "transition to adulthood",
@@ -6266,79 +6749,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 96
-  },
-  {
-    "from": "Ivan Ivanovich Ivanov",
-    "to": "person",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Ivan Ivanovich Ivanov",
-    "range": "person",
-    "color": {
-      "color": "#7F8C8D"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#7F8C8D"
-    },
-    "possible": false,
-    "id": 97
-  },
-  {
-    "from": "Ivan Ivanovich Ivanov perspective of consideration",
-    "to": "perspective of consideration",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Ivan Ivanovich Ivanov perspective of consideration",
-    "range": "perspective of consideration",
-    "color": {
-      "color": "#7F8C8D"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#7F8C8D"
-    },
-    "possible": false,
-    "id": 98
-  },
-  {
-    "from": "personal information management frame of reference",
-    "to": "frame of reference",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "personal information management frame of reference",
-    "range": "frame of reference",
-    "color": {
-      "color": "#7F8C8D"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#7F8C8D"
-    },
-    "possible": false,
-    "id": 99
+    "id": 107
   },
   {
     "from": "Ivan Ivanovich Ivanov perspective of consideration",
@@ -6362,7 +6773,151 @@
       "color": "#50C878"
     },
     "possible": false,
-    "id": 100
+    "id": 108
+  },
+  {
+    "from": "life course",
+    "to": "life domain",
+    "label": "partOf",
+    "labels": {
+      "en": "partOf",
+      "ru": "partOf"
+    },
+    "relType": "partOf",
+    "domain": "life domain",
+    "range": "life course",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    },
+    "possible": false,
+    "id": 109
+  },
+  {
+    "from": "life course",
+    "to": "life event",
+    "label": "partOf",
+    "labels": {
+      "en": "partOf",
+      "ru": "partOf"
+    },
+    "relType": "partOf",
+    "domain": "life event",
+    "range": "life course",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    },
+    "possible": false,
+    "id": 110
+  },
+  {
+    "from": "life course",
+    "to": "life stage",
+    "label": "partOf",
+    "labels": {
+      "en": "partOf",
+      "ru": "partOf"
+    },
+    "relType": "partOf",
+    "domain": "life stage",
+    "range": "life course",
+    "color": {
+      "color": "#50C878"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#50C878"
+    },
+    "possible": false,
+    "id": 111
+  },
+  {
+    "from": "Ivan Ivanovich Ivanov",
+    "to": "person",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Ivan Ivanovich Ivanov",
+    "range": "person",
+    "color": {
+      "color": "#7F8C8D"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#7F8C8D"
+    },
+    "possible": false,
+    "id": 112
+  },
+  {
+    "from": "Ivan Ivanovich Ivanov perspective of consideration",
+    "to": "perspective of consideration",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Ivan Ivanovich Ivanov perspective of consideration",
+    "range": "perspective of consideration",
+    "color": {
+      "color": "#7F8C8D"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#7F8C8D"
+    },
+    "possible": false,
+    "id": 113
+  },
+  {
+    "from": "personal information management frame of reference",
+    "to": "frame of reference",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "personal information management frame of reference",
+    "range": "frame of reference",
+    "color": {
+      "color": "#7F8C8D"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#7F8C8D"
+    },
+    "possible": false,
+    "id": 114
   },
   {
     "from": "family relationship event",
@@ -6386,7 +6941,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 101
+    "id": 115
   },
   {
     "from": "life event",
@@ -6410,7 +6965,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 102
+    "id": 116
   },
   {
     "from": "life event",
@@ -6434,7 +6989,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 103
+    "id": 117
   },
   {
     "from": "death event",
@@ -6458,7 +7013,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 104
+    "id": 118
   },
   {
     "from": "family relationship event",
@@ -6482,7 +7037,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 105
+    "id": 119
   },
   {
     "from": "life event",
@@ -6506,7 +7061,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 106
+    "id": 120
   },
   {
     "from": "life event",
@@ -6530,7 +7085,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 107
+    "id": 121
   },
   {
     "from": "life event",
@@ -6554,7 +7109,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 108
+    "id": 122
   },
   {
     "from": "education event",
@@ -6578,7 +7133,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 109
+    "id": 123
   },
   {
     "from": "life event",
@@ -6602,7 +7157,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 110
+    "id": 124
   },
   {
     "from": "life event",
@@ -6626,7 +7181,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 111
+    "id": 125
   },
   {
     "from": "life event",
@@ -6650,7 +7205,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 112
+    "id": 126
   },
   {
     "from": "abstract",
@@ -6674,7 +7229,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 113
+    "id": 127
   },
   {
     "from": "abstract",
@@ -6698,7 +7253,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 114
+    "id": 128
+  },
+  {
+    "from": "context",
+    "to": "life domain",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "life domain",
+    "range": "context",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 129
   },
   {
     "from": "event",
@@ -6722,7 +7301,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 115
+    "id": 130
   },
   {
     "from": "abstract",
@@ -6746,7 +7325,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 116
+    "id": 131
   },
   {
     "from": "methodological approach",
@@ -6770,7 +7349,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 117
+    "id": 132
   },
   {
     "from": "life event",
@@ -6794,7 +7373,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 118
+    "id": 133
   },
   {
     "from": "family relationship event",
@@ -6818,7 +7397,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 119
+    "id": 134
   },
   {
     "from": "concrete",
@@ -6842,7 +7421,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 120
+    "id": 135
   },
   {
     "from": "abstract",
@@ -6866,7 +7445,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 121
+    "id": 136
   },
   {
     "from": "abstract",
@@ -6890,7 +7469,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 122
+    "id": 137
   },
   {
     "from": "life event",
@@ -6914,7 +7493,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 123
+    "id": 138
   },
   {
     "from": "life event",
@@ -6938,7 +7517,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 124
+    "id": 139
   },
   {
     "from": "career event",
@@ -6962,7 +7541,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 125
+    "id": 140
   },
   {
     "from": "life event",
@@ -6986,7 +7565,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 126
+    "id": 141
   },
   {
     "from": "abstract",
@@ -7010,10 +7589,10 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 127
+    "id": 142
   },
   {
-    "id": 128,
+    "id": 143,
     "from": "person",
     "to": "life event",
     "label": "experiencesEvent",
@@ -7040,7 +7619,7 @@
     "hidden": true
   },
   {
-    "id": 129,
+    "id": 144,
     "from": "person",
     "to": "personal characteristic",
     "label": "hasCharacteristic",
@@ -7067,7 +7646,7 @@
     "hidden": true
   },
   {
-    "id": 130,
+    "id": 145,
     "from": "person",
     "to": "personal goal",
     "label": "pursuesGoal",
