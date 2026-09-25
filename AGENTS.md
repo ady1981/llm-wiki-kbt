@@ -108,6 +108,15 @@ A wiki `wikis/{wiki}` folder consist of:
 - Schema extension is allowed (without overwriting of existing defined attribute values)
 - Schema extension is subsumption for relation items: an item declared with an extending relation schema also asserts the extended relation (e.g. `a conceptuallyContainedIn b` entails `a partOf b`; `b hasConceptualPart a` entails `b hasPart a`), so the generic relation item is not duplicated alongside the specific one
 
+### No calculable text
+
+- item text (`description`, annotations) must not restate data that can be calculated from the item's own structured data; such text is a duplicate and must be omitted
+- calculable data: for a relation schema or relation item — `domain`/`range`, `domainGuard`/`rangeGuard`, `isSymmetric`/`isTransitive`/`isFunctional`/`isInverseFunctional`, `aggregationType`, `extends`; for an entity item — already-declared essential/accidental attribute values and relations
+- therefore `Domain: …` / `Range: …` labels, `Extends {schema}` sentences, guard-level statements, boolean-flag prose (non-symmetric / non-transitive / non-functional) and `aggregationType` prose (`AGGREGATION: union`) must not be written
+- item text must not cite line numbers of corpus files (`{file}.yaml:NN`): a line number is calculated from the file and goes stale on every edit; cite the item name instead
+- keep only what cannot be derived from the item's structured data: semantics, guards/axioms, modeling conventions, examples and rationale
+- authoring guidance only; not enforced by `etc/probes/` (apply by hand)
+
 ### `meta_ontology_self_consistency` pipeline
 
 - the pipeline is: example (`examples/*.yaml`) → discussion (`generated_docs/example_discussion/NNN.md`) → `concern`, `hypothesis`, `problem` entities → relations

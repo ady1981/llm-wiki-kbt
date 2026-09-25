@@ -4,7 +4,7 @@
 
 - name: spatiallyLocatedIn_schema
   extends: partOf_schema
-  description: This relation describes a relationship where the domain entity is physically or spatially located within the boundaries of the range entity. Domain and range must be concrete entities.
+  description: This relation describes a relationship where the domain entity is physically or spatially located within the boundaries of the range entity.
   domain: [concrete]
   range: [concrete]
 
@@ -61,8 +61,7 @@
 - name: instanceDependsOn_schema
   extends: relation_schema
   description: |
-    - The instance-level counterpart of `dependsOn_schema`: describes that the `domain` entity (an instance) existentially depends on the `range` entity (an instance)
-    - This is the same relation as `dependsOn` but on instance level only
+    - The instance-level counterpart of `dependsOn_schema`: describes that the `domain` entity existentially depends on the `range` entity
   domainGuard: instance
   rangeGuard: instance
   isSymmetric: false
@@ -130,7 +129,7 @@
     - This relation describes a relationship where the domain entity is supported by / has as observation the range entity
     - It enforces the observation guard (guard 2): every induction law instance must have at least one hasObservation link
     - It enforces the observation-schema constraint (guard 6): every linked observation must conform to observation_schema — and transitively to aspectedEntity_schema
-    - The domain is deliberately narrowed to induction law: deductive laws are justified by logical entailment rather than evidential support (see deductive law) and MUST NOT take hasObservation links
+    - Deductive laws are justified by logical entailment rather than evidential support (see deductive law) and MUST NOT take hasObservation links
     - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its observation, not necessarily to a named individual observation; this class-name-as-range convention is chosen for hasObservation to keep the schema robust to observation-instance naming
   domain:
     - induction law
@@ -141,7 +140,7 @@
 - name: appliesInferencePrinciple_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity applies the range entity (an inference principle) to its evidences or premises, or prescribes it as the inferential passage it realizes
+    - This relation describes a relationship where the domain entity applies the range entity to its evidences or premises, or prescribes it as the inferential passage it realizes
     - It enforces the principle guard (guard 3): every induction law instance must name the inference principle applied to its evidences via exactly one appliesInferencePrinciple link, where the named range is a subclass of inference principle (an induction-type principle); symmetrically, every deductive law instance names a subclass of inference principle (a deduction-type principle) applied to its premises
     - A proof applies the deduction principle: like a deductive law, the proof names the deduction-type principle governing its inferential passage
     - A methodological approach applies the inference principle that governs its inferential passage: the synthetic (progressive) method applies the deduction principle, and the analytic (regressive) method applies the induction principle
@@ -157,10 +156,9 @@
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity is the propositional formulation of the range entity
-    - It makes explicit the claim of premise.yaml:10 — "evidence becomes a premise only when formulated as a proposition inside an inference": a premise (a proposition positioned as the input of an inference) is the propositional formulation of an observation
-    - Non-symmetric and non-transitive: the proposition formulates the observation, not vice versa, and formulation chains do not compose transitively
-    - Domain is given as CLASS NAMES — subclasses of premise and premise instances satisfy the domain; an instance links to the class that types its premise, not necessarily to a named individual premise
-    - Range is given as CLASS NAMES — subclasses of observation and observation instances satisfy the range; an instance links to the class that types its observation, not necessarily to a named individual observation
+    - It makes explicit the claim of `premise` — "evidence becomes a premise only when formulated as a proposition inside an inference": a premise (a proposition positioned as the input of an inference) is the propositional formulation of an observation
+    - Domain is given as CLASS NAMES — subclasses and instances satisfy the domain; an instance links to the class that types its premise, not necessarily to a named individual premise
+    - Range is given as CLASS NAMES — subclasses and instances satisfy the range; an instance links to the class that types its observation, not necessarily to a named individual observation
     - NOTE: this class-name-as-range convention reuses the deliberate pattern chosen for hasObservation_schema and appliesInferencePrinciple_schema; any subclass-of-domain / subclass-of-range is a valid value
   isSymmetric: false
   isTransitive: false
@@ -173,13 +171,10 @@
 - name: observes_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (an observation) is the noticing or perceiving of the range entity (a phenomenon)
-    - It formalizes the definition of observation as "information obtained by noticing or perceiving a phenomenon" (observation.yaml:5) and makes explicit the phenomenon an observation is evidence about
+    - This relation describes a relationship where the domain entity is the noticing or perceiving of the range entity
+    - It formalizes the definition of observation as "information obtained by noticing or perceiving a phenomenon" and makes explicit the phenomenon an observation is evidence about
     - Complementary to the indirect evidential path: an induction law generalizesOver a phenomenon, mediated by the observations linked to it via hasObservation
     - The observation is an abstract item, while the phenomenon is a concrete, observable event/fact/appearance — the relation ties the epistemic item to the concrete item it is of
-    - INSTANCE-LEVEL ONLY: domain and range are guarded to instance level; no class-to-class relation item is created by this schema (a relation schema does not assert any relation by itself)
-    - Non-symmetric and non-transitive: the observation is of the phenomenon, not vice versa, and there is no transitive composition
-    - Non-functional and non-inverse-functional: one observation may bear on several phenomena, and one phenomenon may be observed by many observations
   domain:
     - observation
   range:
@@ -196,8 +191,6 @@
   description: |
     - This relation describes a relationship where the domain entity is established as the lawlike range entity
     - It makes explicit the law-vs-general-statement transition noted in general statement.yaml and induction law.yaml: a general statement, once established through inductive reasoning as a lawlike regularity, becomes a law (specifically an induction law when induced from observations)
-    - Direction: domain (general statement) is the pre-law form; range (law) is the lawlike establishment of that general statement
-    - Non-symmetric and non-transitive: the lawlike establishment is a one-way transition, and establishment chains do not compose transitively
     - Range is given as CLASS NAMES — subclasses satisfy the range; an entity links to the entity that types its established law, reusing the class-name-as-range convention chosen for hasObservation_schema and appliesInferencePrinciple_schema
   isSymmetric: false
   isTransitive: false
@@ -211,8 +204,8 @@
   description: |
     - A relation schema for the causal relation — the fundamental necessitarian link between a cause and its effect
     - Captures the counterfactual dependence: if the cause had not occurred, the effect would not have occurred
-    - Domain and range are broad (entity) since any entity type can stand in causal relations (events, processes, states, objects acting as causal agents)
-    - Direct causation is not transitive (causal chains are), symmetric, functional, or inverse-functional
+    - Any entity type can stand in causal relations (events, processes, states, objects acting as causal agents)
+    - Direct causation is not transitive (causal chains are)
   domain:
     - entity
   range:
@@ -226,8 +219,8 @@
   extends: relation_schema
   description: |
     Describes a relation of consistency (logical compatibility) between
-    two conclusion instances. This symmetric relation indicates the instances
-    are logically compatible and can be simultaneously true without contradiction.
+    two instances. The instances are logically compatible and can be
+    simultaneously true without contradiction.
   domain:
     - conclusion
   range:
@@ -242,10 +235,8 @@
 - name: implements_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a concrete event) implements the range entity (a research methodology type)
+    - This relation describes a relationship where the domain entity implements the range entity
     - Connects concrete research instances to their abstract methodological types
-    - Domain: concrete events (experiment, observational study)
-    - Range: abstract research methodologies (experimental research, observational research)
   domain:
     - event
   range:
@@ -274,8 +265,6 @@
   description: |
     - This relation describes a relationship where the domain entity is supported by evidence such that it contributes to the establishment of the lawlike range entity
     - It makes explicit the hypothesis-to-law evidential pathway: a hypothesis, when confirmed through inductive reasoning from evidence, supports the establishment of a law (specifically an induction law)
-    - Direction: domain (hypothesis) is the testable candidate; range (law) is the lawlike regularity that the evidence supports
-    - Non-symmetric and non-transitive: the evidential support is a one-way relationship
     - Range uses class-name-as-range convention
   domain:
     - hypothesis
@@ -308,9 +297,6 @@
   description: |
     A relation where the domain entity has the
     range entity as one of its atomic outputs
-    One research may have multiple results (non-functional)
-    Domain: research
-    Range: entity
   domain:
     - research
   range:
@@ -322,11 +308,7 @@
 
 - name: hasPremise_schema
   extends: hasStructuralPart_schema
-  description: |
-    - This relation describes the structural parts of an argument — the premises that serve as inputs to inference (propositional or quantifier logic)
-    - Extends hasStructuralPart_schema (the backward-directional counterpart of structuralPartOf_schema) because premises are essential constituents: an argument cannot function as an argument without them
-    - Non-functional: an argument can have multiple premises
-    - Non-inverse-functional: a premise can belong to multiple arguments
+  description: This relation describes the structural parts of an argument — the premises that serve as inputs to inference (propositional or quantifier logic)
   domain:
     - argument
   range:
@@ -337,13 +319,7 @@
 
 - name: hasConclusion_schema
   extends: hasStructuralPart_schema
-  description: |
-    - This relation describes the structural parts of an argument — the conclusions derived from premises via inference (propositional or quantifier logic)
-    - Extends hasStructuralPart_schema (the backward-directional counterpart of structuralPartOf_schema) because conclusions are essential constituents: an argument cannot function as an argument without them
-    - Domain: argument — the generic reasoning structure whose essential mark is `isPremiseConclusionStructure`; its specific logical forms (`propositional argument`, `quantified argument`) satisfy the domain as subclasses
-    - Range: conclusion (and subclasses like general statement, law, etc.)
-    - Non-functional: an argument can have multiple conclusions (though typically one)
-    - Non-inverse-functional: a conclusion can belong to multiple arguments
+  description: This relation describes the structural parts of an argument — the conclusions derived from premises via inference (propositional or quantifier logic)
   domain:
     - argument
   range:
@@ -356,16 +332,9 @@
   extends: hasStructuralPart_schema
   description: >
     Describes a structural part relationship where the domain entity
-    (a quantified argument) contains the range entity (a quantified statement)
-    as one of its premises or conclusions — the quantified statement is an
-    essential constituent that gives the argument its quantificational character.
-    Extends hasStructuralPart_schema (the backward-directional counterpart of
-    structuralPartOf_schema) because a quantified argument cannot function as
-    a quantified argument without quantified statements.
-    Domain: quantified argument
-    Range: quantified statement
-    Non-functional: an argument can have multiple quantified statements
-    Non-inverse-functional: a quantified statement can belong to multiple arguments
+    contains the range entity as one of its premises or conclusions — the
+    quantified statement is an essential constituent that gives the argument
+    its quantificational character.
   domain:
     - quantified argument
   range:
@@ -378,11 +347,8 @@
   description: |
     - This relation describes a relationship where the domain entity has the range entity as its content
     - A concern is a propositional attitude — one is concerned that the hypothesis may hold; this relation makes the content explicit
-    - Domain: concern instances
-    - Range: hypothesis instances — hypothesis is the ONLY possible content type for a concern; other statement kinds (proposition, law, etc.) are not valid content
+    - Hypothesis is the ONLY possible content type for a concern; other statement kinds (proposition, law, etc.) are not valid content
     - REQUIREMENT GUARD (content presence): every concern instance MUST have at least one concernHasHypothesis link — a concern cannot exist without hypothesis content. This is a soft constraint enforced at instance validation time.
-    - Non-symmetric, non-transitive, non-functional: a concern may carry multiple hypotheses
-    - AGGREGATION: union (multiple range values = any one valid, not cross-product)
     - GUARD (content-argument alignment): If the concern also has a concernIsExpressedAs link to an argument, the hypotheses linked via concernHasHypothesis SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of that argument. This is a soft constraint enforced at instance validation time.
   domain:
     - concern
@@ -397,12 +363,9 @@
 - name: concernIsExpressedAs_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a concern or its instances) is expressed as the range entity (an argument)
+    - This relation describes a relationship where the domain entity is expressed as the range entity
     - Some concerns have structured hypothesis content (e.g., a concern whose hypotheses jointly imply a conclusion) — this relation captures that structure
-    - Non-symmetric, non-transitive
     - Range uses CLASS NAMES convention
-    - FUNCTIONAL: Exactly one structured expression per concern (isFunctional: true)
-    - AGGREGATION: union (multiple range values = any one valid, not cross-product)
     - GUARD (content-argument alignment): The hypotheses linked via concernHasHypothesis from the same concern SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of the linked argument. This is a soft constraint enforced at instance validation time.
   domain:
     - concern
@@ -417,9 +380,8 @@
 - name: isFormulaOf_schema
   extends: relation_schema
   description: |
-    This relation describes a relationship where the domain entity (formula instances)
-    is the formal symbolic expression of the range entity (a proposition,
-    or other abstract entity).
+    This relation describes a relationship where the domain entity
+    is the formal symbolic expression of the range entity.
     A formula expresses the statement in a precise formal notation.
   domain:
     - formula
@@ -436,7 +398,7 @@
 - name: escalates_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a concern) escalates into the range entity (a problem)
+    - This relation describes a relationship where the domain entity escalates into the range entity
     - It captures the escalation semantics: if the concern's hypothesis content holds (the concern's hypothesis is true), the concern escalates into a problem
   domain:
     - concern
@@ -450,8 +412,7 @@
 
 - name: notEscalates_schema
   extends: relation_schema
-  description: |
-    - This relation describes a relationship where the domain entity (a concern) does not escalate into the range entity (a problem)
+  description: This relation describes a relationship where the domain entity does not escalate into the range entity
   domain:
     - concern
   range:
@@ -474,7 +435,7 @@
 - name: generalizesOver_schema
   extends: relation_schema
   description: |
-    This relation describes a relationship where the domain entity (an induction law instances) generalizes over the range entity.
+    This relation describes a relationship where the domain entity generalizes over the range entity.
   domain:
     - induction law
   range:
@@ -490,12 +451,9 @@
     - This relation describes a relationship where the domain entity provides a systematic explanation of the range entity
     - Meaning of "to explain": to explain something (the range, the explanandum) is to make it intelligible by giving an account of why it is so — to answer a "why" question about it by exhibiting the reasons, causes, or general laws that account for it
     - Explanation is modeled on the deductive-nomological (covering-law) model (Hempel & Oppenheim 1948): the range item is entailed by an explanans containing at least one general law together with antecedent conditions — an item is explained when it can be deduced from or subsumed under a general law, and a law is explained when it is reduced to a more general law
-    - Domain is the explanans (the explanatory account: a theory, or a hypothesis); range is the explanandum (the item to be explained: a phenomenon, or a law)
+    - Domain is the explanans (the explanatory account); the range is the explanandum (the item to be explained)
     - Explanation is the converse face of prediction: the covering-law model treats explanation and prediction as structurally identical, but the `explains` relation is asserted to account for an item already given rather than to forecast it
     - A theory explains a broad class of phenomena and the laws it subsumes; a hypothesis explains the phenomenon it is proposed to account for
-    - Not restricted to a single domain/range pair: each domain→range combination holds independently (`aggregationType: union`)
-    - Non-symmetric and non-transitive: explanation is a one-way relationship and explanatory chains do not compose transitively
-    - Non-functional and non-inverse-functional: one theory explains many phenomena, and one phenomenon may be explained by several theories or hypotheses
   domain:
     - theory
     - hypothesis
@@ -513,11 +471,9 @@
 - name: proves_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a proof) establishes the truth of the range entity (a proposition) by deductive demonstration
+    - This relation describes a relationship where the domain entity establishes the truth of the range entity by deductive demonstration
     - It makes explicit the definition of theorem — a proposition proved from axioms through deductive reasoning: a proposition becomes a theorem through a proof
     - The proof's target is its thesis: a proof depends on its thesis and, when successful, proves it
-    - Non-symmetric and non-transitive: the proof establishes the proposition, not vice versa, and proving chains do not compose transitively
-    - Non-functional: a proof may prove several propositions (e.g. corollaries); non-inverse-functional: a proposition may have many proofs
   domain:
     - proof
   range:
@@ -532,9 +488,8 @@
 - name: transforms_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a transformation) acts on and carries the range entity (its subject) into another form or state
+    - This relation describes a relationship where the domain entity acts on and carries the range entity (its subject) into another form or state
     - It makes explicit what a transformation transforms: the entity (or system) it is applied to
-    - Non-symmetric and non-transitive: the transformation acts on the entity, not vice versa, and acting chains do not compose transitively
   domain:
     - transformation
   range:
@@ -547,9 +502,8 @@
 - name: isPreservedUnder_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (an invariant attribute) keeps the same value under the range entity (a transformation)
+    - This relation describes a relationship where the domain entity keeps the same value under the range entity
     - It makes explicit the `isPreservedUnderModification` essential attribute of `invariant attribute`: the modification against which the attribute is preserved is a transformation
-    - Non-symmetric and non-transitive: the attribute is preserved under the transformation, not vice versa
   domain:
     - invariant attribute
   range:
@@ -562,9 +516,8 @@
 - name: isSelfMappingUnder_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a symmetry attribute) holds because the range entity (a transformation) maps the entity onto itself
+    - This relation describes a relationship where the domain entity holds because the range entity maps the entity onto itself
     - It makes explicit the `isSelfMappingUnderTransformation` essential attribute of `symmetry attribute`: the transformation under which the entity is mapped onto itself
-    - Non-symmetric and non-transitive: the attribute is the symmetry, the transformation is what realizes it, and realization chains do not compose transitively
   domain:
     - symmetry attribute
   range:
@@ -577,10 +530,8 @@
 - name: hasInitialState_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a transformation) starts from the range entity (its initial state)
+    - This relation describes a relationship where the domain entity starts from the range entity
     - It makes explicit the input side of a transformation: the state a system is in before the transformation is applied
-    - Non-symmetric and non-transitive: the transformation starts from the state, not vice versa
-    - Functional: a transformation has at most one initial state; non-inverse-functional: several transformations may share an initial state
   domain:
     - transformation
   range:
@@ -593,10 +544,8 @@
 - name: hasFinalState_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a transformation) ends in the range entity (its final state)
+    - This relation describes a relationship where the domain entity ends in the range entity
     - It makes explicit the output side of a transformation: the state a system is in after the transformation is applied
-    - Non-symmetric and non-transitive: the transformation ends in the state, not vice versa
-    - Functional: a transformation has at most one final state; non-inverse-functional: several transformations may share a final state
   domain:
     - transformation
   range:
@@ -609,11 +558,9 @@
 - name: hasCurrentState_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a problem) is characterized by the range entity (its current state) — the state the system is actually in
+    - This relation describes a relationship where the domain entity is characterized by the range entity — the state the system is actually in
     - It makes explicit the current-state side of the problem definition (problem.yaml): a problem is a question or gap characterized by a discrepancy between a current state and a desired state; a `solution` resolves the problem by eliminating that discrepancy
     - Parallel to hasInitialState_schema (the input side of a transformation): the current state is the "where we are" pole of the discrepancy
-    - Non-symmetric and non-transitive: the problem is characterized by the state, not vice versa
-    - Functional: a problem has at most one current state; non-inverse-functional: several problems may share a current state
   domain:
     - problem
   range:
@@ -626,11 +573,9 @@
 - name: hasDesiredState_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity (a problem) is characterized by the range entity (its desired state) — the state the system is to be brought into
+    - This relation describes a relationship where the domain entity is characterized by the range entity — the state the system is to be brought into
     - It makes explicit the desired-state side of the problem definition (problem.yaml): a problem is a question or gap characterized by a discrepancy between a current state and a desired state; a `solution` resolves the problem by eliminating that discrepancy
     - Parallel to hasFinalState_schema (the output side of a transformation): the desired state is the "where we want to be" pole of the discrepancy
-    - Non-symmetric and non-transitive: the problem is characterized by the state, not vice versa
-    - Functional: a problem has at most one desired state; non-inverse-functional: several problems may share a desired state
   domain:
     - problem
   range:
