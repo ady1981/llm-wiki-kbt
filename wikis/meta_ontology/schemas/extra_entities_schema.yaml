@@ -1035,3 +1035,66 @@
               type: boolean
               description: Whether the method proceeds from given consequences back to their principles (grounds).
 
+- name: fact_schema
+  extends: abstract_schema
+  description: |
+    - Truthmaker schema: a fact is an abstract obtaining state of affairs that grounds the truth of a proposition, linked from a proposition by `correspondsTo_schema`
+    - A fact is not a proposition: a proposition represents and may be false, while a fact obtains; the classes are disjoint
+    - Guard: `isObtaining` MUST be true — an obtaining (actual) state of affairs, not a merely possible one
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required: [isObtaining]
+          properties:
+            isObtaining:
+              type: boolean
+              description: Whether the state of affairs obtains (is actual) rather than being merely possible.
+
+- name: concrete_fact_schema
+  extends: concrete_schema
+  description: |
+    - A concrete fact is a spatiotemporal obtaining state of affairs — the concrete realization of an abstract `fact`, linked by `realizes_schema`
+    - `fact` (abstract) and `concrete fact` (concrete) are disjoint through the abstract/concrete partition, so the concrete counterpart is related, not subsumed
+    - Guard: `isObtaining` MUST be true
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required: [isObtaining]
+          properties:
+            isObtaining:
+              type: boolean
+              description: Whether the state of affairs obtains (is actual) rather than being merely possible.
+
+- name: grounded_proposition_schema
+  extends: proposition_schema
+  description: |
+    - A grounded proposition is a proposition that has a fact as its truthmaker
+    - Guard: `isGrounded` MUST be true — only a proposition that is grounded corresponds to a fact and is grounded by it
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required: [isGrounded]
+          properties:
+            isGrounded:
+              type: boolean
+              description: Whether the proposition has a fact as its truthmaker (is grounded).
+
+- name: fact_checking_method_schema
+  extends: NSEntity_schema
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required: [checksClaimsAgainstFacts]
+          properties:
+            checksClaimsAgainstFacts:
+              type: boolean
+              description: Whether the method determines whether a claim or proposition corresponds to a fact.
+
