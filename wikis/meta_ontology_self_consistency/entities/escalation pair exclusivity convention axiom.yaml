@@ -1,0 +1,12 @@
+name: escalation pair exclusivity convention axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that `escalates` and `notEscalates` are complementary: exactly one holds for a concern-problem pair, and the pair is generated from the discussion frontmatter, so exclusivity is enforced by the generation convention rather than by a schema guard.
+description: |
+  - The pipeline writes one relation item per concern-problem pair from the `isEscalated` flag, so a pair cannot carry both relations at once
+  - Two-direction consistency is therefore a property of the generated corpus, not of the relation schemas
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

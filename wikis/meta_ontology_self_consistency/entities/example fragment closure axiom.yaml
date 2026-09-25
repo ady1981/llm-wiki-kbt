@@ -1,0 +1,12 @@
+name: example fragment closure axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that an example file is a fragment: a class it references need not be declared or anchored within the same file, because the class is resolved from its defining location in the base ontology or another example.
+description: |
+  - A referenced class such as a deduction principle or a quantified statement superclass is anchored where it is defined, not repeated in every example that mentions it
+  - The subclass edges that support a described distinction may likewise live in another file, so their absence from one example does not make the described structure accidentally external
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic
