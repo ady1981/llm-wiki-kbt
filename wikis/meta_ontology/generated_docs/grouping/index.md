@@ -130,6 +130,21 @@ Reasoning:
 - progressive method
 - regressive method
 
+Logical errors:
+
+- logical error
+- homonymia error
+- deduction error
+- fundamentalis error
+- petitio principii error
+- circulus in demonstrando error
+- induction error
+- fallacia fictae universalitatis
+- simple enumeration induction error
+- analogy error
+- paralogism
+- sophism
+
 ## `research`
 
 Inquiry problem-solving.

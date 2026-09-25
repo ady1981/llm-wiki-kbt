@@ -1,0 +1,15 @@
+name: deduction error
+schema: NSEntity_schema
+kind: entity
+definition: |-
+  A logical error in the passage from premises to a conclusion by deductive inference.
+description: |
+  - Covers mistakes at each link of a deductive chain: an unsupported starting point, a conclusion assumed in advance, or a circular demonstration
+  - A deduction may be formally valid yet still erroneous because a premise is false; the mistake then lies in accepting the premise rather than in the step of inference
+  - Contrasted with induction error and analogy error, where the mistake lies in the ampliative passage from particular cases
+  - ([Wikipedia: "Deductive reasoning"](https://en.wikipedia.org/wiki/Deductive_reasoning))
+essentialAttributes:
+  isLogicalError: true
+  occursInDeduction: true
+accidentalAttributes:
+  entityNamespace: logic

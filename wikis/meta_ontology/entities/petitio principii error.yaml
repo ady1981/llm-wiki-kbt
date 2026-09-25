@@ -1,0 +1,15 @@
+name: petitio principii error
+schema: NSEntity_schema
+kind: entity
+definition: |-
+  A deduction error in which the conclusion to be proved is assumed, explicitly or covertly, among the premises.
+description: |
+  - Latin for "a request for the starting point"; traditionally called begging the question
+  - The argument is deductively valid yet epistemically idle: it gives no independent support for the conclusion, because the conclusion already appears among its own premises
+  - Detected by trying to accept the premises while rejecting the conclusion: if this is impossible because the conclusion is one of the premises, the error is present
+  - ([Wikipedia: "Begging the question"](https://en.wikipedia.org/wiki/Begging_the_question))
+essentialAttributes:
+  isLogicalError: true
+  assumesConclusion: true
+accidentalAttributes:
+  entityNamespace: logic
