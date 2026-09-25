@@ -1,0 +1,12 @@
+name: non instantiability representation convention axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a class that admits no direct instances is marked by the accidental attribute `accidentalAttributes.admitsDirectInstances: false`, so non-instantiability is represented by an entity attribute rather than by a dedicated non-instantiability relation.
+description: |
+  - The `instanceOf_schema` guard requires its range class to admit direct instances, so `admitsDirectInstances: false` is the marker that blocks an instanceOf edge to a non-instantiable class
+  - A class intended to be non-instantiable receives the marker where the example is written, so the marker's absence from a placeholder is deferred content rather than an unrepresentable notion
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

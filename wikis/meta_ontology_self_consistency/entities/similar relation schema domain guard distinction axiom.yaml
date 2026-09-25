@@ -1,0 +1,12 @@
+name: similar relation schema domain guard distinction axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that the distinction between similar relation schemas is enforced structurally by their domain guards: each schema fixes the domain type it belongs to, so asserting a link under the wrong schema violates that schema's guard rather than passing undetected and relying on author discipline alone.
+description: |
+  - `hypothesisHasObservation_schema` fixes its domain to `hypothesis`, while induction-law `hasObservation_schema` fixes its domain to `induction law`, so a mismatched evidence link fails the guard
+  - The shared observation range does not merge the schemas: their domains keep the two evidential relations distinct
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

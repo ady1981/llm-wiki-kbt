@@ -1,0 +1,12 @@
+name: premise formulation materialization convention axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a propositional formulation entity is materialized only for the observation whose proposition enters the explicit inference, while the remaining observations are grounded as evidence by the law's `hasObservation` links and need no premise entity of their own.
+description: |
+  - Evidence becomes a premise only when its proposition is used in the inference, so one materialized premise does not leave the other observations ungrounded
+  - The unformulated observations remain evidence through `hasObservation`, and their premise entities are added when their propositions are reasoned over
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

@@ -1,0 +1,12 @@
+name: hypothesis confirmation status relation axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a hypothesis carries no truth or confirmation attribute: whether it is confirmed or refuted is expressed relationally by which supporting and falsifying observation links and which `hypothesisSupportsLaw` link hold, so an unresolved status is the absence of those relations rather than an inexpressible property.
+description: |
+  - Truth support is carried by `hypothesisHasObservation`, false support by `hypothesisHasFalsifyingObservation`, and contribution to a law by `hypothesisSupportsLaw`
+  - A hypothesis with none of these links is simply unconfirmed by design, so no separate confirmation attribute is needed
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

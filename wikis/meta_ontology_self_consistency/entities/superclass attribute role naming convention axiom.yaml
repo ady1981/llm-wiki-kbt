@@ -1,0 +1,12 @@
+name: superclass attribute role naming convention axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a mirror attribute such as `superclass` (and likewise `wholeClass`) names a semantic role rather than a fixed endpoint: it mirrors the range on the forward relation and the domain on the declared inverse, so the endpoint it copies is determined by the relation direction while the role it names stays stable.
+description: |
+  - `superclass` names the superclass role, so it mirrors the `range` in `subclassOf_schema` and the `domain` in `superclassOf_schema`, which are the two sides of one declared inverse
+  - Reading the attribute through the declared inverse recovers the same superclass entity in both directions, so the differing endpoint is not a conflicting convention
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic
