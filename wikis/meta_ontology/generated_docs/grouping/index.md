@@ -125,6 +125,10 @@ Reasoning:
 - unification of laws
 - methodology of approximate generalization
 - methodology of reasoning by analogy
+- synthetic method
+- analytic method
+- progressive method
+- regressive method
 
 ## `research`
 

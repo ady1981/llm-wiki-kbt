@@ -1166,3 +1166,37 @@
               type: boolean
               description: Whether the entity is what it is only in relation to other entities within a context, rather than by intrinsic features of its bearer.
 
+- name: syntheticMethod_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.derivesConsequencesFromPrinciples` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the synthetic method under the logical perspective of consideration
+          required:
+            - derivesConsequencesFromPrinciples
+          properties:
+            derivesConsequencesFromPrinciples:
+              type: boolean
+              description: Whether the method proceeds from principles (grounds) to their consequences.
+
+- name: analyticMethod_schema
+  extends: namespacedEntity_schema
+  description: |
+    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.derivesPrinciplesFromConsequences` (boolean)
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          description: The essential attributes of the analytic method under the logical perspective of consideration
+          required:
+            - derivesPrinciplesFromConsequences
+          properties:
+            derivesPrinciplesFromConsequences:
+              type: boolean
+              description: Whether the method proceeds from given consequences back to their principles (grounds).
+

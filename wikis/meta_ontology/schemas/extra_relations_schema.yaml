@@ -141,12 +141,14 @@
 - name: appliesInferencePrinciple_schema
   extends: relation_schema
   description: |
-    - This relation describes a relationship where the domain entity applies the range entity to its evidences or premises
+    - This relation describes a relationship where the domain entity applies the range entity (an inference principle) to its evidences or premises, or prescribes it as the inferential passage it realizes
     - It enforces the principle guard (guard 3): every induction law instance must name the inference principle applied to its evidences via exactly one appliesInferencePrinciple link, where the named range is a subclass of inference principle (an induction-type principle); symmetrically, every deductive law instance names a subclass of inference principle (a deduction-type principle) applied to its premises
     - A proof applies the deduction principle: like a deductive law, the proof names the deduction-type principle governing its inferential passage
+    - A methodological approach applies the inference principle that governs its inferential passage: the synthetic (progressive) method applies the deduction principle, and the analytic (regressive) method applies the induction principle
   domain:
     - law
     - proof
+    - methodological approach
   range:
     - principle
   aggregationType: union
