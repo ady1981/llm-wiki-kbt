@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Review probe for ady1981/llm-wiki-ktb: checks the YAML corpus against the rules
+"""Review probe for a wiki: checks the YAML corpus against the rules
 the repository states about itself (AGENTS.md, primary_schema, axiom entities)."""
 import json
 import sys
