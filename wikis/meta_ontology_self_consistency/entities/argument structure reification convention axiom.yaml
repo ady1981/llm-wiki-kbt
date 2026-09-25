@@ -1,0 +1,12 @@
+name: argument structure reification convention axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a principle or argument may link its premises and conclusion by the generic `conceptuallyContainedIn` relation, and a dedicated argument entity with `hasPremise`/`hasConclusion` is only one way to model the structure; the generic containment already expresses the composition.
+description: |
+  - The syllogism's premises and conclusion are linked by conceptual containment, which carries the structure without a separate argument entity
+  - A dedicated `argument` entity and its relations may refine the model; their absence is not a missing structure
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

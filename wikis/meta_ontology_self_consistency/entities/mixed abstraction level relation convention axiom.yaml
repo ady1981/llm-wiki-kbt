@@ -1,0 +1,12 @@
+name: mixed abstraction level relation convention axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a relation may join a class-level endpoint to an instance-level endpoint when each endpoint passes its own guard: the abstraction level is a property of an endpoint alone and need not match across the two sides of a relation.
+description: |
+  - The domain guard and the range guard are declared independently, so a class-level domain and an instance-level range may stand in one relation by design
+  - The level of each endpoint is fixed by its `instanceOf` relation; a dedicated relation between endpoints of the same level can refine the specific case without invalidating the generic relation
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

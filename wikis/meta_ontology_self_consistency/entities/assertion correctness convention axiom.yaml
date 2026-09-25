@@ -1,0 +1,12 @@
+name: assertion correctness convention axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that an asserted relation carries the author's correctness commitment through `is_correct`, and its warrant is the supporting definition, axiom or argument text; the ontology does not require a mechanical derivation to assert a relation.
+description: |
+  - `is_correct` records whether the relation holds in the example, not why; the warrant is carried by the entities and axioms referenced in the text
+  - A validator checks the presence and consistency of the flag, not the derivation, so a manually asserted consistency or validity is the intended representation
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

@@ -5,6 +5,7 @@ definition: |
   A concern that facets are parts of aspects rather than of the frame (for example price_facet partOf buyer_aspect and not partOf commercial_transaction_frame), so that the frame to aspect to facet chain is transitive only if partOf is transitive, which it is not declared to be
 description: |
   - Considered whether the containment of facets in the frame should be made explicit instead of relying on undeclared transitivity
+  - Its hypothesis content holds, yet it does not escalate into a problem because the meta ontology resolves the concern by design via the part whole transitivity axiom: `partOf`/`hasPart` is not declared transitive, so the chain records two memberships and not a direct facet-in-frame relation
 essentialAttributes:
   hasHypothesisContent: true
 accidentalAttributes:

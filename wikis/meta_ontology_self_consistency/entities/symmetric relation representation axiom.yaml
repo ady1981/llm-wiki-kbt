@@ -1,0 +1,12 @@
+name: symmetric relation representation axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a symmetric relation may be asserted in one direction alone: given `R` declared `isSymmetric`, `a R b` and `b R a` express the same fact, so a one-directional assertion is complete and a bidirectional pair is a consistent dual representation rather than a duplicate.
+description: |
+  - A relation declared `isSymmetric` (such as `consistentWith`, `byInstancesEquivalentTo` or `oppositeTo`) carries no information in its reverse edge
+  - A reader or validator that follows the `isSymmetric` declaration recovers the missing direction, so an author may keep either or both directions
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic
