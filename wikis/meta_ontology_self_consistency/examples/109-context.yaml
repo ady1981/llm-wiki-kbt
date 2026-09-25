@@ -1,0 +1,43 @@
+- name: university context
+  kind: entity
+  schema: entity_schema
+  definition: The setting of a university with its enrolment rules, courses and offices, relative to which the student role has its meaning
+  description: |
+    - A context instance under the logical perspective of consideration
+    - The network of relationships that defines the role
+    - Classified as an instance of context
+
+- name: university context instanceOf context
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - university context
+  range:
+    - context
+
+- name: student role in context
+  kind: entity
+  schema: role_schema
+  definition: The position of being a student, defined only relative to the university context that recognizes enrolment and course participation
+  description: |
+    - A role instance under the logical perspective of consideration
+    - It exists only within the context that determines its meaning
+    - Classified as an instance of role
+  essentialAttributes:
+    isRelationallyDependent: true
+
+- name: student role in context instanceOf role
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - student role in context
+  range:
+    - role
+
+- name: student role in context instanceDependsOn university context
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - student role in context
+  range:
+    - university context

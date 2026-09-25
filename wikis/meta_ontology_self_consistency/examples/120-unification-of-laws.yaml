@@ -1,0 +1,66 @@
+- name: oxidation unification of laws
+  kind: entity
+  schema: entity_schema
+  definition: The explanation of combustion and the rusting of iron by subsuming both under the higher unifying concept oxidation
+  description: |
+    - A unification of laws instance under the logical perspective of consideration
+    - Both processes are processes of combination with oxygen, subsumed under one more general concept
+    - Classified as an instance of unification of laws
+
+- name: oxidation unification of laws instanceOf unification of laws
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - oxidation unification of laws
+  range:
+    - unification of laws
+
+- name: combustion law
+  kind: entity
+  schema: entity_schema
+  definition: The lawlike statement describing combustion as a process of combination with oxygen
+  description: |
+    - A law instance under the logical perspective of consideration
+    - One of the laws united by the higher concept oxidation
+    - Classified as an instance of law
+
+- name: combustion law instanceOf law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - combustion law
+  range:
+    - law
+
+- name: rusting law
+  kind: entity
+  schema: entity_schema
+  definition: The lawlike statement describing the rusting of iron as a process of combination with oxygen
+  description: |
+    - A law instance under the logical perspective of consideration
+    - One of the laws united by the higher concept oxidation
+    - Classified as an instance of law
+
+- name: rusting law instanceOf law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rusting law
+  range:
+    - law
+
+- name: oxidation unification of laws hasPart combustion law
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - oxidation unification of laws
+  range:
+    - combustion law
+
+- name: oxidation unification of laws hasPart rusting law
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - oxidation unification of laws
+  range:
+    - rusting law

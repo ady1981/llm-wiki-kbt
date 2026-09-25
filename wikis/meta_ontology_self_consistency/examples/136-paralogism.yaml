@@ -1,0 +1,24 @@
+- name: unintended circular reasoning
+  kind: entity
+  schema: entity_schema
+  definition: A circular chain of reasoning advanced in good faith by an author who believes it correct, through inattention or ignorance of the rules of logic
+  description: |
+    - A paralogism instance under the logical perspective of consideration
+    - The mistake is a genuine error rather than a device of persuasion
+    - Classified as an instance of paralogism and of logical error
+
+- name: unintended circular reasoning instanceOf paralogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - unintended circular reasoning
+  range:
+    - paralogism
+
+- name: unintended circular reasoning instanceOf logical error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - unintended circular reasoning
+  range:
+    - logical error

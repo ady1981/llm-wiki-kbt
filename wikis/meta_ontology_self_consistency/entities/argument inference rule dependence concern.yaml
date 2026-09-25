@@ -1,0 +1,13 @@
+name: argument inference rule dependence concern
+schema: concern_schema
+kind: entity
+definition: |
+  The concern that an argument's existential dependence on the rule of inference licensing its passage is asserted only by an instance-level relation, with nothing in the argument's structure requiring it
+description: |
+  - The argument entity carries the guard that an instance MUST assert an `instanceDependsOn` link to a rule of inference instance
+  - The guard is a documentation-level obligation; an argument item can be asserted without any licensing rule, leaving the inferential passage unjustified
+  - Non-escalating by the `argument structure reification convention axiom`: the dependence is asserted where the inference is made, so its absence is an authoring omission rather than a structural inconsistency
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: logic

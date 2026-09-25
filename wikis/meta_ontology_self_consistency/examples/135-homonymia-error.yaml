@@ -1,0 +1,24 @@
+- name: bank equivocation
+  kind: entity
+  schema: entity_schema
+  definition: The logical error of using the word "bank" for a river bank in one premise and for a financial institution in the conclusion, so the shared word stands for different concepts
+  description: |
+    - A homonymia error instance under the logical perspective of consideration
+    - The inference is only apparent: the premises do not really support the conclusion
+    - Classified as an instance of homonymia error and of logical error
+
+- name: bank equivocation instanceOf homonymia error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - bank equivocation
+  range:
+    - homonymia error
+
+- name: bank equivocation instanceOf logical error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - bank equivocation
+  range:
+    - logical error

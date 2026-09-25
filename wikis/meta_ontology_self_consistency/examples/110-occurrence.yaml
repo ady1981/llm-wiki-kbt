@@ -1,0 +1,45 @@
+- name: this collision occurrence
+  kind: entity
+  schema: occurrence_schema
+  definition: The taking-place of two vehicles colliding at a particular place and time, including the participating agents and the activities that transpired
+  description: |
+    - An occurrence instance under the logical perspective of consideration
+    - A temporal entity that may stand in causal relations
+    - Classified as an instance of occurrence
+  essentialAttributes:
+    hasTemporalOccurrence: true
+
+- name: this collision occurrence instanceOf occurrence
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - this collision occurrence
+  range:
+    - occurrence
+
+- name: this dent occurrence
+  kind: entity
+  schema: occurrence_schema
+  definition: The taking-place of a dent appearing in the front bumper as a result of the collision
+  description: |
+    - An occurrence instance under the logical perspective of consideration
+    - Brought about by the collision
+    - Classified as an instance of occurrence
+  essentialAttributes:
+    hasTemporalOccurrence: true
+
+- name: this dent occurrence instanceOf occurrence
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - this dent occurrence
+  range:
+    - occurrence
+
+- name: this collision occurrence causes this dent occurrence
+  kind: relation
+  schema: causes_schema
+  domain:
+    - this collision occurrence
+  range:
+    - this dent occurrence

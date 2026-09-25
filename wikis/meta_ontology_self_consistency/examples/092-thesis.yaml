@@ -1,0 +1,40 @@
+- name: there are infinitely many primes thesis
+  kind: entity
+  schema: entity_schema
+  definition: The proposition that there are infinitely many primes, put forward as the target claim that a proof aims to establish
+  description: |
+    - A thesis instance under the logical perspective of consideration
+    - The object of the proof that establishes it
+    - Classified as an instance of thesis
+
+- name: there are infinitely many primes thesis instanceOf thesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - there are infinitely many primes thesis
+  range:
+    - thesis
+
+- name: infinitude of primes proof
+  kind: entity
+  schema: entity_schema
+  definition: The proof that establishes the thesis that there are infinitely many primes
+  description: |
+    - A proof instance under the logical perspective of consideration
+    - Classified as an instance of proof
+
+- name: infinitude of primes proof instanceOf proof
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - infinitude of primes proof
+  range:
+    - proof
+
+- name: infinitude of primes proof instanceDependsOn there are infinitely many primes thesis
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - infinitude of primes proof
+  range:
+    - there are infinitely many primes thesis

@@ -1,0 +1,41 @@
+- name: Newton analytic discovery of gravitation
+  kind: entity
+  schema: entity_schema
+  definition: Newton's regress from the facts of planetary motion established by Kepler's laws back to the principle of universal gravitation that accounts for them
+  description: |
+    - An analytic method instance under the logical perspective of consideration
+    - It proceeds from given consequences (facts) back to their principles (grounds)
+    - Classified as an instance of analytic method
+
+- name: Newton analytic discovery of gravitation instanceOf analytic method
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Newton analytic discovery of gravitation
+  range:
+    - analytic method
+
+- name: induction principle applied in the analytic discovery
+  kind: entity
+  schema: entity_schema
+  definition: The induction principle instance applied in the analytic ascent from the facts of planetary motion to the general ground that accounts for them
+  description: |
+    - An inference principle instance under the logical perspective of consideration
+    - The ampliative principle governing the analytic passage
+    - Classified as an instance of induction principle
+
+- name: induction principle applied in the analytic discovery instanceOf induction principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - induction principle applied in the analytic discovery
+  range:
+    - induction principle
+
+- name: Newton analytic discovery of gravitation appliesInferencePrinciple induction principle applied in the analytic discovery
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+    - Newton analytic discovery of gravitation
+  range:
+    - induction principle applied in the analytic discovery

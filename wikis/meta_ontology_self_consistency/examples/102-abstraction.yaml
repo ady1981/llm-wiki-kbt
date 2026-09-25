@@ -1,0 +1,32 @@
+- name: abstraction of number from collections
+  kind: entity
+  schema: entity_schema
+  definition: The rule-governed mapping that carries particular collections of pebbles to the general concept of their number, discarding the features of the pebbles irrelevant to counting
+  description: |
+    - An abstraction instance under the logical perspective of consideration
+    - A special transformation whose output is a general concept rather than another particular
+    - Classified as an instance of abstraction
+
+- name: abstraction of number from collections instanceOf abstraction
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - abstraction of number from collections
+  range:
+    - abstraction
+
+- name: collection of five pebbles
+  kind: entity
+  schema: entity_schema
+  definition: A particular collection of five pebbles from which the general concept of the number five is abstracted
+  description: |
+    - The particular entity that the abstraction draws from
+    - Its output is the general concept of five, not another particular
+
+- name: abstraction of number from collections transforms collection of five pebbles
+  kind: relation
+  schema: transforms_schema
+  domain:
+    - abstraction of number from collections
+  range:
+    - collection of five pebbles

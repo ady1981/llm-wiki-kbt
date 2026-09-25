@@ -1,0 +1,66 @@
+- name: swan whiteness approximate generalization
+  kind: entity
+  schema: entity_schema
+  definition: The procedure of generalizing from observations of individual swans, each observed white, to the exception-admitting statement that almost all swans are white
+  description: |
+    - A methodology of approximate generalization instance under the logical perspective of consideration
+    - It generalizes for the most part rather than universally, admitting exceptions
+    - Classified as an instance of methodology of approximate generalization
+
+- name: swan whiteness approximate generalization instanceOf methodology of approximate generalization
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - swan whiteness approximate generalization
+  range:
+    - methodology of approximate generalization
+
+- name: almost all swans are white statement
+  kind: entity
+  schema: entity_schema
+  definition: The approximate statement that almost all swans are white, obtained by generalization and held only probably
+  description: |
+    - A hypothesis instance under the logical perspective of consideration
+    - An exception-admitting generalization, revisable in the light of new evidence
+    - Classified as an instance of hypothesis
+
+- name: almost all swans are white statement instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - almost all swans are white statement
+  range:
+    - hypothesis
+
+- name: white swan sighting
+  kind: entity
+  schema: entity_schema
+  definition: The observation of many individual swans, each found to be white, on which the approximate generalization is based
+  description: |
+    - An observation instance under the logical perspective of consideration
+    - Evidence supporting the approximate generalization
+    - Classified as an instance of observation
+
+- name: white swan sighting instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - white swan sighting
+  range:
+    - observation
+
+- name: almost all swans are white statement hypothesisHasObservation white swan sighting
+  kind: relation
+  schema: hypothesisHasObservation_schema
+  domain:
+    - almost all swans are white statement
+  range:
+    - white swan sighting
+
+- name: swan whiteness approximate generalization appliesInferencePrinciple induction principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+    - swan whiteness approximate generalization
+  range:
+    - induction principle

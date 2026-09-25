@@ -1,0 +1,108 @@
+- name: Socrates sound argument
+  kind: entity
+  schema: entity_schema
+  definition: The syllogism "all men are mortal; Socrates is a man; therefore Socrates is mortal", which is valid and all of whose premises are true
+  description: |
+    - An argument instance under the logical perspective of consideration
+    - Valid by its logical form with true premises, hence sound
+    - Classified as an instance of argument
+
+- name: Socrates sound argument instanceOf argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Socrates sound argument
+  range:
+    - argument
+
+- name: all men are mortal true
+  kind: entity
+  schema: entity_schema
+  definition: The true premise that every man is mortal
+  description: |
+    - A premise instance under the logical perspective of consideration
+    - Classified as an instance of premise
+
+- name: all men are mortal true instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all men are mortal true
+  range:
+    - premise
+
+- name: Socrates is a man true
+  kind: entity
+  schema: entity_schema
+  definition: The true premise that Socrates is a man
+  description: |
+    - A premise instance under the logical perspective of consideration
+    - Classified as an instance of premise
+
+- name: Socrates is a man true instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Socrates is a man true
+  range:
+    - premise
+
+- name: Socrates is mortal conclusion
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion that Socrates is mortal, true because the argument is sound
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+    - Classified as an instance of conclusion
+
+- name: Socrates is mortal conclusion instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Socrates is mortal conclusion
+  range:
+    - conclusion
+
+- name: soundness of the Socrates argument
+  kind: entity
+  schema: soundness_schema
+  definition: The soundness of the Socrates syllogism — the property that it is valid and all its premises are true
+  description: |
+    - A soundness instance under the logical perspective of consideration
+    - A logical attribute of the argument, not merely its validity
+    - Classified as an instance of soundness
+  essentialAttributes:
+    isAbstract: true
+    isTruthPreserving: true
+
+- name: soundness of the Socrates argument instanceOf soundness
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - soundness of the Socrates argument
+  range:
+    - soundness
+
+- name: Socrates sound argument hasPremise all men are mortal true
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - Socrates sound argument
+  range:
+    - all men are mortal true
+
+- name: Socrates sound argument hasPremise Socrates is a man true
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - Socrates sound argument
+  range:
+    - Socrates is a man true
+
+- name: Socrates sound argument hasConclusion Socrates is mortal conclusion
+  kind: relation
+  schema: hasConclusion_schema
+  domain:
+    - Socrates sound argument
+  range:
+    - Socrates is mortal conclusion

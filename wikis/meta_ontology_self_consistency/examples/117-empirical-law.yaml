@@ -1,0 +1,52 @@
+- name: Boyle law
+  kind: entity
+  schema: entity_schema
+  definition: The general statement that the pressure of a fixed amount of gas is inversely proportional to its volume at constant temperature, established by induction from observations
+  description: |
+    - An empirical law instance under the logical perspective of consideration
+    - Justified by evidential support rather than logical entailment, hence revisable
+    - Classified as an instance of empirical law
+  essentialFeatures:
+    generalizedEssentialAttributes:
+      - gasPressure
+
+- name: Boyle law instanceOf empirical law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Boyle law
+  range:
+    - empirical law
+
+- name: gas pressure volume observation
+  kind: entity
+  schema: entity_schema
+  definition: The observation that doubling the pressure on a fixed amount of gas at constant temperature halves its volume
+  description: |
+    - An observation instance under the logical perspective of consideration
+    - Evidence supporting the empirical law
+    - Classified as an instance of observation
+
+- name: gas pressure volume observation instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - gas pressure volume observation
+  range:
+    - observation
+
+- name: Boyle law hasObservation gas pressure volume observation
+  kind: relation
+  schema: hasObservation_schema
+  domain:
+    - Boyle law
+  range:
+    - gas pressure volume observation
+
+- name: Boyle law appliesInferencePrinciple induction principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+    - Boyle law
+  range:
+    - induction principle

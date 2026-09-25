@@ -1,0 +1,85 @@
+- name: rotation by ninety degrees about the origin
+  kind: entity
+  schema: transformation_schema
+  definition: The transformation that rotates every point of the Euclidean plane by ninety degrees counterclockwise about the origin
+  description: |
+    - A transformation instance under the logical perspective of consideration
+    - A rule-governed mapping: the input is the point's position, the output the rotated position
+    - Classified as an instance of transformation
+  essentialAttributes:
+    isRuleGoverned: true
+    isMapping: true
+
+- name: rotation by ninety degrees about the origin instanceOf transformation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rotation by ninety degrees about the origin
+  range:
+    - transformation
+
+- name: point on the x-axis
+  kind: entity
+  schema: entity_schema
+  definition: A geometric point lying on the x-axis of the Euclidean plane, taken as the subject of the rotation
+  description: |
+    - The entity acted on by the transformation
+    - Its position changes under the rotation, from the x-axis to the y-axis
+
+- name: rotation by ninety degrees about the origin transforms point on the x-axis
+  kind: relation
+  schema: transforms_schema
+  domain:
+    - rotation by ninety degrees about the origin
+  range:
+    - point on the x-axis
+
+- name: initial position state of a point
+  kind: entity
+  schema: entity_schema
+  definition: The state given by the coordinates of the point on the x-axis before the rotation
+  description: |
+    - A state instance under the logical perspective of consideration
+    - The initial state of the transformation
+    - Classified as an instance of state
+
+- name: initial position state of a point instanceOf state
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - initial position state of a point
+  range:
+    - state
+
+- name: final position state of a point
+  kind: entity
+  schema: entity_schema
+  definition: The state given by the coordinates of the point on the y-axis after the rotation
+  description: |
+    - A state instance under the logical perspective of consideration
+    - The final state of the transformation
+    - Classified as an instance of state
+
+- name: final position state of a point instanceOf state
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - final position state of a point
+  range:
+    - state
+
+- name: rotation by ninety degrees about the origin hasInitialState initial position state of a point
+  kind: relation
+  schema: hasInitialState_schema
+  domain:
+    - rotation by ninety degrees about the origin
+  range:
+    - initial position state of a point
+
+- name: rotation by ninety degrees about the origin hasFinalState final position state of a point
+  kind: relation
+  schema: hasFinalState_schema
+  domain:
+    - rotation by ninety degrees about the origin
+  range:
+    - final position state of a point

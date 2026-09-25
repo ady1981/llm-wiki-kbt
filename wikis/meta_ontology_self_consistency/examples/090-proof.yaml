@@ -1,0 +1,122 @@
+- name: Euclid infinitude of primes proof
+  kind: entity
+  schema: entity_schema
+  definition: Euclid's deductive demonstration that there are infinitely many primes, assuming a finite list of all primes and deriving a new prime divisor
+  description: |
+    - A proof instance under the logical perspective of consideration
+    - Its premises are previously established propositions and its conclusion is the proved proposition
+    - Classified as an instance of proof
+
+- name: Euclid infinitude of primes proof instanceOf proof
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - proof
+
+- name: every integer greater than one has a prime divisor
+  kind: entity
+  schema: entity_schema
+  definition: The previously established proposition that every integer greater than one is divisible by some prime, used as a premise of the proof
+  description: |
+    - A premise instance under the logical perspective of consideration
+    - Classified as an instance of premise
+
+- name: every integer greater than one has a prime divisor instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - every integer greater than one has a prime divisor
+  range:
+    - premise
+
+- name: there are infinitely many primes
+  kind: entity
+  schema: entity_schema
+  definition: The proposition that there are infinitely many primes, which the proof sets out to establish
+  description: |
+    - The thesis instance under the logical perspective of consideration
+    - Also the conclusion of the proof
+    - Classified as an instance of thesis and of conclusion
+
+- name: there are infinitely many primes instanceOf thesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - there are infinitely many primes
+  range:
+    - thesis
+
+- name: there are infinitely many primes instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - there are infinitely many primes
+  range:
+    - conclusion
+
+- name: universal instantiation
+  kind: entity
+  schema: entity_schema
+  definition: The rule of inference from a universally quantified statement to its instance for a particular object, applied in the proof
+  description: |
+    - A rule of inference instance under the logical perspective of consideration
+    - Sound: what holds for all individuals holds for each of them
+    - Classified as an instance of rule of inference
+
+- name: universal instantiation instanceOf rule of inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - universal instantiation
+  range:
+    - rule of inference
+
+- name: Euclid infinitude of primes proof hasPremise every integer greater than one has a prime divisor
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - every integer greater than one has a prime divisor
+
+- name: Euclid infinitude of primes proof hasConclusion there are infinitely many primes
+  kind: relation
+  schema: hasConclusion_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - there are infinitely many primes
+
+- name: Euclid infinitude of primes proof instanceDependsOn there are infinitely many primes
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - there are infinitely many primes
+
+- name: Euclid infinitude of primes proof instanceDependsOn universal instantiation
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - universal instantiation
+
+- name: Euclid infinitude of primes proof proves there are infinitely many primes
+  kind: relation
+  schema: proves_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - there are infinitely many primes
+
+- name: Euclid infinitude of primes proof appliesInferencePrinciple deduction principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - deduction principle

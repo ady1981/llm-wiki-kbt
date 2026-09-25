@@ -1,0 +1,13 @@
+name: proof dependency on thesis and rules not structurally required concern
+schema: concern_schema
+kind: entity
+definition: |
+  The concern that a proof's existential dependence on its thesis, on the licensing rule of inference and on the deduction principle is asserted only by instance-level relations, with none of them required by the proof's structure.
+description: |
+  - The proof guard requires `instanceDependsOn` links to a thesis instance and to rule of inference instances, plus an `appliesInferencePrinciple` link
+  - These are documentation-level obligations that can be omitted
+  - A proof item without any of them remains structurally well formed
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: logic
