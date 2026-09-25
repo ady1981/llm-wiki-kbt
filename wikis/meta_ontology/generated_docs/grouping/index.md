@@ -125,6 +125,25 @@ Reasoning:
 - unification of laws
 - methodology of approximate generalization
 - methodology of reasoning by analogy
+- synthetic method
+- analytic method
+- progressive method
+- regressive method
+
+Logical errors:
+
+- logical error
+- homonymia error
+- deduction error
+- fundamentalis error
+- petitio principii error
+- circulus in demonstrando error
+- induction error
+- fallacia fictae universalitatis
+- simple enumeration induction error
+- analogy error
+- paralogism
+- sophism
 
 ## `research`
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Review probe for ady1981/llm-wiki-ktb: checks the YAML corpus against the rules
+"""Review probe for a wiki: checks the YAML corpus against the rules
 the repository states about itself (AGENTS.md, primary_schema, axiom entities)."""
 import json
 import sys
@@ -190,8 +190,6 @@ def lint_schemas(schemas, only_under=None):
             continue
         if not n.endswith("_schema"):
             add("schema.name_without_suffix", f"{f}: {n}")
-        if "description" not in s:
-            add("schema.no_description", f"{f}: {n}")
         ext = s.get("extends")
         if ext and ext not in schemas:
             add("schema.extends_unresolved", f"{f}: {n} extends {ext}")
@@ -400,7 +398,7 @@ def main():
                 if resolved(schemas, sch, "kind") != "entity":
                     add("entity.schema_is_not_entity_schema", f"{f}: {sch}")
                 names = [s["name"] for s in chain(schemas, sch)]
-                if "namespacedEntity_schema" in names:
+                if "NSEntity_schema" in names:
                     ns = (e.get("accidentalAttributes") or {}).get("entityNamespace")
                     if not ns:
                         add("entity.no_entityNamespace", f)

@@ -67,6 +67,7 @@
 <div><span style="border-top:2px dashed #DC143C;width:20px;display:inline-block;margin-right:5px;"></span>disjointWith</div>
 <div><span style="border-top:2px solid #8B4513;width:20px;display:inline-block;margin-right:5px;"></span>generalizesOver</div>
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span>hypothesisHasObservation</div>
+<div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span>oppositeTo</div>
 <div><span style="border-top:2px dashed #000000;width:20px;display:inline-block;margin-right:5px;"></span>sameIdentityAs</div>
 <div><span style="border-top:2px solid #4A90D9;width:20px;display:inline-block;margin-right:5px;"></span>subclassOf</div>
 <div><span style="border-top:2px dotted #AAAAAA;width:20px;display:inline-block;margin-right:5px;"></span><span data-i18n="possibleSchema">possible (schema)</span></div>
@@ -81,6 +82,7 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointWith"> <span style="color:#DC143C">disjointWith</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="generalizesOver"> <span style="color:#999">generalizesOver</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="hypothesisHasObservation"> <span style="color:#999">hypothesisHasObservation</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="oppositeTo"> <span style="color:#999">oppositeTo</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="sameIdentityAs"> <span style="color:#000000">sameIdentityAs</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="subclassOf"> <span style="color:#4A90D9">subclassOf</span></label>
 </div>
@@ -134,8 +136,8 @@
 
     <script>
         const UI_TEXT = {"en": {"title": "Meta-Ontology Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф мета-онтологии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные признаки", "accidentalAttributes": "Случайные признаки", "essentialFeatures": "Существенные свойства", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
-        const NODE_COUNT = 91;
-        const EDGE_COUNT = 252;
+        const NODE_COUNT = 107;
+        const EDGE_COUNT = 287;
         const allNodes = [
   {
     "id": "ID attribute",
@@ -196,10 +198,10 @@
   },
   {
     "id": "abstract",
-    "label": "abstract(79)",
+    "label": "abstract(95)",
     "labels": {
-      "en": "abstract(79)",
-      "ru": "абстрактный(79)"
+      "en": "abstract(95)",
+      "ru": "абстрактный(95)"
     },
     "x": 0,
     "y": 150,
@@ -258,6 +260,7 @@
       "phenomenon -> disjointWith",
       "ID attribute -> subclassOf",
       "accidental attribute -> subclassOf",
+      "analytic method -> subclassOf",
       "argument -> subclassOf",
       "aspect -> subclassOf",
       "aspectual attribute -> subclassOf",
@@ -295,6 +298,7 @@
       "intrinsic value -> subclassOf",
       "invariant attribute -> subclassOf",
       "law -> subclassOf",
+      "logical error -> subclassOf",
       "methodological approach -> subclassOf",
       "methodology of approximate generalization -> subclassOf",
       "methodology of reasoning by analogy -> subclassOf",
@@ -304,6 +308,7 @@
       "premise -> subclassOf",
       "principle -> subclassOf",
       "problem -> subclassOf",
+      "progressive method -> subclassOf",
       "proof -> subclassOf",
       "proposition -> subclassOf",
       "propositional argument -> subclassOf",
@@ -311,6 +316,7 @@
       "quantified argument -> subclassOf",
       "quantified statement -> subclassOf",
       "reduction to a more general law -> subclassOf",
+      "regressive method -> subclassOf",
       "relational context -> subclassOf",
       "research -> subclassOf",
       "role -> subclassOf",
@@ -321,6 +327,7 @@
       "soundness -> subclassOf",
       "state -> subclassOf",
       "symmetry attribute -> subclassOf",
+      "synthetic method -> subclassOf",
       "system -> subclassOf",
       "temporal dimension of consideration -> subclassOf",
       "theorem -> subclassOf",
@@ -332,7 +339,7 @@
       "abstract -> conceptuallyContainedIn",
       "formula -> isFormulaOf"
     ],
-    "subclassCount": 79,
+    "subclassCount": 95,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -343,7 +350,7 @@
       "en": "abstraction(0)",
       "ru": "абстрагир.(0)"
     },
-    "x": 1800,
+    "x": 2200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -406,7 +413,7 @@
       "en": "accid attr(0)",
       "ru": "случ. призна(0)"
     },
-    "x": 2000,
+    "x": 2400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -470,7 +477,7 @@
     "label": "ad hoc hypot(0)",
     "labels": {
       "en": "ad hoc hypot(0)",
-      "ru": "ad hoc hypot(0)"
+      "ru": "ad hoc гипот(0)"
     },
     "x": 1000,
     "y": 900,
@@ -496,15 +503,15 @@
     "namespace": "research",
     "names": {
       "en": "ad hoc hypothesis",
-      "ru": "ad hoc hypothesis"
+      "ru": "ad hoc гипотеза"
     },
     "definitions": {
       "en": "A hypothesis added to a theory in order to save it from being falsified, without adding independent testable content.",
-      "ru": "A hypothesis added to a theory in order to save it from being falsified, without adding independent testable content."
+      "ru": "Гипотеза, добавленная к теории, чтобы спасти её от опровержения, без внесения независимого проверяемого содержания."
     },
     "descriptions": {
       "en": "- A subclass of `hypothesis` used as a corrective addition to a `theory`\n- Contrasted with `scientific hypothesis`: an ad hoc hypothesis resists falsification rather than inviting it\n- An ad hoc hypothesis is a hypothesis added to a theory in order to save it from being falsified ([Wikidata: \"ad hoc hypothesis\"](https://www.wikidata.org/wiki/Q282072))",
-      "ru": "- A subclass of `hypothesis` used as a corrective addition to a `theory`\n- Contrasted with `scientific hypothesis`: an ad hoc hypothesis resists falsification rather than inviting it\n- An ad hoc hypothesis is a hypothesis added to a theory in order to save it from being falsified ([Wikidata: \"ad hoc hypothesis\"](https://www.wikidata.org/wiki/Q282072))"
+      "ru": "- Подкласс `hypothesis`, используемый как корректирующее дополнение к `theory`\n- Противопоставляется `scientific hypothesis`: ad hoc гипотеза сопротивляется фальсификации, а не приглашает её\n- ad hoc гипотеза — это гипотеза, добавленная к теории, чтобы спасти её от опровержения ([Wikidata: \"ad hoc hypothesis\"](https://www.wikidata.org/wiki/Q282072))"
     },
     "essentialAttributes": {
       "resistsFalsification": true,
@@ -524,6 +531,124 @@
     ],
     "relationsIn": [
       "scientific hypothesis -> disjointWith"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "analogy error",
+    "label": "analogy erro(0)",
+    "labels": {
+      "en": "analogy erro(0)",
+      "ru": "ошибка анало(0)"
+    },
+    "x": 2600,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "analogy error",
+      "ru": "ошибка аналогии"
+    },
+    "definitions": {
+      "en": "A logical error in which a conclusion is inferred from a similarity that is irrelevant or too weak to support it.",
+      "ru": "Логическая ошибка, при которой заключение выводится из сходства, не относящегося к делу или слишком слабого, чтобы его поддержать."
+    },
+    "descriptions": {
+      "en": "- Also called false analogy; the term is Latin analogia falsa\n- The premises may be true (\"A and B share properties p and q\") while the conclusion (\"B also has r\") fails, because the shared properties are not relevantly connected to r\n- Contrasted with a sound argument from analogy, where the observed similarities are relevant to the predicted property and the analogy is tested against disanalogies\n- ([Wikipedia: \"False analogy\"](https://en.wikipedia.org/wiki/False_analogy))",
+      "ru": "- Также называется ложной аналогией; термин по-латыни — analogia falsa\n- Предпосылки могут быть истинными («A и B обладают свойствами p и q»), тогда как заключение («B обладает также r») не выполняется, поскольку общие свойства не связаны релевантно с r\n- Противопоставляется корректному рассуждению по аналогии, где наблюдаемые сходства релевантны предсказываемому свойству и аналогия проверяется на наличие дисаналогий\n- ([Wikipedia: \"False analogy\"](https://en.wikipedia.org/wiki/False_analogy))"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "misappliesAnalogy": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> logical error"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "analytic method",
+    "label": "analytic met(0)",
+    "labels": {
+      "en": "analytic met(0)",
+      "ru": "аналитически(0)"
+    },
+    "x": 200,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "analyticMethod_schema",
+    "namespace": "research",
+    "names": {
+      "en": "analytic method",
+      "ru": "аналитический метод"
+    },
+    "definitions": {
+      "en": "A methodological approach that proceeds from given consequences (facts) back to their principles (grounds), discovering the grounds from what they ground.",
+      "ru": "Методологический подход, который идёт от данных следствий (фактов) обратно к их принципам (основаниям), обнаруживая основания из того, что они обосновывают."
+    },
+    "descriptions": {
+      "en": "- The regressive (analytic) order: a regress from consequences to principles — Latin `regressus a principiatis ad principia`\n- The order of discovery: reasoning from a known result or fact back to the principles that account for it; analysis is the more usual order of discovery, synthesis that of instruction\n- Example: Newton deduced the centripetal force to the sun from the facts of planetary motion established by Kepler's laws (analytic deduction from consequence to real ground)\n- Contrasted with the `synthetic method` (`progressive method`), which reverses the order from principles to consequences\n- Applies the `induction principle`: the ampliative ascent from particular facts to the general grounds that account for them\n- Guard (inference principle): an `analytic method` instance MUST name the `induction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Synonym (regressive method): the analytic method is also called the regressive method, since it regresses from consequences to principles ([1911 Encyclopædia Britannica: \"Logic\"](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Logic))",
+      "ru": "- Регрессивный (аналитический) порядок: регресс от следствий к принципам — лат. `regressus a principiatis ad principia`\n- Порядок открытия: рассуждение от известного результата или факта обратно к принципам, которые его объясняют; анализ — более обычный порядок открытия, синтез — порядок изложения\n- Пример: Ньютон вывел центростремительную силу к Солнцу из фактов движения планет, установленных законами Кеплера (аналитическая дедукция от следствия к реальному основанию)\n- Противопоставляется `synthetic method` (`progressive method`), который меняет порядок от принципов к следствиям\n- Применяет `induction principle`: амплиативное восхождение от частных фактов к общим основаниям, которые их объясняют\n- Guard (принцип вывода): экземпляр `analytic method` ОБЯЗАН называть экземпляр `induction principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Синоним (`regressive method`): аналитический метод также называется регрессивным методом, поскольку он регрессирует от следствий к принципам ([1911 Encyclopædia Britannica: \"Logic\"](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Logic))"
+    },
+    "essentialAttributes": {
+      "derivesPrinciplesFromConsequences": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "appliesInferencePrinciple -> induction principle",
+      "subclassOf -> abstract",
+      "subclassOf -> methodological approach"
+    ],
+    "relationsIn": [
+      "synthetic method -> oppositeTo",
+      "regressive method -> sameIdentityAs"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -621,7 +746,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "aspect",
@@ -660,7 +785,7 @@
       "en": "aspect attr(0)",
       "ru": "аспект. приз(0)"
     },
-    "x": 2200,
+    "x": 2800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -717,7 +842,7 @@
       "en": "atomic(0)",
       "ru": "атомарный(0)"
     },
-    "x": 1600,
+    "x": 1800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -773,7 +898,7 @@
       "en": "attribute(8)",
       "ru": "признак(8)"
     },
-    "x": 400,
+    "x": 600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -910,7 +1035,7 @@
     "label": "bearer(0)",
     "labels": {
       "en": "bearer(0)",
-      "ru": "bearer(0)"
+      "ru": "носитель(0)"
     },
     "x": 400,
     "y": 150,
@@ -932,19 +1057,19 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "meta",
     "names": {
       "en": "bearer",
-      "ru": "bearer"
+      "ru": "носитель"
     },
     "definitions": {
       "en": "The entity that carries or possesses a role (or another had entity such as an attribute), the subject to which the role is attributed.",
-      "ru": "The entity that carries or possesses a role (or another had entity such as an attribute), the subject to which the role is attributed."
+      "ru": "Сущность, которая несёт или обладает ролью (или другой имеемой сущностью, например признаком), субъект, которому приписывается роль."
     },
     "descriptions": {
       "en": "- The bearer of a `role`: the role depends on it and inheres in or is predicated of it rather than being a mereological part of it\n- Can gain or lose roles without changing its identity\n- Cross-cutting: bearers may be concrete (a person bears the student role) or abstract (a proposition bears the premise role in an argument, a phenomenon bears the cause role)",
-      "ru": "- The bearer of a `role`: the role depends on it and inheres in or is predicated of it rather than being a mereological part of it\n- Can gain or lose roles without changing its identity\n- Cross-cutting: bearers may be concrete (a person bears the student role) or abstract (a proposition bears the premise role in an argument, a phenomenon bears the cause role)"
+      "ru": "- Носитель `role`: роль зависит от него и присуща ему или сказывается о нём, а не является его мереологическим фрагментом\n- Может приобретать или терять роли, не меняя своей тождественности\n- Сквозной: носители могут быть конкретными (человек несёт роль студента) или абстрактными (суждение несёт роль предпосылки в аргументе, явление несёт роль причины)"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -968,7 +1093,7 @@
       "en": "cause(0)",
       "ru": "причина(0)"
     },
-    "x": 200,
+    "x": 400,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -1029,13 +1154,70 @@
     "instanceCount": 0
   },
   {
+    "id": "circulus in demonstrando error",
+    "label": "circulus in (0)",
+    "labels": {
+      "en": "circulus in (0)",
+      "ru": "ошибка circu(0)"
+    },
+    "x": 1200,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "circulus in demonstrando error",
+      "ru": "ошибка circulus in demonstrando"
+    },
+    "definitions": {
+      "en": "A deduction error whose proof presupposes the very proposition it sets out to establish.",
+      "ru": "Ошибка дедукции, доказательство которой предполагает то самое суждение, которое оно призвано установить."
+    },
+    "descriptions": {
+      "en": "- Latin for \"a circle in demonstrating\"; often shortened to \"vicious circle\"\n- A circular chain spread over several steps: A is proved by B, and B in turn by A\n- Distinct from a legitimate interdependence of definitions, where the circle is broken by grounding at least one term independently\n- ([Wikipedia: \"Circular reasoning\"](https://en.wikipedia.org/wiki/Circular_reasoning))",
+      "ru": "- По-латыни «круг в доказательстве»; часто сокращается до «порочный круг»\n- Циклическая цепь, распределённая по нескольким шагам: A доказывается через B, а B, в свою очередь, через A\n- Отличается от законной взаимозависимости определений, где круг разрывается обоснованием хотя бы одного термина независимо\n- ([Wikipedia: \"Circular reasoning\"](https://en.wikipedia.org/wiki/Circular_reasoning))"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "isCircularDemonstration": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> deduction error"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "claim",
     "label": "claim(0)",
     "labels": {
       "en": "claim(0)",
-      "ru": "claim(0)"
+      "ru": "утверждение(0)"
     },
-    "x": 1800,
+    "x": 2000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1059,15 +1241,15 @@
     "namespace": "logic",
     "names": {
       "en": "claim",
-      "ru": "claim"
+      "ru": "утверждение"
     },
     "definitions": {
       "en": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.",
-      "ru": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false."
+      "ru": "Декларативное высказывание или утверждение, выражающее законченную мысль и могущее быть оценённым как истинное или ложное."
     },
     "descriptions": {
       "en": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Synonym (claim): a proposition may be called a claim",
-      "ru": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Synonym (claim): a proposition may be called a claim"
+      "ru": "- Истинностно-способное, независимо от структурной роли\n- Два ортогональных измерения классификации: роль в аргументе (`premise`/`conclusion`) и логическая форма (`quantified statement`)\n- Суждения — это значения декларативных предложений, объекты убеждений и носители истинностных значений ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Синоним (`claim`): суждение может называться утверждением"
     },
     "essentialAttributes": {
       "wikidataItemIDStack": {
@@ -1096,7 +1278,7 @@
       "en": "concept ext(0)",
       "ru": "объём понят(0)"
     },
-    "x": 2000,
+    "x": 2200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1152,7 +1334,7 @@
       "en": "concept int(0)",
       "ru": "содерж. пон(0)"
     },
-    "x": 2200,
+    "x": 2400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1275,7 +1457,7 @@
       "en": "concept sys(1)",
       "ru": "концепт. сис(1)"
     },
-    "x": 1400,
+    "x": 1800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1339,7 +1521,7 @@
       "en": "concern(0)",
       "ru": "соображение(0)"
     },
-    "x": 2400,
+    "x": 2600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1420,7 +1602,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "conclusion",
@@ -1541,9 +1723,9 @@
     "label": "context(1)",
     "labels": {
       "en": "context(1)",
-      "ru": "context(1)"
+      "ru": "контекст(1)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1563,19 +1745,19 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "context",
-      "ru": "context"
+      "ru": "контекст"
     },
     "definitions": {
       "en": "The setting or circumstances within which an entity exists, occurs, or is considered, and relative to which its roles and meanings are determined.",
-      "ru": "The setting or circumstances within which an entity exists, occurs, or is considered, and relative to which its roles and meanings are determined."
+      "ru": "Обстановка или обстоятельства, в которых сущность существует, происходит или рассматривается и относительно которых определяются её роли и значения."
     },
     "descriptions": {
       "en": "- Contextualism emphasizes the context in which an action, utterance, or expression occurs, holding that they can only be understood relative to that context ([Wikipedia: \"Contextualism\"](https://en.wikipedia.org/wiki/Contextualism))",
-      "ru": "- Contextualism emphasizes the context in which an action, utterance, or expression occurs, holding that they can only be understood relative to that context ([Wikipedia: \"Contextualism\"](https://en.wikipedia.org/wiki/Contextualism))"
+      "ru": "- Контекстуализм подчёркивает контекст, в котором происходит действие, высказывание или выражение, утверждая, что они могут быть поняты только относительно этого контекста ([Wikipedia: \"Contextualism\"](https://en.wikipedia.org/wiki/Contextualism))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -1599,7 +1781,7 @@
       "en": "decomp meth(0)",
       "ru": "метод декомп(0)"
     },
-    "x": 400,
+    "x": 600,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -1650,13 +1832,74 @@
     "instanceCount": 0
   },
   {
+    "id": "deduction error",
+    "label": "deduction er(3)",
+    "labels": {
+      "en": "deduction er(3)",
+      "ru": "ошибка дедук(3)"
+    },
+    "x": 1000,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "deduction error",
+      "ru": "ошибка дедукции"
+    },
+    "definitions": {
+      "en": "A logical error in the passage from premises to a conclusion by deductive inference.",
+      "ru": "Логическая ошибка в переходе от предпосылок к заключению посредством дедуктивного вывода."
+    },
+    "descriptions": {
+      "en": "- Covers mistakes at each link of a deductive chain: an unsupported starting point, a conclusion assumed in advance, or a circular demonstration\n- A deduction may be formally valid yet still erroneous because a premise is false; the mistake then lies in accepting the premise rather than in the step of inference\n- Contrasted with induction error and analogy error, where the mistake lies in the ampliative passage from particular cases\n- ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))",
+      "ru": "- Охватывает ошибки на каждом звене дедуктивной цепи: необоснованная отправная точка, заранее принятое заключение или круговое доказательство\n- Дедукция может быть формально корректной и всё же ошибочной, если некоторая предпосылка ложна; тогда ошибка лежит в принятии предпосылки, а не в шаге вывода\n- Противопоставляется ошибке индукции и ошибке аналогии, где ошибка лежит в амплиативном переходе от частных случаев\n- ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "occursInDeduction": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> logical error"
+    ],
+    "relationsIn": [
+      "circulus in demonstrando error -> subclassOf",
+      "fundamentalis error -> subclassOf",
+      "petitio principii error -> subclassOf"
+    ],
+    "subclassCount": 3,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "deduction principle",
     "label": "deduct princ(0)",
     "labels": {
       "en": "deduct princ(0)",
       "ru": "принцип дед(0)"
     },
-    "x": 1200,
+    "x": 1400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1676,7 +1919,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "deduction principle",
@@ -1701,7 +1944,12 @@
       "subclassOf -> inference principle"
     ],
     "relationsIn": [
-      "proof -> appliesInferencePrinciple"
+      "deductive law -> appliesInferencePrinciple",
+      "derived law -> appliesInferencePrinciple",
+      "progressive method -> appliesInferencePrinciple",
+      "proof -> appliesInferencePrinciple",
+      "synthetic method -> appliesInferencePrinciple",
+      "theorem -> appliesInferencePrinciple"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -1734,7 +1982,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "research",
     "names": {
       "en": "deductive explanation of law",
@@ -1816,6 +2064,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "appliesInferencePrinciple -> deduction principle",
       "dependsOn -> lemma",
       "dependsOn -> proof",
       "disjointWith -> induction law",
@@ -1884,6 +2133,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "appliesInferencePrinciple -> deduction principle",
       "dependsOn -> lemma",
       "dependsOn -> proof",
       "disjointWith -> induction law",
@@ -1903,7 +2153,7 @@
       "en": "effect(0)",
       "ru": "следствие(0)"
     },
-    "x": 600,
+    "x": 800,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -2001,7 +2251,7 @@
       "ru": "Закон индукции, который установлен индуктивно, но пока не может быть выведен из более общего закона и потому остаётся необъяснённым."
     },
     "descriptions": {
-      "en": "- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- It stands or falls with the body of observations behind it\n- Classic example: Kepler's laws as historically induced from observational data\n- Synonym (empirical law): an induction law may be an empirical law — a law found by induction that cannot yet be deduced from any more general or higher law, and so stands unexplained (induction by simple enumeration)\n- Synonym (empirical law): once explained by reduction to a more general law, an empirical law ceases to be empirical and becomes a derived law; the explanation of an empirical law consists in reducing it to a more general law\n- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning\n- Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item\n- Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 4 (exclusion): an induction law MUST NOT be an inference principle — the two classes are disjoint\n- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step\n- Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)\n- Guard (instance dependency): `dependsOn` is class-level only, so an `induction law` instance MUST assert its existential dependence on an `inference principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
+      "en": "- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- It stands or falls with the body of observations behind it\n- Classic example: Kepler's laws as historically induced from observational data\n- Synonym (empirical law): an induction law may be an empirical law — a law found by induction that cannot yet be deduced from any more general or higher law, and so stands unexplained (induction by simple enumeration)\n- Synonym (empirical law): once explained by reduction to a more general law, an empirical law ceases to be empirical and becomes a derived law; the explanation of an empirical law consists in reducing it to a more general law\n- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning\n- Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item\n- Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 4 (exclusion): an induction law MUST NOT be an inference principle — the two classes are disjoint\n- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step\n- Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)\n- Guard (inference principle): an `induction law` instance MUST name the `induction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
       "ru": "- Эмпирический закон — это закон, найденный индукцией, который не может быть выведен дедукцией ни из какого другого более общего или более высокого закона (индукция простым перечислением)\n- Однажды объяснённый путём сведения к более общему закону, эмпирический закон перестаёт быть эмпирическим и становится производным законом\n- Объяснение эмпирического закона состоит в сведении его к более общему закону"
     },
     "essentialAttributes": {
@@ -2016,7 +2266,7 @@
       ]
     },
     "relationsOut": [
-      "dependsOn -> inference principle",
+      "appliesInferencePrinciple -> induction principle",
       "disjointWith -> deductive law",
       "disjointWith -> inference principle",
       "generalizesOver -> phenomenon",
@@ -2030,10 +2280,10 @@
   },
   {
     "id": "entity",
-    "label": "entity(90)",
+    "label": "entity(106)",
     "labels": {
-      "en": "entity(90)",
-      "ru": "сущность(90)"
+      "en": "entity(106)",
+      "ru": "сущность(106)"
     },
     "x": 0,
     "y": 0,
@@ -2055,7 +2305,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "meta",
     "names": {
       "en": "entity",
@@ -2094,7 +2344,7 @@
       "entity -> oppositeTo",
       "transformation -> transforms"
     ],
-    "subclassCount": 90,
+    "subclassCount": 106,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -2105,7 +2355,7 @@
       "en": "ess attrib(1)",
       "ru": "сущ. призн(1)"
     },
-    "x": 1600,
+    "x": 2000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -2192,7 +2442,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "evaluation criteria",
@@ -2430,7 +2680,7 @@
       "en": "ext value(0)",
       "ru": "внеш. ценн(0)"
     },
-    "x": 2600,
+    "x": 2800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2488,7 +2738,7 @@
       "en": "facet(0)",
       "ru": "фасет(0)"
     },
-    "x": 800,
+    "x": 1000,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -2541,13 +2791,70 @@
     "instanceCount": 0
   },
   {
+    "id": "fallacia fictae universalitatis",
+    "label": "fallacia fic(0)",
+    "labels": {
+      "en": "fallacia fic(0)",
+      "ru": "fallacia fic(0)"
+    },
+    "x": 1600,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "fallacia fictae universalitatis",
+      "ru": "fallacia fictae universalitatis"
+    },
+    "definitions": {
+      "en": "An induction error in which a universal conclusion is drawn from cases that warrant only a particular or statistical one.",
+      "ru": "Ошибка индукции, при которой универсальное заключение выводится из случаев, дающих основание лишь для частного или статистического заключения."
+    },
+    "descriptions": {
+      "en": "- Latin for \"fallacy of a feigned universality\"; in English often \"hasty generalization\" or \"fallacy of false generality\"\n- Example: concluding \"all swans are white\" from observations made only in Europe — later falsified by the discovery of black swans in Australia\n- Contrasted with a warranted generalization, whose scope is bounded by the variety and number of the supporting observations\n- ([Wikipedia: \"Faulty generalization\"](https://en.wikipedia.org/wiki/Faulty_generalization))",
+      "ru": "- По-латыни «ошибка мнимой всеобщности»; по-английски часто «поспешное обобщение» или «ошибка ложной всеобщности»\n- Пример: заключение «все лебеди белые» из наблюдений, сделанных только в Европе, — позже опровергнуто открытием чёрных лебедей в Австралии\n- Противопоставляется обоснованному обобщению, объём которого ограничен разнообразием и числом подтверждающих наблюдений\n- ([Wikipedia: \"Faulty generalization\"](https://en.wikipedia.org/wiki/Faulty_generalization))"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "overgeneralizesBeyondEvidence": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> induction error"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "formula",
     "label": "formula(0)",
     "labels": {
       "en": "formula(0)",
       "ru": "формула(0)"
     },
-    "x": 2800,
+    "x": 3000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2625,7 +2932,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "frame of reference",
@@ -2714,6 +3021,63 @@
     "instanceCount": 0
   },
   {
+    "id": "fundamentalis error",
+    "label": "fundamentali(0)",
+    "labels": {
+      "en": "fundamentali(0)",
+      "ru": "ошибка funda(0)"
+    },
+    "x": 1800,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "fundamentalis error",
+      "ru": "ошибка fundamentalis"
+    },
+    "definitions": {
+      "en": "A deduction error in which the reasoning rests on a false or unproved foundation.",
+      "ru": "Ошибка дедукции, при которой рассуждение опирается на ложное или недоказанное основание."
+    },
+    "descriptions": {
+      "en": "- Latin for \"error of the foundation\"; the conclusion may follow from the stated premises, but the premises themselves are not established\n- Example: deriving a claim from an authority wrongly taken as infallible, or from a general statement that holds only in a special case\n- The remedy is to establish the premises independently, by proof or by evidence, before relying on them",
+      "ru": "- По-латыни «ошибка основания»; заключение может следовать из заявленных предпосылок, но сами предпосылки не установлены\n- Пример: вывод утверждения из авторитета, ошибочно принимаемого за непогрешимый, или из общего утверждения, которое верно только в особом случае\n- Средство исправления — установить предпосылки независимо, доказательством или свидетельством, прежде чем на них полагаться"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "hasFalseFoundation": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> deduction error"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "general statement",
     "label": "gen stmt(3)",
     "labels": {
@@ -2740,7 +3104,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "general statement",
@@ -2776,6 +3140,63 @@
     "instanceCount": 0
   },
   {
+    "id": "homonymia error",
+    "label": "homonymia er(0)",
+    "labels": {
+      "en": "homonymia er(0)",
+      "ru": "ошибка омони(0)"
+    },
+    "x": 3000,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "homonymia error",
+      "ru": "ошибка омонимии"
+    },
+    "definitions": {
+      "en": "A logical error in which the same word is used with different meanings within one inference.",
+      "ru": "Логическая ошибка, при которой одно и то же слово используется с разными значениями в рамках одного вывода."
+    },
+    "descriptions": {
+      "en": "- Also called equivocation; the term is Latin homonymia, from Greek homonymia (\"sameness of name\")\n- Distinct from amphiboly, where the ambiguity stems from grammatical construction rather than from a single ambiguous word\n- The inference is only apparent: the shared word stands for one concept in a premise and for another in the conclusion, so the premises do not really support the conclusion\n- ([Wikipedia: \"Equivocation\"](https://en.wikipedia.org/wiki/Equivocation))",
+      "ru": "- Также называется эквивокацией; термин по-латыни homonymia, от греч. homonymia («тождество имени»)\n- Отличается от амфиболии, где двусмысленность проистекает из грамматической конструкции, а не из одного двусмысленного слова\n- Вывод лишь кажущийся: общее слово обозначает одно понятие в предпосылке и другое в заключении, поэтому предпосылки на самом деле не поддерживают заключение\n- ([Wikipedia: \"Equivocation\"](https://en.wikipedia.org/wiki/Equivocation))"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "arisesFromTermAmbiguity": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> logical error"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "hypothesis",
     "label": "hypothesis(2)",
     "labels": {
@@ -2802,7 +3223,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "hypothesis",
@@ -2850,6 +3271,66 @@
     "instanceCount": 0
   },
   {
+    "id": "induction error",
+    "label": "induction er(2)",
+    "labels": {
+      "en": "induction er(2)",
+      "ru": "ошибка индук(2)"
+    },
+    "x": 1600,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "induction error",
+      "ru": "ошибка индукции"
+    },
+    "definitions": {
+      "en": "A logical error in the ampliative passage from particular observations to a general statement.",
+      "ru": "Логическая ошибка в амплиативном переходе от частных наблюдений к общему утверждению."
+    },
+    "descriptions": {
+      "en": "- Unlike deduction, induction does not guarantee its conclusion; the error occurs when the conclusion is presented as established although the observations do not support its scope\n- Fallacia fictae universalitatis and the error of induction by simple enumeration are its classic forms\n- The risk is inherent in ampliative inference, which is why an induction law remains revisable in the light of new observations\n- ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
+      "ru": "- В отличие от дедукции индукция не гарантирует своё заключение; ошибка возникает, когда заключение представляется установленным, хотя наблюдения не поддерживают его объём\n- `fallacia fictae universalitatis` и ошибка индукции через простое перечисление — её классические формы\n- Риск присущ амплиативному выводу, поэтому закон индукции остаётся пересматриваемым в свете новых наблюдений\n- ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "occursInInduction": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> logical error"
+    ],
+    "relationsIn": [
+      "fallacia fictae universalitatis -> subclassOf",
+      "simple enumeration induction error -> subclassOf"
+    ],
+    "subclassCount": 2,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "induction law",
     "label": "induct law(0)",
     "labels": {
@@ -2887,8 +3368,8 @@
       "ru": "Общее утверждение, установленное посредством индуктивного рассуждения из наблюдений."
     },
     "descriptions": {
-      "en": "- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- It stands or falls with the body of observations behind it\n- Classic example: Kepler's laws as historically induced from observational data\n- Synonym (empirical law): an induction law may be an empirical law — a law found by induction that cannot yet be deduced from any more general or higher law, and so stands unexplained (induction by simple enumeration)\n- Synonym (empirical law): once explained by reduction to a more general law, an empirical law ceases to be empirical and becomes a derived law; the explanation of an empirical law consists in reducing it to a more general law\n- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning\n- Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item\n- Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 4 (exclusion): an induction law MUST NOT be an inference principle — the two classes are disjoint\n- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step\n- Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)\n- Guard (instance dependency): `dependsOn` is class-level only, so an `induction law` instance MUST assert its existential dependence on an `inference principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
-      "ru": "- Закон индукции — продукт применения принципа индукции (а не сам принцип)\n- Он обоснован эвиденциальной поддержкой, а не логическим следованием (отсюда его погрешимость и пересматриваемость)\n- Он держится или падает вместе с телом наблюдений за ним\n- Классический пример: законы Кеплера, исторически индуцированные из данных наблюдений\n- Ограничение 1 (классификация): закон индукции ОБЯЗАН быть законоподобным общим утверждением, установленным посредством индуктивного рассуждения\n- Ограничение 2 (наблюдение): закон индукции ОБЯЗАН быть поддержан как минимум одним наблюдением, связанным через элемент отношения {instance} hasObservation {observation}\n- Ограничение 3 (принцип): закон индукции ОБЯЗАН ссылаться на принцип индукции, применённый к этим наблюдениям, через элемент отношения {instance} appliesInferencePrinciple {principle}\n- Ограничение 4 (исключение): закон индукции НЕ ДОЛЖЕН быть принципом вывода — эти два класса не пересекаются\n- Ограничение 5 (существенность): закон индукции ОБЯЗАН основываться на существенных признаках лежащих в его основе наблюдений — обобщая как минимум по одному существенному признаку и только по существенным признакам, никогда по случайным, что фиксируется в essentialFeatures.generalizedEssentialAttributes. JSONSchema обеспечивает непустоту и строковый тип элементов ТОЛЬКО; проверка существенности (что каждый названный признак является существенным, а не случайным для связанных наблюдений) — это МЯГКОЕ (документационного уровня) ограничение, обеспечиваемое этими ОБЯЗАН-пунктами и шагом ручной верификации\n- Ограничение 6 (ограничение схемы наблюдения): каждая сущность наблюдения, связанная через отношение hasObservation, ОБЯЗАНА соответствовать aspectedEntity_schema (нести заданные essentialFeatures, из которых закон может исходить)\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `induction law` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `inference principle` через элемент отношения `{instance} instanceDependsOn {instance}`\n- Индуктивное рассуждение даёт заключения, поддерживаемые в лучшем случае с некоторой степенью вероятности, а не с дедуктивной достоверностью ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))"
+      "en": "- An induction law is a product of applying the induction principle (not the principle itself)\n- It is justified by evidential support rather than logical entailment (hence fallible and revisable)\n- It stands or falls with the body of observations behind it\n- Classic example: Kepler's laws as historically induced from observational data\n- Synonym (empirical law): an induction law may be an empirical law — a law found by induction that cannot yet be deduced from any more general or higher law, and so stands unexplained (induction by simple enumeration)\n- Synonym (empirical law): once explained by reduction to a more general law, an empirical law ceases to be empirical and becomes a derived law; the explanation of an empirical law consists in reducing it to a more general law\n- Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning\n- Guard 2 (observation): an induction law MUST be supported by at least one observation linked via a {instance} hasObservation {observation} relation item\n- Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 4 (exclusion): an induction law MUST NOT be an inference principle — the two classes are disjoint\n- Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes. The JSONSchema enforces non-emptiness and string-typed items ONLY; the essentiality check (that each named attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step\n- Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)\n- Guard (inference principle): an `induction law` instance MUST name the `induction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Inductive reasoning produces conclusions supported at best with some degree of probability, rather than deductive certainty ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
+      "ru": "- Закон индукции — продукт применения принципа индукции (а не сам принцип)\n- Он обоснован эвиденциальной поддержкой, а не логическим следованием (отсюда его погрешимость и пересматриваемость)\n- Он держится или падает вместе с телом наблюдений за ним\n- Классический пример: законы Кеплера, исторически индуцированные из данных наблюдений\n- Ограничение 1 (классификация): закон индукции ОБЯЗАН быть законоподобным общим утверждением, установленным посредством индуктивного рассуждения\n- Ограничение 2 (наблюдение): закон индукции ОБЯЗАН быть поддержан как минимум одним наблюдением, связанным через элемент отношения {instance} hasObservation {observation}\n- Ограничение 3 (принцип): закон индукции ОБЯЗАН ссылаться на принцип индукции, применённый к этим наблюдениям, через элемент отношения {instance} appliesInferencePrinciple {principle}\n- Ограничение 4 (исключение): закон индукции НЕ ДОЛЖЕН быть принципом вывода — эти два класса не пересекаются\n- Ограничение 5 (существенность): закон индукции ОБЯЗАН основываться на существенных признаках лежащих в его основе наблюдений — обобщая как минимум по одному существенному признаку и только по существенным признакам, никогда по случайным, что фиксируется в essentialFeatures.generalizedEssentialAttributes. JSONSchema обеспечивает непустоту и строковый тип элементов ТОЛЬКО; проверка существенности (что каждый названный признак является существенным, а не случайным для связанных наблюдений) — это МЯГКОЕ (документационного уровня) ограничение, обеспечиваемое этими ОБЯЗАН-пунктами и шагом ручной верификации\n- Ограничение 6 (ограничение схемы наблюдения): каждая сущность наблюдения, связанная через отношение hasObservation, ОБЯЗАНА соответствовать aspectedEntity_schema (нести заданные essentialFeatures, из которых закон может исходить)\n- Guard (принцип вывода): экземпляр `induction law` ОБЯЗАН называть экземпляр `induction principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Индуктивное рассуждение даёт заключения, поддерживаемые в лучшем случае с некоторой степенью вероятности, а не с дедуктивной достоверностью ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))"
     },
     "essentialAttributes": {
       "isEvidentiallySupported": true
@@ -2902,7 +3383,7 @@
       ]
     },
     "relationsOut": [
-      "dependsOn -> inference principle",
+      "appliesInferencePrinciple -> induction principle",
       "disjointWith -> inference principle",
       "generalizesOver -> phenomenon",
       "subclassOf -> abstract",
@@ -2929,7 +3410,7 @@
       "en": "induct princ(0)",
       "ru": "принцип инд(0)"
     },
-    "x": 1400,
+    "x": 2000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -2949,7 +3430,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "induction principle",
@@ -2960,8 +3441,8 @@
       "ru": "Принцип вывода, посредством которого общее утверждение (заключение) выводится из наблюдений (предпосылок)."
     },
     "descriptions": {
-      "en": "- Ampliative/non-monotonic: the conclusion is not guaranteed\n- The principle applied by `induction law` via appliesInferencePrinciple\n- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `methodology of approximate generalization` or a `methodology of reasoning by analogy` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `induction principle` instance\n- Induction is inference from particular cases to a universal conclusion, whose conclusion is at best probable given the premises ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
-      "ru": "- Амплиативный/немонотонный: заключение не гарантировано\n- Принцип, применяемый `induction law` через appliesInferencePrinciple\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому зависимость экземпляра `methodology of approximate generalization` или `methodology of reasoning by analogy` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `induction principle`\n- Индукция — это вывод от частных случаев к универсальному заключению, заключение которого в лучшем случае вероятно при данных предпосылках ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))"
+      "en": "- Ampliative/non-monotonic: the conclusion is not guaranteed\n- The principle applied by `induction law` via appliesInferencePrinciple\n- Guard (inference principle): a `methodology of approximate generalization` or a `methodology of reasoning by analogy` instance MUST name the `induction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Induction is inference from particular cases to a universal conclusion, whose conclusion is at best probable given the premises ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))",
+      "ru": "- Амплиативный/немонотонный: заключение не гарантировано\n- Принцип, применяемый `induction law` через appliesInferencePrinciple\n- Guard (принцип вывода): экземпляр `methodology of approximate generalization` или `methodology of reasoning by analogy` ОБЯЗАН называть экземпляр `induction principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Индукция — это вывод от частных случаев к универсальному заключению, заключение которого в лучшем случае вероятно при данных предпосылках ([Wikipedia: \"Inductive reasoning\"](https://en.wikipedia.org/wiki/Inductive_reasoning))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -2973,8 +3454,12 @@
       "subclassOf -> inference principle"
     ],
     "relationsIn": [
-      "methodology of approximate generalization -> dependsOn",
-      "methodology of reasoning by analogy -> dependsOn",
+      "analytic method -> appliesInferencePrinciple",
+      "empirical law -> appliesInferencePrinciple",
+      "induction law -> appliesInferencePrinciple",
+      "methodology of approximate generalization -> appliesInferencePrinciple",
+      "methodology of reasoning by analogy -> appliesInferencePrinciple",
+      "regressive method -> appliesInferencePrinciple",
       "deduction principle -> disjointWith"
     ],
     "subclassCount": 0,
@@ -2988,7 +3473,7 @@
       "en": "infer princ(3)",
       "ru": "принцип выв(3)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3008,7 +3493,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "inference principle",
@@ -3019,8 +3504,8 @@
       "ru": "Абстрактный принцип, управляющий обоснованным переходом от предпосылок к заключению в рамках логической системы."
     },
     "descriptions": {
-      "en": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `induction law` or a `law` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `inference principle` instance\n- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))",
-      "ru": "- Нормативная роль: предписывает, какие переходы от предпосылок к заключениям обоснованы\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому зависимость экземпляра `induction law` или `law` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `inference principle`\n- Вывод традиционно делится на дедукцию и индукцию, различение восходящее как минимум к Аристотелю ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))"
+      "en": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Guard (inference principle): a `law` or an `induction law` instance MUST name the `inference principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))",
+      "ru": "- Нормативная роль: предписывает, какие переходы от предпосылок к заключениям обоснованы\n- Guard (принцип вывода): экземпляр `law` или `induction law` ОБЯЗАН называть экземпляр `inference principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Вывод традиционно делится на дедукцию и индукцию, различение восходящее как минимум к Аристотелю ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -3032,9 +3517,7 @@
       "subclassOf -> principle"
     ],
     "relationsIn": [
-      "empirical law -> dependsOn",
-      "induction law -> dependsOn",
-      "law -> dependsOn",
+      "law -> appliesInferencePrinciple",
       "deductive law -> disjointWith",
       "derived law -> disjointWith",
       "empirical law -> disjointWith",
@@ -3112,7 +3595,7 @@
       "en": "int value(0)",
       "ru": "внутр. ценн(0)"
     },
-    "x": 3000,
+    "x": 3200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -3174,7 +3657,7 @@
       "en": "invariant at(0)",
       "ru": "инвар. призн(0)"
     },
-    "x": 2400,
+    "x": 3200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3269,8 +3752,8 @@
       "ru": "Универсальное законоподобное общее утверждение, выражающее устойчивое отношение между определёнными явлениями как инвариантную регулярность для всех экземпляров в своём домене."
     },
     "descriptions": {
-      "en": "- Holds necessarily (lawlike) over all instances in its domain\n- Requirement (universality): a law MUST hold for every case in its scope — a universal regularity, not a statement about particular or enumerated cases\n- Requirement (unconditionality): a law MUST hold unconditionally within its scope — its validity cannot depend on contingent, contextual, or ad hoc conditions\n- Guard (instance dependency): `dependsOn` is class-level only, so a `law` instance MUST assert its existential dependence on an `inference principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- Scientific laws are statements, based on repeated experiments or observations, that describe or predict a range of natural phenomena and are developed from empirical evidence ([Wikipedia: \"Scientific law\"](https://en.wikipedia.org/wiki/Scientific_law))",
-      "ru": "- Держится необходимо (законоподобно) для всех экземпляров в своём домене\n- Требование (универсальность): закон ДОЛЖЕН выполняться для каждого случая в своей области — универсальная регулярность, а не утверждение о конкретных или перечисленных случаях\n- Требование (безусловность): закон ДОЛЖЕН выполняться безусловно в своей области — его корректность не может зависеть от случайных, контекстуальных или ad hoc условий\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `law` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `inference principle` через элемент отношения `{instance} instanceDependsOn {instance}`\n- Научные законы — это утверждения, основанные на повторяющихся экспериментах или наблюдениях, которые описывают или предсказывают диапазон природных явлений и вырабатываются из эмпирических свидетельств ([Wikipedia: \"Scientific law\"](https://en.wikipedia.org/wiki/Scientific_law))"
+      "en": "- Holds necessarily (lawlike) over all instances in its domain\n- Requirement (universality): a law MUST hold for every case in its scope — a universal regularity, not a statement about particular or enumerated cases\n- Requirement (unconditionality): a law MUST hold unconditionally within its scope — its validity cannot depend on contingent, contextual, or ad hoc conditions\n- Guard (inference principle): a `law` instance MUST name the `inference principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Scientific laws are statements, based on repeated experiments or observations, that describe or predict a range of natural phenomena and are developed from empirical evidence ([Wikipedia: \"Scientific law\"](https://en.wikipedia.org/wiki/Scientific_law))",
+      "ru": "- Держится необходимо (законоподобно) для всех экземпляров в своём домене\n- Требование (универсальность): закон ДОЛЖЕН выполняться для каждого случая в своей области — универсальная регулярность, а не утверждение о конкретных или перечисленных случаях\n- Требование (безусловность): закон ДОЛЖЕН выполняться безусловно в своей области — его корректность не может зависеть от случайных, контекстуальных или ad hoc условий\n- Guard (принцип вывода): экземпляр `law` ОБЯЗАН называть экземпляр `inference principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Научные законы — это утверждения, основанные на повторяющихся экспериментах или наблюдениях, которые описывают или предсказывают диапазон природных явлений и вырабатываются из эмпирических свидетельств ([Wikipedia: \"Scientific law\"](https://en.wikipedia.org/wiki/Scientific_law))"
     },
     "essentialAttributes": {
       "isUniversal": true,
@@ -3281,8 +3764,8 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "appliesInferencePrinciple -> inference principle",
       "conceptuallyContainedIn -> theory",
-      "dependsOn -> inference principle",
       "subclassOf -> abstract",
       "subclassOf -> conclusion",
       "subclassOf -> general statement",
@@ -3310,9 +3793,9 @@
     "label": "lemma(0)",
     "labels": {
       "en": "lemma(0)",
-      "ru": "lemma(0)"
+      "ru": "лемма(0)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -3336,15 +3819,15 @@
     "namespace": "logic",
     "names": {
       "en": "lemma",
-      "ru": "lemma"
+      "ru": "лемма"
     },
     "definitions": {
       "en": "A subsidiary theorem proved in order to establish a more complex theorem.",
-      "ru": "A subsidiary theorem proved in order to establish a more complex theorem."
+      "ru": "Вспомогательная теорема, доказываемая для установления более сложной теоремы."
     },
     "descriptions": {
       "en": "- A subclass of `theorem`: a lemma is itself proved and therefore truth-bearing in the same way\n- Its distinguishing role is instrumental — it supports a larger theorem rather than being an end in itself\n- A lemma is a theorem used for proving more complex theorems ([Wikidata: \"lemma\"](https://www.wikidata.org/wiki/Q207505))",
-      "ru": "- A subclass of `theorem`: a lemma is itself proved and therefore truth-bearing in the same way\n- Its distinguishing role is instrumental — it supports a larger theorem rather than being an end in itself\n- A lemma is a theorem used for proving more complex theorems ([Wikidata: \"lemma\"](https://www.wikidata.org/wiki/Q207505))"
+      "ru": "- Подкласс `theorem`: лемма сама доказана и потому истинностно-способна так же\n- Её отличительная роль инструментальна — она поддерживает более крупную теорему, а не является целью самой по себе\n- Лемма — это теорема, используемая для доказательства более сложных теорем ([Wikidata: \"lemma\"](https://www.wikidata.org/wiki/Q207505))"
     },
     "essentialAttributes": {
       "supportsLargerTheorem": true,
@@ -3371,11 +3854,74 @@
     "instanceCount": 0
   },
   {
-    "id": "methodological approach",
-    "label": "method appr(8)",
+    "id": "logical error",
+    "label": "logical err(11)",
     "labels": {
-      "en": "method appr(8)",
-      "ru": "метод. подх(8)"
+      "en": "logical err(11)",
+      "ru": "логическая (11)"
+    },
+    "x": 200,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "logical error",
+      "ru": "логическая ошибка"
+    },
+    "definitions": {
+      "en": "A mistake in reasoning that renders an argument or a proof invalid or unsound.",
+      "ru": "Ошибка в рассуждении, делающая аргумент или доказательство невалидным или некорректным."
+    },
+    "descriptions": {
+      "en": "- The class covers both unintentional and deliberate mistakes and is classified along two axes: the inferential stage at which the mistake occurs (term ambiguity, deduction, induction, analogy) and the intent behind it\n- A logical error is a violation of a rule of inference or of a requirement on a proof: the conclusion does not follow from the premises, or the reasoning rests on a defective foundation\n- Contrasted with a falsehood: an argument may contain a logical error while all its statements are true, and may be valid while a premise is false\n- ([Wikipedia: \"Fallacy\"](https://en.wikipedia.org/wiki/Fallacy))",
+      "ru": "- Класс охватывает как непреднамеренные, так и намеренные ошибки и классифицируется по двум осям: стадия вывода, на которой возникает ошибка (двусмысленность термина, дедукция, индукция, аналогия), и намерение за ней\n- Логическая ошибка — это нарушение правила вывода или требования к доказательству: заключение не следует из предпосылок, или рассуждение опирается на дефектное основание\n- Противопоставляется ложности: аргумент может содержать логическую ошибку, притом что все его утверждения истинны, и может быть валидным, хотя некоторая предпосылка ложна\n- ([Wikipedia: \"Fallacy\"](https://en.wikipedia.org/wiki/Fallacy))"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "analogy error -> subclassOf",
+      "deduction error -> subclassOf",
+      "homonymia error -> subclassOf",
+      "induction error -> subclassOf",
+      "paralogism -> subclassOf",
+      "sophism -> subclassOf"
+    ],
+    "subclassCount": 11,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "methodological approach",
+    "label": "method appr(12)",
+    "labels": {
+      "en": "method appr(12)",
+      "ru": "метод. подх(12)"
     },
     "x": 0,
     "y": 900,
@@ -3397,7 +3943,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "research",
     "names": {
       "en": "methodological approach",
@@ -3419,18 +3965,23 @@
     "relationsOut": [
       "conceptuallyContainedIn -> perspective of consideration",
       "conceptuallyContainedIn -> research",
-      "subclassOf -> abstract"
+      "subclassOf -> abstract",
+      "appliesInferencePrinciple -> principle"
     ],
     "relationsIn": [
       "perspective of consideration -> hasConceptualPart",
       "research -> hasConceptualPart",
+      "analytic method -> subclassOf",
       "decompositional method -> subclassOf",
       "deductive explanation of law -> subclassOf",
       "methodology of approximate generalization -> subclassOf",
       "methodology of reasoning by analogy -> subclassOf",
-      "scientific method -> subclassOf"
+      "progressive method -> subclassOf",
+      "regressive method -> subclassOf",
+      "scientific method -> subclassOf",
+      "synthetic method -> subclassOf"
     ],
-    "subclassCount": 8,
+    "subclassCount": 12,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -3441,7 +3992,7 @@
       "en": "meth approx(0)",
       "ru": "метод. прибл(0)"
     },
-    "x": 1200,
+    "x": 1400,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -3472,8 +4023,8 @@
       "ru": "Методологический подход, который обобщает наблюдаемые экземпляры в допускающее исключения утверждение, справедливое по большей части, а не универсально, давая вероятное, а не достоверное заключение."
     },
     "descriptions": {
-      "en": "- Resorted to where exact universal laws cannot (yet) be established; its product is not a lawlike universal `general statement`\n- Inductive: it depends on the `induction principle` (the conclusion is at best probable given the observations)\n- Guard (instance dependency): `dependsOn` is class-level only, so a `methodology of approximate generalization` instance MUST assert its existential dependence on an `induction principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- Mill: the inferences called probable rest on approximate generalizations; they are less useful in science than in life, and may be converted into accurate generalizations or connected deductively with the laws of nature from which they result ([Mill: \"A System of Logic\", Book III, Chapter XXIII \"Of Approximate Generalizations, and Probable Evidence\"](https://www.gutenberg.org/ebooks/27942))",
-      "ru": "- Прибегают к нему там, где точные универсальные законы не могут (пока) быть установлены; его продукт — не законоподобное универсальное `general statement`\n- Индуктивный: он зависит от `induction principle` (заключение в лучшем случае вероятно при данных наблюдениях)\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `methodology of approximate generalization` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `induction principle` через элемент отношения `{instance} instanceDependsOn {instance}`\n- Милль: выводы, называемые вероятными, опираются на приблизительные обобщения; они менее полезны в науке, чем в жизни, и могут быть превращены в точные обобщения или дедуктивно связаны с законами природы, из которых они вытекают ([Mill: \"A System of Logic\", Book III, Chapter XXIII \"Of Approximate Generalizations, and Probable Evidence\"](https://www.gutenberg.org/ebooks/27942))"
+      "en": "- Resorted to where exact universal laws cannot (yet) be established; its product is not a lawlike universal `general statement`\n- Inductive: it depends on the `induction principle` (the conclusion is at best probable given the observations)\n- Guard (inference principle): a `methodology of approximate generalization` instance MUST name the `induction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Mill: the inferences called probable rest on approximate generalizations; they are less useful in science than in life, and may be converted into accurate generalizations or connected deductively with the laws of nature from which they result ([Mill: \"A System of Logic\", Book III, Chapter XXIII \"Of Approximate Generalizations, and Probable Evidence\"](https://www.gutenberg.org/ebooks/27942))",
+      "ru": "- Прибегают к нему там, где точные универсальные законы не могут (пока) быть установлены; его продукт — не законоподобное универсальное `general statement`\n- Индуктивный: он зависит от `induction principle` (заключение в лучшем случае вероятно при данных наблюдениях)\n- Guard (принцип вывода): экземпляр `methodology of approximate generalization` ОБЯЗАН называть экземпляр `induction principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Милль: выводы, называемые вероятными, опираются на приблизительные обобщения; они менее полезны в науке, чем в жизни, и могут быть превращены в точные обобщения или дедуктивно связаны с законами природы, из которых они вытекают ([Mill: \"A System of Logic\", Book III, Chapter XXIII \"Of Approximate Generalizations, and Probable Evidence\"](https://www.gutenberg.org/ebooks/27942))"
     },
     "essentialAttributes": {
       "generalizesApproximately": true
@@ -3483,7 +4034,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "dependsOn -> induction principle",
+      "appliesInferencePrinciple -> induction principle",
       "subclassOf -> abstract",
       "subclassOf -> methodological approach"
     ],
@@ -3499,7 +4050,7 @@
       "en": "meth analogy(0)",
       "ru": "метод. анал(0)"
     },
-    "x": 1400,
+    "x": 1600,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -3530,8 +4081,8 @@
       "ru": "Методологический подход, который выводит из наблюдаемых сходств между двумя сущностями в указанных отношениях дальнейшее ненаблюдаемое сходство — заключая, что то, что справедливо для одного, вероятно, справедливо и для другого."
     },
     "descriptions": {
-      "en": "- The argument from analogy: P and Q are similar in respects a, b and c; P has been observed to have further property x; therefore Q probably has property x also\n- A special type of inductive argument; the strength of the analogy depends on the relevance and degree of the observed similarities\n- Mill examined analogical reasoning in detail and noted that its value depends on the circumstances ([Mill: \"A System of Logic\", Book III, Chapter XX \"Of Analogy\"](https://www.gutenberg.org/ebooks/27942))\n- Guard (instance dependency): `dependsOn` is class-level only, so a `methodology of reasoning by analogy` instance MUST assert its existential dependence on an `induction principle` instance via an `{instance} instanceDependsOn {instance}` relation item\n- An argument from analogy is a special type of inductive argument in which perceived similarities are used as a basis to infer some further similarity that has not yet been observed ([Wikipedia: \"Argument from analogy\"](https://en.wikipedia.org/wiki/Argument_from_analogy))",
-      "ru": "- Рассуждение по аналогии: P и Q сходны в отношениях a, b и c; наблюдается, что P обладает дальнейшим свойством x; следовательно, Q, вероятно, также обладает свойством x\n- Особый тип индуктивного рассуждения; сила аналогии зависит от релевантности и степени наблюдаемых сходств\n- Милль подробно исследовал аналогическое рассуждение и отметил, что его ценность зависит от обстоятельств ([Mill: \"A System of Logic\", Book III, Chapter XX \"Of Analogy\"](https://www.gutenberg.org/ebooks/27942))\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `methodology of reasoning by analogy` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `induction principle` через элемент отношения `{instance} instanceDependsOn {instance}`\n- Рассуждение по аналогии — это особый тип индуктивного рассуждения, в котором воспринимаемые сходства используются как основа для вывода некоторого дальнейшего сходства, ещё не наблюдавшегося ([Wikipedia: \"Argument from analogy\"](https://en.wikipedia.org/wiki/Argument_from_analogy))"
+      "en": "- The argument from analogy: P and Q are similar in respects a, b and c; P has been observed to have further property x; therefore Q probably has property x also\n- A special type of inductive argument; the strength of the analogy depends on the relevance and degree of the observed similarities\n- Mill examined analogical reasoning in detail and noted that its value depends on the circumstances ([Mill: \"A System of Logic\", Book III, Chapter XX \"Of Analogy\"](https://www.gutenberg.org/ebooks/27942))\n- Guard (inference principle): a `methodology of reasoning by analogy` instance MUST name the `induction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- An argument from analogy is a special type of inductive argument in which perceived similarities are used as a basis to infer some further similarity that has not yet been observed ([Wikipedia: \"Argument from analogy\"](https://en.wikipedia.org/wiki/Argument_from_analogy))",
+      "ru": "- Рассуждение по аналогии: P и Q сходны в отношениях a, b и c; наблюдается, что P обладает дальнейшим свойством x; следовательно, Q, вероятно, также обладает свойством x\n- Особый тип индуктивного рассуждения; сила аналогии зависит от релевантности и степени наблюдаемых сходств\n- Милль подробно исследовал аналогическое рассуждение и отметил, что его ценность зависит от обстоятельств ([Mill: \"A System of Logic\", Book III, Chapter XX \"Of Analogy\"](https://www.gutenberg.org/ebooks/27942))\n- Guard (принцип вывода): экземпляр `methodology of reasoning by analogy` ОБЯЗАН называть экземпляр `induction principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Рассуждение по аналогии — это особый тип индуктивного рассуждения, в котором воспринимаемые сходства используются как основа для вывода некоторого дальнейшего сходства, ещё не наблюдавшегося ([Wikipedia: \"Argument from analogy\"](https://en.wikipedia.org/wiki/Argument_from_analogy))"
     },
     "essentialAttributes": {
       "infersFromSimilarity": true
@@ -3541,7 +4092,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "dependsOn -> induction principle",
+      "appliesInferencePrinciple -> induction principle",
       "subclassOf -> abstract",
       "subclassOf -> methodological approach"
     ],
@@ -3557,7 +4108,7 @@
       "en": "observation(0)",
       "ru": "наблюдение(0)"
     },
-    "x": 1600,
+    "x": 1800,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -3629,7 +4180,7 @@
       "en": "observ res(0)",
       "ru": "набл. иссл(0)"
     },
-    "x": 1600,
+    "x": 2200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -3754,7 +4305,7 @@
     "label": "occurrence(4)",
     "labels": {
       "en": "occurrence(4)",
-      "ru": "occurrence(4)"
+      "ru": "происшествие(4)"
     },
     "x": 600,
     "y": 450,
@@ -3780,15 +4331,15 @@
     "namespace": "logic",
     "names": {
       "en": "occurrence",
-      "ru": "occurrence"
+      "ru": "происшествие"
     },
     "definitions": {
       "en": "An event or happening considered as something that takes place, including its participating agents and the activities that transpire.",
-      "ru": "An event or happening considered as something that takes place, including its participating agents and the activities that transpire."
+      "ru": "Событие или происходящее, рассматриваемое как нечто совершающееся, включая его участвующих агентов и происходящие деятельности."
     },
     "descriptions": {
       "en": "- A temporal entity (something that happens), contrasted with a `state` (a condition that holds over an interval)\n- Broader than `event`: an occurrence is any taking-place, of which a bounded event is a specific case\n- Stands in causal relations: an occurrence may have a `cause` and bring about `effect`s\n- An occurrence is an event or the recorded history of events, including participating agents and transpired activities ([Wikidata: \"occurrence\"](https://www.wikidata.org/wiki/Q1190554))",
-      "ru": "- A temporal entity (something that happens), contrasted with a `state` (a condition that holds over an interval)\n- Broader than `event`: an occurrence is any taking-place, of which a bounded event is a specific case\n- Stands in causal relations: an occurrence may have a `cause` and bring about `effect`s\n- An occurrence is an event or the recorded history of events, including participating agents and transpired activities ([Wikidata: \"occurrence\"](https://www.wikidata.org/wiki/Q1190554))"
+      "ru": "- Временная сущность (нечто, что происходит), противопоставляемая `state` (условие, сохраняющееся на протяжении интервала)\n- Шире, чем `event`: происшествие — это любое совершение, частным случаем которого является ограниченное событие\n- Стоит в причинных отношениях: происшествие может иметь `cause` и производить `effect`\n- Происшествие — это событие или зафиксированная история событий, включая участвующих агентов и произошедшие деятельности ([Wikidata: \"occurrence\"](https://www.wikidata.org/wiki/Q1190554))"
     },
     "essentialAttributes": {
       "hasTemporalOccurrence": true,
@@ -3810,6 +4361,64 @@
       "process -> subclassOf"
     ],
     "subclassCount": 4,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "paralogism",
+    "label": "paralogism(0)",
+    "labels": {
+      "en": "paralogism(0)",
+      "ru": "паралогизм(0)"
+    },
+    "x": 3400,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "paralogism",
+      "ru": "паралогизм"
+    },
+    "definitions": {
+      "en": "A logical error committed unintentionally, through inattention or ignorance of the rules of logic.",
+      "ru": "Логическая ошибка, совершённая непреднамеренно, по невнимательности или незнанию правил логики."
+    },
+    "descriptions": {
+      "en": "- From Greek paralogismos (\"false reasoning\"); contrasted with a sophism, which is deliberate\n- The person advancing a paralogism believes the reasoning to be correct, so the mistake is a genuine error rather than a device of persuasion\n- Kant used \"paralogism\" for the transcendental illusions of rational psychology, where reason unavoidably mistakes a condition of thought for a property of the soul\n- ([Wikipedia: \"Paralogism\"](https://en.wikipedia.org/wiki/Paralogism))",
+      "ru": "- От греч. paralogismos («ложное рассуждение»); противопоставляется софизму, который намерен\n- Лицо, выдвигающее паралогизм, считает рассуждение правильным, поэтому ошибка — подлинная ошибка, а не приём убеждения\n- Кант использовал «паралогизм» для трансцендентальных иллюзий рациональной психологии, где разум неизбежно принимает условие мышления за свойство души\n- ([Wikipedia: \"Paralogism\"](https://en.wikipedia.org/wiki/Paralogism))"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "isIntentional": false
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "disjointWith -> sophism",
+      "subclassOf -> logical error"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -3840,7 +4449,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "perspective of consideration",
@@ -3890,13 +4499,70 @@
     "instanceCount": 3
   },
   {
+    "id": "petitio principii error",
+    "label": "petitio prin(0)",
+    "labels": {
+      "en": "petitio prin(0)",
+      "ru": "ошибка petit(0)"
+    },
+    "x": 2400,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "petitio principii error",
+      "ru": "ошибка petitio principii"
+    },
+    "definitions": {
+      "en": "A deduction error in which the conclusion to be proved is assumed, explicitly or covertly, among the premises.",
+      "ru": "Ошибка дедукции, при которой доказываемое заключение предполагается, явно или скрыто, среди предпосылок."
+    },
+    "descriptions": {
+      "en": "- Latin for \"a request for the starting point\"; traditionally called begging the question\n- The argument is deductively valid yet epistemically idle: it gives no independent support for the conclusion, because the conclusion already appears among its own premises\n- Detected by trying to accept the premises while rejecting the conclusion: if this is impossible because the conclusion is one of the premises, the error is present\n- ([Wikipedia: \"Begging the question\"](https://en.wikipedia.org/wiki/Begging_the_question))",
+      "ru": "- По-латыни «просьба о начале»; традиционно называется предвосхищением основания\n- Аргумент дедуктивно валиден, но эпистемически бесполезен: он не даёт независимой поддержки заключению, поскольку заключение уже фигурирует среди его собственных предпосылок\n- Обнаруживается попыткой принять предпосылки и отвергнуть заключение: если это невозможно, потому что заключение является одной из предпосылок, ошибка налицо\n- ([Wikipedia: \"Begging the question\"](https://en.wikipedia.org/wiki/Begging_the_question))"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "assumesConclusion": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> deduction error"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "phenomenon",
     "label": "phenomenon(7)",
     "labels": {
       "en": "phenomenon(7)",
       "ru": "явление(7)"
     },
-    "x": 600,
+    "x": 800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -3968,7 +4634,7 @@
       "en": "premise(3)",
       "ru": "предпосылка(3)"
     },
-    "x": 1200,
+    "x": 1400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3988,7 +4654,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "premise",
@@ -4033,7 +4699,7 @@
       "en": "principle(4)",
       "ru": "принцип(4)"
     },
-    "x": 800,
+    "x": 1000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -4053,7 +4719,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "principle",
@@ -4078,7 +4744,8 @@
     "relationsIn": [
       "inference principle -> subclassOf",
       "law -> appliesInferencePrinciple",
-      "proof -> appliesInferencePrinciple"
+      "proof -> appliesInferencePrinciple",
+      "methodological approach -> appliesInferencePrinciple"
     ],
     "subclassCount": 4,
     "partCount": 0,
@@ -4091,7 +4758,7 @@
       "en": "problem(0)",
       "ru": "проблема(0)"
     },
-    "x": 3200,
+    "x": 3400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -4150,7 +4817,7 @@
     "label": "process(1)",
     "labels": {
       "en": "process(1)",
-      "ru": "process(1)"
+      "ru": "процесс(1)"
     },
     "x": 1000,
     "y": 600,
@@ -4176,15 +4843,15 @@
     "namespace": "research",
     "names": {
       "en": "process",
-      "ru": "process"
+      "ru": "процесс"
     },
     "definitions": {
       "en": "A series of events that occur over an extended period of time, developing through successive stages.",
-      "ru": "A series of events that occur over an extended period of time, developing through successive stages."
+      "ru": "Последовательность событий, происходящих на протяжении продолжительного периода времени и развивающихся через последовательные стадии."
     },
     "descriptions": {
       "en": "- A subclass of `occurrence`: every process is an occurrence, but an occurrence may be instantaneous while a process has temporal extension\n- Carries causal roles: a process is caused by prior occurrences and produces `effect`s\n- Distinct from a `state`, which is a stable condition rather than an unfolding series\n- A process is a series of events which occur over an extended period of time ([Wikidata: \"process\"](https://www.wikidata.org/wiki/Q3249551))",
-      "ru": "- A subclass of `occurrence`: every process is an occurrence, but an occurrence may be instantaneous while a process has temporal extension\n- Carries causal roles: a process is caused by prior occurrences and produces `effect`s\n- Distinct from a `state`, which is a stable condition rather than an unfolding series\n- A process is a series of events which occur over an extended period of time ([Wikidata: \"process\"](https://www.wikidata.org/wiki/Q3249551))"
+      "ru": "- Подкласс `occurrence`: каждый процесс есть происшествие, но происшествие может быть мгновенным, тогда как процесс обладает временной протяжённостью\n- Несёт причинные роли: процесс вызывается предшествующими происшествиями и производит `effect`\n- Отличается от `state` — устойчивого условия, а не разворачивающейся последовательности\n- Процесс — это последовательность событий, происходящих на протяжении продолжительного периода времени ([Wikidata: \"process\"](https://www.wikidata.org/wiki/Q3249551))"
     },
     "essentialAttributes": {
       "unfoldsOverTime": true,
@@ -4210,13 +4877,73 @@
     "instanceCount": 0
   },
   {
+    "id": "progressive method",
+    "label": "progressive (0)",
+    "labels": {
+      "en": "progressive (0)",
+      "ru": "прогрессивны(0)"
+    },
+    "x": 2000,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "syntheticMethod_schema",
+    "namespace": "research",
+    "names": {
+      "en": "progressive method",
+      "ru": "прогрессивный метод"
+    },
+    "definitions": {
+      "en": "A methodological approach that proceeds from principles (grounds) to their consequences, deriving the consequent from what is antecedent.",
+      "ru": "Методологический подход, который идёт от принципов (оснований) к их следствиям, выводя последующее из предшествующего."
+    },
+    "descriptions": {
+      "en": "- The progressive (synthetic) order: a progress from principles to consequences — Latin `progressus a principiis ad principiata`\n- The order of instruction or exposition: once an analysis has discovered the grounds, the synthetic direction presents the consequences as deduced from them, as in the deductive order of Euclid's Elements\n- Example: from the law of gravitation and the laws of motion, deduce the facts of planetary motion — the synthesis that concluded Newton's analytic discovery\n- Contrasted with the `analytic method` (`regressive method`), which reverses the order from consequences back to their principles\n- Applies the `deduction principle`: principles are the premises, consequences the conclusions\n- Guard (inference principle): a `synthetic method` instance MUST name the `deduction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Synonym (progressive method): the synthetic method is also called the progressive method, since it progresses from principles to consequences ([1911 Encyclopædia Britannica: \"Logic\"](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Logic))",
+      "ru": "- Прогрессивный (синтетический) порядок: продвижение от принципов к следствиям — лат. `progressus a principiis ad principiata`\n- Порядок изложения: после того как анализ обнаружил основания, синтетическое направление представляет следствия как выведенные из них, как в дедуктивном порядке «Начал» Евклида\n- Пример: из закона тяготения и законов движения вывести факты движения планет — синтез, завершивший аналитическое открытие Ньютона\n- Противопоставляется `analytic method` (`regressive method`), который меняет порядок от следствий обратно к их принципам\n- Применяет `deduction principle`: принципы — это предпосылки, следствия — заключения\n- Guard (принцип вывода): экземпляр `synthetic method` ОБЯЗАН называть экземпляр `deduction principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Синоним (`progressive method`): синтетический метод также называется прогрессивным методом, поскольку он продвигается от принципов к следствиям ([1911 Encyclopædia Britannica: \"Logic\"](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Logic))"
+    },
+    "essentialAttributes": {
+      "derivesConsequencesFromPrinciples": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "appliesInferencePrinciple -> deduction principle",
+      "oppositeTo -> regressive method",
+      "sameIdentityAs -> synthetic method",
+      "subclassOf -> abstract",
+      "subclassOf -> methodological approach"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "proof",
     "label": "proof(0)",
     "labels": {
       "en": "proof(0)",
       "ru": "док-во(0)"
     },
-    "x": 1800,
+    "x": 2600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -4353,7 +5080,7 @@
       "en": "prop arg(0)",
       "ru": "проп. расс(0)"
     },
-    "x": 2000,
+    "x": 2800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -4431,7 +5158,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "purpose of consideration",
@@ -4469,7 +5196,7 @@
       "en": "quant arg(0)",
       "ru": "квант. расс(0)"
     },
-    "x": 2200,
+    "x": 3000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -4528,7 +5255,7 @@
       "en": "quant stmt(0)",
       "ru": "квант. выск(0)"
     },
-    "x": 2600,
+    "x": 3600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -4548,7 +5275,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "quantified statement",
@@ -4636,6 +5363,67 @@
     "instanceCount": 0
   },
   {
+    "id": "regressive method",
+    "label": "regressive m(0)",
+    "labels": {
+      "en": "regressive m(0)",
+      "ru": "регрессивный(0)"
+    },
+    "x": 2200,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "analyticMethod_schema",
+    "namespace": "research",
+    "names": {
+      "en": "regressive method",
+      "ru": "регрессивный метод"
+    },
+    "definitions": {
+      "en": "A methodological approach that proceeds from given consequences (facts) back to their principles (grounds), discovering the grounds from what they ground.",
+      "ru": "Методологический подход, который идёт от данных следствий (фактов) обратно к их принципам (основаниям), обнаруживая основания из того, что они обосновывают."
+    },
+    "descriptions": {
+      "en": "- The regressive (analytic) order: a regress from consequences to principles — Latin `regressus a principiatis ad principia`\n- The order of discovery: reasoning from a known result or fact back to the principles that account for it; analysis is the more usual order of discovery, synthesis that of instruction\n- Example: Newton deduced the centripetal force to the sun from the facts of planetary motion established by Kepler's laws (analytic deduction from consequence to real ground)\n- Contrasted with the `synthetic method` (`progressive method`), which reverses the order from principles to consequences\n- Applies the `induction principle`: the ampliative ascent from particular facts to the general grounds that account for them\n- Guard (inference principle): an `analytic method` instance MUST name the `induction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Synonym (regressive method): the analytic method is also called the regressive method, since it regresses from consequences to principles ([1911 Encyclopædia Britannica: \"Logic\"](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Logic))",
+      "ru": "- Регрессивный (аналитический) порядок: регресс от следствий к принципам — лат. `regressus a principiatis ad principia`\n- Порядок открытия: рассуждение от известного результата или факта обратно к принципам, которые его объясняют; анализ — более обычный порядок открытия, синтез — порядок изложения\n- Пример: Ньютон вывел центростремительную силу к Солнцу из фактов движения планет, установленных законами Кеплера (аналитическая дедукция от следствия к реальному основанию)\n- Противопоставляется `synthetic method` (`progressive method`), который меняет порядок от принципов к следствиям\n- Применяет `induction principle`: амплиативное восхождение от частных фактов к общим основаниям, которые их объясняют\n- Guard (принцип вывода): экземпляр `analytic method` ОБЯЗАН называть экземпляр `induction principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Синоним (`regressive method`): аналитический метод также называется регрессивным методом, поскольку он регрессирует от следствий к принципам ([1911 Encyclopædia Britannica: \"Logic\"](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Logic))"
+    },
+    "essentialAttributes": {
+      "derivesPrinciplesFromConsequences": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "appliesInferencePrinciple -> induction principle",
+      "sameIdentityAs -> analytic method",
+      "subclassOf -> abstract",
+      "subclassOf -> methodological approach"
+    ],
+    "relationsIn": [
+      "progressive method -> oppositeTo"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "relational context",
     "label": "rel context(0)",
     "labels": {
@@ -4662,7 +5450,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "relational context",
@@ -4772,9 +5560,9 @@
     "label": "role(0)",
     "labels": {
       "en": "role(0)",
-      "ru": "role(0)"
+      "ru": "роль(0)"
     },
-    "x": 3400,
+    "x": 3600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -4798,15 +5586,15 @@
     "namespace": "logic",
     "names": {
       "en": "role",
-      "ru": "role"
+      "ru": "роль"
     },
     "definitions": {
       "en": "A position, status or function that an entity has in relation to other entities within a context or process, determined by those relations rather than by intrinsic features of the bearer.",
-      "ru": "A position, status or function that an entity has in relation to other entities within a context or process, determined by those relations rather than by intrinsic features of the bearer."
+      "ru": "Позиция, статус или функция, которую сущность имеет по отношению к другим сущностям в рамках контекста или процесса, определяемая этими отношениями, а не внутренними свойствами носителя."
     },
     "descriptions": {
       "en": "- Had by a `bearer` and defined within a `relational context`, on both of which the role existentially depends (`role dependsOn bearer`, `role dependsOn relational context`): a role exists only as had by its bearer within the network of relationships that defines it\n- Inheres in or is predicated of its bearer rather than being a mereological part of it: the bearer can gain or lose a role without changing its identity (the same person is a student at one time and not at another)\n- Externally defined: what makes an entity a student, buyer or cause is its relation to other entities (institution, transaction, effect), not an intrinsic feature\n- Typical role kinds: participant roles (student, teacher, buyer, seller, doctor, patient) and relation roles (cause, effect)\n- A role is the identity of an item in relation to another specified item ([Wikidata: \"role\"](https://www.wikidata.org/wiki/Q4897819)); in a social situation a role is a set of connected behaviors, rights, obligations, beliefs and norms conceptualized by people ([Wikipedia: \"Role\"](https://en.wikipedia.org/wiki/Role))",
-      "ru": "- Had by a `bearer` and defined within a `relational context`, on both of which the role existentially depends (`role dependsOn bearer`, `role dependsOn relational context`): a role exists only as had by its bearer within the network of relationships that defines it\n- Inheres in or is predicated of its bearer rather than being a mereological part of it: the bearer can gain or lose a role without changing its identity (the same person is a student at one time and not at another)\n- Externally defined: what makes an entity a student, buyer or cause is its relation to other entities (institution, transaction, effect), not an intrinsic feature\n- Typical role kinds: participant roles (student, teacher, buyer, seller, doctor, patient) and relation roles (cause, effect)\n- A role is the identity of an item in relation to another specified item ([Wikidata: \"role\"](https://www.wikidata.org/wiki/Q4897819)); in a social situation a role is a set of connected behaviors, rights, obligations, beliefs and norms conceptualized by people ([Wikipedia: \"Role\"](https://en.wikipedia.org/wiki/Role))"
+      "ru": "- Имеется `bearer` и определяется в рамках `relational context`, от обоих из которых роль экзистенциально зависит (`role dependsOn bearer`, `role dependsOn relational context`): роль существует только как имеемая её носителем внутри сети отношений, которые её определяют\n- Присуща своему носителю или сказывается о нём, а не является его мереологическим фрагментом: носитель может приобретать или терять роль, не меняя своей тождественности (один и тот же человек в одно время студент, в другое — нет)\n- Внешне определена: то, что делает сущность студентом, покупателем или причиной, — это её отношение к другим сущностям (институт, сделка, следствие), а не внутреннее свойство\n- Типичные виды ролей: роли участника (студент, преподаватель, покупатель, продавец, врач, пациент) и роли отношений (причина, следствие)\n- Роль — это тождественность элемента по отношению к другому указанному элементу ([Wikidata: \"role\"](https://www.wikidata.org/wiki/Q4897819)); в социальной ситуации роль — это набор связанных поведений, прав, обязанностей, убеждений и норм, концептуализированных людьми ([Wikipedia: \"Role\"](https://en.wikipedia.org/wiki/Role))"
     },
     "essentialAttributes": {
       "isRelationallyDependent": true,
@@ -4837,7 +5625,7 @@
       "en": "rule of infe(0)",
       "ru": "правило выв(0)"
     },
-    "x": 2400,
+    "x": 3200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -4896,9 +5684,9 @@
     "label": "rule(1)",
     "labels": {
       "en": "rule(1)",
-      "ru": "rule(1)"
+      "ru": "правило(1)"
     },
-    "x": 1200,
+    "x": 1400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -4922,15 +5710,15 @@
     "namespace": "logic",
     "names": {
       "en": "rule",
-      "ru": "rule"
+      "ru": "правило"
     },
     "definitions": {
       "en": "An abstract normative pattern that prescribes or determines how something is to be done, generated, or evaluated within a framework.",
-      "ru": "An abstract normative pattern that prescribes or determines how something is to be done, generated, or evaluated within a framework."
+      "ru": "Абстрактный нормативный образец, предписывающий или определяющий, как нечто должно быть сделано, порождено или оценено в рамках системы."
     },
     "descriptions": {
       "en": "- Normative, not descriptive: a rule fixes what should be done or how a mapping or procedure runs, in contrast to a `law`, which describes an invariant regularity — the two classes are disjoint\n- A `rule of inference` is a rule licensing the passage from premises to a conclusion; the `isRuleGoverned` mapping of a `transformation` is determined by a rule\n- A fundamental rule from which others are derived serves as a `principle`; not every rule is fundamental (rules of a game, formatting rules), so `rule` is not a subclass of `principle`\n- A `formula` may express a rule in a precise formal notation, and `abstraction` may produce a general concept or rule from particulars\n- Framework-relative: a rule is adopted and valid only within the framework that posits it (e.g. the rules of a deductive system)\n- A rule is a prescription — a determinate method for performing any operation ([Wikidata: \"rule\"](https://www.wikidata.org/wiki/Q1151067))",
-      "ru": "- Normative, not descriptive: a rule fixes what should be done or how a mapping or procedure runs, in contrast to a `law`, which describes an invariant regularity — the two classes are disjoint\n- A `rule of inference` is a rule licensing the passage from premises to a conclusion; the `isRuleGoverned` mapping of a `transformation` is determined by a rule\n- A fundamental rule from which others are derived serves as a `principle`; not every rule is fundamental (rules of a game, formatting rules), so `rule` is not a subclass of `principle`\n- A `formula` may express a rule in a precise formal notation, and `abstraction` may produce a general concept or rule from particulars\n- Framework-relative: a rule is adopted and valid only within the framework that posits it (e.g. the rules of a deductive system)\n- A rule is a prescription — a determinate method for performing any operation ([Wikidata: \"rule\"](https://www.wikidata.org/wiki/Q1151067))"
+      "ru": "- Нормативно, а не дескриптивно: правило фиксирует то, что должно быть сделано, или то, как выполняется отображение или процедура, в отличие от `law`, который описывает инвариантную регулярность, — эти два класса непересекающиеся\n- `rule of inference` — это правило, санкционирующее переход от предпосылок к заключению; отображение `isRuleGoverned` преобразования `transformation` определяется правилом\n- Фундаментальное правило, из которого выводятся другие, служит `principle`; не каждое правило фундаментально (правила игры, правила форматирования), поэтому `rule` не является подклассом `principle`\n- `formula` может выражать правило в точной формальной нотации, а `abstraction` может порождать общее понятие или правило из частного\n- Относительно системы: правило принимается и действительно только в рамках системы, которая его полагает (например, правила дедуктивной системы)\n- Правило — это предписание, определённый способ выполнения любой операции ([Wikidata: \"rule\"](https://www.wikidata.org/wiki/Q1151067))"
     },
     "essentialAttributes": {
       "isNormative": true,
@@ -4962,7 +5750,7 @@
     "label": "scientific h(0)",
     "labels": {
       "en": "scientific h(0)",
-      "ru": "scientific h(0)"
+      "ru": "научная гипо(0)"
     },
     "x": 2800,
     "y": 900,
@@ -4988,15 +5776,15 @@
     "namespace": "research",
     "names": {
       "en": "scientific hypothesis",
-      "ru": "scientific hypothesis"
+      "ru": "научная гипотеза"
     },
     "definitions": {
       "en": "A hypothesis proposed as a tentative explanation of a phenomenon in the natural world, whose predictions are testable and falsifiable.",
-      "ru": "A hypothesis proposed as a tentative explanation of a phenomenon in the natural world, whose predictions are testable and falsifiable."
+      "ru": "Гипотеза, предложенная как предварительное объяснение явления природного мира, предсказания которой проверяемы и фальсифицируемы."
     },
     "descriptions": {
       "en": "- A subclass of `hypothesis`: every scientific hypothesis is a hypothesis, but a hypothesis need not be empirically testable\n- Primary features are falsifiability and testability; a scientific hypothesis may be replaced by a `theory` it gives rise to\n- Contrasted with `ad hoc hypothesis`, which is introduced only to protect a theory from falsification\n- A scientific hypothesis is an idea that proposes a tentative explanation about a phenomenon observed in the natural world ([Wikidata: \"scientific hypothesis\"](https://www.wikidata.org/wiki/Q3144351))",
-      "ru": "- A subclass of `hypothesis`: every scientific hypothesis is a hypothesis, but a hypothesis need not be empirically testable\n- Primary features are falsifiability and testability; a scientific hypothesis may be replaced by a `theory` it gives rise to\n- Contrasted with `ad hoc hypothesis`, which is introduced only to protect a theory from falsification\n- A scientific hypothesis is an idea that proposes a tentative explanation about a phenomenon observed in the natural world ([Wikidata: \"scientific hypothesis\"](https://www.wikidata.org/wiki/Q3144351))"
+      "ru": "- Подкласс `hypothesis`: каждая научная гипотеза есть гипотеза, но гипотеза не обязательно эмпирически проверяема\n- Главные черты — фальсифицируемость и проверяемость; научная гипотеза может быть заменена `theory`, к которой она даёт начало\n- Противопоставляется `ad hoc hypothesis`, которая вводится лишь для защиты теории от фальсификации\n- Научная гипотеза — это идея, предлагающая предварительное объяснение явления, наблюдаемого в природном мире ([Wikidata: \"scientific hypothesis\"](https://www.wikidata.org/wiki/Q3144351))"
     },
     "essentialAttributes": {
       "isFalsifiable": true,
@@ -5025,9 +5813,9 @@
     "label": "scientific m(0)",
     "labels": {
       "en": "scientific m(0)",
-      "ru": "scientific m(0)"
+      "ru": "научный мето(0)"
     },
-    "x": 1800,
+    "x": 2400,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -5051,15 +5839,15 @@
     "namespace": "research",
     "names": {
       "en": "scientific method",
-      "ru": "scientific method"
+      "ru": "научный метод"
     },
     "definitions": {
       "en": "The systematic body of techniques used in the construction and testing of scientific hypotheses.",
-      "ru": "The systematic body of techniques used in the construction and testing of scientific hypotheses."
+      "ru": "Систематическая совокупность приёмов, используемых при построении и проверке научных гипотез."
     },
     "descriptions": {
       "en": "- A subclass of `methodological approach` used within scientific `research`\n- Applies across the research pipeline: from `observation` through `scientific hypothesis` to `experiment` and `observational study`\n- The scientific method is the collection of techniques used in the construction and testing of scientific hypotheses, in particular mathematical and experimental techniques employed in the natural sciences ([Wikidata: \"scientific method\"](https://www.wikidata.org/wiki/Q46857))",
-      "ru": "- A subclass of `methodological approach` used within scientific `research`\n- Applies across the research pipeline: from `observation` through `scientific hypothesis` to `experiment` and `observational study`\n- The scientific method is the collection of techniques used in the construction and testing of scientific hypotheses, in particular mathematical and experimental techniques employed in the natural sciences ([Wikidata: \"scientific method\"](https://www.wikidata.org/wiki/Q46857))"
+      "ru": "- Подкласс `methodological approach`, используемый в рамках научного `research`\n- Применяется на всём протяжении исследовательского конвейера: от `observation` через `scientific hypothesis` к `experiment` и `observational study`\n- Научный метод — это совокупность приёмов, используемых при построении и проверке научных гипотез, в частности математических и экспериментальных приёмов, применяемых в естественных науках ([Wikidata: \"scientific method\"](https://www.wikidata.org/wiki/Q46857))"
     },
     "essentialAttributes": {
       "testsHypotheses": true,
@@ -5108,7 +5896,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "scope of consideration",
@@ -5139,13 +5927,70 @@
     "instanceCount": 0
   },
   {
+    "id": "simple enumeration induction error",
+    "label": "simple enume(0)",
+    "labels": {
+      "en": "simple enume(0)",
+      "ru": "ошибка инду2(0)"
+    },
+    "x": 3400,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "simple enumeration induction error",
+      "ru": "ошибка индукции через простое перечисление"
+    },
+    "definitions": {
+      "en": "An induction error that treats the mere enumeration of confirming cases as sufficient proof of a universal statement.",
+      "ru": "Ошибка индукции, при которой само по себе перечисление подтверждающих случаев принимается за достаточное доказательство универсального утверждения."
+    },
+    "descriptions": {
+      "en": "- Latin: \"inductio per enumerationem simplicem\"; discussed by Francis Bacon as an unreliable basis for general knowledge\n- Counting confirming instances cannot exclude a counterexample that has not yet been observed, so the conclusion remains at best probable\n- Contrasted with eliminative induction, which sets aside a conclusion only after actively testing rival hypotheses",
+      "ru": "- По-латыни: «inductio per enumerationem simplicem»; обсуждалась Фрэнсисом Бэконом как ненадёжная основа для общего знания\n- Подсчёт подтверждающих экземпляров не может исключить контрпример, который ещё не наблюдался, поэтому заключение в лучшем случае остаётся вероятным\n- Противопоставляется элиминативной индукции, которая откладывает заключение лишь после активной проверки конкурирующих гипотез"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "reliesOnSimpleEnumeration": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> induction error"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "solution",
     "label": "solution(0)",
     "labels": {
       "en": "solution(0)",
       "ru": "решение(0)"
     },
-    "x": 3600,
+    "x": 3800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -5195,13 +6040,72 @@
     "instanceCount": 0
   },
   {
+    "id": "sophism",
+    "label": "sophism(0)",
+    "labels": {
+      "en": "sophism(0)",
+      "ru": "софизм(0)"
+    },
+    "x": 3800,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "sophism",
+      "ru": "софизм"
+    },
+    "definitions": {
+      "en": "A logical error advanced deliberately, with the intention of deceiving or of winning an argument.",
+      "ru": "Логическая ошибка, выдвинутая намеренно, с намерением обмануть или выиграть спор."
+    },
+    "descriptions": {
+      "en": "- From Greek sophisma; named after the Sophists, who taught rhetoric and were portrayed by Plato and Aristotle as reasoning for victory rather than for truth\n- A sophism exploits an ambiguity or a covert flaw that the audience is meant to overlook; once exposed, it loses its persuasive force\n- Contrasted with a paralogism, which is unintentional: the same invalid form can be either, depending on the intent of its author\n- ([Wikipedia: \"Sophistical Refutations\"](https://en.wikipedia.org/wiki/Sophistical_Refutations))",
+      "ru": "- От греч. sophisma; назван по софистам, которые учили риторике и были изображены Платоном и Аристотелем как рассуждающие ради победы, а не ради истины\n- Софизм эксплуатирует двусмысленность или скрытый изъян, который аудитория должна не заметить; будучи разоблачённым, он теряет убеждающую силу\n- Противопоставляется паралогизму, который непреднамерен: одна и та же невалидная форма может быть тем или другим в зависимости от намерения автора\n- ([Wikipedia: \"Sophistical Refutations\"](https://en.wikipedia.org/wiki/Sophistical_Refutations))"
+    },
+    "essentialAttributes": {
+      "isLogicalError": true,
+      "isIntentional": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> logical error"
+    ],
+    "relationsIn": [
+      "paralogism -> disjointWith"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "soundness",
     "label": "soundness(0)",
     "labels": {
       "en": "soundness(0)",
       "ru": "корректность(0)"
     },
-    "x": 2800,
+    "x": 4000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5264,7 +6168,7 @@
       "en": "state(0)",
       "ru": "состояние(0)"
     },
-    "x": 3800,
+    "x": 4000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -5330,7 +6234,7 @@
       "en": "symmetry att(0)",
       "ru": "симм. призн(0)"
     },
-    "x": 3000,
+    "x": 4200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5388,13 +6292,74 @@
     "instanceCount": 0
   },
   {
+    "id": "synthetic method",
+    "label": "synthetic me(0)",
+    "labels": {
+      "en": "synthetic me(0)",
+      "ru": "синтетически(0)"
+    },
+    "x": 2600,
+    "y": 1050,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "syntheticMethod_schema",
+    "namespace": "research",
+    "names": {
+      "en": "synthetic method",
+      "ru": "синтетический метод"
+    },
+    "definitions": {
+      "en": "A methodological approach that proceeds from principles (grounds) to their consequences, deriving the consequent from what is antecedent.",
+      "ru": "Методологический подход, который идёт от принципов (оснований) к их следствиям, выводя последующее из предшествующего."
+    },
+    "descriptions": {
+      "en": "- The progressive (synthetic) order: a progress from principles to consequences — Latin `progressus a principiis ad principiata`\n- The order of instruction or exposition: once an analysis has discovered the grounds, the synthetic direction presents the consequences as deduced from them, as in the deductive order of Euclid's Elements\n- Example: from the law of gravitation and the laws of motion, deduce the facts of planetary motion — the synthesis that concluded Newton's analytic discovery\n- Contrasted with the `analytic method` (`regressive method`), which reverses the order from consequences back to their principles\n- Applies the `deduction principle`: principles are the premises, consequences the conclusions\n- Guard (inference principle): a `synthetic method` instance MUST name the `deduction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Synonym (progressive method): the synthetic method is also called the progressive method, since it progresses from principles to consequences ([1911 Encyclopædia Britannica: \"Logic\"](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Logic))",
+      "ru": "- Прогрессивный (синтетический) порядок: продвижение от принципов к следствиям — лат. `progressus a principiis ad principiata`\n- Порядок изложения: после того как анализ обнаружил основания, синтетическое направление представляет следствия как выведенные из них, как в дедуктивном порядке «Начал» Евклида\n- Пример: из закона тяготения и законов движения вывести факты движения планет — синтез, завершивший аналитическое открытие Ньютона\n- Противопоставляется `analytic method` (`regressive method`), который меняет порядок от следствий обратно к их принципам\n- Применяет `deduction principle`: принципы — это предпосылки, следствия — заключения\n- Guard (принцип вывода): экземпляр `synthetic method` ОБЯЗАН называть экземпляр `deduction principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Синоним (`progressive method`): синтетический метод также называется прогрессивным методом, поскольку он продвигается от принципов к следствиям ([1911 Encyclopædia Britannica: \"Logic\"](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Logic))"
+    },
+    "essentialAttributes": {
+      "derivesConsequencesFromPrinciples": true
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "appliesInferencePrinciple -> deduction principle",
+      "oppositeTo -> analytic method",
+      "subclassOf -> abstract",
+      "subclassOf -> methodological approach"
+    ],
+    "relationsIn": [
+      "progressive method -> sameIdentityAs"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "system",
     "label": "system(9)",
     "labels": {
       "en": "system(9)",
       "ru": "система(9)"
     },
-    "x": 200,
+    "x": 400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -5483,7 +6448,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "temporal dimension of consideration",
@@ -5563,6 +6528,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "appliesInferencePrinciple -> deduction principle",
       "dependsOn -> lemma",
       "dependsOn -> proof",
       "disjointWith -> induction law",
@@ -5659,7 +6625,7 @@
       "en": "thesis(0)",
       "ru": "тезис(0)"
     },
-    "x": 3200,
+    "x": 4400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5718,7 +6684,7 @@
       "en": "transformati(1)",
       "ru": "преобраз.(1)"
     },
-    "x": 1400,
+    "x": 1600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -5786,9 +6752,9 @@
     "label": "truth(0)",
     "labels": {
       "en": "truth(0)",
-      "ru": "truth(0)"
+      "ru": "истина(0)"
     },
-    "x": 3400,
+    "x": 4600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5812,15 +6778,15 @@
     "namespace": "meta",
     "names": {
       "en": "truth",
-      "ru": "truth"
+      "ru": "истина"
     },
     "definitions": {
       "en": "The property of being in accord with fact or reality.",
-      "ru": "The property of being in accord with fact or reality."
+      "ru": "Свойство соответствия факту или реальности."
     },
     "descriptions": {
       "en": "- A subclass of `attribute`: truth characterizes a `proposition`, which is true when it corresponds to reality\n- Related to `soundness`: soundness preserves truth from premises (or provability) to a conclusion (or validity)\n- Distinct from a `proposition`: a proposition is truth-apt, while truth is the attribute it may bear\n- Truth is what is in accord with fact or reality ([Wikidata: \"truth\"](https://www.wikidata.org/wiki/Q7949))",
-      "ru": "- A subclass of `attribute`: truth characterizes a `proposition`, which is true when it corresponds to reality\n- Related to `soundness`: soundness preserves truth from premises (or provability) to a conclusion (or validity)\n- Distinct from a `proposition`: a proposition is truth-apt, while truth is the attribute it may bear\n- Truth is what is in accord with fact or reality ([Wikidata: \"truth\"](https://www.wikidata.org/wiki/Q7949))"
+      "ru": "- Подкласс `attribute`: истина характеризует `proposition`, который истинен, когда соответствует реальности\n- Связана с `soundness`: корректность сохраняет истину от предпосылок (или доказуемости) к заключению (или валидности)\n- Отличается от `proposition`: суждение истинностно-способно, тогда как истина — это признак, который оно может нести\n- Истина — это то, что соответствует факту или реальности ([Wikidata: \"truth\"](https://www.wikidata.org/wiki/Q7949))"
     },
     "essentialAttributes": {
       "isAbstract": true,
@@ -5927,7 +6893,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "viewpoint",
@@ -5960,6 +6926,258 @@
 ];
         const allEdges = [
   {
+    "from": "analytic method",
+    "to": "induction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "analytic method",
+    "range": "induction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 0
+  },
+  {
+    "from": "deductive law",
+    "to": "deduction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "deductive law",
+    "range": "deduction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 1
+  },
+  {
+    "from": "derived law",
+    "to": "deduction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "derived law",
+    "range": "deduction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 2
+  },
+  {
+    "from": "empirical law",
+    "to": "induction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "empirical law",
+    "range": "induction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 3
+  },
+  {
+    "from": "induction law",
+    "to": "induction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "induction law",
+    "range": "induction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 4
+  },
+  {
+    "from": "law",
+    "to": "inference principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "law",
+    "range": "inference principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 5
+  },
+  {
+    "from": "methodology of approximate generalization",
+    "to": "induction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "methodology of approximate generalization",
+    "range": "induction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 6
+  },
+  {
+    "from": "methodology of reasoning by analogy",
+    "to": "induction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "methodology of reasoning by analogy",
+    "range": "induction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 7
+  },
+  {
+    "from": "progressive method",
+    "to": "deduction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "progressive method",
+    "range": "deduction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 8
+  },
+  {
     "from": "proof",
     "to": "deduction principle",
     "label": "appliesInferencePrinciple",
@@ -5985,7 +7203,91 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 0
+    "id": 9
+  },
+  {
+    "from": "regressive method",
+    "to": "induction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "regressive method",
+    "range": "induction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 10
+  },
+  {
+    "from": "synthetic method",
+    "to": "deduction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "synthetic method",
+    "range": "deduction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 11
+  },
+  {
+    "from": "theorem",
+    "to": "deduction principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "theorem",
+    "range": "deduction principle",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 12
   },
   {
     "from": "experiment",
@@ -6013,7 +7315,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 1
+    "id": 13
   },
   {
     "from": "experimental research",
@@ -6041,7 +7343,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 2
+    "id": 14
   },
   {
     "from": "experiment",
@@ -6069,7 +7371,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 3
+    "id": 15
   },
   {
     "from": "experimental research",
@@ -6097,7 +7399,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 4
+    "id": 16
   },
   {
     "from": "process",
@@ -6125,7 +7427,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 5
+    "id": 17
   },
   {
     "from": "experiment",
@@ -6153,7 +7455,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 6
+    "id": 18
   },
   {
     "from": "observational study",
@@ -6181,7 +7483,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 7
+    "id": 19
   },
   {
     "from": "perspective of consideration",
@@ -6209,7 +7511,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 8
+    "id": 20
   },
   {
     "from": "research",
@@ -6237,7 +7539,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 9
+    "id": 21
   },
   {
     "from": "perspective of consideration",
@@ -6265,7 +7567,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 10
+    "id": 22
   },
   {
     "from": "aspect",
@@ -6293,7 +7595,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 11
+    "id": 23
   },
   {
     "from": "perspective of consideration",
@@ -6321,7 +7623,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 12
+    "id": 24
   },
   {
     "from": "theory",
@@ -6349,7 +7651,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 13
+    "id": 25
   },
   {
     "from": "theory",
@@ -6377,7 +7679,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 14
+    "id": 26
   },
   {
     "from": "perspective of consideration",
@@ -6405,7 +7707,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 15
+    "id": 27
   },
   {
     "from": "research",
@@ -6433,7 +7735,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 16
+    "id": 28
   },
   {
     "from": "research",
@@ -6461,7 +7763,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 17
+    "id": 29
   },
   {
     "from": "perspective of consideration",
@@ -6489,7 +7791,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 18
+    "id": 30
   },
   {
     "from": "perspective of consideration",
@@ -6517,7 +7819,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 19
+    "id": 31
   },
   {
     "from": "perspective of consideration",
@@ -6545,7 +7847,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 20
+    "id": 32
   },
   {
     "from": "perspective of consideration",
@@ -6573,7 +7875,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 21
+    "id": 33
   },
   {
     "from": "perspective of consideration",
@@ -6601,7 +7903,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 22
+    "id": 34
   },
   {
     "from": "ad hoc hypothesis",
@@ -6629,7 +7931,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 23
+    "id": 35
   },
   {
     "from": "argument",
@@ -6657,7 +7959,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 24
+    "id": 36
   },
   {
     "from": "concern",
@@ -6685,7 +7987,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 25
+    "id": 37
   },
   {
     "from": "deductive law",
@@ -6713,7 +8015,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 26
+    "id": 38
   },
   {
     "from": "deductive law",
@@ -6741,7 +8043,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 27
+    "id": 39
   },
   {
     "from": "derived law",
@@ -6769,7 +8071,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 28
+    "id": 40
   },
   {
     "from": "derived law",
@@ -6797,35 +8099,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 29
-  },
-  {
-    "from": "empirical law",
-    "to": "inference principle",
-    "label": "disjointWith",
-    "labels": {
-      "en": "disjointWith",
-      "ru": "disjointWith"
-    },
-    "titleLabels": {
-      "en": "disjointWith",
-      "ru": "disjointWith"
-    },
-    "relType": "disjointWith",
-    "domain": "empirical law",
-    "range": "inference principle",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false,
-    "id": 30
+    "id": 41
   },
   {
     "from": "experiment",
@@ -6853,119 +8127,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 31
-  },
-  {
-    "from": "induction law",
-    "to": "inference principle",
-    "label": "disjointWith",
-    "labels": {
-      "en": "disjointWith",
-      "ru": "disjointWith"
-    },
-    "titleLabels": {
-      "en": "disjointWith",
-      "ru": "disjointWith"
-    },
-    "relType": "disjointWith",
-    "domain": "induction law",
-    "range": "inference principle",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false,
-    "id": 32
-  },
-  {
-    "from": "law",
-    "to": "inference principle",
-    "label": "dependsOn",
-    "labels": {
-      "en": "dependsOn",
-      "ru": "dependsOn"
-    },
-    "titleLabels": {
-      "en": "dependsOn",
-      "ru": "dependsOn"
-    },
-    "relType": "dependsOn",
-    "domain": "law",
-    "range": "inference principle",
-    "color": {
-      "color": "#808080"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#808080"
-    },
-    "possible": false,
-    "id": 33
-  },
-  {
-    "from": "methodology of approximate generalization",
-    "to": "induction principle",
-    "label": "dependsOn",
-    "labels": {
-      "en": "dependsOn",
-      "ru": "dependsOn"
-    },
-    "titleLabels": {
-      "en": "dependsOn",
-      "ru": "dependsOn"
-    },
-    "relType": "dependsOn",
-    "domain": "methodology of approximate generalization",
-    "range": "induction principle",
-    "color": {
-      "color": "#808080"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#808080"
-    },
-    "possible": false,
-    "id": 34
-  },
-  {
-    "from": "methodology of reasoning by analogy",
-    "to": "induction principle",
-    "label": "dependsOn",
-    "labels": {
-      "en": "dependsOn",
-      "ru": "dependsOn"
-    },
-    "titleLabels": {
-      "en": "dependsOn",
-      "ru": "dependsOn"
-    },
-    "relType": "dependsOn",
-    "domain": "methodology of reasoning by analogy",
-    "range": "induction principle",
-    "color": {
-      "color": "#808080"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#808080"
-    },
-    "possible": false,
-    "id": 35
+    "id": 42
   },
   {
     "from": "observational study",
@@ -6993,7 +8155,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 36
+    "id": 43
   },
   {
     "from": "proof",
@@ -7021,7 +8183,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 37
+    "id": 44
   },
   {
     "from": "proof",
@@ -7049,7 +8211,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 38
+    "id": 45
   },
   {
     "from": "proof",
@@ -7077,7 +8239,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 39
+    "id": 46
   },
   {
     "from": "role",
@@ -7105,7 +8267,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 40
+    "id": 47
   },
   {
     "from": "role",
@@ -7133,7 +8295,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 41
+    "id": 48
   },
   {
     "from": "theorem",
@@ -7161,7 +8323,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 42
+    "id": 49
   },
   {
     "from": "theorem",
@@ -7189,7 +8351,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 43
+    "id": 50
   },
   {
     "from": "transformation",
@@ -7217,7 +8379,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 44
+    "id": 51
   },
   {
     "from": "attribute",
@@ -7245,7 +8407,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 45
+    "id": 52
   },
   {
     "from": "attribute",
@@ -7273,7 +8435,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 46
+    "id": 53
   },
   {
     "from": "entity",
@@ -7301,7 +8463,7 @@
       "color": "#9370DB"
     },
     "possible": false,
-    "id": 47
+    "id": 54
   },
   {
     "from": "entity",
@@ -7329,7 +8491,7 @@
       "color": "#9370DB"
     },
     "possible": false,
-    "id": 48
+    "id": 55
   },
   {
     "from": "axiom",
@@ -7357,7 +8519,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 49
+    "id": 56
   },
   {
     "from": "axiom",
@@ -7385,7 +8547,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 50
+    "id": 57
   },
   {
     "from": "axiom",
@@ -7413,7 +8575,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 51
+    "id": 58
   },
   {
     "from": "axiom",
@@ -7441,7 +8603,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 52
+    "id": 59
   },
   {
     "from": "concrete",
@@ -7469,7 +8631,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 53
+    "id": 60
   },
   {
     "from": "deduction principle",
@@ -7497,7 +8659,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 54
+    "id": 61
   },
   {
     "from": "deductive law",
@@ -7525,7 +8687,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 55
+    "id": 62
   },
   {
     "from": "deductive law",
@@ -7553,7 +8715,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 56
+    "id": 63
   },
   {
     "from": "derived law",
@@ -7581,7 +8743,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 57
+    "id": 64
   },
   {
     "from": "derived law",
@@ -7609,7 +8771,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 58
+    "id": 65
   },
   {
     "from": "empirical law",
@@ -7637,7 +8799,35 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 59
+    "id": 66
+  },
+  {
+    "from": "empirical law",
+    "to": "inference principle",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "titleLabels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "empirical law",
+    "range": "inference principle",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 67
   },
   {
     "from": "essential attribute",
@@ -7665,7 +8855,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 60
+    "id": 68
   },
   {
     "from": "event",
@@ -7693,7 +8883,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 61
+    "id": 69
   },
   {
     "from": "experiment",
@@ -7721,7 +8911,35 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 62
+    "id": 70
+  },
+  {
+    "from": "induction law",
+    "to": "inference principle",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "titleLabels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "induction law",
+    "range": "inference principle",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 71
   },
   {
     "from": "intrinsic value",
@@ -7749,7 +8967,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 63
+    "id": 72
   },
   {
     "from": "observational research",
@@ -7777,7 +8995,35 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 64
+    "id": 73
+  },
+  {
+    "from": "paralogism",
+    "to": "sophism",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "titleLabels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "paralogism",
+    "range": "sophism",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 74
   },
   {
     "from": "phenomenon",
@@ -7805,7 +9051,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 65
+    "id": 75
   },
   {
     "from": "rule",
@@ -7833,7 +9079,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 66
+    "id": 76
   },
   {
     "from": "scientific hypothesis",
@@ -7861,7 +9107,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 67
+    "id": 77
   },
   {
     "from": "theorem",
@@ -7889,7 +9135,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 68
+    "id": 78
   },
   {
     "from": "theorem",
@@ -7917,7 +9163,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 69
+    "id": 79
   },
   {
     "from": "empirical law",
@@ -7945,7 +9191,7 @@
       "color": "#8B4513"
     },
     "possible": false,
-    "id": 70
+    "id": 80
   },
   {
     "from": "induction law",
@@ -7973,7 +9219,7 @@
       "color": "#8B4513"
     },
     "possible": false,
-    "id": 71
+    "id": 81
   },
   {
     "from": "scientific hypothesis",
@@ -8001,7 +9247,63 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 72
+    "id": 82
+  },
+  {
+    "from": "progressive method",
+    "to": "regressive method",
+    "label": "oppositeTo",
+    "labels": {
+      "en": "oppositeTo",
+      "ru": "oppositeTo"
+    },
+    "titleLabels": {
+      "en": "oppositeTo",
+      "ru": "oppositeTo"
+    },
+    "relType": "oppositeTo",
+    "domain": "progressive method",
+    "range": "regressive method",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 83
+  },
+  {
+    "from": "synthetic method",
+    "to": "analytic method",
+    "label": "oppositeTo",
+    "labels": {
+      "en": "oppositeTo",
+      "ru": "oppositeTo"
+    },
+    "titleLabels": {
+      "en": "oppositeTo",
+      "ru": "oppositeTo"
+    },
+    "relType": "oppositeTo",
+    "domain": "synthetic method",
+    "range": "analytic method",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 84
   },
   {
     "from": "claim",
@@ -8032,7 +9334,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 73
+    "id": 85
   },
   {
     "from": "derived law",
@@ -8063,7 +9365,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 74
+    "id": 86
   },
   {
     "from": "empirical law",
@@ -8094,7 +9396,69 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 75
+    "id": 87
+  },
+  {
+    "from": "progressive method",
+    "to": "synthetic method",
+    "label": "sameIdentityAs",
+    "labels": {
+      "en": "sameIdentityAs",
+      "ru": "sameIdentityAs"
+    },
+    "titleLabels": {
+      "en": "sameIdentityAs",
+      "ru": "sameIdentityAs"
+    },
+    "relType": "sameIdentityAs",
+    "domain": "progressive method",
+    "range": "synthetic method",
+    "color": {
+      "color": "#000000"
+    },
+    "dashes": [
+      2,
+      5
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#000000"
+    },
+    "possible": false,
+    "id": 88
+  },
+  {
+    "from": "regressive method",
+    "to": "analytic method",
+    "label": "sameIdentityAs",
+    "labels": {
+      "en": "sameIdentityAs",
+      "ru": "sameIdentityAs"
+    },
+    "titleLabels": {
+      "en": "sameIdentityAs",
+      "ru": "sameIdentityAs"
+    },
+    "relType": "sameIdentityAs",
+    "domain": "regressive method",
+    "range": "analytic method",
+    "color": {
+      "color": "#000000"
+    },
+    "dashes": [
+      2,
+      5
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#000000"
+    },
+    "possible": false,
+    "id": 89
   },
   {
     "from": "theorem",
@@ -8125,7 +9489,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 76
+    "id": 90
   },
   {
     "from": "abstract",
@@ -8153,7 +9517,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 77
+    "id": 91
   },
   {
     "from": "essential attribute",
@@ -8181,7 +9545,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 78
+    "id": 92
   },
   {
     "from": "transformation",
@@ -8209,7 +9573,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 79
+    "id": 93
   },
   {
     "from": "abstract",
@@ -8237,7 +9601,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 80
+    "id": 94
   },
   {
     "from": "hypothesis",
@@ -8265,7 +9629,91 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 81
+    "id": 95
+  },
+  {
+    "from": "logical error",
+    "to": "analogy error",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "analogy error",
+    "range": "logical error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 96
+  },
+  {
+    "from": "abstract",
+    "to": "analytic method",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "analytic method",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 97
+  },
+  {
+    "from": "methodological approach",
+    "to": "analytic method",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "analytic method",
+    "range": "methodological approach",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 98
   },
   {
     "from": "abstract",
@@ -8293,7 +9741,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 82
+    "id": 99
   },
   {
     "from": "system",
@@ -8321,7 +9769,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 83
+    "id": 100
   },
   {
     "from": "abstract",
@@ -8349,7 +9797,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 84
+    "id": 101
   },
   {
     "from": "abstract",
@@ -8377,7 +9825,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 85
+    "id": 102
   },
   {
     "from": "attribute",
@@ -8405,7 +9853,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 86
+    "id": 103
   },
   {
     "from": "abstract",
@@ -8433,7 +9881,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 87
+    "id": 104
   },
   {
     "from": "abstract",
@@ -8461,7 +9909,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 88
+    "id": 105
   },
   {
     "from": "abstract",
@@ -8489,7 +9937,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 89
+    "id": 106
   },
   {
     "from": "proposition",
@@ -8517,7 +9965,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 90
+    "id": 107
   },
   {
     "from": "entity",
@@ -8545,7 +9993,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 91
+    "id": 108
   },
   {
     "from": "concrete",
@@ -8573,7 +10021,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 92
+    "id": 109
   },
   {
     "from": "phenomenon",
@@ -8601,7 +10049,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 93
+    "id": 110
+  },
+  {
+    "from": "deduction error",
+    "to": "circulus in demonstrando error",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "circulus in demonstrando error",
+    "range": "deduction error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 111
   },
   {
     "from": "abstract",
@@ -8629,7 +10105,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 94
+    "id": 112
   },
   {
     "from": "abstract",
@@ -8657,7 +10133,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 95
+    "id": 113
   },
   {
     "from": "abstract",
@@ -8685,7 +10161,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 96
+    "id": 114
   },
   {
     "from": "abstract",
@@ -8713,7 +10189,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 97
+    "id": 115
   },
   {
     "from": "abstract",
@@ -8741,7 +10217,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 98
+    "id": 116
   },
   {
     "from": "system",
@@ -8769,7 +10245,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 99
+    "id": 117
   },
   {
     "from": "abstract",
@@ -8797,7 +10273,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 100
+    "id": 118
   },
   {
     "from": "abstract",
@@ -8825,7 +10301,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 101
+    "id": 119
   },
   {
     "from": "proposition",
@@ -8853,7 +10329,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 102
+    "id": 120
   },
   {
     "from": "abstract",
@@ -8881,7 +10357,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 103
+    "id": 121
   },
   {
     "from": "abstract",
@@ -8909,7 +10385,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 104
+    "id": 122
   },
   {
     "from": "methodological approach",
@@ -8937,7 +10413,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 105
+    "id": 123
+  },
+  {
+    "from": "logical error",
+    "to": "deduction error",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "deduction error",
+    "range": "logical error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 124
   },
   {
     "from": "abstract",
@@ -8965,7 +10469,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 106
+    "id": 125
   },
   {
     "from": "inference principle",
@@ -8993,7 +10497,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 107
+    "id": 126
   },
   {
     "from": "abstract",
@@ -9021,7 +10525,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 108
+    "id": 127
   },
   {
     "from": "methodological approach",
@@ -9049,7 +10553,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 109
+    "id": 128
   },
   {
     "from": "abstract",
@@ -9077,7 +10581,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 110
+    "id": 129
   },
   {
     "from": "conclusion",
@@ -9105,7 +10609,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 111
+    "id": 130
   },
   {
     "from": "general statement",
@@ -9133,7 +10637,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 112
+    "id": 131
   },
   {
     "from": "law",
@@ -9161,7 +10665,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 113
+    "id": 132
   },
   {
     "from": "abstract",
@@ -9189,7 +10693,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 114
+    "id": 133
   },
   {
     "from": "concrete",
@@ -9217,7 +10721,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 115
+    "id": 134
   },
   {
     "from": "phenomenon",
@@ -9245,7 +10749,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 116
+    "id": 135
   },
   {
     "from": "abstract",
@@ -9273,7 +10777,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 117
+    "id": 136
   },
   {
     "from": "abstract",
@@ -9301,7 +10805,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 118
+    "id": 137
   },
   {
     "from": "abstract",
@@ -9329,7 +10833,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 119
+    "id": 138
   },
   {
     "from": "concrete",
@@ -9357,7 +10861,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 120
+    "id": 139
   },
   {
     "from": "occurrence",
@@ -9385,7 +10889,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 121
+    "id": 140
   },
   {
     "from": "phenomenon",
@@ -9413,7 +10917,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 122
+    "id": 141
   },
   {
     "from": "concrete",
@@ -9441,7 +10945,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 123
+    "id": 142
   },
   {
     "from": "event",
@@ -9469,7 +10973,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 124
+    "id": 143
   },
   {
     "from": "abstract",
@@ -9497,7 +11001,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 125
+    "id": 144
   },
   {
     "from": "research",
@@ -9525,7 +11029,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 126
+    "id": 145
   },
   {
     "from": "abstract",
@@ -9553,7 +11057,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 127
+    "id": 146
   },
   {
     "from": "abstract",
@@ -9581,7 +11085,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 128
+    "id": 147
+  },
+  {
+    "from": "induction error",
+    "to": "fallacia fictae universalitatis",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "fallacia fictae universalitatis",
+    "range": "induction error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 148
   },
   {
     "from": "abstract",
@@ -9609,7 +11141,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 129
+    "id": 149
   },
   {
     "from": "abstract",
@@ -9637,7 +11169,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 130
+    "id": 150
   },
   {
     "from": "conceptual framework",
@@ -9665,7 +11197,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 131
+    "id": 151
   },
   {
     "from": "abstract",
@@ -9693,7 +11225,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 132
+    "id": 152
   },
   {
     "from": "conceptual framework",
@@ -9721,7 +11253,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 133
+    "id": 153
+  },
+  {
+    "from": "deduction error",
+    "to": "fundamentalis error",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "fundamentalis error",
+    "range": "deduction error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 154
   },
   {
     "from": "abstract",
@@ -9749,7 +11309,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 134
+    "id": 155
   },
   {
     "from": "conclusion",
@@ -9777,7 +11337,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 135
+    "id": 156
   },
   {
     "from": "proposition",
@@ -9805,7 +11365,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 136
+    "id": 157
+  },
+  {
+    "from": "logical error",
+    "to": "homonymia error",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "homonymia error",
+    "range": "logical error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 158
   },
   {
     "from": "abstract",
@@ -9833,7 +11421,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 137
+    "id": 159
   },
   {
     "from": "premise",
@@ -9861,7 +11449,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 138
+    "id": 160
+  },
+  {
+    "from": "logical error",
+    "to": "induction error",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "induction error",
+    "range": "logical error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 161
   },
   {
     "from": "abstract",
@@ -9889,7 +11505,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 139
+    "id": 162
   },
   {
     "from": "conclusion",
@@ -9917,7 +11533,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 140
+    "id": 163
   },
   {
     "from": "general statement",
@@ -9945,7 +11561,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 141
+    "id": 164
   },
   {
     "from": "law",
@@ -9973,7 +11589,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 142
+    "id": 165
   },
   {
     "from": "abstract",
@@ -10001,7 +11617,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 143
+    "id": 166
   },
   {
     "from": "inference principle",
@@ -10029,7 +11645,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 144
+    "id": 167
   },
   {
     "from": "abstract",
@@ -10057,7 +11673,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 145
+    "id": 168
   },
   {
     "from": "principle",
@@ -10085,7 +11701,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 146
+    "id": 169
   },
   {
     "from": "abstract",
@@ -10113,7 +11729,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 147
+    "id": 170
   },
   {
     "from": "deductive explanation of law",
@@ -10141,7 +11757,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 148
+    "id": 171
   },
   {
     "from": "abstract",
@@ -10169,7 +11785,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 149
+    "id": 172
   },
   {
     "from": "abstract",
@@ -10197,7 +11813,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 150
+    "id": 173
   },
   {
     "from": "attribute",
@@ -10225,7 +11841,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 151
+    "id": 174
   },
   {
     "from": "abstract",
@@ -10253,7 +11869,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 152
+    "id": 175
   },
   {
     "from": "conclusion",
@@ -10281,7 +11897,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 153
+    "id": 176
   },
   {
     "from": "general statement",
@@ -10309,7 +11925,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 154
+    "id": 177
+  },
+  {
+    "from": "abstract",
+    "to": "logical error",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "logical error",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 178
   },
   {
     "from": "abstract",
@@ -10337,7 +11981,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 155
+    "id": 179
   },
   {
     "from": "abstract",
@@ -10365,7 +12009,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 156
+    "id": 180
   },
   {
     "from": "methodological approach",
@@ -10393,7 +12037,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 157
+    "id": 181
   },
   {
     "from": "abstract",
@@ -10421,7 +12065,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 158
+    "id": 182
   },
   {
     "from": "methodological approach",
@@ -10449,7 +12093,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 159
+    "id": 183
   },
   {
     "from": "abstract",
@@ -10477,7 +12121,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 160
+    "id": 184
   },
   {
     "from": "abstract",
@@ -10505,7 +12149,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 161
+    "id": 185
   },
   {
     "from": "research",
@@ -10533,7 +12177,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 162
+    "id": 186
   },
   {
     "from": "concrete",
@@ -10561,7 +12205,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 163
+    "id": 187
   },
   {
     "from": "event",
@@ -10589,7 +12233,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 164
+    "id": 188
   },
   {
     "from": "phenomenon",
@@ -10617,7 +12261,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 165
+    "id": 189
+  },
+  {
+    "from": "logical error",
+    "to": "paralogism",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "paralogism",
+    "range": "logical error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 190
   },
   {
     "from": "abstract",
@@ -10645,7 +12317,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 166
+    "id": 191
   },
   {
     "from": "conceptual framework",
@@ -10673,7 +12345,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 167
+    "id": 192
+  },
+  {
+    "from": "deduction error",
+    "to": "petitio principii error",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "petitio principii error",
+    "range": "deduction error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 193
   },
   {
     "from": "concrete",
@@ -10701,7 +12401,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 168
+    "id": 194
   },
   {
     "from": "abstract",
@@ -10729,7 +12429,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 169
+    "id": 195
   },
   {
     "from": "proposition",
@@ -10757,7 +12457,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 170
+    "id": 196
   },
   {
     "from": "abstract",
@@ -10785,7 +12485,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 171
+    "id": 197
   },
   {
     "from": "abstract",
@@ -10813,7 +12513,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 172
+    "id": 198
   },
   {
     "from": "occurrence",
@@ -10841,7 +12541,63 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 173
+    "id": 199
+  },
+  {
+    "from": "abstract",
+    "to": "progressive method",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "progressive method",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 200
+  },
+  {
+    "from": "methodological approach",
+    "to": "progressive method",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "progressive method",
+    "range": "methodological approach",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 201
   },
   {
     "from": "abstract",
@@ -10869,7 +12625,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 174
+    "id": 202
   },
   {
     "from": "argument",
@@ -10897,7 +12653,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 175
+    "id": 203
   },
   {
     "from": "abstract",
@@ -10925,7 +12681,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 176
+    "id": 204
   },
   {
     "from": "abstract",
@@ -10953,7 +12709,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 177
+    "id": 205
   },
   {
     "from": "argument",
@@ -10981,7 +12737,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 178
+    "id": 206
   },
   {
     "from": "system",
@@ -11009,7 +12765,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 179
+    "id": 207
   },
   {
     "from": "abstract",
@@ -11037,7 +12793,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 180
+    "id": 208
   },
   {
     "from": "abstract",
@@ -11065,7 +12821,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 181
+    "id": 209
   },
   {
     "from": "argument",
@@ -11093,7 +12849,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 182
+    "id": 210
   },
   {
     "from": "system",
@@ -11121,7 +12877,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 183
+    "id": 211
   },
   {
     "from": "abstract",
@@ -11149,7 +12905,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 184
+    "id": 212
   },
   {
     "from": "proposition",
@@ -11177,7 +12933,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 185
+    "id": 213
   },
   {
     "from": "abstract",
@@ -11205,7 +12961,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 186
+    "id": 214
   },
   {
     "from": "deductive explanation of law",
@@ -11233,7 +12989,63 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 187
+    "id": 215
+  },
+  {
+    "from": "abstract",
+    "to": "regressive method",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "regressive method",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 216
+  },
+  {
+    "from": "methodological approach",
+    "to": "regressive method",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "regressive method",
+    "range": "methodological approach",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 217
   },
   {
     "from": "abstract",
@@ -11261,7 +13073,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 188
+    "id": 218
   },
   {
     "from": "context",
@@ -11289,7 +13101,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 189
+    "id": 219
   },
   {
     "from": "abstract",
@@ -11317,7 +13129,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 190
+    "id": 220
   },
   {
     "from": "system",
@@ -11345,7 +13157,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 191
+    "id": 221
   },
   {
     "from": "abstract",
@@ -11373,7 +13185,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 192
+    "id": 222
   },
   {
     "from": "abstract",
@@ -11401,7 +13213,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 193
+    "id": 223
   },
   {
     "from": "inference principle",
@@ -11429,7 +13241,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 194
+    "id": 224
   },
   {
     "from": "rule",
@@ -11457,7 +13269,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 195
+    "id": 225
   },
   {
     "from": "abstract",
@@ -11485,7 +13297,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 196
+    "id": 226
   },
   {
     "from": "hypothesis",
@@ -11513,7 +13325,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 197
+    "id": 227
   },
   {
     "from": "methodological approach",
@@ -11541,7 +13353,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 198
+    "id": 228
   },
   {
     "from": "abstract",
@@ -11569,7 +13381,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 199
+    "id": 229
+  },
+  {
+    "from": "induction error",
+    "to": "simple enumeration induction error",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "simple enumeration induction error",
+    "range": "induction error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 230
   },
   {
     "from": "abstract",
@@ -11597,7 +13437,35 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 200
+    "id": 231
+  },
+  {
+    "from": "logical error",
+    "to": "sophism",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "sophism",
+    "range": "logical error",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 232
   },
   {
     "from": "abstract",
@@ -11625,7 +13493,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 201
+    "id": 233
   },
   {
     "from": "attribute",
@@ -11653,7 +13521,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 202
+    "id": 234
   },
   {
     "from": "abstract",
@@ -11681,7 +13549,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 203
+    "id": 235
   },
   {
     "from": "abstract",
@@ -11709,7 +13577,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 204
+    "id": 236
   },
   {
     "from": "attribute",
@@ -11737,7 +13605,63 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 205
+    "id": 237
+  },
+  {
+    "from": "abstract",
+    "to": "synthetic method",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "synthetic method",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 238
+  },
+  {
+    "from": "methodological approach",
+    "to": "synthetic method",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "titleLabels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "synthetic method",
+    "range": "methodological approach",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 239
   },
   {
     "from": "abstract",
@@ -11765,7 +13689,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 206
+    "id": 240
   },
   {
     "from": "abstract",
@@ -11793,7 +13717,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 207
+    "id": 241
   },
   {
     "from": "abstract",
@@ -11821,7 +13745,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 208
+    "id": 242
   },
   {
     "from": "proposition",
@@ -11849,7 +13773,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 209
+    "id": 243
   },
   {
     "from": "abstract",
@@ -11877,7 +13801,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 210
+    "id": 244
   },
   {
     "from": "conceptual system",
@@ -11905,7 +13829,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 211
+    "id": 245
   },
   {
     "from": "abstract",
@@ -11933,7 +13857,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 212
+    "id": 246
   },
   {
     "from": "proposition",
@@ -11961,7 +13885,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 213
+    "id": 247
   },
   {
     "from": "abstract",
@@ -11989,7 +13913,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 214
+    "id": 248
   },
   {
     "from": "attribute",
@@ -12017,7 +13941,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 215
+    "id": 249
   },
   {
     "from": "abstract",
@@ -12045,7 +13969,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 216
+    "id": 250
   },
   {
     "from": "deductive explanation of law",
@@ -12073,7 +13997,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 217
+    "id": 251
   },
   {
     "from": "abstract",
@@ -12101,10 +14025,10 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 218
+    "id": 252
   },
   {
-    "id": 219,
+    "id": 253,
     "from": "law",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -12136,7 +14060,7 @@
     "hidden": true
   },
   {
-    "id": 220,
+    "id": 254,
     "from": "proof",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -12168,7 +14092,39 @@
     "hidden": true
   },
   {
-    "id": 221,
+    "id": 255,
+    "from": "methodological approach",
+    "to": "principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "titleLabels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "relType": "appliesInferencePrinciple",
+    "domain": "methodological approach",
+    "range": "principle",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 256,
     "from": "concern",
     "to": "hypothesis",
     "label": "concernHasHypothesis",
@@ -12200,7 +14156,7 @@
     "hidden": true
   },
   {
-    "id": 222,
+    "id": 257,
     "from": "concern",
     "to": "argument",
     "label": "concernIsExpressedAs",
@@ -12232,7 +14188,7 @@
     "hidden": true
   },
   {
-    "id": 223,
+    "id": 258,
     "from": "concern",
     "to": "problem",
     "label": "escalates",
@@ -12264,7 +14220,7 @@
     "hidden": true
   },
   {
-    "id": 224,
+    "id": 259,
     "from": "general statement",
     "to": "law",
     "label": "establishedAsLaw",
@@ -12296,7 +14252,7 @@
     "hidden": true
   },
   {
-    "id": 225,
+    "id": 260,
     "from": "theory",
     "to": "phenomenon",
     "label": "explains",
@@ -12328,7 +14284,7 @@
     "hidden": true
   },
   {
-    "id": 226,
+    "id": 261,
     "from": "theory",
     "to": "law",
     "label": "explains",
@@ -12360,7 +14316,7 @@
     "hidden": true
   },
   {
-    "id": 227,
+    "id": 262,
     "from": "hypothesis",
     "to": "phenomenon",
     "label": "explains",
@@ -12392,7 +14348,7 @@
     "hidden": true
   },
   {
-    "id": 228,
+    "id": 263,
     "from": "hypothesis",
     "to": "law",
     "label": "explains",
@@ -12424,7 +14380,7 @@
     "hidden": true
   },
   {
-    "id": 229,
+    "id": 264,
     "from": "induction law",
     "to": "law",
     "label": "generalizes",
@@ -12456,7 +14412,7 @@
     "hidden": true
   },
   {
-    "id": 230,
+    "id": 265,
     "from": "argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -12488,7 +14444,7 @@
     "hidden": true
   },
   {
-    "id": 231,
+    "id": 266,
     "from": "problem",
     "to": "state",
     "label": "hasCurrentState",
@@ -12520,7 +14476,7 @@
     "hidden": true
   },
   {
-    "id": 232,
+    "id": 267,
     "from": "problem",
     "to": "state",
     "label": "hasDesiredState",
@@ -12552,7 +14508,7 @@
     "hidden": true
   },
   {
-    "id": 233,
+    "id": 268,
     "from": "transformation",
     "to": "state",
     "label": "hasFinalState",
@@ -12584,7 +14540,7 @@
     "hidden": true
   },
   {
-    "id": 234,
+    "id": 269,
     "from": "transformation",
     "to": "state",
     "label": "hasInitialState",
@@ -12616,7 +14572,7 @@
     "hidden": true
   },
   {
-    "id": 235,
+    "id": 270,
     "from": "induction law",
     "to": "observation",
     "label": "hasObservation",
@@ -12648,7 +14604,7 @@
     "hidden": true
   },
   {
-    "id": 236,
+    "id": 271,
     "from": "argument",
     "to": "premise",
     "label": "hasPremise",
@@ -12680,7 +14636,7 @@
     "hidden": true
   },
   {
-    "id": 237,
+    "id": 272,
     "from": "quantified argument",
     "to": "quantified statement",
     "label": "hasQuantifiedStatement",
@@ -12712,7 +14668,7 @@
     "hidden": true
   },
   {
-    "id": 238,
+    "id": 273,
     "from": "research",
     "to": "entity",
     "label": "hasResult",
@@ -12744,7 +14700,7 @@
     "hidden": true
   },
   {
-    "id": 239,
+    "id": 274,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasFalsifyingObservation",
@@ -12776,7 +14732,7 @@
     "hidden": true
   },
   {
-    "id": 240,
+    "id": 275,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasObservation",
@@ -12808,7 +14764,7 @@
     "hidden": true
   },
   {
-    "id": 241,
+    "id": 276,
     "from": "hypothesis",
     "to": "law",
     "label": "hypothesisSupportsLaw",
@@ -12840,7 +14796,7 @@
     "hidden": true
   },
   {
-    "id": 242,
+    "id": 277,
     "from": "event",
     "to": "research",
     "label": "implements",
@@ -12872,7 +14828,7 @@
     "hidden": true
   },
   {
-    "id": 243,
+    "id": 278,
     "from": "formula",
     "to": "rule",
     "label": "isFormulaOf",
@@ -12904,7 +14860,7 @@
     "hidden": true
   },
   {
-    "id": 244,
+    "id": 279,
     "from": "formula",
     "to": "abstract",
     "label": "isFormulaOf",
@@ -12936,7 +14892,7 @@
     "hidden": true
   },
   {
-    "id": 245,
+    "id": 280,
     "from": "invariant attribute",
     "to": "transformation",
     "label": "isPreservedUnder",
@@ -12968,7 +14924,7 @@
     "hidden": true
   },
   {
-    "id": 246,
+    "id": 281,
     "from": "premise",
     "to": "observation",
     "label": "isPropositionalFormulationOf",
@@ -13000,7 +14956,7 @@
     "hidden": true
   },
   {
-    "id": 247,
+    "id": 282,
     "from": "symmetry attribute",
     "to": "transformation",
     "label": "isSelfMappingUnder",
@@ -13032,7 +14988,7 @@
     "hidden": true
   },
   {
-    "id": 248,
+    "id": 283,
     "from": "concern",
     "to": "problem",
     "label": "notEscalates",
@@ -13064,7 +15020,7 @@
     "hidden": true
   },
   {
-    "id": 249,
+    "id": 284,
     "from": "observation",
     "to": "phenomenon",
     "label": "observes",
@@ -13096,7 +15052,7 @@
     "hidden": true
   },
   {
-    "id": 250,
+    "id": 285,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
@@ -13128,7 +15084,7 @@
     "hidden": true
   },
   {
-    "id": 251,
+    "id": 286,
     "from": "transformation",
     "to": "entity",
     "label": "transforms",

@@ -1,16 +1,10 @@
-- name: namespacedEntity_schema
+- name: NSEntity_schema
   extends: entity_schema
-  description: |
-    - An entity schema for entities grouped by an "entity namespace" — an accidental attribute that assigns the entity to an organizational group (e.g. meta, logic, research)
-    - The entity namespace is an accidental attribute: it groups entities without affecting their identity
-    - The `essentialAttributes`/`accidentalAttributes` containers are declared by `entity_schema`; this schema adds the namespace-specific accidental keys
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
         attribute: accidentalAttributes
         JSONSchema:
-          description: |
-            Accidental attributes shared by namespaced entities; concrete values live under `accidentalAttributes`.
           properties:
             entityNamespace:
               type: string
@@ -23,9 +17,8 @@
           additionalProperties: true
 
 - name: aspectedEntity_schema
-  extends: namespacedEntity_schema
+  extends: NSEntity_schema
   description: |
-    - An entity schema for items carrying perspective-relative essential and accidental features
     - Feature-cardinality requirements (e.g. "at least one essential feature") are instance-level requirements: they bind named instance entities, while class-level files are exempt and carry empty or exemplar feature objects whose concrete values are filled by instance entities
   extraItemSchemaRules:
     - ruleType: hasAttribute
@@ -38,28 +31,24 @@
 - name: observation_schema
   extends: aspectedEntity_schema
   description: |
-    - Adds to `aspectedEntity_schema` the requirement that `essentialAttributes.bearsOnTruth` (boolean) be carried
     - Every instance MUST carry at least one essential feature (guard 6 prerequisite: the law draws on these essential features); per aspectedEntity_schema this is an instance-level requirement — the class-level file (`observation`) is exempt and carries an empty feature object filled by instance entities
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
         attribute: essentialFeatures
         JSONSchema:
-          description: The essential features of the observation under the logical perspective of consideration
           type: object
           additionalProperties: true
     - ruleType: hasAttribute
       ruleParameters:
         attribute: accidentalFeatures
         JSONSchema:
-          description: The accidental features of the observation under the logical perspective of consideration
           type: object
           additionalProperties: true
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the observation under the logical perspective of consideration
           required:
             - bearsOnTruth
           properties:
@@ -70,20 +59,18 @@
 - name: induction_law_schema
   extends: aspectedEntity_schema
   description: |
-    - Adds to `aspectedEntity_schema` the requirements `essentialFeatures.generalizedEssentialAttributes` (non-empty string array) and `essentialAttributes.isEvidentiallySupported` (boolean)
     - Guards:
-      - Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning
-      - Guard 2 (observation): an induction law MUST be supported by at least one observation
-      - Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations
-      - Guard 4 (exclusion): an induction law MUST NOT be an inference principle — not every instance of inference principle can become an induction law; the two classes are disjoint
-      - Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes.
-      - Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)
+    - Guard 1 (classification): an induction law MUST be a lawlike general statement established through inductive reasoning
+    - Guard 2 (observation): an induction law MUST be supported by at least one observation
+    - Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations
+    - Guard 4 (exclusion): an induction law MUST NOT be an inference principle — not every instance of inference principle can become an induction law; the two classes are disjoint
+    - Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes.
+    - Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
         attribute: essentialFeatures
         JSONSchema:
-          description: The essential features of the induction law under the logical perspective of consideration
           type: object
           required:
             - generalizedEssentialAttributes
@@ -98,14 +85,12 @@
       ruleParameters:
         attribute: accidentalFeatures
         JSONSchema:
-          description: The accidental features of the induction law under the logical perspective of consideration
           type: object
           additionalProperties: true
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the induction law under the logical perspective of consideration
           required:
             - isEvidentiallySupported
           properties:
@@ -116,32 +101,28 @@
 - name: deductive_law_schema
   extends: aspectedEntity_schema
   description: |
-    - Adds to `aspectedEntity_schema` the requirement that `essentialAttributes.isLogicallyEntailed` (boolean) be carried
     - Guards:
-      - Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning
-      - Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises
-      - Guard 3 (exclusion): a deductive law MUST NOT be an inference principle — not every instance of inference principle can become a deductive law; the two classes are disjoint
-      - Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization
+    - Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning
+    - Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises
+    - Guard 3 (exclusion): a deductive law MUST NOT be an inference principle — not every instance of inference principle can become a deductive law; the two classes are disjoint
+    - Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
         attribute: essentialFeatures
         JSONSchema:
-          description: The essential features of the deductive law under the logical perspective of consideration
           type: object
           additionalProperties: true
     - ruleType: hasAttribute
       ruleParameters:
         attribute: accidentalFeatures
         JSONSchema:
-          description: The accidental features of the deductive law under the logical perspective of consideration
           type: object
           additionalProperties: true
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the deductive law under the logical perspective of consideration
           required:
             - isLogicallyEntailed
           properties:
@@ -150,28 +131,23 @@
               description: Whether the law's truth is logically entailed by its premises.
 
 - name: proposition_schema
-  extends: namespacedEntity_schema
-  description: |
-    Adds the optional `essentialAttributes.isPropositionalAtomic` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the proposition under the logical perspective of consideration
           properties:
             isPropositionalAtomic:
               type: boolean
 
 - name: abstract_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isSpatiotemporal` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the abstract under the logical perspective of consideration
           required:
             - isSpatiotemporal
           properties:
@@ -180,14 +156,12 @@
               description: Whether the entity exists in space and time.
 
 - name: concrete_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isSpatiotemporal` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the concrete under the logical perspective of consideration
           required:
             - isSpatiotemporal
           properties:
@@ -196,14 +170,12 @@
               description: Whether the entity exists in space and time.
 
 - name: atomic_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.markedAsIndecomposable` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the atomic under the logical perspective of consideration
           required:
             - markedAsIndecomposable
           properties:
@@ -212,14 +184,12 @@
               description: Whether the entity is marked as indecomposable in a given abstract direction.
 
 - name: attribute_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isAbstract` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the attribute under the logical perspective of consideration
           required:
             - isAbstract
           properties:
@@ -228,14 +198,12 @@
               description: Whether the entity is abstract (non-physical).
 
 - name: essential_attribute_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isIdentityConstitutive` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the essential attribute under the logical perspective of consideration
           required:
             - isIdentityConstitutive
           properties:
@@ -244,14 +212,12 @@
               description: Whether the attribute is constitutive of the bearer's identity (essential) or not (accidental).
 
 - name: accidental_attribute_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isIdentityConstitutive` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the accidental attribute under the logical perspective of consideration
           required:
             - isIdentityConstitutive
           properties:
@@ -260,14 +226,12 @@
               description: Whether the attribute is constitutive of the bearer's identity (essential) or not (accidental).
 
 - name: aspectual_attribute_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isAspectRelative` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the aspectual attribute under the logical perspective of consideration
           required:
             - isAspectRelative
           properties:
@@ -276,28 +240,24 @@
               description: Whether the attribute is relative to a specific aspect of a perspective of consideration.
 
 - name: ID_attribute_schema
-  extends: namespacedEntity_schema
-  description: Adds the optional `essentialAttributes.IDContent` (string) attribute
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the ID attribute under the logical perspective of consideration
           properties:
             IDContent:
               type: string
               description: The unique identifier datum carried by an ID attribute (its value).
 
 - name: concept_intension_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.determinesConceptExtension` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the concept intension under the logical perspective of consideration
           required:
             - determinesConceptExtension
           properties:
@@ -306,14 +266,12 @@
               description: Whether the concept's intension determines its extension.
 
 - name: concept_extension_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isDeterminedByConceptIntension` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the concept extension under the logical perspective of consideration
           required:
             - isDeterminedByConceptIntension
           properties:
@@ -322,14 +280,12 @@
               description: Whether the concept's extension is determined by its intension.
 
 - name: intrinsic_value_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isIntrinsic` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the intrinsic value under the logical perspective of consideration
           required:
             - isIntrinsic
           properties:
@@ -338,14 +294,12 @@
               description: Whether the value is held for its own sake (intrinsic) or as a means (extrinsic).
 
 - name: extrinsic_value_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isIntrinsic` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the extrinsic value under the logical perspective of consideration
           required:
             - isIntrinsic
           properties:
@@ -354,14 +308,12 @@
               description: Whether the value is held for its own sake (intrinsic) or as a means (extrinsic).
 
 - name: frame_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.organizesStereotypedSituation` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the frame under the logical perspective of consideration
           required:
             - organizesStereotypedSituation
           properties:
@@ -370,14 +322,12 @@
               description: Whether the frame organizes knowledge about a stereotyped situation.
 
 - name: facet_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isAspectPart` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the facet under the logical perspective of consideration
           required:
             - isAspectPart
           properties:
@@ -386,14 +336,12 @@
               description: Whether the entity is a part of an aspect.
 
 - name: formula_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isSymbolic` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the formula under the logical perspective of consideration
           required:
             - isSymbolic
           properties:
@@ -402,14 +350,12 @@
               description: Whether the entity is a formal symbolic expression.
 
 - name: system_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.hasBoundary`, `hasStructure`, `hasEmergentProperties` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the system under the logical perspective of consideration
           required:
             - hasBoundary
             - hasStructure
@@ -426,14 +372,12 @@
               description: Whether the system exhibits emergent properties.
 
 - name: conceptual_system_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.composedOfAbstractObjects` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the conceptual system under the logical perspective of consideration
           required:
             - composedOfAbstractObjects
           properties:
@@ -442,14 +386,12 @@
               description: Whether the system is composed of non-physical (abstract) objects.
 
 - name: propositional_argument_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.usesPropositionalLogic` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the propositional argument under the logical perspective of consideration
           required:
             - usesPropositionalLogic
           properties:
@@ -458,14 +400,12 @@
               description: Whether inference proceeds via rules of propositional logic.
 
 - name: quantified_argument_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.usesQuantifierLogic` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the quantified argument under the logical perspective of consideration
           required:
             - usesQuantifierLogic
           properties:
@@ -474,14 +414,12 @@
               description: Whether inference proceeds via rules of quantifier logic.
 
 - name: law_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isUniversal`, `isUnconditional` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the law under the logical perspective of consideration
           required:
             - isUniversal
             - isUnconditional
@@ -494,14 +432,12 @@
               description: Whether the law holds unconditionally within its scope.
 
 - name: research_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isSystematicInquiry` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the research under the logical perspective of consideration
           required:
             - isSystematicInquiry
           properties:
@@ -510,14 +446,12 @@
               description: Whether the process is systematic inquiry.
 
 - name: experimental_research_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.manipulatesCauses` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the experimental research under the logical perspective of consideration
           required:
             - manipulatesCauses
           properties:
@@ -526,14 +460,12 @@
               description: Whether the research manipulates causes (independent variables) to observe effects.
 
 - name: observational_research_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.avoidsIntervention` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the observational research under the logical perspective of consideration
           required:
             - avoidsIntervention
           properties:
@@ -542,14 +474,12 @@
               description: Whether the research observes without intervention.
 
 - name: experiment_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isControlled`, `manipulatesVariables` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the experiment under the logical perspective of consideration
           required:
             - isControlled
             - manipulatesVariables
@@ -562,14 +492,12 @@
               description: Whether the researcher manipulates variables.
 
 - name: observational_study_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.avoidsIntervention` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the observational study under the logical perspective of consideration
           required:
             - avoidsIntervention
           properties:
@@ -578,14 +506,12 @@
               description: Whether the research observes without intervention.
 
 - name: phenomenon_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isObservable` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the phenomenon under the logical perspective of consideration
           required:
             - isObservable
           properties:
@@ -594,14 +520,12 @@
               description: Whether the entity is observable.
 
 - name: event_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.hasTemporalBoundaries` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the event under the logical perspective of consideration
           required:
             - hasTemporalBoundaries
           properties:
@@ -610,14 +534,12 @@
               description: Whether the entity has temporal boundaries (beginning, duration, end).
 
 - name: cause_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.necessitatesEffect` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the cause under the logical perspective of consideration
           required:
             - necessitatesEffect
           properties:
@@ -626,14 +548,12 @@
               description: Whether the cause necessitates its effect.
 
 - name: effect_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.isNecessitatedByCause` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the effect under the logical perspective of consideration
           required:
             - isNecessitatedByCause
           properties:
@@ -642,14 +562,12 @@
               description: Whether the effect is necessitated by its cause.
 
 - name: decompositional_method_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.decomposesProblem` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the decompositional method under the logical perspective of consideration
           required:
             - decomposesProblem
           properties:
@@ -658,14 +576,12 @@
               description: Whether the method decomposes a problem into subproblems.
 
 - name: conceptual_framework_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.organizesIdeas` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the conceptual framework under the logical perspective of consideration
           required:
             - organizesIdeas
           properties:
@@ -674,14 +590,12 @@
               description: Whether the framework organizes ideas and conceptual distinctions.
 
 - name: concern_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.hasHypothesisContent` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the concern under the logical perspective of consideration
           required:
             - hasHypothesisContent
           properties:
@@ -690,14 +604,12 @@
               description: Whether the entity carries a hypothesis as its required content.
 
 - name: problem_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.hasStateDiscrepancy` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the problem under the logical perspective of consideration
           required:
             - hasStateDiscrepancy
           properties:
@@ -706,14 +618,12 @@
               description: Whether there is a discrepancy between a current and a desired state.
 
 - name: solution_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.resolvesProblem` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the solution under the logical perspective of consideration
           required:
             - resolvesProblem
           properties:
@@ -722,14 +632,12 @@
               description: Whether the entity resolves a problem by eliminating the discrepancy.
 
 - name: reductionToMoreGeneralLaw_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.reducesToMoreGeneralLaw` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the reduction to a more general law under the logical perspective of consideration
           required:
             - reducesToMoreGeneralLaw
           properties:
@@ -738,14 +646,12 @@
               description: Whether the method explains an empirical law by reducing it to a more general law.
 
 - name: causalInterpolation_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.interpolatesIntermediateCausalLinks` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the causal interpolation under the logical perspective of consideration
           required:
             - interpolatesIntermediateCausalLinks
           properties:
@@ -754,14 +660,12 @@
               description: Whether the method inserts intermediate causal links between a cause and its effect.
 
 - name: unificationOfLaws_schema
-  extends: namespacedEntity_schema
-  description: Requires `essentialAttributes.unifiesLaws` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the unification of laws under the logical perspective of consideration
           required:
             - unifiesLaws
           properties:
@@ -770,21 +674,19 @@
               description: Whether the method unites several laws under one more general law.
 
 - name: theory_schema
-  extends: namespacedEntity_schema
+  extends: NSEntity_schema
   description: |
-    - Adds to `namespacedEntity_schema` the requirements `essentialAttributes.isTestable`, `explainsPhenomena`, `isEvidentiallySupported` (boolean)
     - Guards:
-      - Guard 1 (classification): a theory MUST be a systematic structure of abstract statements, not a single statement
-      - Guard 2 (testability): a theory MUST make falsifiable or testable predictions
-      - Guard 3 (explanatory scope): a theory MUST explain a broad class of phenomena and the laws it subsumes
-      - Guard 4 (evidence): a theory MUST be supported by a body of evidence from many independent strands rather than a single foundation
-      - Guard 5 (exclusion): a theory MUST NOT be a law or a hypothesis — the classes are disjoint
+    - Guard 1 (classification): a theory MUST be a systematic structure of abstract statements, not a single statement
+    - Guard 2 (testability): a theory MUST make falsifiable or testable predictions
+    - Guard 3 (explanatory scope): a theory MUST explain a broad class of phenomena and the laws it subsumes
+    - Guard 4 (evidence): a theory MUST be supported by a body of evidence from many independent strands rather than a single foundation
+    - Guard 5 (exclusion): a theory MUST NOT be a law or a hypothesis — the classes are disjoint
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the theory under the logical perspective of consideration
           required:
             - isTestable
             - explainsPhenomena
@@ -801,19 +703,17 @@
               description: Whether the theory is supported by a body of evidence from independent strands.
 
 - name: proof_schema
-  extends: namespacedEntity_schema
+  extends: NSEntity_schema
   description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isDeductivelyValid` (boolean)
     - Guards:
-      - Guard 1 (validity): a proof MUST be a chain of valid deductive steps — each step is an axiom, a previously established proposition, or follows from earlier steps by the rules of the deductive system
-      - Guard 2 (starting points): a proof MUST start from premises taken without proof (axioms) and/or previously established propositions; this is what contrasts it with axiom, which is taken to be true without proof
-      - Guard 3 (result): a proof establishes the truth of its thesis; when successful the proved proposition is a theorem
+    - Guard 1 (validity): a proof MUST be a chain of valid deductive steps — each step is an axiom, a previously established proposition, or follows from earlier steps by the rules of the deductive system
+    - Guard 2 (starting points): a proof MUST start from premises taken without proof (axioms) and/or previously established propositions; this is what contrasts it with axiom, which is taken to be true without proof
+    - Guard 3 (result): a proof establishes the truth of its thesis; when successful the proved proposition is a theorem
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the proof under the logical perspective of consideration
           required:
             - isDeductivelyValid
           properties:
@@ -822,15 +722,12 @@
               description: Whether the demonstration establishes its conclusion by valid deductive steps.
 
 - name: argument_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isPremiseConclusionStructure` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the argument under the logical perspective of consideration
           required:
             - isPremiseConclusionStructure
           properties:
@@ -839,15 +736,12 @@
               description: Whether the reasoning structure consists of premises offered as support for a conclusion.
 
 - name: thesis_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isTargetOfProof` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the thesis under the logical perspective of consideration
           required:
             - isTargetOfProof
           properties:
@@ -856,15 +750,12 @@
               description: Whether the proposition is the target claim a proof aims to establish.
 
 - name: rule_of_inference_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isSound` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the rule of inference under the logical perspective of consideration
           required:
             - isSound
           properties:
@@ -873,15 +764,12 @@
               description: Whether any assignment of truth values making the rule's premises true also makes its conclusion true.
 
 - name: approximateGeneralization_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.generalizesApproximately` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the methodology of approximate generalization under the logical perspective of consideration
           required:
             - generalizesApproximately
           properties:
@@ -890,15 +778,12 @@
               description: Whether the method generalizes to a most-part, exception-admitting statement rather than a universal one.
 
 - name: reasoningByAnalogy_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.infersFromSimilarity` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the methodology of reasoning by analogy under the logical perspective of consideration
           required:
             - infersFromSimilarity
           properties:
@@ -908,14 +793,11 @@
 
 - name: soundness_schema
   extends: attribute_schema
-  description: |
-    - Extends `attribute_schema` and adds the requirement `essentialAttributes.isTruthPreserving` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of soundness under the logical perspective of consideration
           required:
             - isTruthPreserving
           properties:
@@ -925,14 +807,11 @@
 
 - name: invariant_attribute_schema
   extends: attribute_schema
-  description: |
-    - Extends `attribute_schema` and adds the requirement `essentialAttributes.isPreservedUnderModification` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the invariant attribute under the logical perspective of consideration
           required:
             - isPreservedUnderModification
           properties:
@@ -942,14 +821,11 @@
 
 - name: symmetry_attribute_schema
   extends: attribute_schema
-  description: |
-    - Extends `attribute_schema` and adds the requirement `essentialAttributes.isSelfMappingUnderTransformation` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the symmetry attribute under the logical perspective of consideration
           required:
             - isSelfMappingUnderTransformation
           properties:
@@ -958,15 +834,12 @@
               description: Whether a transformation maps the entity onto itself.
 
 - name: transformation_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirements `essentialAttributes.isRuleGoverned`, `isMapping` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the transformation under the logical perspective of consideration
           required:
             - isRuleGoverned
             - isMapping
@@ -980,14 +853,11 @@
 
 - name: abstraction_schema
   extends: transformation_schema
-  description: |
-    - Extends `transformation_schema` and adds the requirement `essentialAttributes.derivesGeneralFromParticular` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the abstraction under the logical perspective of consideration
           required:
             - derivesGeneralFromParticular
           properties:
@@ -996,15 +866,12 @@
               description: Whether the mapping derives a general concept or rule from particular examples.
 
 - name: state_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.hasStableVariableValues` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the state under the logical perspective of consideration
           required:
             - hasStableVariableValues
           properties:
@@ -1013,15 +880,12 @@
               description: Whether the condition is given by stable values of a set of variables.
 
 - name: rule_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isNormative` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the rule under the logical perspective of consideration
           required:
             - isNormative
           properties:
@@ -1030,15 +894,12 @@
               description: Whether the item prescribes or determines how something is to be done, generated, or evaluated (as opposed to describing how it is).
 
 - name: occurrence_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.hasTemporalOccurrence` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the occurrence under the logical perspective of consideration
           required:
             - hasTemporalOccurrence
           properties:
@@ -1047,15 +908,12 @@
               description: Whether the entity takes place in time (something that happens rather than a thing that persists).
 
 - name: process_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.unfoldsOverTime` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the process under the logical perspective of consideration
           required:
             - unfoldsOverTime
           properties:
@@ -1065,14 +923,11 @@
 
 - name: truth_schema
   extends: attribute_schema
-  description: |
-    - Extends `attribute_schema` (so `isAbstract` is already required) and adds the requirement `essentialAttributes.correspondsToReality` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of truth under the logical perspective of consideration
           required:
             - correspondsToReality
           properties:
@@ -1081,15 +936,12 @@
               description: Whether the item is in accord with fact or reality.
 
 - name: scientific_method_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.testsHypotheses` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the scientific method under the logical perspective of consideration
           required:
             - testsHypotheses
           properties:
@@ -1098,15 +950,12 @@
               description: Whether the method constructs and tests scientific hypotheses.
 
 - name: scientific_hypothesis_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isFalsifiable` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the scientific hypothesis under the logical perspective of consideration
           required:
             - isFalsifiable
           properties:
@@ -1115,15 +964,12 @@
               description: Whether the hypothesis makes predictions that can be shown false by observation or experiment.
 
 - name: ad_hoc_hypothesis_schema
-  extends: namespacedEntity_schema
-  description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.resistsFalsification` (boolean)
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the ad hoc hypothesis under the logical perspective of consideration
           required:
             - resistsFalsification
           properties:
@@ -1133,14 +979,11 @@
 
 - name: lemma_schema
   extends: proposition_schema
-  description: |
-    - Extends `proposition_schema` and adds the requirement `essentialAttributes.supportsLargerTheorem` (boolean)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the lemma under the logical perspective of consideration
           required:
             - supportsLargerTheorem
           properties:
@@ -1149,20 +992,46 @@
               description: Whether the lemma is a subsidiary theorem used to prove a more complex theorem.
 
 - name: role_schema
-  extends: namespacedEntity_schema
+  extends: NSEntity_schema
   description: |
-    - Adds to `namespacedEntity_schema` the requirement `essentialAttributes.isRelationallyDependent` (boolean)
     - A role is a relationally specified status: its identity is constituted by its relations to its `bearer` and its `relational context`, not by intrinsic features
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
         attribute: essentialAttributes
         JSONSchema:
-          description: The essential attributes of the role under the logical perspective of consideration
           required:
             - isRelationallyDependent
           properties:
             isRelationallyDependent:
               type: boolean
               description: Whether the entity is what it is only in relation to other entities within a context, rather than by intrinsic features of its bearer.
+
+- name: syntheticMethod_schema
+  extends: NSEntity_schema
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - derivesConsequencesFromPrinciples
+          properties:
+            derivesConsequencesFromPrinciples:
+              type: boolean
+              description: Whether the method proceeds from principles (grounds) to their consequences.
+
+- name: analyticMethod_schema
+  extends: NSEntity_schema
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - derivesPrinciplesFromConsequences
+          properties:
+            derivesPrinciplesFromConsequences:
+              type: boolean
+              description: Whether the method proceeds from given consequences back to their principles (grounds).
 
