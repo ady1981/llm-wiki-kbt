@@ -351,8 +351,12 @@ def main():
             and any(s["name"] == "translatedEntity_schema" for s in chain(schemas, e["schema"]))
         }
 
+        # the perspective instance is resolved in the wiki's own `entities/` first,
+        # then in the base wiki's — a derived wiki may reuse the base perspective
+        # entity directly, without keeping a local copy
         poc = cfg.get("perspective_of_consideration")
-        if poc and not (w["dir"] / "entities" / poc).exists():
+        if poc and not (w["dir"] / "entities" / poc).exists() \
+                and not (base["dir"] / "entities" / poc).exists():
             add("config.perspective_file_missing", f"{wname}: {poc}")
 
         # visible entity universe: own + base (wikis are 'considered under the meta_ontology')

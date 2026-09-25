@@ -9,9 +9,9 @@ Wiki knowledge bases:
 A wiki `wikis/{wiki}` folder consist of:
 - `wiki_config.yaml` - a configuration file for this wiki to specify: 
   - path links to the wiki item schemas
-  - filename of perspective of consideration instance entity for this wiki
+  - filename of perspective of consideration instance entity for this wiki; the file is resolved in `wikis/{wiki}/entities/` and, if it is absent there, in the base wiki's `wikis/meta_ontology/entities/` — a derived wiki may reuse the base wiki's perspective entity without keeping a local copy
 - `entities/*.yaml`: important entity files with its attributes for this wiki under specified perspective of consideration for this wiki. The entity relations are only in the `relations` folder (see below)
-- `entities/* perspective of consideration.yaml` - the instance entity of perspective of consideration entity for this wiki 
+- `entities/* perspective of consideration.yaml` - the instance entity of perspective of consideration entity for this wiki; it may be absent when the wiki reuses the base wiki's perspective entity named in `wiki_config.yaml`
 - `relations/{relation_type}/*.yaml`: a list of `{relation_type}` relations between entities in this Wiki (`relation_type` example: `subclassOf` for the `subclassOf_schema` relation schema)
 - `schemas/*.yaml`: extra relation schemas and entity schemas for this wiki
 - `examples/*.yaml`: a list of typical examples.
@@ -44,6 +44,17 @@ A wiki `wikis/{wiki}` folder consist of:
 - any relation cannot be a subclass of another entity: an extra relation should be specified only by a schema extension
 - for any relation: relation file `wikis/{wiki}/relations/{a_class} {relation} {b_class}.yaml` should not be created for `{a_class}` and `{b_class}` classes which are specified in the relation schema item: the relation schema does not create any relation by itself
 - any relation cannot have the same name as an entity
+
+### Class-level relation creation
+
+- a relation item is asserted at class level when its `domain`/`range` endpoints are class names, and at instance level when they are individual instances; the schema's `domainGuard`/`rangeGuard` decide which is permitted (`class`, `instance`, or `both`, default `both`)
+- a class-level relation is a general claim about the instances of its endpoint classes: create it ONLY if each instance of the domain class has the relation with each instance of the range class, as qualified by the relation schema's `aggregationType`:
+  - `crossProduct` (default): every instance of each domain class stands in the relation to every instance tuple of the range classes list
+  - `union`: every instance of each domain class stands in the relation to at least one instance of a range class (the combination is picked independently per instance)
+  - `collective`: the relation holds between a domain instance and the range instances taken together as one collective value (e.g. `unionOf`/`disjointUnionOf`)
+- if the relation does not satisfy that criterion, do not create it at class level; configure the relation schema item as instance-level only (`domainGuard: instance`, `rangeGuard: instance`) and assert the relation between the specific instances
+- reason: a class-level relation is a universally quantified claim; asserting it without checking its instance reading overgeneralizes (cf. `fallacia fictae universalitatis`) and hides the particular facts
+- authoring guidance, checked by hand: the instance-level reading cannot be computed from the corpus
 
 ### Entity creation necessity justification
 

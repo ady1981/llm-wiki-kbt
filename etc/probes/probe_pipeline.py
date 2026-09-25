@@ -56,10 +56,15 @@ for f in (SC / "entities").glob("*.yaml"):
     e = y(f)
     ents[e.get("name", f.stem)] = e
 
+# entity files visible through the base wiki (`wikis/meta_ontology`); a derived wiki
+# may reference the base wiki's perspective entity without keeping a local copy,
+# so such names are not dangling
+base_entities = {y(p).get("name", p.stem) for p in (MO / "entities").glob("*.yaml")}
+
 out["instances_by_class"] = dict(Counter(c for cs in inst.values() for c in cs))
 out["schemas_used_by_entities"] = dict(Counter(str(e.get("schema")) for e in ents.values()))
 out["entities_without_instanceOf"] = sorted(set(ents) - set(inst))
-out["instanceOf_domain_without_entity_file"] = sorted(set(inst) - set(ents))
+out["instanceOf_domain_without_entity_file"] = sorted(set(inst) - set(ents) - base_entities)
 
 concerns = {n for n, cs in inst.items() if "concern" in cs}
 hyps = {n for n, cs in inst.items() if "hypothesis" in cs}
@@ -142,7 +147,6 @@ base_schemas = set()
 for p in (MO / "schemas").glob("*.yaml"):
     for s in y(p) or []:
         base_schemas.add(s["name"])
-base_entities = {y(p).get("name", p.stem) for p in (MO / "entities").glob("*.yaml")}
 ex_issues = []
 ex_stats = Counter()
 for wiki in (MO, SC):
