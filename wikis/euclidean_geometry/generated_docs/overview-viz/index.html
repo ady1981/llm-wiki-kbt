@@ -111,18 +111,18 @@
 
     <script>
         const UI_TEXT = {"en": {"title": "Euclidean Geometry Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф евклидовой геометрии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
-        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "disjointUnionOf": "disjointUnionOf", "subclassOf": "subclassOf", "disjointWith": "disjointWith", "hasConclusion": "hasConclusion", "hasPremise": "hasPremise", "instanceDependsOn": "instanceDependsOn", "instanceOf": "instanceOf", "partOf": "partOf"};
+        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "subclassOf": "subclassOf", "disjointUnionOf": "disjointUnionOf", "disjointWith": "disjointWith", "hasConclusion": "hasConclusion", "hasPremise": "hasPremise", "instanceDependsOn": "instanceDependsOn", "instanceOf": "instanceOf", "partOf": "partOf"};
         const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "congruentTo": "конгруэнтна", "liesOn": "лежит на", "proves": "proves"};
         const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "hasConclusion": {"en": "hasConclusion", "ru": "hasConclusion"}, "hasPremise": {"en": "hasPremise", "ru": "hasPremise"}, "instanceDependsOn": {"en": "instanceDependsOn", "ru": "instanceDependsOn"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "partOf": {"en": "partOf", "ru": "partOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
-        const NODE_COUNT = 55;
-        const EDGE_COUNT = 140;
+        const NODE_COUNT = 57;
+        const EDGE_COUNT = 143;
         const allNodes = [
   {
     "id": "abstract",
-    "label": "abstract(29)",
+    "label": "abstract(31)",
     "labels": {
-      "en": "abstract(29)",
-      "ru": "абстрактный(29)"
+      "en": "abstract(31)",
+      "ru": "абстрактный(31)"
     },
     "x": 0,
     "y": 150,
@@ -160,7 +160,11 @@
     },
     "essentialAttributes": {
       "isSpatiotemporal": false,
-      "wikidataItemID": "Q7048977"
+      "wikidataItemIDStack": {
+        "abstract": {
+          "ID": "Q7048977"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "meta",
@@ -184,6 +188,7 @@
       "proposition -> subclassOf",
       "propositional argument -> subclassOf",
       "rule of inference -> subclassOf",
+      "rule -> subclassOf",
       "scope of consideration -> subclassOf",
       "system -> subclassOf",
       "theorem -> subclassOf",
@@ -191,7 +196,7 @@
       "viewpoint -> subclassOf",
       "geometric object -> subclassOf"
     ],
-    "subclassCount": 29,
+    "subclassCount": 31,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -299,7 +304,11 @@
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
-      "wikidataItemID": "Q17736"
+      "wikidataItemIDStack": {
+        "axiom": {
+          "ID": "Q17736"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -370,7 +379,11 @@
     },
     "essentialAttributes": {
       "organizesIdeas": true,
-      "wikidataItemID": "Q13600188"
+      "wikidataItemIDStack": {
+        "conceptual framework": {
+          "ID": "Q13600188"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -430,7 +443,11 @@
     },
     "essentialAttributes": {
       "composedOfAbstractObjects": true,
-      "wikidataItemID": "Q3622126"
+      "wikidataItemIDStack": {
+        "conceptual system": {
+          "ID": "Q3622126"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -474,7 +491,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "conclusion",
@@ -489,7 +506,11 @@
       "ru": "- Выходная структурная роль `proposition`; дополняет `premise`\n- `proposition`, рассматриваемое с точки зрения своей структурной роли в выводе, а не отдельный вид содержания\n- Ортогонально классификации логической формы `quantified statement`; сущность может нести обе\n- В корректном рассуждении заключение логически следует из предпосылок; заключение — это суждение, полученное путём логического рассуждения ([Wikipedia: \"Logical consequence\"](https://en.wikipedia.org/wiki/Logical_consequence))"
     },
     "essentialAttributes": {
-      "wikidataItemID": "Q20665666"
+      "wikidataItemIDStack": {
+        "conclusion": {
+          "ID": "Q20665666"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -512,10 +533,10 @@
   },
   {
     "id": "entity",
-    "label": "entity(54)",
+    "label": "entity(56)",
     "labels": {
-      "en": "entity(54)",
-      "ru": "сущность(54)"
+      "en": "entity(56)",
+      "ru": "сущность(56)"
     },
     "x": 0,
     "y": 0,
@@ -537,7 +558,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "meta",
     "names": {
       "en": "entity",
@@ -552,7 +573,11 @@
       "ru": "- Корень иерархии подклассов: каждая сущность по умолчанию является подклассом entity\n- Сущность — это нечто существующее; в самом широком смысле это наиболее общая категория бытия, охватывающая живые существа, объекты, места, события, идеи, числа, свойства и отношения ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))"
     },
     "essentialAttributes": {
-      "wikidataItemID": "Q35120"
+      "wikidataItemIDStack": {
+        "entity": {
+          "ID": "Q35120"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "meta",
@@ -563,7 +588,7 @@
       "disjointUnionOf -> abstract"
     ],
     "relationsIn": [],
-    "subclassCount": 54,
+    "subclassCount": 56,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -594,7 +619,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "frame of reference",
@@ -653,7 +678,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "inference principle",
@@ -664,8 +689,8 @@
       "ru": "Абстрактный принцип, управляющий обоснованным переходом от предпосылок к заключению в рамках логической системы."
     },
     "descriptions": {
-      "en": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Guard (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `induction law` or a `law` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `inference principle` instance\n- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))",
-      "ru": "- Нормативная роль: предписывает, какие переходы от предпосылок к заключениям обоснованы\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому зависимость экземпляра `induction law` или `law` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `inference principle`\n- Вывод традиционно делится на дедукцию и индукцию, различение восходящее как минимум к Аристотелю ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))"
+      "en": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Guard (inference principle): a `law` or an `induction law` instance MUST name the `inference principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))",
+      "ru": "- Нормативная роль: предписывает, какие переходы от предпосылок к заключениям обоснованы\n- Guard (принцип вывода): экземпляр `law` или `induction law` ОБЯЗАН называть экземпляр `inference principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Вывод традиционно делится на дедукцию и индукцию, различение восходящее как минимум к Аристотелю ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -681,6 +706,69 @@
       "rule of inference -> subclassOf"
     ],
     "subclassCount": 1,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "lemma",
+    "label": "lemma(0)",
+    "labels": {
+      "en": "lemma(0)",
+      "ru": "лемма(0)"
+    },
+    "x": 200,
+    "y": 1200,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "lemma_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "lemma",
+      "ru": "лемма"
+    },
+    "definitions": {
+      "en": "A subsidiary theorem proved in order to establish a more complex theorem.",
+      "ru": "Вспомогательная теорема, доказываемая для установления более сложной теоремы."
+    },
+    "descriptions": {
+      "en": "- A subclass of `theorem`: a lemma is itself proved and therefore truth-bearing in the same way\n- Its distinguishing role is instrumental — it supports a larger theorem rather than being an end in itself\n- A lemma is a theorem used for proving more complex theorems ([Wikidata: \"lemma\"](https://www.wikidata.org/wiki/Q207505))",
+      "ru": "- Подкласс `theorem`: лемма сама доказана и потому истинностно-способна так же\n- Её отличительная роль инструментальна — она поддерживает более крупную теорему, а не является целью самой по себе\n- Лемма — это теорема, используемая для доказательства более сложных теорем ([Wikidata: \"lemma\"](https://www.wikidata.org/wiki/Q207505))"
+    },
+    "essentialAttributes": {
+      "supportsLargerTheorem": true,
+      "wikidataItemIDStack": {
+        "lemma": {
+          "ID": "Q207505"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> theorem"
+    ],
+    "relationsIn": [
+      "theorem -> dependsOn"
+    ],
+    "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -711,7 +799,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "perspective of consideration",
@@ -774,7 +862,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "premise",
@@ -789,7 +877,11 @@
       "ru": "- Входная структурная роль `proposition`; дополняет `conclusion`\n- `proposition`, рассматриваемое с точки зрения своей структурной роли в выводе, а не отдельный вид содержания\n- Ортогонально классификации логической формы `quantified statement`; сущность может нести обе\n- Ортогонально свидетельству: свидетельство становится предпосылкой только будучи сформулированным как суждение внутри вывода\n- Предпосылка — это суждение, предлагаемое в поддержку заключения; рассуждение состоит из набора предпосылок вместе с заключением ([Wikipedia: \"Premise\"](https://en.wikipedia.org/wiki/Premise))"
     },
     "essentialAttributes": {
-      "wikidataItemID": "Q321703"
+      "wikidataItemIDStack": {
+        "premise": {
+          "ID": "Q321703"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -842,7 +934,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "principle",
@@ -937,10 +1029,10 @@
   },
   {
     "id": "proposition",
-    "label": "proposition(5)",
+    "label": "proposition(6)",
     "labels": {
-      "en": "proposition(5)",
-      "ru": "суждение(5)"
+      "en": "proposition(6)",
+      "ru": "суждение(6)"
     },
     "x": 200,
     "y": 300,
@@ -973,11 +1065,15 @@
       "ru": "Декларативное утверждение или заверение, выражающее законченную мысль и могущее быть оценённым как истинное или ложное."
     },
     "descriptions": {
-      "en": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))",
+      "en": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Synonym (claim): a proposition may be called a claim",
       "ru": "- Несёт истинностное значение, независимо от структурной роли\n- Два ортогональных измерения классификации: роль в рассуждении (`premise`/`conclusion`) и логическая форма (`quantified statement`)\n- Суждения — это значения декларативных предложений, объекты убеждений и носители истинностных значений ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
     },
     "essentialAttributes": {
-      "wikidataItemID": "Q108163"
+      "wikidataItemIDStack": {
+        "proposition": {
+          "ID": "Q108163"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -993,7 +1089,7 @@
       "theorem -> subclassOf",
       "thesis -> subclassOf"
     ],
-    "subclassCount": 5,
+    "subclassCount": 6,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -1108,7 +1204,8 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> inference principle"
+      "subclassOf -> inference principle",
+      "subclassOf -> rule"
     ],
     "relationsIn": [
       "argument -> dependsOn",
@@ -1120,6 +1217,69 @@
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 3
+  },
+  {
+    "id": "rule",
+    "label": "rule(1)",
+    "labels": {
+      "en": "rule(1)",
+      "ru": "правило(1)"
+    },
+    "x": 1000,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "rule_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "rule",
+      "ru": "правило"
+    },
+    "definitions": {
+      "en": "An abstract normative pattern that prescribes or determines how something is to be done, generated, or evaluated within a framework.",
+      "ru": "Абстрактный нормативный образец, предписывающий или определяющий, как нечто должно быть сделано, порождено или оценено в рамках системы."
+    },
+    "descriptions": {
+      "en": "- Normative, not descriptive: a rule fixes what should be done or how a mapping or procedure runs, in contrast to a `law`, which describes an invariant regularity — the two classes are disjoint\n- A `rule of inference` is a rule licensing the passage from premises to a conclusion; the `isRuleGoverned` mapping of a `transformation` is determined by a rule\n- A fundamental rule from which others are derived serves as a `principle`; not every rule is fundamental (rules of a game, formatting rules), so `rule` is not a subclass of `principle`\n- A `formula` may express a rule in a precise formal notation, and `abstraction` may produce a general concept or rule from particulars\n- Framework-relative: a rule is adopted and valid only within the framework that posits it (e.g. the rules of a deductive system)\n- A rule is a prescription — a determinate method for performing any operation ([Wikidata: \"rule\"](https://www.wikidata.org/wiki/Q1151067))",
+      "ru": "- Нормативно, а не дескриптивно: правило фиксирует то, что должно быть сделано, или то, как выполняется отображение или процедура, в отличие от `law`, который описывает инвариантную регулярность, — эти два класса непересекающиеся\n- `rule of inference` — это правило, санкционирующее переход от предпосылок к заключению; отображение `isRuleGoverned` преобразования `transformation` определяется правилом\n- Фундаментальное правило, из которого выводятся другие, служит `principle`; не каждое правило фундаментально (правила игры, правила форматирования), поэтому `rule` не является подклассом `principle`\n- `formula` может выражать правило в точной формальной нотации, а `abstraction` может порождать общее понятие или правило из частного\n- Относительно системы: правило принимается и действительно только в рамках системы, которая его полагает (например, правила дедуктивной системы)\n- Правило — это предписание, определённый способ выполнения любой операции ([Wikidata: \"rule\"](https://www.wikidata.org/wiki/Q1151067))"
+    },
+    "essentialAttributes": {
+      "isNormative": true,
+      "wikidataItemIDStack": {
+        "rule": {
+          "ID": "Q1151067"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "rule of inference -> subclassOf"
+    ],
+    "subclassCount": 1,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "scope of consideration",
@@ -1148,7 +1308,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "scope of consideration",
@@ -1224,7 +1384,11 @@
       "hasBoundary": true,
       "hasStructure": true,
       "hasEmergentProperties": true,
-      "wikidataItemID": "Q58778"
+      "wikidataItemIDStack": {
+        "system": {
+          "ID": "Q58778"
+        }
+      }
     },
     "accidentalAttributes": {
       "entityNamespace": "logic"
@@ -1244,13 +1408,13 @@
   },
   {
     "id": "theorem",
-    "label": "theorem(4)",
+    "label": "theorem(5)",
     "labels": {
-      "en": "theorem(4)",
-      "ru": "теорема(4)"
+      "en": "theorem(5)",
+      "ru": "теорема(5)"
     },
     "x": 0,
-    "y": 1050,
+    "y": 1200,
     "fixed": {
       "x": true,
       "y": true
@@ -1284,6 +1448,7 @@
       "ru": "- Продукт дедукции (в отличие от `axiom`, не постулируется)\n- GUARD (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `theorem` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `proof` через элемент отношения `{instance} instanceDependsOn {instance}`\n- В математике и формальной логике теорема — это утверждение, которое было доказано; её доказательство использует правила вывода дедуктивной системы, чтобы показать, что она является логическим следствием аксиом ([Wikipedia: \"Theorem\"](https://en.wikipedia.org/wiki/Theorem))"
     },
     "essentialAttributes": {
+      "isIdentifiedByEssentialAttributes": true,
       "isLogicallyEntailed": true
     },
     "accidentalAttributes": {
@@ -1291,18 +1456,20 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "dependsOn -> lemma",
       "dependsOn -> proof",
       "disjointWith -> inference principle",
       "subclassOf -> abstract",
       "subclassOf -> proposition"
     ],
     "relationsIn": [
+      "lemma -> subclassOf",
       "Euclid proposition I.1 -> instanceOf",
       "Euclid proposition I.15 -> instanceOf",
       "Euclid proposition I.32 -> instanceOf",
       "Euclid proposition I.47 -> instanceOf"
     ],
-    "subclassCount": 0,
+    "subclassCount": 1,
     "partCount": 0,
     "instanceCount": 4
   },
@@ -1396,7 +1563,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "namespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "logic",
     "names": {
       "en": "viewpoint",
@@ -2037,7 +2204,7 @@
       "ru": "док. I.1(0)"
     },
     "x": 0,
-    "y": 1350,
+    "y": 1500,
     "fixed": {
       "x": true,
       "y": true
@@ -2103,7 +2270,7 @@
       "ru": "предл. I.1(0)"
     },
     "x": 0,
-    "y": 1200,
+    "y": 1350,
     "fixed": {
       "x": true,
       "y": true
@@ -2166,7 +2333,7 @@
       "ru": "док. I.15(0)"
     },
     "x": 200,
-    "y": 1350,
+    "y": 1500,
     "fixed": {
       "x": true,
       "y": true
@@ -2232,7 +2399,7 @@
       "ru": "предл. I.15(0)"
     },
     "x": 200,
-    "y": 1200,
+    "y": 1350,
     "fixed": {
       "x": true,
       "y": true
@@ -2295,7 +2462,7 @@
       "ru": "предл. I.32(0)"
     },
     "x": 400,
-    "y": 1200,
+    "y": 1350,
     "fixed": {
       "x": true,
       "y": true
@@ -2354,7 +2521,7 @@
       "ru": "предл. I.47(0)"
     },
     "x": 600,
-    "y": 1200,
+    "y": 1350,
     "fixed": {
       "x": true,
       "y": true
@@ -3663,6 +3830,30 @@
   },
   {
     "from": "theorem",
+    "to": "lemma",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "lemma",
+    "range": "theorem",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 7
+  },
+  {
+    "from": "theorem",
     "to": "proof",
     "label": "dependsOn",
     "labels": {
@@ -3683,7 +3874,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 7
+    "id": 8
   },
   {
     "from": "entity",
@@ -3707,7 +3898,7 @@
       "color": "#9370DB"
     },
     "possible": false,
-    "id": 8
+    "id": 9
   },
   {
     "from": "abstract",
@@ -3731,7 +3922,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 9
+    "id": 10
   },
   {
     "from": "system",
@@ -3755,7 +3946,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 10
+    "id": 11
   },
   {
     "from": "abstract",
@@ -3779,7 +3970,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 11
+    "id": 12
   },
   {
     "from": "proposition",
@@ -3803,7 +3994,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 12
+    "id": 13
   },
   {
     "from": "abstract",
@@ -3827,7 +4018,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 13
+    "id": 14
   },
   {
     "from": "abstract",
@@ -3851,7 +4042,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 14
+    "id": 15
   },
   {
     "from": "system",
@@ -3875,7 +4066,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 15
+    "id": 16
   },
   {
     "from": "abstract",
@@ -3899,7 +4090,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 16
+    "id": 17
   },
   {
     "from": "proposition",
@@ -3923,7 +4114,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 17
+    "id": 18
   },
   {
     "from": "abstract",
@@ -3947,7 +4138,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 18
+    "id": 19
   },
   {
     "from": "conceptual framework",
@@ -3971,7 +4162,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 19
+    "id": 20
   },
   {
     "from": "abstract",
@@ -3995,7 +4186,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 20
+    "id": 21
   },
   {
     "from": "principle",
@@ -4019,7 +4210,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 21
+    "id": 22
   },
   {
     "from": "abstract",
@@ -4043,7 +4234,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 22
+    "id": 23
   },
   {
     "from": "conceptual framework",
@@ -4067,7 +4258,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 23
+    "id": 24
   },
   {
     "from": "abstract",
@@ -4091,7 +4282,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 24
+    "id": 25
   },
   {
     "from": "proposition",
@@ -4115,7 +4306,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 25
+    "id": 26
   },
   {
     "from": "abstract",
@@ -4139,7 +4330,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 26
+    "id": 27
   },
   {
     "from": "abstract",
@@ -4163,7 +4354,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 27
+    "id": 28
   },
   {
     "from": "argument",
@@ -4187,7 +4378,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 28
+    "id": 29
   },
   {
     "from": "abstract",
@@ -4211,7 +4402,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 29
+    "id": 30
   },
   {
     "from": "abstract",
@@ -4235,7 +4426,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 30
+    "id": 31
   },
   {
     "from": "argument",
@@ -4259,7 +4450,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 31
+    "id": 32
   },
   {
     "from": "system",
@@ -4283,7 +4474,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 32
+    "id": 33
   },
   {
     "from": "abstract",
@@ -4307,7 +4498,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 33
+    "id": 34
   },
   {
     "from": "inference principle",
@@ -4331,7 +4522,55 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 34
+    "id": 35
+  },
+  {
+    "from": "rule",
+    "to": "rule of inference",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "rule of inference",
+    "range": "rule",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 36
+  },
+  {
+    "from": "abstract",
+    "to": "rule",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "rule",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 37
   },
   {
     "from": "abstract",
@@ -4355,7 +4594,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 35
+    "id": 38
   },
   {
     "from": "abstract",
@@ -4379,91 +4618,19 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 36
-  },
-  {
-    "from": "abstract",
-    "to": "theorem",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "theorem",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 37
-  },
-  {
-    "from": "proposition",
-    "to": "theorem",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "theorem",
-    "range": "proposition",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 38
-  },
-  {
-    "from": "abstract",
-    "to": "thesis",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "thesis",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
     "id": 39
   },
   {
-    "from": "proposition",
-    "to": "thesis",
+    "from": "abstract",
+    "to": "theorem",
     "label": "subclassOf",
     "labels": {
       "en": "subclassOf",
       "ru": "subclassOf"
     },
     "relType": "subclassOf",
-    "domain": "thesis",
-    "range": "proposition",
+    "domain": "theorem",
+    "range": "abstract",
     "color": {
       "color": "#4A90D9"
     },
@@ -4476,6 +4643,78 @@
     },
     "possible": false,
     "id": 40
+  },
+  {
+    "from": "proposition",
+    "to": "theorem",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "theorem",
+    "range": "proposition",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 41
+  },
+  {
+    "from": "abstract",
+    "to": "thesis",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "thesis",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 42
+  },
+  {
+    "from": "proposition",
+    "to": "thesis",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "thesis",
+    "range": "proposition",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 43
   },
   {
     "from": "abstract",
@@ -4499,7 +4738,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 41
+    "id": 44
   },
   {
     "from": "Euclid common notion 1",
@@ -4523,7 +4762,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 42
+    "id": 45
   },
   {
     "from": "Euclid common notion 2",
@@ -4547,7 +4786,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 43
+    "id": 46
   },
   {
     "from": "Euclid common notion 3",
@@ -4571,7 +4810,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 44
+    "id": 47
   },
   {
     "from": "Euclid common notion 4",
@@ -4595,7 +4834,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 45
+    "id": 48
   },
   {
     "from": "Euclid common notion 5",
@@ -4619,7 +4858,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 46
+    "id": 49
   },
   {
     "from": "Euclid postulate 1",
@@ -4643,7 +4882,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 47
+    "id": 50
   },
   {
     "from": "Euclid postulate 2",
@@ -4667,7 +4906,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 48
+    "id": 51
   },
   {
     "from": "Euclid postulate 3",
@@ -4691,7 +4930,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 49
+    "id": 52
   },
   {
     "from": "Euclid postulate 4",
@@ -4715,7 +4954,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 50
+    "id": 53
   },
   {
     "from": "Euclid postulate 5",
@@ -4739,7 +4978,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 51
+    "id": 54
   },
   {
     "from": "Euclid proposition I.1",
@@ -4763,7 +5002,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 52
+    "id": 55
   },
   {
     "from": "Euclid proposition I.15",
@@ -4787,7 +5026,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 53
+    "id": 56
   },
   {
     "from": "Euclid proposition I.32",
@@ -4811,7 +5050,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 54
+    "id": 57
   },
   {
     "from": "Euclid proposition I.47",
@@ -4835,7 +5074,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 55
+    "id": 58
   },
   {
     "from": "angle",
@@ -4859,7 +5098,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 56
+    "id": 59
   },
   {
     "from": "angle",
@@ -4883,7 +5122,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 57
+    "id": 60
   },
   {
     "from": "line",
@@ -4907,7 +5146,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 58
+    "id": 61
   },
   {
     "from": "point",
@@ -4931,7 +5170,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 59
+    "id": 62
   },
   {
     "from": "point",
@@ -4955,7 +5194,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 60
+    "id": 63
   },
   {
     "from": "segment",
@@ -4979,7 +5218,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 61
+    "id": 64
   },
   {
     "from": "segment",
@@ -5003,7 +5242,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 62
+    "id": 65
   },
   {
     "from": "segment",
@@ -5027,7 +5266,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 63
+    "id": 66
   },
   {
     "from": "triangle",
@@ -5051,7 +5290,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 64
+    "id": 67
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -5075,7 +5314,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 65
+    "id": 68
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -5099,7 +5338,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 66
+    "id": 69
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -5123,7 +5362,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 67
+    "id": 70
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -5147,7 +5386,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 68
+    "id": 71
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -5171,7 +5410,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 69
+    "id": 72
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -5195,7 +5434,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 70
+    "id": 73
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -5219,7 +5458,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 71
+    "id": 74
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -5243,91 +5482,19 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 72
-  },
-  {
-    "from": "Euclid common notion 1",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 1",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 73
-  },
-  {
-    "from": "Euclid common notion 1",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 1",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 74
-  },
-  {
-    "from": "Euclid common notion 2",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 2",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
     "id": 75
   },
   {
-    "from": "Euclid common notion 2",
-    "to": "premise",
+    "from": "Euclid common notion 1",
+    "to": "axiom",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid common notion 2",
-    "range": "premise",
+    "domain": "Euclid common notion 1",
+    "range": "axiom",
     "color": {
       "color": "#999999"
     },
@@ -5342,16 +5509,16 @@
     "id": 76
   },
   {
-    "from": "Euclid common notion 3",
-    "to": "axiom",
+    "from": "Euclid common notion 1",
+    "to": "premise",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid common notion 3",
-    "range": "axiom",
+    "domain": "Euclid common notion 1",
+    "range": "premise",
     "color": {
       "color": "#999999"
     },
@@ -5366,6 +5533,78 @@
     "id": 77
   },
   {
+    "from": "Euclid common notion 2",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 2",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 78
+  },
+  {
+    "from": "Euclid common notion 2",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 2",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 79
+  },
+  {
+    "from": "Euclid common notion 3",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 3",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 80
+  },
+  {
     "from": "Euclid common notion 3",
     "to": "premise",
     "label": "instanceOf",
@@ -5387,91 +5626,19 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 78
-  },
-  {
-    "from": "Euclid common notion 4",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 4",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 79
-  },
-  {
-    "from": "Euclid common notion 4",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 4",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 80
-  },
-  {
-    "from": "Euclid common notion 5",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 5",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
     "id": 81
   },
   {
-    "from": "Euclid common notion 5",
-    "to": "premise",
+    "from": "Euclid common notion 4",
+    "to": "axiom",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid common notion 5",
-    "range": "premise",
+    "domain": "Euclid common notion 4",
+    "range": "axiom",
     "color": {
       "color": "#999999"
     },
@@ -5486,16 +5653,16 @@
     "id": 82
   },
   {
-    "from": "Euclid postulate 1",
-    "to": "axiom",
+    "from": "Euclid common notion 4",
+    "to": "premise",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid postulate 1",
-    "range": "axiom",
+    "domain": "Euclid common notion 4",
+    "range": "premise",
     "color": {
       "color": "#999999"
     },
@@ -5510,6 +5677,78 @@
     "id": 83
   },
   {
+    "from": "Euclid common notion 5",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 5",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 84
+  },
+  {
+    "from": "Euclid common notion 5",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 5",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 85
+  },
+  {
+    "from": "Euclid postulate 1",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 1",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 86
+  },
+  {
     "from": "Euclid postulate 1",
     "to": "premise",
     "label": "instanceOf",
@@ -5531,91 +5770,19 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 84
-  },
-  {
-    "from": "Euclid postulate 2",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 2",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 85
-  },
-  {
-    "from": "Euclid postulate 2",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 2",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 86
-  },
-  {
-    "from": "Euclid postulate 3",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 3",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
     "id": 87
   },
   {
-    "from": "Euclid postulate 3",
-    "to": "premise",
+    "from": "Euclid postulate 2",
+    "to": "axiom",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid postulate 3",
-    "range": "premise",
+    "domain": "Euclid postulate 2",
+    "range": "axiom",
     "color": {
       "color": "#999999"
     },
@@ -5630,16 +5797,16 @@
     "id": 88
   },
   {
-    "from": "Euclid postulate 4",
-    "to": "axiom",
+    "from": "Euclid postulate 2",
+    "to": "premise",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid postulate 4",
-    "range": "axiom",
+    "domain": "Euclid postulate 2",
+    "range": "premise",
     "color": {
       "color": "#999999"
     },
@@ -5654,6 +5821,78 @@
     "id": 89
   },
   {
+    "from": "Euclid postulate 3",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 3",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 90
+  },
+  {
+    "from": "Euclid postulate 3",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 3",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 91
+  },
+  {
+    "from": "Euclid postulate 4",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 4",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 92
+  },
+  {
     "from": "Euclid postulate 4",
     "to": "premise",
     "label": "instanceOf",
@@ -5675,7 +5914,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 90
+    "id": 93
   },
   {
     "from": "Euclid postulate 5",
@@ -5699,7 +5938,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 91
+    "id": 94
   },
   {
     "from": "Euclid postulate 5",
@@ -5723,7 +5962,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 92
+    "id": 95
   },
   {
     "from": "Euclid proposition I.1",
@@ -5736,78 +5975,6 @@
     "relType": "instanceOf",
     "domain": "Euclid proposition I.1",
     "range": "conclusion",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 93
-  },
-  {
-    "from": "Euclid proposition I.1",
-    "to": "theorem",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.1",
-    "range": "theorem",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 94
-  },
-  {
-    "from": "Euclid proposition I.1",
-    "to": "thesis",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.1",
-    "range": "thesis",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 95
-  },
-  {
-    "from": "Euclid proposition I.1 proof",
-    "to": "proof",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.1 proof",
-    "range": "proof",
     "color": {
       "color": "#999999"
     },
@@ -5822,6 +5989,78 @@
     "id": 96
   },
   {
+    "from": "Euclid proposition I.1",
+    "to": "theorem",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.1",
+    "range": "theorem",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 97
+  },
+  {
+    "from": "Euclid proposition I.1",
+    "to": "thesis",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.1",
+    "range": "thesis",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 98
+  },
+  {
+    "from": "Euclid proposition I.1 proof",
+    "to": "proof",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.1 proof",
+    "range": "proof",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 99
+  },
+  {
     "from": "Euclid proposition I.1 proof",
     "to": "propositional argument",
     "label": "instanceOf",
@@ -5843,7 +6082,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 97
+    "id": 100
   },
   {
     "from": "Euclid proposition I.15",
@@ -5867,7 +6106,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 98
+    "id": 101
   },
   {
     "from": "Euclid proposition I.15",
@@ -5891,7 +6130,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 99
+    "id": 102
   },
   {
     "from": "Euclid proposition I.15",
@@ -5915,7 +6154,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 100
+    "id": 103
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -5939,7 +6178,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 101
+    "id": 104
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -5963,82 +6202,10 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 102
-  },
-  {
-    "from": "Euclid proposition I.32",
-    "to": "conclusion",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.32",
-    "range": "conclusion",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 103
-  },
-  {
-    "from": "Euclid proposition I.32",
-    "to": "theorem",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.32",
-    "range": "theorem",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 104
-  },
-  {
-    "from": "Euclid proposition I.32",
-    "to": "thesis",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.32",
-    "range": "thesis",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
     "id": 105
   },
   {
-    "from": "Euclid proposition I.47",
+    "from": "Euclid proposition I.32",
     "to": "conclusion",
     "label": "instanceOf",
     "labels": {
@@ -6046,7 +6213,7 @@
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid proposition I.47",
+    "domain": "Euclid proposition I.32",
     "range": "conclusion",
     "color": {
       "color": "#999999"
@@ -6062,6 +6229,78 @@
     "id": 106
   },
   {
+    "from": "Euclid proposition I.32",
+    "to": "theorem",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.32",
+    "range": "theorem",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 107
+  },
+  {
+    "from": "Euclid proposition I.32",
+    "to": "thesis",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.32",
+    "range": "thesis",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 108
+  },
+  {
+    "from": "Euclid proposition I.47",
+    "to": "conclusion",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.47",
+    "range": "conclusion",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 109
+  },
+  {
     "from": "Euclid proposition I.47",
     "to": "theorem",
     "label": "instanceOf",
@@ -6083,7 +6322,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 107
+    "id": 110
   },
   {
     "from": "Euclid proposition I.47",
@@ -6107,7 +6346,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 108
+    "id": 111
   },
   {
     "from": "euclidean geometry frame of reference",
@@ -6131,7 +6370,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 109
+    "id": 112
   },
   {
     "from": "euclidean geometry perspective of consideration",
@@ -6155,7 +6394,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 110
+    "id": 113
   },
   {
     "from": "euclidean geometry scope of consideration",
@@ -6179,7 +6418,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 111
+    "id": 114
   },
   {
     "from": "euclidean geometry viewpoint",
@@ -6203,7 +6442,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 112
+    "id": 115
   },
   {
     "from": "euclidean plane geometry",
@@ -6227,7 +6466,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 113
+    "id": 116
   },
   {
     "from": "modus ponens",
@@ -6251,7 +6490,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 114
+    "id": 117
   },
   {
     "from": "substitution",
@@ -6275,7 +6514,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 115
+    "id": 118
   },
   {
     "from": "syllogism",
@@ -6299,7 +6538,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 116
+    "id": 119
   },
   {
     "from": "euclidean geometry perspective of consideration",
@@ -6323,7 +6562,7 @@
       "color": "#50C878"
     },
     "possible": false,
-    "id": 117
+    "id": 120
   },
   {
     "from": "euclidean geometry perspective of consideration",
@@ -6347,7 +6586,7 @@
       "color": "#50C878"
     },
     "possible": false,
-    "id": 118
+    "id": 121
   },
   {
     "from": "euclidean geometry perspective of consideration",
@@ -6371,7 +6610,7 @@
       "color": "#50C878"
     },
     "possible": false,
-    "id": 119
+    "id": 122
   },
   {
     "from": "geometric figure",
@@ -6395,7 +6634,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 120
+    "id": 123
   },
   {
     "from": "geometric figure",
@@ -6419,7 +6658,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 121
+    "id": 124
   },
   {
     "from": "geometric object",
@@ -6443,7 +6682,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 122
+    "id": 125
   },
   {
     "from": "abstract",
@@ -6467,7 +6706,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 123
+    "id": 126
   },
   {
     "from": "geometric object",
@@ -6491,7 +6730,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 124
+    "id": 127
   },
   {
     "from": "geometric primitive",
@@ -6515,7 +6754,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 125
+    "id": 128
   },
   {
     "from": "geometric primitive",
@@ -6539,7 +6778,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 126
+    "id": 129
   },
   {
     "from": "geometric primitive",
@@ -6563,7 +6802,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 127
+    "id": 130
   },
   {
     "from": "geometric figure",
@@ -6587,7 +6826,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 128
+    "id": 131
   },
   {
     "from": "geometric figure",
@@ -6611,10 +6850,10 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 129
+    "id": 132
   },
   {
-    "id": 130,
+    "id": 133,
     "from": "proof",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -6641,7 +6880,7 @@
     "hidden": true
   },
   {
-    "id": 131,
+    "id": 134,
     "from": "segment",
     "to": "angle",
     "label": "congruentTo",
@@ -6668,7 +6907,7 @@
     "hidden": true
   },
   {
-    "id": 132,
+    "id": 135,
     "from": "angle",
     "to": "segment",
     "label": "congruentTo",
@@ -6695,7 +6934,7 @@
     "hidden": true
   },
   {
-    "id": 133,
+    "id": 136,
     "from": "line",
     "to": "point",
     "label": "liesOn",
@@ -6722,7 +6961,7 @@
     "hidden": true
   },
   {
-    "id": 134,
+    "id": 137,
     "from": "plane",
     "to": "point",
     "label": "liesOn",
@@ -6749,7 +6988,7 @@
     "hidden": true
   },
   {
-    "id": 135,
+    "id": 138,
     "from": "circle",
     "to": "point",
     "label": "liesOn",
@@ -6776,7 +7015,7 @@
     "hidden": true
   },
   {
-    "id": 136,
+    "id": 139,
     "from": "point",
     "to": "line",
     "label": "liesOn",
@@ -6803,7 +7042,7 @@
     "hidden": true
   },
   {
-    "id": 137,
+    "id": 140,
     "from": "point",
     "to": "plane",
     "label": "liesOn",
@@ -6830,7 +7069,7 @@
     "hidden": true
   },
   {
-    "id": 138,
+    "id": 141,
     "from": "point",
     "to": "circle",
     "label": "liesOn",
@@ -6857,7 +7096,7 @@
     "hidden": true
   },
   {
-    "id": 139,
+    "id": 142,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
