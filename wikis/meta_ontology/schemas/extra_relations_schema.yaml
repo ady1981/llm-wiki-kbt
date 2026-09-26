@@ -55,6 +55,7 @@
     - `instanceDependsOn` relation should be declared for every dependent instance
   domainGuard: class
   rangeGuard: class
+  aggregationType: union
   isSymmetric: false
   isTransitive: true
 
@@ -584,3 +585,55 @@
   isTransitive: false
   isFunctional: true
   isInverseFunctional: false
+
+- name: correspondsTo_schema
+  extends: relation_schema
+  description: |
+    - Describes that the domain proposition corresponds to the range fact — the truthmaking link from a proposition to the obtaining state of affairs that makes it true
+    - It is the formal correlate of `truth_schema`'s `correspondsToReality` essential attribute: a true proposition is one that corresponds to a fact
+  domain:
+    - proposition
+  range:
+    - fact
+  domainGuard: instance
+  rangeGuard: instance
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+
+- name: grounds_schema
+  extends: relation_schema
+  description: |
+    - The backward-directional relation to `correspondsTo_schema`: describes that the domain fact grounds the range proposition — the fact is the truthmaker that makes the proposition true
+    - Each direction of the pair is derived from the other, mirroring the `partOf`/`hasPart` dual pair convention
+  domain:
+    - fact
+  range:
+    - proposition
+  domainGuard: instance
+  rangeGuard: instance
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+
+- name: realizes_schema
+  extends: relation_schema
+  description: |
+    - Describes that the domain concrete fact realizes the range abstract fact: the spatiotemporal obtaining state of affairs that makes real the abstract state of affairs
+    - Concrete-to-abstract bridge between `concrete fact` and `fact`, the same pattern as `implements_schema` (a concrete event realizes an abstract methodological type)
+    - The counterpart link exists because the abstract/concrete partition forbids subsuming the concrete counterpart under the abstract fact
+  domain:
+    - concrete fact
+  range:
+    - fact
+  domainGuard: instance
+  rangeGuard: instance
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union

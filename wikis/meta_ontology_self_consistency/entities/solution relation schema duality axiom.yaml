@@ -1,0 +1,12 @@
+name: solution relation schema duality axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a solution link may be asserted under two schemas because the schemas encode the two directions of one link, problem hasSolution solution and solution solves problem, so asserting both is a complementary pair rather than a duplication.
+description: |
+  - `problem hasSolution {solution}` and `{solution} solves {problem}` view the same link from the problem side and the solution side
+  - A relation item whose name does not match its declared endpoints is corrected in the item itself and is not evidence of a duplicated relation
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

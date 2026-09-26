@@ -1,0 +1,13 @@
+name: claim synonym of proposition suggests duplicate entities concern
+schema: concern_schema
+kind: entity
+definition: |
+  The concern that `claim` is a synonym of `proposition`, so instantiating a claim rather than a proposition could read as creating a second, parallel entity of the same content.
+description: |
+  - A claim is a declarative assertion that can be true or false, exactly like a proposition
+  - The two classes are linked by `sameIdentityAs`
+  - An example may instantiate either name for the same content
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: logic

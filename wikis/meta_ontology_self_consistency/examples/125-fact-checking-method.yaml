@@ -1,0 +1,58 @@
+- name: climate claim fact check
+  kind: entity
+  schema: entity_schema
+  definition: The procedure of verifying whether the claim that global average temperature has risen corresponds to the facts already taken as given, thereby testing its truthmaking link
+  description: |
+    - A fact checking method instance under the logical perspective of consideration
+    - It accepts facts as the standard and issues a verdict on the claim
+    - Classified as an instance of fact checking method
+
+- name: climate claim fact check instanceOf fact checking method
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - climate claim fact check
+  range:
+    - fact checking method
+
+- name: global temperature rise claim
+  kind: entity
+  schema: entity_schema
+  definition: The claim that global average temperature has risen, submitted to the fact check
+  description: |
+    - A claim instance under the logical perspective of consideration
+    - The proposition whose grounding the check tests
+    - Classified as an instance of claim
+
+- name: global temperature rise claim instanceOf claim
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - global temperature rise claim
+  range:
+    - claim
+
+- name: global temperature rise fact
+  kind: entity
+  schema: entity_schema
+  definition: The fact that global average temperature has risen, already taken as given and used as the standard of the check
+  description: |
+    - A fact instance under the logical perspective of consideration
+    - The truthmaker against which the claim is checked
+    - Classified as an instance of fact
+
+- name: global temperature rise fact instanceOf fact
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - global temperature rise fact
+  range:
+    - fact
+
+- name: global temperature rise claim correspondsTo global temperature rise fact
+  kind: relation
+  schema: correspondsTo_schema
+  domain:
+    - global temperature rise claim
+  range:
+    - global temperature rise fact

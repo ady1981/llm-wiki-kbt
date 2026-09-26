@@ -1,0 +1,76 @@
+- name: atomic theory
+  kind: entity
+  schema: entity_schema
+  definition: The systematic theory that matter is composed of discrete atoms, explaining a broad class of chemical phenomena and subsuming the laws of chemical combination
+  description: |
+    - A theory instance under the logical perspective of consideration
+    - Testable, explanatory of a broad class of phenomena, and supported by independent evidence
+    - Classified as an instance of theory
+
+- name: atomic theory instanceOf theory
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - atomic theory
+  range:
+    - theory
+
+- name: chemical combination phenomenon
+  kind: entity
+  schema: entity_schema
+  definition: The phenomenon of substances combining in fixed proportions by mass during chemical reactions
+  description: |
+    - A phenomenon instance under the logical perspective of consideration
+    - The observed regularity the theory explains
+    - Classified as an instance of phenomenon
+
+- name: chemical combination phenomenon instanceOf phenomenon
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chemical combination phenomenon
+  range:
+    - phenomenon
+
+- name: law of definite proportions
+  kind: entity
+  schema: entity_schema
+  definition: The law that a chemical compound always contains its component elements in fixed proportion by mass
+  description: |
+    - A law instance under the logical perspective of consideration
+    - Subsumed by atomic theory as one of its conceptual parts
+    - Classified as an instance of law
+
+- name: law of definite proportions instanceOf law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - law of definite proportions
+  range:
+    - law
+
+- name: atomic theory explains chemical combination phenomenon
+  kind: relation
+  schema: explains_schema
+  domain:
+    - atomic theory
+  range:
+    - chemical combination phenomenon
+
+- name: atomic theory hasConceptualPart law of definite proportions
+  kind: relation
+  schema: hasConceptualPart_schema
+  domain:
+    - atomic theory
+  range:
+    - law of definite proportions
+
+- name: law of definite proportions conceptuallyContainedIn atomic theory
+  kind: relation
+  schema: conceptuallyContainedIn_schema
+  domain:
+    - law of definite proportions
+  range:
+    - atomic theory
+  wholeClass:
+    - atomic theory

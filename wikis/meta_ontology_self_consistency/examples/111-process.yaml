@@ -1,0 +1,53 @@
+- name: rusting of iron process
+  kind: entity
+  schema: process_schema
+  definition: The series of events by which iron combines with oxygen over time, developing through successive stages from clean metal to rust
+  description: |
+    - A process instance under the logical perspective of consideration
+    - A subclass of occurrence with temporal extension
+    - Classified as an instance of process
+  essentialAttributes:
+    unfoldsOverTime: true
+
+- name: rusting of iron process instanceOf process
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rusting of iron process
+  range:
+    - process
+
+- name: rusting of iron process instanceOf occurrence
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rusting of iron process
+  range:
+    - occurrence
+
+- name: this rust patch occurrence
+  kind: entity
+  schema: occurrence_schema
+  definition: The taking-place of a rust patch becoming visible on the iron as the process runs its course
+  description: |
+    - An occurrence instance under the logical perspective of consideration
+    - Produced by the rusting process
+    - Classified as an instance of occurrence
+  essentialAttributes:
+    hasTemporalOccurrence: true
+
+- name: this rust patch occurrence instanceOf occurrence
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - this rust patch occurrence
+  range:
+    - occurrence
+
+- name: rusting of iron process causes this rust patch occurrence
+  kind: relation
+  schema: causes_schema
+  domain:
+    - rusting of iron process
+  range:
+    - this rust patch occurrence

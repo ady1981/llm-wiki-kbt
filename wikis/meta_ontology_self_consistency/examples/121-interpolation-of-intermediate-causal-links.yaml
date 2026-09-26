@@ -1,0 +1,58 @@
+- name: sugar taste causal interpolation
+  kind: entity
+  schema: entity_schema
+  definition: Mill's explanation of the seeming direct causal link between sugar touching the tongue and the sensation of sweetness by inserting intermediate causes and effects
+  description: |
+    - An interpolation of intermediate causal links instance under the logical perspective of consideration
+    - The apparent direct connection is decomposed into a chain, each link subsumed under a more general law
+    - Classified as an instance of interpolation of intermediate causal links
+
+- name: sugar taste causal interpolation instanceOf interpolation of intermediate causal links
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - sugar taste causal interpolation
+  range:
+    - interpolation of intermediate causal links
+
+- name: sugar touching the tongue
+  kind: entity
+  schema: entity_schema
+  definition: The starting event of the causal chain, sugar coming into contact with the mucous membrane of the tongue
+  description: |
+    - An event instance under the logical perspective of consideration
+    - The initial member of the interpolated chain
+    - Classified as an instance of event
+
+- name: sugar touching the tongue instanceOf event
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - sugar touching the tongue
+  range:
+    - event
+
+- name: sensation of sweetness
+  kind: entity
+  schema: entity_schema
+  definition: The resulting event of the causal chain, the sensation of sweet taste arising in the mind
+  description: |
+    - An event instance under the logical perspective of consideration
+    - The final member of the interpolated chain
+    - Classified as an instance of event
+
+- name: sensation of sweetness instanceOf event
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - sensation of sweetness
+  range:
+    - event
+
+- name: sugar touching the tongue causes sensation of sweetness
+  kind: relation
+  schema: causes_schema
+  domain:
+    - sugar touching the tongue
+  range:
+    - sensation of sweetness

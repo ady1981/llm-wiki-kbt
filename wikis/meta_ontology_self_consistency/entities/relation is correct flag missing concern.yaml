@@ -4,9 +4,8 @@ kind: entity
 definition: |
   A concern that the consistentWith relation items here omit the is_correct flag carried by most relation items in the wiki, so these asserted facts are indistinguishable from relations that might be marked incorrect
 description: |
-  - An abstract entity representing something that matters and demands attention
-    - Its hypothesis content holds: the consistentWith relation items omit the is_correct flag, making them indistinguishable from relations that might be marked incorrect
-    - Considered whether the is_correct flag should be present on all asserted relations, and whether this escalates into a problem is to be determined
+  - Considered whether the is_correct flag should be present on all asserted relations
+  - Its hypothesis content holds, yet it does not escalate into a problem because the meta ontology resolves the concern by design via the relation correctness flag default axiom: `is_correct` is an optional flag whose omission defaults to true because authoring the item asserts the relation, so the missing flag on the `consistentWith` items does not make them indistinguishable from a relation marked false
 essentialAttributes:
   hasHypothesisContent: true
 accidentalAttributes:

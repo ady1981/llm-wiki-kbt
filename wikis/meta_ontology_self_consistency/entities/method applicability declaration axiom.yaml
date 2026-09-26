@@ -1,0 +1,12 @@
+name: method applicability declaration axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that an `appliesTo` relation asserts that a method is applicable to a problem rather than that the method has been executed, so the decomposition into subproblems is a separate claim and the applicability claim is complete without it.
+description: |
+  - Attaching a decompositional method records that the method can decompose the problem, while the produced subproblems are recorded by a separate decomposition relation
+  - The absence of subproblem entities leaves the decomposition unmodeled, not the method's applicability false
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

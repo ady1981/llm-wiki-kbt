@@ -1,0 +1,43 @@
+- name: student role
+  kind: entity
+  schema: role_schema
+  definition: The position of being a student, had by a person within an educational institution and determined by that person's relations to the institution and its teaching process
+  description: |
+    - A role instance under the logical perspective of consideration
+    - Externally defined: what makes the bearer a student is its relation to an institution, not an intrinsic feature
+    - Classified as an instance of role
+  essentialAttributes:
+    isRelationallyDependent: true
+
+- name: student role instanceOf role
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - student role
+  range:
+    - role
+
+- name: Alice
+  kind: entity
+  schema: entity_schema
+  definition: A particular person who bears the student role for the duration of her enrolment
+  description: |
+    - A bearer instance under the logical perspective of consideration
+    - She can gain or lose the role without changing her identity
+    - Classified as an instance of bearer
+
+- name: Alice instanceOf bearer
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Alice
+  range:
+    - bearer
+
+- name: student role instanceDependsOn Alice
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - student role
+  range:
+    - Alice

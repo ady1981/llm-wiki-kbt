@@ -1,0 +1,13 @@
+name: wikidata item ID reified as entity rather than value concern
+schema: concern_schema
+kind: entity
+definition: |
+  The concern that a Wikidata item ID is modeled as an entity instance of the `wikidataItemID` class rather than as a typed value, so every identifier datum would require its own entity.
+description: |
+  - `wikidataItemID` is an attribute class
+  - An ID value such as Q188572 is reified as an instance
+  - The alternative would be to keep the identifier as a plain string value
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: meta

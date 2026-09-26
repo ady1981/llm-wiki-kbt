@@ -76,6 +76,9 @@ Statement vocabulary:
 - lemma
 - hypothesis
 - truth
+- fact
+- concrete fact
+- grounded proposition
 
 Design axioms:
 
@@ -160,6 +163,7 @@ Inquiry problem-solving.
 - cause
 - effect
 - scientific method
+- fact checking method
 - scientific hypothesis
 - ad hoc hypothesis
 - decompositional method

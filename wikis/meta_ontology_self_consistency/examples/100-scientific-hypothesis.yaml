@@ -1,0 +1,49 @@
+- name: continental drift hypothesis
+  kind: entity
+  schema: entity_schema
+  definition: The tentative explanation that the continents have moved over geological time, testable through the matching of coastlines and fossil records
+  description: |
+    - A scientific hypothesis instance under the logical perspective of consideration
+    - Falsifiable and testable against the geological record
+    - Classified as an instance of scientific hypothesis and of hypothesis
+
+- name: continental drift hypothesis instanceOf scientific hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - continental drift hypothesis
+  range:
+    - scientific hypothesis
+
+- name: continental drift hypothesis instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - continental drift hypothesis
+  range:
+    - hypothesis
+
+- name: matching coastlines observation
+  kind: entity
+  schema: entity_schema
+  definition: The observation that the coastlines of South America and Africa fit together, offered as evidence for continental drift
+  description: |
+    - An observation instance under the logical perspective of consideration
+    - Evidence bearing on the truth of the hypothesis
+    - Classified as an instance of observation
+
+- name: matching coastlines observation instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - matching coastlines observation
+  range:
+    - observation
+
+- name: continental drift hypothesis hypothesisHasObservation matching coastlines observation
+  kind: relation
+  schema: hypothesisHasObservation_schema
+  domain:
+    - continental drift hypothesis
+  range:
+    - matching coastlines observation

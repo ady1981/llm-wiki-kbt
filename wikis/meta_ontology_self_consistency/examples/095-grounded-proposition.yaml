@@ -1,0 +1,49 @@
+- name: the sky is blue proposition
+  kind: entity
+  schema: entity_schema
+  definition: The proposition that the sky is blue, which has a fact as its truthmaker and is therefore grounded
+  description: |
+    - A grounded proposition instance under the logical perspective of consideration
+    - Its truth is grounded in the corresponding fact
+    - Classified as an instance of grounded proposition
+
+- name: the sky is blue proposition instanceOf grounded proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the sky is blue proposition
+  range:
+    - grounded proposition
+
+- name: the sky is blue fact
+  kind: entity
+  schema: entity_schema
+  definition: The abstract obtaining state of affairs in reality to which the proposition that the sky is blue corresponds
+  description: |
+    - A fact instance under the logical perspective of consideration
+    - The truthmaker that grounds the proposition
+    - Classified as an instance of fact
+
+- name: the sky is blue fact instanceOf fact
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the sky is blue fact
+  range:
+    - fact
+
+- name: the sky is blue proposition correspondsTo the sky is blue fact
+  kind: relation
+  schema: correspondsTo_schema
+  domain:
+    - the sky is blue proposition
+  range:
+    - the sky is blue fact
+
+- name: the sky is blue fact grounds the sky is blue proposition
+  kind: relation
+  schema: grounds_schema
+  domain:
+    - the sky is blue fact
+  range:
+    - the sky is blue proposition

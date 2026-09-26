@@ -4,9 +4,8 @@ kind: entity
 definition: |
   A concern that the same solution links appear twice with different schemas (problem hasSolution schema and problem solution solves problem), and one relation has a name that does not match its declared domain and range, so that this is likely a copy and paste artifact that a validator would need to catch
 description: |
-  - An abstract entity representing something that matters and demands attention
-  - Its hypothesis content holds: the same solution links are asserted twice under two different schemas, and one relation's name does not match its declared domain and range
-  - Considered whether the duplicate and mislabeled solution relations should be corrected, and whether this escalates into a problem is to be determined
+  - Considered whether the duplicate and mislabeled solution relations should be corrected
+  - Its hypothesis content holds, yet it does not escalate into a problem because the meta ontology resolves the concern by design via the solution relation schema duality axiom: the two solution schemas encode the two directions of one link, so asserting both is a complementary pair rather than a duplication
 essentialAttributes:
   hasHypothesisContent: true
 accidentalAttributes:

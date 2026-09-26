@@ -1,0 +1,12 @@
+name: inverse relation convention axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a relation pair declared inverse (subclassOf / superclassOf, partOf / hasPart, compositionallyPartOf / hasCompositionalPart) expresses a single fact from two sides: asserting both directions is a consistent dual representation, not a duplicate.
+description: |
+  - `superclassOf_schema` is declared the backward-directional relation to `subclassOf_schema`, and `hasPart_schema` to `partOf_schema`, so a reverse edge carries no information beyond the forward one
+  - A reader or validator that follows the declared inverse recovers the missing direction, so an author may keep either or both directions
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

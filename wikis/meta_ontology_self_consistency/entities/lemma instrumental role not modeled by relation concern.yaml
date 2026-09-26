@@ -1,0 +1,13 @@
+name: lemma instrumental role not modeled by relation concern
+schema: concern_schema
+kind: entity
+definition: |
+  The concern that a lemma's distinguishing role — being proved in order to establish a larger theorem — is carried only by the `supportsLargerTheorem` essential attribute and by no relation to the theorem it supports.
+description: |
+  - A lemma is a subclass of theorem and is truth-bearing in the same way
+  - Its specific role is instrumental support of a more complex theorem
+  - The example can link a lemma to its own proof, but not to the theorem it serves
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: logic

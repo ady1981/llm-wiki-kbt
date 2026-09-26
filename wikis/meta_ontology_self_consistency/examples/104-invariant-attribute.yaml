@@ -1,0 +1,44 @@
+- name: area of a triangle
+  kind: entity
+  schema: invariant_attribute_schema
+  definition: The amount of two-dimensional space enclosed by a triangle, which keeps the same value under isometries of the Euclidean plane
+  description: |
+    - An invariant attribute instance under the logical perspective of consideration
+    - Translation, rotation and reflection of the triangle do not change the area
+    - Classified as an instance of invariant attribute
+  essentialAttributes:
+    isAbstract: true
+    isPreservedUnderModification: true
+
+- name: area of a triangle instanceOf invariant attribute
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - area of a triangle
+  range:
+    - invariant attribute
+
+- name: translation of a triangle
+  kind: entity
+  schema: entity_schema
+  definition: The transformation that shifts every point of a triangle by the same vector
+  description: |
+    - A transformation instance under the logical perspective of consideration
+    - The modification against which the area is preserved
+    - Classified as an instance of transformation
+
+- name: translation of a triangle instanceOf transformation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - translation of a triangle
+  range:
+    - transformation
+
+- name: area of a triangle isPreservedUnder translation of a triangle
+  kind: relation
+  schema: isPreservedUnder_schema
+  domain:
+    - area of a triangle
+  range:
+    - translation of a triangle

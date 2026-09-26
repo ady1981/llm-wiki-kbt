@@ -1,0 +1,12 @@
+name: unionOf member subsumption axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that each member class of a `unionOf` is a subclass of the union class: given `C unionOf M1, M2, ...`, every `Mi subclassOf C` holds even when no explicit subclassOf relation is specified.
+description: |
+  - `unionOf_schema` states that the class is equivalent to the union of the range classes, and a union contains each of its members
+  - The subsumption is therefore derivable from the union statement, so the member edges need not be materialized
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

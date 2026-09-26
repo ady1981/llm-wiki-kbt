@@ -1,0 +1,12 @@
+name: subclassOf hierarchy non exhaustiveness axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a `subclassOf` hierarchy lists only the taxonomic edges an example asserts: anchoring a class directly under a top-level kind does not assert that no intermediate kinds exist, so a hierarchy may be represented sparsely by design.
+description: |
+  - `subclassOf` is non-exhaustive in the same way as a `partOf` decomposition: an asserted edge states that subsumption alone, not the absence of intermediate kinds between the class and its anchor
+  - A derived ontology may interpose intermediate kinds; their omission from a stress example leaves the hierarchy minimal by design
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

@@ -1,0 +1,13 @@
+name: circular chain not represented across steps concern
+schema: concern_schema
+kind: entity
+definition: |
+  The concern that a circular demonstration spread over several steps is not representable, since the proof steps' mutual dependence is not modeled.
+description: |
+  - A is proved by B and B in turn by A
+  - The circle is broken only by grounding a term independently
+  - The example types the error without the step chain
+essentialAttributes:
+  hasHypothesisContent: true
+accidentalAttributes:
+  entityNamespace: logic

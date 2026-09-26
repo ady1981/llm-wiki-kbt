@@ -1,0 +1,12 @@
+name: relation correctness flag default axiom
+schema: proposition_schema
+kind: entity
+definition: |
+  The axiom that a relation item's `is_correct` flag defaults to true when omitted: authoring the relation item asserts the relation, so the optional flag is written only where a contrast with a relation marked false must be recorded.
+description: |
+  - The `is_correct` attribute is permitted rather than required by the relation schema, so an omitted flag cannot be read as marking the relation false
+  - The consistency example's `consistentWith` items assert compatibility in the same way as an item carrying an explicit `is_correct: true`
+essentialAttributes:
+  isPropositionalAtomic: true
+accidentalAttributes:
+  entityNamespace: logic

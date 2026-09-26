@@ -1,0 +1,70 @@
+- name: room at fifteen degrees state
+  kind: entity
+  schema: state_schema
+  definition: The state given by the room's temperature holding the stable value of fifteen degrees Celsius
+  description: |
+    - A state instance under the logical perspective of consideration
+    - The current state of the problem
+    - Classified as an instance of state
+  essentialAttributes:
+    hasStableVariableValues: true
+
+- name: room at fifteen degrees state instanceOf state
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - room at fifteen degrees state
+  range:
+    - state
+
+- name: room at twentyone degrees state
+  kind: entity
+  schema: state_schema
+  definition: The state given by the room's temperature holding the stable value of twenty-one degrees Celsius
+  description: |
+    - A state instance under the logical perspective of consideration
+    - The desired state of the problem
+    - Classified as an instance of state
+  essentialAttributes:
+    hasStableVariableValues: true
+
+- name: room at twentyone degrees state instanceOf state
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - room at twentyone degrees state
+  range:
+    - state
+
+- name: cold room problem
+  kind: entity
+  schema: entity_schema
+  definition: The problem that the room is at fifteen degrees while it is desired to be at twenty-one degrees
+  description: |
+    - A problem instance under the logical perspective of consideration
+    - The gap is the discrepancy between the room's current state and its desired state
+    - Classified as an instance of problem
+
+- name: cold room problem instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - cold room problem
+  range:
+    - problem
+
+- name: cold room problem hasCurrentState room at fifteen degrees state
+  kind: relation
+  schema: hasCurrentState_schema
+  domain:
+    - cold room problem
+  range:
+    - room at fifteen degrees state
+
+- name: cold room problem hasDesiredState room at twentyone degrees state
+  kind: relation
+  schema: hasDesiredState_schema
+  domain:
+    - cold room problem
+  range:
+    - room at twentyone degrees state
