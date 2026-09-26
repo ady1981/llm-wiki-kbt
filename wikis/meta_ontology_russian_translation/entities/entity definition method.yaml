@@ -1,0 +1,10 @@
+name: entity definition method
+schema: translatedEntity_schema
+kind: entity
+name_translation: метод определения сущности
+definition_translation: |
+  Методологический подход, который фиксирует смысл определяемой сущности (дефиниендума) построением её определения (дефиниенса).
+description_translation: |
+  - Корень семейства методов определения: каждый конкретный способ определить сущность — подкласс этого класса
+  - Определение состоит из дефиниендума (термина или сущности, которую определяют) и дефиниенса (выражения, которое её определяет); дефиниенс передаёт то же значение, что и дефиниендум, а не является этим значением ([Wikipedia: "Definition"](https://en.wikipedia.org/wiki/Definition))
+  - Любое создание сущности обязано указать фактически применённый метод в `accidentalAttributes.definitionMethodStack.{theEntityName}`, значением — имя метода этого семейства; требование проверяется `etc/probes/probe_corpus.py` (коды `entity.definitionMethod_missing`, `entity.definitionMethod_unknown`)

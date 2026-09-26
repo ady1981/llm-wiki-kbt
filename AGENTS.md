@@ -56,13 +56,12 @@ A wiki `wikis/{wiki}` folder consist of:
 - reason: a class-level relation is a universally quantified claim; asserting it without checking its instance reading overgeneralizes (cf. `fallacia fictae universalitatis`) and hides the particular facts
 - authoring guidance, checked by hand: the instance-level reading cannot be computed from the corpus
 
-### Entity creation necessity justification
+### Entity definition method declaration
 
-- the necessity of an entity creation must be justified
-- the mere existence of an entity is not enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition)
-- an entity that only restates its name, definition, relations, adding nothing specific, is not justified
-- the requirement is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`) and checked by `etc/probes/probe_corpus.py` (code `entity.necessity_unjustified`)
-- entities declared via `translatedEntity_schema` are exempt: they restate a base entity whose necessity is already justified
+- any entity creation must specify the actual method of definition applied to the entity in `accidentalAttributes.definitionMethodStack.{theEntityName}`, where `{theEntityName}` is the created entity's own `name`
+- the value must name an existing `entity definition method` entity — the `entity definition method` class itself or one of its subclasses (the taxonomy rooted at it: intensional, extensional, nominal, real, operational, theoretical, implicit, conditional, contextual, coordinative, definition by division, and their refinements)
+- entities declared via `translatedEntity_schema` are exempt: they restate a base entity whose definition method is already declared
+- the requirement is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`) and checked by `etc/probes/probe_corpus.py` (codes `entity.definitionMethod_missing`, `entity.definitionMethod_unknown`)
 
 ### Entity identification by essential attributes
 
@@ -73,6 +72,14 @@ A wiki `wikis/{wiki}` folder consist of:
 - changing the value of a defined essential attribute changes the entity's identity — the item becomes a different entity; this is why overwriting a defined attribute value is not allowed (idempotence) and why a derived wiki may add only accidental attributes to a base entity
 - the rules apply equally to entity synonyms: a `sameIdentityAs` synonym is the same concept as its origin and carries completely equal `essentialAttributes` (including the opt-in flag); the uniqueness requirement counts the identity group as one entity — a synonym and its origin are not duplicates of each other
 - the rule is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`); the uniqueness requirement over the full committed set is checked by `etc/probes/probe_corpus.py` (code `entity.essential_values_not_unique`) and the opt-out by `sem.identification_optout_violated`
+
+### Entity creation necessity justification
+
+- the necessity of an entity creation must be justified
+- the mere existence of an entity is not enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition)
+- an entity that only restates its name, definition, relations, adding nothing specific, is not justified
+- the requirement is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`) and checked by `etc/probes/probe_corpus.py` (code `entity.necessity_unjustified`)
+- entities declared via `translatedEntity_schema` are exempt: they restate a base entity whose necessity is already justified
 
 ### `sameIdentityAs` synonym/origin convention
 

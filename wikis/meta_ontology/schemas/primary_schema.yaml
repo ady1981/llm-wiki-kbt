@@ -100,6 +100,16 @@
           description: |
             The accidental attributes of the entity: attribute values that do not affect the entity's identity (e.g. `entityNamespace`, `admitsDirectInstances`). The object may be empty; child entity schemas specify the concrete accidental attribute keys as extra JSONSchema extensions (`allowExtraRuleParameterJSONSchema`).
           type: object
+          properties:
+            definitionMethodStack:
+              type: object
+              description: |
+                The stack of methods of definition applied to the entity, keyed by the entity's own `name`: the entry an entity records under its own name names the actual method of definition applied to create it.
+                Every entity creation must specify that method here. The value must name an existing `entity definition method` entity — the class itself or one of its subclasses.
+              additionalProperties:
+                type: string
+                minLength: 1
+                description: The name of an existing `entity definition method` entity (the class itself or one of its subclasses).
           additionalProperties: true
 - name: relation_schema
   extends: item_schema

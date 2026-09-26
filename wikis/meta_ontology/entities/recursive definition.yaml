@@ -1,0 +1,19 @@
+name: recursive definition
+schema: definition_method_schema
+kind: entity
+definition: |
+  An intensional definition method that defines a term through a base clause and a recursive clause, fixing the set of things falling under it by self-reference.
+description: |
+  - Also called an inductive definition: at least one base member is stated, everything bearing a certain relation to members counts as a member, and everything else is excluded ([Wikipedia: "Recursive definition"](https://en.wikipedia.org/wiki/Recursive_definition))
+  - Example (after Peano): 0 is a natural number, the successor of a natural number is a natural number, nothing else is a natural number
+  - The circularity is present only on the surface: such a definition is provably equivalent to one in normal form, which is what renders it legitimate ([SEP: "Definitions"](https://plato.stanford.edu/entries/definitions/))
+essentialAttributes:
+  isIdentifiedByEssentialAttributes: true
+  definitionalBasis: base clause + recursive clause
+  wikidataItemIDStack:
+    recursive definition:
+      ID: Q2466486
+accidentalAttributes:
+  entityNamespace: entity_definition
+  definitionMethodStack:
+    recursive definition: genus differentia definition

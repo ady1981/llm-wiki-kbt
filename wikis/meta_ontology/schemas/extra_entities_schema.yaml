@@ -1111,3 +1111,23 @@
               type: boolean
               description: Whether the act compares the checked claim with facts taken as the standard.
 
+- name: definition_method_schema
+  extends: NSEntity_schema
+  description: |
+    - A definition method is a methodological approach that fixes the meaning of a defined entity (the definiendum) by constructing its definition (the definiens); the `definitionalBasis` essential attribute records how the definiens is constituted and distinguishes one method from another
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - isIdentifiedByEssentialAttributes
+            - definitionalBasis
+          properties:
+            isIdentifiedByEssentialAttributes:
+              type: boolean
+              description: Whether the method is identified by the values of its essential attributes.
+            definitionalBasis:
+              type: string
+              description: How the definiens of the method is constituted (e.g. `genus + differentia`).
+
