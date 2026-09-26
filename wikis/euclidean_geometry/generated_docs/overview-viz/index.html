@@ -68,7 +68,6 @@
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="hasPremise">hasPremise</span></div>
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="instanceDependsOn">instanceDependsOn</span></div>
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="instanceOf">instanceOf</span></div>
-<div><span style="border-top:2px solid #50C878;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="partOf">partOf</span></div>
 <div><span style="border-top:2px solid #4A90D9;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="subclassOf">subclassOf</span></div>
 <div><span style="border-top:2px dotted #AAAAAA;width:20px;display:inline-block;margin-right:5px;"></span><span data-i18n="possibleSchema">possible (schema)</span></div>
 </div>
@@ -82,7 +81,6 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="hasPremise"> <span style="color:#999" data-rel-label="hasPremise">hasPremise</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="instanceDependsOn"> <span style="color:#999" data-rel-label="instanceDependsOn">instanceDependsOn</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="instanceOf"> <span style="color:#999" data-rel-label="instanceOf">instanceOf</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-rel="partOf"> <span style="color:#50C878" data-rel-label="partOf">partOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="subclassOf"> <span style="color:#4A90D9" data-rel-label="subclassOf">subclassOf</span></label>
 </div>
 
@@ -111,18 +109,18 @@
 
     <script>
         const UI_TEXT = {"en": {"title": "Euclidean Geometry Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф евклидовой геометрии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
-        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "subclassOf": "subclassOf", "disjointUnionOf": "disjointUnionOf", "disjointWith": "disjointWith", "hasConclusion": "hasConclusion", "hasPremise": "hasPremise", "instanceDependsOn": "instanceDependsOn", "instanceOf": "instanceOf", "partOf": "partOf"};
+        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "subclassOf": "subclassOf", "disjointUnionOf": "disjointUnionOf", "disjointWith": "disjointWith", "hasConclusion": "hasConclusion", "hasPremise": "hasPremise", "instanceDependsOn": "instanceDependsOn", "instanceOf": "instanceOf"};
         const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "congruentTo": "конгруэнтна", "liesOn": "лежит на", "proves": "proves"};
-        const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "hasConclusion": {"en": "hasConclusion", "ru": "hasConclusion"}, "hasPremise": {"en": "hasPremise", "ru": "hasPremise"}, "instanceDependsOn": {"en": "instanceDependsOn", "ru": "instanceDependsOn"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "partOf": {"en": "partOf", "ru": "partOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
+        const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "hasConclusion": {"en": "hasConclusion", "ru": "hasConclusion"}, "hasPremise": {"en": "hasPremise", "ru": "hasPremise"}, "instanceDependsOn": {"en": "instanceDependsOn", "ru": "instanceDependsOn"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
         const NODE_COUNT = 57;
-        const EDGE_COUNT = 143;
+        const EDGE_COUNT = 169;
         const allNodes = [
   {
     "id": "abstract",
-    "label": "abstract(31)",
+    "label": "abstract(21)",
     "labels": {
-      "en": "abstract(31)",
-      "ru": "абстрактный(31)"
+      "en": "abstract(21)",
+      "ru": "абстрактный(21)"
     },
     "x": 0,
     "y": 150,
@@ -193,10 +191,9 @@
       "system -> subclassOf",
       "theorem -> subclassOf",
       "thesis -> subclassOf",
-      "viewpoint -> subclassOf",
-      "geometric object -> subclassOf"
+      "viewpoint -> subclassOf"
     ],
-    "subclassCount": 31,
+    "subclassCount": 21,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -343,7 +340,7 @@
       "en": "concept frm(2)",
       "ru": "концепт. фр.(2)"
     },
-    "x": 600,
+    "x": 800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -407,7 +404,7 @@
       "en": "concept sys(1)",
       "ru": "концепт. сис(1)"
     },
-    "x": 1400,
+    "x": 1000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -587,7 +584,18 @@
     "relationsOut": [
       "disjointUnionOf -> abstract"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "angle -> subclassOf",
+      "circle -> subclassOf",
+      "geometric figure -> subclassOf",
+      "geometric object -> subclassOf",
+      "geometric primitive -> subclassOf",
+      "line -> subclassOf",
+      "plane -> subclassOf",
+      "point -> subclassOf",
+      "segment -> subclassOf",
+      "triangle -> subclassOf"
+    ],
     "subclassCount": 56,
     "partCount": 0,
     "instanceCount": 0
@@ -599,7 +607,7 @@
       "en": "frame ref(1)",
       "ru": "сист. отсч.(1)"
     },
-    "x": 400,
+    "x": 200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -658,7 +666,7 @@
       "en": "infer princ(1)",
       "ru": "принцип выв.(1)"
     },
-    "x": 1600,
+    "x": 1200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -779,7 +787,7 @@
       "en": "perspective(4)",
       "ru": "персп. рассм(4)"
     },
-    "x": 800,
+    "x": 600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -914,7 +922,7 @@
       "en": "principle(2)",
       "ru": "принцип(2)"
     },
-    "x": 800,
+    "x": 1000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1034,7 +1042,7 @@
       "en": "proposition(6)",
       "ru": "суждение(6)"
     },
-    "x": 200,
+    "x": 0,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1161,7 +1169,7 @@
       "en": "rule of infe(3)",
       "ru": "правило выво(3)"
     },
-    "x": 200,
+    "x": 0,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1225,7 +1233,7 @@
       "en": "rule(1)",
       "ru": "правило(1)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1288,7 +1296,7 @@
       "en": "scope(1)",
       "ru": "обл. рассм.(1)"
     },
-    "x": 600,
+    "x": 400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1480,7 +1488,7 @@
       "en": "thesis(4)",
       "ru": "тезис(4)"
     },
-    "x": 1000,
+    "x": 800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1543,7 +1551,7 @@
       "en": "viewpoint(1)",
       "ru": "точка зр.(1)"
     },
-    "x": 800,
+    "x": 600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1649,6 +1657,7 @@
       "instanceOf -> premise"
     ],
     "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart",
       "Euclid proposition I.15 proof -> hasPremise",
       "Euclid proposition I.15 proof -> instanceDependsOn"
     ],
@@ -1710,7 +1719,9 @@
       "instanceOf -> axiom",
       "instanceOf -> premise"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -1770,6 +1781,7 @@
       "instanceOf -> premise"
     ],
     "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart",
       "Euclid proposition I.15 proof -> hasPremise",
       "Euclid proposition I.15 proof -> instanceDependsOn"
     ],
@@ -1831,7 +1843,9 @@
       "instanceOf -> axiom",
       "instanceOf -> premise"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -1890,7 +1904,9 @@
       "instanceOf -> axiom",
       "instanceOf -> premise"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -1950,6 +1966,7 @@
       "instanceOf -> premise"
     ],
     "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart",
       "Euclid proposition I.1 proof -> hasPremise",
       "Euclid proposition I.1 proof -> instanceDependsOn"
     ],
@@ -2011,7 +2028,9 @@
       "instanceOf -> axiom",
       "instanceOf -> premise"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -2071,6 +2090,7 @@
       "instanceOf -> premise"
     ],
     "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart",
       "Euclid proposition I.1 proof -> hasPremise",
       "Euclid proposition I.1 proof -> instanceDependsOn"
     ],
@@ -2132,7 +2152,9 @@
       "instanceOf -> axiom",
       "instanceOf -> premise"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -2191,7 +2213,9 @@
       "instanceOf -> axiom",
       "instanceOf -> premise"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -2317,6 +2341,7 @@
       "instanceOf -> thesis"
     ],
     "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart",
       "Euclid proposition I.1 proof -> hasConclusion",
       "Euclid proposition I.1 proof -> instanceDependsOn",
       "Euclid proposition I.1 proof -> proves"
@@ -2446,6 +2471,7 @@
       "instanceOf -> thesis"
     ],
     "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart",
       "Euclid proposition I.15 proof -> hasConclusion",
       "Euclid proposition I.15 proof -> instanceDependsOn",
       "Euclid proposition I.15 proof -> proves"
@@ -2508,7 +2534,9 @@
       "instanceOf -> theorem",
       "instanceOf -> thesis"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -2568,7 +2596,9 @@
       "instanceOf -> theorem",
       "instanceOf -> thesis"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean plane geometry -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -2580,8 +2610,8 @@
       "en": "angle(0)",
       "ru": "угол(0)"
     },
-    "x": 1000,
-    "y": 600,
+    "x": 1400,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -2617,6 +2647,7 @@
     "essentialAttributes": {
       "isSpatiotemporal": false,
       "isIdealized": true,
+      "isMathematicallyDescribable": true,
       "wikidataItemID": "Q11352"
     },
     "accidentalAttributes": {
@@ -2626,7 +2657,8 @@
     "relationsOut": [
       "disjointWith -> circle",
       "disjointWith -> triangle",
-      "subclassOf -> geometric figure"
+      "subclassOf -> geometric figure",
+      "subclassOf -> entity"
     ],
     "relationsIn": [
       "segment -> disjointWith"
@@ -2642,8 +2674,8 @@
       "en": "circle(0)",
       "ru": "окружность(0)"
     },
-    "x": 1200,
-    "y": 600,
+    "x": 1600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -2679,6 +2711,7 @@
     "essentialAttributes": {
       "isSpatiotemporal": false,
       "isIdealized": true,
+      "isMathematicallyDescribable": true,
       "wikidataItemID": "Q17278"
     },
     "accidentalAttributes": {
@@ -2686,7 +2719,8 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> geometric figure"
+      "subclassOf -> geometric figure",
+      "subclassOf -> entity"
     ],
     "relationsIn": [
       "angle -> disjointWith",
@@ -2746,22 +2780,24 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "instanceOf -> frame of reference",
-      "partOf -> euclidean geometry perspective of consideration"
+      "conceptuallyContainedIn -> euclidean geometry perspective of consideration",
+      "instanceOf -> frame of reference"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean geometry perspective of consideration -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
   },
   {
     "id": "euclidean geometry perspective of consideration",
-    "label": "geom persp(3)",
+    "label": "geom persp(0)",
     "labels": {
-      "en": "geom persp(3)",
-      "ru": "евкл. персп.(3)"
+      "en": "geom persp(0)",
+      "ru": "евкл. персп.(0)"
     },
-    "x": 0,
+    "x": 800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -2803,15 +2839,18 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "hasConceptualPart -> euclidean geometry frame of reference",
+      "hasConceptualPart -> euclidean geometry scope of consideration",
+      "hasConceptualPart -> euclidean geometry viewpoint",
       "instanceOf -> perspective of consideration"
     ],
     "relationsIn": [
-      "euclidean geometry frame of reference -> partOf",
-      "euclidean geometry scope of consideration -> partOf",
-      "euclidean geometry viewpoint -> partOf"
+      "euclidean geometry frame of reference -> conceptuallyContainedIn",
+      "euclidean geometry scope of consideration -> conceptuallyContainedIn",
+      "euclidean geometry viewpoint -> conceptuallyContainedIn"
     ],
     "subclassCount": 0,
-    "partCount": 3,
+    "partCount": 0,
     "instanceCount": 0
   },
   {
@@ -2861,10 +2900,12 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "instanceOf -> scope of consideration",
-      "partOf -> euclidean geometry perspective of consideration"
+      "conceptuallyContainedIn -> euclidean geometry perspective of consideration",
+      "instanceOf -> scope of consideration"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean geometry perspective of consideration -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -2916,10 +2957,12 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "instanceOf -> viewpoint",
-      "partOf -> euclidean geometry perspective of consideration"
+      "conceptuallyContainedIn -> euclidean geometry perspective of consideration",
+      "instanceOf -> viewpoint"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "euclidean geometry perspective of consideration -> hasConceptualPart"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -2931,7 +2974,7 @@
       "en": "euclidean pl(0)",
       "ru": "евкл. план.(0)"
     },
-    "x": 1400,
+    "x": 1000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -2974,6 +3017,20 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "hasConceptualPart -> Euclid common notion 1",
+      "hasConceptualPart -> Euclid common notion 2",
+      "hasConceptualPart -> Euclid common notion 3",
+      "hasConceptualPart -> Euclid common notion 4",
+      "hasConceptualPart -> Euclid common notion 5",
+      "hasConceptualPart -> Euclid postulate 1",
+      "hasConceptualPart -> Euclid postulate 2",
+      "hasConceptualPart -> Euclid postulate 3",
+      "hasConceptualPart -> Euclid postulate 4",
+      "hasConceptualPart -> Euclid postulate 5",
+      "hasConceptualPart -> Euclid proposition I.1",
+      "hasConceptualPart -> Euclid proposition I.15",
+      "hasConceptualPart -> Euclid proposition I.32",
+      "hasConceptualPart -> Euclid proposition I.47",
       "instanceOf -> conceptual system"
     ],
     "relationsIn": [
@@ -3003,8 +3060,8 @@
       "en": "geom figure(4)",
       "ru": "геом. фигура(4)"
     },
-    "x": 600,
-    "y": 450,
+    "x": 200,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -3040,6 +3097,7 @@
     "essentialAttributes": {
       "isSpatiotemporal": false,
       "isIdealized": true,
+      "isMathematicallyDescribable": true,
       "wikidataItemID": "Q815741"
     },
     "accidentalAttributes": {
@@ -3047,7 +3105,8 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> geometric object"
+      "subclassOf -> geometric object",
+      "subclassOf -> entity"
     ],
     "relationsIn": [
       "angle -> subclassOf",
@@ -3066,8 +3125,8 @@
       "en": "geom object(9)",
       "ru": "геом. объект(9)"
     },
-    "x": 0,
-    "y": 300,
+    "x": 200,
+    "y": 150,
     "fixed": {
       "x": true,
       "y": true
@@ -3097,12 +3156,13 @@
       "ru": "Идеальный, не пространственно-временной объект, изучаемый евклидовой планиметрией — точка, прямая, плоскость или составная фигура, построенная из них."
     },
     "descriptions": {
-      "en": "Root class of the geometry wiki; a subclass of `abstract`\nAn idealization, not a physical object: drawings and measurements only approximate it\n[Wikipedia: \"Geometry\"](https://en.wikipedia.org/wiki/Geometry)",
-      "ru": "Корневой класс вики по геометрии; подкласс `abstract`\nИдеализация, а не физический объект: чертежи и измерения лишь приближают его\n[Wikipedia: «Геометрия»](https://en.wikipedia.org/wiki/Geometry)"
+      "en": "Root class of the geometry wiki\nAn idealization, not a physical object: drawings and measurements only approximate it\n[Wikipedia: \"Geometry\"](https://en.wikipedia.org/wiki/Geometry)",
+      "ru": "Корневой класс вики по геометрии\nИдеализация, а не физический объект: чертежи и измерения лишь приближают его\n[Wikipedia: «Геометрия»](https://en.wikipedia.org/wiki/Geometry)"
     },
     "essentialAttributes": {
       "isSpatiotemporal": false,
       "isIdealized": true,
+      "isMathematicallyDescribable": true,
       "wikidataItemID": "Q8087"
     },
     "accidentalAttributes": {
@@ -3110,7 +3170,7 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract"
+      "subclassOf -> entity"
     ],
     "relationsIn": [
       "geometric figure -> subclassOf",
@@ -3127,8 +3187,8 @@
       "en": "geom prim(3)",
       "ru": "геом. прим.(3)"
     },
-    "x": 1200,
-    "y": 450,
+    "x": 600,
+    "y": 300,
     "fixed": {
       "x": true,
       "y": true
@@ -3163,14 +3223,16 @@
     },
     "essentialAttributes": {
       "isSpatiotemporal": false,
-      "isIdealized": true
+      "isIdealized": true,
+      "isMathematicallyDescribable": true
     },
     "accidentalAttributes": {
       "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> geometric object"
+      "subclassOf -> geometric object",
+      "subclassOf -> entity"
     ],
     "relationsIn": [
       "line -> subclassOf",
@@ -3188,8 +3250,8 @@
       "en": "line(0)",
       "ru": "прямая(0)"
     },
-    "x": 1600,
-    "y": 600,
+    "x": 1800,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -3225,6 +3287,7 @@
     "essentialAttributes": {
       "isSpatiotemporal": false,
       "isIdealized": true,
+      "isMathematicallyDescribable": true,
       "wikidataItemID": "Q37105"
     },
     "accidentalAttributes": {
@@ -3233,7 +3296,8 @@
     "essentialFeatures": {},
     "relationsOut": [
       "disjointWith -> plane",
-      "subclassOf -> geometric primitive"
+      "subclassOf -> geometric primitive",
+      "subclassOf -> entity"
     ],
     "relationsIn": [
       "point -> disjointWith"
@@ -3305,8 +3369,8 @@
       "en": "plane(0)",
       "ru": "плоскость(0)"
     },
-    "x": 1800,
-    "y": 600,
+    "x": 2000,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -3342,6 +3406,7 @@
     "essentialAttributes": {
       "isSpatiotemporal": false,
       "isIdealized": true,
+      "isMathematicallyDescribable": true,
       "wikidataItemID": "Q17285"
     },
     "accidentalAttributes": {
@@ -3349,7 +3414,8 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> geometric primitive"
+      "subclassOf -> geometric primitive",
+      "subclassOf -> entity"
     ],
     "relationsIn": [
       "line -> disjointWith",
@@ -3366,8 +3432,8 @@
       "en": "point(0)",
       "ru": "точка(0)"
     },
-    "x": 2000,
-    "y": 600,
+    "x": 2200,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -3403,6 +3469,7 @@
     "essentialAttributes": {
       "isSpatiotemporal": false,
       "isIdealized": true,
+      "isMathematicallyDescribable": true,
       "wikidataItemID": "Q44946"
     },
     "accidentalAttributes": {
@@ -3412,7 +3479,8 @@
     "relationsOut": [
       "disjointWith -> line",
       "disjointWith -> plane",
-      "subclassOf -> geometric primitive"
+      "subclassOf -> geometric primitive",
+      "subclassOf -> entity"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -3426,8 +3494,8 @@
       "en": "segment(0)",
       "ru": "отрезок(0)"
     },
-    "x": 2200,
-    "y": 600,
+    "x": 2400,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -3463,6 +3531,7 @@
     "essentialAttributes": {
       "isSpatiotemporal": false,
       "isIdealized": true,
+      "isMathematicallyDescribable": true,
       "wikidataItemID": "Q166154"
     },
     "accidentalAttributes": {
@@ -3473,7 +3542,8 @@
       "disjointWith -> angle",
       "disjointWith -> circle",
       "disjointWith -> triangle",
-      "subclassOf -> geometric figure"
+      "subclassOf -> geometric figure",
+      "subclassOf -> entity"
     ],
     "relationsIn": [],
     "subclassCount": 0,
@@ -3603,8 +3673,8 @@
       "en": "triangle(0)",
       "ru": "треугольник(0)"
     },
-    "x": 2400,
-    "y": 600,
+    "x": 2600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -3640,6 +3710,7 @@
     "essentialAttributes": {
       "isSpatiotemporal": false,
       "isIdealized": true,
+      "isMathematicallyDescribable": true,
       "wikidataItemID": "Q19821"
     },
     "accidentalAttributes": {
@@ -3648,7 +3719,8 @@
     "essentialFeatures": {},
     "relationsOut": [
       "disjointWith -> circle",
-      "subclassOf -> geometric figure"
+      "subclassOf -> geometric figure",
+      "subclassOf -> entity"
     ],
     "relationsIn": [
       "angle -> disjointWith",
@@ -5077,6 +5149,78 @@
     "id": 58
   },
   {
+    "from": "euclidean geometry frame of reference",
+    "to": "euclidean geometry perspective of consideration",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "conceptuallyContainedIn",
+    "domain": "euclidean geometry frame of reference",
+    "range": "euclidean geometry perspective of consideration",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 59
+  },
+  {
+    "from": "euclidean geometry scope of consideration",
+    "to": "euclidean geometry perspective of consideration",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "conceptuallyContainedIn",
+    "domain": "euclidean geometry scope of consideration",
+    "range": "euclidean geometry perspective of consideration",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 60
+  },
+  {
+    "from": "euclidean geometry viewpoint",
+    "to": "euclidean geometry perspective of consideration",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "conceptuallyContainedIn",
+    "domain": "euclidean geometry viewpoint",
+    "range": "euclidean geometry perspective of consideration",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 61
+  },
+  {
     "from": "angle",
     "to": "circle",
     "label": "disjointWith",
@@ -5098,7 +5242,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 59
+    "id": 62
   },
   {
     "from": "angle",
@@ -5122,7 +5266,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 60
+    "id": 63
   },
   {
     "from": "line",
@@ -5146,7 +5290,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 61
+    "id": 64
   },
   {
     "from": "point",
@@ -5170,7 +5314,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 62
+    "id": 65
   },
   {
     "from": "point",
@@ -5194,7 +5338,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 63
+    "id": 66
   },
   {
     "from": "segment",
@@ -5218,7 +5362,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 64
+    "id": 67
   },
   {
     "from": "segment",
@@ -5242,7 +5386,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 65
+    "id": 68
   },
   {
     "from": "segment",
@@ -5266,7 +5410,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 66
+    "id": 69
   },
   {
     "from": "triangle",
@@ -5290,7 +5434,415 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 67
+    "id": 70
+  },
+  {
+    "from": "euclidean geometry perspective of consideration",
+    "to": "euclidean geometry frame of reference",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean geometry perspective of consideration",
+    "range": "euclidean geometry frame of reference",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 71
+  },
+  {
+    "from": "euclidean geometry perspective of consideration",
+    "to": "euclidean geometry scope of consideration",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean geometry perspective of consideration",
+    "range": "euclidean geometry scope of consideration",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 72
+  },
+  {
+    "from": "euclidean geometry perspective of consideration",
+    "to": "euclidean geometry viewpoint",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean geometry perspective of consideration",
+    "range": "euclidean geometry viewpoint",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 73
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid common notion 1",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid common notion 1",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 74
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid common notion 2",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid common notion 2",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 75
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid common notion 3",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid common notion 3",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 76
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid common notion 4",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid common notion 4",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 77
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid common notion 5",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid common notion 5",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 78
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid postulate 1",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid postulate 1",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 79
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid postulate 2",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid postulate 2",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 80
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid postulate 3",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid postulate 3",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 81
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid postulate 4",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid postulate 4",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 82
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid postulate 5",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid postulate 5",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 83
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid proposition I.1",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid proposition I.1",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 84
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid proposition I.15",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid proposition I.15",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 85
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid proposition I.32",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid proposition I.32",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 86
+  },
+  {
+    "from": "euclidean plane geometry",
+    "to": "Euclid proposition I.47",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean plane geometry",
+    "range": "Euclid proposition I.47",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 87
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -5314,7 +5866,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 68
+    "id": 88
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -5338,7 +5890,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 69
+    "id": 89
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -5362,7 +5914,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 70
+    "id": 90
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -5386,7 +5938,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 71
+    "id": 91
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -5410,7 +5962,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 72
+    "id": 92
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -5434,7 +5986,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 73
+    "id": 93
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -5458,7 +6010,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 74
+    "id": 94
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -5482,499 +6034,19 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 75
-  },
-  {
-    "from": "Euclid common notion 1",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 1",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 76
-  },
-  {
-    "from": "Euclid common notion 1",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 1",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 77
-  },
-  {
-    "from": "Euclid common notion 2",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 2",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 78
-  },
-  {
-    "from": "Euclid common notion 2",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 2",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 79
-  },
-  {
-    "from": "Euclid common notion 3",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 3",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 80
-  },
-  {
-    "from": "Euclid common notion 3",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 3",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 81
-  },
-  {
-    "from": "Euclid common notion 4",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 4",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 82
-  },
-  {
-    "from": "Euclid common notion 4",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 4",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 83
-  },
-  {
-    "from": "Euclid common notion 5",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 5",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 84
-  },
-  {
-    "from": "Euclid common notion 5",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 5",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 85
-  },
-  {
-    "from": "Euclid postulate 1",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 1",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 86
-  },
-  {
-    "from": "Euclid postulate 1",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 1",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 87
-  },
-  {
-    "from": "Euclid postulate 2",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 2",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 88
-  },
-  {
-    "from": "Euclid postulate 2",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 2",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 89
-  },
-  {
-    "from": "Euclid postulate 3",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 3",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 90
-  },
-  {
-    "from": "Euclid postulate 3",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 3",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 91
-  },
-  {
-    "from": "Euclid postulate 4",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 4",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 92
-  },
-  {
-    "from": "Euclid postulate 4",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 4",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 93
-  },
-  {
-    "from": "Euclid postulate 5",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 5",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 94
-  },
-  {
-    "from": "Euclid postulate 5",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 5",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
     "id": 95
   },
   {
-    "from": "Euclid proposition I.1",
-    "to": "conclusion",
+    "from": "Euclid common notion 1",
+    "to": "axiom",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid proposition I.1",
-    "range": "conclusion",
+    "domain": "Euclid common notion 1",
+    "range": "axiom",
     "color": {
       "color": "#999999"
     },
@@ -5989,16 +6061,16 @@
     "id": 96
   },
   {
-    "from": "Euclid proposition I.1",
-    "to": "theorem",
+    "from": "Euclid common notion 1",
+    "to": "premise",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid proposition I.1",
-    "range": "theorem",
+    "domain": "Euclid common notion 1",
+    "range": "premise",
     "color": {
       "color": "#999999"
     },
@@ -6013,6 +6085,486 @@
     "id": 97
   },
   {
+    "from": "Euclid common notion 2",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 2",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 98
+  },
+  {
+    "from": "Euclid common notion 2",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 2",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 99
+  },
+  {
+    "from": "Euclid common notion 3",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 3",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 100
+  },
+  {
+    "from": "Euclid common notion 3",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 3",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 101
+  },
+  {
+    "from": "Euclid common notion 4",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 4",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 102
+  },
+  {
+    "from": "Euclid common notion 4",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 4",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 103
+  },
+  {
+    "from": "Euclid common notion 5",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 5",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 104
+  },
+  {
+    "from": "Euclid common notion 5",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 5",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 105
+  },
+  {
+    "from": "Euclid postulate 1",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 1",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 106
+  },
+  {
+    "from": "Euclid postulate 1",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 1",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 107
+  },
+  {
+    "from": "Euclid postulate 2",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 2",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 108
+  },
+  {
+    "from": "Euclid postulate 2",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 2",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 109
+  },
+  {
+    "from": "Euclid postulate 3",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 3",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 110
+  },
+  {
+    "from": "Euclid postulate 3",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 3",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 111
+  },
+  {
+    "from": "Euclid postulate 4",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 4",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 112
+  },
+  {
+    "from": "Euclid postulate 4",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 4",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 113
+  },
+  {
+    "from": "Euclid postulate 5",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 5",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 114
+  },
+  {
+    "from": "Euclid postulate 5",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 5",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 115
+  },
+  {
+    "from": "Euclid proposition I.1",
+    "to": "conclusion",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.1",
+    "range": "conclusion",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 116
+  },
+  {
+    "from": "Euclid proposition I.1",
+    "to": "theorem",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.1",
+    "range": "theorem",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 117
+  },
+  {
     "from": "Euclid proposition I.1",
     "to": "thesis",
     "label": "instanceOf",
@@ -6034,7 +6586,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 98
+    "id": 118
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -6058,7 +6610,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 99
+    "id": 119
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -6082,7 +6634,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 100
+    "id": 120
   },
   {
     "from": "Euclid proposition I.15",
@@ -6106,7 +6658,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 101
+    "id": 121
   },
   {
     "from": "Euclid proposition I.15",
@@ -6130,7 +6682,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 102
+    "id": 122
   },
   {
     "from": "Euclid proposition I.15",
@@ -6154,7 +6706,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 103
+    "id": 123
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -6178,7 +6730,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 104
+    "id": 124
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -6202,7 +6754,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 105
+    "id": 125
   },
   {
     "from": "Euclid proposition I.32",
@@ -6226,7 +6778,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 106
+    "id": 126
   },
   {
     "from": "Euclid proposition I.32",
@@ -6250,7 +6802,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 107
+    "id": 127
   },
   {
     "from": "Euclid proposition I.32",
@@ -6274,7 +6826,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 108
+    "id": 128
   },
   {
     "from": "Euclid proposition I.47",
@@ -6298,7 +6850,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 109
+    "id": 129
   },
   {
     "from": "Euclid proposition I.47",
@@ -6322,7 +6874,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 110
+    "id": 130
   },
   {
     "from": "Euclid proposition I.47",
@@ -6346,7 +6898,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 111
+    "id": 131
   },
   {
     "from": "euclidean geometry frame of reference",
@@ -6370,7 +6922,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 112
+    "id": 132
   },
   {
     "from": "euclidean geometry perspective of consideration",
@@ -6394,7 +6946,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 113
+    "id": 133
   },
   {
     "from": "euclidean geometry scope of consideration",
@@ -6418,7 +6970,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 114
+    "id": 134
   },
   {
     "from": "euclidean geometry viewpoint",
@@ -6442,7 +6994,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 115
+    "id": 135
   },
   {
     "from": "euclidean plane geometry",
@@ -6466,7 +7018,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 116
+    "id": 136
   },
   {
     "from": "modus ponens",
@@ -6490,7 +7042,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 117
+    "id": 137
   },
   {
     "from": "substitution",
@@ -6514,7 +7066,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 118
+    "id": 138
   },
   {
     "from": "syllogism",
@@ -6538,79 +7090,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 119
-  },
-  {
-    "from": "euclidean geometry perspective of consideration",
-    "to": "euclidean geometry frame of reference",
-    "label": "partOf",
-    "labels": {
-      "en": "partOf",
-      "ru": "partOf"
-    },
-    "relType": "partOf",
-    "domain": "euclidean geometry frame of reference",
-    "range": "euclidean geometry perspective of consideration",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false,
-    "id": 120
-  },
-  {
-    "from": "euclidean geometry perspective of consideration",
-    "to": "euclidean geometry scope of consideration",
-    "label": "partOf",
-    "labels": {
-      "en": "partOf",
-      "ru": "partOf"
-    },
-    "relType": "partOf",
-    "domain": "euclidean geometry scope of consideration",
-    "range": "euclidean geometry perspective of consideration",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false,
-    "id": 121
-  },
-  {
-    "from": "euclidean geometry perspective of consideration",
-    "to": "euclidean geometry viewpoint",
-    "label": "partOf",
-    "labels": {
-      "en": "partOf",
-      "ru": "partOf"
-    },
-    "relType": "partOf",
-    "domain": "euclidean geometry viewpoint",
-    "range": "euclidean geometry perspective of consideration",
-    "color": {
-      "color": "#50C878"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#50C878"
-    },
-    "possible": false,
-    "id": 122
+    "id": 139
   },
   {
     "from": "geometric figure",
@@ -6634,7 +7114,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 123
+    "id": 140
   },
   {
     "from": "geometric figure",
@@ -6658,7 +7138,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 124
+    "id": 141
   },
   {
     "from": "geometric object",
@@ -6682,31 +7162,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 125
-  },
-  {
-    "from": "abstract",
-    "to": "geometric object",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "geometric object",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 126
+    "id": 142
   },
   {
     "from": "geometric object",
@@ -6730,7 +7186,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 127
+    "id": 143
   },
   {
     "from": "geometric primitive",
@@ -6754,7 +7210,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 128
+    "id": 144
   },
   {
     "from": "geometric primitive",
@@ -6778,7 +7234,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 129
+    "id": 145
   },
   {
     "from": "geometric primitive",
@@ -6802,7 +7258,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 130
+    "id": 146
   },
   {
     "from": "geometric figure",
@@ -6826,7 +7282,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 131
+    "id": 147
   },
   {
     "from": "geometric figure",
@@ -6850,10 +7306,250 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 132
+    "id": 148
   },
   {
-    "id": 133,
+    "from": "entity",
+    "to": "angle",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "angle",
+    "range": "entity",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 149
+  },
+  {
+    "from": "entity",
+    "to": "circle",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "circle",
+    "range": "entity",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 150
+  },
+  {
+    "from": "entity",
+    "to": "geometric figure",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "geometric figure",
+    "range": "entity",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 151
+  },
+  {
+    "from": "entity",
+    "to": "geometric object",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "geometric object",
+    "range": "entity",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 152
+  },
+  {
+    "from": "entity",
+    "to": "geometric primitive",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "geometric primitive",
+    "range": "entity",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 153
+  },
+  {
+    "from": "entity",
+    "to": "line",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "line",
+    "range": "entity",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 154
+  },
+  {
+    "from": "entity",
+    "to": "plane",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "plane",
+    "range": "entity",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 155
+  },
+  {
+    "from": "entity",
+    "to": "point",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "point",
+    "range": "entity",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 156
+  },
+  {
+    "from": "entity",
+    "to": "segment",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "segment",
+    "range": "entity",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 157
+  },
+  {
+    "from": "entity",
+    "to": "triangle",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "triangle",
+    "range": "entity",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 158
+  },
+  {
+    "id": 159,
     "from": "proof",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -6880,7 +7576,7 @@
     "hidden": true
   },
   {
-    "id": 134,
+    "id": 160,
     "from": "segment",
     "to": "angle",
     "label": "congruentTo",
@@ -6907,7 +7603,7 @@
     "hidden": true
   },
   {
-    "id": 135,
+    "id": 161,
     "from": "angle",
     "to": "segment",
     "label": "congruentTo",
@@ -6934,7 +7630,7 @@
     "hidden": true
   },
   {
-    "id": 136,
+    "id": 162,
     "from": "line",
     "to": "point",
     "label": "liesOn",
@@ -6961,7 +7657,7 @@
     "hidden": true
   },
   {
-    "id": 137,
+    "id": 163,
     "from": "plane",
     "to": "point",
     "label": "liesOn",
@@ -6988,7 +7684,7 @@
     "hidden": true
   },
   {
-    "id": 138,
+    "id": 164,
     "from": "circle",
     "to": "point",
     "label": "liesOn",
@@ -7015,7 +7711,7 @@
     "hidden": true
   },
   {
-    "id": 139,
+    "id": 165,
     "from": "point",
     "to": "line",
     "label": "liesOn",
@@ -7042,7 +7738,7 @@
     "hidden": true
   },
   {
-    "id": 140,
+    "id": 166,
     "from": "point",
     "to": "plane",
     "label": "liesOn",
@@ -7069,7 +7765,7 @@
     "hidden": true
   },
   {
-    "id": 141,
+    "id": 167,
     "from": "point",
     "to": "circle",
     "label": "liesOn",
@@ -7096,7 +7792,7 @@
     "hidden": true
   },
   {
-    "id": 142,
+    "id": 168,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
