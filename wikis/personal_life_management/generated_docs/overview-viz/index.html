@@ -66,7 +66,6 @@
 <div><span style="border-top:2px dashed #DC143C;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="disjointWith">disjointWith</span></div>
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="instanceDependsOn">instanceDependsOn</span></div>
 <div><span style="border-top:2px solid #7F8C8D;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="instanceOf">instanceOf</span></div>
-<div><span style="border-top:2px solid #50C878;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="partOf">partOf</span></div>
 <div><span style="border-top:2px solid #4A90D9;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="subclassOf">subclassOf</span></div>
 <div><span style="border-top:2px dotted #AAAAAA;width:20px;display:inline-block;margin-right:5px;"></span><span data-i18n="possibleSchema">possible (schema)</span></div>
 </div>
@@ -78,7 +77,6 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointWith"> <span style="color:#DC143C" data-rel-label="disjointWith">disjointWith</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="instanceDependsOn"> <span style="color:#999" data-rel-label="instanceDependsOn">instanceDependsOn</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="instanceOf"> <span style="color:#7F8C8D" data-rel-label="instanceOf">instanceOf</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-rel="partOf"> <span style="color:#50C878" data-rel-label="partOf">partOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="subclassOf"> <span style="color:#4A90D9" data-rel-label="subclassOf">subclassOf</span></label>
 </div>
 
@@ -105,11 +103,11 @@
 
     <script>
         const UI_TEXT = {"en": {"title": "Personal Life Management Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф управления личной жизнью", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
-        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "disjointUnionOf": "disjointUnionOf", "subclassOf": "subclassOf", "dependsOn": "dependsOn", "disjointWith": "disjointWith", "partOf": "partOf", "instanceDependsOn": "instanceDependsOn", "instanceOf": "instanceOf"};
+        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "disjointUnionOf": "disjointUnionOf", "subclassOf": "subclassOf", "dependsOn": "dependsOn", "disjointWith": "disjointWith", "instanceDependsOn": "instanceDependsOn", "instanceOf": "instanceOf"};
         const POSSIBLE_REL_LABEL_TRANSLATIONS = {"experiencesEvent": "experiencesEvent", "owns": "owns"};
-        const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "instanceDependsOn": {"en": "instanceDependsOn", "ru": "instanceDependsOn"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "partOf": {"en": "partOf", "ru": "partOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
+        const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "instanceDependsOn": {"en": "instanceDependsOn", "ru": "instanceDependsOn"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
         const NODE_COUNT = 41;
-        const EDGE_COUNT = 57;
+        const EDGE_COUNT = 59;
         const allNodes = [
   {
     "id": "abstract",
@@ -444,7 +442,7 @@
       "en": "frame ref(1)",
       "ru": "сист. отсч.(1)"
     },
-    "x": 600,
+    "x": 400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -503,7 +501,7 @@
       "en": "method appr(4)",
       "ru": "метод. подх.(4)"
     },
-    "x": 400,
+    "x": 200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -752,7 +750,7 @@
       "en": "viewpoint(1)",
       "ru": "точка зрения(1)"
     },
-    "x": 800,
+    "x": 600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -805,12 +803,12 @@
   },
   {
     "id": "Ivan Ivanovich Ivanov perspective of consideration",
-    "label": "I.I. persp(4)",
+    "label": "I.I. persp(0)",
     "labels": {
-      "en": "I.I. persp(4)",
-      "ru": "персп. И.И.(4)"
+      "en": "I.I. persp(0)",
+      "ru": "персп. И.И.(0)"
     },
-    "x": 200,
+    "x": 800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -830,7 +828,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "entity_schema",
+    "schema": "personalLifeNamespacedEntity_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "Ivan Ivanovich Ivanov perspective of consideration",
@@ -850,16 +848,16 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "hasPart -> Ivan Ivanovich Ivanov viewpoint",
-      "hasPart -> personal information management frame of reference",
+      "hasConceptualPart -> Ivan Ivanovich Ivanov viewpoint",
+      "hasConceptualPart -> personal information management frame of reference",
       "instanceOf -> perspective of consideration"
     ],
     "relationsIn": [
-      "Ivan Ivanovich Ivanov viewpoint -> partOf",
-      "personal information management frame of reference -> partOf"
+      "Ivan Ivanovich Ivanov viewpoint -> conceptuallyContainedIn",
+      "personal information management frame of reference -> conceptuallyContainedIn"
     ],
     "subclassCount": 0,
-    "partCount": 4,
+    "partCount": 0,
     "instanceCount": 0
   },
   {
@@ -914,12 +912,12 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "conceptuallyContainedIn -> Ivan Ivanovich Ivanov perspective of consideration",
       "instanceDependsOn -> Ivan Ivanovich Ivanov",
-      "instanceOf -> personal viewpoint",
-      "partOf -> Ivan Ivanovich Ivanov perspective of consideration"
+      "instanceOf -> personal viewpoint"
     ],
     "relationsIn": [
-      "Ivan Ivanovich Ivanov perspective of consideration -> hasPart"
+      "Ivan Ivanovich Ivanov perspective of consideration -> hasConceptualPart"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -967,6 +965,7 @@
       "ru": "- Имя: Иван; отчество: Иванович; фамилия: Иванов\n- Конкретный индивид, факты жизни которого записывает эта вики"
     },
     "essentialAttributes": {
+      "isHuman": true,
       "givenName": "Ivan",
       "patronymic": "Ivanovich",
       "surname": "Ivanov"
@@ -1058,7 +1057,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "coreLifeEvent_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "birth",
@@ -1073,7 +1072,8 @@
       "ru": "- Ключевое индивидуальное событие BIO\n- Первое жизненное событие в жизненном пути человека"
     },
     "essentialAttributes": {
-      "isEntryIntoLife": true
+      "isLifeEvent": true,
+      "lifeCourseTransition": "entry into life"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1114,7 +1114,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "career event",
@@ -1129,7 +1129,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsWorkingLife": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "career"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1172,7 +1173,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "socStrategy_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "compensation",
@@ -1186,7 +1187,10 @@
       "en": "- One of the three SOC life-management strategies",
       "ru": "- Одна из трёх стратегий управления жизнью SOC"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "isLifeManagementStrategy": true,
+      "strategyOperation": "compensation"
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1230,7 +1234,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "death event",
@@ -1245,7 +1249,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsDeath": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "death"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1288,7 +1293,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "coreLifeEvent_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "death",
@@ -1303,7 +1308,8 @@
       "ru": "- Ключевое индивидуальное событие BIO\n- Последнее жизненное событие в жизненном пути человека"
     },
     "essentialAttributes": {
-      "isExitFromLife": true
+      "isLifeEvent": true,
+      "lifeCourseTransition": "exit from life"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1344,7 +1350,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "coreLifeEvent_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "divorce",
@@ -1359,7 +1365,8 @@
       "ru": "- Ключевое семейное событие BIO"
     },
     "essentialAttributes": {
-      "dissolvesMarriage": true
+      "isLifeEvent": true,
+      "lifeCourseTransition": "union dissolution"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1400,7 +1407,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "education event",
@@ -1415,7 +1422,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsEducation": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "education"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1458,7 +1466,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "family relationship event",
@@ -1473,7 +1481,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsFamilyRelationships": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "family relationship"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1518,7 +1527,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "financial event",
@@ -1533,7 +1542,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsFinances": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "financial"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1574,7 +1584,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "coreLifeEvent_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "graduation",
@@ -1589,7 +1599,8 @@
       "ru": "- Ключевое событие BIO\n- Относится к категории образовательных событий"
     },
     "essentialAttributes": {
-      "completesEducationStage": true
+      "isLifeEvent": true,
+      "lifeCourseTransition": "education completion"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1630,7 +1641,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "health event",
@@ -1645,7 +1656,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsHealth": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "health"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1686,7 +1698,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "identity event",
@@ -1701,7 +1713,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsIdentity": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "identity"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1742,7 +1755,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "legal event",
@@ -1757,7 +1770,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsLegalStatus": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "legal"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1798,7 +1812,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEvent_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "life event",
@@ -1867,7 +1881,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeManagementStrategy_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "life-management strategy",
@@ -1881,7 +1895,9 @@
       "en": "- Root class for the selection-optimization-compensation (SOC) strategies",
       "ru": "- Корневой класс стратегий «селекция–оптимизация–компенсация» (SOC)"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "isLifeManagementStrategy": true
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -1929,7 +1945,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "lifestyle change event",
@@ -1944,7 +1960,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsLifestyle": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "lifestyle change"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -1985,7 +2002,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "coreLifeEvent_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "marriage",
@@ -2000,7 +2017,8 @@
       "ru": "- Ключевое семейное событие BIO"
     },
     "essentialAttributes": {
-      "establishesMarriage": true
+      "isLifeEvent": true,
+      "lifeCourseTransition": "union formation"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -2041,7 +2059,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "socStrategy_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "optimization",
@@ -2055,7 +2073,10 @@
       "en": "- One of the three SOC life-management strategies",
       "ru": "- Одна из трёх стратегий управления жизнью SOC"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "isLifeManagementStrategy": true,
+      "strategyOperation": "optimization"
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -2159,7 +2180,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "entity_schema",
+    "schema": "personalLifeNamespacedEntity_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "personal information management frame of reference",
@@ -2179,11 +2200,11 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "instanceOf -> frame of reference",
-      "partOf -> Ivan Ivanovich Ivanov perspective of consideration"
+      "conceptuallyContainedIn -> Ivan Ivanovich Ivanov perspective of consideration",
+      "instanceOf -> frame of reference"
     ],
     "relationsIn": [
-      "Ivan Ivanovich Ivanov perspective of consideration -> hasPart"
+      "Ivan Ivanovich Ivanov perspective of consideration -> hasConceptualPart"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -2273,7 +2294,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "relationship event",
@@ -2288,7 +2309,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsRelationships": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "relationship"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -2329,7 +2351,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "relocation event",
@@ -2344,7 +2366,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "concernsPlaceOfLiving": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "relocation"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -2385,7 +2408,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "coreLifeEvent_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "retirement",
@@ -2400,7 +2423,8 @@
       "ru": "- Ключевое событие BIO\n- Относится к категории карьерных событий"
     },
     "essentialAttributes": {
-      "endsPaidEmployment": true
+      "isLifeEvent": true,
+      "lifeCourseTransition": "employment end"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -2441,7 +2465,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "socStrategy_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "selection",
@@ -2455,7 +2479,10 @@
       "en": "- One of the three SOC life-management strategies",
       "ru": "- Одна из трёх стратегий управления жизнью SOC"
     },
-    "essentialAttributes": {},
+    "essentialAttributes": {
+      "isLifeManagementStrategy": true,
+      "strategyOperation": "selection"
+    },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
     },
@@ -2499,7 +2526,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "lifeEventCategory_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "societal event",
@@ -2514,7 +2541,8 @@
       "ru": "- Одна из двенадцати основных категорий жизненных событий"
     },
     "essentialAttributes": {
-      "arisesFromSociety": true
+      "isLifeEvent": true,
+      "lifeEventCategory": "societal"
     },
     "accidentalAttributes": {
       "entityNamespace": "personal_life_management"
@@ -2555,7 +2583,7 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "personalLifeEntity_schema",
+    "schema": "thing_schema",
     "namespace": "personal_life_management",
     "names": {
       "en": "thing",
@@ -2995,6 +3023,54 @@
     "id": 16
   },
   {
+    "from": "Ivan Ivanovich Ivanov viewpoint",
+    "to": "Ivan Ivanovich Ivanov perspective of consideration",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "conceptuallyContainedIn",
+    "domain": "Ivan Ivanovich Ivanov viewpoint",
+    "range": "Ivan Ivanovich Ivanov perspective of consideration",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 17
+  },
+  {
+    "from": "personal information management frame of reference",
+    "to": "Ivan Ivanovich Ivanov perspective of consideration",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "conceptuallyContainedIn",
+    "domain": "personal information management frame of reference",
+    "range": "Ivan Ivanovich Ivanov perspective of consideration",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 18
+  },
+  {
     "from": "life-management strategy",
     "to": "person",
     "label": "dependsOn",
@@ -3016,7 +3092,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 17
+    "id": 19
   },
   {
     "from": "personal viewpoint",
@@ -3040,7 +3116,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 18
+    "id": 20
   },
   {
     "from": "life-management strategy",
@@ -3064,7 +3140,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 19
+    "id": 21
   },
   {
     "from": "life-management strategy",
@@ -3088,7 +3164,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 20
+    "id": 22
   },
   {
     "from": "life-management strategy",
@@ -3112,7 +3188,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 21
+    "id": 23
   },
   {
     "from": "optimization",
@@ -3136,7 +3212,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 22
+    "id": 24
   },
   {
     "from": "selection",
@@ -3160,7 +3236,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 23
+    "id": 25
   },
   {
     "from": "selection",
@@ -3184,55 +3260,55 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 24
+    "id": 26
   },
   {
     "from": "Ivan Ivanovich Ivanov perspective of consideration",
     "to": "Ivan Ivanovich Ivanov viewpoint",
-    "label": "partOf",
+    "label": "conceptuallyContainedIn",
     "labels": {
-      "en": "partOf",
-      "ru": "partOf"
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
     },
-    "relType": "partOf",
-    "domain": "Ivan Ivanovich Ivanov viewpoint",
-    "range": "Ivan Ivanovich Ivanov perspective of consideration",
+    "relType": "hasConceptualPart",
+    "domain": "Ivan Ivanovich Ivanov perspective of consideration",
+    "range": "Ivan Ivanovich Ivanov viewpoint",
     "color": {
-      "color": "#50C878"
+      "color": "#999999"
     },
     "dashes": false,
     "arrows": "to",
     "font": {
       "size": 10,
       "align": "middle",
-      "color": "#50C878"
+      "color": "#999999"
     },
     "possible": false,
-    "id": 25
+    "id": 27
   },
   {
     "from": "Ivan Ivanovich Ivanov perspective of consideration",
     "to": "personal information management frame of reference",
-    "label": "partOf",
+    "label": "conceptuallyContainedIn",
     "labels": {
-      "en": "partOf",
-      "ru": "partOf"
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
     },
-    "relType": "partOf",
-    "domain": "personal information management frame of reference",
-    "range": "Ivan Ivanovich Ivanov perspective of consideration",
+    "relType": "hasConceptualPart",
+    "domain": "Ivan Ivanovich Ivanov perspective of consideration",
+    "range": "personal information management frame of reference",
     "color": {
-      "color": "#50C878"
+      "color": "#999999"
     },
     "dashes": false,
     "arrows": "to",
     "font": {
       "size": 10,
       "align": "middle",
-      "color": "#50C878"
+      "color": "#999999"
     },
     "possible": false,
-    "id": 26
+    "id": 28
   },
   {
     "from": "Ivan Ivanovich Ivanov viewpoint",
@@ -3256,7 +3332,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 27
+    "id": 29
   },
   {
     "from": "Ivan Ivanovich Ivanov",
@@ -3280,7 +3356,7 @@
       "color": "#7F8C8D"
     },
     "possible": false,
-    "id": 28
+    "id": 30
   },
   {
     "from": "Ivan Ivanovich Ivanov perspective of consideration",
@@ -3304,7 +3380,7 @@
       "color": "#7F8C8D"
     },
     "possible": false,
-    "id": 29
+    "id": 31
   },
   {
     "from": "Ivan Ivanovich Ivanov viewpoint",
@@ -3328,7 +3404,7 @@
       "color": "#7F8C8D"
     },
     "possible": false,
-    "id": 30
+    "id": 32
   },
   {
     "from": "personal information management frame of reference",
@@ -3352,7 +3428,7 @@
       "color": "#7F8C8D"
     },
     "possible": false,
-    "id": 31
+    "id": 33
   },
   {
     "from": "family relationship event",
@@ -3376,7 +3452,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 32
+    "id": 34
   },
   {
     "from": "life event",
@@ -3400,7 +3476,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 33
+    "id": 35
   },
   {
     "from": "life event",
@@ -3424,7 +3500,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 34
+    "id": 36
   },
   {
     "from": "death event",
@@ -3448,7 +3524,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 35
+    "id": 37
   },
   {
     "from": "family relationship event",
@@ -3472,7 +3548,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 36
+    "id": 38
   },
   {
     "from": "life event",
@@ -3496,7 +3572,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 37
+    "id": 39
   },
   {
     "from": "life event",
@@ -3520,7 +3596,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 38
+    "id": 40
   },
   {
     "from": "life event",
@@ -3544,7 +3620,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 39
+    "id": 41
   },
   {
     "from": "education event",
@@ -3568,7 +3644,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 40
+    "id": 42
   },
   {
     "from": "life event",
@@ -3592,7 +3668,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 41
+    "id": 43
   },
   {
     "from": "life event",
@@ -3616,7 +3692,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 42
+    "id": 44
   },
   {
     "from": "life event",
@@ -3640,7 +3716,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 43
+    "id": 45
   },
   {
     "from": "event",
@@ -3664,7 +3740,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 44
+    "id": 46
   },
   {
     "from": "methodological approach",
@@ -3688,7 +3764,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 45
+    "id": 47
   },
   {
     "from": "life event",
@@ -3712,7 +3788,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 46
+    "id": 48
   },
   {
     "from": "family relationship event",
@@ -3736,7 +3812,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 47
+    "id": 49
   },
   {
     "from": "concrete",
@@ -3760,7 +3836,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 48
+    "id": 50
   },
   {
     "from": "viewpoint",
@@ -3784,7 +3860,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 49
+    "id": 51
   },
   {
     "from": "life event",
@@ -3808,7 +3884,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 50
+    "id": 52
   },
   {
     "from": "life event",
@@ -3832,7 +3908,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 51
+    "id": 53
   },
   {
     "from": "career event",
@@ -3856,7 +3932,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 52
+    "id": 54
   },
   {
     "from": "life event",
@@ -3880,7 +3956,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 53
+    "id": 55
   },
   {
     "from": "concrete",
@@ -3904,10 +3980,10 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 54
+    "id": 56
   },
   {
-    "id": 55,
+    "id": 57,
     "from": "person",
     "to": "life event",
     "label": "experiencesEvent",
@@ -3934,7 +4010,7 @@
     "hidden": true
   },
   {
-    "id": 56,
+    "id": 58,
     "from": "person",
     "to": "thing",
     "label": "owns",

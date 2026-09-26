@@ -6,8 +6,9 @@
     - person
   range:
     - person
+  domainGuard: instance
+  rangeGuard: instance
   isSymmetric: true
-  isTransitive: false
 
 - name: parentOf_schema
   extends: relation_schema
@@ -17,8 +18,8 @@
     - person
   range:
     - person
-  isSymmetric: false
-  isTransitive: false
+  domainGuard: instance
+  rangeGuard: instance
 
 - name: childOf_schema
   extends: relation_schema
@@ -28,8 +29,8 @@
     - person
   range:
     - person
-  isSymmetric: false
-  isTransitive: false
+  domainGuard: instance
+  rangeGuard: instance
 
 - name: siblingOf_schema
   extends: relation_schema
@@ -39,6 +40,8 @@
     - person
   range:
     - person
+  domainGuard: instance
+  rangeGuard: instance
   isSymmetric: true
   isTransitive: true
 
@@ -50,8 +53,9 @@
     - person
   range:
     - person
+  domainGuard: instance
+  rangeGuard: instance
   isSymmetric: true
-  isTransitive: false
 
 - name: colleagueOf_schema
   extends: relation_schema
@@ -61,8 +65,9 @@
     - person
   range:
     - person
+  domainGuard: instance
+  rangeGuard: instance
   isSymmetric: true
-  isTransitive: false
 
 - name: knows_schema
   extends: relation_schema
@@ -72,8 +77,8 @@
     - person
   range:
     - person
-  isSymmetric: false
-  isTransitive: false
+  domainGuard: instance
+  rangeGuard: instance
 
 - name: experiencesEvent_schema
   extends: relation_schema
@@ -83,8 +88,8 @@
     - person
   range:
     - life event
-  isSymmetric: false
-  isTransitive: false
+  domainGuard: instance
+  rangeGuard: instance
 
 - name: owns_schema
   extends: relation_schema
@@ -94,5 +99,5 @@
     - person
   range:
     - thing
-  isSymmetric: false
-  isTransitive: false
+  domainGuard: instance
+  rangeGuard: instance

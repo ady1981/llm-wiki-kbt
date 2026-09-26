@@ -1,8 +1,7 @@
-- name: personalLifeEntity_schema
-  extends: namespacedEntity_schema
+- name: personalLifeNamespacedEntity_schema
+  extends: NSEntity_schema
   description: |
-    - An entity schema for personal-life-management entities, considered under this wiki's perspective of consideration
-    - Every entity carries the accidental attribute `entityNamespace`
+    - The namespaced entity schema every personal-life-management entity extends
     - `source` is an optional authoritative web source URL, used by entities whose content is derived only from external web sources
     - `noteSourceFilepath` is an optional list of repo-relative source-note paths (`raw/{wiki}/{YYYYMMDDHHMMSS}.note.md`) recording the notes the facts of the entity were taken from; it is required by convention for every entity whose definition or description is derived from source notes
     - When facts fill an entity definition or description, each fact-bearing line keeps an inline citation to its source note in the form `[source: raw/{wiki}/{YYYYMMDDHHMMSS}.note.md]`, and `accidentalAttributes.noteSourceFilepath` lists those note paths
@@ -23,13 +22,20 @@
             type: string
 
 - name: person_schema
-  extends: entity_schema
+  extends: personalLifeNamespacedEntity_schema
   description: |
-    - An entity schema for the personal-life `person` entity and its instances
-    - Adds the accidental attributes that record a person's enduring characteristics, goals, life course and well-being as data, replacing the former `personal characteristic`, `personal goal`, `life course` and `well-being dimension` entity classes and their relations
-    - `personalCharacteristic` is an object grouped by kind; `personalGoal` is a list of the goals the person aims to achieve
-    - `lifeCourse` is an object grouped by part (`lifeStage`, `lifeDomain`, `lifeEvent`); `wellBeingDimension` is an object keyed by Ryff's six dimensions of positive psychological functioning
+    - Records a person's enduring characteristics, goals, life course and well-being as data carried by the person entity, in place of former `personal characteristic`, `personal goal`, `life course` and `well-being dimension` entity classes
   extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - isHuman
+          properties:
+            isHuman:
+              type: boolean
+              description: Whether the entity is a human being.
     - ruleType: hasAttribute
       ruleParameters:
         attribute: accidentalAttributes
@@ -125,10 +131,9 @@
           additionalProperties: true
 
 - name: personalViewpoint_schema
-  extends: personalLifeEntity_schema
+  extends: personalLifeNamespacedEntity_schema
   description: |
-    - An entity schema for the `personal viewpoint` entity and its instances
-    - Adds the accidental attribute `personalValue` recording the values held from that viewpoint, replacing the former `personal value` entity class
+    - Records the values held from a personal viewpoint as data carried by the viewpoint entity, in place of the former `personal value` entity class
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
@@ -144,3 +149,99 @@
               items:
                 type: string
           additionalProperties: true
+
+- name: lifeEvent_schema
+  extends: personalLifeNamespacedEntity_schema
+  description: |
+    - A person-centric occurrence that changes the state of affairs for that person
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - isLifeEvent
+          properties:
+            isLifeEvent:
+              type: boolean
+              description: Whether the entity is an occurrence in a person's life.
+
+- name: lifeEventCategory_schema
+  extends: lifeEvent_schema
+  description: |
+    - A major life-event category
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - lifeEventCategory
+          properties:
+            lifeEventCategory:
+              type: string
+              description: The major life-event category this event belongs to (career, death, education, family relationship, financial, health, identity, legal, lifestyle change, relationship, relocation, societal).
+
+- name: coreLifeEvent_schema
+  extends: lifeEvent_schema
+  description: |
+    - A core biographical event
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - lifeCourseTransition
+          properties:
+            lifeCourseTransition:
+              type: string
+              description: The life-course transition the event marks (entry into life, exit from life, union formation, union dissolution, education completion, employment end).
+
+- name: lifeManagementStrategy_schema
+  extends: personalLifeNamespacedEntity_schema
+  description: |
+    - A strategy by which a person manages the gains and losses of development and aging
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - isLifeManagementStrategy
+          properties:
+            isLifeManagementStrategy:
+              type: boolean
+              description: Whether the entity is a strategy for managing one's life course.
+
+- name: socStrategy_schema
+  extends: lifeManagementStrategy_schema
+  description: |
+    - One of the selection-optimization-compensation operations
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - strategyOperation
+          properties:
+            strategyOperation:
+              type: string
+              description: The selection-optimization-compensation operation the strategy performs (selection, optimization, compensation).
+
+- name: thing_schema
+  extends: personalLifeNamespacedEntity_schema
+  description: |
+    - A concrete, inanimate entity that a person can possess, use, or exchange
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - isPhysicalObject
+          properties:
+            isPhysicalObject:
+              type: boolean
+              description: Whether the entity is a physical object.
