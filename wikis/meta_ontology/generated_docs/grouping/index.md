@@ -172,3 +172,32 @@ Inquiry problem-solving.
 - concern
 - problem
 - solution
+
+## `entity_definition`
+
+Methods of fixing the meaning of an entity, rooted at `entity definition method`.
+
+- entity definition method
+- intensional definition
+- genus differentia definition
+- recursive definition
+- definition by abstraction
+- extensional definition
+- enumerative definition
+- ostensive definition
+- nominal definition
+- lexical definition
+- descriptive definition
+- precising definition
+- stipulative definition
+- persuasive definition
+- explicative definition
+- synonymous definition
+- real definition
+- operational definition
+- theoretical definition
+- implicit definition
+- conditional definition
+- contextual definition
+- coordinative definition
+- definition by division

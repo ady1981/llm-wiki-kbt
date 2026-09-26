@@ -1,0 +1,16 @@
+name: implicit definition
+schema: definition_method_schema
+kind: entity
+definition: |
+  A definition method that fixes the meaning of a term not by an explicit formula but by the set of axioms governing it, so that the axioms define the term.
+description: |
+  - The meaning of the term is whatever makes the governing axioms true: the primitive terms of a theory are defined by the postulates that constrain them ([SEP: "Definitions"](https://plato.stanford.edu/entries/definitions/))
+  - Unlike conservative definitions that only introduce terminology, such a definition constrains the possible interpretations of the defined terms — the reason ontologies are not limited to conservative definitions ([Wikipedia: "Ontology (information science)"](https://en.wikipedia.org/wiki/Ontology_(information_science)))
+  - The design axioms of this corpus (the `* axiom` entities) work this way: they fix the meaning of the constructs they govern
+essentialAttributes:
+  isIdentifiedByEssentialAttributes: true
+  definitionalBasis: axioms governing the term
+accidentalAttributes:
+  entityNamespace: entity_definition
+  definitionMethodStack:
+    implicit definition: genus differentia definition

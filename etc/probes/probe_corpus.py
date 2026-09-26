@@ -561,6 +561,27 @@ def main():
 
         anc = {x: ancestors(x) for x in set(sub) | set(w["universe"])}
 
+        # entity definition method declaration: every entity records, under its own name in
+        # the `accidentalAttributes.definitionMethodStack`, the actual method of definition
+        # applied to create it; the value must name an existing `entity definition method`
+        # (the class or a subclass, looked up in the merged base+wiki graph). Translated
+        # entities restate a base entity that already declares its method and are exempt.
+        allowed_methods = {"entity definition method"} | {
+            x for x in anc if "entity definition method" in anc[x]}
+        for nm, e in w["entities"].items():
+            if nm in w["translated"]:
+                continue
+            stack = (e.get("accidentalAttributes") or {}).get("definitionMethodStack") or {}
+            node = stack.get(nm)
+            if isinstance(node, str) and node.strip():
+                if node not in allowed_methods:
+                    add("entity.definitionMethod_unknown",
+                        f"{e['__file']}: accidentalAttributes.definitionMethodStack.{nm}="
+                        f"{node!r} is not an entity definition method")
+            else:
+                add("entity.definitionMethod_missing",
+                    f"{e['__file']}: accidentalAttributes.definitionMethodStack.{nm}")
+
         # Report only what this wiki itself asserts: every wiki is evaluated on top of the base
         # graph, and the base findings must not be counted again for each importing wiki.
         own_inst = set(w["inst_of"])
