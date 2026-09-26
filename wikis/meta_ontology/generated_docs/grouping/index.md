@@ -164,6 +164,7 @@ Inquiry problem-solving.
 - effect
 - scientific method
 - fact checking method
+- fact checking act
 - scientific hypothesis
 - ad hoc hypothesis
 - decompositional method
