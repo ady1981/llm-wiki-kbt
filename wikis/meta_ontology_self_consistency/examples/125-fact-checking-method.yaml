@@ -1,17 +1,35 @@
 - name: climate claim fact check
   kind: entity
   schema: entity_schema
-  definition: The procedure of verifying whether the claim that global average temperature has risen corresponds to the facts already taken as given, thereby testing its truthmaking link
+  definition: The event of verifying whether the claim that global average temperature has risen corresponds to the facts already taken as given, thereby testing its truthmaking link
   description: |
-    - A fact checking method instance under the logical perspective of consideration
+    - A fact checking act instance under the logical perspective of consideration
     - It accepts facts as the standard and issues a verdict on the claim
-    - Classified as an instance of fact checking method
+    - Executes a fact checking method instance
+    - Classified as an instance of fact checking act
 
-- name: climate claim fact check instanceOf fact checking method
+- name: climate claim fact check instanceOf fact checking act
   kind: relation
   schema: instanceOf_schema
   domain:
     - climate claim fact check
+  range:
+    - fact checking act
+
+- name: climate claim verification procedure
+  kind: entity
+  schema: entity_schema
+  definition: The procedure of verifying climate claims by comparing them with recorded climate facts taken as the standard
+  description: |
+    - A fact checking method instance under the logical perspective of consideration
+    - Executed by the climate claim fact check
+    - Classified as an instance of fact checking method
+
+- name: climate claim verification procedure instanceOf fact checking method
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - climate claim verification procedure
   range:
     - fact checking method
 
@@ -48,6 +66,30 @@
     - global temperature rise fact
   range:
     - fact
+
+- name: climate claim fact check instanceDependsOn climate claim verification procedure
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - climate claim fact check
+  range:
+    - climate claim verification procedure
+
+- name: climate claim fact check instanceDependsOn global temperature rise claim
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - climate claim fact check
+  range:
+    - global temperature rise claim
+
+- name: climate claim fact check instanceDependsOn global temperature rise fact
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - climate claim fact check
+  range:
+    - global temperature rise fact
 
 - name: global temperature rise claim correspondsTo global temperature rise fact
   kind: relation

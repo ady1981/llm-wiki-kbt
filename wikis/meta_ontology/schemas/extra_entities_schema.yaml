@@ -1098,3 +1098,16 @@
               type: boolean
               description: Whether the method determines whether a claim or proposition corresponds to a fact.
 
+- name: fact_checking_act_schema
+  extends: NSEntity_schema
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required: [comparesClaimWithFacts]
+          properties:
+            comparesClaimWithFacts:
+              type: boolean
+              description: Whether the act compares the checked claim with facts taken as the standard.
+
