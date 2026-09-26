@@ -26,6 +26,18 @@ This approach is especially important in domains where the cost of error is very
 
 The working goal is to describe every entity through its **essential attributes** — the properties that make it what it is. Once a domain is described this way, an entity is identified by the values of those attributes, and logical questions about the domain — is X a kind of Y, can something be both X and Y, what follows if Z holds — can be answered by an algorithm. The LLM reads sources and proposes entries; it stops being the only judge of whether they are right.
 
+Also note:
+- following the LLM wiki pattern, llm-wiki-kbt offers a ready ingest pipeline for automatically creating entities from unstructured data sources (taking into account users' perspectives of consideration and the ready-made top-level class entities)
+- llm-wiki-kbt offers ready universal top-level entities for representing and developing knowledge:
+  * for further refining and developing a domain of knowledge (resting on the top-level class entities), both the knowledge model and the "content" of knowledge
+  * as an example for the LLM for further refining domain entities
+- two "levels" of rigour of deductive inference are assumed:
+  1. inference through LLM query processing (accuracy/rigour not guaranteed)
+  2. inference through a deductive inference language (accuracy/rigour guaranteed)
+- llm-wiki-kbt offers a basic visualization for presenting the entity graph.
+
+The target domain for llm-wiki-kbt is decision making with a high cost of error (and accordingly the requirement of a logically exact justification of every inference).
+
 ## Success criteria
 
 1. **Exact definitions.** Every entity has its essential attributes filled in, and no two entities share the same values.
@@ -60,6 +72,10 @@ An interactive graph of the base ontology is in `wikis/meta_ontology/generated_d
 pip install pyyaml
 python wikis/meta_ontology/generated_docs/overview-viz/generate_graph.py
 ```
+
+## Differences between the LLM Wiki pattern (Karpathy) and llm-wiki-kbt
+
+TODO
 
 ## Status
 
