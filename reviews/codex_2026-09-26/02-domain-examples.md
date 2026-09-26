@@ -6,6 +6,10 @@
 
 ## R1. Геометрия
 
+> **Статус: решено** (коммит `0bb6c8d` «fix problems in the examples», ветка `knowledge`).
+> Отношение `AC congruentTo AB` удалено из `wikis/euclidean_geometry/examples/004-i47-pythagorean.yaml`; остаётся `AB congruentTo BC`.
+> Положительный пример теперь допускает невырожденный евклидов треугольник.
+
 **В примере теоремы Пифагора прямоугольный треугольник одновременно имеет три равные стороны.**
 
 Источник: `wikis/euclidean_geometry/examples/004-i47-pythagorean.yaml`, строки 8, 78, 89–111 — [снимок файла](evidence/source/knowledge/euclidean_geometry/004-i47-pythagorean.yaml).
@@ -24,6 +28,10 @@
 **Критерий приёмки:** положительный пример допускает невырожденный евклидов треугольник. Отрицательный вариант сохранён отдельно с явно указанной ожидаемой ошибкой и механизмом её обнаружения. Само добавление примера в структурный валидатор ещё не даст проверку геометрического смысла.
 
 ## R2. Родство
+
+> **Статус: решено** (коммит `0bb6c8d` «fix problems in the examples», ветка `knowledge`).
+> В `wikis/personal_life_management/schemas/extra_relations_schema.yaml` для `siblingOf_schema` задано `isTransitive: false`;
+> симметричность сохранена. Из `siblingOf(A,B)` и `siblingOf(B,C)` третья связь больше не выводится.
 
 **`siblingOf` объявлен транзитивным при определении через хотя бы одного общего родителя.**
 
