@@ -10,12 +10,16 @@ Requirements
 
 Usage
 -----
-    ./etc/entity_ctr.py expand '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
-    ./etc/entity_ctr.py get_classes '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
+    ./etc/entity_ctl.py expand '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
+    ./etc/entity_ctl.py get_classes '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
+    ./etc/entity_ctl.py expand '<item>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
+    ./etc/entity_ctl.py get_classes '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
 
     # examples
-    ./etc/entity_ctr.py expand 'subclass essential attribute inheritance axiom' --format yaml --wiki 'meta_ontology' --root .
-    ./etc/entity_ctr.py get_classes 'phenomenon' --format json --wiki 'meta_ontology'
+    ./etc/entity_ctl.py expand 'subclass essential attribute inheritance axiom' --format yaml --wiki 'meta_ontology' --root .
+    ./etc/entity_ctl.py get_classes 'phenomenon' --format json --wiki 'meta_ontology'
+    ./etc/entity_ctl.py expand 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
+    ./etc/entity_ctl.py get_classes 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
 
 Default superclass rule
 -----------------------
@@ -28,8 +32,47 @@ Default superclass rule
   ``essentialAttributes.wikidataItemIDStack.entity: {ID: Q35120}``) must be
   present in the expanded essential attributes of every class.
 - Instances (the domains of ``instanceOf`` items) are exempt: an instance is
-  not a subclass, and per ``entity_schema`` instances do not use the
-  ``wikidataItemIDStack`` (an instance records its QID in ``wikidataItemID``).
+  not a subclass and gets no default ``subclassOf entity`` edge; it is linked
+  to its ``instanceOf`` classes instead (see the instance channel below).
+
+The instance channel
+--------------------
+- An instance (the domain of an ``instanceOf`` item, in the scope wikis'
+  ``relations/instanceOf/`` folders or in the ``--file``) is linked to its
+  ``instanceOf`` classes by the same edge map the ``subclassOf`` items use.
+- ``expand`` therefore merges into an instance's own ``essentialAttributes``
+  the expanded essential attributes of every ``instanceOf`` class: the class's
+  own values plus its superclass chain values, nearest first, deep-merged; an
+  existing value is never overwritten (idempotence) — everything is merged,
+  including the ``wikidataItemIDStack`` contributed by the class chain, while
+  the instance's own values always win.
+- ``expand`` also appends the ``instanceOfClass`` field to the result for an
+  instance: the name of its single ``instanceOf`` class, or the sorted list of
+  names when the instance has several ``instanceOf`` classes.
+- ``get_classes`` therefore lists, for an instance, its ``instanceOf`` classes
+  plus their superclasses, along with the superclasses of the instance's
+  explicit ``subclassOf`` items, if any.
+
+Items from a file
+-----------------
+- ``--file`` reads every item of the given YAML file: a list of items (as the
+  ``examples/*.yaml`` files hold) or one single item. Every item must carry
+  ``name`` and ``kind`` (``entity`` or ``relation``); duplicate item names in
+  one file are an error.
+- ``--wiki`` is required together with ``--file``: it names the underlying
+  wiki whose item schemas, config-linked wikis and relation items form the
+  context of the file's items. The file path is resolved relative to the
+  current directory first and then relative to the root.
+- The target item must be an item of the file. ``expand`` accepts entity and
+  relation items of the file (a relation item is expanded with its schema
+  stack and inherited parameter values only); ``get_classes`` accepts entity
+  items only.
+- All items of the file join the context: the file's ``subclassOf`` items add
+  class-graph edges, the file's ``instanceOf`` items both mark their domains
+  as instances and link each instance to its ``instanceOf`` classes, and the
+  file's entities fall under the default superclass rule unless they are
+  instances. A file item takes precedence over a same-named wiki entity in
+  every lookup.
 
 Semantics of ``expand``
 -----------------------
@@ -41,7 +84,11 @@ Semantics of ``expand``
   relation (see the ``subclass essential attribute inheritance axiom``): a
   subclass starts from its own values and gains every missing value of its
   superclasses, nearest first. Nested maps such as ``wikidataItemIDStack`` are
-  deep-merged; an existing value is never overwritten (idempotence).
+  deep-merged; an existing value is never overwritten (idempotence). An
+  instance reaches its class chain through the instance channel above; the
+  default superclass rule does not apply to it. An instance also gets the
+  extra ``instanceOfClass`` field: its ``instanceOf`` class name, or the
+  sorted list of the names when there are several.
 - ``accidentalAttributes`` are not inherited.
 - ``*_translation`` wikis are out of scope.
 
@@ -52,9 +99,9 @@ Semantics of ``get_classes``
 - The superclass graph is the same edge map ``expand`` uses, including the
   default ``subclassOf entity`` rule above: every superclass chain terminates
   at ``entity``, so ``entity`` is always in the list for a class (e.g.
-  ``get_classes 'phenomenon'`` → ``concrete``, ``entity``). Instances are
-  exempt from the default rule, so their list holds only the superclasses of
-  their explicit ``subclassOf`` items, if any.
+  ``get_classes 'phenomenon'`` → ``concrete``, ``entity``); an instance lists
+  its ``instanceOf`` classes and their superclasses through the instance
+  channel above.
 - ``*_translation`` wikis are out of scope.
 """
 import argparse
@@ -144,44 +191,115 @@ def load_wikis(root):
     return wikis
 
 
-def scoped_subclass_map(wikis, scope):
-    """Map each entity name to its direct superclasses in scope.
+def resolve_file_path(value):
+    path = Path(value)
+    if path.is_file():
+        return path
+    rooted = ROOT / value
+    if rooted.is_file():
+        return rooted
+    raise CtrError(f"file '{value}' not found (tried '{path}' and '{rooted}')")
 
-    Edges come from explicit `subclassOf` items plus the AGENTS.md default
-    rule: every class entity is a subclass of `entity` by default. Instances
-    (the domains of `instanceOf` items) are exempt — an instance is not a
-    subclass and does not use the `wikidataItemIDStack`.
+
+def load_file_items(path):
+    """Every item of a `--file`: a YAML list of items or one single item."""
+    path = Path(path)
+    data = load_yaml(path)
+    items = [data] if isinstance(data, dict) else data
+    if not isinstance(items, list):
+        raise CtrError(f"file '{path}' must hold a YAML list of items or one item")
+    items_map, entities, relations = {}, {}, {}
+    for item in items:
+        if not isinstance(item, dict) or "name" not in item:
+            raise CtrError(f"file '{path}' holds an item without a name")
+        name = str(item["name"])
+        kind = item.get("kind")
+        if kind not in ("entity", "relation"):
+            raise CtrError(
+                f"file '{path}': item '{name}' has kind {kind!r}, expected 'entity' or 'relation'"
+            )
+        if name in items_map:
+            raise CtrError(f"duplicate item name '{name}' in file '{path}'")
+        items_map[name] = item
+        if kind == "entity":
+            entities[name] = item
+        else:
+            relations[name] = item
+    return {"path": path, "items": items_map, "entities": entities, "relations": relations}
+
+
+def add_subclass_edges(item, edges):
+    domain = item.get("domain")
+    superclasses = item.get("range") or item.get("superclass")
+    if not isinstance(domain, list) or not isinstance(superclasses, list):
+        return
+    for child in domain:
+        edges.setdefault(str(child), set()).update(str(p) for p in superclasses)
+
+
+def add_instance_edges(item, edges, instances, instance_edges):
+    domain = item.get("domain")
+    if not isinstance(domain, list):
+        return
+    ranges = item.get("range")
+    for child in domain:
+        instances.add(str(child))
+        if isinstance(ranges, list):
+            edges.setdefault(str(child), set()).update(str(r) for r in ranges)
+            instance_edges.setdefault(str(child), set()).update(str(r) for r in ranges)
+
+
+def scoped_subclass_map(wikis, scope, file_items=None):
+    """Edge maps of the scope: merged parent edges and `instanceOf` edges.
+
+    The first map links each entity name to its direct parents in scope:
+    explicit `subclassOf` items plus the AGENTS.md default rule: every class
+    entity is a subclass of `entity` by default. An instance (the domain of
+    an `instanceOf` item) is linked to its `instanceOf` classes instead — it
+    gets no default edge, and the `instanceOf` edges let both `expand` and
+    `get_classes` walk from the instance up its class chain.
+    The second map links each instance to its `instanceOf` classes only;
+    `expand` uses it to append the `instanceOfClass` field of an instance.
+    The items of a `--file` join the wiki items of the scope; a file item
+    takes precedence over a same-named wiki entity in data lookups.
     """
-    edges, instances = {}, set()
+    edges, instance_edges, instances = {}, {}, set()
     for wname in scope:
         wdir = wikis[wname]["dir"]
         sdir = wdir / "relations" / "subclassOf"
         if sdir.is_dir():
             for f in sorted(sdir.glob("*.yaml")):
                 data = load_yaml(f)
-                if not isinstance(data, dict):
-                    continue
-                domain = data.get("domain")
-                superclasses = data.get("range") or data.get("superclass")
-                if not isinstance(domain, list) or not isinstance(superclasses, list):
-                    continue
-                for child in domain:
-                    edges.setdefault(str(child), set()).update(str(p) for p in superclasses)
+                if isinstance(data, dict):
+                    add_subclass_edges(data, edges)
         idir = wdir / "relations" / "instanceOf"
         if idir.is_dir():
             for f in sorted(idir.glob("*.yaml")):
                 data = load_yaml(f)
-                if not isinstance(data, dict) or not isinstance(data.get("domain"), list):
-                    continue
-                instances.update(str(x) for x in data["domain"])
+                if isinstance(data, dict):
+                    add_instance_edges(data, edges, instances, instance_edges)
+    if file_items is not None:
+        for item in file_items["relations"].values():
+            schema = item.get("schema")
+            rtype = schema[:-7] if isinstance(schema, str) and schema.endswith("_schema") else schema
+            if rtype == "subclassOf":
+                add_subclass_edges(item, edges)
+            elif rtype == "instanceOf":
+                add_instance_edges(item, edges, instances, instance_edges)
     for wname in scope:
         for name in wikis[wname]["entities"]:
             if name != DEFAULT_SUPERCLASS and name not in instances:
                 edges.setdefault(name, set()).add(DEFAULT_SUPERCLASS)
-    return edges
+    if file_items is not None:
+        for name in file_items["entities"]:
+            if name != DEFAULT_SUPERCLASS and name not in instances:
+                edges.setdefault(name, set()).add(DEFAULT_SUPERCLASS)
+    return edges, instance_edges
 
 
-def entity_in_scope(name, scope, wikis):
+def entity_in_scope(name, scope, wikis, file_entities=None):
+    if file_entities is not None and name in file_entities:
+        return file_entities[name]
     for wname in scope:
         ent = wikis[wname]["entities"].get(name)
         if ent is not None:
@@ -198,10 +316,15 @@ def deep_merge_missing(dst, src):
             deep_merge_missing(dst[key], value)
 
 
-def inherited_essential_attributes(name, edges, scope, wikis):
-    """Entity's own essential attributes plus every missing value of its superclasses (nearest first)."""
+def inherited_essential_attributes(name, edges, scope, wikis, file_entities=None):
+    """Entity's own essential attributes plus every missing value of its parents (nearest first).
+
+    The parents of a class are its `subclassOf` superclasses; the parents of an
+    instance are its `instanceOf` classes (see the instance channel in the
+    module docstring).
+    """
     merged = {}
-    own = entity_in_scope(name, scope, wikis)
+    own = entity_in_scope(name, scope, wikis, file_entities)
     if isinstance(own, dict) and isinstance(own.get("essentialAttributes"), dict):
         merged = copy.deepcopy(own["essentialAttributes"])
     seen, queue = {name}, sorted(edges.get(name, ()))
@@ -210,7 +333,7 @@ def inherited_essential_attributes(name, edges, scope, wikis):
         if parent in seen:
             continue
         seen.add(parent)
-        pdata = entity_in_scope(parent, scope, wikis)
+        pdata = entity_in_scope(parent, scope, wikis, file_entities)
         if isinstance(pdata, dict) and isinstance(pdata.get("essentialAttributes"), dict):
             deep_merge_missing(merged, pdata["essentialAttributes"])
         queue.extend(sorted(edges.get(parent, ())))
@@ -294,6 +417,16 @@ def choose_primary(name, wiki_arg, wikis):
     return holders[0]
 
 
+def file_mode_primary(wiki_arg, wikis):
+    if wiki_arg is None:
+        raise CtrError("--wiki is required together with --file: pass the underlying wiki of the file")
+    if is_translation(wiki_arg):
+        raise CtrError(f"wiki '{wiki_arg}' is out of scope: '*_translation' wikis are not supported")
+    if wiki_arg not in wikis:
+        raise CtrError(f"unknown wiki '{wiki_arg}'")
+    return wikis[wiki_arg]
+
+
 def locate_entity(root, name, wiki_arg, wikis):
     primary_name = choose_primary(name, wiki_arg, wikis)
     primary = wikis[primary_name]
@@ -330,20 +463,31 @@ def superclass_closure(name, edges):
     return sorted(out)
 
 
-def build_expanded(root, name, wiki_arg, wikis):
-    primary, ent, _source_wiki = locate_entity(root, name, wiki_arg, wikis)
-    data = ent["data"]
+def build_expanded(root, name, wiki_arg, wikis, file_items=None):
+    if file_items is not None:
+        primary = file_mode_primary(wiki_arg, wikis)
+        data = file_items["items"].get(name)
+        if data is None:
+            raise CtrError(f"item '{name}' not found in file {file_items['path']}")
+    else:
+        primary, ent, _source_wiki = locate_entity(root, name, wiki_arg, wikis)
+        data = ent["data"]
     registry = schema_registry(root, primary)
     chain = schema_chain(registry, data.get("schema"))
     out = dict(data)
     out["schema"] = chain
     for key, value in inherited_values(chain, registry, data).items():
         out[key] = value
-    scope = entity_scope(primary, wikis)
-    edges = scoped_subclass_map(wikis, scope)
-    essentials = inherited_essential_attributes(name, edges, scope, wikis)
-    if essentials:
-        out["essentialAttributes"] = essentials
+    if data.get("kind") != "relation":
+        scope = entity_scope(primary, wikis)
+        file_entities = file_items["entities"] if file_items is not None else None
+        edges, instance_edges = scoped_subclass_map(wikis, scope, file_items)
+        essentials = inherited_essential_attributes(name, edges, scope, wikis, file_entities)
+        if essentials:
+            out["essentialAttributes"] = essentials
+        classes = sorted(instance_edges.get(name, ()))
+        if classes and "instanceOfClass" not in out:
+            out["instanceOfClass"] = classes[0] if len(classes) == 1 else classes
     return out
 
 
@@ -380,16 +524,28 @@ def normalize_format(value):
 
 def cmd_expand(args):
     wikis = load_wikis(ROOT)
-    data = build_expanded(ROOT, args.entity, args.wiki, wikis)
+    file_items = load_file_items(resolve_file_path(args.file)) if args.file is not None else None
+    data = build_expanded(ROOT, args.entity, args.wiki, wikis, file_items)
     print(dump_expanded(data, normalize_format(args.format)))
     return 0
 
 
 def cmd_get_classes(args):
     wikis = load_wikis(ROOT)
-    primary, _ent, _source_wiki = locate_entity(ROOT, args.entity, args.wiki, wikis)
+    file_items = None
+    if args.file is not None:
+        primary = file_mode_primary(args.wiki, wikis)
+        file_items = load_file_items(resolve_file_path(args.file))
+        if args.entity not in file_items["entities"]:
+            if args.entity in file_items["items"]:
+                raise CtrError(
+                    f"item '{args.entity}' in file {file_items['path']} is a relation item, not an entity"
+                )
+            raise CtrError(f"entity '{args.entity}' not found in file {file_items['path']}")
+    else:
+        primary, _ent, _source_wiki = locate_entity(ROOT, args.entity, args.wiki, wikis)
     scope = entity_scope(primary, wikis)
-    edges = scoped_subclass_map(wikis, scope)
+    edges, _instance_edges = scoped_subclass_map(wikis, scope, file_items)
     names = superclass_closure(args.entity, edges)
     fmt = normalize_format(args.format)
     if fmt == "json":
@@ -403,16 +559,16 @@ def cmd_get_classes(args):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="entity_ctr.py",
+        prog="entity_ctl.py",
         description="Entity control utility for the wiki knowledge bases.",
     )
     parser.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     sub = parser.add_subparsers(dest="command", required=True)
     expand = sub.add_parser(
         "expand",
-        help="print an entity with its collected schema stack and parameter values",
+        help="print an entity, or an item of a --file, with its collected schema stack and parameter values",
     )
-    expand.add_argument("entity", help="entity name")
+    expand.add_argument("entity", help="entity or item name")
     expand.add_argument(
         "--format",
         dest="format",
@@ -421,6 +577,11 @@ def build_parser():
         help="output format: yaml (default) or json",
     )
     expand.add_argument("--wiki", default=None, help="wiki folder name under wikis/")
+    expand.add_argument(
+        "--file",
+        default=None,
+        help="YAML file with items (a list or one item): the item is taken from this file (requires --wiki)",
+    )
     expand.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     expand.set_defaults(func=cmd_expand)
     get_classes_cmd = sub.add_parser(
@@ -436,6 +597,11 @@ def build_parser():
         help="output format: yaml (default) or json",
     )
     get_classes_cmd.add_argument("--wiki", default=None, help="wiki folder name under wikis/")
+    get_classes_cmd.add_argument(
+        "--file",
+        default=None,
+        help="YAML file with items (a list or one item): the entity is taken from this file (requires --wiki)",
+    )
     get_classes_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     get_classes_cmd.set_defaults(func=cmd_get_classes)
     return parser
