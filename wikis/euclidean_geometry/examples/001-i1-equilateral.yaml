@@ -1,0 +1,265 @@
+# Example: Euclid proposition I.1 — constructing an equilateral triangle.
+# Instance-level geometric objects together with the geometry-specific
+# relations `liesOn`, `congruentTo` and `structuralPartOf`. The class-level
+# theory (postulates, theorem, proof, laws) lives in
+# wikis/euclidean_geometry/entities and is not restated here.
+
+- name: point A
+  kind: entity
+  schema: geometric_primitive_schema
+  definition: The first endpoint of the given finite straight line.
+  description: |
+    - An instance of `point` under the euclidean geometry perspective of consideration
+  source: https://en.wikipedia.org/wiki/Point_(geometry)
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+  accidentalAttributes:
+    entityNamespace: geometry
+
+- name: point B
+  kind: entity
+  schema: geometric_primitive_schema
+  definition: The second endpoint of the given finite straight line.
+  description: |
+    - An instance of `point` under the euclidean geometry perspective of consideration
+  source: https://en.wikipedia.org/wiki/Point_(geometry)
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+  accidentalAttributes:
+    entityNamespace: geometry
+
+- name: point C
+  kind: entity
+  schema: geometric_primitive_schema
+  definition: A point of intersection of the two circles drawn on the given segment.
+  description: |
+    - An instance of `point` under the euclidean geometry perspective of consideration
+  source: https://en.wikipedia.org/wiki/Point_(geometry)
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+  accidentalAttributes:
+    entityNamespace: geometry
+
+- name: segment AB
+  kind: entity
+  schema: geometric_figure_schema
+  definition: The given finite straight line from A to B.
+  description: |
+    - An instance of `segment`
+  source: https://en.wikipedia.org/wiki/Line_segment
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+  accidentalAttributes:
+    entityNamespace: geometry
+
+- name: segment AC
+  kind: entity
+  schema: geometric_figure_schema
+  definition: The straight segment from A to C.
+  description: |
+    - An instance of `segment`; a radius of the circle centred at A
+  source: https://en.wikipedia.org/wiki/Line_segment
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+  accidentalAttributes:
+    entityNamespace: geometry
+
+- name: segment BC
+  kind: entity
+  schema: geometric_figure_schema
+  definition: The straight segment from B to C.
+  description: |
+    - An instance of `segment`; a radius of the circle centred at B
+  source: https://en.wikipedia.org/wiki/Line_segment
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+  accidentalAttributes:
+    entityNamespace: geometry
+
+- name: circle centered at A through B
+  kind: entity
+  schema: geometric_figure_schema
+  definition: The circle with centre A passing through B.
+  description: |
+    - An instance of `circle`, drawn by Euclid postulate 3
+  source: https://en.wikipedia.org/wiki/Circle
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+  accidentalAttributes:
+    entityNamespace: geometry
+
+- name: circle centered at B through A
+  kind: entity
+  schema: geometric_figure_schema
+  definition: The circle with centre B passing through A.
+  description: |
+    - An instance of `circle`, drawn by Euclid postulate 3
+  source: https://en.wikipedia.org/wiki/Circle
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+  accidentalAttributes:
+    entityNamespace: geometry
+
+- name: triangle ABC
+  kind: entity
+  schema: geometric_figure_schema
+  definition: The triangle with vertices A, B and C.
+  description: |
+    - An instance of `triangle`; the figure proved equilateral
+  source: https://en.wikipedia.org/wiki/Triangle
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+  accidentalAttributes:
+    entityNamespace: geometry
+
+- name: point A instanceOf point
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - point A
+  range:
+    - point
+
+- name: point B instanceOf point
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - point B
+  range:
+    - point
+
+- name: point C instanceOf point
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - point C
+  range:
+    - point
+
+- name: segment AB instanceOf segment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - segment AB
+  range:
+    - segment
+
+- name: segment AC instanceOf segment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - segment AC
+  range:
+    - segment
+
+- name: segment BC instanceOf segment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - segment BC
+  range:
+    - segment
+
+- name: circle centered at A through B instanceOf circle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - circle centered at A through B
+  range:
+    - circle
+
+- name: circle centered at B through A instanceOf circle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - circle centered at B through A
+  range:
+    - circle
+
+- name: triangle ABC instanceOf triangle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - triangle ABC
+  range:
+    - triangle
+
+- name: point C liesOn circle centered at A through B
+  kind: relation
+  schema: liesOn_schema
+  domain:
+    - point C
+  range:
+    - circle centered at A through B
+
+- name: point C liesOn circle centered at B through A
+  kind: relation
+  schema: liesOn_schema
+  domain:
+    - point C
+  range:
+    - circle centered at B through A
+
+- name: segment AC congruentTo segment AB
+  kind: relation
+  schema: congruentTo_schema
+  domain:
+    - segment AC
+  range:
+    - segment AB
+
+- name: segment BC congruentTo segment AB
+  kind: relation
+  schema: congruentTo_schema
+  domain:
+    - segment BC
+  range:
+    - segment AB
+
+- name: segment AB structuralPartOf triangle ABC
+  kind: relation
+  schema: structuralPartOf_schema
+  domain:
+    - segment AB
+  range:
+    - triangle ABC
+  wholeClass:
+    - triangle ABC
+
+- name: segment AC structuralPartOf triangle ABC
+  kind: relation
+  schema: structuralPartOf_schema
+  domain:
+    - segment AC
+  range:
+    - triangle ABC
+  wholeClass:
+    - triangle ABC
+
+- name: segment BC structuralPartOf triangle ABC
+  kind: relation
+  schema: structuralPartOf_schema
+  domain:
+    - segment BC
+  range:
+    - triangle ABC
+  wholeClass:
+    - triangle ABC

@@ -1,0 +1,28 @@
+- name: Anna Ivanova
+  kind: entity
+  schema: personalLifeNamespacedEntity_schema
+  definition: |
+    A particular instance of `person` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `person` under the personal information management frame of reference
+  essentialAttributes: {}
+  accidentalAttributes:
+    entityNamespace: personal_life_management
+
+- name: Anna Ivanova instanceOf person
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Anna Ivanova
+  range:
+    - person
+  is_correct: true
+
+- name: Ivan Ivanovich Ivanov spouseOf Anna Ivanova
+  kind: relation
+  schema: spouseOf_schema
+  domain:
+    - Ivan Ivanovich Ivanov
+  range:
+    - Anna Ivanova
+  is_correct: true
