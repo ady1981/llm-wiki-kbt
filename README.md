@@ -1,4 +1,4 @@
-# Schema-based wiki knowledge bases for an LLM agent
+# Schema-based LLM Wiki knowledge base for an LLM agent
 
 Русская версия: [README.ru.md](README.ru.md) · 简体中文: [README.zh-CN.md](README.zh-CN.md)
 
@@ -83,4 +83,4 @@ Early stage: the base ontology is at version 0.4.0 and still changes. The rules 
 
 ## License
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE). Free for noncommercial and personal use; commercial use requires a separate license — see [COMMERCIAL.md](COMMERCIAL.md).

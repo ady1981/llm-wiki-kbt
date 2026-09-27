@@ -83,4 +83,4 @@ TODO
 
 ## 许可证
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE)。非商业及个人使用免费；商业使用需要单独的许可证 — 参见 [COMMERCIAL.md](COMMERCIAL.md)。
