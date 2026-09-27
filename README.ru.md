@@ -1,4 +1,4 @@
-# Вики базы знаний на схемах для LLM-агента
+# LLM Wiki база знаний на схемах для LLM-агента
 
 English version: [README.md](README.md) · 简体中文: [README.zh-CN.md](README.zh-CN.md)
 
@@ -83,4 +83,4 @@ TODO
 
 ## Лицензия
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE). Бесплатно для некоммерческого и личного использования; коммерческое использование требует отдельной лицензии — см. [COMMERCIAL.md](COMMERCIAL.md).
