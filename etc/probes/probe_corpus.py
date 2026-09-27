@@ -14,6 +14,14 @@ ROOT = Path(_POSITIONAL[0]).resolve() if _POSITIONAL else Path(__file__).resolve
 FULL = "--full" in sys.argv      # keep complete finding lists in the JSON report instead of the first 40 per code
 BASE = "meta_ontology"
 
+# the shared corpus engine (`lib/wiki_corpus.py`, the same code `etc/entity_ctl.py`
+# runs on) comes from the script's own repository, whatever corpus root is under review
+_SCRIPT_ROOT = Path(__file__).resolve().parents[2]
+if str(_SCRIPT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_ROOT))
+
+from lib import wiki_corpus as wc
+
 findings = defaultdict(list)
 
 
@@ -388,10 +396,10 @@ def main():
             # either via a non-empty `essentialAttributes` or via a `description` that
             # supplements the definition (translated entities restate a justified base entity)
             if nm not in w["translated"]:
-                ea = e.get("essentialAttributes")
+                ea = wc.essential_attributes_of(e)
                 desc = (e.get("description") or "").strip()
                 defn = (e.get("definition") or "").strip()
-                justified = (isinstance(ea, dict) and bool(ea)) or (bool(desc) and desc != defn)
+                justified = bool(ea) or (bool(desc) and desc != defn)
                 if not justified:
                     add("entity.necessity_unjustified", f)
             if not sch:
@@ -403,7 +411,7 @@ def main():
                     add("entity.schema_is_not_entity_schema", f"{f}: {sch}")
                 names = [s["name"] for s in chain(schemas, sch)]
                 if "NSEntity_schema" in names:
-                    ns = (e.get("accidentalAttributes") or {}).get("entityNamespace")
+                    ns = wc.accidental_attributes_of(e).get("entityNamespace")
                     if not ns:
                         add("entity.no_entityNamespace", f)
                 # required nested keys of an attribute: `hasAttribute` is permissive, so its
@@ -571,7 +579,7 @@ def main():
         for nm, e in w["entities"].items():
             if nm in w["translated"]:
                 continue
-            stack = (e.get("accidentalAttributes") or {}).get("definitionMethodStack") or {}
+            stack = wc.accidental_attributes_of(e).get("definitionMethodStack") or {}
             node = stack.get(nm)
             if isinstance(node, str) and node.strip():
                 if node not in allowed_methods:
@@ -610,7 +618,7 @@ def main():
         for inst, classes in w["inst_of"].items():
             for c in classes:
                 ent = base["entities"].get(c) or w["entities"].get(c) or {}
-                if (ent.get("accidentalAttributes") or {}).get("admitsDirectInstances") is False:
+                if wc.accidental_attributes_of(ent).get("admitsDirectInstances") is False:
                     add("sem.instanceOf_range_not_instantiable", f"{wname}: {inst} instanceOf {c}")
 
         # disjointness: nothing may sit under both sides
@@ -706,20 +714,20 @@ def main():
 
         # identification commitment: `isIdentifiedByEssentialAttributes: true` set on a class
         # is inherited by every subclass and by every instance of the class or of any subclass.
-        # The flag is looked up base-first: a base entity re-declared as a translated item must
-        # not mask the base commitment.
-        flagged = set()
-        for nm2 in set(base["entities"]) | set(w["entities"]):
-            ent2 = base["entities"].get(nm2) or w["entities"].get(nm2) or {}
-            if (ent2.get("essentialAttributes") or {}).get("isIdentifiedByEssentialAttributes") is True:
-                flagged.add(nm2)
-        growing = True
-        while growing:                                    # close downward over subclassOf
-            growing = False
-            for child, parents in sub.items():
-                if child not in flagged and set(parents) & flagged:
-                    flagged.add(child)
-                    growing = True
+        # The effective flag value is calculated by the shared lib expansion — the same code
+        # `entity_ctl expand` uses — over the merged class+instance edges; the lookup is
+        # base-first: a base entity re-declared as a translated item must not mask the base
+        # commitment.
+        edges = defaultdict(set)
+        for src in (sub, inst_of):
+            for k, v in src.items():
+                edges[k] |= v
+
+        def flag_lookup(nm2):
+            return base["entities"].get(nm2) or w["entities"].get(nm2)
+
+        flagged = {nm2 for nm2 in set(base["entities"]) | set(w["entities"])
+                   if wc.identification_flag_in_effect(nm2, edges, flag_lookup) is True}
 
         def committed_above(nm2):
             hit = set(anc.get(nm2, ()) or set()) & flagged           # class channel
@@ -729,31 +737,25 @@ def main():
                 hit |= (anc.get(c, ()) or set()) & flagged
             return hit
 
-        def is_committed(nm2):
-            return nm2 in flagged or bool(committed_above(nm2))
-
         # entity identification by essential attributes: every entity whose commitment is in
         # effect — the flag set explicitly, or inherited through the subclass/instance channel
         # — is uniquely identified by the values of its essential attributes within its class.
         # A `sameIdentityAs` synonym and its origin are one entity, so the identity group counts
         # once (collapsed through `reps`) and is never a duplicate of itself. The flag itself is
         # an essential attribute but is normalised away: it is effective on every compared entity.
-        def essential_values(e):
-            return {k: v for k, v in (e.get("essentialAttributes") or {}).items()
-                    if k != "isIdentifiedByEssentialAttributes"}
-
         committed = {}
         for nm, e in w["entities"].items():
-            if nm in w["translated"] or not is_committed(nm):
+            if nm in w["translated"] or nm not in flagged:
                 continue
             committed.setdefault(e.get("schema"), {}).setdefault(reps.get(nm, nm), (nm, e))
         for sch, by_rep in sorted(committed.items()):
             for r1, (_, e1) in sorted(by_rep.items()):
                 peers = sorted(f"{by_rep[r2][0]} ({by_rep[r2][1]['__file']})" for r2 in by_rep
-                               if r2 != r1 and essential_values(by_rep[r2][1]) == essential_values(e1))
+                               if r2 != r1 and wc.identification_comparison_values(by_rep[r2][1])
+                               == wc.identification_comparison_values(e1))
                 if peers:
-                    inherited = "" if (e1.get("essentialAttributes") or {}).get(
-                        "isIdentifiedByEssentialAttributes") is True else " (commitment inherited)"
+                    inherited = "" if wc.essential_attributes_of(e1).get(
+                        wc.IDENTIFICATION_FLAG) is True else " (commitment inherited)"
                     add("entity.essential_values_not_unique",
                         f"{e1['__file']}: same essential values as {', '.join(peers)}{inherited}")
 
@@ -761,7 +763,7 @@ def main():
         for nm2, e2 in w["entities"].items():
             if nm2 in w["translated"]:
                 continue
-            if (e2.get("essentialAttributes") or {}).get("isIdentifiedByEssentialAttributes") is not False:
+            if wc.essential_attributes_of(e2).get(wc.IDENTIFICATION_FLAG) is not False:
                 continue
             # the commitment is shared identity-wide: a synonym is checked together with its origin
             group = [nm2] + [m for m, r2 in reps.items() if r2 == reps.get(nm2, nm2) and m != nm2]

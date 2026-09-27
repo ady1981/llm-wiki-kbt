@@ -111,6 +111,11 @@ A wiki `wikis/{wiki}` folder consist of:
 - all probes always exit 0 — they are review tools, not a CI gate; to gate, fail when the counts of chosen finding codes are non-zero
 - finding codes are grouped as `io.*`, `yaml.*`, `config.*`, `schema.*`, `entity.*`, `relation.*`, `sem.*` (documented in `etc/probes/README.md`)
 
+### Shared corpus library
+
+- `lib/wiki_corpus.py` — the generic corpus engine: wiki loading, scope resolution, the subclass/instance edge maps, the schema stacks, the essential-attribute expansion (an entity's own values plus every missing value of its parents, nearest first, idempotent — `expanded_essential_attributes`) and the raw attribute accessors (`essential_attributes_of`, `accidental_attributes_of`)
+- both tools use it: `etc/entity_ctl.py` is its CLI, and `etc/probes/probe_corpus.py` calculates the effective values of `essentialAttributes` (the identification commitment flag) with the same expansion code and reads both attribute maps through the same accessors
+
 ### Entity control utility
 
 - `etc/entity_ctl.py` is a read-only inspection utility for entity items (stdout only):
