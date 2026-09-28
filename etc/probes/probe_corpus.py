@@ -774,6 +774,76 @@ def main():
                     add("entity.essential_values_not_unique",
                         f"{e1['__file']}: same essential values as {', '.join(peers)}{inherited}")
 
+        # class-level uniqueness of the essential attribute values: for every class, its direct
+        # subclass-entities and direct instance-entities whose commitment is in effect are
+        # uniquely identified by their essential attribute values — no two members of one class
+        # may share the same combination of essential attribute values, whatever item schemas
+        # declare them (a collision the schema-level check above cannot see when the members
+        # use different schemas, or when a derived wiki's member collides with a base member).
+        # The members are resolved in the wiki's whole scope universe, but a collision is
+        # reported only by a wiki that owns a colliding member or the class itself: the base
+        # wiki reports the pairs of its own graph, and a derived wiki never re-reports a
+        # base-internal pair. The same declared-value comparison applies: the flag is
+        # normalised away, a `sameIdentityAs` identity group counts once (collapsed through
+        # `reps`) and a translated entity is excluded. The default `subclassOf entity` edges
+        # are not materialised (the same explicit graph every other check of the loop uses),
+        # so a class's members are its explicitly asserted direct subclasses and instances.
+        direct_children = defaultdict(set)   # class -> direct subclass entities
+        for child, parents in sub.items():
+            for p in parents:
+                direct_children[p].add(child)
+        direct_instances = defaultdict(set)  # class -> direct instance entities
+        for inst, classes in inst_of.items():
+            for c in classes:
+                direct_instances[c].add(inst)
+        # the members are resolved in the whole universe, so the commitment is calculated over
+        # the universe names too (the shared lib expansion, own-first lookup — unlike the
+        # base-first `flagged` above, whose name coverage is base+own only)
+        universe_flagged = {nm2 for nm2 in w["universe"]
+                            if wc.identification_flag_in_effect(nm2, edges, w["universe"].get) is True}
+
+        def own_entity(nm2):
+            return nm2 in w["entities"] and nm2 not in w["translated"]
+
+        for c in sorted(set(direct_children) | set(direct_instances)):
+            by_rep, own_members = {}, defaultdict(list)
+            for nm in sorted(direct_children[c] | direct_instances[c]):
+                if nm in w["translated"] or nm not in universe_flagged:
+                    continue
+                e = w["universe"].get(nm)
+                if not isinstance(e, dict):
+                    continue
+                rep = reps.get(nm, nm)
+                by_rep.setdefault(rep, (nm, e))
+                if own_entity(nm):
+                    own_members[rep].append(nm)
+            if len(by_rep) < 2:
+                continue
+            for r1 in sorted(by_rep):
+                n1, e1 = by_rep[r1]
+                peer_reps = sorted(r2 for r2 in by_rep if r2 != r1
+                                   and wc.identification_comparison_values(by_rep[r2][1])
+                                   == wc.identification_comparison_values(e1))
+                if not peer_reps:
+                    continue
+                peers = ", ".join(f"{by_rep[r2][0]} ({by_rep[r2][1]['__file']})" for r2 in peer_reps)
+                # the wiki owns a colliding member: one finding per own member of the group
+                for nm in own_members.get(r1, ()):
+                    e = w["entities"][nm]
+                    inherited = "" if wc.essential_attributes_of(e).get(
+                        wc.IDENTIFICATION_FLAG) is True else " (commitment inherited)"
+                    add("entity.essential_values_not_unique_in_class",
+                        f"{e['__file']}: same essential values as {peers} under class '{c}'{inherited}")
+                # the wiki owns the class while no member of the colliding pair is its own:
+                # one finding per pair, attributed to the class entity's file
+                if own_entity(c) and not own_members.get(r1) \
+                        and not any(own_members.get(r2) for r2 in peer_reps):
+                    for r2 in peer_reps:
+                        if by_rep[r2][0] > n1:
+                            add("entity.essential_values_not_unique_in_class",
+                                f"{w['entities'][c]['__file']}: members '{n1}' and "
+                                f"'{by_rep[r2][0]}' share the same essential values")
+
         # an explicit `false` under a committed class overwrites an inherited defined value
         for nm2, e2 in w["entities"].items():
             if nm2 in w["translated"]:
