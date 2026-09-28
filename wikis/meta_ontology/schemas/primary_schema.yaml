@@ -119,6 +119,30 @@
           description: |
             The meta parameters of the entity: item-level annotations that do not affect the entity's identity and are not inherited along the parent chains (unlike `essentialAttributes` and `accidentalAttributes`). The object may be empty; child entity schemas specify the concrete meta keys as extra JSONSchema extensions (`allowExtraRuleParameterJSONSchema`). Typical keys are `entityNamespace` and `admitsDirectInstances` (see `NSEntity_schema`).
           type: object
+          properties:
+            sources:
+              type: array
+              description: Source passages the entity's content was drawn from.
+              items:
+                type: object
+                properties:
+                  passage:
+                    type: string
+                    description: A used passage taken from the source.
+                  reference:
+                    type: object
+                    properties:
+                      linkType:
+                        type: string
+                        enum: [file, HRef]
+                        description: "`file` — a locally accessible file; `HRef` — an Internet link."
+                      link:
+                        type: string
+                        description: A reference to the file or a link to an Internet resource.
+                    required: [linkType, link]
+                    additionalProperties: false
+                required: [passage, reference]
+                additionalProperties: false
           additionalProperties: true
 - name: relation_schema
   extends: item_schema

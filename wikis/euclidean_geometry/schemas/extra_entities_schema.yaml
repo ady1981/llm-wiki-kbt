@@ -1,16 +1,3 @@
-- name: geometryNamespacedEntity_schema
-  extends: NSEntity_schema
-  description: |
-    - An entity schema for euclidean geometry entities
-    - Every geometry entity carries the meta parameter `entityNamespace: geometry` and a `source` web link to its authoritative reference
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: source
-        JSONSchema:
-          description: The authoritative web source URL for this entity (Wikipedia or Wikidata).
-          type: string
-
 - name: geometric_object_schema
   extends: mathematical_object_schema
   description: |
