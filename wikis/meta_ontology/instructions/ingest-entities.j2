@@ -1,0 +1,27 @@
+For 'euclidean_geometry' wiki.
+- read '@wikis/euclidean_geometry/etc/raw/001.note.md'
+- loop until the information is not fully interpreted (the full text is not covered):
+  - identify entities in the text:
+    - for every new {entity} candidate:
+      - consider a hypothesis: 'The necessity for the creation of the {entity} is justificated'
+      - prove or disprove the hypothesis and write result as wiki entities into '@wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.reasoning_log.yaml' as JSON array of items (see @wikis/euclidean_geometry/examples/)
+      - if the hypothesis is:
+        - true:
+          - if the {entity} is an instance?:
+            - false: create an extra class entity for the {entity} in the wiki (including the source item with the passage and file reference)
+            - true:
+              - is there existing class entity for the instance {entity}?:
+                - true: create an extra instance entity for the {entity} and 'instanceOf' relation for the instance entity to existing class entity (including the source item with the passage and file reference)
+                - false:
+                  - create an extra class entity for the {entity} in the wiki (including the source item with the passage and file reference)
+                  - create an extra instance entity for the {entity} and 'instanceOf' relation for the instance entity to class entity (including the source item with the passage and file reference)
+        - false: try to append the information to the wiki base as relational information
+    - for existing entity and relational information:
+      - identify relations in the text:
+        - for every new {relation} item candidate:
+          - identify {domain} and {range} entities for the relation item
+          - create extra relation schema item (if it is necessary) and relation item (if it is necessary) for the {relation} in the wiki
+          - append the used passage into the {domain} and {range} entities into the 'description' field. Also append the info into the 'source' field of the entities
+{{output_specification}}
+- don't read other files
+- don't read the git history

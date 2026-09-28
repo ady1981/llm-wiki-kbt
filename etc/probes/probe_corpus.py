@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Review probe for a wiki: checks the YAML corpus against the rules
-the repository states about itself (AGENTS.md, primary_schema, axiom entities)."""
+the repository states about itself (AGENTS.md, primary_schema, axiom entities).
+With `--file ITEMS.yaml --wiki WIKI` it additionally probes the items of a YAML
+item collection (an `examples/*.yaml` list or one single item) in the context
+of the named wiki: the wiki's item schemas resolve the items' schemas, its
+scope and universe resolve their endpoints and guards."""
+import argparse
 import json
 import sys
 from collections import Counter, defaultdict
@@ -8,15 +13,16 @@ from pathlib import Path
 
 import yaml
 
-# repo root: explicit argument, otherwise two levels up from etc/probes/
-_POSITIONAL = [a for a in sys.argv[1:] if not a.startswith("--")]
-ROOT = Path(_POSITIONAL[0]).resolve() if _POSITIONAL else Path(__file__).resolve().parents[2]
-FULL = "--full" in sys.argv      # keep complete finding lists in the JSON report instead of the first 40 per code
+# repo root: the optional positional argument, otherwise two levels up from
+# etc/probes/; `main()` assigns it from the parsed arguments (`rel()` and the
+# loaders below read it lazily)
+_SCRIPT_ROOT = Path(__file__).resolve().parents[2]
+ROOT = _SCRIPT_ROOT
+FULL = False    # keep complete finding lists in the JSON report instead of the first 40 per code
 BASE = "meta_ontology"
 
 # the shared corpus engine (`lib/wiki_corpus.py`, the same code `etc/entity_ctl.py`
 # runs on) comes from the script's own repository, whatever corpus root is under review
-_SCRIPT_ROOT = Path(__file__).resolve().parents[2]
 if str(_SCRIPT_ROOT) not in sys.path:
     sys.path.insert(0, str(_SCRIPT_ROOT))
 
@@ -76,6 +82,92 @@ def load(path):
 
 def rel(p):
     return str(Path(p).relative_to(ROOT)).replace("\\", "/")
+
+
+# ---------- items of a --file collection ------------------------------------------------
+def file_rel(path):
+    """Message path of a `--file` item: relative to the corpus root, plain when outside it."""
+    try:
+        return rel(path)
+    except ValueError:
+        return str(path)
+
+
+def load_probe_file(path):
+    """Items of a `--file` collection with the probe's own loading findings.
+
+    A YAML list of items (as the `examples/*.yaml` files hold) or one single
+    item; every item must carry `name` and `kind` (`entity` or `relation`). A
+    file under the corpus root is read by the probe's loader, so its BOM, CRLF
+    and duplicate-key findings fire for the file as for any corpus file. The
+    layout-only metadata is normalised here: `__stem` mirrors the item name
+    and a relation's `__dir` mirrors its schema type, because an item of a
+    collection owns no file of its own.
+    """
+    path = Path(path)
+    fre = file_rel(path)
+    if path.is_relative_to(ROOT):
+        data = load(path)
+    else:
+        try:
+            data = wc.load_yaml(path)
+        except wc.CorpusError as e:
+            add("io.error", str(e))
+            return None
+    if data is None:
+        return None
+    items = [data] if isinstance(data, dict) else data
+    if not isinstance(items, list):
+        add("yaml.file_not_list", fre)
+        return None
+    entities, relations, seen = {}, [], set()
+    for item in items:
+        if not isinstance(item, dict) or not item.get("name") \
+                or item.get("kind") not in ("entity", "relation"):
+            add("yaml.file_item_malformed", f"{fre}: {str(item)[:80]}")
+            continue
+        nm = str(item["name"])
+        if nm in seen:
+            add("yaml.file_duplicate_item", f"{fre}: {nm}")
+            continue
+        seen.add(nm)
+        item["__file"] = fre
+        item["__stem"] = nm
+        item["__from_file"] = True
+        if item["kind"] == "relation":
+            sch = item.get("schema")
+            item["__dir"] = sch[:-7] if isinstance(sch, str) and sch.endswith("_schema") else sch
+            relations.append(item)
+        else:
+            entities[nm] = item
+    return {"entities": entities, "relations": relations}
+
+
+def merge_file_items(wikis, wiki_name, file_arg):
+    """Merge the items of a `--file` into its target wiki before the validation pass.
+
+    The wiki is the context of the file's items: its `items_schema` chain
+    resolves their schemas, its scope and universe resolve their endpoints and
+    guards. A file entity that would shadow a same-named wiki entity is
+    reported and skipped: the probe must not silently alter what the wiki
+    itself asserts.
+    """
+    try:
+        path = wc.resolve_file_path(ROOT, file_arg).resolve()
+    except wc.CorpusError as e:
+        add("io.error", str(e))
+        return
+    loaded = load_probe_file(path)
+    if loaded is None:
+        return
+    w = wikis[wiki_name]
+    for nm, item in loaded["entities"].items():
+        if nm in w["entities"]:
+            add("entity.duplicate_name_in_wiki",
+                f"{item['__file']} vs {w['entities'][nm]['__file']}")
+            continue
+        w["entities"][nm] = item
+    w["relations"].extend(loaded["relations"])
 
 
 # ---------- schemas -------------------------------------------------------------------
@@ -331,7 +423,34 @@ def rel_neighborhood(relations, x, reps, sym_types):
     return sigs
 
 
+def parse_args():
+    ap = argparse.ArgumentParser(
+        description="Corpus review probe: checks the YAML corpus against the rules "
+                    "the repository states about itself.")
+    ap.add_argument("root", nargs="?", help="repository root (default: two levels up from this file)")
+    ap.add_argument("--file", metavar="ITEMS_YAML",
+                    help="YAML file with items (a list or one item) to additionally probe in "
+                         "the context of --wiki (an examples/*.yaml collection)")
+    ap.add_argument("--wiki", metavar="WIKI",
+                    help="wiki folder name under wikis/: the context of the --file items (its "
+                         "item schemas, scope and universe); required together with --file")
+    ap.add_argument("--full", action="store_true",
+                    help="keep complete finding lists in the JSON report instead of the first 40 per code")
+    args = ap.parse_args()
+    if args.file and not args.wiki:
+        ap.error("--file requires --wiki")
+    if args.wiki and not args.file:
+        ap.error("--wiki is only used together with --file")
+    return args
+
+
 def main():
+    global ROOT, FULL
+    args = parse_args()
+    if args.root:
+        ROOT = Path(args.root).resolve()
+    FULL = args.full
+
     wikis = {}
     for wdir in sorted((ROOT / "wikis").iterdir()):
         if wdir.is_dir():
@@ -341,6 +460,14 @@ def main():
         # keyed by the dir name, like every wiki: `wiki_corpus` resolves the
         # scope names (`entity_scope`) through the dir-name keys
         wikis[tpl.name] = load_wiki(tpl)
+
+    if args.file:
+        if args.wiki not in wikis:
+            sys.exit(f"error: unknown --wiki '{args.wiki}': no such wiki under wikis/")
+        # the file's items join the target wiki before the validation pass, so
+        # its schemas, scope, universe and the subclass/instance graphs cover
+        # them from the start
+        merge_file_items(wikis, args.wiki, args.file)
 
     base = wikis[BASE]
     stats = {}
@@ -393,7 +520,9 @@ def main():
             if e.get("name") is None:
                 if e.get("constructedNameTemplate") is None:
                     add("entity.no_name", f)
-            elif e["name"] != e["__stem"]:
+            # an item of a --file collection owns no file of its own, so the
+            # filename layout check does not apply to it
+            elif e["name"] != e["__stem"] and not e.get("__from_file"):
                 add("entity.name_ne_filename", f"{f}: name={e['name']!r}")
             if e.get("kind") != "entity":
                 add("entity.kind_not_entity", f"{f}: kind={e.get('kind')!r}")
@@ -498,7 +627,9 @@ def main():
             rtype = sch[:-7] if sch.endswith("_schema") else sch
             if rtype != r["__dir"]:
                 add("relation.dir_ne_schema", f"{f}: schema={sch}")
-            if r.get("name") != r["__stem"]:
+            # an item of a --file collection owns no file of its own, so the
+            # filename layout check does not apply to it
+            if r.get("name") != r["__stem"] and not r.get("__from_file"):
                 add("relation.name_ne_filename", f"{f}: name={r.get('name')!r}")
             expect = f"{', '.join(map(str, d))} {rtype} {', '.join(map(str, g))}"
             if r.get("name") and r["name"] != expect:

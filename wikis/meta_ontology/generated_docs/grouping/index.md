@@ -18,6 +18,7 @@ The foundational classification primitives used to classify and schema every oth
 - symmetry attribute
 - ID attribute
 - wikidataItemID
+- canonicalInstanceName
 
 Concept semantics:
 

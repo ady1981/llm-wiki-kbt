@@ -1,0 +1,15 @@
+name: canonicalInstanceName
+schema: ID_attribute_schema
+kind: entity
+definition: The essential attribute that carries the canonical name uniquely identifying an individual instance where no external identifier such as a Wikidata item exists.
+description: |
+  - A generic local ID attribute: it identifies an individual instance by its canonical construction label
+  - Classes record their identity in `wikidataItemIDStack`; an instance without a Wikidata item records its canonical name in this attribute
+essentialAttributes:
+  isIdentityConstitutive: true
+  IDContent: canonical instance name
+meta:
+  entityNamespace: meta
+accidentalAttributes:
+  definitionMethodStack:
+    canonicalInstanceName: genus differentia definition

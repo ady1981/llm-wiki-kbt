@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Reasoning log",
+  "description": "Reasoning log for ingesting a source note: one entry per entity candidate, recording the necessity hypothesis, its verdict, the abstraction level, the action taken and the grounding source passage.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "hypothesis",
+      "result",
+      "isInstance",
+      "existingClass",
+      "action",
+      "reasoning",
+      "source"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Name of the entity candidate."
+      },
+      "hypothesis": {
+        "type": "string",
+        "description": "The necessity hypothesis considered for the candidate."
+      },
+      "result": {
+        "type": "boolean",
+        "description": "Verdict of the hypothesis: true if the creation is justified, false otherwise."
+      },
+      "isInstance": {
+        "type": "boolean",
+        "description": "Abstraction level of the candidate: true for an individual instance, false for a general kind/class."
+      },
+      "existingClass": {
+        "type": ["string", "null"],
+        "description": "Name of the existing wiki class the candidate belongs to, or null when no existing class applies."
+      },
+      "action": {
+        "type": "string",
+        "description": "Action taken as a result of the verdict."
+      },
+      "reasoning": {
+        "type": "string",
+        "description": "Justification of the verdict."
+      },
+      "source": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["passage", "reference"],
+        "properties": {
+          "passage": {
+            "type": "string",
+            "description": "Passage from the source that grounds the decision."
+          },
+          "reference": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["linkType", "link"],
+            "properties": {
+              "linkType": {
+                "type": "string",
+                "description": "Kind of the reference link."
+              },
+              "link": {
+                "type": "string",
+                "description": "Reference target (e.g. a file path)."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
