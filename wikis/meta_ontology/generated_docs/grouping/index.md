@@ -112,6 +112,9 @@ Reasoning:
 - induction principle
 - rule
 - rule of inference
+- modus ponens
+- syllogism
+- substitution
 - argument
 - propositional argument
 - quantified argument

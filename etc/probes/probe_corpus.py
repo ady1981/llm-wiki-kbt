@@ -338,7 +338,9 @@ def main():
             wikis[wdir.name] = load_wiki(wdir)
     tpl = ROOT / "etc" / "wiki-template"
     if tpl.is_dir():
-        wikis["__template__"] = load_wiki(tpl)
+        # keyed by the dir name, like every wiki: `wiki_corpus` resolves the
+        # scope names (`entity_scope`) through the dir-name keys
+        wikis[tpl.name] = load_wiki(tpl)
 
     base = wikis[BASE]
     stats = {}
@@ -350,13 +352,16 @@ def main():
         w["schemas"] = schemas
         lint_schemas(schemas, only_under=f"wikis/{wname}/")
 
-        # A translated entity restates a base entity through annotative
-        # `translatedEntity_schema` attributes only; it is connected through the
-        # base wiki's relation items and is not a divergent shadow.
+        # A translated entity restates a same-named entity of its origin wiki through
+        # annotative translation attributes only; it is connected through the origin
+        # wiki's relation items and is not a divergent shadow. Any entity schema whose
+        # chain requires `name_translation` marks a translated restatement — the base
+        # `translatedEntity_schema` and the wiki-local variants
+        # (`translatedGeometryEntity_schema`, `translatedPersonalLifeEntity_schema`) alike.
         w["translated"] = {
             nm for nm, e in w["entities"].items()
             if e.get("schema") in schemas
-            and any(s["name"] == "translatedEntity_schema" for s in chain(schemas, e["schema"]))
+            and schema_requires(schemas, e["schema"], "name_translation")
         }
 
         # the perspective instance is resolved in the wiki's own `entities/` first,
@@ -367,8 +372,15 @@ def main():
                 and not (base["dir"] / "entities" / poc).exists():
             add("config.perspective_file_missing", f"{wname}: {poc}")
 
-        # visible entity universe: own + base (wikis are 'considered under the meta_ontology')
+        # the wiki's scope: itself plus every wiki its config links (the same scope
+        # `entity_ctl` resolves names in); the base joins the scope transitively
+        w["scope"] = wc.entity_scope(w, wikis)
+
+        # visible entity universe: the wiki plus its config-linked wikis, on top of
+        # the base; the wiki's own items take precedence over the linked items
         universe = dict(base["entities"])
+        for scope_name in w["scope"]:
+            universe.update(wikis[scope_name]["entities"])
         universe.update(w["entities"])
         w["universe"] = universe
 
@@ -546,12 +558,17 @@ def main():
         w.update(inst_of=inst_of, sub=sub, part=part, haspart=haspart, disjoint=disjoint,
                  sameid=sameid)
 
-    # ---------- semantic checks: evaluate every wiki on top of the base graph ----------
+    # ---------- semantic checks: evaluate every wiki on the graph of its scope ----------
     for wname, w in wikis.items():
         b = base
         sub = defaultdict(set)
         inst_of = defaultdict(set)
-        for src in ({BASE: b, wname: w}).values():
+        # the wiki is evaluated on the class/instance graph of its whole scope (itself
+        # plus every wiki its config links), not just base + own: the scope graph carries
+        # the `instanceOf` edges that decide the instance-level `domainGuard`/`rangeGuard`
+        # checks of the wiki's own relation items
+        for scope_name in w["scope"]:
+            src = wikis[scope_name]
             for k, v in src["sub"].items():
                 sub[k] |= v
             for k, v in src["inst_of"].items():
@@ -590,8 +607,8 @@ def main():
                 add("entity.definitionMethod_missing",
                     f"{e['__file']}: accidentalAttributes.definitionMethodStack.{nm}")
 
-        # Report only what this wiki itself asserts: every wiki is evaluated on top of the base
-        # graph, and the base findings must not be counted again for each importing wiki.
+        # Report only what this wiki itself asserts: every wiki is evaluated on the graph of
+        # its scope, and the scope findings must not be counted again for each member wiki.
         own_inst = set(w["inst_of"])
         own_classes = set(anc) if wname == BASE else set(w["sub"])
 
@@ -642,7 +659,7 @@ def main():
                     add("sem.disjointness_violated_by_instance", f"{wname}: instance '{inst}' under '{a}' and '{bb}' ({f})")
 
         # partOf / hasPart duality (dual relation consistency axiom)
-        if wname != "__template__":
+        if wname != tpl.name:
             p_pairs = {(a, x) for a, xs in w["part"].items() for x in xs}
             h_pairs = {(x, a) for a, xs in w["haspart"].items() for x in xs}  # normalised to (part, whole)
             stats.setdefault(wname, {})["partOf_pairs"] = len(p_pairs)

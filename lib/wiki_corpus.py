@@ -23,6 +23,9 @@ Semantics of the attribute calculation
   calculation; `inherited_essential_attributes` binds it to a wiki scope.
 - `accidentalAttributes` are not inherited: `accidental_attributes_of`
   returns the entity's own raw map.
+- `build_expanded` appends the derived `isClass` field to an entity item:
+  `true` for a class (any entity that is not an instance) and `false` for an
+  instance (the domain of an `instanceOf` item); relation items do not get it.
 - `*_translation` wikis are out of scope of the CLI helpers.
 """
 import copy
@@ -156,7 +159,7 @@ def add_instance_edges(item, edges, instances, instance_edges):
 
 
 def scoped_subclass_map(wikis, scope, file_items=None):
-    """Edge maps of the scope: merged parent edges and `instanceOf` edges.
+    """Edge maps of the scope: merged parent edges, `instanceOf` edges and instances.
 
     The first map links each entity name to its direct parents in scope:
     explicit `subclassOf` items plus the AGENTS.md default rule: every class
@@ -166,6 +169,9 @@ def scoped_subclass_map(wikis, scope, file_items=None):
     `get_classes` walk from the instance up its class chain.
     The second map links each instance to its `instanceOf` classes only;
     `expand` uses it to append the `instanceOfClass` field of an instance.
+    The third value is the set of instance names (the domains of the
+    `instanceOf` items, with or without a `range`); `expand` uses it to
+    calculate the `isClass` field of an entity.
     The items of a `--file` join the wiki items of the scope; a file item
     takes precedence over a same-named wiki entity in data lookups.
     """
@@ -200,7 +206,7 @@ def scoped_subclass_map(wikis, scope, file_items=None):
         for name in file_items["entities"]:
             if name != DEFAULT_SUPERCLASS and name not in instances:
                 edges.setdefault(name, set()).add(DEFAULT_SUPERCLASS)
-    return edges, instance_edges
+    return edges, instance_edges, instances
 
 
 def entity_in_scope(name, scope, wikis, file_entities=None):
@@ -292,6 +298,8 @@ def config_linked_wikis(primary, wikis):
     order, seen, queue = [], {primary["dir"].name}, [primary["config"]]
     while queue:
         config = queue.pop(0)
+        if not isinstance(config, dict):
+            continue
         for p in config.get("items_schema") or []:
             wname = wiki_root_of(p)
             if wname is None or wname in seen:
@@ -422,11 +430,13 @@ def build_expanded(root, name, wiki_arg, wikis, file_items=None):
     if data.get("kind") != "relation":
         scope = entity_scope(primary, wikis)
         file_entities = file_items["entities"] if file_items is not None else None
-        edges, instance_edges = scoped_subclass_map(wikis, scope, file_items)
+        edges, instance_edges, instances = scoped_subclass_map(wikis, scope, file_items)
         essentials = inherited_essential_attributes(name, edges, scope, wikis, file_entities)
         if essentials:
             out["essentialAttributes"] = essentials
         classes = sorted(instance_edges.get(name, ()))
         if classes and "instanceOfClass" not in out:
             out["instanceOfClass"] = classes[0] if len(classes) == 1 else classes
+        if "isClass" not in out:
+            out["isClass"] = name not in instances
     return out

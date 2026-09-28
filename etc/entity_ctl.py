@@ -53,6 +53,10 @@ The instance channel
 - ``expand`` also appends the ``instanceOfClass`` field to the result for an
   instance: the name of its single ``instanceOf`` class, or the sorted list of
   names when the instance has several ``instanceOf`` classes.
+- ``expand`` appends the derived ``isClass`` field to every entity item:
+  ``true`` for a class (an entity that is not an instance) and ``false`` for
+  an instance (the domain of an ``instanceOf`` item); relation items do not
+  get the field.
 - ``get_classes`` therefore lists, for an instance, its ``instanceOf`` classes
   plus their superclasses, along with the superclasses of the instance's
   explicit ``subclassOf`` items, if any.
@@ -93,6 +97,10 @@ Semantics of ``expand``
   default superclass rule does not apply to it. An instance also gets the
   extra ``instanceOfClass`` field: its ``instanceOf`` class name, or the
   sorted list of the names when there are several.
+- ``isClass`` is the derived class/instance discriminator added to every
+  entity item: ``true`` when the item is a class (not the domain of any
+  ``instanceOf`` item in scope) and ``false`` when it is an instance.
+  Relation items do not get the field.
 - ``accidentalAttributes`` are not inherited.
 - ``*_translation`` wikis are out of scope.
 
@@ -191,7 +199,7 @@ def cmd_get_classes(args):
     else:
         primary, _ent, _source_wiki = wc.locate_entity(ROOT, args.entity, args.wiki, wikis)
     scope = wc.entity_scope(primary, wikis)
-    edges, _instance_edges = wc.scoped_subclass_map(wikis, scope, file_items)
+    edges, _instance_edges, _instances = wc.scoped_subclass_map(wikis, scope, file_items)
     names = wc.superclass_closure(args.entity, edges)
     fmt = normalize_format(args.format)
     if fmt == "json":
