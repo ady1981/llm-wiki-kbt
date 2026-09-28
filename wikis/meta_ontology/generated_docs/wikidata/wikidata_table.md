@@ -29,6 +29,7 @@
 | relational context | The network of relationships and contextual connections that an entity has with other entities, systems, or frameworks within which it exists and is interpreted. | — | — | — |
 | purpose of consideration | The goal or motivation that determines the direction and focus of reasoning activities within a perspective of consideration. | — | — | — |
 | methodological approach | The systematic framework of methods, techniques, and procedures used to analyze, interpret, and reason about a subject within a specific perspective. | — | — | — |
+| instruction | A normative directive that conveys a course of action to be carried out by the audience it addresses. | Q12772763 | instruction | message intended to convey a course of action for the audience to follow |
 | aspect | A distinct feature, character, or element of something that can be considered or examined separately. Aspects represent the ways in which a thing manifests or reveals itself when viewed from a particular angle within a perspective of consideration. | — | — | — |
 | facet | A specific facet or characteristic that belongs to or is part of an aspect | — | — | — |
 | role | A relationally specified position, status or function that an entity has with respect to other entities within a context or process, determined by those relations rather than by intrinsic features of its bearer; the bearer can gain or lose the role without changing its identity | Q4897819 | role | identity of an item in relation to another specified item |

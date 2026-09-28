@@ -893,6 +893,23 @@
               type: boolean
               description: Whether the item prescribes or determines how something is to be done, generated, or evaluated (as opposed to describing how it is).
 
+- name: instruction_schema
+  extends: rule_schema
+  description: |
+    - A directive, not a declarative statement: an instruction conveys a course of action and carries no truth value, unlike a `proposition`
+    - Extends `rule_schema` because both are normative; an instruction is additionally directed to the audience that is to follow it
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - conveysCourseOfAction
+          properties:
+            conveysCourseOfAction:
+              type: boolean
+              description: Whether the directive conveys a course of action for its audience to follow.
+
 - name: occurrence_schema
   extends: NSEntity_schema
   extraItemSchemaRules:

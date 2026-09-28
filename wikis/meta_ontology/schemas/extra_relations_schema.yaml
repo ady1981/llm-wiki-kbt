@@ -637,3 +637,19 @@
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
+
+- name: prescribes_schema
+  extends: relation_schema
+  description: |
+    - Describes that the domain `instruction` conveys the range entity as the course of action its audience is to carry out
+    - The instruction is abstract and prescriptive while the range is the process it directs; the instruction is not the process and the process is not the instruction
+  domain:
+    - instruction
+  range:
+    - process
+  domainGuard: instance
+  rangeGuard: instance
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false

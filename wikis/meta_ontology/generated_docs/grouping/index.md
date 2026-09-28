@@ -172,6 +172,7 @@ Inquiry problem-solving.
 - ad hoc hypothesis
 - decompositional method
 - conceptual framework
+- instruction
 - concern
 - problem
 - solution
