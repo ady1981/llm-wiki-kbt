@@ -41,6 +41,8 @@ Semantics of the attribute calculation
 - `build_expanded` appends the derived `isClass` field to an entity item:
   `true` for a class (any entity that is not an instance) and `false` for an
   instance (the domain of an `instanceOf` item); relation items do not get it.
+  `is_class_entity` is the shared class/instance decision, used both by
+  `build_expanded` and by the `is_class` CLI command.
 - `*_translation` wikis are out of scope of the CLI helpers.
 """
 import copy
@@ -483,6 +485,16 @@ def entity_scope(primary, wikis):
     return [primary["dir"].name] + config_linked_wikis(primary, wikis)
 
 
+def is_class_entity(name, instances):
+    """Whether `name` is a class entity (not the domain of an `instanceOf` item).
+
+    `instances` is the set of instance names returned by
+    `scoped_subclass_map`; `build_expanded` and the `is_class` CLI command
+    share this one decision.
+    """
+    return name not in instances
+
+
 def superclass_closure(name, edges):
     """Transitive superclass names of `name` (sorted, `name` itself excluded).
 
@@ -531,5 +543,5 @@ def build_expanded(root, name, wiki_arg, wikis, file_items=None):
         if classes and "instanceOfClass" not in out:
             out["instanceOfClass"] = classes[0] if len(classes) == 1 else classes
         if "isClass" not in out:
-            out["isClass"] = name not in instances
+            out["isClass"] = is_class_entity(name, instances)
     return out

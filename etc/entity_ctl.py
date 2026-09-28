@@ -12,16 +12,20 @@ Usage
 -----
     ./etc/entity_ctl.py expand '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py get_classes '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
+    ./etc/entity_ctl.py is_class '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py diff '<left entity>' '<right entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py expand '<item>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
     ./etc/entity_ctl.py get_classes '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
+    ./etc/entity_ctl.py is_class '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
     ./etc/entity_ctl.py diff '<left item>' '<right item>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
 
     # examples
     ./etc/entity_ctl.py expand 'subclass essential attribute inheritance axiom' --format yaml --wiki 'meta_ontology' --root .
     ./etc/entity_ctl.py get_classes 'phenomenon' --format json --wiki 'meta_ontology'
+    ./etc/entity_ctl.py is_class 'phenomenon' --format json --wiki 'meta_ontology'
     ./etc/entity_ctl.py expand 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py get_classes 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
+    ./etc/entity_ctl.py is_class 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py diff 'point A' 'point B' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py diff 'phenomenon' 'entity' --format json --wiki 'meta_ontology'
 
@@ -81,6 +85,9 @@ Items from a file
   items only. ``diff`` accepts entity items of the file for both sides, with
   a wiki entity of the ``--wiki`` scope as the fallback for a side the file
   does not hold; a relation item of the file is not a diff side.
+  ``is_class`` accepts an entity item of the file, with a wiki entity of the
+  ``--wiki`` scope as the fallback when the file does not hold the name; a
+  relation item of the file is rejected, exactly as for a ``diff`` side.
 - All items of the file join the context: the file's ``subclassOf`` items add
   class-graph edges, the file's ``instanceOf`` items both mark their domains
   as instances and link each instance to its ``instanceOf`` classes, and the
@@ -131,6 +138,18 @@ Semantics of ``get_classes``
   its ``instanceOf`` classes and their superclasses through the instance
   channel above.
 - ``*_translation`` wikis are out of scope.
+
+Semantics of ``is_class``
+-------------------------
+- Prints a one-field object ``{"isClass": <bool>}`` (a YAML mapping by
+  default, or JSON): ``true`` when the entity is a class (not the domain of
+  any ``instanceOf`` item in scope) and ``false`` when it is an instance.
+- The decision is ``lib/wiki_corpus.py``'s ``is_class_entity`` over the same
+  instance set ``expand`` uses for its ``isClass`` field, so the two commands
+  always agree.
+- A relation item is not an entity and has no class/instance status: in file
+  mode a relation item of the file is an error, while in wiki mode only
+  entities resolve at all. ``*_translation`` wikis are out of scope.
 
 Semantics of ``diff``
 ---------------------
@@ -253,6 +272,28 @@ def cmd_get_classes(args):
     return 0
 
 
+def cmd_is_class(args):
+    wikis = wc.load_wikis(ROOT)
+    file_items = (
+        wc.load_file_items(wc.resolve_file_path(ROOT, args.file)) if args.file is not None else None
+    )
+    if file_items is not None:
+        primary = wc.file_mode_primary(args.wiki, wikis)
+        if args.entity not in file_items["entities"]:
+            if args.entity in file_items["items"]:
+                raise wc.CorpusError(
+                    f"item '{args.entity}' in file {file_items['path']} is a relation item, not an entity"
+                )
+            wc.locate_entity(ROOT, args.entity, args.wiki, wikis)
+    else:
+        primary, _ent, _source_wiki = wc.locate_entity(ROOT, args.entity, args.wiki, wikis)
+    scope = wc.entity_scope(primary, wikis)
+    _edges, _instance_edges, instances = wc.scoped_subclass_map(wikis, scope, file_items)
+    result = {"isClass": wc.is_class_entity(args.entity, instances)}
+    print(dump_expanded(result, normalize_format(args.format)))
+    return 0
+
+
 def diff_side(name, wiki_arg, wikis, file_items):
     """(expanded essentialAttributes, expanded accidentalAttributes, own meta) of one diff side.
 
@@ -360,6 +401,26 @@ def build_parser():
     )
     get_classes_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     get_classes_cmd.set_defaults(func=cmd_get_classes)
+    is_class_cmd = sub.add_parser(
+        "is_class",
+        help="print {\"isClass\": bool}: whether the entity is a class (true) or an instance (false)",
+    )
+    is_class_cmd.add_argument("entity", help="entity name")
+    is_class_cmd.add_argument(
+        "--format",
+        dest="format",
+        default="yaml",
+        type=str.lower,
+        help="output format: yaml (default) or json",
+    )
+    is_class_cmd.add_argument("--wiki", default=None, help="wiki folder name under wikis/")
+    is_class_cmd.add_argument(
+        "--file",
+        default=None,
+        help="YAML file with items (a list or one item): a file entity item takes precedence, with a wiki entity of --wiki as fallback (requires --wiki)",
+    )
+    is_class_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    is_class_cmd.set_defaults(func=cmd_is_class)
     diff_cmd = sub.add_parser(
         "diff",
         help="diff the expanded essentialAttributes / accidentalAttributes and own meta of two entities: left / right / common",
