@@ -21,8 +21,23 @@ Semantics of the attribute calculation
   nearest first; nested maps are deep-merged and a defined value is never
   overwritten (idempotence). `expanded_essential_attributes` is that
   calculation; `inherited_essential_attributes` binds it to a wiki scope.
-- `accidentalAttributes` are not inherited: `accidental_attributes_of`
-  returns the entity's own raw map.
+- `accidentalAttributes` are inherited by the same expansion: an entity's
+  expanded accidental attributes are its own values plus every missing
+  value of its parents, nearest first — a class gains the accidentals of
+  its `subclassOf` superclasses, an instance the accidentals of its
+  `instanceOf` classes and their superclasses
+  (`expanded_accidental_attributes`; `inherited_accidental_attributes`
+  binds it to a wiki scope). The raw accessor `accidental_attributes_of`
+  stays own-only — the probes read the declared values through it.
+- `meta` is own-only: it holds the entity item's item-level meta parameters
+  (`entityNamespace`, `admitsDirectInstances`) and is never inherited along
+  the parent chains. The raw accessor `meta_of` returns the declared map,
+  and `build_expanded` appends it verbatim.
+- `diff_maps` splits two attribute maps into the left-only, right-only and
+  common parts at path level: a key present on one side only goes to that
+  side, a nested map present on both sides is split recursively, an equal
+  shared value is common, and a same path with differing values goes to
+  both sides with the respective value.
 - `build_expanded` appends the derived `isClass` field to an entity item:
   `true` for a class (any entity that is not an instance) and `false` for an
   instance (the domain of an `instanceOf` item); relation items do not get it.
@@ -228,8 +243,45 @@ def deep_merge_missing(dst, src):
             deep_merge_missing(dst[key], value)
 
 
-def expanded_essential_attributes(name, edges, lookup):
-    """Entity's own essential attributes plus every missing value of its parents (nearest first).
+def diff_maps(left, right):
+    """Split two attribute maps into the left-only, right-only and common parts.
+
+    The split is path-level: a key present on one side only goes to that
+    side; a nested map present on both sides is split recursively; a key
+    present on both sides with equal values is common, and with differing
+    values it goes to both sides with the respective value. The deep union
+    of `left_only` with `common` is therefore `left`, and the deep union of
+    `right_only` with `common` is `right`.
+    """
+    left_only, right_only, common = {}, {}, {}
+    for key, value in left.items():
+        if key not in right:
+            left_only[key] = copy.deepcopy(value)
+    for key, value in right.items():
+        if key not in left:
+            right_only[key] = copy.deepcopy(value)
+    for key, lvalue in left.items():
+        if key not in right:
+            continue
+        rvalue = right[key]
+        if isinstance(lvalue, dict) and isinstance(rvalue, dict):
+            sub_left, sub_right, sub_common = diff_maps(lvalue, rvalue)
+            if sub_left:
+                left_only[key] = sub_left
+            if sub_right:
+                right_only[key] = sub_right
+            if sub_common:
+                common[key] = sub_common
+        elif lvalue == rvalue:
+            common[key] = copy.deepcopy(lvalue)
+        else:
+            left_only[key] = copy.deepcopy(lvalue)
+            right_only[key] = copy.deepcopy(rvalue)
+    return left_only, right_only, common
+
+
+def expanded_attribute_map(name, edges, lookup, attribute):
+    """Entity's own `attribute` map plus every missing value of its parents (nearest first).
 
     The parents of a class are its `subclassOf` superclasses; the parents of
     an instance are its `instanceOf` classes (see the instance channel in
@@ -238,8 +290,8 @@ def expanded_essential_attributes(name, edges, lookup):
     """
     merged = {}
     own = lookup(name)
-    if isinstance(own, dict) and isinstance(own.get("essentialAttributes"), dict):
-        merged = copy.deepcopy(own["essentialAttributes"])
+    if isinstance(own, dict) and isinstance(own.get(attribute), dict):
+        merged = copy.deepcopy(own[attribute])
     seen, queue = {name}, sorted(edges.get(name, ()))
     while queue:
         parent = queue.pop(0)
@@ -247,15 +299,40 @@ def expanded_essential_attributes(name, edges, lookup):
             continue
         seen.add(parent)
         pdata = lookup(parent)
-        if isinstance(pdata, dict) and isinstance(pdata.get("essentialAttributes"), dict):
-            deep_merge_missing(merged, pdata["essentialAttributes"])
+        if isinstance(pdata, dict) and isinstance(pdata.get(attribute), dict):
+            deep_merge_missing(merged, pdata[attribute])
         queue.extend(sorted(edges.get(parent, ())))
     return merged
+
+
+def expanded_essential_attributes(name, edges, lookup):
+    """Entity's own essential attributes plus every missing value of its parents (nearest first)."""
+    return expanded_attribute_map(name, edges, lookup, "essentialAttributes")
+
+
+def expanded_accidental_attributes(name, edges, lookup):
+    """Entity's own accidental attributes plus every missing value of its parents (nearest first).
+
+    The walk is the same as the essentials expansion (see the module
+    docstring): a class gains the accidentals of its `subclassOf`
+    superclasses, an instance the accidentals of its `instanceOf` classes
+    and their superclasses; an existing value is never overwritten
+    (idempotence). The raw accessor `accidental_attributes_of` stays
+    own-only — the probes read the declared values through it.
+    """
+    return expanded_attribute_map(name, edges, lookup, "accidentalAttributes")
 
 
 def inherited_essential_attributes(name, edges, scope, wikis, file_entities=None):
     """Expanded essential attributes of a wiki entity in its scope."""
     return expanded_essential_attributes(
+        name, edges, lambda nm: entity_in_scope(nm, scope, wikis, file_entities)
+    )
+
+
+def inherited_accidental_attributes(name, edges, scope, wikis, file_entities=None):
+    """Expanded accidental attributes of a wiki entity in its scope."""
+    return expanded_accidental_attributes(
         name, edges, lambda nm: entity_in_scope(nm, scope, wikis, file_entities)
     )
 
@@ -270,6 +347,16 @@ def accidental_attributes_of(item):
     """The item's own raw `accidentalAttributes` map; `{}` when absent or not a mapping."""
     aa = item.get("accidentalAttributes")
     return aa if isinstance(aa, dict) else {}
+
+
+def meta_of(item):
+    """The item's own raw `meta` map; `{}` when absent or not a mapping.
+
+    `meta` is own-only: it is never inherited along the parent chains (see
+    the module docstring), so no expansion function is provided for it.
+    """
+    meta = item.get("meta")
+    return meta if isinstance(meta, dict) else {}
 
 
 def identification_comparison_values(item):
@@ -434,6 +521,12 @@ def build_expanded(root, name, wiki_arg, wikis, file_items=None):
         essentials = inherited_essential_attributes(name, edges, scope, wikis, file_entities)
         if essentials:
             out["essentialAttributes"] = essentials
+        accidentals = inherited_accidental_attributes(name, edges, scope, wikis, file_entities)
+        if accidentals:
+            out["accidentalAttributes"] = accidentals
+        meta = meta_of(data)
+        if meta:
+            out["meta"] = meta
         classes = sorted(instance_edges.get(name, ()))
         if classes and "instanceOfClass" not in out:
             out["instanceOfClass"] = classes[0] if len(classes) == 1 else classes

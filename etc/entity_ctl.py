@@ -12,14 +12,18 @@ Usage
 -----
     ./etc/entity_ctl.py expand '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py get_classes '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
+    ./etc/entity_ctl.py diff '<left entity>' '<right entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py expand '<item>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
     ./etc/entity_ctl.py get_classes '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
+    ./etc/entity_ctl.py diff '<left item>' '<right item>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
 
     # examples
     ./etc/entity_ctl.py expand 'subclass essential attribute inheritance axiom' --format yaml --wiki 'meta_ontology' --root .
     ./etc/entity_ctl.py get_classes 'phenomenon' --format json --wiki 'meta_ontology'
     ./etc/entity_ctl.py expand 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py get_classes 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
+    ./etc/entity_ctl.py diff 'point A' 'point B' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
+    ./etc/entity_ctl.py diff 'phenomenon' 'entity' --format json --wiki 'meta_ontology'
 
 The corpus engine — wiki loading, scope resolution, the subclass/instance
 edge maps, the schema stacks and the essential-attribute expansion — lives in
@@ -45,11 +49,11 @@ The instance channel
   ``relations/instanceOf/`` folders or in the ``--file``) is linked to its
   ``instanceOf`` classes by the same edge map the ``subclassOf`` items use.
 - ``expand`` therefore merges into an instance's own ``essentialAttributes``
-  the expanded essential attributes of every ``instanceOf`` class: the class's
-  own values plus its superclass chain values, nearest first, deep-merged; an
-  existing value is never overwritten (idempotence) — everything is merged,
-  including the ``wikidataItemIDStack`` contributed by the class chain, while
-  the instance's own values always win.
+  and ``accidentalAttributes`` the expanded attributes of every
+  ``instanceOf`` class: the class's own values plus its superclass chain
+  values, nearest first, deep-merged; an existing value is never overwritten
+  (idempotence) — everything is merged, including the ``wikidataItemIDStack``
+  contributed by the class chain, while the instance's own values always win.
 - ``expand`` also appends the ``instanceOfClass`` field to the result for an
   instance: the name of its single ``instanceOf`` class, or the sorted list of
   names when the instance has several ``instanceOf`` classes.
@@ -74,7 +78,9 @@ Items from a file
 - The target item must be an item of the file. ``expand`` accepts entity and
   relation items of the file (a relation item is expanded with its schema
   stack and inherited parameter values only); ``get_classes`` accepts entity
-  items only.
+  items only. ``diff`` accepts entity items of the file for both sides, with
+  a wiki entity of the ``--wiki`` scope as the fallback for a side the file
+  does not hold; a relation item of the file is not a diff side.
 - All items of the file join the context: the file's ``subclassOf`` items add
   class-graph edges, the file's ``instanceOf`` items both mark their domains
   as instances and link each instance to its ``instanceOf`` classes, and the
@@ -101,7 +107,17 @@ Semantics of ``expand``
   entity item: ``true`` when the item is a class (not the domain of any
   ``instanceOf`` item in scope) and ``false`` when it is an instance.
   Relation items do not get the field.
-- ``accidentalAttributes`` are not inherited.
+- ``accidentalAttributes`` are inherited by the same expansion: an entity's
+  expanded accidental attributes are its own values plus every missing value
+  of its parent chains — a class gains the accidentals of its ``subclassOf``
+  superclasses, an instance the accidentals of its ``instanceOf`` classes and
+  their superclass chains. The default superclass rule applies, so every
+  entity's expanded accidental attributes carry ``entity``'s values unless the
+  entity or a nearer ancestor declares its own; an entity's own declared values
+  are never overwritten.
+- ``meta`` is own-only: it holds the entity's item-level meta parameters
+  (``entityNamespace``, ``admitsDirectInstances``) and is never inherited
+  along the parent chains, so ``expand`` prints the entity's declared map.
 - ``*_translation`` wikis are out of scope.
 
 Semantics of ``get_classes``
@@ -114,6 +130,32 @@ Semantics of ``get_classes``
   ``get_classes 'phenomenon'`` → ``concrete``, ``entity``); an instance lists
   its ``instanceOf`` classes and their superclasses through the instance
   channel above.
+- ``*_translation`` wikis are out of scope.
+
+Semantics of ``diff``
+---------------------
+- Prints the diff of the two entities' expanded ``essentialAttributes``,
+  expanded ``accidentalAttributes`` and own ``meta`` as the sections
+  ``essentialAttributes``, ``accidentalAttributes`` and ``meta``, each with
+  the ``left``, ``right`` and ``common`` sub-fields; all nine sub-fields are
+  always present, an empty one printed as an empty map.
+- Each side is resolved as ``expand`` resolves its target, with one
+  difference in file mode: a file entity item takes precedence for a side,
+  and a side the file does not hold falls back to a wiki entity of the
+  ``--wiki`` scope; a relation item of the file is not a diff side. Without
+  ``--file`` each side resolves on its own under the single optional
+  ``--wiki``: a name held by several wikis is an ambiguity error, so a
+  cross-wiki pair works only when each name is unambiguous.
+- Both attribute maps of a side are calculated exactly as ``expand``
+  calculates them for the entity in its scope (see above); the ``meta`` map
+  is the side's declared own map (own-only, never inherited).
+- The split of every attribute map is path-level: a key present on one side
+  only goes to that side; a nested map present on both sides is split
+  recursively; a key present on both sides with equal values is
+  ``common``, and with differing values it goes to both ``left`` and
+  ``right`` with the respective value. The deep union of ``left`` with
+  ``common`` is the left entity's map, and the deep union of ``right`` with
+  ``common`` the right entity's.
 - ``*_translation`` wikis are out of scope.
 """
 import argparse
@@ -211,6 +253,66 @@ def cmd_get_classes(args):
     return 0
 
 
+def diff_side(name, wiki_arg, wikis, file_items):
+    """(expanded essentialAttributes, expanded accidentalAttributes, own meta) of one diff side.
+
+    The essentials and accidentals are expanded along the parent chains; `meta`
+    is own-only (never inherited), so it is the entity's declared map.
+    """
+    if file_items is not None:
+        primary = wc.file_mode_primary(wiki_arg, wikis)
+        if name not in file_items["entities"]:
+            if name in file_items["items"]:
+                raise wc.CorpusError(
+                    f"item '{name}' in file {file_items['path']} is a relation item, not an entity"
+                )
+            wc.locate_entity(ROOT, name, wiki_arg, wikis)
+    else:
+        primary, _ent, _source_wiki = wc.locate_entity(ROOT, name, wiki_arg, wikis)
+    scope = wc.entity_scope(primary, wikis)
+    file_entities = file_items["entities"] if file_items is not None else None
+    edges, _instance_edges, _instances = wc.scoped_subclass_map(wikis, scope, file_items)
+    essentials = wc.inherited_essential_attributes(name, edges, scope, wikis, file_entities)
+    accidentals = wc.inherited_accidental_attributes(name, edges, scope, wikis, file_entities)
+    meta = wc.meta_of(wc.entity_in_scope(name, scope, wikis, file_entities) or {})
+    return essentials, accidentals, meta
+
+
+def cmd_diff(args):
+    wikis = wc.load_wikis(ROOT)
+    file_items = (
+        wc.load_file_items(wc.resolve_file_path(ROOT, args.file)) if args.file is not None else None
+    )
+    left_essentials, left_accidentals, left_meta = diff_side(args.left, args.wiki, wikis, file_items)
+    right_essentials, right_accidentals, right_meta = diff_side(args.right, args.wiki, wikis, file_items)
+    essentials_left, essentials_right, essentials_common = wc.diff_maps(
+        left_essentials, right_essentials
+    )
+    accidentals_left, accidentals_right, accidentals_common = wc.diff_maps(
+        left_accidentals, right_accidentals
+    )
+    meta_left, meta_right, meta_common = wc.diff_maps(left_meta, right_meta)
+    result = {
+        "essentialAttributes": {
+            "left": essentials_left,
+            "right": essentials_right,
+            "common": essentials_common,
+        },
+        "accidentalAttributes": {
+            "left": accidentals_left,
+            "right": accidentals_right,
+            "common": accidentals_common,
+        },
+        "meta": {
+            "left": meta_left,
+            "right": meta_right,
+            "common": meta_common,
+        },
+    }
+    print(dump_expanded(result, normalize_format(args.format)))
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="entity_ctl.py",
@@ -258,6 +360,27 @@ def build_parser():
     )
     get_classes_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     get_classes_cmd.set_defaults(func=cmd_get_classes)
+    diff_cmd = sub.add_parser(
+        "diff",
+        help="diff the expanded essentialAttributes / accidentalAttributes and own meta of two entities: left / right / common",
+    )
+    diff_cmd.add_argument("left", help="left entity or item name")
+    diff_cmd.add_argument("right", help="right entity or item name")
+    diff_cmd.add_argument(
+        "--format",
+        dest="format",
+        default="yaml",
+        type=str.lower,
+        help="output format: yaml (default) or json",
+    )
+    diff_cmd.add_argument("--wiki", default=None, help="wiki folder name under wikis/")
+    diff_cmd.add_argument(
+        "--file",
+        default=None,
+        help="YAML file with items (a list or one item): a file entity item takes precedence for a side (requires --wiki)",
+    )
+    diff_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    diff_cmd.set_defaults(func=cmd_diff)
     return parser
 
 

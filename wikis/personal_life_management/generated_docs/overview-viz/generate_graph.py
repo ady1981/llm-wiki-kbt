@@ -110,7 +110,7 @@ SCHEMAS_DIR = WIKI_DIR / "schemas"
 OUTPUT_HTML = Path(__file__).parent / "index.html"
 
 # The namespace that owns the entities of this wiki. Every personal_life_management
-# entity carries it in `accidentalAttributes.entityNamespace`; own entities are
+# entity carries it in `meta.entityNamespace`; own entities are
 # always rendered, and containment/instance handling keys off this namespace.
 OWN_NAMESPACE = "personal_life_management"
 
@@ -242,6 +242,7 @@ UI_TEXT = {
         "description": "Description",
         "essentialAttributes": "Essential Attributes",
         "accidentalAttributes": "Accidental Attributes",
+        "meta": "Meta",
         "essentialFeatures": "Essential Features",
         "outgoingRelations": "Outgoing Relations",
         "incomingRelations": "Incoming Relations",
@@ -280,6 +281,7 @@ UI_TEXT = {
         "description": "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435",
         "essentialAttributes": "\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0435 \u0430\u0442\u0440\u0438\u0431\u0443\u0442\u044b",
         "accidentalAttributes": "\u0421\u043b\u0443\u0447\u0430\u0439\u043d\u044b\u0435 \u0430\u0442\u0440\u0438\u0431\u0443\u0442\u044b",
+        "meta": "\u041c\u0435\u0442\u0430",
         "essentialFeatures": "\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0435 \u043f\u0440\u0438\u0437\u043d\u0430\u043a\u0438",
         "outgoingRelations": "\u0418\u0441\u0445\u043e\u0434\u044f\u0449\u0438\u0435 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044f",
         "incomingRelations": "\u0412\u0445\u043e\u0434\u044f\u0449\u0438\u0435 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044f",
@@ -477,7 +479,7 @@ def parse_entities(entities_dir=None):
             data = yaml.safe_load(fh)
             if data and isinstance(data, dict) and data.get("kind") == "entity":
                 name = data.get("name", f.stem)
-                namespace = (data.get("accidentalAttributes") or {}).get("entityNamespace", "unknown")
+                namespace = (data.get("meta") or {}).get("entityNamespace", "unknown")
                 entities[name] = {
                     "name": name,
                     "schema": data.get("schema", "entity_schema"),
@@ -486,6 +488,7 @@ def parse_entities(entities_dir=None):
                     "description": (data.get("description") or "").strip(),
                     "essentialAttributes": data.get("essentialAttributes") or {},
                     "accidentalAttributes": data.get("accidentalAttributes") or {},
+                    "meta": data.get("meta") or {},
                     "essentialFeatures": data.get("essentialFeatures") or {},
                 }
     return entities
@@ -1325,6 +1328,7 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             "descriptions": {"en": ent["description"], "ru": ru_description},
             "essentialAttributes": ent["essentialAttributes"],
             "accidentalAttributes": ent["accidentalAttributes"],
+            "meta": ent["meta"],
             "essentialFeatures": ent["essentialFeatures"],
             "relationsOut": entity_relations[name]["out"],
             "relationsIn": entity_relations[name]["in"],
@@ -1968,6 +1972,12 @@ def generate_html(graph_data, relation_translations=None):
                 lines.push(t.accidentalAttributes + ':');
                 for (const k in acc) {{ lines.push('  ' + k + ': ' + fmt(acc[k])); }}
             }}
+            const meta = n.meta || {{}};
+            if (Object.keys(meta).length) {{
+                lines.push('');
+                lines.push(t.meta + ':');
+                for (const k in meta) {{ lines.push('  ' + k + ': ' + fmt(meta[k])); }}
+            }}
             const feat = n.essentialFeatures || {{}};
             if (Object.keys(feat).length) {{
                 lines.push('');
@@ -2003,6 +2013,7 @@ def generate_html(graph_data, relation_translations=None):
             html += '<h4>' + escapeHtml(t.description) + '</h4><p style="white-space:pre-wrap;">' + (linkify(description) || '&mdash;') + '</p>';
             if (Object.keys(n.essentialAttributes || {{}}).length) {{ html += '<h4>' + escapeHtml(t.essentialAttributes) + '</h4>' + formatAttrs(n.essentialAttributes); }}
             if (Object.keys(n.accidentalAttributes || {{}}).length) {{ html += '<h4>' + escapeHtml(t.accidentalAttributes) + '</h4>' + formatAttrs(n.accidentalAttributes); }}
+            if (Object.keys(n.meta || {{}}).length) {{ html += '<h4>' + escapeHtml(t.meta) + '</h4>' + formatAttrs(n.meta); }}
             if (Object.keys(n.essentialFeatures || {{}}).length) {{ html += '<h4>' + escapeHtml(t.essentialFeatures) + '</h4>' + formatAttrs(n.essentialFeatures); }}
             html += '<h4>' + escapeHtml(t.outgoingRelations) + '</h4>' + relationList(n.relationsOut);
             html += '<h4>' + escapeHtml(t.incomingRelations) + '</h4>' + relationList(n.relationsIn);

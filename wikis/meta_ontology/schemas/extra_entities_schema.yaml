@@ -3,17 +3,17 @@
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters:
-        attribute: accidentalAttributes
+        attribute: meta
         JSONSchema:
           properties:
             entityNamespace:
               type: string
               description: |
-                The entity namespace (group) this entity belongs to (e.g. `accidentalAttributes.entityNamespace: meta`). Free string.
+                The entity namespace (group) this entity belongs to (e.g. `meta.entityNamespace: meta`). Free string.
             admitsDirectInstances:
               type: boolean
               description: |
-                Whether the entity admits direct instances (e.g. `accidentalAttributes.admitsDirectInstances: false`). `false` marks meta/helper classes (`entity`, `abstract`, `concrete`) that cannot be directly instantiated; when absent the entity is assumed to admit direct instances. Boolean.
+                Whether the entity admits direct instances (e.g. `meta.admitsDirectInstances: false`). `false` marks meta/helper classes (`entity`, `abstract`, `concrete`) that cannot be directly instantiated; when absent the entity is assumed to admit direct instances. Boolean.
           additionalProperties: true
 
 - name: aspectedEntity_schema

@@ -423,7 +423,7 @@ def main():
                     add("entity.schema_is_not_entity_schema", f"{f}: {sch}")
                 names = [s["name"] for s in chain(schemas, sch)]
                 if "NSEntity_schema" in names:
-                    ns = wc.accidental_attributes_of(e).get("entityNamespace")
+                    ns = wc.meta_of(e).get("entityNamespace")
                     if not ns:
                         add("entity.no_entityNamespace", f)
                 # required nested keys of an attribute: `hasAttribute` is permissive, so its
@@ -440,8 +440,6 @@ def main():
                         if not isinstance(js, dict) or not isinstance(attr, str):
                             continue
                         val = e.get(attr)
-                        if attr == "entityNamespace":
-                            continue
                         if rt == "hasAttribute" and not present(val):
                             continue
                         for req in js.get("required") or []:
@@ -630,12 +628,12 @@ def main():
                     add("sem.instance_in_subclassOf_range", f"{wname}: '{child}' subclassOf instance '{p}'")
 
         # instanceOf range must be a class that admits direct instances: the range
-        # itself must not be marked `accidentalAttributes.admitsDirectInstances: false`
+        # itself must not be marked `meta.admitsDirectInstances: false`
         # (meta/helper classes such as entity, abstract, concrete)
         for inst, classes in w["inst_of"].items():
             for c in classes:
                 ent = base["entities"].get(c) or w["entities"].get(c) or {}
-                if wc.accidental_attributes_of(ent).get("admitsDirectInstances") is False:
+                if wc.meta_of(ent).get("admitsDirectInstances") is False:
                     add("sem.instanceOf_range_not_instantiable", f"{wname}: {inst} instanceOf {c}")
 
         # disjointness: nothing may sit under both sides

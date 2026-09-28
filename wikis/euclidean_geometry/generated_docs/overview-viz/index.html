@@ -106,7 +106,7 @@
     </div>
 
     <script>
-        const UI_TEXT = {"en": {"title": "Euclidean Geometry Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф евклидовой геометрии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
+        const UI_TEXT = {"en": {"title": "Euclidean Geometry Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "meta": "Meta", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф евклидовой геометрии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "meta": "Мета", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
         const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "subclassOf": "subclassOf", "disjointUnionOf": "disjointUnionOf", "disjointWith": "disjointWith", "hasConclusion": "hasConclusion", "hasPremise": "hasPremise", "instanceOf": "instanceOf"};
         const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "congruentTo": "конгруэнтна", "liesOn": "лежит на", "proves": "proves"};
         const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "hasConclusion": {"en": "hasConclusion", "ru": "hasConclusion"}, "hasPremise": {"en": "hasPremise", "ru": "hasPremise"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
@@ -163,11 +163,13 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "meta",
-      "admitsDirectInstances": false,
       "definitionMethodStack": {
         "abstract": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "meta",
+      "admitsDirectInstances": false
     },
     "essentialFeatures": {},
     "relationsOut": [],
@@ -243,10 +245,12 @@
       "isPremiseConclusionStructure": true
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "argument": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -312,10 +316,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "axiom": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -390,10 +396,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "conceptual framework": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -457,10 +465,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "conceptual system": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -523,10 +533,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "conclusion": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -593,11 +605,13 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "meta",
-      "admitsDirectInstances": false,
       "definitionMethodStack": {
         "entity": "real definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "meta",
+      "admitsDirectInstances": false
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -662,10 +676,12 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "frame of reference": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -724,10 +740,12 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "inference principle": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -792,10 +810,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "lemma": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -851,10 +871,12 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "perspective of consideration": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -923,10 +945,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "premise": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -992,10 +1016,12 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "principle": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1053,10 +1079,12 @@
       "isDeductivelyValid": true
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "proof": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1124,10 +1152,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "proposition": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1189,10 +1219,12 @@
       "usesPropositionalLogic": true
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "propositional argument": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1253,10 +1285,12 @@
       "isSound": true
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "rule of inference": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1322,10 +1356,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "rule": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1381,10 +1417,12 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "scope of consideration": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1451,10 +1489,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "system": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1515,10 +1555,12 @@
       "isLogicallyEntailed": true
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "theorem": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1584,10 +1626,12 @@
       "isTargetOfProof": true
     },
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "thesis": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1648,10 +1692,12 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
-      "entityNamespace": "logic",
       "definitionMethodStack": {
         "viewpoint": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "logic"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1719,10 +1765,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid common notion 1": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1792,10 +1840,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid common notion 2": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1863,10 +1913,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid common notion 3": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1936,10 +1988,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid common notion 4": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2007,10 +2061,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid common notion 5": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2078,10 +2134,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid postulate 1": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2151,10 +2209,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid postulate 2": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2222,10 +2282,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid postulate 3": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2295,10 +2357,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid postulate 4": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2366,10 +2430,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid postulate 5": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2437,10 +2503,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid proposition I.1 proof": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2504,10 +2572,12 @@
       "isPropositionalAtomic": true
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid proposition I.1": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2579,10 +2649,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid proposition I.15 proof": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2646,10 +2718,12 @@
       "isPropositionalAtomic": true
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid proposition I.15": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2713,10 +2787,12 @@
       "isPropositionalAtomic": true
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid proposition I.32": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2788,10 +2864,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "Euclid proposition I.47": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2859,10 +2937,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "angle": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2930,10 +3010,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "circle": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -2998,10 +3080,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "euclidean geometry frame of reference": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3064,10 +3148,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "euclidean geometry perspective of consideration": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3128,10 +3214,12 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "euclidean geometry scope of consideration": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3188,10 +3276,12 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "euclidean geometry viewpoint": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3255,10 +3345,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "euclidean plane geometry": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3350,10 +3442,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "geometric figure": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3422,10 +3516,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "geometric object": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3486,10 +3582,12 @@
       "isMathematicallyDescribable": true
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "geometric primitive": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3557,10 +3655,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "line": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3627,10 +3727,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "plane": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3697,10 +3799,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "point": "implicit definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3766,10 +3870,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "segment": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -3836,10 +3942,12 @@
       }
     },
     "accidentalAttributes": {
-      "entityNamespace": "geometry",
       "definitionMethodStack": {
         "triangle": "genus differentia definition"
       }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -8191,6 +8299,12 @@
                 lines.push(t.accidentalAttributes + ':');
                 for (const k in acc) { lines.push('  ' + k + ': ' + fmt(acc[k])); }
             }
+            const meta = n.meta || {};
+            if (Object.keys(meta).length) {
+                lines.push('');
+                lines.push(t.meta + ':');
+                for (const k in meta) { lines.push('  ' + k + ': ' + fmt(meta[k])); }
+            }
             const feat = n.essentialFeatures || {};
             if (Object.keys(feat).length) {
                 lines.push('');
@@ -8226,6 +8340,7 @@
             html += '<h4>' + escapeHtml(t.description) + '</h4><p style="white-space:pre-wrap;">' + (linkify(description) || '&mdash;') + '</p>';
             if (Object.keys(n.essentialAttributes || {}).length) { html += '<h4>' + escapeHtml(t.essentialAttributes) + '</h4>' + formatAttrs(n.essentialAttributes); }
             if (Object.keys(n.accidentalAttributes || {}).length) { html += '<h4>' + escapeHtml(t.accidentalAttributes) + '</h4>' + formatAttrs(n.accidentalAttributes); }
+            if (Object.keys(n.meta || {}).length) { html += '<h4>' + escapeHtml(t.meta) + '</h4>' + formatAttrs(n.meta); }
             if (Object.keys(n.essentialFeatures || {}).length) { html += '<h4>' + escapeHtml(t.essentialFeatures) + '</h4>' + formatAttrs(n.essentialFeatures); }
             html += '<h4>' + escapeHtml(t.outgoingRelations) + '</h4>' + relationList(n.relationsOut);
             html += '<h4>' + escapeHtml(t.incomingRelations) + '</h4>' + relationList(n.relationsIn);

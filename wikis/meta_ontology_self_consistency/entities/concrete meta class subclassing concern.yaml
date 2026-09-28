@@ -4,11 +4,12 @@ kind: entity
 definition: |
   The concern that leaf classes are made subclasses of `concrete`, which itself admits no direct instances
 description: |
-  - `concrete` is a meta/helper class with `admitsDirectInstances: false`
+  - `concrete` is a meta/helper class with `meta.admitsDirectInstances: false`
   - `cat` inherits membership in `concrete` while admitting instances itself
 essentialAttributes:
   hasHypothesisContent: true
-accidentalAttributes:
+meta:
   entityNamespace: research
+accidentalAttributes:
   definitionMethodStack:
     concrete meta class subclassing concern: genus differentia definition

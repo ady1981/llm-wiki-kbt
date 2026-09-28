@@ -98,7 +98,7 @@
         attribute: accidentalAttributes
         JSONSchema:
           description: |
-            The accidental attributes of the entity: attribute values that do not affect the entity's identity (e.g. `entityNamespace`, `admitsDirectInstances`). The object may be empty; child entity schemas specify the concrete accidental attribute keys as extra JSONSchema extensions (`allowExtraRuleParameterJSONSchema`).
+            The accidental attributes of the entity: attribute values that do not affect the entity's identity. The object may be empty; child entity schemas specify the concrete accidental attribute keys as extra JSONSchema extensions (`allowExtraRuleParameterJSONSchema`).
           type: object
           properties:
             definitionMethodStack:
@@ -110,6 +110,14 @@
                 type: string
                 minLength: 1
                 description: The name of an existing `entity definition method` entity (the class itself or one of its subclasses).
+          additionalProperties: true
+    - ruleType: hasAttribute
+      ruleParameters:
+        attribute: meta
+        JSONSchema:
+          description: |
+            The meta parameters of the entity: item-level annotations that do not affect the entity's identity and are not inherited along the parent chains (unlike `essentialAttributes` and `accidentalAttributes`). The object may be empty; child entity schemas specify the concrete meta keys as extra JSONSchema extensions (`allowExtraRuleParameterJSONSchema`). Typical keys are `entityNamespace` and `admitsDirectInstances` (see `NSEntity_schema`).
+          type: object
           additionalProperties: true
 - name: relation_schema
   extends: item_schema
@@ -241,7 +249,7 @@
     - ruleType: hasAttribute
       ruleParameters:
         attribute: range
-        description: The range entities should admit direct instances (must not be marked with `admitsDirectInstances` set to false)
+        description: The range entities should admit direct instances (must not be marked with `meta.admitsDirectInstances` set to false)
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct

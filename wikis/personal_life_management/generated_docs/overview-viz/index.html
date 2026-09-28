@@ -102,7 +102,7 @@
     </div>
 
     <script>
-        const UI_TEXT = {"en": {"title": "Personal Life Management Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф управления личной жизнью", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
+        const UI_TEXT = {"en": {"title": "Personal Life Management Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "meta": "Meta", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф управления личной жизнью", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "meta": "Мета", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
         const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "disjointUnionOf": "disjointUnionOf", "subclassOf": "subclassOf", "dependsOn": "dependsOn", "disjointWith": "disjointWith", "instanceDependsOn": "instanceDependsOn", "instanceOf": "instanceOf"};
         const POSSIBLE_REL_LABEL_TRANSLATIONS = {"experiencesEvent": "experiencesEvent", "owns": "owns"};
         const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "instanceDependsOn": {"en": "instanceDependsOn", "ru": "instanceDependsOn"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
@@ -159,6 +159,11 @@
       }
     },
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "abstract": "genus differentia definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "meta",
       "admitsDirectInstances": false
     },
@@ -229,6 +234,11 @@
       }
     },
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "conceptual framework": "genus differentia definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "logic"
     },
     "essentialFeatures": {},
@@ -294,6 +304,11 @@
       }
     },
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "concrete": "genus differentia definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "meta",
       "admitsDirectInstances": false
     },
@@ -361,6 +376,11 @@
       }
     },
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "entity": "real definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "meta",
       "admitsDirectInstances": false
     },
@@ -419,6 +439,11 @@
       "hasTemporalBoundaries": true
     },
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "event": "genus differentia definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "research"
     },
     "essentialFeatures": {},
@@ -478,6 +503,11 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "frame of reference": "genus differentia definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "logic"
     },
     "essentialFeatures": {},
@@ -537,6 +567,11 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "methodological approach": "genus differentia definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "research"
     },
     "essentialFeatures": {},
@@ -602,6 +637,11 @@
       }
     },
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "occurrence": "genus differentia definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "logic"
     },
     "essentialFeatures": {},
@@ -658,6 +698,11 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "perspective of consideration": "genus differentia definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "logic"
     },
     "essentialFeatures": {},
@@ -728,6 +773,11 @@
       }
     },
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "phenomenon": "genus differentia definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "logic"
     },
     "essentialFeatures": {},
@@ -786,6 +836,11 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
+      "definitionMethodStack": {
+        "viewpoint": "genus differentia definition"
+      }
+    },
+    "meta": {
       "entityNamespace": "logic"
     },
     "essentialFeatures": {},
@@ -843,7 +898,8 @@
       "ru": "- Субъект/носитель: человек `Ivan Ivanovich Ivanov`\n- Система отсчёта: управление личной информацией и рамки жизненных доменов — таксономия доменов Charting the LifeCourse (Университет Миссури, 2024); измерения психологического благополучия Райфф; стратегии управления жизнью «селекция–оптимизация–компенсация» (SOC) Фройнда и Балтеса; словари FOAF, BIO и OntoLife для людей, отношений и биографических событий"
     },
     "essentialAttributes": {},
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -903,12 +959,14 @@
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
-      "entityNamespace": "personal_life_management",
       "personalValue": [
         "family",
         "honesty",
         "health"
       ]
+    },
+    "meta": {
+      "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -971,7 +1029,6 @@
       "surname": "Ivanov"
     },
     "accidentalAttributes": {
-      "entityNamespace": "personal_life_management",
       "personalCharacteristic": {
         "personalityTrait": [
           "conscientiousness"
@@ -1018,6 +1075,9 @@
         "purposeInLife": "aims to maintain a healthy and active life",
         "personalGrowth": "continues to learn and develop"
       }
+    },
+    "meta": {
+      "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1075,7 +1135,8 @@
       "isLifeEvent": true,
       "lifeCourseTransition": "entry into life"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1132,7 +1193,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "career"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1191,7 +1253,8 @@
       "isLifeManagementStrategy": true,
       "strategyOperation": "compensation"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1252,7 +1315,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "death"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1311,7 +1375,8 @@
       "isLifeEvent": true,
       "lifeCourseTransition": "exit from life"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1368,7 +1433,8 @@
       "isLifeEvent": true,
       "lifeCourseTransition": "union dissolution"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1425,7 +1491,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "education"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1484,7 +1551,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "family relationship"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1545,7 +1613,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "financial"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1602,7 +1671,8 @@
       "isLifeEvent": true,
       "lifeCourseTransition": "education completion"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1659,7 +1729,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "health"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1716,7 +1787,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "identity"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1773,7 +1845,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "legal"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1829,7 +1902,8 @@
     "essentialAttributes": {
       "isLifeEvent": true
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1898,7 +1972,8 @@
     "essentialAttributes": {
       "isLifeManagementStrategy": true
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -1963,7 +2038,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "lifestyle change"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2020,7 +2096,8 @@
       "isLifeEvent": true,
       "lifeCourseTransition": "union formation"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2077,7 +2154,8 @@
       "isLifeManagementStrategy": true,
       "strategyOperation": "optimization"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2137,7 +2215,8 @@
     "essentialAttributes": {
       "isHuman": true
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2195,7 +2274,8 @@
       "ru": "- Таксономия доменов Charting the LifeCourse (Университет Миссури, 2024) — жизненные домены и поддомены\n- Измерения психологического благополучия Райфф (управление средой, цель в жизни, личностный рост, самопринятие, позитивные отношения, автономия)\n- Стратегии управления жизнью «селекция–оптимизация–компенсация» (SOC) Фройнда и Балтеса (2002)\n- Словари FOAF, BIO и OntoLife для людей, отношений и биографических событий"
     },
     "essentialAttributes": {},
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2252,7 +2332,8 @@
       "ru": "- Носитель личных ценностей человека: ценность придерживается с определённой личной точки зрения и соотносится с ней\n- Отличается от базового `viewpoint` тем, что привязана к одному человеку и существует, лишь пока существует этот человек (см. `personal viewpoint dependsOn person`)\n- Вводит случайный атрибут `personalValue`, фиксирующий устойчивые представления о важном или желательном, придерживаемые с этой точки зрения"
     },
     "essentialAttributes": {},
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2312,7 +2393,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "relationship"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2369,7 +2451,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "relocation"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2426,7 +2509,8 @@
       "isLifeEvent": true,
       "lifeCourseTransition": "employment end"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2483,7 +2567,8 @@
       "isLifeManagementStrategy": true,
       "strategyOperation": "selection"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2544,7 +2629,8 @@
       "isLifeEvent": true,
       "lifeEventCategory": "societal"
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -2600,7 +2686,8 @@
     "essentialAttributes": {
       "isPhysicalObject": true
     },
-    "accidentalAttributes": {
+    "accidentalAttributes": {},
+    "meta": {
       "entityNamespace": "personal_life_management"
     },
     "essentialFeatures": {},
@@ -4404,6 +4491,12 @@
                 lines.push(t.accidentalAttributes + ':');
                 for (const k in acc) { lines.push('  ' + k + ': ' + fmt(acc[k])); }
             }
+            const meta = n.meta || {};
+            if (Object.keys(meta).length) {
+                lines.push('');
+                lines.push(t.meta + ':');
+                for (const k in meta) { lines.push('  ' + k + ': ' + fmt(meta[k])); }
+            }
             const feat = n.essentialFeatures || {};
             if (Object.keys(feat).length) {
                 lines.push('');
@@ -4439,6 +4532,7 @@
             html += '<h4>' + escapeHtml(t.description) + '</h4><p style="white-space:pre-wrap;">' + (linkify(description) || '&mdash;') + '</p>';
             if (Object.keys(n.essentialAttributes || {}).length) { html += '<h4>' + escapeHtml(t.essentialAttributes) + '</h4>' + formatAttrs(n.essentialAttributes); }
             if (Object.keys(n.accidentalAttributes || {}).length) { html += '<h4>' + escapeHtml(t.accidentalAttributes) + '</h4>' + formatAttrs(n.accidentalAttributes); }
+            if (Object.keys(n.meta || {}).length) { html += '<h4>' + escapeHtml(t.meta) + '</h4>' + formatAttrs(n.meta); }
             if (Object.keys(n.essentialFeatures || {}).length) { html += '<h4>' + escapeHtml(t.essentialFeatures) + '</h4>' + formatAttrs(n.essentialFeatures); }
             html += '<h4>' + escapeHtml(t.outgoingRelations) + '</h4>' + relationList(n.relationsOut);
             html += '<h4>' + escapeHtml(t.incomingRelations) + '</h4>' + relationList(n.relationsIn);
