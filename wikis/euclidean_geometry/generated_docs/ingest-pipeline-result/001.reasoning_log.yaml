@@ -1,25 +1,17 @@
 # Reasoning log for ingesting wikis/euclidean_geometry/etc/raw/001.note.md
-# (Euclid proposition I.1, the construction of an equilateral triangle).
-# For every entity candidate the hypothesis
-#   "The necessity for the creation of the <entity> is justificated"
-# is considered and proved or disproved. Each item records the candidate, the
-# verdict, the abstraction level of the candidate, the action taken and the
-# passage from the source that grounds the decision.
+# into the euclidean_geometry wiki: one entry per entity candidate, per
+# wikis/meta_ontology/etc/reasoning_log_schema.json. The ten candidates follow
+# the note's own enumeration of its objects (the three points, the three
+# segments, the two circles, the triangle) plus the derived characterization
+# "equilateral triangle".
 
 - name: point A
-  hypothesis: The necessity for the creation of the point A is justificated
+  hypothesis: The necessity for the creation of the point A is justified
   result: true
   isInstance: true
   existingClass: point
-  action: create the instance entity "point A" and the relation "point A instanceOf point"
-  reasoning: |
-    "point A" is an individual point fixed by the construction, not a general kind.
-    Its necessity is justified: it carries specific information beyond its name and
-    definition — its role as the first endpoint of the given finite straight line and
-    as the centre of one of the two drawn circles — and it has a non-empty
-    essentialAttributes object (isSpatiotemporal, isIdealized, isMathematicallyDescribable).
-    The class "point" already exists in the wiki, so no new class entity is created;
-    only the instance entity and its `instanceOf` relation are added.
+  action: "Created the instance entity 'point A' and the relation item 'point A instanceOf point' in wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.result.yaml, with the used passages recorded in its description and meta.sources and the definition method 'operational definition' in accidentalAttributes.definitionMethodStack."
+  reasoning: "The note fixes point A as an individual object of the construction: the first endpoint of the given finite straight line, the centre of the first circle, and a point the second circle passes through. It is an instance of the existing class 'point' (an undefined geometric primitive of the wiki), so no new class is required. The necessity is justified: beyond its name and definition the entity carries extra specific information — the essential attributes of an ideal, non-spatiotemporal object, the canonical instance name 'A', and its roles in the construction, in particular its incidence on the circle centered at B through A, recorded in its essentialAttributes, description, meta.sources and relation items."
   source:
     passage: "We are given a finite straight line with two endpoints. Call the endpoints A and B, so the given line runs from A to B."
     reference:
@@ -27,18 +19,12 @@
       link: wikis/euclidean_geometry/etc/raw/001.note.md
 
 - name: point B
-  hypothesis: The necessity for the creation of the point B is justificated
+  hypothesis: The necessity for the creation of the point B is justified
   result: true
   isInstance: true
   existingClass: point
-  action: create the instance entity "point B" and the relation "point B instanceOf point"
-  reasoning: |
-    "point B" is an individual point fixed by the construction, not a general kind.
-    Its necessity is justified: it carries specific information beyond its name and
-    definition — its role as the second endpoint of the given finite straight line and
-    as the centre of the other drawn circle — and it has a non-empty essentialAttributes
-    object. The class "point" already exists, so only the instance entity and its
-    `instanceOf` relation are added.
+  action: "Created the instance entity 'point B' and the relation item 'point B instanceOf point' in wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.result.yaml, with the used passages recorded in its description and meta.sources and the definition method 'operational definition' in accidentalAttributes.definitionMethodStack."
+  reasoning: "The note fixes point B as an individual object of the construction: the second endpoint of the given finite straight line, the centre of the second circle, and a point the first circle passes through. It is an instance of the existing class 'point', so no new class is required. The necessity is justified: beyond its name and definition the entity carries extra specific information — the essential attributes of an ideal, non-spatiotemporal object, the canonical instance name 'B', and its roles in the construction, in particular its incidence on the circle centered at A through B."
   source:
     passage: "We are given a finite straight line with two endpoints. Call the endpoints A and B, so the given line runs from A to B."
     reference:
@@ -46,17 +32,12 @@
       link: wikis/euclidean_geometry/etc/raw/001.note.md
 
 - name: point C
-  hypothesis: The necessity for the creation of the point C is justificated
+  hypothesis: The necessity for the creation of the point C is justified
   result: true
   isInstance: true
   existingClass: point
-  action: create the instance entity "point C" and the relation "point C instanceOf point"
-  reasoning: |
-    "point C" is an individual point fixed by the construction, not a general kind.
-    Its necessity is justified: it is the intersection point of the two circles and the
-    third vertex of the resulting triangle, information that supplements its name and
-    definition. It has a non-empty essentialAttributes object. The class "point" already
-    exists, so only the instance entity and its `instanceOf` relation are added.
+  action: "Created the instance entity 'point C' and the relation item 'point C instanceOf point' in wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.result.yaml, with the used passages recorded in its description and meta.sources and the definition method 'operational definition' in accidentalAttributes.definitionMethodStack."
+  reasoning: "The note places point C as an individual object of the construction: the point placed at the intersection of the two circles, and the third corner of the triangle. It is an instance of the existing class 'point', so no new class is required. The necessity is justified: beyond its name and definition the entity carries extra specific information — the canonical instance name 'C', the ideal-object essential attributes, and its double incidence on the two circles, which is exactly the premise from which the note derives the equalities of the sides (the relation items 'point C liesOn circle centered at A through B' and 'point C liesOn circle centered at B through A')."
   source:
     passage: "These two circles cross one another, and at their point of intersection we place a point C."
     reference:
@@ -64,35 +45,25 @@
       link: wikis/euclidean_geometry/etc/raw/001.note.md
 
 - name: segment AB
-  hypothesis: The necessity for the creation of the segment AB is justificated
+  hypothesis: The necessity for the creation of the segment AB is justified
   result: true
   isInstance: true
   existingClass: segment
-  action: create the instance entity "segment AB" and the relation "segment AB instanceOf segment"
-  reasoning: |
-    "segment AB" is the particular given finite straight line, an individual figure rather
-    than a general kind. Its necessity is justified: it is the base of the construction and
-    the term against which the two new sides are compared for equality — content beyond its
-    name and definition — and it has a non-empty essentialAttributes object. The class
-    "segment" already exists, so only the instance entity and its `instanceOf` relation are added.
+  action: "Created the instance entity 'segment AB' and the relation item 'segment AB instanceOf segment' in wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.result.yaml, with the used passages recorded in its description and meta.sources and the definition method 'operational definition' in accidentalAttributes.definitionMethodStack."
+  reasoning: "The given finite straight line itself, identified by its endpoints A and B; the note later names it again as 'one from A to B (the originally given line)'. It is an instance of the existing class 'segment' (the wiki's segment is exactly the finite straight line of the postulates), so no new class is required. The necessity is justified: beyond its name and definition the entity carries extra specific information — the canonical instance name 'AB', the ideal-object essential attributes, its role as the given side whose length is the radius of both drawn circles, the equalities asserted of it with the two newly drawn sides, and its structural role as a side of the triangle."
   source:
-    passage: "Joining the points produces three straight segments: one from A to B (the originally given line), one from A to C, and one from B to C."
+    passage: "We are given a finite straight line with two endpoints. Call the endpoints A and B, so the given line runs from A to B."
     reference:
       linkType: file
       link: wikis/euclidean_geometry/etc/raw/001.note.md
 
 - name: segment AC
-  hypothesis: The necessity for the creation of the segment AC is justificated
+  hypothesis: The necessity for the creation of the segment AC is justified
   result: true
   isInstance: true
   existingClass: segment
-  action: create the instance entity "segment AC" and the relation "segment AC instanceOf segment"
-  reasoning: |
-    "segment AC" is one of the newly drawn sides of the constructed triangle, an individual
-    figure rather than a general kind. Its necessity is justified: it is equal in length to
-    the given segment AB because C lies on the circle centred at A, and it is a structural
-    component of the triangle. It has a non-empty essentialAttributes object. The class
-    "segment" already exists, so only the instance entity and its `instanceOf` relation are added.
+  action: "Created the instance entity 'segment AC' and the relation item 'segment AC instanceOf segment' in wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.result.yaml, with the used passages recorded in its description and meta.sources and the definition method 'operational definition' in accidentalAttributes.definitionMethodStack."
+  reasoning: "One of the two newly drawn segments: the straight segment joining the points A and C, produced by joining the points. It is an instance of the existing class 'segment', so no new class is required. The necessity is justified: beyond its name and definition the entity carries extra specific information — the canonical instance name 'AC', the ideal-object essential attributes, the asserted equality in length with the given segment (the relation item 'segment AC congruentTo segment AB'), and its structural role as a side of the triangle."
   source:
     passage: "Joining the points produces three straight segments: one from A to B (the originally given line), one from A to C, and one from B to C."
     reference:
@@ -100,17 +71,12 @@
       link: wikis/euclidean_geometry/etc/raw/001.note.md
 
 - name: segment BC
-  hypothesis: The necessity for the creation of the segment BC is justificated
+  hypothesis: The necessity for the creation of the segment BC is justified
   result: true
   isInstance: true
   existingClass: segment
-  action: create the instance entity "segment BC" and the relation "segment BC instanceOf segment"
-  reasoning: |
-    "segment BC" is the other newly drawn side of the constructed triangle, an individual
-    figure rather than a general kind. Its necessity is justified: it is equal in length to
-    the given segment AB because C lies on the circle centred at B, and it is a structural
-    component of the triangle. It has a non-empty essentialAttributes object. The class
-    "segment" already exists, so only the instance entity and its `instanceOf` relation are added.
+  action: "Created the instance entity 'segment BC' and the relation item 'segment BC instanceOf segment' in wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.result.yaml, with the used passages recorded in its description and meta.sources and the definition method 'operational definition' in accidentalAttributes.definitionMethodStack."
+  reasoning: "The other newly drawn segment: the straight segment joining the points B and C, produced by joining the points. It is an instance of the existing class 'segment', so no new class is required. The necessity is justified: beyond its name and definition the entity carries extra specific information — the canonical instance name 'BC', the ideal-object essential attributes, the asserted equality in length with the given segment (the relation item 'segment BC congruentTo segment AB'), and its structural role as a side of the triangle."
   source:
     passage: "Joining the points produces three straight segments: one from A to B (the originally given line), one from A to C, and one from B to C."
     reference:
@@ -118,18 +84,12 @@
       link: wikis/euclidean_geometry/etc/raw/001.note.md
 
 - name: circle centered at A through B
-  hypothesis: The necessity for the creation of the circle centered at A through B is justificated
+  hypothesis: The necessity for the creation of the circle centered at A through B is justified
   result: true
   isInstance: true
   existingClass: circle
-  action: create the instance entity "circle centered at A through B" and the relation "circle centered at A through B instanceOf circle"
-  reasoning: |
-    "circle centered at A through B" is the particular circle drawn by Euclid's postulate 3,
-    an individual figure rather than a general kind. Its necessity is justified: its radius is
-    the given length AB and the point C lies on it, which is what forces segment AC to equal
-    segment AB — content beyond its name and definition — and it has a non-empty
-    essentialAttributes object. The class "circle" already exists, so only the instance entity
-    and its `instanceOf` relation are added.
+  action: "Created the instance entity 'circle centered at A through B' and the relation item 'circle centered at A through B instanceOf circle' in wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.result.yaml, with the used passages recorded in its description and meta.sources and the definition method 'operational definition' in accidentalAttributes.definitionMethodStack."
+  reasoning: "The first circle of the construction: centred at the point A and passing through the point B, so its radius is the distance from A to B. It is an instance of the existing class 'circle', so no new class is required. The necessity is justified: beyond its name and definition the entity carries extra specific information — the canonical instance name 'circle(A, B)' recording its centre and through-point, the ideal-object essential attributes, its incidence premises (the points B and C lie on it), and its role as the premise from which the note derives the equality of the segments A to C and A to B."
   source:
     passage: "From A and from B we draw two circles, each passing through the other endpoint: the first circle is centred at A and passes through B, and the second is centred at B and passes through A."
     reference:
@@ -137,18 +97,12 @@
       link: wikis/euclidean_geometry/etc/raw/001.note.md
 
 - name: circle centered at B through A
-  hypothesis: The necessity for the creation of the circle centered at B through A is justificated
+  hypothesis: The necessity for the creation of the circle centered at B through A is justified
   result: true
   isInstance: true
   existingClass: circle
-  action: create the instance entity "circle centered at B through A" and the relation "circle centered at B through A instanceOf circle"
-  reasoning: |
-    "circle centered at B through A" is the other particular circle drawn by Euclid's
-    postulate 3, an individual figure rather than a general kind. Its necessity is justified:
-    its radius is the given length BA and the point C lies on it, which is what forces segment
-    BC to equal segment BA — content beyond its name and definition — and it has a non-empty
-    essentialAttributes object. The class "circle" already exists, so only the instance entity
-    and its `instanceOf` relation are added.
+  action: "Created the instance entity 'circle centered at B through A' and the relation item 'circle centered at B through A instanceOf circle' in wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.result.yaml, with the used passages recorded in its description and meta.sources and the definition method 'operational definition' in accidentalAttributes.definitionMethodStack."
+  reasoning: "The second circle of the construction: centred at the point B and passing through the point A, so its radius is the distance from B to A. It is an instance of the existing class 'circle', so no new class is required. The necessity is justified: beyond its name and definition the entity carries extra specific information — the canonical instance name 'circle(B, A)' recording its centre and through-point, the ideal-object essential attributes, its incidence premises (the points A and C lie on it), and its role as the premise from which the note derives the equality of the segments B to C and A to B."
   source:
     passage: "From A and from B we draw two circles, each passing through the other endpoint: the first circle is centred at A and passes through B, and the second is centred at B and passes through A."
     reference:
@@ -156,122 +110,25 @@
       link: wikis/euclidean_geometry/etc/raw/001.note.md
 
 - name: triangle ABC
-  hypothesis: The necessity for the creation of the triangle ABC is justificated
+  hypothesis: The necessity for the creation of the triangle ABC is justified
   result: true
   isInstance: true
   existingClass: triangle
-  action: create the instance entity "triangle ABC" and the relation "triangle ABC instanceOf triangle"
-  reasoning: |
-    "triangle ABC" is the particular triangle formed by the three segments, an individual
-    figure rather than a general kind. Its necessity is justified: it is the result of the
-    construction and the bearer of the equilateral property, and the three segments are its
-    structural components — content beyond its name and definition — and it has a non-empty
-    essentialAttributes object. The class "triangle" already exists, so only the instance
-    entity and its `instanceOf` relation are added.
+  action: "Created the instance entity 'triangle ABC' and the relation item 'triangle ABC instanceOf triangle' in wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.result.yaml, with the used passages recorded in its description and meta.sources and the definition method 'operational definition' in accidentalAttributes.definitionMethodStack."
+  reasoning: "The resulting figure of the construction: the triangle with corners A, B and C, formed by the three segments. It is an instance of the existing class 'triangle', so no new class is required. The necessity is justified: beyond its name and definition the entity carries extra specific information — the canonical instance name 'triangle(A, B, C)', the ideal-object essential attributes, its three structural sides (the structuralPartOf relation items), and its equilateral character, which is carried relationally by the congruentTo items among its sides rather than by a new class."
   source:
     passage: "Together these three segments form the triangle with corners A, B and C."
     reference:
       linkType: file
       link: wikis/euclidean_geometry/etc/raw/001.note.md
 
-- name: point (general kind)
-  hypothesis: The necessity for the creation of the point (general kind) is justificated
-  result: false
-  isInstance: false
-  existingClass: point
-  action: no creation; append the note's information as relational information (the instances point A, point B, point C link to it by `instanceOf`)
-  reasoning: |
-    The text names "point" only as one of the general geometric kinds the ideal objects answer to.
-    The class entity "point" already exists in the wiki, so its creation is not necessary; the new
-    information is the membership of the three constructed points, which is expressed by the
-    `instanceOf` relations.
-  source:
-    passage: "each of them answers to a general geometric kind — point, segment, circle or triangle."
-    reference:
-      linkType: file
-      link: wikis/euclidean_geometry/etc/raw/001.note.md
-
-- name: segment (general kind)
-  hypothesis: The necessity for the creation of the segment (general kind) is justificated
-  result: false
-  isInstance: false
-  existingClass: segment
-  action: no creation; append the note's information as relational information (segment AB, segment AC, segment BC link to it by `instanceOf`)
-  reasoning: |
-    The text names "segment" only as one of the general geometric kinds the ideal objects answer to.
-    The class entity "segment" already exists in the wiki, so its creation is not necessary; the new
-    information is the membership of the three constructed segments, which is expressed by the
-    `instanceOf` relations.
-  source:
-    passage: "each of them answers to a general geometric kind — point, segment, circle or triangle."
-    reference:
-      linkType: file
-      link: wikis/euclidean_geometry/etc/raw/001.note.md
-
-- name: circle (general kind)
-  hypothesis: The necessity for the creation of the circle (general kind) is justificated
-  result: false
-  isInstance: false
-  existingClass: circle
-  action: no creation; append the note's information as relational information (the two drawn circles link to it by `instanceOf`)
-  reasoning: |
-    The text names "circle" only as one of the general geometric kinds the ideal objects answer to.
-    The class entity "circle" already exists in the wiki, so its creation is not necessary; the new
-    information is the membership of the two drawn circles, which is expressed by the `instanceOf`
-    relations.
-  source:
-    passage: "each of them answers to a general geometric kind — point, segment, circle or triangle."
-    reference:
-      linkType: file
-      link: wikis/euclidean_geometry/etc/raw/001.note.md
-
-- name: triangle (general kind)
-  hypothesis: The necessity for the creation of the triangle (general kind) is justificated
-  result: false
-  isInstance: false
-  existingClass: triangle
-  action: no creation; append the note's information as relational information (triangle ABC links to it by `instanceOf`)
-  reasoning: |
-    The text names "triangle" only as one of the general geometric kinds the ideal objects answer to.
-    The class entity "triangle" already exists in the wiki, so its creation is not necessary; the new
-    information is the membership of the constructed triangle, which is expressed by the `instanceOf`
-    relation.
-  source:
-    passage: "each of them answers to a general geometric kind — point, segment, circle or triangle."
-    reference:
-      linkType: file
-      link: wikis/euclidean_geometry/etc/raw/001.note.md
-
-- name: the given finite straight line
-  hypothesis: The necessity for the creation of the given finite straight line is justificated
-  result: false
-  isInstance: true
-  existingClass: segment
-  action: no separate creation; the given line is assimilated to the instance entity "segment AB"
-  reasoning: |
-    "the given finite straight line" is not a further entity: the text identifies it with the
-    segment running from A to B, already created as the instance entity "segment AB". Creating a
-    second entity for the same object would duplicate its identity; the equality information is
-    attached to "segment AB" and to the congruentTo relations instead.
-  source:
-    passage: "We are given a finite straight line with two endpoints. Call the endpoints A and B, so the given line runs from A to B."
-    reference:
-      linkType: file
-      link: wikis/euclidean_geometry/etc/raw/001.note.md
-
 - name: equilateral triangle
-  hypothesis: The necessity for the creation of the equilateral triangle is justificated
+  hypothesis: The necessity for the creation of the equilateral triangle is justified
   result: false
   isInstance: false
   existingClass: null
-  action: no creation; append the information as relational information (the two congruentTo relations of the new sides with the given side)
-  reasoning: |
-    "equilateral" is a property of the constructed triangle, not a further entity of the note: the
-    text introduces no general kind beyond point, segment, circle and triangle. The fact that the
-    triangle is equilateral is fully carried by the equality of its three sides, so it is appended
-    as the relational information `segment AC congruentTo segment AB` and
-    `segment BC congruentTo segment AB` (the third equality following by transitivity of
-    `congruentTo`).
+  action: "No entity created; the information was appended to the wiki base as relational information: the relation items 'segment AC congruentTo segment AB' and 'segment BC congruentTo segment AB' in wikis/euclidean_geometry/generated_docs/ingest-pipeline-result/001.result.yaml carry the equality of the two newly drawn sides with the given side, from which the equality of all three sides follows because congruentTo is symmetric and transitive."
+  reasoning: "The note uses 'equilateral' as a derived characterization of the constructed triangle, not as a new object of the construction: it derives the equilateral character step by step from the equalities of the sides and states that 'the equality of the two newly drawn sides with the given side is exactly what makes the construction an equilateral triangle'. The equality facts are fully carried by the congruentTo relation items between the three specific segments, so a class 'equilateral triangle' under 'triangle' would restate information already carried by relations, adding no specific content beyond a name and definition; the note also makes no class-level universal claim about every equilateral triangle. By the entity creation necessity requirement the creation is not justified."
   source:
     passage: "All three sides of the triangle are consequently equal to one another, so the triangle is equilateral."
     reference:
