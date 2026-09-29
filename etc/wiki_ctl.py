@@ -11,16 +11,16 @@ Requirements
 
 Usage
 -----
-    ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' --model '<provider/model>' [--reasoning-log <path>] [--output-details <text>] [--auto|--no-auto] [--dry-run] [--root <path>]
-    ./etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>' --model '<provider/model>' [--dry-run] [--root <path>]
+    ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' [--model '<provider/model>'] [--reasoning-log <path>] [--output-details <text>] [--auto|--no-auto] [--dry-run] [--root <path>]
+    ./etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>' [--model '<provider/model>'] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py get_perspective '<wiki_name>' [--format yaml|json] [--root <path>]
 
     # examples
-    ./etc/wiki_ctl.py ingest personal_life_management notes.md --model anthropic/claude-sonnet-4-5 --dry-run
-    ./etc/wiki_ctl.py ingest personal_life_management notes.md --model anthropic/claude-sonnet-4-5 --reasoning-log /tmp/ingest.json
-    ./etc/wiki_ctl.py ingest euclidean_geometry wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --model anthropic/claude-sonnet-4-5
-    ./etc/wiki_ctl.py ingest mathematics paper.md --model anthropic/claude-sonnet-4-5 --output-details 'into the folder wikis/mathematics/examples/ as a review draft' --root .
-    ./etc/wiki_ctl.py update_perspective euclidean_geometry instruction.md --model anthropic/claude-sonnet-4-5 --dry-run
+    ./etc/wiki_ctl.py ingest personal_life_management notes.md --dry-run
+    ./etc/wiki_ctl.py ingest personal_life_management notes.md --reasoning-log /tmp/ingest.json
+    ./etc/wiki_ctl.py ingest euclidean_geometry wikis/euclidean_geometry/examples/001-i1-equilateral.yaml
+    ./etc/wiki_ctl.py ingest mathematics paper.md --output-details 'into the folder wikis/mathematics/examples/ as a review draft' --root .
+    ./etc/wiki_ctl.py update_perspective euclidean_geometry instruction.md --dry-run
     ./etc/wiki_ctl.py get_perspective euclidean_geometry --format json
 
 Semantics of ``ingest``
@@ -47,10 +47,11 @@ Semantics of ``ingest``
   ``opencode run --model <model> --dir <root> --auto --title 'ingest <wiki_name>: <file>' <message>``
   with the whole rendered instruction as one message; ``--dir <root>`` makes
   opencode load the root ``AGENTS.md`` as the system instruction. The run
-  streams to the terminal and its exit code is propagated; the reasoning log
-  path is printed to stderr before and after the run.
-- ``--model`` (mandatory) is the opencode LLM model id (``<provider>/<model>``)
-  passed to ``opencode run --model``.
+  streams to the terminal and its exit code is propagated; the exact command
+  (shell-quoted, reproducible from bash) and the reasoning log path are printed
+  to stderr before the run, and the reasoning log path again after it.
+- ``--model`` (default ``deepseek/deepseek-flash``) is the opencode LLM model
+  id (``<provider>/<model>``) passed to ``opencode run --model``.
 - ``--auto`` (the default) auto-approves permissions that are not explicitly
   denied: a batch run cannot answer permission prompts and the ingest agent
   must write wiki files; ``--no-auto`` omits the flag.
@@ -69,9 +70,10 @@ Semantics of ``update_perspective``
   ``opencode run --model <model> --dir <root> --auto --title 'update perspective <wiki_name>: <file>' <message>``
   with the whole rendered instruction as one message; ``--dir <root>`` makes
   opencode load the root ``AGENTS.md`` as the system instruction. The run
-  streams to the terminal and its exit code is propagated.
-- ``--model`` (mandatory) is the opencode LLM model id (``<provider>/<model>``)
-  passed to ``opencode run --model``.
+  streams to the terminal and its exit code is propagated. The exact command
+  (shell-quoted, reproducible from bash) is printed to stderr before the run.
+- ``--model`` (default ``deepseek/deepseek-flash``) is the opencode LLM model
+  id (``<provider>/<model>``) passed to ``opencode run --model``.
 - ``--auto`` is always passed: a batch run cannot answer permission prompts and
   the update agent must write wiki files.
 - ``--dry-run`` prints the exact command (shell-quoted) followed by the
@@ -227,8 +229,7 @@ def cmd_ingest(args):
         print()
         print(message)
         return 0
-    preview = command[:-1] + [f"<rendered {INGEST_TEMPLATE}>"]
-    print(f"running: {shlex.join(preview)}", file=sys.stderr)
+    print(f"running: {shlex.join(command)}", file=sys.stderr)
     print(f"reasoning log: {reasoning_log}", file=sys.stderr)
     result = subprocess.run(command)
     print(f"reasoning log: {reasoning_log}", file=sys.stderr)
@@ -280,8 +281,7 @@ def cmd_update_perspective(args):
         print()
         print(message)
         return 0
-    preview = command[:-1] + [f"<rendered {UPDATE_PERSPECTIVE_TEMPLATE}>"]
-    print(f"running: {shlex.join(preview)}", file=sys.stderr)
+    print(f"running: {shlex.join(command)}", file=sys.stderr)
     result = subprocess.run(command)
     return result.returncode
 
@@ -445,8 +445,8 @@ def build_parser():
     )
     ingest.add_argument(
         "--model",
-        required=True,
-        help="opencode LLM model for the run, as <provider>/<model> (passed to opencode run --model)",
+        default="deepseek/deepseek-flash",
+        help="opencode LLM model for the run, as <provider>/<model> (passed to opencode run --model; default: deepseek/deepseek-flash)",
     )
     ingest.add_argument(
         "--reasoning-log",
@@ -482,8 +482,8 @@ def build_parser():
     )
     update_perspective.add_argument(
         "--model",
-        required=True,
-        help="opencode LLM model for the run, as <provider>/<model> (passed to opencode run --model)",
+        default="deepseek/deepseek-flash",
+        help="opencode LLM model for the run, as <provider>/<model> (passed to opencode run --model; default: deepseek/deepseek-flash)",
     )
     update_perspective.add_argument(
         "--dry-run",
