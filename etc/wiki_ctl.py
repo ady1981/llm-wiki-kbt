@@ -12,12 +12,14 @@ Requirements
 Usage
 -----
     ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' --model '<provider/model>' [--reasoning-log <path>] [--output-details <text>] [--auto|--no-auto] [--dry-run] [--root <path>]
+    ./etc/wiki_ctl.py get_perspective '<wiki_name>' [--format yaml|json] [--root <path>]
 
     # examples
     ./etc/wiki_ctl.py ingest personal_life_management notes.md --model anthropic/claude-sonnet-4-5 --dry-run
     ./etc/wiki_ctl.py ingest personal_life_management notes.md --model anthropic/claude-sonnet-4-5 --reasoning-log /tmp/ingest.json
     ./etc/wiki_ctl.py ingest euclidean_geometry wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --model anthropic/claude-sonnet-4-5
     ./etc/wiki_ctl.py ingest mathematics paper.md --model anthropic/claude-sonnet-4-5 --output-details 'into the folder wikis/mathematics/examples/ as a review draft' --root .
+    ./etc/wiki_ctl.py get_perspective euclidean_geometry --format json
 
 Semantics of ``ingest``
 -----------------------
@@ -52,8 +54,20 @@ Semantics of ``ingest``
   must write wiki files; ``--no-auto`` omits the flag.
 - ``--dry-run`` prints the exact command (shell-quoted) followed by the
   rendered instruction to stdout and exits without running opencode.
+
+Semantics of ``get_perspective``
+--------------------------------
+- Resolves the wiki's ``perspective_of_consideration`` config value to an
+  entity, in the wiki's own ``entities/`` first, then the base wiki's.
+- Walks the ``hasPart`` relation family forward from that entity, recursively
+  (whole in ``domain``, part in ``range``; only relations whose ``domain`` is
+  the current entity are followed).
+- Prints a flat list (YAML or JSON) of the visited entity objects in
+  depth-first order, each at most once; relation items are not emitted.
+  ``*_translation`` wikis are out of scope.
 """
 import argparse
+import json
 import os
 import re
 import shlex
@@ -62,6 +76,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -72,7 +88,22 @@ from lib import wiki_corpus as wc
 
 INGEST_TEMPLATE = "etc/instructions/ingest-entities.j2"
 
+HAS_PART_SCHEMA = "hasPart_schema"
+
 TEMPLATE_VARIABLE_RE = re.compile(r"\{\{\s*(\w+)\s*\}\}")
+
+
+class LiteralStr(str):
+    pass
+
+
+yaml.add_representer(
+    LiteralStr,
+    lambda dumper, value: dumper.represent_scalar(
+        "tag:yaml.org,2002:str", str(value), style="|"
+    ),
+    Dumper=yaml.SafeDumper,
+)
 
 
 def render_template(text, variables, source):
@@ -180,6 +211,136 @@ def cmd_ingest(args):
     return result.returncode
 
 
+def normalize_format(value):
+    fmt = (value or "yaml").lower()
+    if fmt == "yml":
+        fmt = "yaml"
+    if fmt not in ("yaml", "json"):
+        raise wc.CorpusError(f"unknown format '{value}': expected yaml or json")
+    return fmt
+
+
+def prettify_item(item):
+    """Render an item's ``description`` as a YAML literal block scalar, so its
+    lines are printed as written instead of being escaped into a quoted string.
+    """
+    if not isinstance(item, dict):
+        return item
+    description = item.get("description")
+    if not isinstance(description, str):
+        return item
+    stripped = description.rstrip("\n")
+    out = dict(item)
+    out["description"] = LiteralStr(stripped + "\n") if stripped else LiteralStr("")
+    return out
+
+
+def dump_list(values, fmt):
+    if fmt == "json":
+        return json.dumps(values, ensure_ascii=False, indent=2)
+    return yaml.safe_dump(
+        [prettify_item(item) for item in values],
+        allow_unicode=True,
+        default_flow_style=False,
+        sort_keys=False,
+    ).rstrip("\n")
+
+
+def scope_relations(wikis, scope):
+    """Every relation item of the given scope wikis, under ``relations/*/``."""
+    items = []
+    for wname in scope:
+        rdir = wikis[wname]["dir"] / "relations"
+        if not rdir.is_dir():
+            continue
+        for sub in sorted(rdir.iterdir()):
+            if not sub.is_dir():
+                continue
+            for f in sorted(sub.glob("*.yaml")):
+                data = wc.load_yaml(f)
+                if isinstance(data, dict):
+                    items.append(data)
+    return items
+
+
+def has_part_relations(relations, registry):
+    """Map ``whole -> [hasPart relation items]`` over the hasPart family.
+
+    A relation whose schema chain contains ``hasPart_schema`` has the whole in
+    its ``domain`` and the part in its ``range``; the items keep their scope
+    encounter order. Schemas absent from the registry are skipped.
+    """
+    whole_to_relations = {}
+    for item in relations:
+        schema = item.get("schema")
+        if schema not in registry:
+            continue
+        if HAS_PART_SCHEMA not in wc.schema_chain(registry, schema):
+            continue
+        for whole in [str(x) for x in item.get("domain") or []]:
+            whole_to_relations.setdefault(whole, []).append(item)
+    return whole_to_relations
+
+
+def resolve_perspective(primary, poc, wikis):
+    """Resolve the ``perspective_of_consideration`` filename to an entity name."""
+    filenames = [poc] if str(poc).endswith(".yaml") else [poc, f"{poc}.yaml"]
+    dirs = [primary["dir"] / "entities"]
+    base = wikis.get(wc.BASE)
+    if base is not None:
+        dirs.append(base["dir"] / "entities")
+    for directory in dirs:
+        for filename in filenames:
+            path = directory / filename
+            if path.is_file():
+                data = wc.load_yaml(path)
+                name = data.get("name") if isinstance(data, dict) else None
+                return str(name) if name else path.stem
+    raise wc.CorpusError(
+        f"perspective of consideration '{poc}' not found in "
+        f"{primary['dir']}/entities/ or the base wiki's entities/"
+    )
+
+
+def cmd_get_perspective(args):
+    wiki_name = args.wiki_name
+    if wc.is_translation(wiki_name):
+        raise wc.CorpusError(
+            f"wiki '{wiki_name}' is out of scope: '*_translation' wikis are not supported"
+        )
+    wikis = wc.load_wikis(ROOT)
+    if wiki_name not in wikis:
+        available = ", ".join(sorted(wikis))
+        raise wc.CorpusError(f"wiki '{wiki_name}' not found (available wikis: {available})")
+    primary = wikis[wiki_name]
+    poc = (primary["config"] or {}).get("perspective_of_consideration")
+    if not poc:
+        raise wc.CorpusError(
+            f"wiki '{wiki_name}' config has no 'perspective_of_consideration'"
+        )
+    perspective = resolve_perspective(primary, poc, wikis)
+    scope = wc.entity_scope(primary, wikis)
+    registry = wc.schema_registry(ROOT, primary)
+    whole_to_relations = has_part_relations(scope_relations(wikis, scope), registry)
+    items = []
+    emitted_entities = set()
+
+    def visit(entity):
+        if entity in emitted_entities:
+            return
+        emitted_entities.add(entity)
+        data = wc.entity_in_scope(entity, scope, wikis)
+        if data is not None:
+            items.append(data)
+        for relation in whole_to_relations.get(entity, ()):
+            for part in relation.get("range") or []:
+                visit(str(part))
+
+    visit(perspective)
+    print(dump_list(items, normalize_format(args.format)))
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="wiki_ctl.py",
@@ -224,6 +385,20 @@ def build_parser():
     )
     ingest.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     ingest.set_defaults(func=cmd_ingest)
+    get_perspective_cmd = sub.add_parser(
+        "get_perspective",
+        help="print the wiki's perspective of consideration and its recursive hasPart entities as a flat list",
+    )
+    get_perspective_cmd.add_argument("wiki_name", help="wiki folder name under wikis/")
+    get_perspective_cmd.add_argument(
+        "--format",
+        dest="format",
+        default="yaml",
+        type=str.lower,
+        help="output format: yaml (default) or json",
+    )
+    get_perspective_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    get_perspective_cmd.set_defaults(func=cmd_get_perspective)
     return parser
 
 
