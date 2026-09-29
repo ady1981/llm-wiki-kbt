@@ -180,9 +180,6 @@
       ruleParameters:
         attribute: domainGuard
         JSONSchema:
-          description: |
-            Guards the abstraction level of the `domain` entities in relation items.
-            `class`: only class-level entities; `instance`: only instance-level entities; `both` (default): either is allowed.
           type: string
           enum: [class, instance, both]
           default: both
@@ -190,9 +187,6 @@
       ruleParameters:
         attribute: rangeGuard
         JSONSchema:
-          description: |
-            Guards the abstraction level of the `range` entities in relation items.
-            `class`: only class-level entities; `instance`: only instance-level entities; `both` (default): either is allowed.
           type: string
           enum: [class, instance, both]
           default: both
@@ -250,7 +244,7 @@
 
 - name: partOf_schema
   extends: relation_schema
-  description: Describes compositional (including spatial and non-spatial) relationship of the `domain` entity to the `range` entity
+  description: Describes compositional (including spatial and non-spatial) relationship of the `domain` entity to the `range` entity.
   isSymmetric: false
   extraItemSchemaRules:
     - ruleType: hasAttribute
@@ -274,10 +268,6 @@
   isTransitive: false
   isSymmetric: false
   extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: range
-        description: The range entities should admit direct instances (must not be marked with `meta.admitsDirectInstances` set to false)
     - ruleType: hasAttribute
       ruleParameters:
         attribute: is_correct

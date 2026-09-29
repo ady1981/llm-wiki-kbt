@@ -29,6 +29,16 @@
     - Has essential attributes inherited from stone: mineral composition, solid state
     - Has accidental attributes: specific location, specific size, specific color, specific mass value
 
+- name: specific mass
+  kind: entity
+  schema: entity_schema
+  definition: The particular mass of the specific stone — the measured quantity of matter inhering in that individual
+  description: |
+    - A specific mass value as an instance of mass, inhering in the specific stone
+    - Classified as an instance of mass under the logical perspective of consideration
+    - Has essential attributes inherited from mass: quantitative measurability, inhere in physical bodies
+    - Has accidental attributes: value, measurement unit, measurement method
+
 - name: mass subclassOf abstract
   kind: relation
   schema: subclassOf_schema
@@ -57,20 +67,28 @@
   range:
     - stone
 
-- name: mass partOf specific stone
+- name: specific mass instanceOf mass
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - specific mass
+  range:
+    - mass
+
+- name: specific mass partOf specific stone
   kind: relation
   schema: partOf_schema
   domain:
-    - mass
+    - specific mass
   range:
     - specific stone
   wholeClass:
     - specific stone
 
-- name: specific stone hasPart mass
+- name: specific stone hasPart specific mass
   kind: relation
   schema: hasPart_schema
   domain:
     - specific stone
   range:
-    - mass
+    - specific mass

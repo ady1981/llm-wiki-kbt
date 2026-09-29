@@ -57,6 +57,14 @@ A wiki `wikis/{wiki}` folder consist of:
 - reason: a class-level relation is a universally quantified claim; asserting it without checking its instance reading overgeneralizes (cf. `fallacia fictae universalitatis`) and hides the particular facts
 - authoring guidance, checked by hand: the instance-level reading cannot be computed from the corpus
 
+### Whole/part abstraction-level guard
+
+- in any part-whole relation an instance whole may have only instance parts: an instance whole cannot have a class part (equivalently, a class part forces a class whole)
+- the whole is the `range` for the `partOf_schema` family (the `domain` is the part) and the `domain` for the `hasPart_schema` family (the `range` is the part)
+- the guard binds every schema that extends `partOf_schema` or `hasPart_schema`
+- the converse is not restricted: a class whole may still have class or instance parts
+- the guard is stated in this section and checked by `etc/probes/probe_corpus.py` (code `sem.guard_whole_part_level_violated`)
+
 ### Entity definition method declaration
 
 - any entity creation must specify the actual method of definition applied to the entity in `accidentalAttributes.definitionMethodStack.{theEntityName}`, where `{theEntityName}` is the created entity's own `name`
@@ -144,7 +152,8 @@ A wiki `wikis/{wiki}` folder consist of:
 - calculable data: for a relation schema or relation item — `domain`/`range`, `domainGuard`/`rangeGuard`, `isSymmetric`/`isTransitive`/`isFunctional`/`isInverseFunctional`, `aggregationType`, `extends`; for an entity item — already-declared essential/accidental attribute values and relations
 - therefore `Domain: …` / `Range: …` labels, `Extends {schema}` sentences, guard-level statements, boolean-flag prose (non-symmetric / non-transitive / non-functional) and `aggregationType` prose (`AGGREGATION: union`) must not be written
 - item text must not cite line numbers of corpus files (`{file}.yaml:NN`): a line number is calculated from the file and goes stale on every edit; cite the item name instead
-- keep only what cannot be derived from the item's structured data: semantics, guards/axioms, modeling conventions, examples and rationale
+- keep only what cannot be derived from the item's structured data: semantics, unverified guards/axioms, modeling conventions, examples and rationale
+- guard prose is kept only for an unverified guard — a guard no probe checks; a guard checked by `etc/probes/probe_corpus.py` (e.g. `domainGuard`/`rangeGuard`, the whole/part abstraction-level guard, the `instanceOf` range guard) or by `etc/probes/probe_pipeline.py` (the `concernHasHypothesis` content-presence guard) must not be restated in the description, because the probe owns and enforces it
 - authoring guidance only; not enforced by `etc/probes/` (apply by hand)
 
 ### `meta_ontology_self_consistency` pipeline

@@ -832,6 +832,25 @@ def main():
                         add("sem.guard_class_violated", f"{r['__file']}: {side} '{x}' is an instance")
                     if guard == "instance" and not is_inst:
                         add("sem.guard_instance_violated", f"{r['__file']}: {side} '{x}' is not an instance")
+            # whole/part abstraction-level guard: in a part-whole relation an instance
+            # whole may have only instance parts. The whole is the `range` on the
+            # `partOf_schema` family and the `domain` on the `hasPart_schema` family;
+            # the guard binds every schema extending either root.
+            chain_names = {s["name"] for s in chain(schemas, sch)}
+            if "partOf_schema" in chain_names:
+                wholes, parts = as_list(r.get("range")), as_list(r.get("domain"))
+            elif "hasPart_schema" in chain_names:
+                wholes, parts = as_list(r.get("domain")), as_list(r.get("range"))
+            else:
+                wholes = parts = None
+            if wholes is not None:
+                for wi in wholes:
+                    if wi not in instances:
+                        continue
+                    for pt in parts:
+                        if pt not in instances:
+                            add("sem.guard_whole_part_level_violated",
+                                f"{r['__file']}: instance whole '{wi}' has class part '{pt}'")
 
         # sameIdentityAs synonym/origin convention: the domain (synonym) and the range (origin)
         # must share definition, description and every relation except subclassOf
