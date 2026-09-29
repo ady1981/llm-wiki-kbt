@@ -12,6 +12,7 @@ Requirements
 Usage
 -----
     ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' --model '<provider/model>' [--reasoning-log <path>] [--output-details <text>] [--auto|--no-auto] [--dry-run] [--root <path>]
+    ./etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>' --model '<provider/model>' [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py get_perspective '<wiki_name>' [--format yaml|json] [--root <path>]
 
     # examples
@@ -19,6 +20,7 @@ Usage
     ./etc/wiki_ctl.py ingest personal_life_management notes.md --model anthropic/claude-sonnet-4-5 --reasoning-log /tmp/ingest.json
     ./etc/wiki_ctl.py ingest euclidean_geometry wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --model anthropic/claude-sonnet-4-5
     ./etc/wiki_ctl.py ingest mathematics paper.md --model anthropic/claude-sonnet-4-5 --output-details 'into the folder wikis/mathematics/examples/ as a review draft' --root .
+    ./etc/wiki_ctl.py update_perspective euclidean_geometry instruction.md --model anthropic/claude-sonnet-4-5 --dry-run
     ./etc/wiki_ctl.py get_perspective euclidean_geometry --format json
 
 Semantics of ``ingest``
@@ -55,6 +57,26 @@ Semantics of ``ingest``
 - ``--dry-run`` prints the exact command (shell-quoted) followed by the
   rendered instruction to stdout and exits without running opencode.
 
+Semantics of ``update_perspective``
+-----------------------------------
+- Validates that ``wikis/<wiki_name>/`` exists under the root (the error lists
+  the available wikis) and resolves the instruction file against the current
+  directory first and then the root; the instruction filepath enters the
+  instruction as an absolute path.
+- Renders the user instruction ``etc/instructions/update-perspective-of-consideration.j2``
+  with the two double-brace variables ``wiki_name`` and ``instruction_filepath``.
+- Runs the opencode agent in batch mode:
+  ``opencode run --model <model> --dir <root> --auto --title 'update perspective <wiki_name>: <file>' <message>``
+  with the whole rendered instruction as one message; ``--dir <root>`` makes
+  opencode load the root ``AGENTS.md`` as the system instruction. The run
+  streams to the terminal and its exit code is propagated.
+- ``--model`` (mandatory) is the opencode LLM model id (``<provider>/<model>``)
+  passed to ``opencode run --model``.
+- ``--auto`` is always passed: a batch run cannot answer permission prompts and
+  the update agent must write wiki files.
+- ``--dry-run`` prints the exact command (shell-quoted) followed by the
+  rendered instruction to stdout and exits without running opencode.
+
 Semantics of ``get_perspective``
 --------------------------------
 - Resolves the wiki's ``perspective_of_consideration`` config value to an
@@ -87,6 +109,8 @@ from lib import wiki_corpus as wc
 
 
 INGEST_TEMPLATE = "etc/instructions/ingest-entities.j2"
+
+UPDATE_PERSPECTIVE_TEMPLATE = "etc/instructions/update-perspective-of-consideration.j2"
 
 HAS_PART_SCHEMA = "hasPart_schema"
 
@@ -211,6 +235,57 @@ def cmd_ingest(args):
     return result.returncode
 
 
+def cmd_update_perspective(args):
+    wikis_dir = ROOT / "wikis"
+    if not wikis_dir.is_dir():
+        raise wc.CorpusError(f"no 'wikis/' folder under root '{ROOT}'")
+    if not (wikis_dir / args.wiki_name).is_dir():
+        available = ", ".join(
+            sorted(entry.name for entry in wikis_dir.iterdir() if entry.is_dir())
+        )
+        raise wc.CorpusError(
+            f"wiki '{args.wiki_name}' not found under '{wikis_dir}' "
+            f"(available wikis: {available})"
+        )
+    instruction_path = wc.resolve_file_path(ROOT, args.instruction_filepath).resolve()
+    template_path = ROOT / UPDATE_PERSPECTIVE_TEMPLATE
+    if not template_path.is_file():
+        raise wc.CorpusError(f"instruction template '{template_path}' not found")
+    template_text = template_path.read_text(encoding="utf-8")
+    opencode = shutil.which("opencode")
+    if opencode is None:
+        raise wc.CorpusError("opencode executable not found in PATH")
+    message = render_template(
+        template_text,
+        {
+            "wiki_name": args.wiki_name,
+            "instruction_filepath": str(instruction_path),
+        },
+        template_path,
+    )
+    command = [
+        opencode,
+        "run",
+        "--model",
+        args.model,
+        "--dir",
+        str(ROOT),
+        "--auto",
+        "--title",
+        f"update perspective {args.wiki_name}: {instruction_path.name}",
+    ]
+    command.append(message)
+    if args.dry_run:
+        print(shlex.join(command))
+        print()
+        print(message)
+        return 0
+    preview = command[:-1] + [f"<rendered {UPDATE_PERSPECTIVE_TEMPLATE}>"]
+    print(f"running: {shlex.join(preview)}", file=sys.stderr)
+    result = subprocess.run(command)
+    return result.returncode
+
+
 def normalize_format(value):
     fmt = (value or "yaml").lower()
     if fmt == "yml":
@@ -220,18 +295,29 @@ def normalize_format(value):
     return fmt
 
 
+LITERAL_BLOCK_FIELDS = ("definition", "description")
+
+
+def literal_block(value):
+    """Wrap a multi-line string so the YAML dumper prints it as a literal block
+    scalar, keeping its lines as written instead of escaping them into a quoted
+    string."""
+    stripped = value.rstrip("\n")
+    return LiteralStr(stripped + "\n") if stripped else LiteralStr("")
+
+
 def prettify_item(item):
-    """Render an item's ``description`` as a YAML literal block scalar, so its
-    lines are printed as written instead of being escaped into a quoted string.
+    """Render an item's ``definition`` and ``description`` as YAML literal block
+    scalars, so their lines are printed as written instead of being escaped into
+    quoted strings.
     """
     if not isinstance(item, dict):
         return item
-    description = item.get("description")
-    if not isinstance(description, str):
-        return item
-    stripped = description.rstrip("\n")
     out = dict(item)
-    out["description"] = LiteralStr(stripped + "\n") if stripped else LiteralStr("")
+    for field in LITERAL_BLOCK_FIELDS:
+        value = out.get(field)
+        if isinstance(value, str):
+            out[field] = literal_block(value)
     return out
 
 
@@ -385,6 +471,27 @@ def build_parser():
     )
     ingest.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     ingest.set_defaults(func=cmd_ingest)
+    update_perspective = sub.add_parser(
+        "update_perspective",
+        help="update a wiki's perspective of consideration by running the opencode agent in batch mode",
+    )
+    update_perspective.add_argument("wiki_name", help="wiki folder name under wikis/")
+    update_perspective.add_argument(
+        "instruction_filepath",
+        help="instruction file for the perspective update (resolved against the current directory first, then the root)",
+    )
+    update_perspective.add_argument(
+        "--model",
+        required=True,
+        help="opencode LLM model for the run, as <provider>/<model> (passed to opencode run --model)",
+    )
+    update_perspective.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="print the exact command and the rendered instruction instead of running opencode",
+    )
+    update_perspective.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    update_perspective.set_defaults(func=cmd_update_perspective)
     get_perspective_cmd = sub.add_parser(
         "get_perspective",
         help="print the wiki's perspective of consideration and its recursive hasPart entities as a flat list",
