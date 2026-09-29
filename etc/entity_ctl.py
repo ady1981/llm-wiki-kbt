@@ -13,19 +13,23 @@ Usage
     ./etc/entity_ctl.py expand '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py get_classes '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py is_class '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
+    ./etc/entity_ctl.py get_relations '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py diff '<left entity>' '<right entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py expand '<item>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
     ./etc/entity_ctl.py get_classes '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
     ./etc/entity_ctl.py is_class '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
+    ./etc/entity_ctl.py get_relations '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
     ./etc/entity_ctl.py diff '<left item>' '<right item>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
 
     # examples
     ./etc/entity_ctl.py expand 'subclass essential attribute inheritance axiom' --format yaml --wiki 'meta_ontology' --root .
     ./etc/entity_ctl.py get_classes 'phenomenon' --format json --wiki 'meta_ontology'
     ./etc/entity_ctl.py is_class 'phenomenon' --format json --wiki 'meta_ontology'
+    ./etc/entity_ctl.py get_relations 'aspect' --format json --wiki 'meta_ontology'
     ./etc/entity_ctl.py expand 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py get_classes 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py is_class 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
+    ./etc/entity_ctl.py get_relations 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py diff 'point A' 'point B' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py diff 'phenomenon' 'entity' --format json --wiki 'meta_ontology'
 
@@ -150,6 +154,39 @@ Semantics of ``is_class``
 - A relation item is not an entity and has no class/instance status: in file
   mode a relation item of the file is an error, while in wiki mode only
   entities resolve at all. ``*_translation`` wikis are out of scope.
+
+Semantics of ``get_relations``
+------------------------------
+- Prints an object (a YAML mapping by default, or JSON) keyed by the relation
+  type name, holding the range entity name of every relation item whose
+  ``domain`` contains the entity: ``get_relations 'aspect'`` →
+  ``{subclassOf: [abstract, entity], conceptuallyContainedIn: perspective of
+  consideration, partOf: perspective of consideration, hasConceptualPart:
+  facet, hasPart: facet}``.
+- Only outgoing items are listed (the entity in the item's ``domain``);
+  an item in which the entity is only the ``range`` is not listed.
+- The relation set is the effective one, per ``AGENTS.md`` ("Schema extension
+  is subsumption for relation items"): a relation item also asserts every
+  relation schema its schema extends, so an item declared with
+  ``conceptuallyContainedIn_schema`` contributes both ``conceptuallyContainedIn``
+  and ``partOf``, and one declared with ``hasConceptualPart_schema``
+  contributes ``hasConceptualPart`` and ``hasPart``. Every relation-named
+  schema of the item's ``extends`` chain (up to but excluding the root
+  ``relation_schema``) yields one key.
+- When several items (or several subsumed types) give a relation type several
+  distinct range entities, the value is the sorted, de-duplicated list of the
+  names; a single range stays a bare entity name (the convention ``expand``
+  uses for ``instanceOfClass``).
+- For a class entity the implicit default ``subclassOf entity`` edge of the
+  default superclass rule is added: the result always carries a ``subclassOf``
+  key whose value includes ``entity`` (alongside any explicit ``subclassOf``
+  ranges, which merge into the same sorted list). An instance gets no such
+  edge, and ``entity`` itself is not given a self-loop.
+- The relation items are gathered from the ``--wiki`` scope (itself plus its
+  config-linked wikis) and, in file mode, from the ``--file`` items; the
+  entity resolves as for ``expand``/``get_classes``, with a wiki entity of the
+  ``--wiki`` scope as the fallback when the file does not hold it.
+  ``*_translation`` wikis are out of scope.
 
 Semantics of ``diff``
 ---------------------
@@ -294,6 +331,90 @@ def cmd_is_class(args):
     return 0
 
 
+def scope_relations(wikis, scope, file_items=None):
+    """Every relation item of the scope wikis, plus the `--file` relation items.
+
+    The scope wikis' relation items live under `relations/{relation_type}/`;
+    the file items join them and are taken as-is (their schemas resolve against
+    the primary wiki's schema registry).
+    """
+    items = []
+    for wname in scope:
+        rdir = wikis[wname]["dir"] / "relations"
+        if not rdir.is_dir():
+            continue
+        for sub in sorted(rdir.iterdir()):
+            if sub.is_dir():
+                for f in sorted(sub.glob("*.yaml")):
+                    data = wc.load_yaml(f)
+                    if isinstance(data, dict):
+                        items.append(data)
+    if file_items is not None:
+        items.extend(file_items["relations"].values())
+    return items
+
+
+def effective_relation_types(registry, schema):
+    """The relation type names a relation item with `schema` effectively asserts.
+
+    Per `AGENTS.md` ("Schema extension is subsumption for relation items") an
+    item declared with an extending relation schema also asserts the extended
+    relation: every relation-named schema of the item's `extends` chain (up to
+    but excluding the root `relation_schema`) contributes its type name (the
+    `_schema` suffix stripped). An unresolved schema falls back to its own type
+    name, so the item is still listed.
+    """
+    types = []
+    for name in wc.schema_chain(registry, schema):
+        if name != "relation_schema" and "relation_schema" in wc.schema_chain(registry, name):
+            types.append(name[:-7] if name.endswith("_schema") else name)
+    if not types and isinstance(schema, str) and schema:
+        types.append(schema[:-7] if schema.endswith("_schema") else schema)
+    return types
+
+
+def cmd_get_relations(args):
+    wikis = wc.load_wikis(ROOT)
+    file_items = (
+        wc.load_file_items(wc.resolve_file_path(ROOT, args.file)) if args.file is not None else None
+    )
+    if file_items is not None:
+        primary = wc.file_mode_primary(args.wiki, wikis)
+        if args.entity not in file_items["entities"]:
+            if args.entity in file_items["items"]:
+                raise wc.CorpusError(
+                    f"item '{args.entity}' in file {file_items['path']} is a relation item, not an entity"
+                )
+            wc.locate_entity(ROOT, args.entity, args.wiki, wikis)
+    else:
+        primary, _ent, _source_wiki = wc.locate_entity(ROOT, args.entity, args.wiki, wikis)
+    scope = wc.entity_scope(primary, wikis)
+    registry = wc.schema_registry(ROOT, primary)
+    _edges, _instance_edges, instances = wc.scoped_subclass_map(wikis, scope, file_items)
+    ranges = {}
+    for item in scope_relations(wikis, scope, file_items):
+        domain = item.get("domain")
+        if not isinstance(domain, list) or args.entity not in [str(x) for x in domain]:
+            continue
+        range_val = item.get("range")
+        if isinstance(range_val, list):
+            item_ranges = [str(x) for x in range_val]
+        elif range_val is None:
+            item_ranges = []
+        else:
+            item_ranges = [str(range_val)]
+        for rtype in effective_relation_types(registry, item.get("schema")):
+            ranges.setdefault(rtype, set()).update(item_ranges)
+    if wc.is_class_entity(args.entity, instances) and args.entity != wc.DEFAULT_SUPERCLASS:
+        ranges.setdefault("subclassOf", set()).add(wc.DEFAULT_SUPERCLASS)
+    result = {}
+    for rtype in sorted(ranges):
+        names = sorted(ranges[rtype])
+        result[rtype] = names[0] if len(names) == 1 else names
+    print(dump_expanded(result, normalize_format(args.format)))
+    return 0
+
+
 def diff_side(name, wiki_arg, wikis, file_items):
     """(expanded essentialAttributes, expanded accidentalAttributes, own meta) of one diff side.
 
@@ -421,6 +542,26 @@ def build_parser():
     )
     is_class_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     is_class_cmd.set_defaults(func=cmd_is_class)
+    get_relations_cmd = sub.add_parser(
+        "get_relations",
+        help="print the entity's effective outgoing relations: a mapping of relation type to range entity name",
+    )
+    get_relations_cmd.add_argument("entity", help="entity name")
+    get_relations_cmd.add_argument(
+        "--format",
+        dest="format",
+        default="yaml",
+        type=str.lower,
+        help="output format: yaml (default) or json",
+    )
+    get_relations_cmd.add_argument("--wiki", default=None, help="wiki folder name under wikis/")
+    get_relations_cmd.add_argument(
+        "--file",
+        default=None,
+        help="YAML file with items (a list or one item): its relation items join the wiki ones, with a wiki entity of --wiki as fallback (requires --wiki)",
+    )
+    get_relations_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    get_relations_cmd.set_defaults(func=cmd_get_relations)
     diff_cmd = sub.add_parser(
         "diff",
         help="diff the expanded essentialAttributes / accidentalAttributes and own meta of two entities: left / right / common",
