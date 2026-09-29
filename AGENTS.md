@@ -9,9 +9,10 @@ Wiki knowledge bases:
 A wiki `wikis/{wiki}` folder consist of:
 - `wiki_config.yaml` - a configuration file for this wiki to specify: 
   - path links to the wiki item schemas
-  - filename of perspective of consideration instance entity for this wiki; the file is resolved in `wikis/{wiki}/entities/` and, if it is absent there, in the base wiki's `wikis/meta_ontology/entities/` — a derived wiki may reuse the base wiki's perspective entity without keeping a local copy
+  - filename of perspective of consideration instance entity for this wiki; every wiki typically uses a wiki-local perspective of consideration instance (to be able to specify the perspective parts); the file is resolved in `wikis/{wiki}/entities/` and, if it is absent there, in the base wiki's `wikis/meta_ontology/entities/` — a derived wiki may reuse the base wiki's perspective entity without keeping a local copy
 - `entities/*.yaml`: important entity files with its attributes for this wiki under specified perspective of consideration for this wiki. The entity relations are only in the `relations` folder (see below)
 - `entities/* perspective of consideration.yaml` - the instance entity of perspective of consideration entity for this wiki; it may be absent when the wiki reuses the base wiki's perspective entity named in `wiki_config.yaml`
+  - a specific instruction for the perspective of consideration (e.g. a canonical instance naming instruction) should not be attached to the perspective of consideration instance directly: it should be specified as a compositional part (`hasCompositionalPart`/`compositionallyPartOf`) of an instance of `methodological approach`, and that instance should be specified as a conceptual part (`hasConceptualPart`/`conceptuallyContainedIn`) of the wiki's perspective of consideration instance
 - `relations/{relation_type}/*.yaml`: a list of `{relation_type}` relations between entities in this Wiki (`relation_type` example: `subclassOf` for the `subclassOf_schema` relation schema)
 - `schemas/*.yaml`: extra relation schemas and entity schemas for this wiki
 - `examples/*.yaml`: a list of typical examples.

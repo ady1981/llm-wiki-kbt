@@ -1,0 +1,20 @@
+name: euclidean geometry canonical instance naming instruction
+schema: geometricInstanceNamingInstruction_schema
+kind: entity
+definition: A wiki-local naming instruction that directs how, for each geometric entity class, the canonical instance name recorded in `canonicalInstanceName` is constructed from the canonical names of the instance's constituent geometric objects.
+description: |
+  - Point: a single capital Latin letter, assigned in order of introduction (A, B, C, ...)
+  - Segment or line determined by two points: the two endpoint letters concatenated in order (AB, AC, BC)
+  - Angle determined by three points: the three letters with the vertex named in the middle (BAC for the angle at A formed by the rays AB and AC) ([Wikipedia: "Angle"](https://en.wikipedia.org/wiki/Angle))
+  - Circle: `circle(<centre>, <through-point>)`, e.g. `circle(A, B)` for the circle centred at A passing through B
+  - Triangle: `triangle(<v1>, <v2>, <v3>)`, e.g. `triangle(A, B, C)`
+  - The constructed name is recorded in the essential attribute `canonicalInstanceName`; because `geometric object` is identified by its essential attributes, the canonical name distinguishes the instance
+essentialAttributes:
+  isNormative: true
+  conveysCourseOfAction: true
+  derivesNameFromConstituents: true
+meta:
+  entityNamespace: geometry
+accidentalAttributes:
+  definitionMethodStack:
+    euclidean geometry canonical instance naming instruction: genus differentia definition

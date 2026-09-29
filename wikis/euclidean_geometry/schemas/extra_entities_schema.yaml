@@ -32,3 +32,19 @@
   description: |
     - An entity schema for a composite geometric figure — a segment, an angle, a triangle, or a circle
     - Figures are built from primitives and bounded by them
+
+- name: geometricInstanceNamingInstruction_schema
+  extends: instruction_schema
+  description: |
+    - An entity schema for a wiki-local instruction that directs how the canonical instance name (`canonicalInstanceName`) of a geometric instance is constructed from the canonical names of its constituent geometric objects
+  extraItemSchemaRules:
+    - ruleType: mustHaveAttribute
+      ruleParameters:
+        attribute: essentialAttributes
+        JSONSchema:
+          required:
+            - derivesNameFromConstituents
+          properties:
+            derivesNameFromConstituents:
+              type: boolean
+              description: Whether the instruction directs that an instance's canonical name be derived from the canonical names of its constituent objects.
