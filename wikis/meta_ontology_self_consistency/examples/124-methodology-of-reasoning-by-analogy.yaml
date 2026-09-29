@@ -64,3 +64,39 @@
     - rodent to human drug safety analogy
   range:
     - induction principle
+
+- name: drug trial on rats
+  kind: entity
+  schema: phenomenon_schema
+  definition: The phenomenon of administering the drug to laboratory rats under controlled conditions and recording their reactions.
+  description: |
+    - A phenomenon instance under the logical perspective of consideration
+    - Classified as an instance of phenomenon
+  essentialAttributes:
+    isObservable: true
+  meta:
+    entityNamespace: logic
+
+- name: drug trial on rats instanceOf phenomenon
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - drug trial on rats
+  range:
+    - phenomenon
+
+- name: drug safety in rats observation observes drug trial on rats
+  kind: relation
+  schema: observes_schema
+  domain:
+    - drug safety in rats observation
+  range:
+    - drug trial on rats
+
+- name: rodent to human drug safety analogy hasPart drug safety in rats observation
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - rodent to human drug safety analogy
+  range:
+    - drug safety in rats observation

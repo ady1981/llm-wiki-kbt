@@ -42,6 +42,8 @@
     - A state instance under the logical perspective of consideration
     - The initial state of the transformation
     - Classified as an instance of state
+  essentialAttributes:
+    hasStableVariableValues: true
 
 - name: initial position state of a point instanceOf state
   kind: relation
@@ -59,6 +61,8 @@
     - A state instance under the logical perspective of consideration
     - The final state of the transformation
     - Classified as an instance of state
+  essentialAttributes:
+    hasStableVariableValues: true
 
 - name: final position state of a point instanceOf state
   kind: relation
@@ -83,3 +87,75 @@
     - rotation by ninety degrees about the origin
   range:
     - final position state of a point
+
+- name: unit square centered at the origin
+  kind: entity
+  schema: entity_schema
+  definition: A square of unit side length whose centre is the origin of the Euclidean plane.
+  description: |
+    - The entity acted on by the transformation
+    - It is mapped onto itself by the rotation, so it has a rotational symmetry
+
+- name: rotation by ninety degrees about the origin transforms unit square centered at the origin
+  kind: relation
+  schema: transforms_schema
+  domain:
+    - rotation by ninety degrees about the origin
+  range:
+    - unit square centered at the origin
+
+- name: distance from the origin
+  kind: entity
+  schema: invariant_attribute_schema
+  definition: The distance of the point from the origin, which keeps the same value under the rotation.
+  description: |
+    - An invariant attribute instance under the logical perspective of consideration
+    - The rotation moves the point but does not change its distance from the origin
+    - The class of objects and the modification are supplied by the context: points under rotations about the origin
+  essentialAttributes:
+    isAbstract: true
+    isPreservedUnderModification: true
+
+- name: distance from the origin instanceOf invariant attribute
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - distance from the origin
+  range:
+    - invariant attribute
+
+- name: distance from the origin isPreservedUnder rotation by ninety degrees about the origin
+  kind: relation
+  schema: isPreservedUnder_schema
+  domain:
+    - distance from the origin
+  range:
+    - rotation by ninety degrees about the origin
+
+- name: rotational symmetry of a unit square
+  kind: entity
+  schema: symmetry_attribute_schema
+  definition: The rotational symmetry of the unit square — the rotation by ninety degrees about its centre maps the square onto itself.
+  description: |
+    - A symmetry attribute instance under the logical perspective of consideration
+    - The square is indistinguishable before and after the rotation
+    - Reciprocal to invariance: the symmetry names the transformation, the invariant names what it preserves
+  essentialAttributes:
+    isAbstract: true
+    isSelfMappingUnderTransformation: true
+
+- name: rotational symmetry of a unit square instanceOf symmetry attribute
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rotational symmetry of a unit square
+  range:
+    - symmetry attribute
+
+- name: rotational symmetry of a unit square isSelfMappingUnder rotation by ninety degrees about the origin
+  kind: relation
+  schema: isSelfMappingUnder_schema
+  domain:
+    - rotational symmetry of a unit square
+  range:
+    - rotation by ninety degrees about the origin

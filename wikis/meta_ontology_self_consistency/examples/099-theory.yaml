@@ -6,6 +6,10 @@
     - A theory instance under the logical perspective of consideration
     - Testable, explanatory of a broad class of phenomena, and supported by independent evidence
     - Classified as an instance of theory
+  essentialAttributes:
+    isTestable: true
+    explainsPhenomena: true
+    isEvidentiallySupported: true
 
 - name: atomic theory instanceOf theory
   kind: relation
@@ -40,6 +44,9 @@
     - A law instance under the logical perspective of consideration
     - Subsumed by atomic theory as one of its conceptual parts
     - Classified as an instance of law
+  essentialAttributes:
+    isUniversal: true
+    isUnconditional: true
 
 - name: law of definite proportions instanceOf law
   kind: relation
@@ -74,3 +81,63 @@
     - atomic theory
   wholeClass:
     - atomic theory
+
+- name: atom
+  kind: entity
+  schema: phenomenon_schema
+  definition: The phenomenon of atoms as the basic units of chemical elements.
+  description: |
+    - A phenomenon instance under the logical perspective of consideration
+    - Classified as an instance of phenomenon
+  essentialAttributes:
+    isObservable: true
+
+- name: atom instanceOf phenomenon
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - atom
+  range:
+    - phenomenon
+
+- name: chemical reaction
+  kind: entity
+  schema: phenomenon_schema
+  definition: The phenomenon of chemical reactions as rearrangements of atoms.
+  description: |
+    - A phenomenon instance under the logical perspective of consideration
+    - Classified as an instance of phenomenon
+  essentialAttributes:
+    isObservable: true
+
+- name: chemical reaction instanceOf phenomenon
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chemical reaction
+  range:
+    - phenomenon
+
+- name: atomic theory explains atom
+  kind: relation
+  schema: explains_schema
+  domain:
+    - atomic theory
+  range:
+    - atom
+
+- name: atomic theory explains chemical reaction
+  kind: relation
+  schema: explains_schema
+  domain:
+    - atomic theory
+  range:
+    - chemical reaction
+
+- name: atomic theory explains law of definite proportions
+  kind: relation
+  schema: explains_schema
+  domain:
+    - atomic theory
+  range:
+    - law of definite proportions

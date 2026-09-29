@@ -6,6 +6,8 @@
     - A proof instance under the logical perspective of consideration
     - Its premises are previously established propositions and its conclusion is the proved proposition
     - Classified as an instance of proof
+  essentialAttributes:
+    isDeductivelyValid: true
 
 - name: Euclid infinitude of primes proof instanceOf proof
   kind: relation
@@ -22,6 +24,8 @@
   description: |
     - A premise instance under the logical perspective of consideration
     - Classified as an instance of premise
+  essentialAttributes:
+    isPropositionalAtomic: true
 
 - name: every integer greater than one has a prime divisor instanceOf premise
   kind: relation
@@ -39,6 +43,8 @@
     - The thesis instance under the logical perspective of consideration
     - Also the conclusion of the proof
     - Classified as an instance of thesis and of conclusion
+  essentialAttributes:
+    isPropositionalAtomic: true
 
 - name: there are infinitely many primes instanceOf thesis
   kind: relation
@@ -64,6 +70,8 @@
     - A rule of inference instance under the logical perspective of consideration
     - Sound: what holds for all individuals holds for each of them
     - Classified as an instance of rule of inference
+  essentialAttributes:
+    isSound: true
 
 - name: universal instantiation instanceOf rule of inference
   kind: relation
@@ -120,3 +128,304 @@
     - Euclid infinitude of primes proof
   range:
     - deduction principle
+
+- name: Euclid infinitude of primes proof instanceOf quantified argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - quantified argument
+
+- name: there are finitely many primes
+  kind: entity
+  schema: proposition_schema
+  definition: The supposition that there are only finitely many primes, assumed for the sake of the reductio and refuted by the derivation.
+  description: |
+    - A proposition instance under the logical perspective of consideration
+    - The temporary supposition of the reductio argument, used as a premise
+    - Classified as an instance of premise
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: there are finitely many primes instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - there are finitely many primes
+  range:
+    - premise
+
+- name: every integer greater than one has a prime divisor instanceOf theorem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - every integer greater than one has a prime divisor
+  range:
+    - theorem
+
+- name: there are infinitely many primes instanceOf theorem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - there are infinitely many primes
+  range:
+    - theorem
+
+- name: reductio ad absurdum
+  kind: entity
+  schema: rule_of_inference_schema
+  definition: The rule of inference by which a proposition is established by deriving a contradiction from its denial — applied to refute the supposition of finitely many primes.
+  description: |
+    - A rule of inference instance under the logical perspective of consideration
+    - Sound: if a contradiction follows from a proposition, the proposition is false
+  essentialAttributes:
+    isSound: true
+
+- name: reductio ad absurdum instanceOf rule of inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - reductio ad absurdum
+  range:
+    - rule of inference
+
+- name: Euclid infinitude of primes proof hasPremise there are finitely many primes
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - there are finitely many primes
+
+- name: Euclid infinitude of primes proof instanceDependsOn reductio ad absurdum
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - Euclid infinitude of primes proof
+  range:
+    - reductio ad absurdum
+
+- name: conditional proof
+  kind: entity
+  schema: proof_schema
+  definition: A conditional proof of "p implies r" from the premises "p implies q" and "q implies r", assuming p, deriving r by modus ponens and discharging the assumption.
+  description: |
+    - A proof instance under the logical perspective of consideration
+    - A propositional argument: its reasoning is carried out under the temporary assumption p
+    - Classified as an instance of proof
+  essentialAttributes:
+    isDeductivelyValid: true
+
+- name: conditional proof instanceOf proof
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - conditional proof
+  range:
+    - proof
+
+- name: conditional proof instanceOf propositional argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - conditional proof
+  range:
+    - propositional argument
+
+- name: p implies r
+  kind: entity
+  schema: proposition_schema
+  definition: The proposition "p implies r" — the thesis and conclusion of the conditional proof.
+  description: |
+    - A thesis instance under the logical perspective of consideration
+    - Also the conclusion of the conditional proof
+    - Classified as an instance of thesis and of conclusion
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: p implies r instanceOf thesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - p implies r
+  range:
+    - thesis
+
+- name: p implies r instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - p implies r
+  range:
+    - conclusion
+
+- name: p implies q
+  kind: entity
+  schema: proposition_schema
+  definition: The premise "p implies q" of the conditional proof.
+  description: |
+    - A premise instance under the logical perspective of consideration
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: p implies q instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - p implies q
+  range:
+    - premise
+
+- name: q implies r
+  kind: entity
+  schema: proposition_schema
+  definition: The premise "q implies r" of the conditional proof.
+  description: |
+    - A premise instance under the logical perspective of consideration
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: q implies r instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - q implies r
+  range:
+    - premise
+
+- name: p assumed
+  kind: entity
+  schema: proposition_schema
+  definition: The temporary assumption p, made for the sake of the conditional argument and discharged when the subproof closes.
+  description: |
+    - A premise instance under the logical perspective of consideration
+    - Assumed for the sake of argument and later discharged by implication introduction
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: p assumed instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - p assumed
+  range:
+    - premise
+
+- name: q derived
+  kind: entity
+  schema: proposition_schema
+  definition: The proposition q, derived from the assumption p and the premise "p implies q" by modus ponens.
+  description: |
+    - An intermediate proposition derived within the conditional proof
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: r derived
+  kind: entity
+  schema: proposition_schema
+  definition: The proposition r, derived from the intermediate q and the premise "q implies r" by modus ponens, and the result of the subproof under the assumption p.
+  description: |
+    - An intermediate proposition derived within the conditional proof
+  essentialAttributes:
+    isPropositionalAtomic: true
+
+- name: modus ponens rule
+  kind: entity
+  schema: rule_of_inference_schema
+  definition: The modus ponens rule of inference — from a conditional and its antecedent, infer the consequent — applied in the conditional proof.
+  description: |
+    - A rule of inference instance under the logical perspective of consideration
+    - Sound: if "p implies q" and p are true, q is true
+  essentialAttributes:
+    isSound: true
+
+- name: modus ponens rule instanceOf rule of inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - modus ponens rule
+  range:
+    - rule of inference
+
+- name: implication introduction rule
+  kind: entity
+  schema: rule_of_inference_schema
+  definition: The implication introduction rule of inference — from a subproof deriving r under the assumption p, infer "p implies r" — applied to discharge the assumption.
+  description: |
+    - A rule of inference instance under the logical perspective of consideration
+    - Sound: a derivation of r under the assumption p establishes "p implies r"
+  essentialAttributes:
+    isSound: true
+
+- name: implication introduction rule instanceOf rule of inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - implication introduction rule
+  range:
+    - rule of inference
+
+- name: conditional proof hasPremise p implies q
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - conditional proof
+  range:
+    - p implies q
+
+- name: conditional proof hasPremise q implies r
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - conditional proof
+  range:
+    - q implies r
+
+- name: conditional proof hasPremise p assumed
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - conditional proof
+  range:
+    - p assumed
+
+- name: conditional proof hasConclusion p implies r
+  kind: relation
+  schema: hasConclusion_schema
+  domain:
+    - conditional proof
+  range:
+    - p implies r
+
+- name: conditional proof dependsOn p implies r
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - conditional proof
+  range:
+    - p implies r
+
+- name: conditional proof proves p implies r
+  kind: relation
+  schema: proves_schema
+  domain:
+    - conditional proof
+  range:
+    - p implies r
+
+- name: conditional proof dependsOn modus ponens rule
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - conditional proof
+  range:
+    - modus ponens rule
+
+- name: conditional proof dependsOn implication introduction rule
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - conditional proof
+  range:
+    - implication introduction rule
