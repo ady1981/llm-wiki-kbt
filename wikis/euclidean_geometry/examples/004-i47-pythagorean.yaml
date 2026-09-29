@@ -1,78 +1,156 @@
 # Example: Euclid proposition I.47 — the Pythagorean theorem.
-# A right triangle with the right angle at B; the perpendicularity and the
-# segments on the sides are related by `perpendicularTo` and `congruentTo`.
+# A right triangle with the right angle at B; the perpendicularity of the
+# two legs is asserted at the instance level (`perpendicularTo`).
 
 - name: triangle ABC
   kind: entity
   schema: geometric_figure_schema
   definition: The right-angled triangle whose right angle is at B.
+  description: |
+    The triangle of the configuration; the sides AB and BC enclose the right angle at B and the side AC lies opposite it.
   essentialAttributes:
     isSpatiotemporal: false
     isIdealized: true
     isMathematicallyDescribable: true
+    canonicalInstanceName: triangle(A, B, C)
   meta:
     entityNamespace: geometry
-  accidentalAttributes: {}
+  accidentalAttributes:
+    definitionMethodStack:
+      triangle ABC: operational definition
 
 - name: line AB
   kind: entity
   schema: geometric_primitive_schema
   definition: One leg of the right triangle, containing the right angle at B.
+  description: |
+    The line carrying the leg AB; together with the line carrying BC it forms the right angle at B.
   essentialAttributes:
     isSpatiotemporal: false
     isIdealized: true
     isMathematicallyDescribable: true
+    canonicalInstanceName: AB
   meta:
     entityNamespace: geometry
-  accidentalAttributes: {}
+  accidentalAttributes:
+    definitionMethodStack:
+      line AB: operational definition
 
 - name: line BC
   kind: entity
   schema: geometric_primitive_schema
   definition: The other leg of the right triangle, containing the right angle at B.
+  description: |
+    The line carrying the leg BC; together with the line carrying AB it forms the right angle at B.
   essentialAttributes:
     isSpatiotemporal: false
     isIdealized: true
     isMathematicallyDescribable: true
+    canonicalInstanceName: BC
   meta:
     entityNamespace: geometry
-  accidentalAttributes: {}
+  accidentalAttributes:
+    definitionMethodStack:
+      line BC: operational definition
 
 - name: segment AB
   kind: entity
   schema: geometric_figure_schema
   definition: The leg on side AB of the right triangle.
+  description: |
+    The finite side of the triangle between the vertices A and B; one of the two sides containing the right angle.
   essentialAttributes:
     isSpatiotemporal: false
     isIdealized: true
     isMathematicallyDescribable: true
+    canonicalInstanceName: AB
   meta:
     entityNamespace: geometry
-  accidentalAttributes: {}
+  accidentalAttributes:
+    definitionMethodStack:
+      segment AB: operational definition
 
 - name: segment BC
   kind: entity
   schema: geometric_figure_schema
   definition: The leg on side BC of the right triangle.
+  description: |
+    The finite side of the triangle between the vertices B and C; the other of the two sides containing the right angle.
   essentialAttributes:
     isSpatiotemporal: false
     isIdealized: true
     isMathematicallyDescribable: true
+    canonicalInstanceName: BC
   meta:
     entityNamespace: geometry
-  accidentalAttributes: {}
+  accidentalAttributes:
+    definitionMethodStack:
+      segment BC: operational definition
 
 - name: segment AC
   kind: entity
   schema: geometric_figure_schema
   definition: The hypotenuse of the right triangle, subtending the right angle.
+  description: |
+    The side joining the vertices A and C, opposite the right angle at B; the side whose square the proposition compares with the sum of the squares on the two legs.
   essentialAttributes:
     isSpatiotemporal: false
     isIdealized: true
     isMathematicallyDescribable: true
+    canonicalInstanceName: AC
   meta:
     entityNamespace: geometry
-  accidentalAttributes: {}
+  accidentalAttributes:
+    definitionMethodStack:
+      segment AC: operational definition
+
+- name: triangle ABC instanceOf triangle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - triangle ABC
+  range:
+    - triangle
+
+- name: line AB instanceOf line
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - line AB
+  range:
+    - line
+
+- name: line BC instanceOf line
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - line BC
+  range:
+    - line
+
+- name: segment AB instanceOf segment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - segment AB
+  range:
+    - segment
+
+- name: segment BC instanceOf segment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - segment BC
+  range:
+    - segment
+
+- name: segment AC instanceOf segment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - segment AC
+  range:
+    - segment
 
 - name: line AB perpendicularTo line BC
   kind: relation
@@ -81,11 +159,3 @@
     - line AB
   range:
     - line BC
-
-- name: segment AB congruentTo segment BC
-  kind: relation
-  schema: congruentTo_schema
-  domain:
-    - segment AB
-  range:
-    - segment BC
