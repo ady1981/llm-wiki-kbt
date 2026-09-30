@@ -11,7 +11,7 @@ Requirements
 
 Usage
 -----
-    ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' [--model '<provider/model>'] [--reasoning-log <path>] [--output-details <text>] [--auto|--no-auto] [--dry-run] [--root <path>]
+    ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' [--model '<provider/model>'] [--reasoning-log <path>] [--output-details <text>] [--auto|--no-auto] [--continue] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>' [--model '<provider/model>'] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py get_perspective '<wiki_name>' [--format yaml|json] [--root <path>]
 
@@ -44,7 +44,7 @@ Semantics of ``ingest``
   the agent to write the new items into the wiki folders of the wiki
   (``entities/``, ``relations/{relation_type}/``, ``schemas/``).
 - Runs the opencode agent in batch mode:
-  ``opencode run --model <model> --dir <root> --auto --title 'ingest <wiki_name>: <file>' <message>``
+  ``opencode run --model <model> --dir <root> --auto --title 'ingest: <wiki_name>' [--session <session_id>] <message>``
   with the whole rendered instruction as one message; ``--dir <root>`` makes
   opencode load the root ``AGENTS.md`` as the system instruction. The run
   streams to the terminal and its exit code is propagated; the exact command
@@ -55,6 +55,16 @@ Semantics of ``ingest``
 - ``--auto`` (the default) auto-approves permissions that are not explicitly
   denied: a batch run cannot answer permission prompts and the ingest agent
   must write wiki files; ``--no-auto`` omits the flag.
+- ``--continue`` continues the wiki's existing opencode session: the session is
+  searched by the title ``ingest: <wiki_name>`` with ``opencode session list
+  --format json`` (run in the root directory, the same project scope as the
+  ingest run's ``--dir``; the listing carries the 100 newest sessions) and the
+  newest entry matching both the title and the directory is continued via
+  ``--session <session_id>``; when no session matches, the run starts a new
+  session with the same title, so later ``--continue`` runs find it. A failed
+  search (nonzero exit, invalid or unexpected JSON, timeout) aborts the ingest
+  with an error. The search also runs under ``--dry-run``, so the printed
+  command is exact.
 - ``--dry-run`` prints the exact command (shell-quoted) followed by the
   rendered instruction to stdout and exits without running opencode.
 
@@ -175,6 +185,55 @@ def default_output_details(wiki_name):
     )
 
 
+def find_opencode_session(opencode, title, directory):
+    """The id of the newest opencode session with the given title in the given
+    directory, or ``None`` when no session matches.
+
+    The search runs ``opencode session list --format json`` with the working
+    directory set to the wiki root, the same project scope the ingest run's
+    ``--dir`` uses; the listing carries the 100 newest sessions of the project,
+    newest first. A failed listing (nonzero exit, invalid or unexpected JSON,
+    timeout) raises.
+    """
+    try:
+        result = subprocess.run(
+            [opencode, "session", "list", "--format", "json"],
+            capture_output=True,
+            text=True,
+            cwd=directory,
+            timeout=60,
+        )
+    except subprocess.TimeoutExpired:
+        raise wc.CorpusError(
+            f"opencode session list timed out while searching "
+            f"for the session titled '{title}'"
+        )
+    if result.returncode != 0:
+        detail = (result.stderr or "").strip()
+        raise wc.CorpusError(
+            f"opencode session list failed while searching "
+            f"for the session titled '{title}'" + (f": {detail}" if detail else "")
+        )
+    try:
+        sessions = json.loads(result.stdout)
+    except ValueError:
+        raise wc.CorpusError(
+            f"opencode session list returned invalid JSON while searching "
+            f"for the session titled '{title}'"
+        )
+    if not isinstance(sessions, list) or any(
+        not isinstance(session, dict) for session in sessions
+    ):
+        raise wc.CorpusError(
+            f"opencode session list returned unexpected data while searching "
+            f"for the session titled '{title}'"
+        )
+    for session in sessions:
+        if session.get("title") == title and session.get("directory") == directory:
+            return str(session["id"])
+    return None
+
+
 def cmd_ingest(args):
     wikis_dir = ROOT / "wikis"
     if not wikis_dir.is_dir():
@@ -211,6 +270,17 @@ def cmd_ingest(args):
         },
         template_path,
     )
+    title = f"ingest: {args.wiki_name}"
+    session_id = None
+    if args.continue_session:
+        session_id = find_opencode_session(opencode, title, str(ROOT))
+        if session_id is not None:
+            print(f"continuing opencode session: {session_id}", file=sys.stderr)
+        else:
+            print(
+                f"no opencode session titled '{title}' in '{ROOT}': starting a new one",
+                file=sys.stderr,
+            )
     command = [
         opencode,
         "run",
@@ -219,8 +289,10 @@ def cmd_ingest(args):
         "--dir",
         str(ROOT),
         "--title",
-        f"ingest {args.wiki_name}: {content_path.name}",
+        title,
     ]
+    if session_id is not None:
+        command.extend(["--session", session_id])
     if args.auto:
         command.append("--auto")
     command.append(message)
@@ -463,6 +535,12 @@ def build_parser():
         action=argparse.BooleanOptionalAction,
         default=True,
         help="pass --auto to opencode run: auto-approve permissions that are not explicitly denied (a batch run cannot answer permission prompts)",
+    )
+    ingest.add_argument(
+        "--continue",
+        dest="continue_session",
+        action="store_true",
+        help="continue the wiki's existing opencode session found by the session title 'ingest: <wiki_name>' (start a new session when none is found)",
     )
     ingest.add_argument(
         "--dry-run",
