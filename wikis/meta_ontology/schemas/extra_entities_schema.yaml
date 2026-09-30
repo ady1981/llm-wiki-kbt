@@ -184,18 +184,7 @@
               description: Whether the entity is marked as indecomposable in a given abstract direction.
 
 - name: attribute_schema
-  extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isAbstract
-          properties:
-            isAbstract:
-              type: boolean
-              description: Whether the entity is abstract (non-physical).
+  extends: abstract_schema
 
 - name: essential_attribute_schema
   extends: NSEntity_schema
@@ -852,7 +841,7 @@
               description: Whether the transformation associates each input with an output.
 
 - name: abstraction_schema
-  extends: transformation_schema
+  extends: NSEntity_schema
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters:
