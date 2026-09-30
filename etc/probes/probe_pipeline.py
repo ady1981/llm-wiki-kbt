@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Second probe: the self_consistency pipeline (examples -> discussions -> concerns/hypotheses/problems),
-example files, and generated tables."""
+example files, and generated tables. The wiki carrying the pipeline is named explicitly
+with the required `--wiki` argument (currently `meta_ontology_self_consistency`); the
+base `meta_ontology` tables it checks against stay implicit."""
+import argparse
 import json
 import re
 import sys
@@ -9,10 +12,31 @@ from pathlib import Path
 
 import yaml
 
-# repo root: explicit argument, otherwise two levels up from etc/probes/
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
-SC = ROOT / "wikis" / "meta_ontology_self_consistency"
+
+def parse_args():
+    ap = argparse.ArgumentParser(
+        description="Self_consistency pipeline probe: examples -> discussions -> "
+                    "concerns/hypotheses/problems -> relations, example files, and "
+                    "the generated tables of the base wiki.")
+    ap.add_argument("root", nargs="?", help="repository root (default: two levels up from this file)")
+    ap.add_argument("--wiki", required=True, metavar="WIKI",
+                    help="wiki folder name under wikis/: the wiki carrying the pipeline "
+                         "(currently meta_ontology_self_consistency)")
+    return ap.parse_args()
+
+
+# repo root: explicit positional argument, otherwise two levels up from etc/probes/
+args = parse_args()
+ROOT = Path(args.root).resolve() if args.root else Path(__file__).resolve().parents[2]
+SC = ROOT / "wikis" / args.wiki
 MO = ROOT / "wikis" / "meta_ontology"
+# the pipeline structure the probe reads; a wiki without it is not a pipeline wiki
+_missing = [str(p.relative_to(ROOT)) for p in
+            (SC, SC / "entities", SC / "relations", SC / "examples",
+             SC / "generated_docs" / "example_discussion") if not p.is_dir()]
+if _missing:
+    sys.exit(f"error: --wiki '{args.wiki}' does not carry the pipeline structure "
+             f"(missing: {', '.join(_missing)})")
 out = {}
 
 

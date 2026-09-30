@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Review probe for a wiki: checks the YAML corpus against the rules
-the repository states about itself (AGENTS.md, primary_schema, axiom entities).
-With `--file ITEMS.yaml --wiki WIKI` it additionally probes the items of a YAML
+"""Review probe for a wiki: checks the YAML corpus of the target wiki — named
+explicitly with `--wiki` and always evaluated together with the base
+`meta_ontology` — against the rules the repository states about itself
+(AGENTS.md, primary_schema, axiom entities). Every other wiki is loaded only
+as the scope context of the two: its own findings are not reported.
+With `--file ITEMS.yaml` it additionally probes the items of a YAML
 item collection (an `examples/*.yaml` list or one single item) in the context
-of the named wiki: the wiki's item schemas resolve the items' schemas, its
+of the target wiki: the wiki's item schemas resolve the items' schemas, its
 scope and universe resolve their endpoints and guards."""
 import argparse
 import json
@@ -21,6 +24,13 @@ ROOT = _SCRIPT_ROOT
 FULL = False    # keep complete finding lists in the JSON report instead of the first 40 per code
 BASE = "meta_ontology"
 
+# the target wiki of the run (`--wiki`, required) is evaluated and reported
+# together with the base; every finding is attributed to the wiki whose items
+# produce it, and only the two are reported. `CUR_WIKI` names the wiki being
+# loaded/checked right now; `main()` assigns `REPORT_WIKIS` from the arguments
+CUR_WIKI = None
+REPORT_WIKIS = None
+
 # the shared corpus engine (`lib/wiki_corpus.py`, the same code `etc/entity_ctl.py`
 # runs on) comes from the script's own repository, whatever corpus root is under review
 if str(_SCRIPT_ROOT) not in sys.path:
@@ -32,7 +42,9 @@ findings = defaultdict(list)
 
 
 def add(code, msg):
-    findings[code].append(msg)
+    # an unattributed context (CUR_WIKI unset) is reported rather than swallowed
+    if CUR_WIKI is None or REPORT_WIKIS is None or CUR_WIKI in REPORT_WIKIS:
+        findings[code].append(msg)
 
 
 # ---------- loader that reports duplicate mapping keys --------------------------------
@@ -152,6 +164,8 @@ def merge_file_items(wikis, wiki_name, file_arg):
     reported and skipped: the probe must not silently alter what the wiki
     itself asserts.
     """
+    global CUR_WIKI
+    CUR_WIKI = wiki_name
     try:
         path = wc.resolve_file_path(ROOT, file_arg).resolve()
     except wc.CorpusError as e:
@@ -326,6 +340,8 @@ def lint_schemas(schemas, only_under=None):
 
 # ---------- wiki loading --------------------------------------------------------------
 def load_wiki(wdir):
+    global CUR_WIKI
+    CUR_WIKI = wdir.name
     w = {"dir": wdir, "name": wdir.name, "entities": {}, "relations": [], "config": None}
     cfg = wdir / "wiki_config.yaml"
     if cfg.exists():
@@ -425,45 +441,39 @@ def rel_neighborhood(relations, x, reps, sym_types):
 
 def parse_args():
     ap = argparse.ArgumentParser(
-        description="Corpus review probe: checks the YAML corpus against the rules "
-                    "the repository states about itself.")
+        description="Corpus review probe: checks the YAML corpus of the target wiki "
+                    "(--wiki, evaluated together with the base meta_ontology) against "
+                    "the rules the repository states about itself.")
     ap.add_argument("root", nargs="?", help="repository root (default: two levels up from this file)")
+    ap.add_argument("--wiki", required=True, metavar="WIKI",
+                    help="wiki folder name under wikis/: the target wiki of the calculation, "
+                         "evaluated and reported together with the base meta_ontology")
     ap.add_argument("--file", metavar="ITEMS_YAML",
                     help="YAML file with items (a list or one item) to additionally probe in "
                          "the context of --wiki (an examples/*.yaml collection)")
-    ap.add_argument("--wiki", metavar="WIKI",
-                    help="wiki folder name under wikis/: the context of the --file items (its "
-                         "item schemas, scope and universe); required together with --file")
     ap.add_argument("--full", action="store_true",
                     help="keep complete finding lists in the JSON report instead of the first 40 per code")
-    args = ap.parse_args()
-    if args.file and not args.wiki:
-        ap.error("--file requires --wiki")
-    if args.wiki and not args.file:
-        ap.error("--wiki is only used together with --file")
-    return args
+    return ap.parse_args()
 
 
 def main():
-    global ROOT, FULL
+    global ROOT, FULL, CUR_WIKI, REPORT_WIKIS
     args = parse_args()
     if args.root:
         ROOT = Path(args.root).resolve()
     FULL = args.full
+    if not (ROOT / "wikis" / args.wiki).is_dir():
+        sys.exit(f"error: unknown --wiki '{args.wiki}': no such wiki under wikis/")
+    # the calculation covers the target wiki and the base; every other wiki is
+    # loaded only as the scope context of the two
+    REPORT_WIKIS = {BASE, args.wiki}
 
     wikis = {}
     for wdir in sorted((ROOT / "wikis").iterdir()):
         if wdir.is_dir():
             wikis[wdir.name] = load_wiki(wdir)
-    tpl = ROOT / "etc" / "wiki-template"
-    if tpl.is_dir():
-        # keyed by the dir name, like every wiki: `wiki_corpus` resolves the
-        # scope names (`entity_scope`) through the dir-name keys
-        wikis[tpl.name] = load_wiki(tpl)
 
     if args.file:
-        if args.wiki not in wikis:
-            sys.exit(f"error: unknown --wiki '{args.wiki}': no such wiki under wikis/")
         # the file's items join the target wiki before the validation pass, so
         # its schemas, scope, universe and the subclass/instance graphs cover
         # them from the start
@@ -472,7 +482,11 @@ def main():
     base = wikis[BASE]
     stats = {}
 
+    # every wiki passes the item checks: the relation graphs built here feed the
+    # scope of the target and base passes below (the findings of a non-target,
+    # non-base wiki are dropped by `add` through `CUR_WIKI`)
     for wname, w in wikis.items():
+        CUR_WIKI = wname
         cfg = w["config"] or {}
         schema_paths = cfg.get("items_schema") or []
         schemas = load_schemas(schema_paths)
@@ -687,8 +701,11 @@ def main():
         w.update(inst_of=inst_of, sub=sub, part=part, haspart=haspart, disjoint=disjoint,
                  sameid=sameid)
 
-    # ---------- semantic checks: evaluate every wiki on the graph of its scope ----------
+    # ---------- semantic checks: the target wiki and the base, each on the graph of its scope ----------
     for wname, w in wikis.items():
+        if wname not in REPORT_WIKIS:
+            continue
+        CUR_WIKI = wname
         b = base
         sub = defaultdict(set)
         inst_of = defaultdict(set)
@@ -788,17 +805,16 @@ def main():
                     add("sem.disjointness_violated_by_instance", f"{wname}: instance '{inst}' under '{a}' and '{bb}' ({f})")
 
         # partOf / hasPart duality (dual relation consistency axiom)
-        if wname != tpl.name:
-            p_pairs = {(a, x) for a, xs in w["part"].items() for x in xs}
-            h_pairs = {(x, a) for a, xs in w["haspart"].items() for x in xs}  # normalised to (part, whole)
-            stats.setdefault(wname, {})["partOf_pairs"] = len(p_pairs)
-            stats[wname]["hasPart_pairs"] = len(h_pairs)
-            stats[wname]["partOf_without_hasPart"] = len(p_pairs - h_pairs)
-            stats[wname]["hasPart_without_partOf"] = len(h_pairs - p_pairs)
-            for a, x in sorted(p_pairs & h_pairs):
-                pass
-            w["dual_only_part"] = sorted(p_pairs - h_pairs)
-            w["dual_only_has"] = sorted(h_pairs - p_pairs)
+        p_pairs = {(a, x) for a, xs in w["part"].items() for x in xs}
+        h_pairs = {(x, a) for a, xs in w["haspart"].items() for x in xs}  # normalised to (part, whole)
+        stats.setdefault(wname, {})["partOf_pairs"] = len(p_pairs)
+        stats[wname]["hasPart_pairs"] = len(h_pairs)
+        stats[wname]["partOf_without_hasPart"] = len(p_pairs - h_pairs)
+        stats[wname]["hasPart_without_partOf"] = len(h_pairs - p_pairs)
+        for a, x in sorted(p_pairs & h_pairs):
+            pass
+        w["dual_only_part"] = sorted(p_pairs - h_pairs)
+        w["dual_only_has"] = sorted(h_pairs - p_pairs)
 
         # schema-level domain / range conformance
         schemas = w["schemas"]
@@ -1035,13 +1051,14 @@ def main():
         )
 
     out = {
+        # the stats and the dual pairs of the calculation's two wikis: the target and the base
         "stats": stats,
         "counts": {k: len(v) for k, v in sorted(findings.items())},
         # the stored report keeps the first 40 lines per code; run with --full for complete lists
         "findings": {k: (v[:40] + [f"... and {len(v) - 40} more"] if len(v) > 40 and not FULL else v)
                      for k, v in ((k, sorted(v)) for k, v in sorted(findings.items()))},  # sorted: stable diffs
         "dual": {n: {"only_partOf": w.get("dual_only_part", []), "only_hasPart": w.get("dual_only_has", [])}
-                 for n, w in wikis.items()},
+                 for n, w in wikis.items() if n in REPORT_WIKIS},
     }
     dest = Path(__file__).with_name("probe_corpus.report.json")
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")

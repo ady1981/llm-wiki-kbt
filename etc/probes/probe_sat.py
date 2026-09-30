@@ -7,8 +7,12 @@ The fragment is monadic, so consistency decomposes per class / per individual in
 problem over one variable per class. A 30-line DPLL is a complete decision procedure for it.
 No theorem prover, no LLM, no dependencies besides PyYAML.
 
+The wiki whose fragment is decided is named explicitly with the required `--wiki`
+argument (currently the base `meta_ontology`); the `meta_ontology_self_consistency`
+instances that share its ontology stay a fixed second input.
+
 Usage:
-  probe_sat.py [ROOT] [--drop FILE ...] [--blame CLASS ...]
+  probe_sat.py [ROOT] --wiki WIKI [--drop FILE ...] [--blame CLASS ...]
 Without options it reports the committed state; with `--drop FILE` it also evaluates a repair experiment
 that leaves the named relation files out."""
 import argparse
@@ -21,11 +25,15 @@ import yaml
 
 DEFAULT_BLAME = ("law", "phenomenon")
 ENTITY_RULE = "AGENTS.md: every entity is a subclass of `entity` by default"
+SC = "meta_ontology_self_consistency"   # the fixed second input: its instances share the ontology
 
 
 def parse_args():
     ap = argparse.ArgumentParser(description="Class and instance satisfiability for the monadic fragment of the wiki.")
     ap.add_argument("root", nargs="?", help="repository root (default: two levels up from this file)")
+    ap.add_argument("--wiki", required=True, metavar="WIKI",
+                    help="wiki folder name under wikis/: the wiki whose class-level fragment is "
+                         "decided (currently the base, meta_ontology)")
     ap.add_argument("--drop", action="append", default=[], metavar="FILE",
                     help="relation file, path relative to the repository root, to leave out in the repair "
                          "experiment; repeatable")
@@ -40,7 +48,10 @@ def lst(v):
 
 def load_relations(root, wiki):
     out = []
-    for d in sorted((wiki / "relations").iterdir()):
+    rdir = wiki / "relations"
+    if not rdir.is_dir():
+        return out
+    for d in sorted(rdir.iterdir()):
         if d.is_dir():
             for f in sorted(d.glob("*.yaml")):
                 r = yaml.safe_load(f.read_text(encoding="utf-8"))
@@ -166,7 +177,7 @@ def report(title, rels, classes, instances, blame, drop=()):
         print("satisfiable classes:", sorted(set(classes) - set(bad_classes)))
         for probe in (blame or DEFAULT_BLAME):
             if probe not in classes:
-                print(f"`{probe}` is not a class of the base wiki")
+                print(f"`{probe}` is not a class of the target wiki")
             elif probe not in bad_classes:
                 if blame:
                     print(f"`{probe}` is satisfiable, nothing to blame")
@@ -184,21 +195,23 @@ def resolve_drop(args, rels):
     known = {r[3] for r in rels}
     missing = [d for d in drop if d not in known]
     if missing:
-        sys.exit("no such relation file in the base wiki:\n  " + "\n  ".join(missing))
+        sys.exit("no such relation file in the target wiki:\n  " + "\n  ".join(missing))
     return drop, f"repair experiment: drop {len(drop)} file(s)\n  " + "\n  ".join(drop)
 
 
 def main():
     args = parse_args()
     root = Path(args.root).resolve() if args.root else Path(__file__).resolve().parents[2]
-    base = root / "wikis" / "meta_ontology"
-    sc = root / "wikis" / "meta_ontology_self_consistency"
+    target = root / "wikis" / args.wiki
+    if not target.is_dir():
+        sys.exit(f"error: unknown --wiki '{args.wiki}': no such wiki under wikis/")
+    sc = root / "wikis" / SC
 
-    rels = load_relations(root, base)
+    rels = load_relations(root, target)
     inst = load_instances(rels)
     inst_sc = load_instances(load_relations(root, sc))
 
-    classes = load_classes(base) - set(inst)
+    classes = load_classes(target) - set(inst)
     all_inst = {**inst, **inst_sc}
 
     report("as committed", rels, classes, all_inst, args.blame)
