@@ -19,7 +19,7 @@ Usage
     ./etc/entity_ctl.py get_classes '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
     ./etc/entity_ctl.py is_class '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
     ./etc/entity_ctl.py get_relations '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
-    ./etc/entity_ctl.py diff '<left item>' '<right item>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
+    ./etc/entity_ctl.py diff '<left item>' '<right item>' --left-file <items.yaml> --right-file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
 
     # examples
     ./etc/entity_ctl.py expand 'subclass essential attribute inheritance axiom' --format yaml --wiki 'meta_ontology' --root .
@@ -30,7 +30,7 @@ Usage
     ./etc/entity_ctl.py get_classes 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py is_class 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py get_relations 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
-    ./etc/entity_ctl.py diff 'point A' 'point B' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
+    ./etc/entity_ctl.py diff 'point A' 'point E' --left-file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --right-file wikis/euclidean_geometry/examples/002-i15-vertical-angles.yaml --wiki euclidean_geometry
     ./etc/entity_ctl.py diff 'phenomenon' 'entity' --format json --wiki 'meta_ontology'
 
 The corpus engine — wiki loading, scope resolution, the subclass/instance
@@ -54,7 +54,7 @@ Default superclass rule
 The instance channel
 --------------------
 - An instance (the domain of an ``instanceOf`` item, in the scope wikis'
-  ``relations/instanceOf/`` folders or in the ``--file``) is linked to its
+  ``relations/instanceOf/`` folders or in the file items) is linked to its
   ``instanceOf`` classes by the same edge map the ``subclassOf`` items use.
 - ``expand`` therefore merges into an instance's own ``essentialAttributes``
   and ``accidentalAttributes`` the expanded attributes of every
@@ -78,17 +78,19 @@ Items from a file
 - ``--file`` reads every item of the given YAML file: a list of items (as the
   ``examples/*.yaml`` files hold) or one single item. Every item must carry
   ``name`` and ``kind`` (``entity`` or ``relation``); duplicate item names in
-  one file are an error.
-- ``--wiki`` is required together with ``--file``: it names the underlying
-  wiki whose item schemas, config-linked wikis and relation items form the
-  context of the file's items. The file path is resolved relative to the
-  current directory first and then relative to the root.
+  one file are an error. ``diff`` does not take ``--file``: it takes each
+  side from its own optional file, ``--left-file`` and ``--right-file``, in
+  the same file format.
+- ``--wiki`` is required together with any of the file arguments: it names
+  the underlying wiki whose item schemas, config-linked wikis and relation
+  items form the context of the file's items. The file path is resolved
+  relative to the current directory first and then relative to the root.
 - The target item must be an item of the file. ``expand`` accepts entity and
   relation items of the file (a relation item is expanded with its schema
   stack and inherited parameter values only); ``get_classes`` accepts entity
-  items only. ``diff`` accepts entity items of the file for both sides, with
-  a wiki entity of the ``--wiki`` scope as the fallback for a side the file
-  does not hold; a relation item of the file is not a diff side.
+  items only. A ``diff`` side accepts an entity item of its own side's file,
+  with a wiki entity of the ``--wiki`` scope as the fallback for a side its
+  file does not hold; a relation item of a side's file is not a diff side.
   ``is_class`` accepts an entity item of the file, with a wiki entity of the
   ``--wiki`` scope as the fallback when the file does not hold the name; a
   relation item of the file is rejected, exactly as for a ``diff`` side.
@@ -97,7 +99,9 @@ Items from a file
   as instances and link each instance to its ``instanceOf`` classes, and the
   file's entities fall under the default superclass rule unless they are
   instances. A file item takes precedence over a same-named wiki entity in
-  every lookup.
+  every lookup. For ``diff`` each side's file joins only that side's
+  context, so the two files may hold same-named items as two different
+  sides.
 
 Semantics of ``expand``
 -----------------------
@@ -196,12 +200,15 @@ Semantics of ``diff``
   the ``left``, ``right`` and ``common`` sub-fields; all nine sub-fields are
   always present, an empty one printed as an empty map.
 - Each side is resolved as ``expand`` resolves its target, with one
-  difference in file mode: a file entity item takes precedence for a side,
-  and a side the file does not hold falls back to a wiki entity of the
-  ``--wiki`` scope; a relation item of the file is not a diff side. Without
-  ``--file`` each side resolves on its own under the single optional
-  ``--wiki``: a name held by several wikis is an ambiguity error, so a
-  cross-wiki pair works only when each name is unambiguous.
+  difference in file mode: a side's file is given per side by
+  ``--left-file``/``--right-file`` — a file entity item of the side's file
+  takes precedence for that side, a side its file does not hold falls back
+  to a wiki entity of the ``--wiki`` scope, and a relation item of a side's
+  file is not a diff side; each side's file items join only that side's
+  class graph, so the two files may hold same-named items as two different
+  sides. Without a side file each side resolves on its own under the single
+  optional ``--wiki``: a name held by several wikis is an ambiguity error,
+  so a cross-wiki pair works only when each name is unambiguous.
 - Both attribute maps of a side are calculated exactly as ``expand``
   calculates them for the entity in its scope (see above); the ``meta`` map
   is the side's declared own map (own-only, never inherited).
@@ -442,11 +449,14 @@ def diff_side(name, wiki_arg, wikis, file_items):
 
 def cmd_diff(args):
     wikis = wc.load_wikis(ROOT)
-    file_items = (
-        wc.load_file_items(wc.resolve_file_path(ROOT, args.file)) if args.file is not None else None
+    left_file_items = (
+        wc.load_file_items(wc.resolve_file_path(ROOT, args.left_file)) if args.left_file is not None else None
     )
-    left_essentials, left_accidentals, left_meta = diff_side(args.left, args.wiki, wikis, file_items)
-    right_essentials, right_accidentals, right_meta = diff_side(args.right, args.wiki, wikis, file_items)
+    right_file_items = (
+        wc.load_file_items(wc.resolve_file_path(ROOT, args.right_file)) if args.right_file is not None else None
+    )
+    left_essentials, left_accidentals, left_meta = diff_side(args.left, args.wiki, wikis, left_file_items)
+    right_essentials, right_accidentals, right_meta = diff_side(args.right, args.wiki, wikis, right_file_items)
     essentials_left, essentials_right, essentials_common = wc.diff_maps(
         left_essentials, right_essentials
     )
@@ -577,9 +587,14 @@ def build_parser():
     )
     diff_cmd.add_argument("--wiki", default=None, help="wiki folder name under wikis/")
     diff_cmd.add_argument(
-        "--file",
+        "--left-file",
         default=None,
-        help="YAML file with items (a list or one item): a file entity item takes precedence for a side (requires --wiki)",
+        help="YAML file with items (a list or one item): a file entity item takes precedence for the left side (requires --wiki)",
+    )
+    diff_cmd.add_argument(
+        "--right-file",
+        default=None,
+        help="YAML file with items (a list or one item): a file entity item takes precedence for the right side (requires --wiki)",
     )
     diff_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     diff_cmd.set_defaults(func=cmd_diff)
