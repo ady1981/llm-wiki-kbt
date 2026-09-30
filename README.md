@@ -52,7 +52,7 @@ Also note:
 2. **Self-consistency.** A wiki does not break its own rules: relations point to existing entities, disjoint classes share no subclasses or instances, `subclassOf` has no cycles, required attributes are present. A program checks this on every change.
 3. **Agents extend it unaided.** Given only `AGENTS.md` and the schemas, a coding agent adds an entity or a new wiki that passes the same checks without manual repair.
 4. **Traceable, repeatable answers.** An answer names the entity and relation files it rests on, and another model reading the same files reaches the same answer.
-5. **Open concerns get settled.** Each concern recorded in `wikis/meta_ontology_self_consistency` either escalates into a problem that gets fixed or is marked as not a problem.
+5. **Open concerns get settled.** Each concern either escalates into a problem that gets fixed or is marked as not a problem.
 
 ## Possible uses
 
@@ -87,7 +87,7 @@ TODO
 
 ## Status
 
-Early stage: the base ontology is at version 0.4.0 and still changes.
+Early stage: the base ontology is at version 0.4.0.
 The deductive reasoning kernel has not yet been implemented.
 
 ## License
