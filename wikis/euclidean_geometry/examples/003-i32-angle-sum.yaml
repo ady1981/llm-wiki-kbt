@@ -1,0 +1,186 @@
+# Example: Euclid proposition I.32 — the interior angles of a triangle.
+# A triangle with one side produced and the exterior angle formed; the
+# angle sum itself is stated by the class-level theorem, not re-derived here.
+
+- name: triangle ABC
+  kind: entity
+  schema: geometric_figure_schema
+  definition: The triangle whose interior angles are considered.
+  description: |
+    The triangle of the configuration, with vertices A, B and C. It is an arbitrary triangle, with no special equality of sides or angles assumed.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: triangle(A, B, C)
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      triangle ABC: operational definition
+
+- name: line BD
+  kind: entity
+  schema: geometric_primitive_schema
+  definition: The side BC of triangle ABC produced beyond C to the point D.
+  description: |
+    The straight line carrying the side BC and prolonged past C to D, so that B, C and D lie on it in that order; the exterior angle of the triangle is formed at C between this line and the side CA.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: BD
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      line BD: operational definition
+
+- name: point D
+  kind: entity
+  schema: geometric_primitive_schema
+  definition: The point to which the side BC is produced.
+  description: |
+    A point on the line of BC beyond C, marking how far the side is produced; it is not a vertex of the triangle.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: D
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      point D: operational definition
+
+- name: angle ABC
+  kind: entity
+  schema: geometric_figure_schema
+  definition: An interior angle of triangle ABC at the vertex B.
+  description: |
+    The interior angle of the triangle at B, between the sides BA and BC; one of the two interior angles opposite the exterior angle at C.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: ABC
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      angle ABC: operational definition
+
+- name: angle BCA
+  kind: entity
+  schema: geometric_figure_schema
+  definition: An interior angle of triangle ABC at the vertex C.
+  description: |
+    The interior angle of the triangle at C, between the sides CB and CA; it is adjacent to the exterior angle formed at C by producing BC.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: BCA
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      angle BCA: operational definition
+
+- name: angle CAB
+  kind: entity
+  schema: geometric_figure_schema
+  definition: An interior angle of triangle ABC at the vertex A.
+  description: |
+    The interior angle of the triangle at A, between the sides AC and AB; one of the two interior angles opposite the exterior angle at C.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: CAB
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      angle CAB: operational definition
+
+- name: angle ACD
+  kind: entity
+  schema: geometric_figure_schema
+  definition: The exterior angle of triangle ABC formed by producing BC to D.
+  description: |
+    The angle at C between the side CA and the prolongation of BC through C to D; it lies outside the triangle and is the angle that the proposition compares with the two interior angles at A and B taken together.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: ACD
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      angle ACD: operational definition
+
+- name: triangle ABC instanceOf triangle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - triangle ABC
+  range:
+    - triangle
+
+- name: line BD instanceOf line
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - line BD
+  range:
+    - line
+
+- name: point D instanceOf point
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - point D
+  range:
+    - point
+
+- name: angle ABC instanceOf angle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - angle ABC
+  range:
+    - angle
+
+- name: angle BCA instanceOf angle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - angle BCA
+  range:
+    - angle
+
+- name: angle CAB instanceOf angle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - angle CAB
+  range:
+    - angle
+
+- name: angle ACD instanceOf angle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - angle ACD
+  range:
+    - angle
+
+- name: point D liesOn line BD
+  kind: relation
+  schema: liesOn_schema
+  domain:
+    - point D
+  range:
+    - line BD

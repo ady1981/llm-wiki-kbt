@@ -1,0 +1,526 @@
+#!/usr/bin/env python3
+"""Wiki control utility for the schema-based wiki knowledge bases.
+
+Requirements
+------------
+- Python 3
+- The ``opencode`` executable in PATH (the agent runs in batch mode via
+  ``opencode run``)
+- The repository corpus under ``wikis/``; the root defaults to the parent of
+  ``etc/`` and can be overridden with ``--root``.
+
+Usage
+-----
+    ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' [--model '<provider/model>'] [--reasoning-log <path>] [--output-details <text>] [--auto|--no-auto] [--dry-run] [--root <path>]
+    ./etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>' [--model '<provider/model>'] [--dry-run] [--root <path>]
+    ./etc/wiki_ctl.py get_perspective '<wiki_name>' [--format yaml|json] [--root <path>]
+
+    # examples
+    ./etc/wiki_ctl.py ingest personal_life_management notes.md --dry-run
+    ./etc/wiki_ctl.py ingest personal_life_management notes.md --reasoning-log /tmp/ingest.json
+    ./etc/wiki_ctl.py ingest euclidean_geometry wikis/euclidean_geometry/examples/001-i1-equilateral.yaml
+    ./etc/wiki_ctl.py ingest mathematics paper.md --output-details 'into the folder wikis/mathematics/examples/ as a review draft' --root .
+    ./etc/wiki_ctl.py update_perspective euclidean_geometry instruction.md --dry-run
+    ./etc/wiki_ctl.py get_perspective euclidean_geometry --format json
+
+Semantics of ``ingest``
+-----------------------
+- Validates that ``wikis/<wiki_name>/`` exists under the root (the error lists
+  the available wikis) and resolves the content file against the current
+  directory first and then the root; both the content file and the reasoning
+  log enter the instruction as absolute paths.
+- Renders the user instruction ``etc/instructions/ingest-entities.j2`` with the
+  four double-brace variables ``wiki_name``, ``content_filepath``,
+  ``reasoning_log_filepath`` and ``output_details``: only ``{{ variable }}``
+  names are substituted, so the single-brace ``{entity}`` / ``{relation}`` /
+  ``{domain}`` / ``{range}`` placeholders of the template stay literal; an
+  unknown ``{{ variable }}`` is an error.
+- The reasoning log defaults to a temp file (``tempfile.mkstemp``) that is kept
+  after the run; an explicit ``--reasoning-log`` path is made absolute against
+  the current directory and its parent directory is created (the file itself
+  need not exist). ``--dry-run`` also creates the default temp file, because
+  the rendered instruction embeds its path.
+- ``--output-details`` text is substituted verbatim; the default phrase tells
+  the agent to write the new items into the wiki folders of the wiki
+  (``entities/``, ``relations/{relation_type}/``, ``schemas/``).
+- Runs the opencode agent in batch mode:
+  ``opencode run --model <model> --dir <root> --auto --title 'ingest <wiki_name>: <file>' <message>``
+  with the whole rendered instruction as one message; ``--dir <root>`` makes
+  opencode load the root ``AGENTS.md`` as the system instruction. The run
+  streams to the terminal and its exit code is propagated; the exact command
+  (shell-quoted, reproducible from bash) and the reasoning log path are printed
+  to stderr before the run, and the reasoning log path again after it.
+- ``--model`` (default ``deepseek/deepseek-flash``) is the opencode LLM model
+  id (``<provider>/<model>``) passed to ``opencode run --model``.
+- ``--auto`` (the default) auto-approves permissions that are not explicitly
+  denied: a batch run cannot answer permission prompts and the ingest agent
+  must write wiki files; ``--no-auto`` omits the flag.
+- ``--dry-run`` prints the exact command (shell-quoted) followed by the
+  rendered instruction to stdout and exits without running opencode.
+
+Semantics of ``update_perspective``
+-----------------------------------
+- Validates that ``wikis/<wiki_name>/`` exists under the root (the error lists
+  the available wikis) and resolves the instruction file against the current
+  directory first and then the root; the instruction filepath enters the
+  instruction as an absolute path.
+- Renders the user instruction ``etc/instructions/update-perspective-of-consideration.j2``
+  with the two double-brace variables ``wiki_name`` and ``instruction_filepath``.
+- Runs the opencode agent in batch mode:
+  ``opencode run --model <model> --dir <root> --auto --title 'update perspective <wiki_name>: <file>' <message>``
+  with the whole rendered instruction as one message; ``--dir <root>`` makes
+  opencode load the root ``AGENTS.md`` as the system instruction. The run
+  streams to the terminal and its exit code is propagated. The exact command
+  (shell-quoted, reproducible from bash) is printed to stderr before the run.
+- ``--model`` (default ``deepseek/deepseek-flash``) is the opencode LLM model
+  id (``<provider>/<model>``) passed to ``opencode run --model``.
+- ``--auto`` is always passed: a batch run cannot answer permission prompts and
+  the update agent must write wiki files.
+- ``--dry-run`` prints the exact command (shell-quoted) followed by the
+  rendered instruction to stdout and exits without running opencode.
+
+Semantics of ``get_perspective``
+--------------------------------
+- Resolves the wiki's ``perspective_of_consideration`` config value to an
+  entity, in the wiki's own ``entities/`` first, then the base wiki's.
+- Walks the ``hasPart`` relation family forward from that entity, recursively
+  (whole in ``domain``, part in ``range``; only relations whose ``domain`` is
+  the current entity are followed).
+- Prints a flat list (YAML or JSON) of the visited entity objects in
+  depth-first order, each at most once; relation items are not emitted.
+  ``*_translation`` wikis are out of scope.
+"""
+import argparse
+import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from lib import wiki_corpus as wc
+
+
+INGEST_TEMPLATE = "etc/instructions/ingest-entities.j2"
+
+UPDATE_PERSPECTIVE_TEMPLATE = "etc/instructions/update-perspective-of-consideration.j2"
+
+HAS_PART_SCHEMA = "hasPart_schema"
+
+TEMPLATE_VARIABLE_RE = re.compile(r"\{\{\s*(\w+)\s*\}\}")
+
+
+class LiteralStr(str):
+    pass
+
+
+yaml.add_representer(
+    LiteralStr,
+    lambda dumper, value: dumper.represent_scalar(
+        "tag:yaml.org,2002:str", str(value), style="|"
+    ),
+    Dumper=yaml.SafeDumper,
+)
+
+
+def render_template(text, variables, source):
+    """Substitute only the known ``{{ variable }}`` names of the template; the
+    single-brace placeholders (``{entity}``, ``{relation}``, ...) stay literal.
+    """
+
+    def replace(match):
+        name = match.group(1)
+        if name not in variables:
+            raise wc.CorpusError(
+                f"unknown template variable '{match.group(0)}' in {source}"
+            )
+        return str(variables[name])
+
+    return TEMPLATE_VARIABLE_RE.sub(replace, text)
+
+
+def resolve_reasoning_log(value, wiki_name):
+    """The reasoning log path: the explicit value (absolute, parent created)
+    or a kept temp file for the default."""
+    if value is None:
+        fd, path = tempfile.mkstemp(prefix=f"wiki_ingest_{wiki_name}_", suffix=".json")
+        os.close(fd)
+        return Path(path)
+    path = Path(value)
+    if not path.is_absolute():
+        path = Path.cwd() / path
+    path = path.resolve()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        raise wc.CorpusError(f"cannot create directory '{path.parent}': {e}")
+    return path
+
+
+def default_output_details(wiki_name):
+    return (
+        f"into the wiki folders of the '{wiki_name}' wiki: entity items into "
+        f"`wikis/{wiki_name}/entities/`, relation items into "
+        f"`wikis/{wiki_name}/relations/{{relation_type}}/`, extra schema items into "
+        f"`wikis/{wiki_name}/schemas/`"
+    )
+
+
+def cmd_ingest(args):
+    wikis_dir = ROOT / "wikis"
+    if not wikis_dir.is_dir():
+        raise wc.CorpusError(f"no 'wikis/' folder under root '{ROOT}'")
+    if not (wikis_dir / args.wiki_name).is_dir():
+        available = ", ".join(
+            sorted(entry.name for entry in wikis_dir.iterdir() if entry.is_dir())
+        )
+        raise wc.CorpusError(
+            f"wiki '{args.wiki_name}' not found under '{wikis_dir}' "
+            f"(available wikis: {available})"
+        )
+    content_path = wc.resolve_file_path(ROOT, args.content_filepath).resolve()
+    template_path = ROOT / INGEST_TEMPLATE
+    if not template_path.is_file():
+        raise wc.CorpusError(f"instruction template '{template_path}' not found")
+    template_text = template_path.read_text(encoding="utf-8")
+    opencode = shutil.which("opencode")
+    if opencode is None:
+        raise wc.CorpusError("opencode executable not found in PATH")
+    reasoning_log = resolve_reasoning_log(args.reasoning_log, args.wiki_name)
+    output_details = (
+        args.output_details
+        if args.output_details is not None
+        else default_output_details(args.wiki_name)
+    )
+    message = render_template(
+        template_text,
+        {
+            "wiki_name": args.wiki_name,
+            "content_filepath": str(content_path),
+            "reasoning_log_filepath": str(reasoning_log),
+            "output_details": output_details,
+        },
+        template_path,
+    )
+    command = [
+        opencode,
+        "run",
+        "--model",
+        args.model,
+        "--dir",
+        str(ROOT),
+        "--title",
+        f"ingest {args.wiki_name}: {content_path.name}",
+    ]
+    if args.auto:
+        command.append("--auto")
+    command.append(message)
+    if args.dry_run:
+        print(shlex.join(command))
+        print()
+        print(message)
+        return 0
+    print(f"running: {shlex.join(command)}", file=sys.stderr)
+    print(f"reasoning log: {reasoning_log}", file=sys.stderr)
+    result = subprocess.run(command)
+    print(f"reasoning log: {reasoning_log}", file=sys.stderr)
+    return result.returncode
+
+
+def cmd_update_perspective(args):
+    wikis_dir = ROOT / "wikis"
+    if not wikis_dir.is_dir():
+        raise wc.CorpusError(f"no 'wikis/' folder under root '{ROOT}'")
+    if not (wikis_dir / args.wiki_name).is_dir():
+        available = ", ".join(
+            sorted(entry.name for entry in wikis_dir.iterdir() if entry.is_dir())
+        )
+        raise wc.CorpusError(
+            f"wiki '{args.wiki_name}' not found under '{wikis_dir}' "
+            f"(available wikis: {available})"
+        )
+    instruction_path = wc.resolve_file_path(ROOT, args.instruction_filepath).resolve()
+    template_path = ROOT / UPDATE_PERSPECTIVE_TEMPLATE
+    if not template_path.is_file():
+        raise wc.CorpusError(f"instruction template '{template_path}' not found")
+    template_text = template_path.read_text(encoding="utf-8")
+    opencode = shutil.which("opencode")
+    if opencode is None:
+        raise wc.CorpusError("opencode executable not found in PATH")
+    message = render_template(
+        template_text,
+        {
+            "wiki_name": args.wiki_name,
+            "instruction_filepath": str(instruction_path),
+        },
+        template_path,
+    )
+    command = [
+        opencode,
+        "run",
+        "--model",
+        args.model,
+        "--dir",
+        str(ROOT),
+        "--auto",
+        "--title",
+        f"update perspective {args.wiki_name}: {instruction_path.name}",
+    ]
+    command.append(message)
+    if args.dry_run:
+        print(shlex.join(command))
+        print()
+        print(message)
+        return 0
+    print(f"running: {shlex.join(command)}", file=sys.stderr)
+    result = subprocess.run(command)
+    return result.returncode
+
+
+def normalize_format(value):
+    fmt = (value or "yaml").lower()
+    if fmt == "yml":
+        fmt = "yaml"
+    if fmt not in ("yaml", "json"):
+        raise wc.CorpusError(f"unknown format '{value}': expected yaml or json")
+    return fmt
+
+
+LITERAL_BLOCK_FIELDS = ("definition", "description")
+
+
+def literal_block(value):
+    """Wrap a multi-line string so the YAML dumper prints it as a literal block
+    scalar, keeping its lines as written instead of escaping them into a quoted
+    string."""
+    stripped = value.rstrip("\n")
+    return LiteralStr(stripped + "\n") if stripped else LiteralStr("")
+
+
+def prettify_item(item):
+    """Render an item's ``definition`` and ``description`` as YAML literal block
+    scalars, so their lines are printed as written instead of being escaped into
+    quoted strings.
+    """
+    if not isinstance(item, dict):
+        return item
+    out = dict(item)
+    for field in LITERAL_BLOCK_FIELDS:
+        value = out.get(field)
+        if isinstance(value, str):
+            out[field] = literal_block(value)
+    return out
+
+
+def dump_list(values, fmt):
+    if fmt == "json":
+        return json.dumps(values, ensure_ascii=False, indent=2)
+    return yaml.safe_dump(
+        [prettify_item(item) for item in values],
+        allow_unicode=True,
+        default_flow_style=False,
+        sort_keys=False,
+    ).rstrip("\n")
+
+
+def scope_relations(wikis, scope):
+    """Every relation item of the given scope wikis, under ``relations/*/``."""
+    items = []
+    for wname in scope:
+        rdir = wikis[wname]["dir"] / "relations"
+        if not rdir.is_dir():
+            continue
+        for sub in sorted(rdir.iterdir()):
+            if not sub.is_dir():
+                continue
+            for f in sorted(sub.glob("*.yaml")):
+                data = wc.load_yaml(f)
+                if isinstance(data, dict):
+                    items.append(data)
+    return items
+
+
+def has_part_relations(relations, registry):
+    """Map ``whole -> [hasPart relation items]`` over the hasPart family.
+
+    A relation whose schema chain contains ``hasPart_schema`` has the whole in
+    its ``domain`` and the part in its ``range``; the items keep their scope
+    encounter order. Schemas absent from the registry are skipped.
+    """
+    whole_to_relations = {}
+    for item in relations:
+        schema = item.get("schema")
+        if schema not in registry:
+            continue
+        if HAS_PART_SCHEMA not in wc.schema_chain(registry, schema):
+            continue
+        for whole in [str(x) for x in item.get("domain") or []]:
+            whole_to_relations.setdefault(whole, []).append(item)
+    return whole_to_relations
+
+
+def resolve_perspective(primary, poc, wikis):
+    """Resolve the ``perspective_of_consideration`` filename to an entity name."""
+    filenames = [poc] if str(poc).endswith(".yaml") else [poc, f"{poc}.yaml"]
+    dirs = [primary["dir"] / "entities"]
+    base = wikis.get(wc.BASE)
+    if base is not None:
+        dirs.append(base["dir"] / "entities")
+    for directory in dirs:
+        for filename in filenames:
+            path = directory / filename
+            if path.is_file():
+                data = wc.load_yaml(path)
+                name = data.get("name") if isinstance(data, dict) else None
+                return str(name) if name else path.stem
+    raise wc.CorpusError(
+        f"perspective of consideration '{poc}' not found in "
+        f"{primary['dir']}/entities/ or the base wiki's entities/"
+    )
+
+
+def cmd_get_perspective(args):
+    wiki_name = args.wiki_name
+    if wc.is_translation(wiki_name):
+        raise wc.CorpusError(
+            f"wiki '{wiki_name}' is out of scope: '*_translation' wikis are not supported"
+        )
+    wikis = wc.load_wikis(ROOT)
+    if wiki_name not in wikis:
+        available = ", ".join(sorted(wikis))
+        raise wc.CorpusError(f"wiki '{wiki_name}' not found (available wikis: {available})")
+    primary = wikis[wiki_name]
+    poc = (primary["config"] or {}).get("perspective_of_consideration")
+    if not poc:
+        raise wc.CorpusError(
+            f"wiki '{wiki_name}' config has no 'perspective_of_consideration'"
+        )
+    perspective = resolve_perspective(primary, poc, wikis)
+    scope = wc.entity_scope(primary, wikis)
+    registry = wc.schema_registry(ROOT, primary)
+    whole_to_relations = has_part_relations(scope_relations(wikis, scope), registry)
+    items = []
+    emitted_entities = set()
+
+    def visit(entity):
+        if entity in emitted_entities:
+            return
+        emitted_entities.add(entity)
+        data = wc.entity_in_scope(entity, scope, wikis)
+        if data is not None:
+            items.append(data)
+        for relation in whole_to_relations.get(entity, ()):
+            for part in relation.get("range") or []:
+                visit(str(part))
+
+    visit(perspective)
+    print(dump_list(items, normalize_format(args.format)))
+    return 0
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(
+        prog="wiki_ctl.py",
+        description="Wiki control utility for the wiki knowledge bases.",
+    )
+    parser.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    sub = parser.add_subparsers(dest="command", required=True)
+    ingest = sub.add_parser(
+        "ingest",
+        help="ingest a content file into a wiki by running the opencode agent in batch mode",
+    )
+    ingest.add_argument("wiki_name", help="wiki folder name under wikis/")
+    ingest.add_argument(
+        "content_filepath",
+        help="content file to ingest (resolved against the current directory first, then the root)",
+    )
+    ingest.add_argument(
+        "--model",
+        default="deepseek/deepseek-flash",
+        help="opencode LLM model for the run, as <provider>/<model> (passed to opencode run --model; default: deepseek/deepseek-flash)",
+    )
+    ingest.add_argument(
+        "--reasoning-log",
+        default=None,
+        help="path of the reasoning log JSON file the agent writes (default: a temp file, kept after the run)",
+    )
+    ingest.add_argument(
+        "--output-details",
+        default=None,
+        help="text substituted for {{output_details}} in the instruction template (default: write the new items into the wiki folders)",
+    )
+    ingest.add_argument(
+        "--auto",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="pass --auto to opencode run: auto-approve permissions that are not explicitly denied (a batch run cannot answer permission prompts)",
+    )
+    ingest.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="print the exact command and the rendered instruction instead of running opencode",
+    )
+    ingest.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    ingest.set_defaults(func=cmd_ingest)
+    update_perspective = sub.add_parser(
+        "update_perspective",
+        help="update a wiki's perspective of consideration by running the opencode agent in batch mode",
+    )
+    update_perspective.add_argument("wiki_name", help="wiki folder name under wikis/")
+    update_perspective.add_argument(
+        "instruction_filepath",
+        help="instruction file for the perspective update (resolved against the current directory first, then the root)",
+    )
+    update_perspective.add_argument(
+        "--model",
+        default="deepseek/deepseek-flash",
+        help="opencode LLM model for the run, as <provider>/<model> (passed to opencode run --model; default: deepseek/deepseek-flash)",
+    )
+    update_perspective.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="print the exact command and the rendered instruction instead of running opencode",
+    )
+    update_perspective.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    update_perspective.set_defaults(func=cmd_update_perspective)
+    get_perspective_cmd = sub.add_parser(
+        "get_perspective",
+        help="print the wiki's perspective of consideration and its recursive hasPart entities as a flat list",
+    )
+    get_perspective_cmd.add_argument("wiki_name", help="wiki folder name under wikis/")
+    get_perspective_cmd.add_argument(
+        "--format",
+        dest="format",
+        default="yaml",
+        type=str.lower,
+        help="output format: yaml (default) or json",
+    )
+    get_perspective_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    get_perspective_cmd.set_defaults(func=cmd_get_perspective)
+    return parser
+
+
+def main(argv=None):
+    global ROOT
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.root:
+        ROOT = Path(args.root).resolve()
+    try:
+        return args.func(args)
+    except wc.CorpusError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

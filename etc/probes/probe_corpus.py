@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Review probe for a wiki: checks the YAML corpus against the rules
-the repository states about itself (AGENTS.md, primary_schema, axiom entities)."""
+the repository states about itself (AGENTS.md, primary_schema, axiom entities).
+With `--file ITEMS.yaml --wiki WIKI` it additionally probes the items of a YAML
+item collection (an `examples/*.yaml` list or one single item) in the context
+of the named wiki: the wiki's item schemas resolve the items' schemas, its
+scope and universe resolve their endpoints and guards."""
+import argparse
 import json
 import sys
 from collections import Counter, defaultdict
@@ -8,11 +13,20 @@ from pathlib import Path
 
 import yaml
 
-# repo root: explicit argument, otherwise two levels up from etc/probes/
-_POSITIONAL = [a for a in sys.argv[1:] if not a.startswith("--")]
-ROOT = Path(_POSITIONAL[0]).resolve() if _POSITIONAL else Path(__file__).resolve().parents[2]
-FULL = "--full" in sys.argv      # keep complete finding lists in the JSON report instead of the first 40 per code
+# repo root: the optional positional argument, otherwise two levels up from
+# etc/probes/; `main()` assigns it from the parsed arguments (`rel()` and the
+# loaders below read it lazily)
+_SCRIPT_ROOT = Path(__file__).resolve().parents[2]
+ROOT = _SCRIPT_ROOT
+FULL = False    # keep complete finding lists in the JSON report instead of the first 40 per code
 BASE = "meta_ontology"
+
+# the shared corpus engine (`lib/wiki_corpus.py`, the same code `etc/entity_ctl.py`
+# runs on) comes from the script's own repository, whatever corpus root is under review
+if str(_SCRIPT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_ROOT))
+
+from lib import wiki_corpus as wc
 
 findings = defaultdict(list)
 
@@ -68,6 +82,92 @@ def load(path):
 
 def rel(p):
     return str(Path(p).relative_to(ROOT)).replace("\\", "/")
+
+
+# ---------- items of a --file collection ------------------------------------------------
+def file_rel(path):
+    """Message path of a `--file` item: relative to the corpus root, plain when outside it."""
+    try:
+        return rel(path)
+    except ValueError:
+        return str(path)
+
+
+def load_probe_file(path):
+    """Items of a `--file` collection with the probe's own loading findings.
+
+    A YAML list of items (as the `examples/*.yaml` files hold) or one single
+    item; every item must carry `name` and `kind` (`entity` or `relation`). A
+    file under the corpus root is read by the probe's loader, so its BOM, CRLF
+    and duplicate-key findings fire for the file as for any corpus file. The
+    layout-only metadata is normalised here: `__stem` mirrors the item name
+    and a relation's `__dir` mirrors its schema type, because an item of a
+    collection owns no file of its own.
+    """
+    path = Path(path)
+    fre = file_rel(path)
+    if path.is_relative_to(ROOT):
+        data = load(path)
+    else:
+        try:
+            data = wc.load_yaml(path)
+        except wc.CorpusError as e:
+            add("io.error", str(e))
+            return None
+    if data is None:
+        return None
+    items = [data] if isinstance(data, dict) else data
+    if not isinstance(items, list):
+        add("yaml.file_not_list", fre)
+        return None
+    entities, relations, seen = {}, [], set()
+    for item in items:
+        if not isinstance(item, dict) or not item.get("name") \
+                or item.get("kind") not in ("entity", "relation"):
+            add("yaml.file_item_malformed", f"{fre}: {str(item)[:80]}")
+            continue
+        nm = str(item["name"])
+        if nm in seen:
+            add("yaml.file_duplicate_item", f"{fre}: {nm}")
+            continue
+        seen.add(nm)
+        item["__file"] = fre
+        item["__stem"] = nm
+        item["__from_file"] = True
+        if item["kind"] == "relation":
+            sch = item.get("schema")
+            item["__dir"] = sch[:-7] if isinstance(sch, str) and sch.endswith("_schema") else sch
+            relations.append(item)
+        else:
+            entities[nm] = item
+    return {"entities": entities, "relations": relations}
+
+
+def merge_file_items(wikis, wiki_name, file_arg):
+    """Merge the items of a `--file` into its target wiki before the validation pass.
+
+    The wiki is the context of the file's items: its `items_schema` chain
+    resolves their schemas, its scope and universe resolve their endpoints and
+    guards. A file entity that would shadow a same-named wiki entity is
+    reported and skipped: the probe must not silently alter what the wiki
+    itself asserts.
+    """
+    try:
+        path = wc.resolve_file_path(ROOT, file_arg).resolve()
+    except wc.CorpusError as e:
+        add("io.error", str(e))
+        return
+    loaded = load_probe_file(path)
+    if loaded is None:
+        return
+    w = wikis[wiki_name]
+    for nm, item in loaded["entities"].items():
+        if nm in w["entities"]:
+            add("entity.duplicate_name_in_wiki",
+                f"{item['__file']} vs {w['entities'][nm]['__file']}")
+            continue
+        w["entities"][nm] = item
+    w["relations"].extend(loaded["relations"])
 
 
 # ---------- schemas -------------------------------------------------------------------
@@ -323,14 +423,51 @@ def rel_neighborhood(relations, x, reps, sym_types):
     return sigs
 
 
+def parse_args():
+    ap = argparse.ArgumentParser(
+        description="Corpus review probe: checks the YAML corpus against the rules "
+                    "the repository states about itself.")
+    ap.add_argument("root", nargs="?", help="repository root (default: two levels up from this file)")
+    ap.add_argument("--file", metavar="ITEMS_YAML",
+                    help="YAML file with items (a list or one item) to additionally probe in "
+                         "the context of --wiki (an examples/*.yaml collection)")
+    ap.add_argument("--wiki", metavar="WIKI",
+                    help="wiki folder name under wikis/: the context of the --file items (its "
+                         "item schemas, scope and universe); required together with --file")
+    ap.add_argument("--full", action="store_true",
+                    help="keep complete finding lists in the JSON report instead of the first 40 per code")
+    args = ap.parse_args()
+    if args.file and not args.wiki:
+        ap.error("--file requires --wiki")
+    if args.wiki and not args.file:
+        ap.error("--wiki is only used together with --file")
+    return args
+
+
 def main():
+    global ROOT, FULL
+    args = parse_args()
+    if args.root:
+        ROOT = Path(args.root).resolve()
+    FULL = args.full
+
     wikis = {}
     for wdir in sorted((ROOT / "wikis").iterdir()):
         if wdir.is_dir():
             wikis[wdir.name] = load_wiki(wdir)
     tpl = ROOT / "etc" / "wiki-template"
     if tpl.is_dir():
-        wikis["__template__"] = load_wiki(tpl)
+        # keyed by the dir name, like every wiki: `wiki_corpus` resolves the
+        # scope names (`entity_scope`) through the dir-name keys
+        wikis[tpl.name] = load_wiki(tpl)
+
+    if args.file:
+        if args.wiki not in wikis:
+            sys.exit(f"error: unknown --wiki '{args.wiki}': no such wiki under wikis/")
+        # the file's items join the target wiki before the validation pass, so
+        # its schemas, scope, universe and the subclass/instance graphs cover
+        # them from the start
+        merge_file_items(wikis, args.wiki, args.file)
 
     base = wikis[BASE]
     stats = {}
@@ -342,13 +479,16 @@ def main():
         w["schemas"] = schemas
         lint_schemas(schemas, only_under=f"wikis/{wname}/")
 
-        # A translated entity restates a base entity through annotative
-        # `translatedEntity_schema` attributes only; it is connected through the
-        # base wiki's relation items and is not a divergent shadow.
+        # A translated entity restates a same-named entity of its origin wiki through
+        # annotative translation attributes only; it is connected through the origin
+        # wiki's relation items and is not a divergent shadow. Any entity schema whose
+        # chain requires `name_translation` marks a translated restatement — the base
+        # `translatedEntity_schema` and the wiki-local variants
+        # (`translatedGeometryEntity_schema`, `translatedPersonalLifeEntity_schema`) alike.
         w["translated"] = {
             nm for nm, e in w["entities"].items()
             if e.get("schema") in schemas
-            and any(s["name"] == "translatedEntity_schema" for s in chain(schemas, e["schema"]))
+            and schema_requires(schemas, e["schema"], "name_translation")
         }
 
         # the perspective instance is resolved in the wiki's own `entities/` first,
@@ -359,8 +499,15 @@ def main():
                 and not (base["dir"] / "entities" / poc).exists():
             add("config.perspective_file_missing", f"{wname}: {poc}")
 
-        # visible entity universe: own + base (wikis are 'considered under the meta_ontology')
+        # the wiki's scope: itself plus every wiki its config links (the same scope
+        # `entity_ctl` resolves names in); the base joins the scope transitively
+        w["scope"] = wc.entity_scope(w, wikis)
+
+        # visible entity universe: the wiki plus its config-linked wikis, on top of
+        # the base; the wiki's own items take precedence over the linked items
         universe = dict(base["entities"])
+        for scope_name in w["scope"]:
+            universe.update(wikis[scope_name]["entities"])
         universe.update(w["entities"])
         w["universe"] = universe
 
@@ -373,7 +520,9 @@ def main():
             if e.get("name") is None:
                 if e.get("constructedNameTemplate") is None:
                     add("entity.no_name", f)
-            elif e["name"] != e["__stem"]:
+            # an item of a --file collection owns no file of its own, so the
+            # filename layout check does not apply to it
+            elif e["name"] != e["__stem"] and not e.get("__from_file"):
                 add("entity.name_ne_filename", f"{f}: name={e['name']!r}")
             if e.get("kind") != "entity":
                 add("entity.kind_not_entity", f"{f}: kind={e.get('kind')!r}")
@@ -388,10 +537,10 @@ def main():
             # either via a non-empty `essentialAttributes` or via a `description` that
             # supplements the definition (translated entities restate a justified base entity)
             if nm not in w["translated"]:
-                ea = e.get("essentialAttributes")
+                ea = wc.essential_attributes_of(e)
                 desc = (e.get("description") or "").strip()
                 defn = (e.get("definition") or "").strip()
-                justified = (isinstance(ea, dict) and bool(ea)) or (bool(desc) and desc != defn)
+                justified = bool(ea) or (bool(desc) and desc != defn)
                 if not justified:
                     add("entity.necessity_unjustified", f)
             if not sch:
@@ -403,7 +552,7 @@ def main():
                     add("entity.schema_is_not_entity_schema", f"{f}: {sch}")
                 names = [s["name"] for s in chain(schemas, sch)]
                 if "NSEntity_schema" in names:
-                    ns = (e.get("accidentalAttributes") or {}).get("entityNamespace")
+                    ns = wc.meta_of(e).get("entityNamespace")
                     if not ns:
                         add("entity.no_entityNamespace", f)
                 # required nested keys of an attribute: `hasAttribute` is permissive, so its
@@ -420,8 +569,6 @@ def main():
                         if not isinstance(js, dict) or not isinstance(attr, str):
                             continue
                         val = e.get(attr)
-                        if attr == "entityNamespace":
-                            continue
                         if rt == "hasAttribute" and not present(val):
                             continue
                         for req in js.get("required") or []:
@@ -480,7 +627,9 @@ def main():
             rtype = sch[:-7] if sch.endswith("_schema") else sch
             if rtype != r["__dir"]:
                 add("relation.dir_ne_schema", f"{f}: schema={sch}")
-            if r.get("name") != r["__stem"]:
+            # an item of a --file collection owns no file of its own, so the
+            # filename layout check does not apply to it
+            if r.get("name") != r["__stem"] and not r.get("__from_file"):
                 add("relation.name_ne_filename", f"{f}: name={r.get('name')!r}")
             expect = f"{', '.join(map(str, d))} {rtype} {', '.join(map(str, g))}"
             if r.get("name") and r["name"] != expect:
@@ -538,12 +687,17 @@ def main():
         w.update(inst_of=inst_of, sub=sub, part=part, haspart=haspart, disjoint=disjoint,
                  sameid=sameid)
 
-    # ---------- semantic checks: evaluate every wiki on top of the base graph ----------
+    # ---------- semantic checks: evaluate every wiki on the graph of its scope ----------
     for wname, w in wikis.items():
         b = base
         sub = defaultdict(set)
         inst_of = defaultdict(set)
-        for src in ({BASE: b, wname: w}).values():
+        # the wiki is evaluated on the class/instance graph of its whole scope (itself
+        # plus every wiki its config links), not just base + own: the scope graph carries
+        # the `instanceOf` edges that decide the instance-level `domainGuard`/`rangeGuard`
+        # checks of the wiki's own relation items
+        for scope_name in w["scope"]:
+            src = wikis[scope_name]
             for k, v in src["sub"].items():
                 sub[k] |= v
             for k, v in src["inst_of"].items():
@@ -571,7 +725,7 @@ def main():
         for nm, e in w["entities"].items():
             if nm in w["translated"]:
                 continue
-            stack = (e.get("accidentalAttributes") or {}).get("definitionMethodStack") or {}
+            stack = wc.accidental_attributes_of(e).get("definitionMethodStack") or {}
             node = stack.get(nm)
             if isinstance(node, str) and node.strip():
                 if node not in allowed_methods:
@@ -582,8 +736,8 @@ def main():
                 add("entity.definitionMethod_missing",
                     f"{e['__file']}: accidentalAttributes.definitionMethodStack.{nm}")
 
-        # Report only what this wiki itself asserts: every wiki is evaluated on top of the base
-        # graph, and the base findings must not be counted again for each importing wiki.
+        # Report only what this wiki itself asserts: every wiki is evaluated on the graph of
+        # its scope, and the scope findings must not be counted again for each member wiki.
         own_inst = set(w["inst_of"])
         own_classes = set(anc) if wname == BASE else set(w["sub"])
 
@@ -605,12 +759,12 @@ def main():
                     add("sem.instance_in_subclassOf_range", f"{wname}: '{child}' subclassOf instance '{p}'")
 
         # instanceOf range must be a class that admits direct instances: the range
-        # itself must not be marked `accidentalAttributes.admitsDirectInstances: false`
+        # itself must not be marked `meta.admitsDirectInstances: false`
         # (meta/helper classes such as entity, abstract, concrete)
         for inst, classes in w["inst_of"].items():
             for c in classes:
                 ent = base["entities"].get(c) or w["entities"].get(c) or {}
-                if (ent.get("accidentalAttributes") or {}).get("admitsDirectInstances") is False:
+                if wc.meta_of(ent).get("admitsDirectInstances") is False:
                     add("sem.instanceOf_range_not_instantiable", f"{wname}: {inst} instanceOf {c}")
 
         # disjointness: nothing may sit under both sides
@@ -634,7 +788,7 @@ def main():
                     add("sem.disjointness_violated_by_instance", f"{wname}: instance '{inst}' under '{a}' and '{bb}' ({f})")
 
         # partOf / hasPart duality (dual relation consistency axiom)
-        if wname != "__template__":
+        if wname != tpl.name:
             p_pairs = {(a, x) for a, xs in w["part"].items() for x in xs}
             h_pairs = {(x, a) for a, xs in w["haspart"].items() for x in xs}  # normalised to (part, whole)
             stats.setdefault(wname, {})["partOf_pairs"] = len(p_pairs)
@@ -678,6 +832,25 @@ def main():
                         add("sem.guard_class_violated", f"{r['__file']}: {side} '{x}' is an instance")
                     if guard == "instance" and not is_inst:
                         add("sem.guard_instance_violated", f"{r['__file']}: {side} '{x}' is not an instance")
+            # whole/part abstraction-level guard: in a part-whole relation an instance
+            # whole may have only instance parts. The whole is the `range` on the
+            # `partOf_schema` family and the `domain` on the `hasPart_schema` family;
+            # the guard binds every schema extending either root.
+            chain_names = {s["name"] for s in chain(schemas, sch)}
+            if "partOf_schema" in chain_names:
+                wholes, parts = as_list(r.get("range")), as_list(r.get("domain"))
+            elif "hasPart_schema" in chain_names:
+                wholes, parts = as_list(r.get("domain")), as_list(r.get("range"))
+            else:
+                wholes = parts = None
+            if wholes is not None:
+                for wi in wholes:
+                    if wi not in instances:
+                        continue
+                    for pt in parts:
+                        if pt not in instances:
+                            add("sem.guard_whole_part_level_violated",
+                                f"{r['__file']}: instance whole '{wi}' has class part '{pt}'")
 
         # sameIdentityAs synonym/origin convention: the domain (synonym) and the range (origin)
         # must share definition, description and every relation except subclassOf
@@ -706,20 +879,20 @@ def main():
 
         # identification commitment: `isIdentifiedByEssentialAttributes: true` set on a class
         # is inherited by every subclass and by every instance of the class or of any subclass.
-        # The flag is looked up base-first: a base entity re-declared as a translated item must
-        # not mask the base commitment.
-        flagged = set()
-        for nm2 in set(base["entities"]) | set(w["entities"]):
-            ent2 = base["entities"].get(nm2) or w["entities"].get(nm2) or {}
-            if (ent2.get("essentialAttributes") or {}).get("isIdentifiedByEssentialAttributes") is True:
-                flagged.add(nm2)
-        growing = True
-        while growing:                                    # close downward over subclassOf
-            growing = False
-            for child, parents in sub.items():
-                if child not in flagged and set(parents) & flagged:
-                    flagged.add(child)
-                    growing = True
+        # The effective flag value is calculated by the shared lib expansion — the same code
+        # `entity_ctl expand` uses — over the merged class+instance edges; the lookup is
+        # base-first: a base entity re-declared as a translated item must not mask the base
+        # commitment.
+        edges = defaultdict(set)
+        for src in (sub, inst_of):
+            for k, v in src.items():
+                edges[k] |= v
+
+        def flag_lookup(nm2):
+            return base["entities"].get(nm2) or w["entities"].get(nm2)
+
+        flagged = {nm2 for nm2 in set(base["entities"]) | set(w["entities"])
+                   if wc.identification_flag_in_effect(nm2, edges, flag_lookup) is True}
 
         def committed_above(nm2):
             hit = set(anc.get(nm2, ()) or set()) & flagged           # class channel
@@ -729,39 +902,103 @@ def main():
                 hit |= (anc.get(c, ()) or set()) & flagged
             return hit
 
-        def is_committed(nm2):
-            return nm2 in flagged or bool(committed_above(nm2))
-
         # entity identification by essential attributes: every entity whose commitment is in
         # effect — the flag set explicitly, or inherited through the subclass/instance channel
         # — is uniquely identified by the values of its essential attributes within its class.
         # A `sameIdentityAs` synonym and its origin are one entity, so the identity group counts
         # once (collapsed through `reps`) and is never a duplicate of itself. The flag itself is
         # an essential attribute but is normalised away: it is effective on every compared entity.
-        def essential_values(e):
-            return {k: v for k, v in (e.get("essentialAttributes") or {}).items()
-                    if k != "isIdentifiedByEssentialAttributes"}
-
         committed = {}
         for nm, e in w["entities"].items():
-            if nm in w["translated"] or not is_committed(nm):
+            if nm in w["translated"] or nm not in flagged:
                 continue
             committed.setdefault(e.get("schema"), {}).setdefault(reps.get(nm, nm), (nm, e))
         for sch, by_rep in sorted(committed.items()):
             for r1, (_, e1) in sorted(by_rep.items()):
                 peers = sorted(f"{by_rep[r2][0]} ({by_rep[r2][1]['__file']})" for r2 in by_rep
-                               if r2 != r1 and essential_values(by_rep[r2][1]) == essential_values(e1))
+                               if r2 != r1 and wc.identification_comparison_values(by_rep[r2][1])
+                               == wc.identification_comparison_values(e1))
                 if peers:
-                    inherited = "" if (e1.get("essentialAttributes") or {}).get(
-                        "isIdentifiedByEssentialAttributes") is True else " (commitment inherited)"
+                    inherited = "" if wc.essential_attributes_of(e1).get(
+                        wc.IDENTIFICATION_FLAG) is True else " (commitment inherited)"
                     add("entity.essential_values_not_unique",
                         f"{e1['__file']}: same essential values as {', '.join(peers)}{inherited}")
+
+        # class-level uniqueness of the essential attribute values: for every class, its direct
+        # subclass-entities and direct instance-entities whose commitment is in effect are
+        # uniquely identified by their essential attribute values — no two members of one class
+        # may share the same combination of essential attribute values, whatever item schemas
+        # declare them (a collision the schema-level check above cannot see when the members
+        # use different schemas, or when a derived wiki's member collides with a base member).
+        # The members are resolved in the wiki's whole scope universe, but a collision is
+        # reported only by a wiki that owns a colliding member or the class itself: the base
+        # wiki reports the pairs of its own graph, and a derived wiki never re-reports a
+        # base-internal pair. The same declared-value comparison applies: the flag is
+        # normalised away, a `sameIdentityAs` identity group counts once (collapsed through
+        # `reps`) and a translated entity is excluded. The default `subclassOf entity` edges
+        # are not materialised (the same explicit graph every other check of the loop uses),
+        # so a class's members are its explicitly asserted direct subclasses and instances.
+        direct_children = defaultdict(set)   # class -> direct subclass entities
+        for child, parents in sub.items():
+            for p in parents:
+                direct_children[p].add(child)
+        direct_instances = defaultdict(set)  # class -> direct instance entities
+        for inst, classes in inst_of.items():
+            for c in classes:
+                direct_instances[c].add(inst)
+        # the members are resolved in the whole universe, so the commitment is calculated over
+        # the universe names too (the shared lib expansion, own-first lookup — unlike the
+        # base-first `flagged` above, whose name coverage is base+own only)
+        universe_flagged = {nm2 for nm2 in w["universe"]
+                            if wc.identification_flag_in_effect(nm2, edges, w["universe"].get) is True}
+
+        def own_entity(nm2):
+            return nm2 in w["entities"] and nm2 not in w["translated"]
+
+        for c in sorted(set(direct_children) | set(direct_instances)):
+            by_rep, own_members = {}, defaultdict(list)
+            for nm in sorted(direct_children[c] | direct_instances[c]):
+                if nm in w["translated"] or nm not in universe_flagged:
+                    continue
+                e = w["universe"].get(nm)
+                if not isinstance(e, dict):
+                    continue
+                rep = reps.get(nm, nm)
+                by_rep.setdefault(rep, (nm, e))
+                if own_entity(nm):
+                    own_members[rep].append(nm)
+            if len(by_rep) < 2:
+                continue
+            for r1 in sorted(by_rep):
+                n1, e1 = by_rep[r1]
+                peer_reps = sorted(r2 for r2 in by_rep if r2 != r1
+                                   and wc.identification_comparison_values(by_rep[r2][1])
+                                   == wc.identification_comparison_values(e1))
+                if not peer_reps:
+                    continue
+                peers = ", ".join(f"{by_rep[r2][0]} ({by_rep[r2][1]['__file']})" for r2 in peer_reps)
+                # the wiki owns a colliding member: one finding per own member of the group
+                for nm in own_members.get(r1, ()):
+                    e = w["entities"][nm]
+                    inherited = "" if wc.essential_attributes_of(e).get(
+                        wc.IDENTIFICATION_FLAG) is True else " (commitment inherited)"
+                    add("entity.essential_values_not_unique_in_class",
+                        f"{e['__file']}: same essential values as {peers} under class '{c}'{inherited}")
+                # the wiki owns the class while no member of the colliding pair is its own:
+                # one finding per pair, attributed to the class entity's file
+                if own_entity(c) and not own_members.get(r1) \
+                        and not any(own_members.get(r2) for r2 in peer_reps):
+                    for r2 in peer_reps:
+                        if by_rep[r2][0] > n1:
+                            add("entity.essential_values_not_unique_in_class",
+                                f"{w['entities'][c]['__file']}: members '{n1}' and "
+                                f"'{by_rep[r2][0]}' share the same essential values")
 
         # an explicit `false` under a committed class overwrites an inherited defined value
         for nm2, e2 in w["entities"].items():
             if nm2 in w["translated"]:
                 continue
-            if (e2.get("essentialAttributes") or {}).get("isIdentifiedByEssentialAttributes") is not False:
+            if wc.essential_attributes_of(e2).get(wc.IDENTIFICATION_FLAG) is not False:
                 continue
             # the commitment is shared identity-wide: a synonym is checked together with its origin
             group = [nm2] + [m for m, r2 in reps.items() if r2 == reps.get(nm2, nm2) and m != nm2]

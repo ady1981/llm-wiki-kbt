@@ -1,0 +1,33 @@
+- name: Ivan's personal viewpoint
+  kind: entity
+  schema: personalViewpoint_schema
+  definition: |
+    A particular instance of `personal viewpoint` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `personal viewpoint` under the personal information management frame of reference
+  essentialAttributes: {}
+  meta:
+    entityNamespace: personal_life_management
+  accidentalAttributes:
+    personalValue:
+      - family
+      - honesty
+      - health
+
+- name: Ivan's personal viewpoint instanceOf personal viewpoint
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's personal viewpoint
+  range:
+    - personal viewpoint
+  is_correct: true
+
+- name: Ivan's personal viewpoint instanceDependsOn Ivan Ivanovich Ivanov
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - Ivan's personal viewpoint
+  range:
+    - Ivan Ivanovich Ivanov
+  is_correct: true

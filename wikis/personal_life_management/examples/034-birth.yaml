@@ -1,0 +1,29 @@
+- name: Ivan's birth
+  kind: entity
+  schema: personalLifeNamespacedEntity_schema
+  definition: |
+    A particular instance of `birth` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `birth` under the personal information management frame of reference
+  essentialAttributes: {}
+  meta:
+    entityNamespace: personal_life_management
+  accidentalAttributes: {}
+
+- name: Ivan's birth instanceOf birth
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's birth
+  range:
+    - birth
+  is_correct: true
+
+- name: Ivan Ivanovich Ivanov experiencesEvent Ivan's birth
+  kind: relation
+  schema: experiencesEvent_schema
+  domain:
+    - Ivan Ivanovich Ivanov
+  range:
+    - Ivan's birth
+  is_correct: true

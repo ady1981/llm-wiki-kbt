@@ -3,6 +3,7 @@
 ```bash
 pip install pyyaml
 python etc/probes/probe_corpus.py
+python etc/probes/probe_corpus.py --wiki euclidean_geometry --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml
 python etc/probes/probe_pipeline.py
 python etc/probes/probe_sat.py
 ```
@@ -29,16 +30,26 @@ python etc/probes/probe_sat.py
 и проверяет записи. Каждая вики оценивается поверх графа базовой `meta_ontology`, но в находки попадает только то,
 что утверждает она сама, — иначе находки базы считались бы заново для каждой вики, которая её импортирует.
 
+С `--file ITEMS.yaml --wiki ВИКИ` зонд дополнительно проверяет элементы коллекции (список, как `examples/*.yaml`,
+или один элемент) в контексте названной вики: её схемы из `items_schema` разрешают схемы элементов, её область
+действия — концы отношений и guard-ы. Элементы файла проходят те же правила, что и элементы вики, кроме файловых:
+у элемента коллекции нет собственного файла, поэтому `name_ne_filename` и `dir_ne_schema` к нему не применяются.
+Файл под корнем читается тем же загрузчиком, что и корпус, — находки `bom`/`crlf`/`duplicate_key` действуют и
+для него; ошибки структуры — `yaml.file_not_list` (верхний уровень не список), `yaml.file_item_malformed` (элемент
+без `name` или `kind`), `yaml.file_duplicate_item` (повтор имени в файле). Сущность файла, совпадающая по имени
+с сущностью вики, не заменяет её: находка `entity.duplicate_name_in_wiki`, элемент файла пропускается. Находки
+файла попадают в тот же отчёт; обычный запуск без `--file` восстанавливает его.
+
 Находка — это код и строка с файлом. Коды по группам и правило, из которого проверка взята:
 
 | Группа | Коды | Источник правила |
 |---|---|---|
-| `io.*`, `yaml.*` | `io.error`, `parse_error`, `not_utf8`, `bom`, `crlf`, `duplicate_key` | повтор ключа — нарушение «attribute values are idempotent» (`AGENTS.md`); PyYAML молча берёт последнее значение, поэтому загрузчик свой |
+| `io.*`, `yaml.*` | `io.error`, `parse_error`, `not_utf8`, `bom`, `crlf`, `duplicate_key`, `file_not_list`, `file_item_malformed`, `file_duplicate_item` | повтор ключа — нарушение «attribute values are idempotent» (`AGENTS.md`); PyYAML молча берёт последнее значение, поэтому загрузчик свой; структура `--file`-коллекции — те же требования, что у `etc/entity_ctl.py --file` |
 | `config.*` | `missing`, `missing_schema_file`, `perspective_file_missing` | `AGENTS.md`, раздел про `wiki_config.yaml` |
 | `schema.*` | `malformed_item`, `duplicate_name`, `name_without_suffix`, `extends_unresolved`, `unknown_key`, `rule_unknown_key`, `rule_unknown_type`, `rule_unknown_param_key`, `must_have_without_attribute`, `json_schema_without_attribute`, `overwrites_inherited_value` | `item_schema` в `primary_schema.yaml` (правила `hasAttribute`/`mustHaveAttribute`); правило «every relation should be specified via `{relation}_schema`»; запрет перезаписи унаследованных значений |
-| `entity.*` | `not_mapping`, `no_name`, `name_ne_filename`, `duplicate_name_in_wiki`, `kind_not_entity`, `no_schema`, `schema_unresolved`, `schema_is_not_entity_schema`, `no_definition`, `no_description`, `no_entityNamespace`, `required_attr_missing`, `must_have_attr_missing`, `attr_type_mismatch`, `name_equals_relation_name`, `necessity_unjustified`, `essential_values_not_unique`, `definitionMethod_missing`, `definitionMethod_unknown`, `shadows_base_same`, `shadows_base_divergent` | `entity_schema`, `NSEntity_schema`, правила `mustHaveAttribute` в `entity_schema` (`primary_schema.yaml`) и блоки `JSONSchema` в `extra_entities_schema.yaml`; правило «any relation cannot have the same name as an entity»; требование обоснования необходимости сущности в `entity_schema` (`AGENTS.md`, раздел «Entity creation necessity justification»; `description` должна дополнять `definition`); правило идентификации сущности по значениям существенных атрибутов (`AGENTS.md`, раздел «Entity identification by essential attributes»); правило объявления метода определения сущности (`AGENTS.md`, раздел «Entity definition method declaration»; `entity_schema`) |
+| `entity.*` | `not_mapping`, `no_name`, `name_ne_filename`, `duplicate_name_in_wiki`, `kind_not_entity`, `no_schema`, `schema_unresolved`, `schema_is_not_entity_schema`, `no_definition`, `no_description`, `no_entityNamespace`, `required_attr_missing`, `must_have_attr_missing`, `attr_type_mismatch`, `name_equals_relation_name`, `necessity_unjustified`, `essential_values_not_unique`, `essential_values_not_unique_in_class`, `definitionMethod_missing`, `definitionMethod_unknown`, `shadows_base_same`, `shadows_base_divergent` | `entity_schema`, `NSEntity_schema`, правила `mustHaveAttribute` в `entity_schema` (`primary_schema.yaml`) и блоки `JSONSchema` в `extra_entities_schema.yaml`; правило «any relation cannot have the same name as an entity»; требование обоснования необходимости сущности в `entity_schema` (`AGENTS.md`, раздел «Entity creation necessity justification»; `description` должна дополнять `definition`); правило идентификации сущности по значениям существенных атрибутов (`AGENTS.md`, раздел «Entity identification by essential attributes»); уникальность на уровне класса (`essential_values_not_unique_in_class`) — тот же раздел `AGENTS.md` и `entity_schema`; правило объявления метода определения сущности (`AGENTS.md`, раздел «Entity definition method declaration»; `entity_schema`) |
 | `relation.*` | `not_mapping`, `file_outside_type_dir`, `kind_not_relation`, `no_schema`, `schema_unresolved`, `schema_is_not_relation_schema`, `dir_ne_schema`, `name_ne_filename`, `name_ne_constructed`, `domain_or_range_not_list`, `must_have_attr_missing`, `endpoint_unknown_entity`, `superclass_ne_range`, `wholeClass_ne_range`, `is_correct_false` | раскладка `relations/{relation_type}/` из `AGENTS.md`; `relation_schema`, `subclassOf_schema`, `partOf_schema`, правила `mustHaveAttribute` |
-| `sem.*` | `subclassOf_cycle`, `second_order_instantiation`, `instance_in_subclassOf_domain`, `instance_in_subclassOf_range`, `disjointness_violated_by_class`, `disjointness_violated_by_instance`, `disjoint_classes_in_subclass_relation`, `endpoint_outside_schema_domain`, `endpoint_outside_schema_range`, `guard_class_violated`, `guard_instance_violated`, `sameIdentityAs_definition_divergent`, `sameIdentityAs_description_divergent`, `sameIdentityAs_relations_divergent`, `sameIdentityAs_essentials_divergent`, `identification_optout_violated`, `entity_without_any_relation` | сущности-аксиомы базовой вики (`second order instantiation axiom`, `disjointUnionOf member subsumption axiom` и другие), `domainGuard`/`rangeGuard`, `domain`/`range` в схемах отношений, описание `instanceOf_schema`, конвенция `sameIdentityAs` «синоним/оригинал» из `AGENTS.md`, правило распространения обязательства идентификации по существенным признакам вниз по иерархии классов (`AGENTS.md`, раздел «Entity identification by essential attributes»; `entity_schema`) |
+| `sem.*` | `subclassOf_cycle`, `second_order_instantiation`, `instance_in_subclassOf_domain`, `instance_in_subclassOf_range`, `disjointness_violated_by_class`, `disjointness_violated_by_instance`, `disjoint_classes_in_subclass_relation`, `endpoint_outside_schema_domain`, `endpoint_outside_schema_range`, `guard_class_violated`, `guard_instance_violated`, `guard_whole_part_level_violated`, `instanceOf_range_not_instantiable`, `sameIdentityAs_definition_divergent`, `sameIdentityAs_description_divergent`, `sameIdentityAs_relations_divergent`, `sameIdentityAs_essentials_divergent`, `identification_optout_violated`, `entity_without_any_relation` | сущности-аксиомы базовой вики (`second order instantiation axiom`, `disjointUnionOf member subsumption axiom` и другие), `domainGuard`/`rangeGuard`, `domain`/`range` в схемах отношений, аксиома `non instantiability representation convention axiom` и `meta.admitsDirectInstances` (`NSEntity_schema`), конвенция `sameIdentityAs` «синоним/оригинал» из `AGENTS.md`, правило распространения обязательства идентификации по существенным признакам вниз по иерархии классов (`AGENTS.md`, раздел «Entity identification by essential attributes»; `entity_schema`) |
 
 Два кода — не нарушения, а сведения: `relation.is_correct_false` (такое отношение есть) и `entity.shadows_base_*`
 (вики объявляет сущность с именем из базовой; `divergent` — содержимое при этом отличается).
@@ -64,6 +75,11 @@ python etc/probes/probe_sat.py
   (или строкой `ruleParameters: <attribute>`). Из неё проверяются только `required` и типы `boolean`/`string`.
 - Экземпляр — это сущность, стоящая в `domain` хотя бы одного `instanceOf`; всё остальное — класс
   (`instance kind distinction axiom`).
+- Guard целого и части: у part-whole отношения целое — это `range` у `partOf_schema` и `domain` у `hasPart_schema`;
+  если целое — экземпляр, то каждая часть обязана быть экземпляром (экземпляр-целое не может иметь часть-класс,
+  иначе говоря, часть-класс вынуждает целое-класс). Проверка охватывает все схемы, наследующие `partOf_schema`
+  или `hasPart_schema`; обратное не ограничивается — у целого-класса части могут быть и классами, и экземплярами
+  (`AGENTS.md`, раздел «Whole/part abstraction-level guard»).
 - `disjointUnionOf` делает члены объединения подклассами объединяющего класса и попарно непересекающимися.
 - Конец отношения соответствует `domain`/`range` схемы, если в списке схемы есть он сам, его предок по `subclassOf`
   либо — для экземпляра — его класс или предок класса. `entity` в списке схемы значит «что угодно». Термин
@@ -84,7 +100,18 @@ python etc/probes/probe_sat.py
   поэтому проверка уникальности значений (`essential_values_not_unique`) охватывает весь этот замкнутый набор:
   явно включённые сущности и унаследовавшие обязательство. Явный `true` ниже такого класса — идемпотентный повтор и
   находкой не является, а явный `false` — нарушение (`identification_optout_violated`). Флаг ищется сначала в базовой
-  вики, чтобы translated-переобъявление его не заслоняло.
+  вики, чтобы translated-переобъявление его не заслоняло. Эффективное значение флага считает общая библиотека
+  `lib/wiki_corpus.py` — тем же расширением существенных атрибутов, что и `etc/entity_ctl.py expand`.
+- Уникальность на уровне класса (`essential_values_not_unique_in_class`): для каждого класса его прямые
+  подклассы-сущности и экземпляры-сущности с действующим обязательством должны различаться по объявленным значениям
+  существенных атрибутов — какими бы схемами (`schema`) они ни были записаны. Члены класса собираются из всей видимой
+  вселенной области действия вики (свои + базовые + связанные), поэтому новая сущность производной вики сравнивается
+  и с базовыми членами того же класса — коллизию, невидимую для проверки по схемам. Сравнение то же (флаг исключён,
+  синонимы `sameIdentityAs` сворачиваются, translated-сущности исключены); обязательство считается той же библиотекой
+  по вселенной имён. Находку сообщает только вики, которой принадлежит хотя бы один участник коллизии или сам класс:
+  базовая вики — пары своего графа, производная — свои коллизии, но не переотчитывается за чисто базовую пару.
+  Ребро по умолчанию `subclassOf entity` не материализуется — членами класса считаются только явно заявленные
+  прямые подклассы (`subclassOf`/`superclassOf`/члены `disjointUnionOf`) и прямые экземпляры (`instanceOf`).
 - Объявление метода определения: каждая сущность (кроме `translatedEntity_schema`) обязана нести
   `accidentalAttributes.definitionMethodStack.{имя сущности}` с непустым строковым значением
   (`entity.definitionMethod_missing`), и это значение должно быть именем существующего
@@ -93,7 +120,8 @@ python etc/probes/probe_sat.py
 - Ключ схемы считается неизвестным относительно списка `KNOWN_SCHEMA_KEYS` в начале скрипта.
 
 **Чего зонд не делает.** Не проверяет требования замкнутого мира вроде «у экземпляра induction law есть хотя бы одно
-`hasObservation`» (единственное такое требование, для `concern`, проверяет `probe_pipeline.py`). Не разбирает файлы примеров.
+`hasObservation`» (единственное такое требование, для `concern`, проверяет `probe_pipeline.py`). Файлы примеров разбирает
+только явно — через `--file … --wiki …`; без него, как и раньше, не трогает.
 Непересекаемость проверяет только вдоль цепочек `subclassOf`, без перебора случаев, поэтому его числа — оценка снизу;
 полную проверку делает `probe_sat.py`.
 

@@ -1,0 +1,29 @@
+- name: Ivan's engagement
+  kind: entity
+  schema: personalLifeNamespacedEntity_schema
+  definition: |
+    A particular instance of `relationship event` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `relationship event` under the personal information management frame of reference
+  essentialAttributes: {}
+  meta:
+    entityNamespace: personal_life_management
+  accidentalAttributes: {}
+
+- name: Ivan's engagement instanceOf relationship event
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's engagement
+  range:
+    - relationship event
+  is_correct: true
+
+- name: Ivan Ivanovich Ivanov experiencesEvent Ivan's engagement
+  kind: relation
+  schema: experiencesEvent_schema
+  domain:
+    - Ivan Ivanovich Ivanov
+  range:
+    - Ivan's engagement
+  is_correct: true

@@ -91,6 +91,7 @@
 
 - name: hasPart_schema
   extends: relation_schema
+  description: 'The backward-directional relation to `partOf_schema`: the whole is the `domain` and the part is the `range`.'
 
 - name: hasCompositionalPart_schema
   extends: hasPart_schema
@@ -349,7 +350,6 @@
     - This relation describes a relationship where the domain entity has the range entity as its content
     - A concern is a propositional attitude — one is concerned that the hypothesis may hold; this relation makes the content explicit
     - Hypothesis is the ONLY possible content type for a concern; other statement kinds (proposition, law, etc.) are not valid content
-    - REQUIREMENT GUARD (content presence): every concern instance MUST have at least one concernHasHypothesis link — a concern cannot exist without hypothesis content. This is a soft constraint enforced at instance validation time.
     - GUARD (content-argument alignment): If the concern also has a concernIsExpressedAs link to an argument, the hypotheses linked via concernHasHypothesis SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of that argument. This is a soft constraint enforced at instance validation time.
   domain:
     - concern
@@ -637,3 +637,19 @@
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
+
+- name: prescribes_schema
+  extends: relation_schema
+  description: |
+    - Describes that the domain `instruction` conveys the range entity as the course of action its audience is to carry out
+    - The instruction is abstract and prescriptive while the range is the process it directs; the instruction is not the process and the process is not the instruction
+  domain:
+    - instruction
+  range:
+    - process
+  domainGuard: instance
+  rangeGuard: instance
+  isSymmetric: false
+  isTransitive: false
+  isFunctional: false
+  isInverseFunctional: false

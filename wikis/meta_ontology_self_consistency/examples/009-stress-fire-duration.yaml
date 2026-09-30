@@ -28,6 +28,16 @@
     - Has essential attributes inherited from fire: oxidation reaction, heat release, light emission
     - Has accidental attributes: specific fuel, specific duration (one hour), specific location, specific start/end time
 
+- name: one hour duration value
+  kind: entity
+  schema: entity_schema
+  definition: The particular measured duration of the fire process instance, a temporal interval of 3600 seconds
+  description: |
+    - A specific duration value as an instance of one hour duration, measuring this fire process instance
+    - Classified as an instance of one hour duration under the logical perspective of consideration
+    - Has essential attributes inherited from one hour duration: quantitative measure, temporal interval
+    - Has accidental attributes: measurement system (seconds), reference event
+
 - name: fire subclassOf concrete
   kind: relation
   schema: subclassOf_schema
@@ -56,20 +66,28 @@
   range:
     - fire
 
-- name: one hour duration partOf fire process instance
+- name: one hour duration value instanceOf one hour duration
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - one hour duration value
+  range:
+    - one hour duration
+
+- name: one hour duration value partOf fire process instance
   kind: relation
   schema: partOf_schema
   domain:
-    - one hour duration
+    - one hour duration value
   range:
     - fire process instance
   wholeClass:
     - fire process instance
 
-- name: fire process instance hasPart one hour duration
+- name: fire process instance hasPart one hour duration value
   kind: relation
   schema: hasPart_schema
   domain:
     - fire process instance
   range:
-    - one hour duration
+    - one hour duration value

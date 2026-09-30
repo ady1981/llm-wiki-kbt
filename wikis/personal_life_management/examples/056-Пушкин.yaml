@@ -1,0 +1,103 @@
+- name: Alexander Sergeyevich Pushkin
+  schema: person_schema
+  kind: entity
+  definition: |
+    The specific human person Alexander Sergeyevich Pushkin (1799–1837), the Russian poet, playwright and prose writer.
+  description: |
+    - A particular instance of `person` under the personal information management frame of reference [source: wikis/personal_life_management/examples/056-Пушкин.md]
+    - Russian poet, playwright and prose writer, who laid the foundations of the Russian realist movement [source: wikis/personal_life_management/examples/056-Пушкин.md]
+    - Literary critic and theorist of literature, historian, publicist and journalist [source: wikis/personal_life_management/examples/056-Пушкин.md]
+    - One of the most authoritative literary figures of the first third of the 19th century [source: wikis/personal_life_management/examples/056-Пушкин.md]
+    - Even during his lifetime his reputation as the greatest national Russian poet formed [source: wikis/personal_life_management/examples/056-Пушкин.md]
+    - Regarded as the founder of the modern Russian literary language [source: wikis/personal_life_management/examples/056-Пушкин.md]
+  essentialAttributes:
+    isHuman: true
+    givenName: Alexander
+    patronymic: Sergeyevich
+    surname: Pushkin
+  meta:
+    entityNamespace: personal_life_management
+  accidentalAttributes:
+    noteSourceFilepath:
+      - wikis/personal_life_management/examples/056-Пушкин.md
+
+- name: Pushkin's birth
+  schema: personalLifeNamespacedEntity_schema
+  kind: entity
+  definition: |
+    The birth of Alexander Sergeyevich Pushkin, the life event of his entering into life.
+  description: |
+    - A particular instance of `birth` under the personal information management frame of reference [source: wikis/personal_life_management/examples/056-Пушкин.md]
+    - Date: 26 May 1799 [source: wikis/personal_life_management/examples/056-Пушкин.md]
+    - Place: Moscow [source: wikis/personal_life_management/examples/056-Пушкин.md]
+  essentialAttributes:
+    eventType: birth
+    eventSubject: Alexander Sergeyevich Pushkin
+  meta:
+    entityNamespace: personal_life_management
+  accidentalAttributes:
+    noteSourceFilepath:
+      - wikis/personal_life_management/examples/056-Пушкин.md
+
+- name: Pushkin's death
+  schema: personalLifeNamespacedEntity_schema
+  kind: entity
+  definition: |
+    The death of Alexander Sergeyevich Pushkin, the life event of his life ending.
+  description: |
+    - A particular instance of `death` under the personal information management frame of reference [source: wikis/personal_life_management/examples/056-Пушкин.md]
+    - Date: 29 January 1837 [source: wikis/personal_life_management/examples/056-Пушкин.md]
+    - Place: Saint Petersburg [source: wikis/personal_life_management/examples/056-Пушкин.md]
+  essentialAttributes:
+    eventType: death
+    eventSubject: Alexander Sergeyevich Pushkin
+  meta:
+    entityNamespace: personal_life_management
+  accidentalAttributes:
+    noteSourceFilepath:
+      - wikis/personal_life_management/examples/056-Пушкин.md
+
+- name: Alexander Sergeyevich Pushkin experiencesEvent Pushkin's birth
+  kind: relation
+  schema: experiencesEvent_schema
+  domain:
+    - Alexander Sergeyevich Pushkin
+  range:
+    - Pushkin's birth
+  is_correct: true
+
+- name: Alexander Sergeyevich Pushkin experiencesEvent Pushkin's death
+  kind: relation
+  schema: experiencesEvent_schema
+  domain:
+    - Alexander Sergeyevich Pushkin
+  range:
+    - Pushkin's death
+  is_correct: true
+
+- name: Alexander Sergeyevich Pushkin instanceOf person
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Alexander Sergeyevich Pushkin
+  range:
+    - person
+  is_correct: true
+
+- name: Pushkin's birth instanceOf birth
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Pushkin's birth
+  range:
+    - birth
+  is_correct: true
+
+- name: Pushkin's death instanceOf death
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Pushkin's death
+  range:
+    - death
+  is_correct: true

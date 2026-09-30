@@ -1,0 +1,29 @@
+- name: Ivan's university enrolment
+  kind: entity
+  schema: personalLifeNamespacedEntity_schema
+  definition: |
+    A particular instance of `education event` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `education event` under the personal information management frame of reference
+  essentialAttributes: {}
+  meta:
+    entityNamespace: personal_life_management
+  accidentalAttributes: {}
+
+- name: Ivan's university enrolment instanceOf education event
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's university enrolment
+  range:
+    - education event
+  is_correct: true
+
+- name: Ivan Ivanovich Ivanov experiencesEvent Ivan's university enrolment
+  kind: relation
+  schema: experiencesEvent_schema
+  domain:
+    - Ivan Ivanovich Ivanov
+  range:
+    - Ivan's university enrolment
+  is_correct: true

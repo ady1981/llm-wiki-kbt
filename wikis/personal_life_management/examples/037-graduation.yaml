@@ -1,0 +1,29 @@
+- name: Ivan's graduation
+  kind: entity
+  schema: personalLifeNamespacedEntity_schema
+  definition: |
+    A particular instance of `graduation` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `graduation` under the personal information management frame of reference
+  essentialAttributes: {}
+  meta:
+    entityNamespace: personal_life_management
+  accidentalAttributes: {}
+
+- name: Ivan's graduation instanceOf graduation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's graduation
+  range:
+    - graduation
+  is_correct: true
+
+- name: Ivan Ivanovich Ivanov experiencesEvent Ivan's graduation
+  kind: relation
+  schema: experiencesEvent_schema
+  domain:
+    - Ivan Ivanovich Ivanov
+  range:
+    - Ivan's graduation
+  is_correct: true

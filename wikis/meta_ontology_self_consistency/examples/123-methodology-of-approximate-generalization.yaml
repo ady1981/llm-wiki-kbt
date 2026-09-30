@@ -40,6 +40,8 @@
     - An observation instance under the logical perspective of consideration
     - Evidence supporting the approximate generalization
     - Classified as an instance of observation
+  essentialAttributes:
+    bearsOnTruth: true
 
 - name: white swan sighting instanceOf observation
   kind: relation
@@ -64,3 +66,95 @@
     - swan whiteness approximate generalization
   range:
     - induction principle
+
+- name: black swan sighting
+  kind: entity
+  schema: observation_schema
+  definition: The observation of a black swan in Australia, which counts against the approximate statement that almost all swans are white.
+  description: |
+    - An observation instance under the logical perspective of consideration
+    - A counter-instance that lowers the probability of the approximate generalization rather than strictly falsifying it
+  essentialAttributes:
+    bearsOnTruth: true
+  meta:
+    entityNamespace: logic
+
+- name: black swan sighting instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - black swan sighting
+  range:
+    - observation
+
+- name: white swan
+  kind: entity
+  schema: phenomenon_schema
+  definition: The phenomenon of the white plumage of swans as observed in Europe.
+  description: |
+    - A phenomenon instance under the logical perspective of consideration
+    - Classified as an instance of phenomenon
+  essentialAttributes:
+    isObservable: true
+  meta:
+    entityNamespace: logic
+
+- name: white swan instanceOf phenomenon
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - white swan
+  range:
+    - phenomenon
+
+- name: black swan
+  kind: entity
+  schema: phenomenon_schema
+  definition: The phenomenon of the black plumage of the Australian black swan.
+  description: |
+    - A phenomenon instance under the logical perspective of consideration
+    - Classified as an instance of phenomenon
+  essentialAttributes:
+    isObservable: true
+  meta:
+    entityNamespace: logic
+
+- name: black swan instanceOf phenomenon
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - black swan
+  range:
+    - phenomenon
+
+- name: white swan sighting observes white swan
+  kind: relation
+  schema: observes_schema
+  domain:
+    - white swan sighting
+  range:
+    - white swan
+
+- name: black swan sighting observes black swan
+  kind: relation
+  schema: observes_schema
+  domain:
+    - black swan sighting
+  range:
+    - black swan
+
+- name: almost all swans are white statement hypothesisHasFalsifyingObservation black swan sighting
+  kind: relation
+  schema: hypothesisHasFalsifyingObservation_schema
+  domain:
+    - almost all swans are white statement
+  range:
+    - black swan sighting
+
+- name: swan whiteness approximate generalization hasPart white swan sighting
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - swan whiteness approximate generalization
+  range:
+    - white swan sighting

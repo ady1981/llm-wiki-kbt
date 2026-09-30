@@ -41,3 +41,295 @@
     - public safety concern
   range:
     - road safety argument
+
+- name: environmental concern
+  kind: entity
+  schema: concern_schema
+  definition: A concern that climate change is occurring and that human activity contributes to it
+  description: |
+    - A concern instance under the logical perspective of consideration
+    - Expressed as a structured propositional argument
+  essentialAttributes:
+    hasHypothesisContent: true
+
+- name: environmental concern instanceOf concern
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - environmental concern
+  range:
+    - concern
+
+- name: climate change is occurring
+  kind: entity
+  schema: NSEntity_schema
+  definition: The hypothesis that climate change is currently occurring, also serving as a premise of the climate argument
+  description: |
+    - A hypothesis instance under the logical perspective of consideration
+  essentialAttributes: {}
+
+- name: climate change is occurring instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - climate change is occurring
+  range:
+    - hypothesis
+
+- name: climate change is occurring instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - climate change is occurring
+  range:
+    - premise
+
+- name: human activity causes climate change
+  kind: entity
+  schema: NSEntity_schema
+  definition: The hypothesis that human activity is a cause of climate change, also serving as a premise of the climate argument
+  description: |
+    - A hypothesis instance under the logical perspective of consideration
+  essentialAttributes: {}
+
+- name: human activity causes climate change instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - human activity causes climate change
+  range:
+    - hypothesis
+
+- name: human activity causes climate change instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - human activity causes climate change
+  range:
+    - premise
+
+- name: climate argument
+  kind: entity
+  schema: entity_schema
+  definition: The propositional argument whose premises are the two climate hypotheses and whose conclusion is that emissions should be reduced
+  description: |
+    - A propositional argument instance under the logical perspective of consideration
+  essentialAttributes: {}
+
+- name: climate argument instanceOf propositional argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - climate argument
+  range:
+    - propositional argument
+
+- name: we should reduce emissions
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion of the climate argument, that emissions should be reduced
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+  essentialAttributes: {}
+
+- name: we should reduce emissions instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - we should reduce emissions
+  range:
+    - conclusion
+
+- name: environmental concern concernHasHypothesis climate change is occurring
+  kind: relation
+  schema: concernHasHypothesis_schema
+  domain:
+    - environmental concern
+  range:
+    - climate change is occurring
+
+- name: environmental concern concernHasHypothesis human activity causes climate change
+  kind: relation
+  schema: concernHasHypothesis_schema
+  domain:
+    - environmental concern
+  range:
+    - human activity causes climate change
+
+- name: environmental concern concernIsExpressedAs climate argument
+  kind: relation
+  schema: concernIsExpressedAs_schema
+  domain:
+    - environmental concern
+  range:
+    - climate argument
+
+- name: climate argument hasPremise climate change is occurring
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - climate argument
+  range:
+    - climate change is occurring
+
+- name: climate argument hasPremise human activity causes climate change
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - climate argument
+  range:
+    - human activity causes climate change
+
+- name: climate argument hasConclusion we should reduce emissions
+  kind: relation
+  schema: hasConclusion_schema
+  domain:
+    - climate argument
+  range:
+    - we should reduce emissions
+
+- name: security concern
+  kind: entity
+  schema: concern_schema
+  definition: A concern that a system has vulnerability V and that vulnerability V is exploitable
+  description: |
+    - A concern instance under the logical perspective of consideration
+    - Expressed as a structured propositional argument whose hypotheses are its premises
+  essentialAttributes:
+    hasHypothesisContent: true
+
+- name: security concern instanceOf concern
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - security concern
+  range:
+    - concern
+
+- name: system has vulnerability V
+  kind: entity
+  schema: NSEntity_schema
+  definition: The hypothesis that the system has vulnerability V, also serving as a premise of the security risk argument
+  description: |
+    - A hypothesis instance under the logical perspective of consideration
+  essentialAttributes: {}
+
+- name: system has vulnerability V instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - system has vulnerability V
+  range:
+    - hypothesis
+
+- name: system has vulnerability V instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - system has vulnerability V
+  range:
+    - premise
+
+- name: vulnerability V is exploitable
+  kind: entity
+  schema: NSEntity_schema
+  definition: The hypothesis that vulnerability V is exploitable, also serving as a premise of the security risk argument
+  description: |
+    - A hypothesis instance under the logical perspective of consideration
+  essentialAttributes: {}
+
+- name: vulnerability V is exploitable instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - vulnerability V is exploitable
+  range:
+    - hypothesis
+
+- name: vulnerability V is exploitable instanceOf premise
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - vulnerability V is exploitable
+  range:
+    - premise
+
+- name: security risk argument
+  kind: entity
+  schema: entity_schema
+  definition: The propositional argument whose premises are the two security hypotheses and whose conclusion is that the system is at risk
+  description: |
+    - A propositional argument instance under the logical perspective of consideration
+  essentialAttributes: {}
+
+- name: security risk argument instanceOf propositional argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - security risk argument
+  range:
+    - propositional argument
+
+- name: system is at risk
+  kind: entity
+  schema: entity_schema
+  definition: The conclusion of the security risk argument, that the system is at risk
+  description: |
+    - A conclusion instance under the logical perspective of consideration
+  essentialAttributes: {}
+
+- name: system is at risk instanceOf conclusion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - system is at risk
+  range:
+    - conclusion
+
+- name: security concern concernHasHypothesis system has vulnerability V
+  kind: relation
+  schema: concernHasHypothesis_schema
+  domain:
+    - security concern
+  range:
+    - system has vulnerability V
+
+- name: security concern concernHasHypothesis vulnerability V is exploitable
+  kind: relation
+  schema: concernHasHypothesis_schema
+  domain:
+    - security concern
+  range:
+    - vulnerability V is exploitable
+
+- name: security concern concernIsExpressedAs security risk argument
+  kind: relation
+  schema: concernIsExpressedAs_schema
+  domain:
+    - security concern
+  range:
+    - security risk argument
+
+- name: security risk argument hasPremise system has vulnerability V
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - security risk argument
+  range:
+    - system has vulnerability V
+
+- name: security risk argument hasPremise vulnerability V is exploitable
+  kind: relation
+  schema: hasPremise_schema
+  domain:
+    - security risk argument
+  range:
+    - vulnerability V is exploitable
+
+- name: security risk argument hasConclusion system is at risk
+  kind: relation
+  schema: hasConclusion_schema
+  domain:
+    - security risk argument
+  range:
+    - system is at risk

@@ -18,6 +18,7 @@ The foundational classification primitives used to classify and schema every oth
 - symmetry attribute
 - ID attribute
 - wikidataItemID
+- canonicalInstanceName
 
 Concept semantics:
 
@@ -112,6 +113,9 @@ Reasoning:
 - induction principle
 - rule
 - rule of inference
+- modus ponens
+- syllogism
+- substitution
 - argument
 - propositional argument
 - quantified argument
@@ -169,6 +173,7 @@ Inquiry problem-solving.
 - ad hoc hypothesis
 - decompositional method
 - conceptual framework
+- instruction
 - concern
 - problem
 - solution

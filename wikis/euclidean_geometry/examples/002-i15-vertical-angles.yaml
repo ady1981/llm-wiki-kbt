@@ -1,0 +1,160 @@
+# Example: Euclid proposition I.15 — vertical angles are equal.
+# Instance-level lines, a point of intersection and the angles formed,
+# related by `intersects`, `liesOn` and `congruentTo`.
+
+- name: line AB
+  kind: entity
+  schema: geometric_primitive_schema
+  definition: One of two straight lines that cut one another.
+  description: |
+    Two straight lines cut one another at a single point E. The first line passes through the points A and B; it is one of the two lines whose vertical angles are compared.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: AB
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      line AB: operational definition
+
+- name: line CD
+  kind: entity
+  schema: geometric_primitive_schema
+  definition: The other of two straight lines that cut one another.
+  description: |
+    The second of the two lines: it passes through the points C and D and cuts the first line at their common point E, so the two lines determine the two pairs of vertical angles around E.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: CD
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      line CD: operational definition
+
+- name: point E
+  kind: entity
+  schema: geometric_primitive_schema
+  definition: The point at which lines AB and CD cut one another.
+  description: |
+    The single point common to the two cutting lines; it is the vertex shared by all the angles formed at the intersection.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: E
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      point E: operational definition
+
+- name: angle AEC
+  kind: entity
+  schema: geometric_figure_schema
+  definition: The angle formed by the rays EA and EC.
+  description: |
+    The angle at E between the ray running along the first line to A and the ray running along the second line to C; one of the two vertical angles of the configuration.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: AEC
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      angle AEC: operational definition
+
+- name: angle DEB
+  kind: entity
+  schema: geometric_figure_schema
+  definition: The angle formed by the rays ED and EB, vertically opposite to angle AEC.
+  description: |
+    The angle at E vertically opposite to angle AEC: it opens between the ray to D on the second line and the ray to B on the first, so its two sides are the prolongations of the sides of angle AEC.
+  essentialAttributes:
+    isSpatiotemporal: false
+    isIdealized: true
+    isMathematicallyDescribable: true
+    canonicalInstanceName: DEB
+  meta:
+    entityNamespace: geometry
+  accidentalAttributes:
+    definitionMethodStack:
+      angle DEB: operational definition
+
+- name: line AB instanceOf line
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - line AB
+  range:
+    - line
+
+- name: line CD instanceOf line
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - line CD
+  range:
+    - line
+
+- name: point E instanceOf point
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - point E
+  range:
+    - point
+
+- name: angle AEC instanceOf angle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - angle AEC
+  range:
+    - angle
+
+- name: angle DEB instanceOf angle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - angle DEB
+  range:
+    - angle
+
+- name: line AB intersects line CD
+  kind: relation
+  schema: intersects_schema
+  domain:
+    - line AB
+  range:
+    - line CD
+
+- name: point E liesOn line AB
+  kind: relation
+  schema: liesOn_schema
+  domain:
+    - point E
+  range:
+    - line AB
+
+- name: point E liesOn line CD
+  kind: relation
+  schema: liesOn_schema
+  domain:
+    - point E
+  range:
+    - line CD
+
+- name: angle AEC congruentTo angle DEB
+  kind: relation
+  schema: congruentTo_schema
+  domain:
+    - angle AEC
+  range:
+    - angle DEB

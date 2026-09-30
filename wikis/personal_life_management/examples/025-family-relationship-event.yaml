@@ -1,0 +1,29 @@
+- name: Ivan's nephew's birth
+  kind: entity
+  schema: personalLifeNamespacedEntity_schema
+  definition: |
+    A particular instance of `family relationship event` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `family relationship event` under the personal information management frame of reference
+  essentialAttributes: {}
+  meta:
+    entityNamespace: personal_life_management
+  accidentalAttributes: {}
+
+- name: Ivan's nephew's birth instanceOf family relationship event
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's nephew's birth
+  range:
+    - family relationship event
+  is_correct: true
+
+- name: Ivan Ivanovich Ivanov experiencesEvent Ivan's nephew's birth
+  kind: relation
+  schema: experiencesEvent_schema
+  domain:
+    - Ivan Ivanovich Ivanov
+  range:
+    - Ivan's nephew's birth
+  is_correct: true

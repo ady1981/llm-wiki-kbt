@@ -1,0 +1,29 @@
+- name: Ivan's name change
+  kind: entity
+  schema: personalLifeNamespacedEntity_schema
+  definition: |
+    A particular instance of `identity event` in the life of Ivan Ivanovich Ivanov.
+  description: |
+    - An instance of `identity event` under the personal information management frame of reference
+  essentialAttributes: {}
+  meta:
+    entityNamespace: personal_life_management
+  accidentalAttributes: {}
+
+- name: Ivan's name change instanceOf identity event
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Ivan's name change
+  range:
+    - identity event
+  is_correct: true
+
+- name: Ivan Ivanovich Ivanov experiencesEvent Ivan's name change
+  kind: relation
+  schema: experiencesEvent_schema
+  domain:
+    - Ivan Ivanovich Ivanov
+  range:
+    - Ivan's name change
+  is_correct: true

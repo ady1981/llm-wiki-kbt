@@ -15,7 +15,7 @@
   range:
     - experiment
 
-- name: pendulum_experiment implements experimental_research
+- name: pendulum_experiment implements experimental research
   kind: relation
   schema: implements_schema
   domain:
@@ -23,59 +23,119 @@
   range:
     - experimental research
 
-- name: pendulum_experiment hasPart cause_length
+- name: pendulum_length_cause instanceOf cause
   kind: relation
-  schema: hasPart_schema
+  schema: instanceOf_schema
   domain:
-    - pendulum_experiment
+    - pendulum_length_cause
   range:
     - cause
 
-- name: pendulum_experiment hasPart effect_period
+- name: pendulum_period_effect instanceOf effect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pendulum_period_effect
+  range:
+    - effect
+
+- name: pendulum_observation instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pendulum_observation
+  range:
+    - observation
+
+- name: pendulum_experiment hasPart pendulum_length_cause
   kind: relation
   schema: hasPart_schema
   domain:
     - pendulum_experiment
   range:
-    - effect
+    - pendulum_length_cause
 
-- name: pendulum_experiment hasPart observation
+- name: pendulum_experiment hasPart pendulum_period_effect
   kind: relation
   schema: hasPart_schema
   domain:
     - pendulum_experiment
   range:
-    - observation
+    - pendulum_period_effect
 
-- name: cause partOf pendulum_experiment
+- name: pendulum_experiment hasPart pendulum_observation
+  kind: relation
+  schema: hasPart_schema
+  domain:
+    - pendulum_experiment
+  range:
+    - pendulum_observation
+
+- name: pendulum_length_cause partOf pendulum_experiment
   kind: relation
   schema: partOf_schema
   domain:
-    - cause
+    - pendulum_length_cause
   range:
     - pendulum_experiment
   wholeClass:
     - pendulum_experiment
 
-- name: effect partOf pendulum_experiment
+- name: pendulum_period_effect partOf pendulum_experiment
   kind: relation
   schema: partOf_schema
   domain:
-    - effect
+    - pendulum_period_effect
   range:
     - pendulum_experiment
   wholeClass:
     - pendulum_experiment
 
-- name: observation partOf pendulum_experiment
+- name: pendulum_observation partOf pendulum_experiment
   kind: relation
   schema: partOf_schema
   domain:
-    - observation
+    - pendulum_observation
   range:
     - pendulum_experiment
   wholeClass:
     - pendulum_experiment
+
+- name: pendulum_length_cause
+  kind: entity
+  schema: entity_schema
+  definition: The length of the pendulum as the particular cause operating in the pendulum experiment
+  description: |
+    - A specific cause instance as an instance of cause within the pendulum experiment
+    - Classified as an instance of cause under the logical perspective of consideration
+    - The independent variable whose variation the experiment manipulates
+
+- name: pendulum_period_effect
+  kind: entity
+  schema: entity_schema
+  definition: The period of oscillation as the particular effect produced in the pendulum experiment
+  description: |
+    - A specific effect instance as an instance of effect within the pendulum experiment
+    - Classified as an instance of effect under the logical perspective of consideration
+    - The dependent variable measured by the experiment
+
+- name: pendulum_observation
+  kind: entity
+  schema: entity_schema
+  definition: A particular timed observation of the pendulum period recorded during the pendulum experiment
+  description: |
+    - A specific observation instance as an instance of observation within the pendulum experiment
+    - Classified as an instance of observation under the logical perspective of consideration
+    - Carries the measured periods gathered across the tested lengths
+
+- name: bird_migration_observation
+  kind: entity
+  schema: entity_schema
+  definition: A particular GPS-logger observation of an Arctic tern's migration route recorded during the migration study
+  description: |
+    - A specific observation instance as an instance of observation within the bird migration study
+    - Classified as an instance of observation under the logical perspective of consideration
+    - Carries the tracked positions and distances gathered for the tracked tern
 
 - name: pendulum_research_result
   kind: entity
@@ -111,7 +171,7 @@
   range:
     - observational study
 
-- name: bird_migration_observational_study implements observational_research
+- name: bird_migration_observational_study implements observational research
   kind: relation
   schema: implements_schema
   domain:
@@ -119,19 +179,27 @@
   range:
     - observational research
 
-- name: bird_migration_observational_study hasPart observation
+- name: bird_migration_observation instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - bird_migration_observation
+  range:
+    - observation
+
+- name: bird_migration_observational_study hasPart bird_migration_observation
   kind: relation
   schema: hasPart_schema
   domain:
     - bird_migration_observational_study
   range:
-    - observation
+    - bird_migration_observation
 
-- name: observation partOf bird_migration_observational_study
+- name: bird_migration_observation partOf bird_migration_observational_study
   kind: relation
   schema: partOf_schema
   domain:
-    - observation
+    - bird_migration_observation
   range:
     - bird_migration_observational_study
   wholeClass:

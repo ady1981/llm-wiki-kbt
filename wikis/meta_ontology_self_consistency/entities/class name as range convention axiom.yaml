@@ -6,9 +6,11 @@ definition: |
 description: |
   - A part-whole relation whose range is a class asserts that the whole contains an instance of that class, so a particular causal or evidential item need not be named
   - Introducing a named instance of the class refines the class-level claim without replacing it
+  - In a part-whole relation the convention is bounded by the whole/part abstraction-level guard: a class part (a class range under `hasPart_schema`, a class domain under `partOf_schema`) requires a class whole, so an instance whole must name instance parts
 essentialAttributes:
   isPropositionalAtomic: true
-accidentalAttributes:
+meta:
   entityNamespace: logic
+accidentalAttributes:
   definitionMethodStack:
     class name as range convention axiom: implicit definition
