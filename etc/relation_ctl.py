@@ -18,8 +18,9 @@ Usage
     ./etc/relation_ctl.py diff 'hypothesis conceptuallyContainedIn theory' 'perspective of consideration hasConceptualPart aspect' --format json --wiki meta_ontology
     ./etc/relation_ctl.py diff 'point A instanceOf point' 'point E instanceOf point' --left-file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --right-file wikis/euclidean_geometry/examples/002-i15-vertical-angles.yaml --wiki euclidean_geometry
 
-The corpus engine — wiki loading, scope resolution, the schema stacks and the
-path-level attribute-map diff — lives in ``lib/wiki_corpus.py``; this script is
+The corpus engine — wiki loading, scope resolution, the schema stacks, the
+path-level attribute-map diff, the relation item location and expansion and
+the relation diff object — lives in ``lib/wiki_corpus.py``; this script is
 its CLI for relation items (``etc/entity_ctl.py`` is the one for entities).
 
 Semantics of ``diff``
@@ -132,129 +133,17 @@ def normalize_format(value):
     return fmt
 
 
-def relation_index(wikis, wname, cache):
-    """One wiki's relation items indexed by name (memoized per run).
-
-    The corpus engine loads only ``entities/`` (``wc.load_wikis``), so the
-    relation items of ``relations/{relation_type}/`` are indexed here; a
-    duplicate relation name within one wiki is an error, mirroring the
-    duplicate entity error of ``wc.load_wikis``.
-    """
-    if wname in cache:
-        return cache[wname]
-    index = {}
-    rdir = wikis[wname]["dir"] / "relations"
-    if rdir.is_dir():
-        for sub in sorted(rdir.iterdir()):
-            if not sub.is_dir():
-                continue
-            for f in sorted(sub.glob("*.yaml")):
-                data = wc.load_yaml(f)
-                if not isinstance(data, dict):
-                    continue
-                nm = data.get("name", f.stem)
-                if nm in index:
-                    raise wc.CorpusError(
-                        f"duplicate relation '{nm}' in wiki '{wname}': "
-                        f"{index[nm]['file']} and {f}"
-                    )
-                index[nm] = {"data": data, "file": f, "wiki": wname}
-    cache[wname] = index
-    return index
-
-
-def choose_relation_wiki(name, wiki_arg, wikis, cache):
-    """The primary wiki name that holds the relation item `name`."""
-    if wiki_arg is not None:
-        if wc.is_translation(wiki_arg):
-            raise wc.CorpusError(f"wiki '{wiki_arg}' is out of scope: '*_translation' wikis are not supported")
-        if wiki_arg not in wikis:
-            raise wc.CorpusError(f"unknown wiki '{wiki_arg}'")
-        return wiki_arg
-    if name in relation_index(wikis, wc.BASE, cache):
-        return wc.BASE
-    holders = [
-        w for w in wikis
-        if not wc.is_translation(w) and name in relation_index(wikis, w, cache)
-    ]
-    if not holders:
-        raise wc.CorpusError(f"relation '{name}' not found in any wiki")
-    if len(holders) > 1:
-        raise wc.CorpusError(
-            f"relation '{name}' is ambiguous across wikis: {', '.join(sorted(holders))}; pass --wiki"
-        )
-    return holders[0]
-
-
-def locate_relation(name, wiki_arg, wikis, cache):
-    """(primary wiki, holding record) of the relation item `name`."""
-    primary_name = choose_relation_wiki(name, wiki_arg, wikis, cache)
-    primary = wikis[primary_name]
-    scope = [primary_name] + wc.config_linked_wikis(primary, wikis)
-    found = []
-    for w in scope:
-        idx = relation_index(wikis, w, cache)
-        if name in idx:
-            found.append((w, idx[name]))
-    if not found:
-        linked = ", ".join(scope[1:]) or "none"
-        raise wc.CorpusError(
-            f"relation '{name}' not found in wiki '{primary_name}' or its config-linked wikis ({linked})"
-        )
-    if len(found) > 1:
-        files = ", ".join(str(e["file"]) for _, e in found)
-        raise wc.CorpusError(f"duplicate relation '{name}' in scope wikis: {files}")
-    return primary, found[0][1]
-
-
-def expanded_relation(root, primary, data):
-    """The relation item expanded exactly as `wc.build_expanded` expands it.
-
-    `schema` is the full schema stack collected along the `extends` chain;
-    every inheritable parameter the item does not define is filled in from it
-    (nearest first, never overwriting a defined value — idempotence).
-    """
-    registry = wc.schema_registry(root, primary)
-    chain = wc.schema_chain(registry, data.get("schema"))
-    out = dict(data)
-    out["schema"] = chain
-    for key, value in wc.inherited_values(chain, registry, data).items():
-        out[key] = value
-    return out
-
-
-def diff_side(name, wiki_arg, wikis, cache, file_items):
-    """The expanded map of one diff side: a relation item located by name."""
-    if file_items is not None:
-        primary = wc.file_mode_primary(wiki_arg, wikis)
-        if name in file_items["relations"]:
-            data = file_items["relations"][name]
-        elif name in file_items["entities"]:
-            raise wc.CorpusError(
-                f"item '{name}' in file {file_items['path']} is an entity item, not a relation"
-            )
-        else:
-            primary, record = locate_relation(name, wiki_arg, wikis, cache)
-            data = record["data"]
-    else:
-        primary, record = locate_relation(name, wiki_arg, wikis, cache)
-        data = record["data"]
-    return expanded_relation(ROOT, primary, data)
-
-
 def cmd_diff(args):
     wikis = wc.load_wikis(ROOT)
-    cache = {}
     left_file_items = (
         wc.load_file_items(wc.resolve_file_path(ROOT, args.left_file)) if args.left_file is not None else None
     )
     right_file_items = (
         wc.load_file_items(wc.resolve_file_path(ROOT, args.right_file)) if args.right_file is not None else None
     )
-    left = diff_side(args.left, args.wiki, wikis, cache, left_file_items)
-    right = diff_side(args.right, args.wiki, wikis, cache, right_file_items)
-    left_only, right_only, common = wc.diff_maps(left, right)
-    result = {"left": left_only, "right": right_only, "common": common}
+    result = wc.relation_diff(
+        ROOT, args.left, args.right, args.wiki, wikis, left_file_items, right_file_items
+    )
     print(dump_expanded(result, normalize_format(args.format)))
     return 0
 

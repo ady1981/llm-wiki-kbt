@@ -14,6 +14,7 @@ Usage
     ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' [--model '<provider/model>'] [--reasoning-log <path>] [--output-details <text>] [--auto|--no-auto] [--continue] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>' [--model '<provider/model>'] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py get_perspective '<wiki_name>' [--format yaml|json] [--root <path>]
+    ./etc/wiki_ctl.py diff_file --left-file '<items.yaml>' --right-file '<items.yaml>' --wiki <wiki> [--format yaml|json] [--root <path>]
 
     # examples
     ./etc/wiki_ctl.py ingest personal_life_management notes.md --dry-run
@@ -22,6 +23,7 @@ Usage
     ./etc/wiki_ctl.py ingest mathematics paper.md --output-details 'into the folder wikis/mathematics/examples/ as a review draft' --root .
     ./etc/wiki_ctl.py update_perspective euclidean_geometry instruction.md --dry-run
     ./etc/wiki_ctl.py get_perspective euclidean_geometry --format json
+    ./etc/wiki_ctl.py diff_file --left-file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --right-file wikis/euclidean_geometry/examples/004-i47-pythagorean.yaml --wiki euclidean_geometry
 
 Semantics of ``ingest``
 -----------------------
@@ -99,6 +101,32 @@ Semantics of ``get_perspective``
 - Prints a flat list (YAML or JSON) of the visited entity objects in
   depth-first order, each at most once; relation items are not emitted.
   ``*_translation`` wikis are out of scope.
+
+Semantics of ``diff_file``
+--------------------------
+- Diffs every item of the left file against the same-named item of the right
+  file and prints the results as a flat list (YAML or JSON) of per-item
+  entries ``{name, kind, diff}`` in the left file's item order. ``diff`` is
+  exactly the object ``etc/entity_ctl.py diff`` (an entity item) or
+  ``etc/relation_ctl.py diff`` (a relation item) prints for the item name on
+  both sides: the entity diff object (``essentialAttributes`` /
+  ``accidentalAttributes`` / ``meta`` × ``left`` / ``right`` / ``common``) or
+  the relation diff object (flat ``left`` / ``right`` / ``common`` of the
+  whole expanded relation item). The computation lives in
+  ``lib/wiki_corpus.py`` (``entity_diff`` / ``relation_diff``), the one
+  implementation shared with the two CLIs.
+- Both files are YAML item collections (a list of items or one item, the
+  ``examples/*.yaml`` format) resolved against the current directory first
+  and then the root. ``--wiki`` is required and names the underlying wiki
+  whose item schemas, config-linked wikis and relation items form the
+  context of the file items; each side's file joins only that side's class
+  graph, so the two files may hold same-named items as two different sides.
+- An item of the left file with no same-named same-kind item in the right
+  file is diffed against the empty object ``{}``: every value of the left
+  item goes to the ``left`` sections and the ``right`` sections stay empty
+  (there is no wiki fallback here; the fallback stays only in the two CLIs).
+  A same-named right item of a different kind counts as absent.
+- ``*_translation`` wikis are out of scope.
 """
 import argparse
 import json
@@ -404,6 +432,40 @@ def dump_list(values, fmt):
     ).rstrip("\n")
 
 
+def prettify_nested(value):
+    """Render ``definition`` and ``description`` strings as block scalars, at
+    any depth.
+
+    A ``diff_file`` entry nests a whole diff object under ``diff``, so the
+    multi-line ``description`` of a diffed item would otherwise be dumped as a
+    quoted string with visible newlines instead of a block.
+    """
+    if not isinstance(value, dict):
+        return value
+    out = {}
+    for key, sub in value.items():
+        if isinstance(sub, dict):
+            out[key] = prettify_nested(sub)
+        elif isinstance(sub, list):
+            out[key] = [prettify_nested(v) if isinstance(v, dict) else v for v in sub]
+        elif isinstance(sub, str) and key in LITERAL_BLOCK_FIELDS:
+            out[key] = literal_block(sub)
+        else:
+            out[key] = sub
+    return out
+
+
+def dump_diff_entries(entries, fmt):
+    if fmt == "json":
+        return json.dumps(entries, ensure_ascii=False, indent=2)
+    return yaml.safe_dump(
+        [prettify_nested(entry) for entry in entries],
+        allow_unicode=True,
+        default_flow_style=False,
+        sort_keys=False,
+    ).rstrip("\n")
+
+
 def scope_relations(wikis, scope):
     """Every relation item of the given scope wikis, under ``relations/*/``."""
     items = []
@@ -499,6 +561,33 @@ def cmd_get_perspective(args):
     return 0
 
 
+def cmd_diff_file(args):
+    wikis = wc.load_wikis(ROOT)
+    left_file_items = wc.load_file_items(wc.resolve_file_path(ROOT, args.left_file))
+    right_file_items = wc.load_file_items(wc.resolve_file_path(ROOT, args.right_file))
+    entries = []
+    for name, item in left_file_items["items"].items():
+        kind = item.get("kind")
+        right_item = right_file_items["items"].get(name)
+        right_name = (
+            name
+            if right_item is not None and right_item.get("kind") == kind
+            else None
+        )
+        right_side_items = right_file_items if right_name is not None else None
+        if kind == "entity":
+            diff = wc.entity_diff(
+                ROOT, name, right_name, args.wiki, wikis, left_file_items, right_side_items
+            )
+        else:
+            diff = wc.relation_diff(
+                ROOT, name, right_name, args.wiki, wikis, left_file_items, right_side_items
+            )
+        entries.append({"name": name, "kind": kind, "diff": diff})
+    print(dump_diff_entries(entries, normalize_format(args.format)))
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="wiki_ctl.py",
@@ -584,6 +673,34 @@ def build_parser():
     )
     get_perspective_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     get_perspective_cmd.set_defaults(func=cmd_get_perspective)
+    diff_file_cmd = sub.add_parser(
+        "diff_file",
+        help="diff every item of the left file against the same-named item of the right file: a list of {name, kind, diff} entries",
+    )
+    diff_file_cmd.add_argument(
+        "--left-file",
+        required=True,
+        help="YAML file with items (a list or one item): the items to diff, in file order (resolved against the current directory first, then the root)",
+    )
+    diff_file_cmd.add_argument(
+        "--right-file",
+        required=True,
+        help="YAML file with items (a list or one item): the same-named items diffed against (an absent same-kind item is the empty object)",
+    )
+    diff_file_cmd.add_argument(
+        "--wiki",
+        required=True,
+        help="wiki folder name under wikis/: the underlying wiki whose item schemas, config-linked wikis and relation items form the context of the file items",
+    )
+    diff_file_cmd.add_argument(
+        "--format",
+        dest="format",
+        default="yaml",
+        type=str.lower,
+        help="output format: yaml (default) or json",
+    )
+    diff_file_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    diff_file_cmd.set_defaults(func=cmd_diff_file)
     return parser
 
 

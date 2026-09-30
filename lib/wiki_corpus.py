@@ -5,6 +5,22 @@ and `etc/probes/probe_corpus.py` calculates the effective values of
 `essentialAttributes` and `accidentalAttributes` with the same code
 (`expanded_essential_attributes` and the attribute accessors below).
 
+Diff objects
+------------
+An *entity diff object* is the path-level diff of two entities' expanded
+`essentialAttributes`, expanded `accidentalAttributes` and own-only `meta`
+as the three sections `essentialAttributes`, `accidentalAttributes` and
+`meta`, each with the `left`, `right` and `common` sub-fields (all nine always
+present, an empty one an empty map). A *relation diff object* is the
+path-level diff of two relation items' whole expanded maps as the flat
+sections `left`, `right` and `common`. `entity_diff` and `relation_diff` build
+them over `diff_maps`; the side builders (`entity_diff_side`,
+`relation_diff_side`) resolve and expand one side, and a `None` side name is
+the empty object `{}` (every value of the other side goes to that side only).
+The two CLIs (`etc/entity_ctl.py diff`, `etc/relation_ctl.py diff`) and
+`etc/wiki_ctl.py diff_file` all call these builders, so there is exactly one
+implementation of each diff object.
+
 The instance channel
 --------------------
 An instance (the domain of an `instanceOf` item) is linked to its
@@ -545,3 +561,211 @@ def build_expanded(root, name, wiki_arg, wikis, file_items=None):
         if "isClass" not in out:
             out["isClass"] = is_class_entity(name, instances)
     return out
+
+
+def relation_index(wikis, wname, cache):
+    """One wiki's relation items indexed by name (memoized per run).
+
+    The corpus engine loads only `entities/` (`load_wikis`), so the relation
+    items of `relations/{relation_type}/` are indexed here; a duplicate
+    relation name within one wiki is an error, mirroring the duplicate
+    entity error of `load_wikis`.
+    """
+    if wname in cache:
+        return cache[wname]
+    index = {}
+    rdir = wikis[wname]["dir"] / "relations"
+    if rdir.is_dir():
+        for sub in sorted(rdir.iterdir()):
+            if not sub.is_dir():
+                continue
+            for f in sorted(sub.glob("*.yaml")):
+                data = load_yaml(f)
+                if not isinstance(data, dict):
+                    continue
+                nm = data.get("name", f.stem)
+                if nm in index:
+                    raise CorpusError(
+                        f"duplicate relation '{nm}' in wiki '{wname}': "
+                        f"{index[nm]['file']} and {f}"
+                    )
+                index[nm] = {"data": data, "file": f, "wiki": wname}
+    cache[wname] = index
+    return index
+
+
+def choose_relation_wiki(name, wiki_arg, wikis, cache):
+    """The primary wiki name that holds the relation item `name`."""
+    if wiki_arg is not None:
+        if is_translation(wiki_arg):
+            raise CorpusError(f"wiki '{wiki_arg}' is out of scope: '*_translation' wikis are not supported")
+        if wiki_arg not in wikis:
+            raise CorpusError(f"unknown wiki '{wiki_arg}'")
+        return wiki_arg
+    if name in relation_index(wikis, BASE, cache):
+        return BASE
+    holders = [
+        w for w in wikis
+        if not is_translation(w) and name in relation_index(wikis, w, cache)
+    ]
+    if not holders:
+        raise CorpusError(f"relation '{name}' not found in any wiki")
+    if len(holders) > 1:
+        raise CorpusError(
+            f"relation '{name}' is ambiguous across wikis: {', '.join(sorted(holders))}; pass --wiki"
+        )
+    return holders[0]
+
+
+def locate_relation(name, wiki_arg, wikis, cache):
+    """(primary wiki, holding record) of the relation item `name`."""
+    primary_name = choose_relation_wiki(name, wiki_arg, wikis, cache)
+    primary = wikis[primary_name]
+    scope = [primary_name] + config_linked_wikis(primary, wikis)
+    found = []
+    for w in scope:
+        idx = relation_index(wikis, w, cache)
+        if name in idx:
+            found.append((w, idx[name]))
+    if not found:
+        linked = ", ".join(scope[1:]) or "none"
+        raise CorpusError(
+            f"relation '{name}' not found in wiki '{primary_name}' or its config-linked wikis ({linked})"
+        )
+    if len(found) > 1:
+        files = ", ".join(str(e["file"]) for _, e in found)
+        raise CorpusError(f"duplicate relation '{name}' in scope wikis: {files}")
+    return primary, found[0][1]
+
+
+def build_expanded_relation(root, primary, data):
+    """The relation item expanded exactly as `build_expanded` expands it.
+
+    `schema` is the full schema stack collected along the `extends` chain;
+    every inheritable parameter the item does not define is filled in from it
+    (nearest first, never overwriting a defined value — idempotence).
+    """
+    registry = schema_registry(root, primary)
+    chain = schema_chain(registry, data.get("schema"))
+    out = dict(data)
+    out["schema"] = chain
+    for key, value in inherited_values(chain, registry, data).items():
+        out[key] = value
+    return out
+
+
+def entity_diff_side(root, name, wiki_arg, wikis, file_items=None):
+    """(expanded essentialAttributes, expanded accidentalAttributes, own meta) of one entity diff side.
+
+    The essentials and accidentals are expanded along the parent chains; `meta`
+    is own-only (never inherited), so it is the entity's declared map. In file
+    mode a file entity item takes precedence, a name the file does not hold
+    falls back to a wiki entity of the `wiki_arg` scope, and a relation item
+    of the file is not an entity diff side. A `None` name is the empty object
+    `{}`: `({}, {}, {})`.
+    """
+    if name is None:
+        return {}, {}, {}
+    if file_items is not None:
+        primary = file_mode_primary(wiki_arg, wikis)
+        if name not in file_items["entities"]:
+            if name in file_items["items"]:
+                raise CorpusError(
+                    f"item '{name}' in file {file_items['path']} is a relation item, not an entity"
+                )
+            locate_entity(root, name, wiki_arg, wikis)
+    else:
+        primary, _ent, _source_wiki = locate_entity(root, name, wiki_arg, wikis)
+    scope = entity_scope(primary, wikis)
+    file_entities = file_items["entities"] if file_items is not None else None
+    edges, _instance_edges, _instances = scoped_subclass_map(wikis, scope, file_items)
+    essentials = inherited_essential_attributes(name, edges, scope, wikis, file_entities)
+    accidentals = inherited_accidental_attributes(name, edges, scope, wikis, file_entities)
+    meta = meta_of(entity_in_scope(name, scope, wikis, file_entities) or {})
+    return essentials, accidentals, meta
+
+
+def relation_diff_side(root, name, wiki_arg, wikis, cache, file_items=None):
+    """The expanded map of one relation diff side: a relation item located by name.
+
+    In file mode a file relation item takes precedence, a name the file holds
+    only as an entity item is an error (an entity item is not a relation
+    side), and a name the file does not hold falls back to the wiki relation
+    item of the `wiki_arg` scope. A `None` name is the empty object `{}`.
+    """
+    if name is None:
+        return {}
+    if file_items is not None:
+        primary = file_mode_primary(wiki_arg, wikis)
+        if name in file_items["relations"]:
+            data = file_items["relations"][name]
+        elif name in file_items["entities"]:
+            raise CorpusError(
+                f"item '{name}' in file {file_items['path']} is an entity item, not a relation"
+            )
+        else:
+            primary, record = locate_relation(name, wiki_arg, wikis, cache)
+            data = record["data"]
+    else:
+        primary, record = locate_relation(name, wiki_arg, wikis, cache)
+        data = record["data"]
+    return build_expanded_relation(root, primary, data)
+
+
+def entity_diff(root, left_name, right_name, wiki_arg, wikis,
+                left_file_items=None, right_file_items=None):
+    """The entity diff object of the two entities (see the module docstring).
+
+    Each side is resolved as `entity_diff_side` resolves it, with the side's
+    own optional file: a file entity item takes precedence for that side, a
+    name the side's file does not hold falls back to a wiki entity of the
+    `wiki_arg` scope, and each side's file items join only that side's class
+    graph. A `None` side name is the empty object `{}` (the diff then shows
+    every value of the other side on that side only).
+    """
+    left_essentials, left_accidentals, left_meta = entity_diff_side(
+        root, left_name, wiki_arg, wikis, left_file_items
+    )
+    right_essentials, right_accidentals, right_meta = entity_diff_side(
+        root, right_name, wiki_arg, wikis, right_file_items
+    )
+    essentials_left, essentials_right, essentials_common = diff_maps(
+        left_essentials, right_essentials
+    )
+    accidentals_left, accidentals_right, accidentals_common = diff_maps(
+        left_accidentals, right_accidentals
+    )
+    meta_left, meta_right, meta_common = diff_maps(left_meta, right_meta)
+    return {
+        "essentialAttributes": {
+            "left": essentials_left,
+            "right": essentials_right,
+            "common": essentials_common,
+        },
+        "accidentalAttributes": {
+            "left": accidentals_left,
+            "right": accidentals_right,
+            "common": accidentals_common,
+        },
+        "meta": {
+            "left": meta_left,
+            "right": meta_right,
+            "common": meta_common,
+        },
+    }
+
+
+def relation_diff(root, left_name, right_name, wiki_arg, wikis,
+                  left_file_items=None, right_file_items=None):
+    """The relation diff object of the two relation items (see the module docstring).
+
+    Each side is resolved as `relation_diff_side` resolves it, with the
+    side's own optional file and the `wiki_arg` scope. A `None` side name is
+    the empty object `{}` (the diff then shows every value of the other side
+    on that side only).
+    """
+    cache = {}
+    left = relation_diff_side(root, left_name, wiki_arg, wikis, cache, left_file_items)
+    right = relation_diff_side(root, right_name, wiki_arg, wikis, cache, right_file_items)
+    left_only, right_only, common = diff_maps(left, right)
+    return {"left": left_only, "right": right_only, "common": common}

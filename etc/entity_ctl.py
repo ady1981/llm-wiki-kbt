@@ -34,8 +34,8 @@ Usage
     ./etc/entity_ctl.py diff 'phenomenon' 'entity' --format json --wiki 'meta_ontology'
 
 The corpus engine — wiki loading, scope resolution, the subclass/instance
-edge maps, the schema stacks and the essential-attribute expansion — lives in
-``lib/wiki_corpus.py``; this script is its CLI.
+edge maps, the schema stacks, the essential-attribute expansion and the
+entity diff object — lives in ``lib/wiki_corpus.py``; this script is its CLI.
 
 Default superclass rule
 -----------------------
@@ -422,31 +422,6 @@ def cmd_get_relations(args):
     return 0
 
 
-def diff_side(name, wiki_arg, wikis, file_items):
-    """(expanded essentialAttributes, expanded accidentalAttributes, own meta) of one diff side.
-
-    The essentials and accidentals are expanded along the parent chains; `meta`
-    is own-only (never inherited), so it is the entity's declared map.
-    """
-    if file_items is not None:
-        primary = wc.file_mode_primary(wiki_arg, wikis)
-        if name not in file_items["entities"]:
-            if name in file_items["items"]:
-                raise wc.CorpusError(
-                    f"item '{name}' in file {file_items['path']} is a relation item, not an entity"
-                )
-            wc.locate_entity(ROOT, name, wiki_arg, wikis)
-    else:
-        primary, _ent, _source_wiki = wc.locate_entity(ROOT, name, wiki_arg, wikis)
-    scope = wc.entity_scope(primary, wikis)
-    file_entities = file_items["entities"] if file_items is not None else None
-    edges, _instance_edges, _instances = wc.scoped_subclass_map(wikis, scope, file_items)
-    essentials = wc.inherited_essential_attributes(name, edges, scope, wikis, file_entities)
-    accidentals = wc.inherited_accidental_attributes(name, edges, scope, wikis, file_entities)
-    meta = wc.meta_of(wc.entity_in_scope(name, scope, wikis, file_entities) or {})
-    return essentials, accidentals, meta
-
-
 def cmd_diff(args):
     wikis = wc.load_wikis(ROOT)
     left_file_items = (
@@ -455,32 +430,9 @@ def cmd_diff(args):
     right_file_items = (
         wc.load_file_items(wc.resolve_file_path(ROOT, args.right_file)) if args.right_file is not None else None
     )
-    left_essentials, left_accidentals, left_meta = diff_side(args.left, args.wiki, wikis, left_file_items)
-    right_essentials, right_accidentals, right_meta = diff_side(args.right, args.wiki, wikis, right_file_items)
-    essentials_left, essentials_right, essentials_common = wc.diff_maps(
-        left_essentials, right_essentials
+    result = wc.entity_diff(
+        ROOT, args.left, args.right, args.wiki, wikis, left_file_items, right_file_items
     )
-    accidentals_left, accidentals_right, accidentals_common = wc.diff_maps(
-        left_accidentals, right_accidentals
-    )
-    meta_left, meta_right, meta_common = wc.diff_maps(left_meta, right_meta)
-    result = {
-        "essentialAttributes": {
-            "left": essentials_left,
-            "right": essentials_right,
-            "common": essentials_common,
-        },
-        "accidentalAttributes": {
-            "left": accidentals_left,
-            "right": accidentals_right,
-            "common": accidentals_common,
-        },
-        "meta": {
-            "left": meta_left,
-            "right": meta_right,
-            "common": meta_common,
-        },
-    }
     print(dump_expanded(result, normalize_format(args.format)))
     return 0
 
