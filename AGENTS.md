@@ -91,6 +91,12 @@ A wiki `wikis/{wiki}` folder consist of:
 - the requirement is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`) and checked by `etc/probes/probe_corpus.py` (code `entity.necessity_unjustified`)
 - entities declared via `translatedEntity_schema` are exempt: they restate a base entity whose necessity is already justified
 
+### Entity description format
+
+- every entity's `description` must be a textual list of bullet items: each non-empty line begins with `-`, one statement per bullet, with no running paragraph
+- an entity declared via `translatedEntity_schema` carries its description in `description_translation` instead (the translation of the base entity's `description`), and the same bullet-list format applies there
+- the bullet list carries the definition's supplementary content (context, examples, relational detail); an inline reference link (e.g. `[Wikipedia: …](…)`) is its own bullet
+
 ### `sameIdentityAs` synonym/origin convention
 
 - in a `sameIdentityAs` relation item the `domain` entity is the synonym term and the `range` entity is the origin (canonical) term
