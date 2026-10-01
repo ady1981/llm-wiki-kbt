@@ -100,7 +100,6 @@ Systems:
 Transformation and state:
 
 - transformation
-- abstraction
 - state
 - occurrence
 - process
@@ -132,6 +131,9 @@ Reasoning:
 - unification of laws
 - methodology of approximate generalization
 - methodology of reasoning by analogy
+- generalization
+- abstraction
+- comparison
 - synthetic method
 - analytic method
 - progressive method
@@ -185,6 +187,10 @@ Methods of fixing the meaning of an entity, rooted at `entity definition method`
 - entity definition method
 - intensional definition
 - genus differentia definition
+- genus
+- species
+- differentia
+- specific difference
 - recursive definition
 - definition by abstraction
 - extensional definition

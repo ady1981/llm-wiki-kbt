@@ -1,14 +1,14 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Reasoning log",
-  "description": "Reasoning log for ingesting a source note: one entry per entity candidate, recording the necessity hypothesis, its verdict, the abstraction level, the action taken and the grounding source passage.",
+  "description": "Reasoning log for ingesting a source note: one entry per entity candidate, recording the necessity proposition, its verdict, the abstraction level, the action taken and the grounding source passage.",
   "type": "array",
   "items": {
     "type": "object",
     "additionalProperties": false,
     "required": [
       "name",
-      "hypothesis",
+      "proposition",
       "result",
       "isInstance",
       "existingClass",
@@ -21,13 +21,13 @@
         "type": "string",
         "description": "Name of the entity candidate."
       },
-      "hypothesis": {
+      "proposition": {
         "type": "string",
-        "description": "The necessity hypothesis considered for the candidate."
+        "description": "The necessity proposition considered for the candidate."
       },
       "result": {
         "type": "boolean",
-        "description": "Verdict of the hypothesis: true if the creation is justified, false otherwise."
+        "description": "Verdict of the proposition: true if the creation is justified, false otherwise."
       },
       "isInstance": {
         "type": "boolean",
