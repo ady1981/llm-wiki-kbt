@@ -11,27 +11,12 @@ Requirements
 Usage
 -----
     ./etc/entity_ctl.py expand '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
+    ./etc/entity_ctl.py expand '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
     ./etc/entity_ctl.py get_classes '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py is_class '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py get_relations '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
     ./etc/entity_ctl.py diff '<left entity>' '<right entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]
-    ./etc/entity_ctl.py expand '<item>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
-    ./etc/entity_ctl.py get_classes '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
-    ./etc/entity_ctl.py is_class '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
-    ./etc/entity_ctl.py get_relations '<entity>' --file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
-    ./etc/entity_ctl.py diff '<left item>' '<right item>' --left-file <items.yaml> --right-file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
-
-    # examples
-    ./etc/entity_ctl.py expand 'subclass essential attribute inheritance axiom' --format yaml --wiki 'meta_ontology' --root .
-    ./etc/entity_ctl.py get_classes 'phenomenon' --format json --wiki 'meta_ontology'
-    ./etc/entity_ctl.py is_class 'phenomenon' --format json --wiki 'meta_ontology'
-    ./etc/entity_ctl.py get_relations 'aspect' --format json --wiki 'meta_ontology'
-    ./etc/entity_ctl.py expand 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
-    ./etc/entity_ctl.py get_classes 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
-    ./etc/entity_ctl.py is_class 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
-    ./etc/entity_ctl.py get_relations 'point A' --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --wiki euclidean_geometry
-    ./etc/entity_ctl.py diff 'point A' 'point E' --left-file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --right-file wikis/euclidean_geometry/examples/002-i15-vertical-angles.yaml --wiki euclidean_geometry
-    ./etc/entity_ctl.py diff 'phenomenon' 'entity' --format json --wiki 'meta_ontology'
+    ./etc/entity_ctl.py diff '<left entity' '<right entity>' --left-file <items.yaml> --right-file <items.yaml> --wiki <wiki> [--format yaml|json] [--root <path>]
 
 The corpus engine — wiki loading, scope resolution, the subclass/instance
 edge maps, the schema stacks, the essential-attribute expansion and the
