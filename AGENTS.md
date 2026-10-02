@@ -1,50 +1,70 @@
-# Schema-based Wiki knowledge bases  
+# Schema-based Wiki knowledge bases
 
-## Structure
+## 1. Core principles (hard rules)
 
-Wiki knowledge bases:
-- `wikis/meta_ontology` - a folder with a schema-based proto-ontology wiki inspired an ontological method with the three most primary categories: entity (a Being, Ideal or Real), attribute of a Being and relation between Beings. We use the only items with two primary `kind`s (`entity` and `relation`) and the schema items to specify `entity` and `relation` schemas. Entity's attribute is considered as an attribute inside the entity and therefore the attributes should be specified in the extra entities schemas as a part of essential or accidental attributes. The `essentialAttributes`, `accidentalAttributes` and `meta` containers themselves are declared in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`): `essentialAttributes` is required (it may be empty), `accidentalAttributes` and `meta` are permitted; extra entity schemas specialize their content via `allowExtraRuleParameterJSONSchema`. `meta` holds the entity's item-level meta parameters (`entityNamespace`, `admitsDirectInstances`) and is own-only: it is never inherited along the parent chains, unlike `essentialAttributes` and `accidentalAttributes`.
-- `wikis/{wiki}` - a folder with an extensible ontology-based wiki about `{wiki}` strictly considered under the `meta_ontology` and the `{wiki}` perspective of consideration
-
-A wiki `wikis/{wiki}` folder consist of:
-- `wiki_config.yaml` - a configuration file for this wiki to specify: 
-  - path links to the wiki item schemas
-  - filename of perspective of consideration instance entity for this wiki; every wiki typically uses a wiki-local perspective of consideration instance (to be able to specify the perspective parts); the file is resolved in `wikis/{wiki}/entities/` and, if it is absent there, in the base wiki's `wikis/meta_ontology/entities/` — a derived wiki may reuse the base wiki's perspective entity without keeping a local copy
-- `entities/*.yaml`: important entity files with its attributes for this wiki under specified perspective of consideration for this wiki. The entity relations are only in the `relations` folder (see below)
-- `entities/* perspective of consideration.yaml` - the instance entity of perspective of consideration entity for this wiki; it may be absent when the wiki reuses the base wiki's perspective entity named in `wiki_config.yaml`
-  - a specific instruction for the perspective of consideration (e.g. a canonical instance naming instruction) should not be attached to the perspective of consideration instance directly: it should be specified as a compositional part (`hasCompositionalPart`/`compositionallyPartOf`) of an instance of `methodological approach`, and that instance should be specified as a conceptual part (`hasConceptualPart`/`conceptuallyContainedIn`) of the wiki's perspective of consideration instance
-- `relations/{relation_type}/*.yaml`: a list of `{relation_type}` relations between entities in this Wiki (`relation_type` example: `subclassOf` for the `subclassOf_schema` relation schema)
-- `schemas/*.yaml`: extra relation schemas and entity schemas for this wiki
-- `examples/*.yaml`: a list of typical examples.
-
-### Important takeaways
-
-- all existing wikis are in the folders:
-  - `wikis/*`
-- all common item schemas (a schemas list per a file):
-  - `wikis/meta_ontology/schemas/primary_schema.yaml`
-  - `wikis/meta_ontology/schemas/extra_*_schema.yaml`
-- all common ontology entities:
-  - `wikis/meta_ontology/entities/*.yaml`
-- all common ontology entity relations (a relation item per a file):
-  - `wikis/meta_ontology/relations/{relation_type}/*.yaml` (the `{relations_type}` is the name of the relation schema without `_schema` suffix)
-- the `{wiki}` config file:
-  - `wikis/{wiki}/wiki_config.yaml`
-- all `{wiki}` entities:
-  - `wikis/{wiki}/entities/*.yaml` 
-- all `{wiki}` relations (a relation item per a file):
-  - `wikis/{wiki}/relations/{relation_type}/*.yaml` (the `{relations_type}` is the name of the relation schema without `_schema` suffix)
-- all `{wiki}` extra schemas (with attribute specifications):
-  - `wikis/{wiki}/schemas/extra_entities_schema.yaml`
-  - `wikis/{wiki}/schemas/extra_relations_schema.yaml`
-- all `{wiki}` items and extra entity and relations schema should be considered strictly through the `{wiki}` perspective of consideration instance (also specified in the `wiki_config.yaml` file):
-  - `wikis/{wiki}/entities/* perspective of consideration.yaml`
+- all schemas are strict to follow
+- `kind` in a schema item specifies the type of item and must be exactly `entity` (for an entity schema) or `relation` (for a relation schema)
+- every item inherits attribute values from its schema
+- attribute values are **idempotent** - no overwrites allowed (it's allowed to overwrite undefined values)
+- schema extension is allowed (without overwriting of existing defined attribute values)
+- schema extension is subsumption for relation items: an item declared with an extending relation schema also asserts the extended relation (e.g. `a conceptuallyContainedIn b` entails `a partOf b`; `b hasConceptualPart a` entails `b hasPart a`), so the generic relation item is not duplicated alongside the specific one
 - all entities are subclass of the `entity` entity by default
 - in all entity names: words are typically separated by a space
 - every '{relation}' should be specified via '{relation}_schema' item
 - any relation cannot be a subclass of another entity: an extra relation should be specified only by a schema extension
 - for any relation: relation file `wikis/{wiki}/relations/{a_class} {relation} {b_class}.yaml` should not be created for `{a_class}` and `{b_class}` classes which are specified in the relation schema item: the relation schema does not create any relation by itself
 - any relation cannot have the same name as an entity
+- all `{wiki}` items and extra entity and relation schemas should be considered strictly through the `{wiki}` perspective of consideration instance (also specified in the `wiki_config.yaml` file)
+
+## 2. Directory layout
+
+Wiki knowledge bases:
+- `wikis/meta_ontology` - a folder with a schema-based proto-ontology wiki inspired by an ontological method with the three most primary categories: entity (a Being, Ideal or Real), attribute of a Being and relation between Beings. The wiki uses the only items with two primary `kind`s (`entity` and `relation`) and the schema items to specify `entity` and `relation` schemas. An entity's attribute is considered as an attribute inside the entity, and therefore the attributes should be specified in the extra entities schemas as a part of essential or accidental attributes; the attribute containers are declared in `entity_schema` (see Schemas and rules)
+- `wikis/{wiki}` - a folder with an extensible ontology-based wiki about `{wiki}` strictly considered under the `meta_ontology` and the `{wiki}` perspective of consideration
+- all existing wikis are in the folders `wikis/*`
+
+A wiki `wikis/{wiki}` folder consists of:
+- `wiki_config.yaml` - a configuration file for this wiki to specify:
+  - path links to the wiki item schemas
+  - filename of perspective of consideration instance entity for this wiki; every wiki typically uses a wiki-local perspective of consideration instance (to be able to specify the perspective parts); the file is resolved in `wikis/{wiki}/entities/` and, if it is absent there, in the base wiki's `wikis/meta_ontology/entities/` — a derived wiki may reuse the base wiki's perspective entity without keeping a local copy
+- `entities/*.yaml`: important entity files with its attributes for this wiki under specified perspective of consideration for this wiki. The entity relations are only in the `relations` folder
+- `entities/* perspective of consideration.yaml` - the instance entity of perspective of consideration entity for this wiki; it may be absent when the wiki reuses the base wiki's perspective entity named in `wiki_config.yaml`
+  - a specific instruction for the perspective of consideration (e.g. a canonical instance naming instruction) should not be attached to the perspective of consideration instance directly: it should be specified as a compositional part (`hasCompositionalPart`/`compositionallyPartOf`) of an instance of `methodological approach`, and that instance should be specified as a conceptual part (`hasConceptualPart`/`conceptuallyContainedIn`) of the wiki's perspective of consideration instance
+- `relations/{relation_type}/*.yaml`: a list of `{relation_type}` relations between entities in this Wiki (`relation_type` example: `subclassOf` for the `subclassOf_schema` relation schema)
+- `schemas/*.yaml`: extra relation schemas and entity schemas for this wiki
+- `examples/*.yaml`: a list of typical examples
+- `log.md`: the wiki's append-only ingest log (see the `wikis/{wiki}/log.md` format section)
+
+Where to find things:
+- all common item schemas (a schemas list per a file):
+  - `wikis/meta_ontology/schemas/primary_schema.yaml`
+  - `wikis/meta_ontology/schemas/extra_*_schema.yaml`
+- all common ontology entities:
+  - `wikis/meta_ontology/entities/*.yaml`
+- all common ontology entity relations (a relation item per a file):
+  - `wikis/meta_ontology/relations/{relation_type}/*.yaml` (the `{relation_type}` is the name of the relation schema without `_schema` suffix)
+- the `{wiki}` config file: `wikis/{wiki}/wiki_config.yaml`
+- all `{wiki}` entities: `wikis/{wiki}/entities/*.yaml`
+- all `{wiki}` relations (a relation item per a file): `wikis/{wiki}/relations/{relation_type}/*.yaml`
+- all `{wiki}` extra schemas (with attribute specifications):
+  - `wikis/{wiki}/schemas/extra_entities_schema.yaml`
+  - `wikis/{wiki}/schemas/extra_relations_schema.yaml`
+- the `{wiki}` perspective of consideration instance: `wikis/{wiki}/entities/* perspective of consideration.yaml`
+- tooling:
+  - `etc/wiki_ctl.py`, `etc/entity_ctl.py`, `etc/relation_ctl.py` - the control utilities (see Operations)
+  - `etc/probes/` - the verification probes; detailed notes and finding codes in `etc/probes/README.md`
+  - `etc/instructions/*.j2` - the instruction templates rendered by `wiki_ctl` for the opencode agent runs (ingest, perspective update)
+  - `etc/wiki-template/` - the folder template of a new wiki
+  - `lib/wiki_corpus.py` - the shared corpus engine (see Operations, Shared corpus library)
+  - `wikis/meta_ontology/etc/reasoning_log_schema.json` - the JSON Schema of the ingest reasoning log
+  - `wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py` - the pipeline relations regeneration script (see Operations, probe commands)
+
+## 3. Schemas and rules
+
+### Entity schema containers
+
+- the `essentialAttributes`, `accidentalAttributes` and `meta` containers themselves are declared in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`): `essentialAttributes` is required (it may be empty), `accidentalAttributes` and `meta` are permitted; extra entity schemas specialize their content via `allowExtraRuleParameterJSONSchema`
+- `meta` holds the entity's item-level meta parameters (`entityNamespace`, `admitsDirectInstances`) and is own-only: it is never inherited along the parent chains, unlike `essentialAttributes` and `accidentalAttributes`
 
 ### Class-level relation creation
 
@@ -60,7 +80,6 @@ A wiki `wikis/{wiki}` folder consist of:
 ### Whole/part abstraction-level guard
 
 - in any part-whole relation an instance whole may have only instance parts: an instance whole cannot have a class part (equivalently, a class part forces a class whole)
-- the whole is the `range` for the `partOf_schema` family (the `domain` is the part) and the `domain` for the `hasPart_schema` family (the `range` is the part)
 - the guard binds every schema that extends `partOf_schema` or `hasPart_schema`
 - the converse is not restricted: a class whole may still have class or instance parts
 - the guard is stated in this section and checked by `etc/probes/probe_corpus.py` (code `sem.guard_whole_part_level_violated`)
@@ -74,8 +93,7 @@ A wiki `wikis/{wiki}` folder consist of:
 
 ### Entity identification by essential attributes
 
-- an entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it
-- a name does not identify an entity: the same concept may carry different names (`sameIdentityAs` synonym/origin, translated names)
+- an entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it; a name does not identify an entity — the same concept may carry different names (`sameIdentityAs` synonym/origin, translated names)
 - an entity opts in to the strict form of the rule via the essential attribute `essentialAttributes.isIdentifiedByEssentialAttributes: true` (declared in `entity_schema`): within one class (the same `schema`), no two entities whose commitment is in effect may share the same values of all essential attributes — the comparison uses the declared essential attribute values, and the flag itself is effective on every compared entity so it is not part of the comparison; an entity identified by a single ID essential attribute (e.g. `essentialAttributes.IDContent` in `ID_attribute_schema`) satisfies the rule through that value alone (see `identity and persistence via ID essential attribute axiom`)
 - the opt-in propagates down the class hierarchy: if `isIdentifiedByEssentialAttributes: true` is set on a class, then every subclass, every instance of the class and every instance of any subclass is also identified by its essential attributes and must satisfy the uniqueness requirement exactly like an explicitly opted-in entity
 - the uniqueness requirement also holds at the class level, beyond the same `schema` grouping: for every class, no two of its subclass-entities and instance-entities whose commitment is in effect may share the same combination of essential attribute values, whatever item schemas declare them — a derived wiki's member is compared against the base members of the same class; the members are the class's direct subclasses and direct instances, the same declared-value comparison applies (the flag normalised away), a `sameIdentityAs` identity group counts as one entity and translated entities are excluded
@@ -88,7 +106,7 @@ A wiki `wikis/{wiki}` folder consist of:
 - the necessity of an entity creation must be justified
 - the mere existence of an entity is not enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition)
 - an entity that only restates its name, definition, relations, adding nothing specific, is not justified
-- the requirement is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`) and checked by `etc/probes/probe_corpus.py` (code `entity.necessity_unjustified`)
+- the requirement is stated in `entity_schema` and checked by `etc/probes/probe_corpus.py` (code `entity.necessity_unjustified`)
 - entities declared via `translatedEntity_schema` are exempt: they restate a base entity whose necessity is already justified
 
 ### Entity description format
@@ -112,52 +130,9 @@ A wiki `wikis/{wiki}` folder consist of:
 ### Merging same-named entities across wikis
 
 - a same-named entity in different wikis denotes the same concept (the same `entity` under the same perspective of consideration)
-- a derived wiki may not overwrite attribute values already defined by the base wiki (`wikis/meta_ontology`); attribute values are idempotent (see below)
+- a derived wiki may not overwrite attribute values already defined by the base wiki (`wikis/meta_ontology`); attribute values are idempotent (see Core principles)
 - a derived wiki may add accidental/annotative attributes that the base wiki does not define. `name_translation` in `wikis/meta_ontology_russian_translation` is such an attribute: a `translatedEntity_schema` item re-declares the base entity solely to attach the localized name, and this is a non-conflicting extension, not a redefinition
 - an entity that is not a same-named restatement of a base entity is a new entity of the derived wiki and must be linked to the base ontology explicitly (e.g. by `subclassOf` or `instanceOf`)
-
-### Verification probes
-
-- probes live in `etc/probes/`; detailed notes and finding codes — `etc/probes/README.md`
-- requires `PyYAML`; run them after changing any schema, entity, relation or example; the target wiki of every probe is specified explicitly as the required `--wiki <wiki>` argument (a wiki folder name under `wikis/`):
-  - `python3 etc/probes/probe_corpus.py --wiki <wiki>` — checks the YAML corpus of the target `<wiki>` together with the base `meta_ontology` (every other wiki is loaded only as the scope context of the two) against the rules the repository states about itself (`AGENTS.md`, `primary_schema.yaml`, axiom entities); writes `etc/probes/probe_corpus.report.json`; `--full` keeps the complete finding lists (otherwise the first 40 lines per code); `--file <items.yaml>` additionally probes the items of a YAML item collection (an `examples/*.yaml` list or one item) in the context of the target wiki (its item schemas, scope and universe): the same entity/relation rules apply except the filename-layout ones, a file entity shadowing a same-named wiki entity is reported (`entity.duplicate_name_in_wiki`) and skipped, and the file's findings join the same report
-  - `python3 etc/probes/probe_pipeline.py --wiki meta_ontology_self_consistency` — checks the `meta_ontology_self_consistency` pipeline (example → discussion → concern/hypothesis/problem → relations) and the generated tables; writes `etc/probes/probe_pipeline.report.json`
-  - `python3 etc/probes/probe_sat.py --wiki meta_ontology` — decides class/instance satisfiability in the monadic fragment the base `meta_ontology` wiki uses (`subclassOf`, `disjointWith`, `disjointUnionOf`, `sameIdentityAs`, `instanceOf`) and names minimal blame files when a class is unsatisfiable; stdout only
-- each probe takes an optional repository root as its first argument
-- all probes always exit 0 — they are review tools, not a CI gate; to gate, fail when the counts of chosen finding codes are non-zero
-- finding codes are grouped as `io.*`, `yaml.*`, `config.*`, `schema.*`, `entity.*`, `relation.*`, `sem.*` (documented in `etc/probes/README.md`)
-
-### Shared corpus library
-
-- `lib/wiki_corpus.py` — the generic corpus engine: wiki loading, scope resolution, the subclass/instance edge maps, the schema stacks, the attribute expansion (an entity's own values plus every missing value of its parents, nearest first, idempotent — `expanded_essential_attributes`, `expanded_accidental_attributes`), the raw attribute accessors (`essential_attributes_of`, `accidental_attributes_of`, and `meta_of` for the own-only `meta` map) and the path-level attribute-map diff (`diff_maps`)
-- both tools use it: `etc/entity_ctl.py` is its CLI, and `etc/probes/probe_corpus.py` calculates the effective values of `essentialAttributes` (the identification commitment flag) with the same expansion code and reads both attribute maps through the same accessors
-
-### Entity control utility
-
-- `etc/entity_ctl.py` is a read-only inspection utility for entity items (stdout only):
-  - `python3 etc/entity_ctl.py expand '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]` — prints the entity with its collected schema stack and parameter values (including the expanded `essentialAttributes` and `accidentalAttributes`, both inherited along the parent chains: a class from its `subclassOf` superclasses, an instance from its `instanceOf` classes and their superclasses, own values never overwritten; and the own-only `meta`, never inherited) and the derived `isClass` field (`true` for a class, `false` for an instance; omitted for relation items)
-  - `python3 etc/entity_ctl.py get_classes '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]` — prints the transitive superclass names of the entity as a sorted array (the entity itself is not included)
-  - `python3 etc/entity_ctl.py is_class '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]` — prints the one-field object `{"isClass": <bool>}` (a YAML mapping by default, or JSON): `true` for a class (not the domain of any `instanceOf` item in scope), `false` for an instance; the same decision as `expand`'s `isClass` field, via `lib/wiki_corpus.py`'s `is_class_entity`
-  - `python3 etc/entity_ctl.py get_relations '<entity>' [--format yaml|json] [--wiki <wiki>] [--root <path>]` — prints a mapping (a YAML mapping by default, or JSON) of relation type name to the range entity name of every relation item whose `domain` contains the entity; the relation set is the effective one (schema extension is subsumption for relation items: an item declared with `conceptuallyContainedIn_schema` contributes both `conceptuallyContainedIn` and `partOf`, one declared with `hasConceptualPart_schema` contributes `hasConceptualPart` and `hasPart`); a relation type with several distinct range entities maps to the sorted list of the names; for a class entity the implicit default `subclassOf entity` edge is added to the `subclassOf` value (merged with any explicit `subclassOf` ranges), while an instance gets no such edge and `entity` itself gets no self-loop
-  - `python3 etc/entity_ctl.py diff '<left>' '<right>' [--format yaml|json] [--wiki <wiki>] [--root <path>]` — prints the path-level diff of the two entities' expanded `essentialAttributes`, expanded `accidentalAttributes` and own-only `meta` as `essentialAttributes`/`accidentalAttributes`/`meta` × `left`/`right`/`common` (all nine always present, an empty section as an empty map): a key present on one side only goes to that side, a nested map present on both sides is split recursively, an equal shared value is `common`, and a same path with differing values goes to both `left` and `right` with the respective value
-  - the commands also take items from a file: `--file <items.yaml> --wiki <wiki>` reads every item of the YAML file (an `examples/*.yaml` list or one single item); the target item of `expand`/`get_classes` must be a file item (`expand` accepts relation items too), while the `is_class` target and the `get_relations` entity take a file entity item with a wiki entity of the `--wiki` scope as the fallback for a name the file does not hold; all the file's `subclassOf`/`instanceOf` items join the class graph, the file's relation items join the `get_relations` relation set, and a file item takes precedence over a same-named wiki entity; `diff` does not take `--file`: each side takes its own optional `--left-file <items.yaml>`/`--right-file <items.yaml>` (with the single required `--wiki`), where a file entity item takes precedence for that side, a side its file does not hold falls back to a wiki entity of the `--wiki` scope, a relation item of a side's file is not a diff side, and each side's file items join only that side's class graph (so the two files may hold same-named items as two different sides)
-  - the instance channel: for an instance (an `instanceOf` domain), `expand` and `diff` merge the expanded `essentialAttributes` and the expanded `accidentalAttributes` of its `instanceOf` classes into the instance's own ones (never overwriting), and `expand` appends the `instanceOfClass` field — the instance's single `instanceOf` class name, or the sorted list of the names when there are several; the own-only `meta` is not merged (it is the instance's own map); `get_classes` lists its `instanceOf` classes plus their superclasses; `is_class` reports `false`; instances are exempt from the default `subclassOf entity` rule
-
-### Relation control utility
-
-- `etc/relation_ctl.py` is a read-only inspection utility for relation items (stdout only):
-  - `python3 etc/relation_ctl.py diff '<left>' '<right>' [--format yaml|json] [--wiki <wiki>] [--root <path>]` — prints the path-level diff of the two relation items' expanded values as the flat sections `left`/`right`/`common` (all three always present, an empty one as an empty map): the diffed map of a side is the whole expanded relation item — its own data plus the collected `schema` stack and every parameter value inherited from it (the same expansion `etc/entity_ctl.py expand` applies to a relation item; a relation item has no parent chains and no attribute containers, so no class graph is involved), so `name` lands in `left`/`right` and `kind` in `common`; a key present on one side only goes to that side, a nested map present on both sides is split recursively, an equal shared value is `common`, and a same path with differing values goes to both `left` and `right` with the respective value
-  - each side is a relation item located by name across the `relations/{relation_type}/` folders: without `--wiki` the name is searched over every non-`*_translation` wiki with the `meta_ontology` preference (a name held by several wikis is an ambiguity error); with `--wiki` the scope is that wiki plus its config-linked wikis (a name held by several scope wikis is a duplicate error); the schema registry of a side is its holding wiki's
-  - the command also takes the sides from files: `--left-file <items.yaml>`/`--right-file <items.yaml>` with the single required `--wiki` (each side file optional) — a relation item of the side's file takes precedence for that side, a name the file holds only as an entity item is an error (an entity item is not a relation side), and a side its file does not hold falls back to the wiki relation item of the `--wiki` scope
-
-## Primary Item Schema Rules
-
-- all schemas are strict to follow
-- `kind` in a schema item specifies the type of item and must be exactly `entity` (for an entity schema) or `relation` (for a relation schema)
-- Every item inherits attribute values from its schema
-- Attribute values are **idempotent** - no overwrites allowed (it's allowed to overwrite undefined values)
-- Schema extension is allowed (without overwriting of existing defined attribute values)
-- Schema extension is subsumption for relation items: an item declared with an extending relation schema also asserts the extended relation (e.g. `a conceptuallyContainedIn b` entails `a partOf b`; `b hasConceptualPart a` entails `b hasPart a`), so the generic relation item is not duplicated alongside the specific one
 
 ### No calculable text
 
@@ -173,5 +148,72 @@ A wiki `wikis/{wiki}` folder consist of:
 
 - the pipeline is: example (`examples/*.yaml`) → discussion (`generated_docs/example_discussion/NNN.md`) → `concern`, `hypothesis`, `problem` entities → relations
 - the discussion frontmatter (`concerns[].byProblems[]`) is the source of truth for the concern → problem links: `isEscalated: true` means an `escalates` relation, `false` means `notEscalates`; a missing flag defaults to `true` (a `byProblem` states that the concern gives rise to the problem)
-- regenerate the `relations/escalates/` and `relations/notEscalates/` items from the frontmatter, and backfill missing flags, with:
-  - `python wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py`
+- regenerate the `relations/escalates/` and `relations/notEscalates/` items from the frontmatter, and backfill missing flags, with `wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py` (see Operations, probe commands)
+
+## 4. Operations
+
+### LLM Wiki pattern commands
+
+- `ingest` — bring a content file into a specified wiki. An agent already in an opencode session (the interactive case) directly applies the instruction file `etc/instructions/ingest-entities.j2` — without an extra `opencode run` CLI call:
+  - substitute the double-brace variables: `{{wiki_name}}` = the specified wiki; `{{content_filepath}}` = the specified content file (absolute path); `{{reasoning_log_filepath}}` = a file path `temp/wiki_ingest_<wiki>_<YYYYMMDD-HHMMSS>.json`; `{{output_details}}` = the default phrase (write the new items into `wikis/<wiki>/`) unless the request says otherwise; `{{extra_instructions}}` = empty; the single-brace `{entity}`/`{relation}`/`{domain}`/`{range}` placeholders stay literal
+  - execute the rendered steps as the agent's own task: read the content file, run the entity/relation identification loop (the necessity propositions go into the reasoning log per `wikis/meta_ontology/etc/reasoning_log_schema.json`), write the new items into the wiki folders, append the one `wikis/{wiki}/log.md` record (see the `wikis/{wiki}/log.md` format section)
+- `update_perspective` — update a specified wiki's perspective of consideration. Interactive application: directly apply the instruction file `etc/instructions/update-perspective-of-consideration.j2` without an extra `opencode run` CLI call, with `{{wiki_name}}` = the specified wiki and `{{instruction_filepath}}` = the specified instruction file (absolute path);
+- `lint` — verify a wiki against the rules the repository states about itself: `etc/wiki_ctl.py lint '<wiki_name>'` — runs the applicable verification probes and exits non-zero when findings are present; run it after ingest and after any corpus change.
+
+### `wiki_ctl` commands
+
+- `etc/wiki_ctl.py` is the wiki control utility; for the full flag reference call `etc/wiki_ctl.py --help` (each command also takes `--help`); the batch wrappers run `opencode run --dir <root>` with the root `AGENTS.md` as the system instruction:
+  - `etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>'` — ingest a content file into a wiki by running the opencode agent in batch mode; appends one `log.md` record (see the `wikis/{wiki}/log.md` format section); an interactive agent applies the template directly instead (see LLM Wiki pattern commands)
+  - `etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>'` — update a wiki's perspective of consideration by running the opencode agent in batch mode; interactive: see LLM Wiki pattern commands
+  - `etc/wiki_ctl.py get_perspective '<wiki_name>'` — print the wiki's perspective of consideration entity and its recursive `hasPart` entities as a flat depth-first list
+  - `etc/wiki_ctl.py diff_file --left-file '<items.yaml>' --right-file '<items.yaml>' --wiki <wiki>` — diff every item of the left YAML file against the same-named item of the right one: a flat list of `{name, kind, diff}` entries
+  - `etc/wiki_ctl.py lint '<wiki_name>'` — run the applicable verification probes and exit non-zero on findings (the gate)
+
+### `entity_ctl` commands
+
+- `etc/entity_ctl.py` is a read-only inspection utility for entity items (stdout only); for the full flag reference call `etc/entity_ctl.py --help` (incl. the `--file` / `--left-file` / `--right-file` channel for YAML item collections, and the instance channel):
+  - `etc/entity_ctl.py expand '<entity>'` — print the entity with its collected schema stack, expanded attribute values and the derived `isClass` field
+  - `etc/entity_ctl.py get_classes '<entity>'` — print the transitive superclass names of the entity as a sorted array (the entity itself is not included)
+  - `etc/entity_ctl.py is_class '<entity>'` — print the one-field object `{"isClass": <bool>}`
+  - `etc/entity_ctl.py get_relations '<entity>'` — print the entity's effective outgoing relations: a mapping of relation type name to range entity name (subsumption-aware; a class entity gets the implicit default `subclassOf entity` edge)
+  - `etc/entity_ctl.py diff '<left>' '<right>'` — print the path-level diff of the two entities' expanded attributes
+
+### `relation_ctl` commands
+
+- `etc/relation_ctl.py` is a read-only inspection utility for relation items (stdout only); for the full flag reference call `etc/relation_ctl.py --help`:
+  - `etc/relation_ctl.py diff '<left>' '<right>'` — print the path-level diff of the two relation items' expanded values (a side is located by name across the `relations/{relation_type}/` folders, or taken from a per-side file)
+
+### probe commands
+
+- probes live in `etc/probes/`; detailed notes and finding codes — `etc/probes/README.md`; requires `PyYAML`; the target wiki of every probe is specified explicitly as the required `--wiki <wiki>` argument (a wiki folder name under `wikis/`), and each probe takes an optional repository root as its first positional argument
+- all probes always exit 0 — they are review tools, not a CI gate; `wiki_ctl lint` is the gate form: it fails when the finding counts (minus the informational codes) are non-zero
+- `etc/probes/probe_corpus.py --wiki <wiki> [--file <items.yaml>] [--full]` — checks the YAML corpus of the target `<wiki>` together with the base `meta_ontology` (every other wiki is loaded only as the scope context of the two) against the rules the repository states about itself (`AGENTS.md`, `primary_schema.yaml`, axiom entities); writes `etc/probes/probe_corpus.report.json`; `--full` keeps the complete finding lists (otherwise the first 40 lines per code); `--file <items.yaml>` additionally probes the items of a YAML item collection (an `examples/*.yaml` list or one item) in the context of the target wiki (its item schemas, scope and universe): the same entity/relation rules apply except the filename-layout ones, a file entity shadowing a same-named wiki entity is reported (`entity.duplicate_name_in_wiki`) and skipped, and the file's findings join the same report
+- `etc/probes/probe_pipeline.py --wiki meta_ontology_self_consistency` — checks the `meta_ontology_self_consistency` pipeline (example → discussion → concern/hypothesis/problem → relations) and the generated tables; writes `etc/probes/probe_pipeline.report.json`
+- `etc/probes/probe_sat.py --wiki meta_ontology [--blame <class>] [--drop <file>]` — decides class/instance satisfiability in the monadic fragment the base `meta_ontology` wiki uses (`subclassOf`, `disjointWith`, `disjointUnionOf`, `sameIdentityAs`, `instanceOf`) and names minimal blame files when a class is unsatisfiable; stdout only
+- `wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py` — regenerate the `relations/escalates/` and `relations/notEscalates/` items from the discussion frontmatter and backfill missing flags
+- finding codes are grouped as `io.*`, `yaml.*`, `config.*`, `schema.*`, `entity.*`, `relation.*`, `sem.*` (documented in `etc/probes/README.md`)
+
+### Shared corpus library
+
+- `lib/wiki_corpus.py` — the generic corpus engine: wiki loading, scope resolution, the subclass/instance edge maps, the schema stacks, the attribute expansion (an entity's own values plus every missing value of its parents, nearest first, idempotent — `expanded_essential_attributes`, `expanded_accidental_attributes`), the raw attribute accessors (`essential_attributes_of`, `accidental_attributes_of`, and `meta_of` for the own-only `meta` map) and the path-level attribute-map diff (`diff_maps`)
+- both tools use it: `etc/entity_ctl.py` is its CLI, and `etc/probes/probe_corpus.py` calculates the effective values of `essentialAttributes` (the identification commitment flag) with the same expansion code and reads both attribute maps through the same accessors
+
+## 5. `wikis/{wiki}/log.md` format
+
+- `wikis/{wiki}/log.md` is the wiki's append-only ingest log: one record per ingest run (a `wiki_ctl ingest` batch run or an interactive direct application of the ingest instruction), written by the ingest agent as its last step
+- the file is created by the first record; a new record is appended at the end; existing records are never edited, reordered or removed
+- the log is not a wiki item: it is not part of the corpus and the probes do not check it
+- record format:
+  ```
+  ## YYYY-MM-DD HH:MM — ingest '<content file name>'
+
+  - content file: <the ingested content file path>
+  - created entity items: <`entities/<name>.yaml` paths>
+  - created relation items: <`relations/{relation_type}/<name>.yaml` paths>
+  - created schema items: <`schemas/<name>.yaml` paths>
+  - updated entity items: <paths of entity files whose `description`/`meta.sources` were appended>
+  - reasoning log: <the run's reasoning log path>
+  - notes: <optional free text>
+  ```
+- the heading carries the run's UTC date-time and the content file's base name; the bullet labels are fixed; bullets with no entries are omitted; several values are sub-bullets
+- the record captures what cannot be calculated from the corpus or git alone: when the content was ingested, from which file, which items the run created or updated, and where the reasoning log is

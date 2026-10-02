@@ -15,6 +15,7 @@ Usage
     ./etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>' [--model '<provider/model>'] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py get_perspective '<wiki_name>' [--format yaml|json] [--root <path>]
     ./etc/wiki_ctl.py diff_file --left-file '<items.yaml>' --right-file '<items.yaml>' --wiki <wiki> [--format yaml|json] [--root <path>]
+    ./etc/wiki_ctl.py lint '<wiki_name>' [--root <path>]
 
     # examples
     ./etc/wiki_ctl.py ingest personal_life_management notes.md --dry-run
@@ -25,6 +26,7 @@ Usage
     ./etc/wiki_ctl.py update_perspective euclidean_geometry instruction.md --dry-run
     ./etc/wiki_ctl.py get_perspective euclidean_geometry --format json
     ./etc/wiki_ctl.py diff_file --left-file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --right-file wikis/euclidean_geometry/examples/004-i47-pythagorean.yaml --wiki euclidean_geometry
+    ./etc/wiki_ctl.py lint meta_ontology
 
 Semantics of ``ingest``
 -----------------------
@@ -46,6 +48,11 @@ Semantics of ``ingest``
 - ``--output-details`` text is substituted verbatim; the default phrase tells
   the agent to write the new items into the wiki folders of the wiki
   (``entities/``, ``relations/{relation_type}/``, ``schemas/``).
+- the rendered instruction carries a step that appends one record about the
+  ingest into ``wikis/<wiki_name>/log.md`` (the record format the root
+  ``AGENTS.md`` states): the ingest agent writes it with the created/updated
+  item file lists and the reasoning log path of the run; the file is created
+  by the first record and existing records are never edited.
 - Runs the opencode agent:
   ``opencode run --model <model> --dir <root> [--auto] --title 'ingest: <wiki_name>' [--session <session_id>] <message>``
   with the whole rendered instruction as one message; ``--dir <root>`` makes
@@ -135,6 +142,38 @@ Semantics of ``diff_file``
   (there is no wiki fallback here; the fallback stays only in the two CLIs).
   A same-named right item of a different kind counts as absent.
 - ``*_translation`` wikis are out of scope.
+
+Semantics of ``lint``
+---------------------
+- Validates that ``wikis/<wiki_name>/`` exists under the root (the error lists
+  the available wikis), then runs the applicable verification probes as
+  subprocesses with the resolved root as each probe's positional root
+  argument; every probe's output streams to the terminal. The probe scripts
+  and their report files are resolved next to this script under
+  ``etc/probes/`` — the probes write their reports next to themselves
+  regardless of the root.
+- ``etc/probes/probe_corpus.py`` (always): findings = the sum of the counts
+  of ``probe_corpus.report.json``, excluding the informational codes
+  ``relation.is_correct_false`` and ``entity.shadows_base_same`` /
+  ``entity.shadows_base_divergent`` (facts, not violations).
+- ``etc/probes/probe_sat.py`` (always): its output is captured to parse the
+  ``classes: N, unsatisfiable: M`` and ``instances: N, unsatisfiable: M``
+  lines of the ``=== as committed`` block (the first line of each kind) and
+  echoed; findings = the two unsatisfiable counts. A missing line is an
+  invocation error, not a clean pass.
+- ``etc/probes/probe_pipeline.py`` (only when the wiki carries the pipeline
+  structure — the ``entities``, ``relations``, ``examples`` and
+  ``generated_docs/example_discussion`` folders, the same structure the
+  probe itself requires; otherwise skipped with a note): findings = every
+  key of ``probe_pipeline.report.json`` outside the informational set (the
+  totals and stats keys, ``PIPELINE_INFO_KEYS``) with a non-empty value.
+- Exit codes: ``0`` — no findings; ``1`` — findings present (the gate: the
+  non-vacuous failure form of the probes' always-zero exits); ``2`` —
+  invocation error (a probe exited non-zero, crashed, is missing, or its
+  report or output could not be parsed).
+- The informational exclusion lists (``CORPUS_INFO_CODES``,
+  ``PIPELINE_INFO_KEYS``) must track the probes: a new issue key counts
+  automatically, a new informational key has to be added to the set.
 """
 import argparse
 import json
@@ -159,6 +198,54 @@ from lib import wiki_corpus as wc
 INGEST_TEMPLATE = "etc/instructions/ingest-entities.j2"
 
 UPDATE_PERSPECTIVE_TEMPLATE = "etc/instructions/update-perspective-of-consideration.j2"
+
+PROBES_DIR = Path(__file__).resolve().parent / "probes"
+
+CORPUS_PROBE = "probe_corpus.py"
+
+SAT_PROBE = "probe_sat.py"
+
+PIPELINE_PROBE = "probe_pipeline.py"
+
+CORPUS_REPORT = "probe_corpus.report.json"
+
+PIPELINE_REPORT = "probe_pipeline.report.json"
+
+CORPUS_INFO_CODES = {
+    "relation.is_correct_false",
+    "entity.shadows_base_same",
+    "entity.shadows_base_divergent",
+}
+
+PIPELINE_STRUCTURE = (
+    "entities",
+    "relations",
+    "examples",
+    "generated_docs/example_discussion",
+)
+
+PIPELINE_INFO_KEYS = {
+    "instances_by_class",
+    "schemas_used_by_entities",
+    "concerns_total",
+    "hypotheses_total",
+    "problems_total",
+    "escalates",
+    "notEscalates",
+    "discussion_files",
+    "frontmatter_concern_problem_pairs",
+    "frontmatter_pairs_present_as_relation_files",
+    "examples_total",
+    "example_item_stats",
+    "example_issue_kinds",
+    "example_issues_sample",
+    "wikidata_entities_with_QID",
+    "isEscalated_flags_in_frontmatter",
+}
+
+SAT_LINE_RE = re.compile(
+    r"^(classes|instances):\s*\d+,\s*unsatisfiable:\s*(\d+)\s*$", re.M
+)
 
 HAS_PART_SCHEMA = "hasPart_schema"
 
@@ -273,6 +360,74 @@ def find_opencode_session(opencode, title, directory):
         if session.get("title") == title and session.get("directory") == directory:
             return str(session["id"])
     return None
+
+
+def run_probe(probe_path, wiki_name, capture=False):
+    """Run one verification probe as a subprocess with the resolved root
+    passed as the probe's positional root argument. The probe's output streams
+    to the terminal, or is captured and echoed under ``capture``. A non-zero
+    exit is an invocation error, not a finding.
+    """
+    command = [sys.executable, str(probe_path), "--wiki", wiki_name, str(ROOT)]
+    print(f"running: {shlex.join(command)}", file=sys.stderr)
+    result = subprocess.run(command, capture_output=capture, text=True)
+    if capture and result.stdout:
+        print(result.stdout, end="")
+    if result.returncode != 0:
+        detail = f": {result.stderr.strip()}" if capture and result.stderr else ""
+        raise wc.CorpusError(
+            f"{probe_path.name} exited with code {result.returncode} "
+            f"while checking wiki '{wiki_name}'{detail}"
+        )
+    return result
+
+
+def read_probe_report(report_path):
+    """The JSON report a probe writes next to itself; a missing or unreadable
+    report is an invocation error.
+    """
+    if not report_path.is_file():
+        raise wc.CorpusError(f"probe report '{report_path}' not found")
+    try:
+        with open(report_path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        raise wc.CorpusError(f"cannot read probe report '{report_path}': {e}")
+
+
+def probe_sat_findings(result):
+    """The unsatisfiable counts of the probe's report: the first
+    ``classes: N, unsatisfiable: M`` and ``instances: N, unsatisfiable: M``
+    lines of its stdout. A missing line is an invocation error, not a clean
+    pass.
+    """
+    counts = {}
+    for kind, number in SAT_LINE_RE.findall(result.stdout or ""):
+        counts.setdefault(kind, int(number))
+    if set(counts) != {"classes", "instances"}:
+        raise wc.CorpusError(
+            "probe_sat.py stdout has no parseable "
+            "'classes/instances: N, unsatisfiable: M' lines"
+        )
+    return counts["classes"] + counts["instances"]
+
+
+def violation_size(value):
+    """The finding count a report value stands for: the length of a list or a
+    mapping, the number itself for a count."""
+    if isinstance(value, (list, dict)):
+        return len(value)
+    return value
+
+
+def findings_suffix(violations):
+    """The `` (code: count, ...)`` summary detail of a findings line."""
+    if not violations:
+        return ""
+    detail = ", ".join(
+        f"{key}: {violation_size(value)}" for key, value in sorted(violations.items())
+    )
+    return f" ({detail})"
 
 
 def cmd_ingest(args):
@@ -608,6 +763,61 @@ def cmd_diff_file(args):
     return 0
 
 
+def cmd_lint(args):
+    wikis_dir = ROOT / "wikis"
+    if not wikis_dir.is_dir():
+        raise wc.CorpusError(f"no 'wikis/' folder under root '{ROOT}'")
+    wiki_dir = wikis_dir / args.wiki_name
+    if not wiki_dir.is_dir():
+        available = ", ".join(
+            sorted(entry.name for entry in wikis_dir.iterdir() if entry.is_dir())
+        )
+        raise wc.CorpusError(
+            f"wiki '{args.wiki_name}' not found under '{wikis_dir}' "
+            f"(available wikis: {available})"
+        )
+    corpus_probe = PROBES_DIR / CORPUS_PROBE
+    sat_probe = PROBES_DIR / SAT_PROBE
+    pipeline_probe = PROBES_DIR / PIPELINE_PROBE
+    for probe in (corpus_probe, sat_probe, pipeline_probe):
+        if not probe.is_file():
+            raise wc.CorpusError(f"probe script '{probe}' not found")
+    findings = 0
+    run_probe(corpus_probe, args.wiki_name)
+    counts = read_probe_report(PROBES_DIR / CORPUS_REPORT).get("counts")
+    if not isinstance(counts, dict):
+        raise wc.CorpusError(
+            f"'{PROBES_DIR / CORPUS_REPORT}' has no 'counts' mapping"
+        )
+    violations = {
+        code: count
+        for code, count in counts.items()
+        if code not in CORPUS_INFO_CODES and count
+    }
+    corpus_total = sum(violation_size(count) for count in violations.values())
+    print(f"probe_corpus: {corpus_total} findings{findings_suffix(violations)}")
+    findings += corpus_total
+    sat_result = run_probe(sat_probe, args.wiki_name, capture=True)
+    sat_total = probe_sat_findings(sat_result)
+    print(f"probe_sat: {sat_total} unsatisfiable (classes + instances)")
+    findings += sat_total
+    if all((wiki_dir / part).is_dir() for part in PIPELINE_STRUCTURE):
+        run_probe(pipeline_probe, args.wiki_name)
+        report = read_probe_report(PROBES_DIR / PIPELINE_REPORT)
+        violations = {
+            key: value
+            for key, value in report.items()
+            if key not in PIPELINE_INFO_KEYS and value
+        }
+        pipeline_total = len(violations)
+        print(f"probe_pipeline: {pipeline_total} findings{findings_suffix(violations)}")
+        findings += pipeline_total
+    else:
+        print("probe_pipeline: skipped (the wiki carries no pipeline structure)")
+    print(f"lint '{args.wiki_name}': {findings} findings")
+    return 0 if findings == 0 else 1
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="wiki_ctl.py",
@@ -726,6 +936,13 @@ def build_parser():
     )
     diff_file_cmd.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     diff_file_cmd.set_defaults(func=cmd_diff_file)
+    lint = sub.add_parser(
+        "lint",
+        help="run the applicable verification probes for a wiki and fail on findings (the gate form of the probes)",
+    )
+    lint.add_argument("wiki_name", help="wiki folder name under wikis/")
+    lint.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    lint.set_defaults(func=cmd_lint)
     return parser
 
 
