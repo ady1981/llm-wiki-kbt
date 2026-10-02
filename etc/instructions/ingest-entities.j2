@@ -3,9 +3,9 @@ For {{wiki_name}} wiki.
 - loop until the information is not fully interpreted (the full text is not covered):
   - identify entities in the text:
     - for every new {entity} candidate:
-      - consider a hypothesis: 'The necessity for the creation of the {entity} is justified'
+      - consider a proposition: 'The necessity for the creation of the {entity} is justified'
       - verify the proposition and write the result into {{reasoning_log_filepath}} as YAML in accordance with '@wikis/meta_ontology/etc/reasoning_log_schema.json' JSON Schema
-      - if the hypothesis is:
+      - if the proposition is:
         - true:
           - if the {entity} is an instance?:
             - false: create an extra class entity for the {entity} in the wiki (including meta.sources with the used passage and file reference, and accidentalAttributes.definitionMethodStack.<the entity's own name> naming an existing 'entity definition method' entity)
@@ -27,4 +27,4 @@ For {{wiki_name}} wiki.
 - read only files in {{wiki_name}} wiki and meta_ontology wiki and don't read other files
 - don't read the git history
 - don't do action which is not covered by the provided explicit instructions
-- don't ask questions. If you cannot run without a selected decision write the questions into stderr stream and exit abnormally
+{{extra_instructions}}

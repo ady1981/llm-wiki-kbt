@@ -11,7 +11,7 @@ Requirements
 
 Usage
 -----
-    ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' [--model '<provider/model>'] [--reasoning-log <path>] [--output-details <text>] [--auto|--no-auto] [--continue] [--dry-run] [--root <path>]
+    ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' [--model '<provider/model>'] [--reasoning-log <path>] [--output-details <text>] [--no-auto|--auto] [--extra-instructions <text>] [--continue] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>' [--model '<provider/model>'] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py get_perspective '<wiki_name>' [--format yaml|json] [--root <path>]
     ./etc/wiki_ctl.py diff_file --left-file '<items.yaml>' --right-file '<items.yaml>' --wiki <wiki> [--format yaml|json] [--root <path>]
@@ -21,6 +21,7 @@ Usage
     ./etc/wiki_ctl.py ingest personal_life_management notes.md --reasoning-log /tmp/ingest.json
     ./etc/wiki_ctl.py ingest euclidean_geometry wikis/euclidean_geometry/examples/001-i1-equilateral.yaml
     ./etc/wiki_ctl.py ingest mathematics paper.md --output-details 'into the folder wikis/mathematics/examples/ as a review draft' --root .
+    ./etc/wiki_ctl.py ingest personal_life_management notes.md --auto --extra-instructions '- ask no questions'
     ./etc/wiki_ctl.py update_perspective euclidean_geometry instruction.md --dry-run
     ./etc/wiki_ctl.py get_perspective euclidean_geometry --format json
     ./etc/wiki_ctl.py diff_file --left-file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --right-file wikis/euclidean_geometry/examples/004-i47-pythagorean.yaml --wiki euclidean_geometry
@@ -45,8 +46,8 @@ Semantics of ``ingest``
 - ``--output-details`` text is substituted verbatim; the default phrase tells
   the agent to write the new items into the wiki folders of the wiki
   (``entities/``, ``relations/{relation_type}/``, ``schemas/``).
-- Runs the opencode agent in batch mode:
-  ``opencode run --model <model> --dir <root> --auto --title 'ingest: <wiki_name>' [--session <session_id>] <message>``
+- Runs the opencode agent:
+  ``opencode run --model <model> --dir <root> [--auto] --title 'ingest: <wiki_name>' [--session <session_id>] <message>``
   with the whole rendered instruction as one message; ``--dir <root>`` makes
   opencode load the root ``AGENTS.md`` as the system instruction. The run
   streams to the terminal and its exit code is propagated; the exact command
@@ -54,9 +55,16 @@ Semantics of ``ingest``
   to stderr before the run, and the reasoning log path again after it.
 - ``--model`` (default ``deepseek/deepseek-flash``) is the opencode LLM model
   id (``<provider>/<model>``) passed to ``opencode run --model``.
-- ``--auto`` (the default) auto-approves permissions that are not explicitly
-  denied: a batch run cannot answer permission prompts and the ingest agent
-  must write wiki files; ``--no-auto`` omits the flag.
+- ``--no-auto`` (the default) runs opencode in interactive mode: the ``--auto``
+  flag is omitted.
+- ``--auto`` auto-approves permissions that are not explicitly denied and adds
+  the default ``{{extra_instructions}}`` text telling the agent not to ask
+  questions (writing any unresolved questions to stderr and exiting abnormally
+  instead); a batch run cannot answer permission prompts and the ingest agent
+  must write wiki files.
+- ``{{extra_instructions}}`` defaults to the ``--auto`` text under ``--auto``
+  and to the empty string under ``--no-auto``; ``--extra-instructions``
+  overrides that default with the given text.
 - ``--continue`` continues the wiki's existing opencode session: the session is
   searched by the title ``ingest: <wiki_name>`` with ``opencode session list
   --format json`` (run in the root directory, the same project scope as the
@@ -155,6 +163,11 @@ UPDATE_PERSPECTIVE_TEMPLATE = "etc/instructions/update-perspective-of-considerat
 HAS_PART_SCHEMA = "hasPart_schema"
 
 TEMPLATE_VARIABLE_RE = re.compile(r"\{\{\s*(\w+)\s*\}\}")
+
+AUTO_EXTRA_INSTRUCTIONS = (
+    "- don't ask questions. If you cannot run without a selected decision "
+    "write the questions into stderr stream and exit abnormally"
+)
 
 
 class LiteralStr(str):
@@ -288,6 +301,12 @@ def cmd_ingest(args):
         if args.output_details is not None
         else default_output_details(args.wiki_name)
     )
+    if args.extra_instructions is not None:
+        extra_instructions = args.extra_instructions
+    elif args.auto:
+        extra_instructions = AUTO_EXTRA_INSTRUCTIONS
+    else:
+        extra_instructions = ""
     message = render_template(
         template_text,
         {
@@ -295,6 +314,7 @@ def cmd_ingest(args):
             "content_filepath": str(content_path),
             "reasoning_log_filepath": str(reasoning_log),
             "output_details": output_details,
+            "extra_instructions": extra_instructions,
         },
         template_path,
     )
@@ -622,8 +642,13 @@ def build_parser():
     ingest.add_argument(
         "--auto",
         action=argparse.BooleanOptionalAction,
-        default=True,
-        help="pass --auto to opencode run: auto-approve permissions that are not explicitly denied (a batch run cannot answer permission prompts)",
+        default=False,
+        help="pass --auto to opencode run: auto-approve permissions that are not explicitly denied and use the default non-interactive {{extra_instructions}}; by default (--no-auto) opencode runs interactively",
+    )
+    ingest.add_argument(
+        "--extra-instructions",
+        default=None,
+        help="text substituted for {{extra_instructions}} in the instruction template, overriding the --auto/--no-auto default",
     )
     ingest.add_argument(
         "--continue",
