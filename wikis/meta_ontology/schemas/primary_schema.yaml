@@ -120,7 +120,7 @@
         attribute: meta
         JSONSchema:
           description: |
-            The meta parameters of the entity: item-level annotations that do not affect the entity's identity and are not inherited along the parent chains (unlike `essentialAttributes` and `accidentalAttributes`). The object may be empty; child entity schemas specify the concrete meta keys as extra JSONSchema extensions (`allowExtraRuleParameterJSONSchema`). Typical keys are `entityNamespace` and `admitsDirectInstances` (see `NSEntity_schema`).
+            The meta parameters of the entity: item-level annotations that do not affect the entity's identity and are not inherited along the parent chains (unlike `essentialAttributes` and `accidentalAttributes`). The object may be empty; child entity schemas specify the concrete meta keys as extra JSONSchema extensions (`allowExtraRuleParameterJSONSchema`).
           type: object
           properties:
             sources:
@@ -147,6 +147,7 @@
                 required: [passage, reference]
                 additionalProperties: false
           additionalProperties: true
+
 - name: relation_schema
   extends: item_schema
   kind: relation
