@@ -40,7 +40,7 @@ engine, concept semantics, systems, and the principles/arguments/laws of reasoni
 Perspective framework:
 
 - perspective of consideration
-- logical perspective of consideration
+- classical logic perspective of consideration
 - scientific perspective of consideration
 - common sense
 - viewpoint

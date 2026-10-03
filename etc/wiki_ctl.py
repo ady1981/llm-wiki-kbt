@@ -39,7 +39,7 @@ Semantics of ``create_wiki``
   wikis) and that the template folder ``etc/wiki-template/`` exists.
 - Copies the template folder into ``wikis/<wiki_name>/`` as is: the
   ``wiki_config.yaml`` (already linking the base ``meta_ontology`` schemas and
-  the base ``logical perspective of consideration.yaml``) and the
+  the base ``classical logic perspective of consideration.yaml``) and the
   ``.gitkeep``-anchored empty folders ``entities/``, ``examples/``,
   ``relations/``, ``schemas/`` and ``raw/documents/``. A pure scaffolding
   step: no opencode run, no ``log.md`` record (the log records ingested
