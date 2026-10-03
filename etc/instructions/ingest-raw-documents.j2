@@ -1,0 +1,12 @@
+For {{wiki_name}} wiki.
+- read `wikis/{{wiki_name}}/log.md` (every document is new when the file does not exist) and list the documents in `wikis/{{wiki_name}}/raw/documents/` (every file is a document; a hidden placeholder like `.gitkeep` is not)
+- find the new documents: a document is new when no retained record of `wikis/{{wiki_name}}/log.md` references its path in the `content file` bullet (compare resolved paths)
+- ingest the new documents one by one, in sorted name order; per document run one full ingest cycle and only then proceed to the next document:
+  - a textual document (`.txt` or `.md`) is ingested as is; a document in any other format is first converted into an equivalent `.md` document written into `wikis/{{wiki_name}}/raw/converted/<the document's base name>.md` (create the folder when it is absent; the folder holds agent-created conversions, only `raw/documents/` is read-only), and the conversion is ingested; never edit, rename or delete a document in `wikis/{{wiki_name}}/raw/documents/`
+  - apply the per-document steps of the instruction file `etc/instructions/ingest-entities.j2` with the per-document values: the content file = the document (textual) or its conversion (non-textual); the reasoning log = `temp/wiki_ingest_<wiki>_<YYYYMMDD-HHMMSS>_<the document's base name>.json`; the output details = {{output_details}}; the extra instructions = empty
+  - the `log.md` record of the cycle: `content file` = the original raw document path (repo-relative `wikis/{{wiki_name}}/raw/documents/<name>`); for a converted document append the conversion path into the `notes` bullet
+- rotate `wikis/{{wiki_name}}/log.md`: keep the last 150 records and delete the older records (the rotation is also the last step of every applied ingest cycle)
+- read only files in {{wiki_name}} wiki and meta_ontology wiki and the instruction file `etc/instructions/ingest-entities.j2`, and don't read other files
+- don't read the git history
+- don't do action which is not covered by the provided explicit instructions
+{{extra_instructions}}

@@ -33,7 +33,7 @@ MO = ROOT / "wikis" / "meta_ontology"
 # the pipeline structure the probe reads; a wiki without it is not a pipeline wiki
 _missing = [str(p.relative_to(ROOT)) for p in
             (SC, SC / "entities", SC / "relations", SC / "examples",
-             SC / "generated_docs" / "example_discussion") if not p.is_dir()]
+             SC / "generated" / "example_discussion") if not p.is_dir()]
 if _missing:
     sys.exit(f"error: --wiki '{args.wiki}' does not carry the pipeline structure "
              f"(missing: {', '.join(_missing)})")
@@ -119,7 +119,7 @@ out["problems_without_any_escalation_relation"] = len(probs - linked_p)
 fm_pairs = []
 broken = []
 fm_flag = {}
-disc_dir = SC / "generated_docs" / "example_discussion"
+disc_dir = SC / "generated" / "example_discussion"
 for f in sorted(disc_dir.glob("*.md")):
     t = f.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n", t, re.S)
@@ -214,7 +214,7 @@ out["example_issue_kinds"] = dict(Counter(re.sub(r"'[^']*'|\"[^\"]*\"|^[^:]+: ",
 out["example_issues_sample"] = ex_issues[:25]
 
 # ---- generated tables vs entities
-wd = (MO / "generated_docs" / "wikidata" / "wikidata_table.md").read_text(encoding="utf-8")
+wd = (MO / "generated" / "wikidata" / "wikidata_table.md").read_text(encoding="utf-8")
 entity_qids = {n: qids_of((y(MO / "entities" / f"{n}.yaml").get("essentialAttributes") or {}))
                for n in base_entities}
 with_qid = {n for n, qs in entity_qids.items() if qs}
@@ -256,7 +256,7 @@ out["wikidata_QID_shared_by_several_entities"] = {
     q: v for q, v in qids.items() if len({_find(n) for n in v}) > 1
 }
 out["wikidata_QID_malformed"] = sorted(q for q in qids if not re.fullmatch(r"Q[1-9]\d*", str(q)))
-gi = (MO / "generated_docs" / "grouping" / "index.md").read_text(encoding="utf-8")
+gi = (MO / "generated" / "grouping" / "index.md").read_text(encoding="utf-8")
 out["grouping_index_entities_not_mentioned"] = sorted(n for n in base_entities if n not in gi)[:40]
 
 dest = Path(__file__).with_name("probe_pipeline.report.json")

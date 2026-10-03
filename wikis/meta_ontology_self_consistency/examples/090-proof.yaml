@@ -3,9 +3,7 @@
   schema: entity_schema
   definition: Euclid's deductive demonstration that there are infinitely many primes, assuming a finite list of all primes and deriving a new prime divisor
   description: |
-    - A proof instance under the logical perspective of consideration
     - Its premises are previously established propositions and its conclusion is the proved proposition
-    - Classified as an instance of proof
   essentialAttributes:
     isDeductivelyValid: true
 
@@ -21,9 +19,6 @@
   kind: entity
   schema: entity_schema
   definition: The previously established proposition that every integer greater than one is divisible by some prime, used as a premise of the proof
-  description: |
-    - A premise instance under the logical perspective of consideration
-    - Classified as an instance of premise
   essentialAttributes:
     isPropositionalAtomic: true
 
@@ -40,9 +35,7 @@
   schema: entity_schema
   definition: The proposition that there are infinitely many primes, which the proof sets out to establish
   description: |
-    - The thesis instance under the logical perspective of consideration
     - Also the conclusion of the proof
-    - Classified as an instance of thesis and of conclusion
   essentialAttributes:
     isPropositionalAtomic: true
 
@@ -67,9 +60,7 @@
   schema: entity_schema
   definition: The rule of inference from a universally quantified statement to its instance for a particular object, applied in the proof
   description: |
-    - A rule of inference instance under the logical perspective of consideration
     - Sound: what holds for all individuals holds for each of them
-    - Classified as an instance of rule of inference
   essentialAttributes:
     isSound: true
 
@@ -142,9 +133,7 @@
   schema: proposition_schema
   definition: The supposition that there are only finitely many primes, assumed for the sake of the reductio and refuted by the derivation.
   description: |
-    - A proposition instance under the logical perspective of consideration
     - The temporary supposition of the reductio argument, used as a premise
-    - Classified as an instance of premise
   essentialAttributes:
     isPropositionalAtomic: true
 
@@ -177,7 +166,6 @@
   schema: rule_of_inference_schema
   definition: The rule of inference by which a proposition is established by deriving a contradiction from its denial — applied to refute the supposition of finitely many primes.
   description: |
-    - A rule of inference instance under the logical perspective of consideration
     - Sound: if a contradiction follows from a proposition, the proposition is false
   essentialAttributes:
     isSound: true
@@ -211,9 +199,7 @@
   schema: proof_schema
   definition: A conditional proof of "p implies r" from the premises "p implies q" and "q implies r", assuming p, deriving r by modus ponens and discharging the assumption.
   description: |
-    - A proof instance under the logical perspective of consideration
     - A propositional argument: its reasoning is carried out under the temporary assumption p
-    - Classified as an instance of proof
   essentialAttributes:
     isDeductivelyValid: true
 
@@ -238,9 +224,7 @@
   schema: proposition_schema
   definition: The proposition "p implies r" — the thesis and conclusion of the conditional proof.
   description: |
-    - A thesis instance under the logical perspective of consideration
     - Also the conclusion of the conditional proof
-    - Classified as an instance of thesis and of conclusion
   essentialAttributes:
     isPropositionalAtomic: true
 
@@ -264,8 +248,6 @@
   kind: entity
   schema: proposition_schema
   definition: The premise "p implies q" of the conditional proof.
-  description: |
-    - A premise instance under the logical perspective of consideration
   essentialAttributes:
     isPropositionalAtomic: true
 
@@ -281,8 +263,6 @@
   kind: entity
   schema: proposition_schema
   definition: The premise "q implies r" of the conditional proof.
-  description: |
-    - A premise instance under the logical perspective of consideration
   essentialAttributes:
     isPropositionalAtomic: true
 
@@ -299,7 +279,6 @@
   schema: proposition_schema
   definition: The temporary assumption p, made for the sake of the conditional argument and discharged when the subproof closes.
   description: |
-    - A premise instance under the logical perspective of consideration
     - Assumed for the sake of argument and later discharged by implication introduction
   essentialAttributes:
     isPropositionalAtomic: true
@@ -335,7 +314,6 @@
   schema: rule_of_inference_schema
   definition: The modus ponens rule of inference — from a conditional and its antecedent, infer the consequent — applied in the conditional proof.
   description: |
-    - A rule of inference instance under the logical perspective of consideration
     - Sound: if "p implies q" and p are true, q is true
   essentialAttributes:
     isSound: true
@@ -353,7 +331,6 @@
   schema: rule_of_inference_schema
   definition: The implication introduction rule of inference — from a subproof deriving r under the assumption p, infer "p implies r" — applied to discharge the assumption.
   description: |
-    - A rule of inference instance under the logical perspective of consideration
     - Sound: a derivation of r under the assumption p establishes "p implies r"
   essentialAttributes:
     isSound: true

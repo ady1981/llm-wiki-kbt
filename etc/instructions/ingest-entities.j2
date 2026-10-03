@@ -3,9 +3,9 @@ For {{wiki_name}} wiki.
 - loop until the information is not fully interpreted (the full text is not covered):
   - identify entities in the text:
     - for every new {entity} candidate:
-      - consider a hypothesis: 'The necessity for the creation of the {entity} is justified'
+      - consider a proposition: 'The necessity for the creation of the {entity} is justified'
       - verify the proposition and write the result into {{reasoning_log_filepath}} as YAML in accordance with '@wikis/meta_ontology/etc/reasoning_log_schema.json' JSON Schema
-      - if the hypothesis is:
+      - if the proposition is:
         - true:
           - if the {entity} is an instance?:
             - false: create an extra class entity for the {entity} in the wiki (including meta.sources with the used passage and file reference, and accidentalAttributes.definitionMethodStack.<the entity's own name> naming an existing 'entity definition method' entity)
@@ -24,7 +24,12 @@ For {{wiki_name}} wiki.
           - create extra relation schema item (if it is necessary) and relation item (if it is necessary) for the {relation} in the wiki
           - if the {relation} is asserted between instance-level entities: append the used passage into the {domain} and {range} entities into the 'description' field. Also append the info into the 'meta.sources' field of the entities
 - write the new items {{output_details}}
+- append one record about this ingest into `wikis/{{wiki_name}}/log.md` (the record format is stated in the root AGENTS.md, the 'wikis/{wiki}/log.md' format section):
+  - a `## <YYYY-MM-DD HH:MM> — ingest '<content file name>'` heading with the UTC date and time of this run
+  - the fixed-label bullets: `content file` (the ingested file path), `created entity items`, `created relation items`, `created schema items` (the paths of the item files this run created: `entities/<name>.yaml`, `relations/{relation_type}/<name>.yaml`, `schemas/<name>.yaml`), `updated entity items` (the entity files whose `description` or `meta.sources` was appended), `reasoning log` ({{reasoning_log_filepath}})
+  - omit the bullets with no entries; append the record at the end of the file; create the file with the first record; never edit or reorder the existing records
+- rotate `wikis/{{wiki_name}}/log.md`: keep the last 150 records (the most recent 150 headings with their bullets) and delete the older records; do this as the last step, after appending the record
 - read only files in {{wiki_name}} wiki and meta_ontology wiki and don't read other files
 - don't read the git history
 - don't do action which is not covered by the provided explicit instructions
-- don't ask questions. If you cannot run without a selected decision write the questions into stderr stream and exit abnormally
+{{extra_instructions}}

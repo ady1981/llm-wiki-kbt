@@ -3,10 +3,7 @@
   schema: observation_schema
   definition: The observation of a white swan at Lake Zurich on 2024-01-15
   description: |
-    - An observation instance under the logical perspective of consideration
     - Serves as evidence; becomes a premise only when propositionally formulated
-    - Has essential features: isIndividualCase, observedProperty, observedValue, species, location, observationDate
-    - Has accidental features: observer, weatherConditions, timeOfDay
   essentialFeatures:
     isIndividualCase: true
     observedProperty: swan_color
@@ -24,10 +21,7 @@
   schema: observation_schema
   definition: The observation of a white swan at Lake Geneva on 2024-02-20
   description: |
-    - An observation instance under the logical perspective of consideration
     - Serves as evidence; becomes a premise only when propositionally formulated
-    - Has essential features: isIndividualCase, observedProperty, observedValue, species, location, observationDate
-    - Has accidental features: observer, weatherConditions, timeOfDay
   essentialFeatures:
     isIndividualCase: true
     observedProperty: swan_color
@@ -45,10 +39,7 @@
   schema: observation_schema
   definition: The observation of a white swan at Lake Constance on 2024-03-10
   description: |
-    - An observation instance under the logical perspective of consideration
     - Serves as evidence; becomes a premise only when propositionally formulated
-    - Has essential features: isIndividualCase, observedProperty, observedValue, species, location, observationDate
-    - Has accidental features: observer, weatherConditions, timeOfDay
   essentialFeatures:
     isIndividualCase: true
     observedProperty: swan_color
@@ -66,9 +57,7 @@
   schema: entity_schema
   definition: 'The propositional formulation of swan_observation_1 as a premise: "The swan observed at Lake Zurich on 2024-01-15 is white"'
   description: |
-    - A premise instance under the logical perspective of consideration
     - The propositional formulation of swan_observation_1
-    - Classified as an instance of premise
 
 - name: all_observed_swans_are_white_premise_1 instanceOf premise
   kind: relation
@@ -93,9 +82,7 @@
   schema: entity_schema
   definition: 'The propositional formulation of swan_observation_2 as a premise: "The swan observed at Lake Geneva on 2024-02-20 is white"'
   description: |
-    - A premise instance under the logical perspective of consideration
     - The propositional formulation of swan_observation_2
-    - Classified as an instance of premise
 
 - name: all_observed_swans_are_white_premise_2 instanceOf premise
   kind: relation
@@ -120,9 +107,7 @@
   schema: entity_schema
   definition: 'The propositional formulation of swan_observation_3 as a premise: "The swan observed at Lake Constance on 2024-03-10 is white"'
   description: |
-    - A premise instance under the logical perspective of consideration
     - The propositional formulation of swan_observation_3
-    - Classified as an instance of premise
 
 - name: all_observed_swans_are_white_premise_3 instanceOf premise
   kind: relation
@@ -147,9 +132,7 @@
   schema: entity_schema
   definition: A specific instance of the induction principle — enumerative induction that justifies generalizing from observed instances to a universal generalization
   description: |
-    - An inference principle instance under the logical perspective of consideration
     - Specifically the enumerative induction principle
-    - Classified as an instance of induction principle
 
 - name: induction_principle_instance instanceOf induction principle
   kind: relation
@@ -164,10 +147,7 @@
   schema: induction_law_schema
   definition: The induction law "All swans are white" established through enumerative induction from multiple observations of white swans
   description: |
-    - An induction law instance under the logical perspective of consideration
     - Established through enumerative induction from observations
-    - Has essential features: generalizedEssentialAttributes (swan_color, species), lawStatement, inductionType, numberOfSupportingObservations
-    - Has accidental features: establishedDate, establishedBy, confidenceLevel, knownCounterexamples
     - Must have hasObservation links to supporting observations (Guard 2)
     - Must have appliesInferencePrinciple link to induction principle (Guard 3)
   essentialFeatures:
@@ -276,10 +256,7 @@
   schema: induction_law_schema
   definition: Kepler's first law of planetary motion — planets orbit the Sun in ellipses with the Sun at one focus, historically induced from Tycho Brahe's observational data
   description: |
-    - An induction law instance under the logical perspective of consideration
     - Historically established through eliminative induction from observational data
-    - Has essential features: generalizedEssentialAttributes, lawStatement, inductionType, numberOfSupportingObservations
-    - Has accidental features: historicalOrigin, basedOnDataFrom, supersededBy
   essentialFeatures:
     generalizedEssentialAttributes:
       - orbital_shape
@@ -323,10 +300,7 @@
   schema: induction_law_schema
   definition: Ohm's law — the current through a conductor between two points is directly proportional to the voltage across the two points, induced from experimental measurements
   description: |
-    - An induction law instance under the logical perspective of consideration
     - Established through experimental induction from controlled measurements
-    - Has essential features: generalizedEssentialAttributes, lawStatement, inductionType, numberOfSupportingObservations
-    - Has accidental features: historicalOrigin, experimentalConditions, domainOfValidity
   essentialFeatures:
     generalizedEssentialAttributes:
       - voltage

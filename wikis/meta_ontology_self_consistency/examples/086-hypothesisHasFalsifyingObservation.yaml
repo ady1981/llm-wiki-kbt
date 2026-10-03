@@ -3,10 +3,8 @@
   schema: entity_schema
   definition: The hypothesis that low-dose aspirin prevents heart attacks, proposed as a candidate explanation for reduced cardiac events among regular users
   description: |
-    - A hypothesis instance under the logical perspective of consideration
     - A testable candidate awaiting evidential support
     - Supported by one line of evidence and falsified by another
-    - Classified as an instance of hypothesis
 
 - name: aspirin_prevents_heart_attack_hypothesis instanceOf hypothesis
   kind: relation
@@ -21,9 +19,7 @@
   schema: observation_schema
   definition: Observation that participants in a controlled trial who took low-dose aspirin had fewer heart attacks than those in the placebo group
   description: |
-    - An observation instance under the logical perspective of consideration
     - Evidence supporting the aspirin hypothesis
-    - Has essential features: isIndividualCase, observedProperty, observedValue
   essentialFeatures:
     isIndividualCase: true
     observedProperty: heart_attack_rate
@@ -42,9 +38,7 @@
   schema: observation_schema
   definition: Observation that regular low-dose aspirin users experienced increased gastrointestinal bleeding, counting against the overall benefit of the aspirin hypothesis
   description: |
-    - An observation instance under the logical perspective of consideration
     - Falsifying evidence for the aspirin hypothesis
-    - Has essential features: isIndividualCase, observedProperty, observedValue
   essentialFeatures:
     isIndividualCase: true
     observedProperty: adverse_effect_rate

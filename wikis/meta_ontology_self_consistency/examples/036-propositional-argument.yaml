@@ -3,11 +3,9 @@
   schema: entity_schema
   definition: A propositional argument applying the modus ponens inference rule — from the conditional "if it rains then the ground is wet" and the premise "it rains", derive the conclusion "the ground is wet"
   description: |
-    - A propositional argument instance under the logical perspective of consideration
     - An abstract reasoning structure composed of premises, an inference principle, and a conclusion
     - Propositions are treated as atomic units (each carries the isPropositionalAtomic essential attribute)
     - Validity depends solely on logical form — if premises are true, the conclusion must be true
-    - Classified as an instance of propositional argument
 
 - name: modus ponens argument instanceOf propositional argument
   kind: relation
@@ -22,9 +20,7 @@
   schema: proposition_schema
   definition: The premise "it rains" of the modus ponens propositional argument
   description: |
-    - A premise instance under the logical perspective of consideration
     - An atomic propositional premise of the modus ponens argument
-    - Classified as an instance of premise
   essentialAttributes:
     isPropositionalAtomic: true
 
@@ -41,9 +37,7 @@
   schema: proposition_schema
   definition: The conditional premise "if it rains then the ground is wet" of the modus ponens propositional argument
   description: |
-    - A premise instance under the logical perspective of consideration
     - An atomic propositional premise of the modus ponens argument
-    - Classified as an instance of premise
   essentialAttributes:
     isPropositionalAtomic: true
 
@@ -60,9 +54,7 @@
   schema: proposition_schema
   definition: The conclusion "the ground is wet" derived from the premises via the modus ponens inference rule
   description: |
-    - A conclusion instance under the logical perspective of consideration
     - Derived from the premises by applying the modus ponens inference rule
-    - Classified as an instance of conclusion
   essentialAttributes:
     isPropositionalAtomic: true
 
@@ -103,10 +95,8 @@
   schema: entity_schema
   definition: The modus ponens inference principle — from a conditional and its antecedent, infer the consequent — applied by the modus ponens argument
   description: |
-    - An inference principle instance under the logical perspective of consideration
     - Specifically the modus ponens deduction principle
     - Justifies the passage from premises to conclusion by entailment
-    - Classified as an instance of deduction principle
 
 - name: modus ponens inference principle instanceOf deduction principle
   kind: relation
