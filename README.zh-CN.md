@@ -56,8 +56,8 @@ llm-wiki-kbt 的做法是按照 Wiki 使用者看待信息的方式（使用者�
 
 ## 可能的应用
 
-- **编程智能体的领域记忆**——关于某个产品或某套基础设施技术栈（Kubernetes、PostgreSQL、OpenSearch）的 Wiki，智能体在动手之前先读它，做完之后再更新它。
 - **在错误代价高昂的领域中表示信息**（用于需要严格证明的决策）。
+- **编程智能体的领域记忆**——关于某个产品或某套基础设施技术栈（Kubernetes、PostgreSQL、OpenSearch）的 Wiki，智能体在动手之前先读它，做完之后再更新它。
 - **团队与其智能体共用的术语表**：每个术语只有一个定义，并注明所取的观点，还有一张可供新成员浏览的关系图。
 - **校验生成的文本**——把模型回答中的论断与 Wiki 中的关系相对照，标出其中与之矛盾的部分。
 - **结构化的研究笔记**——假说、观察和定律，并记录哪一条观察支持哪一条论断。
@@ -83,12 +83,33 @@ python wikis/meta_ontology/generated/overview-viz/generate_graph.py
 
 ## LLM Wiki 模式（Karpathy）与 llm-wiki-kbt 的差异
 
-TODO
+本仓库在其三层架构中实现了 [LLM Wiki 模式](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)（Karpathy，2026 年 4 月）：
+
+- **原始资料** —— `wikis/{wiki}/raw/documents/`：由人工维护的不可变层，对智能体只读（绝不编辑、重命名或删除）；非文本文件会被转换为等价的 `.md`，存放在 `wikis/{wiki}/raw/converted/`，并以转换结果进行 ingest；
+- **Wiki 层** —— 由智能体负责的层：以有类型的 YAML 条目写成的实体、关系和 schema；
+- **schema 层** —— 根目录的 `AGENTS.md`：让智能体成为有纪律的 Wiki 维护者的约定与工作流程。
+
+各项操作同样遵循该模式：**ingest**（放入 `raw/documents/` 的文件通过 `log.md` 发现——`ingest '<wiki>'` 会逐个 ingest 没有被任何保留日志记录引用的文件；非文本文件先转换再 ingest，每个文件生成一条 `log.md` 记录）、**lint**（每次 ingest 及每次改动语料后运行 `etc/wiki_ctl.py lint '<wiki>'`），以及按时间顺序只追加的 `log.md`。
+
+不同之处：
+
+- 页面是有类型的 YAML 条目（实体和关系），依据 schema、共用基础本体 `wikis/meta_ontology` 以及该 Wiki 的考察视角进行校验，而不是自由形式的 markdown 页面；
+- 实体由其本质属性的取值来确定，且属性取值是幂等的（禁止覆盖），因此智能体绝不重写已有论断——只能新增或扩展；
+- 矛盾与缺漏由程序（`etc/probes/`）依据 `AGENTS.md` 中陈述的规则检查，而不是在 lint 时由 LLM 判断；
+- 日志是有界的：只保留最近 150 条记录，因此发现窗口是有限的，人工维护者据此保持 `raw/documents/` 一致；
+- 没有 `index.md`：导航由语料本身计算得出（`etc/entity_ctl.py`、`etc/wiki_ctl.py get_perspective`、各 probe），而不是维护一个目录页面；
+- 查询不是智能体的操作：Wiki 通过只读的检查 CLI（`etc/entity_ctl.py`、`etc/relation_ctl.py`）来阅读。
 
 ## 现状
 
 处于早期阶段：基础本体的版本为 0.4.0。
-演绎推理内核尚未实现。
+
+已经可用（智能体操作）：
+- **ingest** —— 智能体按照 `AGENTS.md` 中的 ingest 指令，把 `wikis/{wiki}/raw/documents/` 中的新文档转化为 Wiki 的实体和关系；每次运行都会向 `wikis/{wiki}/log.md` 追加一条记录。
+- **lint** —— 智能体用 `etc/probes/` 中的 probe 检查语料（`etc/wiki_ctl.py lint '<wiki>'`）。probe 覆盖结构与部分 schema 规则；不覆盖完整的 JSON Schema 和领域公理，目前也没有 CI gate。
+
+计划中：
+- 演绎推理内核；目前只支持由 `etc/probes/probe_sat.py` 检查的一元片段。
 
 ## 许可证
 

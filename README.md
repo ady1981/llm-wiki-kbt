@@ -56,8 +56,8 @@ Also note:
 
 ## Possible uses
 
-- **Domain memory for a coding agent** — a wiki about a product or an infrastructure stack (Kubernetes, PostgreSQL, OpenSearch) that the agent reads before acting and updates afterwards.
 - **Representation of information in domains with a high cost of error** (for decision making that requires a rigorous proof).
+- **Domain memory for a coding agent** — a wiki about a product or an infrastructure stack (Kubernetes, PostgreSQL, OpenSearch) that the agent reads before acting and updates afterwards.
 - **A shared glossary** for a team and its agents: one definition per term, the viewpoint stated, a graph a newcomer can browse.
 - **Checking generated text** — the claims in a model's answer are compared with the relations in a wiki, and the contradicting ones are flagged.
 - **Research notes with structure** — hypotheses, observations and laws, with a record of which observation supports which claim.
@@ -103,7 +103,13 @@ What is done differently:
 ## Status
 
 Early stage: the base ontology is at version 0.4.0.
-The deductive reasoning kernel has not yet been implemented.
+
+Working now (agent operations):
+- **ingest** — the agent turns the new documents of `wikis/{wiki}/raw/documents/` into wiki entities and relations by following the ingest instruction in `AGENTS.md`; each run appends a record to `wikis/{wiki}/log.md`.
+- **lint** — the agent checks the corpus with the probes in `etc/probes/` (`etc/wiki_ctl.py lint '<wiki>'`). The probes cover the structure and part of the schema rules; they do not cover the full JSON Schema or the domain axioms, and there is no CI gate yet.
+
+Planned:
+- the deductive reasoning kernel; the only fragment currently supported is the monadic fragment checked by `etc/probes/probe_sat.py`.
 
 ## License
 
