@@ -11,6 +11,7 @@ Requirements
 
 Usage
 -----
+    ./etc/wiki_ctl.py create_wiki '<wiki_name>' [--root <path>]
     ./etc/wiki_ctl.py ingest '<wiki_name>' ['<content_filepath>'] [--model '<provider/model>'] [--reasoning-log <path>] [--output-details <text>] [--no-auto|--auto] [--extra-instructions <text>] [--continue] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>' [--model '<provider/model>'] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py get_perspective '<wiki_name>' [--format yaml|json] [--root <path>]
@@ -18,6 +19,7 @@ Usage
     ./etc/wiki_ctl.py lint '<wiki_name>' [--root <path>]
 
     # examples
+    ./etc/wiki_ctl.py create_wiki physics
     ./etc/wiki_ctl.py ingest euclidean_geometry --dry-run
     ./etc/wiki_ctl.py ingest personal_life_management notes.md --dry-run
     ./etc/wiki_ctl.py ingest personal_life_management notes.md --reasoning-log /tmp/ingest.json
@@ -28,6 +30,23 @@ Usage
     ./etc/wiki_ctl.py get_perspective euclidean_geometry --format json
     ./etc/wiki_ctl.py diff_file --left-file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml --right-file wikis/euclidean_geometry/examples/004-i47-pythagorean.yaml --wiki euclidean_geometry
     ./etc/wiki_ctl.py lint meta_ontology
+
+Semantics of ``create_wiki``
+----------------------------
+- Validates that ``wikis/`` exists under the root, that the wiki name is a
+  single folder name (no path separators, not ``.`` or ``..``), that
+  ``wikis/<wiki_name>/`` does not exist yet (the error lists the available
+  wikis) and that the template folder ``etc/wiki-template/`` exists.
+- Copies the template folder into ``wikis/<wiki_name>/`` as is: the
+  ``wiki_config.yaml`` (already linking the base ``meta_ontology`` schemas and
+  the base ``logical perspective of consideration.yaml``) and the
+  ``.gitkeep``-anchored empty folders ``entities/``, ``examples/``,
+  ``relations/``, ``schemas/`` and ``raw/documents/``. A pure scaffolding
+  step: no opencode run, no ``log.md`` record (the log records ingested
+  content files only); the wiki-local perspective of consideration instance,
+  extra schemas and the first items are added later by ``update_perspective``
+  and ``ingest``.
+- Prints the created wiki path and the copied entries to stdout.
 
 Semantics of ``ingest``
 -----------------------
@@ -223,6 +242,8 @@ INGEST_TEMPLATE = "etc/instructions/ingest-entities.j2"
 INGEST_RAW_TEMPLATE = "etc/instructions/ingest-raw-documents.j2"
 
 UPDATE_PERSPECTIVE_TEMPLATE = "etc/instructions/update-perspective-of-consideration.j2"
+
+WIKI_TEMPLATE = "etc/wiki-template"
 
 PROBES_DIR = Path(__file__).resolve().parent / "probes"
 
@@ -469,6 +490,35 @@ def raw_documents(raw_dir):
         for entry in sorted(raw_dir.iterdir())
         if not entry.name.startswith(".") and entry.is_file()
     ]
+
+
+def cmd_create_wiki(args):
+    wikis_dir = ROOT / "wikis"
+    if not wikis_dir.is_dir():
+        raise wc.CorpusError(f"no 'wikis/' folder under root '{ROOT}'")
+    wiki_name = args.wiki_name
+    if not wiki_name or wiki_name in (".", "..") or Path(wiki_name).name != wiki_name:
+        raise wc.CorpusError(
+            f"invalid wiki name '{wiki_name}': "
+            f"expected a single folder name under 'wikis/'"
+        )
+    target = wikis_dir / wiki_name
+    if target.exists():
+        available = ", ".join(
+            sorted(entry.name for entry in wikis_dir.iterdir() if entry.is_dir())
+        )
+        raise wc.CorpusError(
+            f"wiki '{wiki_name}' already exists under '{wikis_dir}' "
+            f"(available wikis: {available})"
+        )
+    template_path = ROOT / WIKI_TEMPLATE
+    if not template_path.is_dir():
+        raise wc.CorpusError(f"wiki template folder '{template_path}' not found")
+    shutil.copytree(template_path, target)
+    print(f"created wiki '{wiki_name}' at '{target}' from template '{template_path}'")
+    for path in sorted(target.rglob("*")):
+        print(f"  {path.relative_to(ROOT)}")
+    return 0
 
 
 def cmd_ingest(args):
@@ -887,6 +937,16 @@ def build_parser():
     )
     parser.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
     sub = parser.add_subparsers(dest="command", required=True)
+    create_wiki = sub.add_parser(
+        "create_wiki",
+        help="create a new wiki under wikis/ from the template etc/wiki-template (a pure scaffolding step, no opencode run)",
+    )
+    create_wiki.add_argument(
+        "wiki_name",
+        help="wiki folder name under wikis/ (must not exist yet)",
+    )
+    create_wiki.add_argument("--root", default=None, help="repository root (default: parent of etc/)")
+    create_wiki.set_defaults(func=cmd_create_wiki)
     ingest = sub.add_parser(
         "ingest",
         help="ingest into a wiki by running the opencode agent in batch mode: with a content file that one file, without it the wiki's new raw documents one by one (found via wikis/<wiki>/log.md)",
