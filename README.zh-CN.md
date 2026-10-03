@@ -74,11 +74,11 @@ llm-wiki-kbt 的做法是按照 Wiki 使用者看待信息的方式（使用者�
 
 各领域的 Wiki（Kubernetes、PostgreSQL、OpenSearch、LLM 提示词模式等）位于 `knowledge` 分支。
 
-基础本体的交互式关系图见 `wikis/meta_ontology/generated_docs/overview-viz/index.html`。重新生成的方法（在 Windows 上请先设置 `PYTHONUTF8=1`）：
+基础本体的交互式关系图见 `wikis/meta_ontology/generated/overview-viz/index.html`。重新生成的方法（在 Windows 上请先设置 `PYTHONUTF8=1`）：
 
 ```bash
 pip install pyyaml
-python wikis/meta_ontology/generated_docs/overview-viz/generate_graph.py
+python wikis/meta_ontology/generated/overview-viz/generate_graph.py
 ```
 
 ## LLM Wiki 模式（Karpathy）与 llm-wiki-kbt 的差异

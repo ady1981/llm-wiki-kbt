@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate concern -> problem escalation relations from discussion frontmatter.
 
-The frontmatter of `wikis/meta_ontology_self_consistency/generated_docs/example_discussion/*.md`
+The frontmatter of `wikis/meta_ontology_self_consistency/generated/example_discussion/*.md`
 is the source of truth for the `concern -> problem` links. This script:
 
 - reads every discussion's `concerns[].byProblems[]` pair;
@@ -21,7 +21,7 @@ from pathlib import Path
 import yaml
 
 SC = Path(__file__).resolve().parents[1]
-DISC = SC / "generated_docs/example_discussion"
+DISC = SC / "generated/example_discussion"
 REL = SC / "relations"
 
 PROBLEM_LINE = re.compile(r"^(\s*)- problem: \[(.+?)\]\s*$")

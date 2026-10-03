@@ -11,13 +11,14 @@ Requirements
 
 Usage
 -----
-    ./etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>' [--model '<provider/model>'] [--reasoning-log <path>] [--output-details <text>] [--no-auto|--auto] [--extra-instructions <text>] [--continue] [--dry-run] [--root <path>]
+    ./etc/wiki_ctl.py ingest '<wiki_name>' ['<content_filepath>'] [--model '<provider/model>'] [--reasoning-log <path>] [--output-details <text>] [--no-auto|--auto] [--extra-instructions <text>] [--continue] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>' [--model '<provider/model>'] [--dry-run] [--root <path>]
     ./etc/wiki_ctl.py get_perspective '<wiki_name>' [--format yaml|json] [--root <path>]
     ./etc/wiki_ctl.py diff_file --left-file '<items.yaml>' --right-file '<items.yaml>' --wiki <wiki> [--format yaml|json] [--root <path>]
     ./etc/wiki_ctl.py lint '<wiki_name>' [--root <path>]
 
     # examples
+    ./etc/wiki_ctl.py ingest euclidean_geometry --dry-run
     ./etc/wiki_ctl.py ingest personal_life_management notes.md --dry-run
     ./etc/wiki_ctl.py ingest personal_life_management notes.md --reasoning-log /tmp/ingest.json
     ./etc/wiki_ctl.py ingest euclidean_geometry wikis/euclidean_geometry/examples/001-i1-equilateral.yaml
@@ -31,20 +32,38 @@ Usage
 Semantics of ``ingest``
 -----------------------
 - Validates that ``wikis/<wiki_name>/`` exists under the root (the error lists
-  the available wikis) and resolves the content file against the current
-  directory first and then the root; both the content file and the reasoning
-  log enter the instruction as absolute paths.
-- Renders the user instruction ``etc/instructions/ingest-entities.j2`` with the
-  four double-brace variables ``wiki_name``, ``content_filepath``,
-  ``reasoning_log_filepath`` and ``output_details``: only ``{{ variable }}``
-  names are substituted, so the single-brace ``{entity}`` / ``{relation}`` /
-  ``{domain}`` / ``{range}`` placeholders of the template stay literal; an
-  unknown ``{{ variable }}`` is an error.
-- The reasoning log defaults to a temp file (``tempfile.mkstemp``) that is kept
-  after the run; an explicit ``--reasoning-log`` path is made absolute against
-  the current directory and its parent directory is created (the file itself
-  need not exist). ``--dry-run`` also creates the default temp file, because
-  the rendered instruction embeds its path.
+  the available wikis). Two forms share the flags below.
+- The raw documents form (without ``<content_filepath>``) ingests the wiki's
+  new raw documents one by one. It validates that
+  ``wikis/<wiki_name>/raw/documents/`` exists (an error in both modes) and
+  carries at least one document (a non-hidden file; an error before a real
+  run, bypassed by ``--dry-run``) and renders the instruction
+  ``etc/instructions/ingest-raw-documents.j2`` with the three double-brace
+  variables ``wiki_name``, ``output_details`` and ``extra_instructions``. The
+  agent reads ``wikis/<wiki_name>/log.md`` to find the new documents (the ones
+  referenced by no retained record's ``content file`` entry), converts a
+  non-textual document into an equivalent ``.md`` document in
+  ``wikis/<wiki_name>/raw/converted/`` and ingests each new document by
+  applying the per-document steps of ``etc/instructions/ingest-entities.j2``
+  with its own reasoning log and one ``log.md`` record per document; the raw
+  documents in ``wikis/<wiki_name>/raw/documents/`` are read-only for the
+  agent. ``--reasoning-log`` is rejected in this form: the reasoning logs are
+  per document and chosen by the agent.
+- The explicit content file form (with ``<content_filepath>``) ingests that
+  one content file. It resolves the content file against the current directory
+  first and then the root; both the content file and the reasoning log enter
+  the instruction as absolute paths. It renders the user instruction
+  ``etc/instructions/ingest-entities.j2`` with the four double-brace variables
+  ``wiki_name``, ``content_filepath``, ``reasoning_log_filepath`` and
+  ``output_details``: only ``{{ variable }}`` names are substituted, so the
+  single-brace ``{entity}`` / ``{relation}`` / ``{domain}`` / ``{range}``
+  placeholders of the template stay literal; an unknown ``{{ variable }}`` is
+  an error.
+- The reasoning log (explicit form) defaults to a temp file (``tempfile.mkstemp``)
+  that is kept after the run; an explicit ``--reasoning-log`` path is made
+  absolute against the current directory and its parent directory is created
+  (the file itself need not exist). ``--dry-run`` also creates the default temp
+  file, because the rendered instruction embeds its path.
 - ``--output-details`` text is substituted verbatim; the default phrase tells
   the agent to write the new items into the wiki folders of the wiki
   (``entities/``, ``relations/{relation_type}/``, ``schemas/``).
@@ -52,14 +71,18 @@ Semantics of ``ingest``
   ingest into ``wikis/<wiki_name>/log.md`` (the record format the root
   ``AGENTS.md`` states): the ingest agent writes it with the created/updated
   item file lists and the reasoning log path of the run; the file is created
-  by the first record and existing records are never edited.
+  by the first record, existing records are never edited or reordered, and one
+  record is appended per ingested content file (the raw documents form appends
+  one record per document); and a step that rotates the log: the last 150
+  records are kept and the older records are deleted.
 - Runs the opencode agent:
   ``opencode run --model <model> --dir <root> [--auto] --title 'ingest: <wiki_name>' [--session <session_id>] <message>``
   with the whole rendered instruction as one message; ``--dir <root>`` makes
   opencode load the root ``AGENTS.md`` as the system instruction. The run
   streams to the terminal and its exit code is propagated; the exact command
-  (shell-quoted, reproducible from bash) and the reasoning log path are printed
-  to stderr before the run, and the reasoning log path again after it.
+  (shell-quoted, reproducible from bash) is printed to stderr before the run,
+  and the reasoning log path of the explicit form (created before the run) is
+  printed to stderr before and after it.
 - ``--model`` (default ``deepseek/deepseek-flash``) is the opencode LLM model
   id (``<provider>/<model>``) passed to ``opencode run --model``.
 - ``--no-auto`` (the default) runs opencode in interactive mode: the ``--auto``
@@ -163,7 +186,7 @@ Semantics of ``lint``
   invocation error, not a clean pass.
 - ``etc/probes/probe_pipeline.py`` (only when the wiki carries the pipeline
   structure — the ``entities``, ``relations``, ``examples`` and
-  ``generated_docs/example_discussion`` folders, the same structure the
+  ``generated/example_discussion`` folders, the same structure the
   probe itself requires; otherwise skipped with a note): findings = every
   key of ``probe_pipeline.report.json`` outside the informational set (the
   totals and stats keys, ``PIPELINE_INFO_KEYS``) with a non-empty value.
@@ -197,6 +220,8 @@ from lib import wiki_corpus as wc
 
 INGEST_TEMPLATE = "etc/instructions/ingest-entities.j2"
 
+INGEST_RAW_TEMPLATE = "etc/instructions/ingest-raw-documents.j2"
+
 UPDATE_PERSPECTIVE_TEMPLATE = "etc/instructions/update-perspective-of-consideration.j2"
 
 PROBES_DIR = Path(__file__).resolve().parent / "probes"
@@ -221,7 +246,7 @@ PIPELINE_STRUCTURE = (
     "entities",
     "relations",
     "examples",
-    "generated_docs/example_discussion",
+    "generated/example_discussion",
 )
 
 PIPELINE_INFO_KEYS = {
@@ -430,6 +455,22 @@ def findings_suffix(violations):
     return f" ({detail})"
 
 
+def raw_documents(raw_dir):
+    """The non-hidden document paths of the wiki's raw documents folder
+    (sorted); an error when the folder is absent."""
+    if not raw_dir.is_dir():
+        raise wc.CorpusError(
+            f"no raw documents folder '{raw_dir}' (the raw documents form "
+            f"requires 'wikis/<wiki>/raw/documents/': create it and drop the "
+            f"documents to ingest there, or pass an explicit content file)"
+        )
+    return [
+        entry
+        for entry in sorted(raw_dir.iterdir())
+        if not entry.name.startswith(".") and entry.is_file()
+    ]
+
+
 def cmd_ingest(args):
     wikis_dir = ROOT / "wikis"
     if not wikis_dir.is_dir():
@@ -442,15 +483,37 @@ def cmd_ingest(args):
             f"wiki '{args.wiki_name}' not found under '{wikis_dir}' "
             f"(available wikis: {available})"
         )
-    content_path = wc.resolve_file_path(ROOT, args.content_filepath).resolve()
-    template_path = ROOT / INGEST_TEMPLATE
-    if not template_path.is_file():
-        raise wc.CorpusError(f"instruction template '{template_path}' not found")
-    template_text = template_path.read_text(encoding="utf-8")
     opencode = shutil.which("opencode")
     if opencode is None:
         raise wc.CorpusError("opencode executable not found in PATH")
-    reasoning_log = resolve_reasoning_log(args.reasoning_log, args.wiki_name)
+    if args.content_filepath is None:
+        if args.reasoning_log is not None:
+            raise wc.CorpusError(
+                "--reasoning-log applies to the explicit content file form only "
+                "(the raw documents form uses one reasoning log per document, "
+                "chosen by the agent)"
+            )
+        documents = raw_documents(wikis_dir / args.wiki_name / "raw" / "documents")
+        if not documents and not args.dry_run:
+            raise wc.CorpusError(
+                f"no documents in 'wikis/{args.wiki_name}/raw/documents/' "
+                f"(drop the documents to ingest there, or pass an explicit "
+                f"content file)"
+            )
+        template_path = ROOT / INGEST_RAW_TEMPLATE
+        reasoning_log = None
+        template_variables = {}
+    else:
+        content_path = wc.resolve_file_path(ROOT, args.content_filepath).resolve()
+        template_path = ROOT / INGEST_TEMPLATE
+        reasoning_log = resolve_reasoning_log(args.reasoning_log, args.wiki_name)
+        template_variables = {
+            "content_filepath": str(content_path),
+            "reasoning_log_filepath": str(reasoning_log),
+        }
+    if not template_path.is_file():
+        raise wc.CorpusError(f"instruction template '{template_path}' not found")
+    template_text = template_path.read_text(encoding="utf-8")
     output_details = (
         args.output_details
         if args.output_details is not None
@@ -462,17 +525,14 @@ def cmd_ingest(args):
         extra_instructions = AUTO_EXTRA_INSTRUCTIONS
     else:
         extra_instructions = ""
-    message = render_template(
-        template_text,
+    template_variables.update(
         {
             "wiki_name": args.wiki_name,
-            "content_filepath": str(content_path),
-            "reasoning_log_filepath": str(reasoning_log),
             "output_details": output_details,
             "extra_instructions": extra_instructions,
-        },
-        template_path,
+        }
     )
+    message = render_template(template_text, template_variables, template_path)
     title = f"ingest: {args.wiki_name}"
     session_id = None
     if args.continue_session:
@@ -505,9 +565,11 @@ def cmd_ingest(args):
         print(message)
         return 0
     print(f"running: {shlex.join(command)}", file=sys.stderr)
-    print(f"reasoning log: {reasoning_log}", file=sys.stderr)
+    if reasoning_log is not None:
+        print(f"reasoning log: {reasoning_log}", file=sys.stderr)
     result = subprocess.run(command)
-    print(f"reasoning log: {reasoning_log}", file=sys.stderr)
+    if reasoning_log is not None:
+        print(f"reasoning log: {reasoning_log}", file=sys.stderr)
     return result.returncode
 
 
@@ -827,12 +889,14 @@ def build_parser():
     sub = parser.add_subparsers(dest="command", required=True)
     ingest = sub.add_parser(
         "ingest",
-        help="ingest a content file into a wiki by running the opencode agent in batch mode",
+        help="ingest into a wiki by running the opencode agent in batch mode: with a content file that one file, without it the wiki's new raw documents one by one (found via wikis/<wiki>/log.md)",
     )
     ingest.add_argument("wiki_name", help="wiki folder name under wikis/")
     ingest.add_argument(
         "content_filepath",
-        help="content file to ingest (resolved against the current directory first, then the root)",
+        nargs="?",
+        default=None,
+        help="content file to ingest (resolved against the current directory first, then the root); when omitted, the raw documents form ingests the wiki's new raw documents from wikis/<wiki>/raw/documents/ found via wikis/<wiki>/log.md",
     )
     ingest.add_argument(
         "--model",
@@ -842,7 +906,7 @@ def build_parser():
     ingest.add_argument(
         "--reasoning-log",
         default=None,
-        help="path of the reasoning log JSON file the agent writes (default: a temp file, kept after the run)",
+        help="path of the reasoning log JSON file the agent writes (the explicit content file form only; default: a temp file, kept after the run; the raw documents form uses one reasoning log per document, chosen by the agent)",
     )
     ingest.add_argument(
         "--output-details",

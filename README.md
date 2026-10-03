@@ -74,16 +74,31 @@ Also note:
 
 Domain wikis (Kubernetes, PostgreSQL, OpenSearch, LLM prompt patterns and others) live on the `knowledge` branch.
 
-An interactive graph of the base ontology is in `wikis/meta_ontology/generated_docs/overview-viz/index.html`. To rebuild it (on Windows set `PYTHONUTF8=1` first):
+An interactive graph of the base ontology is in `wikis/meta_ontology/generated/overview-viz/index.html`. To rebuild it (on Windows set `PYTHONUTF8=1` first):
 
 ```bash
 pip install pyyaml
-python wikis/meta_ontology/generated_docs/overview-viz/generate_graph.py
+python wikis/meta_ontology/generated/overview-viz/generate_graph.py
 ```
 
 ## Differences between the LLM Wiki pattern (Karpathy) and llm-wiki-kbt
 
-TODO
+The repository realizes the [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (Karpathy, April 2026) in its three-layer architecture:
+
+- **raw sources** — `wikis/{wiki}/raw/documents/`: the human-curated immutable layer, read-only for the agent (never edited, renamed or deleted); a non-textual document is converted into an equivalent `.md` in `wikis/{wiki}/raw/converted/` and the conversion is ingested;
+- **the wiki** — the agent-owned layer: entities, relations and schemas written as typed YAML items;
+- **the schema** — the root `AGENTS.md`: the conventions and workflows that make the agent a disciplined wiki maintainer.
+
+The operations also follow the pattern: **ingest** (a document dropped into `raw/documents/` is found via `log.md` — `ingest '<wiki>'` ingests the documents referenced by no retained log record, one by one — then converted when non-textual and ingested with one `log.md` record per document), **lint** (`etc/wiki_ctl.py lint '<wiki>'` after every ingest and corpus change), and the chronological append-only `log.md`.
+
+What is done differently:
+
+- pages are typed YAML items (entities and relations) validated against schemas, the shared base ontology `wikis/meta_ontology` and the wiki's perspective of consideration — not free-form markdown pages;
+- an entity is identified by its essential attribute values, and attribute values are idempotent (no overwrites), so the agent never rewrites a claim — it can only add or extend;
+- contradictions and gaps are checked by a program (`etc/probes/`) against the rules stated in `AGENTS.md`, not judged by the LLM at lint time;
+- the log is bounded: it is rotated to the last 150 records, so the discovery window is finite and the human curator keeps `raw/documents/` consistent with it;
+- there is no `index.md`: navigation is computed from the corpus itself (`etc/entity_ctl.py`, `etc/wiki_ctl.py get_perspective`, the probes) instead of a maintained catalog page;
+- query is not an agent operation: the wiki is read through the read-only inspection CLIs (`etc/entity_ctl.py`, `etc/relation_ctl.py`).
 
 ## Status
 

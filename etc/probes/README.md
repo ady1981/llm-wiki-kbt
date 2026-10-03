@@ -136,7 +136,7 @@ python etc/probes/probe_sat.py --wiki meta_ontology
 
 Проверяет путь «пример → обсуждение → соображение, гипотеза, проблема → отношения» в вики, заданной обязательным
 аргументом `--wiki` (сейчас `meta_ontology_self_consistency`; вики без структуры конвейера — `entities`, `relations`,
-`examples`, `generated_docs/example_discussion` — отклоняется с ошибкой), и две сгенерированные таблицы базовой вики.
+`examples`, `generated/example_discussion` — отклоняется с ошибкой), и две сгенерированные таблицы базовой вики.
 Отчёт — плоский словарь, ключи по темам:
 
 | Ключи | Что значат |
@@ -147,7 +147,7 @@ python etc/probes/probe_sat.py --wiki meta_ontology
 | `frontmatter_*`, `relation_pairs_not_in_any_frontmatter`, `isEscalated_*`, `*_never_cited_by_a_discussion` | YAML-шапки обсуждений: ссылки на несуществующие файлы, пары «соображение → проблема», которых нет среди отношений, расхождение флага `isEscalated` с файлами `escalates`/`notEscalates` |
 | `examples_*`, `discussions_without_example` | покрытие примеров обсуждениями |
 | `example_item_stats`, `example_issue_*` | файлы примеров обеих вики: разбор, повтор имён, ссылки на несуществующие схемы, концы отношений, не объявленные ни в примере, ни в базе |
-| `wikidata_*`, `grouping_index_entities_not_mentioned` | расхождение `generated_docs/wikidata/wikidata_table.md` и `generated_docs/grouping/index.md` с файлами сущностей |
+| `wikidata_*`, `grouping_index_entities_not_mentioned` | расхождение `generated/wikidata/wikidata_table.md` и `generated/grouping/index.md` с файлами сущностей |
 
 Сверка QID с самой Wikidata в скрипт не входит: она требует сети. В ревью она сделана одним запросом
 `wbgetentities` по всем 23 идентификаторам.

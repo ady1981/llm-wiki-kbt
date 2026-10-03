@@ -33,7 +33,9 @@ A wiki `wikis/{wiki}` folder consists of:
 4. `relations/{relation_type}/*.yaml`: a list of `{relation_type}` relations between entities in this Wiki (`relation_type` example: `subclassOf` for the `subclassOf_schema` relation schema)
 5. `schemas/*.yaml`: extra relation schemas and entity schemas for this wiki
 6. `examples/*.yaml`: a list of typical examples
-7. `log.md`: the wiki's append-only ingest log (see the `wikis/{wiki}/log.md` format section)
+7. `generated/*`: generated artifacts of this wiki (including synthesis reasoning results), e.g. `generated/example_discussion/NNN.md` pipeline discussions, generated tables, overview visualizations
+8. `raw/documents/*`: the wiki's raw documents to be ingested - read-only documents the agent never edits, renames or deletes (the layer is curated by the human); a textual document (`.txt`, `.md`) is ingested as is, a document in another format is converted into an equivalent `.md` document in `raw/converted/` and the conversion is ingested while the original stays untouched (see Operations, LLM Wiki pattern commands)
+9. `log.md`: the wiki's append-only ingest log (see the `wikis/{wiki}/log.md` format section)
 
 Where to find things:
 1. all common item schemas (a schemas list per a file):
@@ -50,7 +52,9 @@ Where to find things:
    1. `wikis/{wiki}/schemas/extra_entities_schema.yaml`
    2. `wikis/{wiki}/schemas/extra_relations_schema.yaml`
 8. the `{wiki}` perspective of consideration instance: `wikis/{wiki}/entities/* perspective of consideration.yaml`
-9. tooling:
+9. the `{wiki}` raw documents: `wikis/{wiki}/raw/documents/` (read-only); the converted `.md` equivalents: `wikis/{wiki}/raw/converted/`
+10. the `{wiki}` generated artifacts: `wikis/{wiki}/generated/`
+11. tooling:
    1. `etc/wiki_ctl.py`, `etc/entity_ctl.py`, `etc/relation_ctl.py` - the control utilities (see Operations)
    2. `etc/probes/` - the verification probes; detailed notes and finding codes in `etc/probes/README.md`
    3. `etc/instructions/*.j2` - the instruction templates rendered by `wiki_ctl` for the opencode agent runs (ingest, perspective update)
@@ -146,7 +150,7 @@ Where to find things:
 
 ### `meta_ontology_self_consistency` pipeline
 
-1. the pipeline is: example (`examples/*.yaml`) → discussion (`generated_docs/example_discussion/NNN.md`) → `concern`, `hypothesis`, `problem` entities → relations
+1. the pipeline is: example (`examples/*.yaml`) → discussion (`generated/example_discussion/NNN.md`) → `concern`, `hypothesis`, `problem` entities → relations
 2. the discussion frontmatter (`concerns[].byProblems[]`) is the source of truth for the concern → problem links: `isEscalated: true` means an `escalates` relation, `false` means `notEscalates`; a missing flag defaults to `true` (a `byProblem` states that the concern gives rise to the problem)
 3. regenerate the `relations/escalates/` and `relations/notEscalates/` items from the frontmatter, and backfill missing flags, with `wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py` (see Operations, probe commands)
 
@@ -154,16 +158,18 @@ Where to find things:
 
 ### LLM Wiki pattern commands
 
-1. `ingest` — bring a content file into a specified wiki. An agent already in an opencode session (the interactive case) directly applies the instruction file `etc/instructions/ingest-entities.j2` — without an extra `opencode run` CLI call:
-   1. substitute the double-brace variables: `{{wiki_name}}` = the specified wiki; `{{content_filepath}}` = the specified content file (absolute path); `{{reasoning_log_filepath}}` = a file path `temp/wiki_ingest_<wiki>_<YYYYMMDD-HHMMSS>.json`; `{{output_details}}` = the default phrase (write the new items into `wikis/<wiki>/`) unless the request says otherwise; `{{extra_instructions}}` = empty; the single-brace `{entity}`/`{relation}`/`{domain}`/`{range}` placeholders stay literal
-   2. execute the rendered steps as the agent's own task: read the content file, run the entity/relation identification loop (the necessity propositions go into the reasoning log per `wikis/meta_ontology/etc/reasoning_log_schema.json`), write the new items into the wiki folders, append the one `wikis/{wiki}/log.md` record (see the `wikis/{wiki}/log.md` format section)
+1. `ingest` — bring content into a specified wiki: the wiki's new raw documents, or one explicitly specified content file. An agent already in an opencode session (the interactive case) directly applies the instruction file — without an extra `opencode run` CLI call:
+   1. `ingest '<wiki_name>'` (the raw documents form): apply the instruction file `etc/instructions/ingest-raw-documents.j2`; its rendered steps: read `wikis/{wiki}/log.md` and find the new documents — the documents in `wikis/{wiki}/raw/documents/` referenced by no retained record's `content file` entry (every document when the log is absent); ingest them one by one: per new document (in sorted name order), convert a non-textual document (any format other than `.txt` and `.md`) into an equivalent `.md` document in `wikis/{wiki}/raw/converted/` (the conversion is ingested, the original stays untouched; a textual document is ingested as is), then run one full ingest cycle by applying the per-document steps of `etc/instructions/ingest-entities.j2` with the per-document values: the content file = the document or its conversion, the reasoning log = `temp/wiki_ingest_<wiki>_<YYYYMMDD-HHMMSS>_<content base name>.json`, the output details = the default phrase (write the new items into `wikis/<wiki>/`) unless the request says otherwise, the extra instructions = empty; one `log.md` record per document (its `content file` = the original raw document path, the conversion path in `notes`); rotate the log (see the `wikis/{wiki}/log.md` format section)
+   2. `ingest '<wiki_name>' '<content_filepath>'` (the explicit content file form): apply the instruction file `etc/instructions/ingest-entities.j2`:
+      1. substitute the double-brace variables: `{{wiki_name}}` = the specified wiki; `{{content_filepath}}` = the specified content file (absolute path); `{{reasoning_log_filepath}}` = a file path `temp/wiki_ingest_<wiki>_<YYYYMMDD-HHMMSS>.json`; `{{output_details}}` = the default phrase (write the new items into `wikis/<wiki>/`) unless the request says otherwise; `{{extra_instructions}}` = empty; the single-brace `{entity}`/`{relation}`/`{domain}`/`{range}` placeholders stay literal
+      2. execute the rendered steps as the agent's own task: read the content file, run the entity/relation identification loop (the necessity propositions go into the reasoning log per `wikis/meta_ontology/etc/reasoning_log_schema.json`), write the new items into the wiki folders, append the one `wikis/{wiki}/log.md` record (see the `wikis/{wiki}/log.md` format section), rotate the log
 2. `update_perspective` — update a specified wiki's perspective of consideration. Interactive application: directly apply the instruction file `etc/instructions/update-perspective-of-consideration.j2` without an extra `opencode run` CLI call, with `{{wiki_name}}` = the specified wiki and `{{instruction_filepath}}` = the specified instruction file (absolute path);
 3. `lint` — verify a wiki against the rules the repository states about itself: `etc/wiki_ctl.py lint '<wiki_name>'` — runs the applicable verification probes and exits non-zero when findings are present; run it after ingest and after any corpus change.
 
 ### `wiki_ctl` commands
 
 1. `etc/wiki_ctl.py` is the wiki control utility; for the full flag reference call `etc/wiki_ctl.py --help` (each command also takes `--help`); the batch wrappers run `opencode run --dir <root>` with the root `AGENTS.md` as the system instruction:
-   1. `etc/wiki_ctl.py ingest '<wiki_name>' '<content_filepath>'` — ingest a content file into a wiki by running the opencode agent in batch mode; appends one `log.md` record (see the `wikis/{wiki}/log.md` format section); an interactive agent applies the template directly instead (see LLM Wiki pattern commands)
+   1. `etc/wiki_ctl.py ingest '<wiki_name>' ['<content_filepath>']` — ingest into a wiki by running the opencode agent in batch mode: with `'<content_filepath>'` (the explicit content file form) ingest that one content file; without it (the raw documents form) ingest the wiki's new raw documents one by one, found via `wikis/{wiki}/log.md` (the form requires the `wikis/{wiki}/raw/documents/` folder with at least one document); `--reasoning-log` applies to the explicit form only (the raw documents form uses one per-document reasoning log); appends one `log.md` record per ingested content file and rotates the log (see the `wikis/{wiki}/log.md` format section); an interactive agent applies the template directly instead (see LLM Wiki pattern commands)
    2. `etc/wiki_ctl.py update_perspective '<wiki_name>' '<instruction_filepath>'` — update a wiki's perspective of consideration by running the opencode agent in batch mode; interactive: see LLM Wiki pattern commands
    3. `etc/wiki_ctl.py get_perspective '<wiki_name>'` — print the wiki's perspective of consideration entity and its recursive `hasPart` entities as a flat depth-first list
    4. `etc/wiki_ctl.py diff_file --left-file '<items.yaml>' --right-file '<items.yaml>' --wiki <wiki>` — diff every item of the left YAML file against the same-named item of the right one: a flat list of `{name, kind, diff}` entries
@@ -200,10 +206,11 @@ Where to find things:
 
 ## 5. `wikis/{wiki}/log.md` format
 
-1. `wikis/{wiki}/log.md` is the wiki's append-only ingest log: one record per ingest run (a `wiki_ctl ingest` batch run or an interactive direct application of the ingest instruction), written by the ingest agent as its last step
-2. the file is created by the first record; a new record is appended at the end; existing records are never edited, reordered or removed
+1. `wikis/{wiki}/log.md` is the wiki's append-only ingest log: one record per ingested content file (a `wiki_ctl ingest` batch run or an interactive direct application of the ingest instruction; the raw documents form ingests the new documents one by one and writes one record per document), written by the ingest agent as its last ingestion step
+2. the file is created by the first record; a new record is appended at the end; existing records are never edited or reordered; a record is removed only by the log rotation: the ingest agent keeps the last 150 records and deletes the older ones (its last step, after appending the record)
 3. the log is not a wiki item: it is not part of the corpus and the probes do not check it
-4. record format:
+4. the raw documents form finds the new documents via the log: a document in `wikis/{wiki}/raw/documents/` is new when no retained record references its path in the `content file` bullet (compare resolved paths; every document when the log is absent); a converted document's record carries the original raw document path in `content file` and the conversion path in `notes`; the rotation bounds the discovery window — records beyond the last 150 no longer evidence an ingested document — and the raw layer is human-curated: the curator keeps `wikis/{wiki}/raw/documents/` consistent with the retained window (free to remove already ingested documents)
+5. record format:
    ```
    ## YYYY-MM-DD HH:MM — ingest '<content file name>'
 
@@ -215,5 +222,5 @@ Where to find things:
    - reasoning log: <the run's reasoning log path>
    - notes: <optional free text>
    ```
-5. the heading carries the run's UTC date-time and the content file's base name; the bullet labels are fixed; bullets with no entries are omitted; several values are sub-bullets
-6. the record captures what cannot be calculated from the corpus or git alone: when the content was ingested, from which file, which items the run created or updated, and where the reasoning log is
+6. the heading carries the run's UTC date-time and the content file's base name; the bullet labels are fixed; bullets with no entries are omitted; several values are sub-bullets
+7. the record captures what cannot be calculated from the corpus or git alone: when the content was ingested, from which file, which items the run created or updated, and where the reasoning log is

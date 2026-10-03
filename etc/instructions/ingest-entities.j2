@@ -27,7 +27,8 @@ For {{wiki_name}} wiki.
 - append one record about this ingest into `wikis/{{wiki_name}}/log.md` (the record format is stated in the root AGENTS.md, the 'wikis/{wiki}/log.md' format section):
   - a `## <YYYY-MM-DD HH:MM> — ingest '<content file name>'` heading with the UTC date and time of this run
   - the fixed-label bullets: `content file` (the ingested file path), `created entity items`, `created relation items`, `created schema items` (the paths of the item files this run created: `entities/<name>.yaml`, `relations/{relation_type}/<name>.yaml`, `schemas/<name>.yaml`), `updated entity items` (the entity files whose `description` or `meta.sources` was appended), `reasoning log` ({{reasoning_log_filepath}})
-  - omit the bullets with no entries; append the record at the end of the file; create the file with the first record; never edit, reorder or remove the existing records
+  - omit the bullets with no entries; append the record at the end of the file; create the file with the first record; never edit or reorder the existing records
+- rotate `wikis/{{wiki_name}}/log.md`: keep the last 150 records (the most recent 150 headings with their bullets) and delete the older records; do this as the last step, after appending the record
 - read only files in {{wiki_name}} wiki and meta_ontology wiki and don't read other files
 - don't read the git history
 - don't do action which is not covered by the provided explicit instructions

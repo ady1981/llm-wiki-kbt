@@ -268,7 +268,7 @@ meta entity disjointWith instantiable». Утверждение выглядит
 `wikis/meta_ontology/entities/axiom.yaml` → `wikidataItemID: Q21198`. Запрос к API Wikidata 20.09.2026:
 `Q21198` — «computer science», `Q17736` — «axiom: statement of a theory that is taken to be true».
 Остальные 22 идентификатора сверены тем же запросом, все совпали с названиями сущностей.
-В `generated_docs/wikidata/wikidata_table.md` у `axiom` стоит правильный `Q17736` — ошибка появилась при переносе
+В `generated/wikidata/wikidata_table.md` у `axiom` стоит правильный `Q17736` — ошибка появилась при переносе
 QID в файлы сущностей (коммит `baef904`). Атрибут объявлен существенным, то есть задающим идентичность.
 
 ## m2. После рефакторинга 12.09 не обновлены зависимые части
@@ -304,7 +304,7 @@ QID в файлы сущностей (коммит `baef904`). Атрибут о
 > `probe_pipeline.py` теперь даёт: битых ссылок во фронтматтере — 0, пар «соображение → проблема» — 207,
 > все 207 присутствуют файлами отношений (`frontmatter_pairs_only_in_markdown: 0`), обсуждённых примеров — 82 из 82.
 
-Схема работы: пример → обсуждение `generated_docs/example_discussion/NNN.md` → сущности «соображение», «гипотеза», «проблема» → отношения.
+Схема работы: пример → обсуждение `generated/example_discussion/NNN.md` → сущности «соображение», «гипотеза», «проблема» → отношения.
 
 - **Семь битых ссылок** во фронтматтере обсуждений `013`, `037`, `041`, `059` — на файлы, которых нет
   (`premise classification boundary unresolved concern.yaml`, `instance classification boundary not clarified problem.yaml`,
@@ -312,7 +312,7 @@ QID в файлы сущностей (коммит `baef904`). Атрибут о
 - **Висячее отношение:** `relations/instanceOf/only one level of instantiation exercised concern hypothesis instanceOf hypothesis.yaml` —
   файла сущности нет, ни одно соображение на гипотезу не ссылается.
 - **Связи лежат не в графе.** Во фронтматтере 186 пар «соображение → проблема»; отношениями `escalates`/`notEscalates`
-  записаны 7. Остальные 179 существуют только в YAML-шапке Markdown-файлов каталога `generated_docs`. 130 проблем из 137
+  записаны 7. Остальные 179 существуют только в YAML-шапке Markdown-файлов каталога `generated`. 130 проблем из 137
   не участвуют ни в одном отношении. Если каталог действительно генерируется, знание пропадёт при перегенерации;
   если нет — имя каталога вводит в заблуждение.
 - Примеры `063`–`086` (24 штуки) не обсуждены.
@@ -397,7 +397,7 @@ QID в файлы сущностей (коммит `baef904`). Атрибут о
 - **n2.** Два файла отношений без `name` и со скалярными `domain`/`range`: `dependsOn/concern dependsOn purpose of consideration.yaml`, `subclassOf/hypothesis subclassOf premise.yaml`.
 - **n3.** `README.md` — одна строка. Нет описания цели, зависимостей (`PyYAML`) и способа запуска генератора. `logs.md` — «- initial».
 - **n4.** `partOf`/`hasPart` выписаны несимметрично: два `partOf` без парного `hasPart`, девять `hasPart` без `partOf`. Аксиома это допускает, но единой практики нет — как и с замыканием `subclassOf` (см. M1).
-- **n5.** `generated_docs/wikidata/wikidata_table.md` устарела: 64 строки на 81 сущность, у 42 строк из 62 определение расходится с файлом сущности, две строки про удалённые `consistency` и `subproblem`, нет `intrinsic value` (`Q3239172`). В `grouping/index.md` нет семи сущностей. Генераторов для этих двух файлов в репозитории нет.
+- **n5.** `generated/wikidata/wikidata_table.md` устарела: 64 строки на 81 сущность, у 42 строк из 62 определение расходится с файлом сущности, две строки про удалённые `consistency` и `subproblem`, нет `intrinsic value` (`Q3239172`). В `grouping/index.md` нет семи сущностей. Генераторов для этих двух файлов в репозитории нет.
 - **n6.** Правило «words are typically separated by a space» против `wikidataItemID`; в примерах встречаются имена в `snake_case`.
 
 ## Что проверено и оказалось в порядке
