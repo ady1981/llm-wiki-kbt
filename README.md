@@ -89,7 +89,7 @@ The repository realizes the [LLM Wiki pattern](https://gist.github.com/karpathy/
 - **the wiki** — the agent-owned layer: entities, relations and schemas written as typed YAML items;
 - **the schema** — the root `AGENTS.md`: the conventions and workflows that make the agent a disciplined wiki maintainer.
 
-The operations also follow the pattern: **ingest** (a document dropped into `raw/documents/` is found via `log.md` — `ingest '<wiki>'` ingests the documents referenced by no retained log record, one by one — then converted when non-textual and ingested with one `log.md` record per document), **lint** (`etc/wiki_ctl.py lint '<wiki>'` after every ingest and corpus change), and the chronological append-only `log.md`.
+The operations also follow the pattern: **ingest** (a document dropped into `raw/documents/` is found via `log.md` — `ingest '<wiki>'` ingests the documents referenced by no retained log record, one by one — then converted when non-textual and ingested with one `log.md` record per document), **lint** (`etc/wiki_ctl.py lint '<wiki>'` after every ingest and periodically on user request), and the chronological append-only `log.md`.
 
 What is done differently:
 

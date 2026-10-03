@@ -89,7 +89,7 @@ python wikis/meta_ontology/generated/overview-viz/generate_graph.py
 - **Wiki 层** —— 由智能体负责的层：以有类型的 YAML 条目写成的实体、关系和 schema；
 - **schema 层** —— 根目录的 `AGENTS.md`：让智能体成为有纪律的 Wiki 维护者的约定与工作流程。
 
-各项操作同样遵循该模式：**ingest**（放入 `raw/documents/` 的文件通过 `log.md` 发现——`ingest '<wiki>'` 会逐个 ingest 没有被任何保留日志记录引用的文件；非文本文件先转换再 ingest，每个文件生成一条 `log.md` 记录）、**lint**（每次 ingest 及每次改动语料后运行 `etc/wiki_ctl.py lint '<wiki>'`），以及按时间顺序只追加的 `log.md`。
+各项操作同样遵循该模式：**ingest**（放入 `raw/documents/` 的文件通过 `log.md` 发现——`ingest '<wiki>'` 会逐个 ingest 没有被任何保留日志记录引用的文件；非文本文件先转换再 ingest，每个文件生成一条 `log.md` 记录）、**lint**（每次 ingest 后以及按用户请求定期运行 `etc/wiki_ctl.py lint '<wiki>'`），以及按时间顺序只追加的 `log.md`。
 
 不同之处：
 
