@@ -50,8 +50,9 @@ Where to find things:
    3. `etc/instructions/*.j2` - the instruction templates rendered by `wiki_ctl` for the opencode agent runs (ingest, perspective update)
    4. `etc/wiki-template/` - the folder template of a new wiki, copied by `create_wiki` (see Operations, LLM Wiki pattern commands)
    5. `lib/wiki_corpus.py` - the shared corpus engine
-   6. `wikis/meta_ontology/etc/reasoning_log_schema.json` - the JSON Schema of the ingest reasoning log
-   7. `wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py` - the pipeline relations regeneration script
+   6. `lib/wiki_web.py` - the shared overview graph engine
+   7. `wikis/meta_ontology/etc/reasoning_log_schema.json` - the JSON Schema of the ingest reasoning log
+   8. `wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py` - the pipeline relations regeneration script
 
 ## 3. Schemas and rules
 
