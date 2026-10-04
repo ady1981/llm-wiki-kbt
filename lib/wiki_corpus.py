@@ -27,7 +27,8 @@ An instance (the domain of an `instanceOf` item) is linked to its
 `instanceOf` classes by the same edge map the `subclassOf` items use: the
 `instanceOf` edges live in `edges`, so the parents of an instance are its
 `instanceOf` classes and every parent-chain walk reaches them uniformly.
-Instances get no default `subclassOf entity` edge.
+No parent edge is synthesized: an entity's parents are only those asserted
+by explicit relation items (the root `entity` has none).
 
 Semantics of the attribute calculation
 --------------------------------------
@@ -195,11 +196,11 @@ def scoped_subclass_map(wikis, scope, file_items=None):
     """Edge maps of the scope: merged parent edges, `instanceOf` edges and instances.
 
     The first map links each entity name to its direct parents in scope:
-    explicit `subclassOf` items plus the AGENTS.md default rule: every class
-    entity is a subclass of `entity` by default. An instance (the domain of
-    an `instanceOf` item) is linked to its `instanceOf` classes instead — it
-    gets no default edge, and the `instanceOf` edges let both `expand` and
-    `get_classes` walk from the instance up its class chain.
+    the explicitly asserted `subclassOf` items (no parent edge is
+    synthesized — the root `entity` has none). An instance (the domain of
+    an `instanceOf` item) is linked to its `instanceOf` classes instead, and
+    the `instanceOf` edges let both `expand` and `get_classes` walk from the
+    instance up its class chain.
     The second map links each instance to its `instanceOf` classes only;
     `expand` uses it to append the `instanceOfClass` field of an instance.
     The third value is the set of instance names (the domains of the
@@ -231,14 +232,6 @@ def scoped_subclass_map(wikis, scope, file_items=None):
                 add_subclass_edges(item, edges)
             elif rtype == "instanceOf":
                 add_instance_edges(item, edges, instances, instance_edges)
-    for wname in scope:
-        for name in wikis[wname]["entities"]:
-            if name != DEFAULT_SUPERCLASS and name not in instances:
-                edges.setdefault(name, set()).add(DEFAULT_SUPERCLASS)
-    if file_items is not None:
-        for name in file_items["entities"]:
-            if name != DEFAULT_SUPERCLASS and name not in instances:
-                edges.setdefault(name, set()).add(DEFAULT_SUPERCLASS)
     return edges, instance_edges, instances
 
 
@@ -585,8 +578,8 @@ def is_class_entity(name, instances):
 def superclass_closure(name, edges):
     """Transitive superclass names of `name` (sorted, `name` itself excluded).
 
-    Walks the `subclassOf` edges upward; via the default rule every class
-    chain terminates at `entity`, so `entity` is in the result for any class.
+    Walks the explicitly asserted `subclassOf` edges upward; the root
+    `entity` has no parent, so a class chain terminates there.
     """
     out, queue = set(), list(edges.get(name, ()))
     while queue:

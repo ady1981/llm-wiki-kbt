@@ -8,7 +8,7 @@
 4. attribute values are **idempotent** - no overwrites allowed (it's allowed to overwrite undefined values)
 5. schema extension is allowed (without overwriting of existing defined attribute values)
 6. schema extension is subsumption for relation items: an item declared with an extending relation schema also asserts the extended relation (e.g. `a conceptuallyContainedIn b` entails `a partOf b`; `b hasConceptualPart a` entails `b hasPart a`), so the generic relation item is not duplicated alongside the specific one
-7. all entities are subclass of the `entity` entity by default
+7. every entity must be the domain of an explicit `subclassOf` or `instanceOf` relation item; the root `entity` entity is the only exempt entity
 8. in all entity names: words are typically separated by a space
 9. every '{relation}' should be specified via '{relation}_schema' item
 10. any relation cannot be a subclass of another entity: an extra relation should be specified only by a schema extension
@@ -116,6 +116,15 @@ Where to find things:
 4. the requirement is stated in `entity_schema` and checked by `etc/probes/probe_corpus.py` (code `entity.necessity_unjustified`)
 5. entities declared via `translatedEntity_schema` are exempt: they restate a base entity whose necessity is already justified
 
+### Entity parent relation requirement
+
+1. every entity must be the domain of at least one explicit `subclassOf` relation item (or the range of a `superclassOf` item, its backward-directional counterpart) or `instanceOf` relation item
+2. the root `entity` entity is the only exempt entity: it is the top of the hierarchy and has no parent
+3. no parent edge is synthesized: the relation must be asserted by an explicit relation item
+4. a derived edge (e.g. the `disjointUnionOf` member subsumption of a `disjointUnionOf` relation) does not satisfy the requirement — an explicit `subclassOf`/`instanceOf` item is required
+5. a translated entity is covered by the relation items of its origin wiki: the translated restatement and the origin entity share the same name, so the origin's parent relation applies to it in the shared scope
+6. the requirement is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`) and checked by `etc/probes/probe_corpus.py` (code `entity.no_subclassOr_instanceOf`)
+
 ### Entity description format
 
 1. every entity's `description` must be a textual list of bullet items: each non-empty line begins with `-`, one statement per bullet, with no running paragraph
@@ -186,7 +195,7 @@ Where to find things:
    1. `etc/entity_ctl.py expand '<entity>'` — print the entity with its collected schema stack, expanded attribute values and the derived `isClass` field
    2. `etc/entity_ctl.py get_classes '<entity>'` — print the transitive superclass names of the entity as a sorted array (the entity itself is not included)
    3. `etc/entity_ctl.py is_class '<entity>'` — print the one-field object `{"isClass": <bool>}`
-   4. `etc/entity_ctl.py get_relations '<entity>'` — print the entity's effective outgoing relations: a mapping of relation type name to range entity name (subsumption-aware; a class entity gets the implicit default `subclassOf entity` edge)
+   4. `etc/entity_ctl.py get_relations '<entity>'` — print the entity's effective outgoing relations: a mapping of relation type name to range entity name (subsumption-aware; only explicitly declared relations are reported)
    5. `etc/entity_ctl.py diff '<left>' '<right>'` — print the path-level diff of the two entities' expanded attributes
 
 ### `relation_ctl` commands

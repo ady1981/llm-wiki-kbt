@@ -591,6 +591,27 @@ def main():
                 add("entity.definitionMethod_missing",
                     f"{e['__file']}: accidentalAttributes.definitionMethodStack.{nm}")
 
+        # entity parent relation requirement: every entity except the root `entity` must be
+        # the domain of an explicit `subclassOf` or `instanceOf` item (or the range of a
+        # `superclassOf` item). No parent edge is synthesized, and a derived edge (the
+        # `disjointUnionOf` member subsumption folded into `sub`) does not satisfy the rule,
+        # so the explicit parents are collected from the scope relation items by type.
+        # Translated entities restate a base entity whose parent the origin wiki declares
+        # and are exempt.
+        explicit_parent = set()
+        for scope_name in w["scope"]:
+            for r in wikis[scope_name]["relations"]:
+                rtype = r.get("__dir")
+                if rtype in ("subclassOf", "instanceOf"):
+                    explicit_parent.update(map(str, as_list(r.get("domain"))))
+                elif rtype == "superclassOf":
+                    explicit_parent.update(map(str, as_list(r.get("range"))))
+        for nm, e in w["entities"].items():
+            if nm in w["translated"] or nm == wc.DEFAULT_SUPERCLASS:
+                continue
+            if nm not in explicit_parent:
+                add("entity.no_subclassOr_instanceOf", f"{e['__file']}: {nm}")
+
         # Report only what this wiki itself asserts: every wiki is evaluated on the graph of
         # its scope, and the scope findings must not be counted again for each member wiki.
         own_inst = set(w["inst_of"])
@@ -789,8 +810,8 @@ def main():
         # wiki reports the pairs of its own graph, and a derived wiki never re-reports a
         # base-internal pair. The same declared-value comparison applies: the flag is
         # normalised away, a `sameIdentityAs` identity group counts once (collapsed through
-        # `reps`) and a translated entity is excluded. The default `subclassOf entity` edges
-        # are not materialised (the same explicit graph every other check of the loop uses),
+        # `reps`) and a translated entity is excluded. No default `subclassOf entity`
+        # edge is materialised (the same explicit graph every other check of the loop uses),
         # so a class's members are its explicitly asserted direct subclasses and instances.
         direct_children = defaultdict(set)   # class -> direct subclass entities
         for child, parents in sub.items():

@@ -40,6 +40,9 @@
     - The necessity of an entity must be justified: before creating an entity, establish why it is needed rather than assuming its name or mere existence calls for it.
     - The existence of the entity is not by itself enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition).
     - An entity that only restates its name, definition or relation, adding nothing specific, is not justified.
+    Entity parent relation requirement:
+    - Every entity, except the root `entity`, must be the domain of an explicit `subclassOf` or `instanceOf` relation item (or the range of a `superclassOf` item); no parent edge is synthesized and a derived edge (e.g. the `disjointUnionOf` member subsumption) does not satisfy the requirement.
+    - A translated entity is covered by the relation items of its origin wiki, so its parent is declared there.
     Entity identification by essential attributes:
     - An entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it.
     - An entity opts in to the strict form of the rule via `essentialAttributes.isIdentifiedByEssentialAttributes: true`: no other entity of the same class whose commitment is in effect may then share the same values of all essential attributes. The comparison uses the declared essential attribute values; the flag itself is effective on every compared entity, so it is not part of the comparison.

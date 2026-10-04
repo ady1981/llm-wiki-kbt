@@ -51,11 +51,12 @@ REQUIREMENTS:
   perspective of consideration --subclassOf--> abstract
   --disjointUnionOf--> entity`. A geometry entity is never dropped merely
   because it is an instance, and it is never left dangling: when no directed
-  path to `entity` exists through the actual dependency relations, the implicit
-  default `subclassOf entity` (AGENTS.md: all entities are subclasses of
-  `entity`) is materialized as an edge so the node joins the tree (this applies
-  to a geometry entity that only carries `partOf` links and no dependency
-  relation).
+  path to `entity` exists through the actual dependency relations, an implicit
+  `subclassOf entity` visualization edge is added so the node joins the tree
+  (this applies to a geometry entity that only carries `partOf` links and no
+  dependency relation). Under AGENTS.md every entity already reaches `entity`
+  through an explicit `subclassOf`/`instanceOf` relation, so this edge is a
+  visualization-only fallback.
 - EVERY instance (`instanceOf` domain) MUST be rendered BELOW its class
   (`instanceOf` range) in the vertical hierarchy. `compute_levels` treats
   `instanceOf` like any other dependency edge, classes dropped by the instance
@@ -811,12 +812,12 @@ def ensure_geometry_paths_to_entity(entities, relations):
     perspective of consideration --subclassOf--> abstract
     --disjointUnionOf--> entity`.
 
-    Every entity is a subclass of `entity` by default (AGENTS.md). This makes
-    the default explicit in the visualization: for each geometry-namespace
+    Every entity reaches `entity` through an explicit `subclassOf`/`instanceOf`
+    relation (AGENTS.md). This visualizes that: for each geometry-namespace
     entity with no directed path to `entity` through the actual relations, one
-    implicit `subclassOf entity` edge is added so no geometry node is left
-    dangling. Returns `(relations, added)` where `added` names the geometry
-    entities that received such an edge.
+    implicit `subclassOf entity` visualization edge is added so no geometry node
+    is left dangling. Returns `(relations, added)` where `added` names the
+    geometry entities that received such an edge.
     """
     if "entity" not in entities:
         return relations, []

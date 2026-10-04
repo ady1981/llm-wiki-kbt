@@ -22,19 +22,21 @@ The corpus engine — wiki loading, scope resolution, the subclass/instance
 edge maps, the schema stacks, the essential-attribute expansion and the
 entity diff object — lives in ``lib/wiki_corpus.py``; this script is its CLI.
 
-Default superclass rule
------------------------
-- Per ``AGENTS.md``, all entities are subclass of the ``entity`` entity by
-  default: the subclass map used by both commands adds the implicit
-  ``subclassOf entity`` edge for every class entity in scope (the corpus has
-  no explicit ``X subclassOf entity`` relation items).
-- Consequently ``entity`` is a superclass of ``concrete`` and of every other
-  class, so ``entity``'s essential attribute values (e.g.
-  ``essentialAttributes.wikidataItemIDStack.entity: {ID: Q35120}``) must be
-  present in the expanded essential attributes of every class.
-- Instances (the domains of ``instanceOf`` items) are exempt: an instance is
-  not a subclass and gets no default ``subclassOf entity`` edge; it is linked
-  to its ``instanceOf`` classes instead (see the instance channel below).
+Parent edges
+------------
+- Per ``AGENTS.md``, every entity except the root ``entity`` must be the
+  domain of an explicit ``subclassOf`` or ``instanceOf`` relation item, and no
+  parent edge is synthesized: the subclass map used by both commands carries
+  only the explicitly asserted relations.
+- ``entity`` is the root and has no parent; the rest of the class hierarchy
+  reaches it through the explicit ``subclassOf`` chains (e.g.
+  ``concrete subclassOf entity``, ``abstract subclassOf entity``), so
+  ``entity``'s essential attribute values (e.g.
+  ``essentialAttributes.wikidataItemIDStack.entity: {ID: Q35120}``) are still
+  present in the expanded essential attributes of every class below it.
+- An instance (the domain of an ``instanceOf`` item) is linked to its
+  ``instanceOf`` classes instead of ``subclassOf`` parents (see the instance
+  channel below).
 
 The instance channel
 --------------------
@@ -82,8 +84,9 @@ Items from a file
 - All items of the file join the context: the file's ``subclassOf`` items add
   class-graph edges, the file's ``instanceOf`` items both mark their domains
   as instances and link each instance to its ``instanceOf`` classes, and the
-  file's entities fall under the default superclass rule unless they are
-  instances. A file item takes precedence over a same-named wiki entity in
+  file's entities link to their parents only through the file's explicit
+  ``subclassOf``/``instanceOf`` items (no parent edge is synthesized). A file
+  item takes precedence over a same-named wiki entity in
   every lookup. For ``diff`` each side's file joins only that side's
   context, so the two files may hold same-named items as two different
   sides.
@@ -99,8 +102,8 @@ Semantics of ``expand``
   subclass starts from its own values and gains every missing value of its
   superclasses, nearest first. Nested maps such as ``wikidataItemIDStack`` are
   deep-merged; an existing value is never overwritten (idempotence). An
-  instance reaches its class chain through the instance channel above; the
-  default superclass rule does not apply to it. An instance also gets the
+  instance reaches its class chain through the instance channel above; its
+  parents are its ``instanceOf`` classes. An instance also gets the
   extra ``instanceOfClass`` field: its ``instanceOf`` class name, or the
   sorted list of the names when there are several.
 - ``isClass`` is the derived class/instance discriminator added to every
@@ -111,10 +114,10 @@ Semantics of ``expand``
   expanded accidental attributes are its own values plus every missing value
   of its parent chains — a class gains the accidentals of its ``subclassOf``
   superclasses, an instance the accidentals of its ``instanceOf`` classes and
-  their superclass chains. The default superclass rule applies, so every
-  entity's expanded accidental attributes carry ``entity``'s values unless the
-  entity or a nearer ancestor declares its own; an entity's own declared values
-  are never overwritten.
+  their superclass chains. Every entity reaches ``entity`` through its explicit
+  parent chain, so its expanded accidental attributes carry ``entity``'s values
+  unless the entity or a nearer ancestor declares its own; an entity's own
+  declared values are never overwritten.
 - ``meta`` is own-only: it holds the entity's item-level meta parameters
   (``entityNamespace``, ``admitsDirectInstances``) and is never inherited
   along the parent chains, so ``expand`` prints the entity's declared map.
@@ -166,11 +169,10 @@ Semantics of ``get_relations``
   distinct range entities, the value is the sorted, de-duplicated list of the
   names; a single range stays a bare entity name (the convention ``expand``
   uses for ``instanceOfClass``).
-- For a class entity the implicit default ``subclassOf entity`` edge of the
-  default superclass rule is added: the result always carries a ``subclassOf``
-  key whose value includes ``entity`` (alongside any explicit ``subclassOf``
-  ranges, which merge into the same sorted list). An instance gets no such
-  edge, and ``entity`` itself is not given a self-loop.
+- Only explicitly declared relations are reported: no parent edge is
+  synthesized, so a class reports ``subclassOf`` only when it has an explicit
+  ``subclassOf`` item (the root ``entity`` reports none), and an instance
+  reports its ``instanceOf`` classes.
 - The relation items are gathered from the ``--wiki`` scope (itself plus its
   config-linked wikis) and, in file mode, from the ``--file`` items; the
   entity resolves as for ``expand``/``get_classes``, with a wiki entity of the
@@ -382,7 +384,7 @@ def cmd_get_relations(args):
         primary, _ent, _source_wiki = wc.locate_entity(ROOT, args.entity, args.wiki, wikis)
     scope = wc.entity_scope(primary, wikis)
     registry = wc.schema_registry(ROOT, primary)
-    _edges, _instance_edges, instances = wc.scoped_subclass_map(wikis, scope, file_items)
+    _edges, _instance_edges, _instances = wc.scoped_subclass_map(wikis, scope, file_items)
     ranges = {}
     for item in scope_relations(wikis, scope, file_items):
         domain = item.get("domain")
@@ -397,8 +399,6 @@ def cmd_get_relations(args):
             item_ranges = [str(range_val)]
         for rtype in effective_relation_types(registry, item.get("schema")):
             ranges.setdefault(rtype, set()).update(item_ranges)
-    if wc.is_class_entity(args.entity, instances) and args.entity != wc.DEFAULT_SUPERCLASS:
-        ranges.setdefault("subclassOf", set()).add(wc.DEFAULT_SUPERCLASS)
     result = {}
     for rtype in sorted(ranges):
         names = sorted(ranges[rtype])
