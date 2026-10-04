@@ -60,9 +60,9 @@
 </div>
 
                 <h3 data-i18n="relationTypes">Relation Types</h3>
-                <div class="legend"><div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="conceptuallyContainedIn">conceptuallyContainedIn</span></div>
+                <div class="legend"><div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="compositionallyPartOf">compositionallyPartOf</span></div>
+<div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="conceptuallyContainedIn">conceptuallyContainedIn</span></div>
 <div><span style="border-top:2px solid #808080;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="dependsOn">dependsOn</span></div>
-<div><span style="border-top:2px solid #9370DB;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="disjointUnionOf">disjointUnionOf</span></div>
 <div><span style="border-top:2px dashed #DC143C;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="disjointWith">disjointWith</span></div>
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="hasConclusion">hasConclusion</span></div>
 <div><span style="border-top:2px solid #999999;width:20px;display:inline-block;margin-right:5px;"></span><span data-reltype-label="hasPremise">hasPremise</span></div>
@@ -72,9 +72,9 @@
 </div>
 
                 <h3 data-i18n="filterRelations">Filter Relations</h3>
-                <div class="filter-section"><label style="margin-right:10px;"><input type="checkbox" checked data-rel="conceptuallyContainedIn"> <span style="color:#999" data-rel-label="conceptuallyContainedIn">conceptuallyContainedIn</span></label>
+                <div class="filter-section"><label style="margin-right:10px;"><input type="checkbox" checked data-rel="compositionallyPartOf"> <span style="color:#999" data-rel-label="compositionallyPartOf">compositionallyPartOf</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-rel="conceptuallyContainedIn"> <span style="color:#999" data-rel-label="conceptuallyContainedIn">conceptuallyContainedIn</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="dependsOn"> <span style="color:#808080" data-rel-label="dependsOn">dependsOn</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointUnionOf"> <span style="color:#9370DB" data-rel-label="disjointUnionOf">disjointUnionOf</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="disjointWith"> <span style="color:#DC143C" data-rel-label="disjointWith">disjointWith</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="hasConclusion"> <span style="color:#999" data-rel-label="hasConclusion">hasConclusion</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-rel="hasPremise"> <span style="color:#999" data-rel-label="hasPremise">hasPremise</span></label>
@@ -107,18 +107,18 @@
 
     <script>
         const UI_TEXT = {"en": {"title": "Euclidean Geometry Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "meta": "Meta", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф евклидовой геометрии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные атрибуты", "accidentalAttributes": "Случайные атрибуты", "meta": "Мета", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
-        const REL_LABEL_TRANSLATIONS = {"conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "subclassOf": "subclassOf", "disjointUnionOf": "disjointUnionOf", "disjointWith": "disjointWith", "hasConclusion": "hasConclusion", "hasPremise": "hasPremise", "instanceOf": "instanceOf"};
+        const REL_LABEL_TRANSLATIONS = {"compositionallyPartOf": "compositionallyPartOf", "conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "subclassOf": "subclassOf", "disjointWith": "disjointWith", "hasConclusion": "hasConclusion", "hasPremise": "hasPremise", "instanceOf": "instanceOf"};
         const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "congruentTo": "конгруэнтна", "liesOn": "лежит на", "proves": "proves"};
-        const REL_TYPE_LABELS = {"conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointUnionOf": {"en": "disjointUnionOf", "ru": "disjointUnionOf"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "hasConclusion": {"en": "hasConclusion", "ru": "hasConclusion"}, "hasPremise": {"en": "hasPremise", "ru": "hasPremise"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
-        const NODE_COUNT = 54;
-        const EDGE_COUNT = 164;
+        const REL_TYPE_LABELS = {"compositionallyPartOf": {"en": "compositionallyPartOf", "ru": "compositionallyPartOf"}, "conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "hasConclusion": {"en": "hasConclusion", "ru": "hasConclusion"}, "hasPremise": {"en": "hasPremise", "ru": "hasPremise"}, "instanceOf": {"en": "instanceOf", "ru": "instanceOf"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
+        const NODE_COUNT = 58;
+        const EDGE_COUNT = 175;
         const allNodes = [
   {
     "id": "abstract",
-    "label": "abstract(21)",
+    "label": "abstract(23)",
     "labels": {
-      "en": "abstract(21)",
-      "ru": "абстрактный(21)"
+      "en": "abstract(23)",
+      "ru": "абстрактный(23)"
     },
     "x": 0,
     "y": 150,
@@ -144,15 +144,15 @@
     "namespace": "meta",
     "names": {
       "en": "abstract",
-      "ru": "абстрактный"
+      "ru": "abstract"
     },
     "definitions": {
       "en": "A non-physical entity that exists independently of space and time",
-      "ru": "Нематериальная сущность, существующая независимо от пространства и времени"
+      "ru": "A non-physical entity that exists independently of space and time"
     },
     "descriptions": {
       "en": "- Examples: mathematical objects, concepts, propositions\n- In philosophy, abstract entities contrast with concrete ones; there is no universally accepted definition, but abstracta are standardly exemplified by numbers, sets and ideas while concreta are exemplified by plants, dogs and planets ([Wikipedia: \"Abstract and concrete\"](https://en.wikipedia.org/wiki/Abstract_and_concrete))",
-      "ru": "- Примеры: математические объекты, понятия, суждения\n- В философии абстрактные сущности противопоставляются конкретным; общепринятого определения нет, но абстрактное стандартно представлено числами, множествами и идеями, тогда как конкретное — растениями, собаками и планетами ([Wikipedia: \"Abstract and concrete\"](https://en.wikipedia.org/wiki/Abstract_and_concrete))"
+      "ru": "- Examples: mathematical objects, concepts, propositions\n- In philosophy, abstract entities contrast with concrete ones; there is no universally accepted definition, but abstracta are standardly exemplified by numbers, sets and ideas while concreta are exemplified by plants, dogs and planets ([Wikipedia: \"Abstract and concrete\"](https://en.wikipedia.org/wiki/Abstract_and_concrete))"
     },
     "essentialAttributes": {
       "isSpatiotemporal": false,
@@ -172,7 +172,9 @@
       "admitsDirectInstances": false
     },
     "essentialFeatures": {},
-    "relationsOut": [],
+    "relationsOut": [
+      "subclassOf -> entity"
+    ],
     "relationsIn": [
       "entity -> disjointUnionOf",
       "argument -> subclassOf",
@@ -182,6 +184,7 @@
       "conclusion -> subclassOf",
       "frame of reference -> subclassOf",
       "inference principle -> subclassOf",
+      "methodological approach -> subclassOf",
       "perspective of consideration -> subclassOf",
       "premise -> subclassOf",
       "principle -> subclassOf",
@@ -196,7 +199,7 @@
       "thesis -> subclassOf",
       "viewpoint -> subclassOf"
     ],
-    "subclassCount": 21,
+    "subclassCount": 23,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -205,7 +208,7 @@
     "label": "argument(2)",
     "labels": {
       "en": "argument(2)",
-      "ru": "аргумент(2)"
+      "ru": "argument(2)"
     },
     "x": 0,
     "y": 750,
@@ -231,15 +234,15 @@
     "namespace": "logic",
     "names": {
       "en": "argument",
-      "ru": "аргумент"
+      "ru": "argument"
     },
     "definitions": {
       "en": "An abstract reasoning structure composed of one or more premises and a conclusion, in which the premises are offered as support for the conclusion.",
-      "ru": "Абстрактная структура рассуждения, состоящая из одной или нескольких предпосылок и заключения, в которой предпосылки предлагаются в качестве поддержки заключения."
+      "ru": "An abstract reasoning structure composed of one or more premises and a conclusion, in which the premises are offered as support for the conclusion."
     },
     "descriptions": {
       "en": "- Generic reasoning structure; its specific logical forms are `propositional argument` and `quantified argument`, and a `proof` is a deductive argument\n- The structural roles within an argument are `premise` and `conclusion`\n- The logical structure of a valid argument is provided by `rule of inference`s; an argument depends on the rule of inference licensing its inference\n- GUARD (instance dependency): an `argument` instance MUST assert its existential dependence on a `rule of inference` instance via an `{instance} instanceDependsOn {instance}` relation item\n- An argument is a connected series of statements intended to establish a proposition, divided into premises and a conclusion ([Wikipedia: \"Argument\"](https://en.wikipedia.org/wiki/Argument))",
-      "ru": "- Общая структура рассуждения; её конкретные логические формы — `propositional argument` и `quantified argument`, а `proof` является дедуктивным рассуждением\n- Структурные роли внутри рассуждения — `premise` и `conclusion`\n- Логическую структуру корректного рассуждения задают `rule of inference`; рассуждение зависит от правила вывода, санкционирующего его вывод\n- GUARD (зависимость экземпляра): экземпляр `argument` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `rule of inference` через элемент отношения `{instance} instanceDependsOn {instance}`\n- Рассуждение — это связная последовательность утверждений, предназначенная установить суждение, разделённая на предпосылки и заключение ([Wikipedia: \"Argument\"](https://en.wikipedia.org/wiki/Argument))"
+      "ru": "- Generic reasoning structure; its specific logical forms are `propositional argument` and `quantified argument`, and a `proof` is a deductive argument\n- The structural roles within an argument are `premise` and `conclusion`\n- The logical structure of a valid argument is provided by `rule of inference`s; an argument depends on the rule of inference licensing its inference\n- GUARD (instance dependency): an `argument` instance MUST assert its existential dependence on a `rule of inference` instance via an `{instance} instanceDependsOn {instance}` relation item\n- An argument is a connected series of statements intended to establish a proposition, divided into premises and a conclusion ([Wikipedia: \"Argument\"](https://en.wikipedia.org/wiki/Argument))"
     },
     "essentialAttributes": {
       "isPremiseConclusionStructure": true
@@ -297,15 +300,15 @@
     "namespace": "logic",
     "names": {
       "en": "axiom",
-      "ru": "аксиома"
+      "ru": "axiom"
     },
     "definitions": {
       "en": "A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning.",
-      "ru": "Суждение, принимаемое истинным без доказательства и служащее отправной точкой дедуктивного рассуждения."
+      "ru": "A proposition that is taken to be true without proof, serving as a starting point for deductive reasoning."
     },
     "descriptions": {
       "en": "- Plays the structural role of `premise` in deductive reasoning\n- GUARD (instance dependency): the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `axiom` instance\n- An axiom, postulate, or assumption is a statement taken to be true to serve as a premise or starting point for further reasoning and arguments ([Wikipedia: \"Axiom\"](https://en.wikipedia.org/wiki/Axiom))",
-      "ru": "- Играет структурную роль `premise` в дедуктивном рассуждении\n- GUARD (зависимость экземпляра): зависимость экземпляра `proof` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `axiom`\n- Аксиома, постулат или допущение — это утверждение, принимаемое истинным, чтобы служить предпосылкой или отправной точкой для дальнейших рассуждений и аргументов ([Wikipedia: \"Axiom\"](https://en.wikipedia.org/wiki/Axiom))"
+      "ru": "- Plays the structural role of `premise` in deductive reasoning\n- GUARD (instance dependency): the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is an `axiom` instance\n- An axiom, postulate, or assumption is a statement taken to be true to serve as a premise or starting point for further reasoning and arguments ([Wikipedia: \"Axiom\"](https://en.wikipedia.org/wiki/Axiom))"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -377,15 +380,15 @@
     "namespace": "logic",
     "names": {
       "en": "conceptual framework",
-      "ru": "концептуальный фреймворк"
+      "ru": "conceptual framework"
     },
     "definitions": {
       "en": "An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose.",
-      "ru": "Аналитический инструмент, используемый для организации идей, проведения концептуальных различий и структурирования рассуждения или исследования в направлении цели."
+      "ru": "An analytical tool used to organize ideas, make conceptual distinctions, and structure reasoning or inquiry toward a purpose."
     },
     "descriptions": {
       "en": "- Distinct from `conceptual system`: a framework organizes ideas toward a purpose; a system is the set of non-physical objects itself\n- A conceptual framework is an analytical tool used to make conceptual distinctions and organize ideas, capturing something real in a way that is easy to remember and apply ([Wikipedia: \"Conceptual framework\"](https://en.wikipedia.org/wiki/Conceptual_framework))",
-      "ru": "- Отличается от `conceptual system`: фреймворк организует идеи в направлении цели; система — это сам набор нематериальных объектов\n- Концептуальный фреймворк — это аналитический инструмент, используемый для проведения концептуальных различий и организации идей, схватывающий нечто реальное так, чтобы это было легко запомнить и применить ([Wikipedia: \"Conceptual framework\"](https://en.wikipedia.org/wiki/Conceptual_framework))"
+      "ru": "- Distinct from `conceptual system`: a framework organizes ideas toward a purpose; a system is the set of non-physical objects itself\n- A conceptual framework is an analytical tool used to make conceptual distinctions and organize ideas, capturing something real in a way that is easy to remember and apply ([Wikipedia: \"Conceptual framework\"](https://en.wikipedia.org/wiki/Conceptual_framework))"
     },
     "essentialAttributes": {
       "organizesIdeas": true,
@@ -446,15 +449,15 @@
     "namespace": "logic",
     "names": {
       "en": "conceptual system",
-      "ru": "концептуальная система"
+      "ru": "conceptual system"
     },
     "definitions": {
       "en": "A system composed of non-physical objects, i.e. ideas or concepts.",
-      "ru": "Система, состоящая из нематериальных объектов, то есть идей или понятий."
+      "ru": "A system composed of non-physical objects, i.e. ideas or concepts."
     },
     "descriptions": {
       "en": "- Exists independently of space and time\n- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)\n- A conceptual system is a system of abstract concepts, ranging from numbers to emotions, social roles and mental states ([Wikipedia: \"Conceptual system\"](https://en.wikipedia.org/wiki/Conceptual_system))",
-      "ru": "- Существует независимо от пространства и времени\n- Отличается от `conceptual framework` (аналитический инструмент, а не сам набор объектов)\n- Концептуальная система — это система абстрактных понятий, от чисел до эмоций, социальных ролей и психических состояний ([Wikipedia: \"Conceptual system\"](https://en.wikipedia.org/wiki/Conceptual_system))"
+      "ru": "- Exists independently of space and time\n- Distinct from `conceptual framework` (an analytical tool, not the set of objects itself)\n- A conceptual system is a system of abstract concepts, ranging from numbers to emotions, social roles and mental states ([Wikipedia: \"Conceptual system\"](https://en.wikipedia.org/wiki/Conceptual_system))"
     },
     "essentialAttributes": {
       "composedOfAbstractObjects": true,
@@ -515,15 +518,15 @@
     "namespace": "logic",
     "names": {
       "en": "conclusion",
-      "ru": "заключение"
+      "ru": "conclusion"
     },
     "definitions": {
       "en": "A proposition derived from premises in accordance with an inference principle.",
-      "ru": "Суждение, выведенное из предпосылок в соответствии с принципом вывода."
+      "ru": "A proposition derived from premises in accordance with an inference principle."
     },
     "descriptions": {
       "en": "- The output structural role of `proposition`; complements `premise`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both\n- In a valid argument the conclusion is entailed by the premises; the conclusion is the proposition arrived at by logical reasoning ([Wikipedia: \"Logical consequence\"](https://en.wikipedia.org/wiki/Logical_consequence))",
-      "ru": "- Выходная структурная роль `proposition`; дополняет `premise`\n- `proposition`, рассматриваемое с точки зрения своей структурной роли в выводе, а не отдельный вид содержания\n- Ортогонально классификации логической формы `quantified statement`; сущность может нести обе\n- В корректном рассуждении заключение логически следует из предпосылок; заключение — это суждение, полученное путём логического рассуждения ([Wikipedia: \"Logical consequence\"](https://en.wikipedia.org/wiki/Logical_consequence))"
+      "ru": "- The output structural role of `proposition`; complements `premise`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both\n- In a valid argument the conclusion is entailed by the premises; the conclusion is the proposition arrived at by logical reasoning ([Wikipedia: \"Logical consequence\"](https://en.wikipedia.org/wiki/Logical_consequence))"
     },
     "essentialAttributes": {
       "wikidataItemIDStack": {
@@ -558,10 +561,10 @@
   },
   {
     "id": "entity",
-    "label": "entity(53)",
+    "label": "entity(57)",
     "labels": {
-      "en": "entity(53)",
-      "ru": "сущность(53)"
+      "en": "entity(57)",
+      "ru": "сущность(57)"
     },
     "x": 0,
     "y": 0,
@@ -587,15 +590,15 @@
     "namespace": "meta",
     "names": {
       "en": "entity",
-      "ru": "сущность"
+      "ru": "entity"
     },
     "definitions": {
       "en": "The foundational root class that encompasses all Ideal or Real Beings",
-      "ru": "Основополагающий корневой класс, охватывающий все Идеальные или Реальные Сущие"
+      "ru": "The foundational root class that encompasses all Ideal or Real Beings"
     },
     "descriptions": {
-      "en": "- Root of the subclass hierarchy: every entity is a subclass of entity by default\n- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))",
-      "ru": "- Корень иерархии подклассов: каждая сущность по умолчанию является подклассом entity\n- Сущность — это нечто существующее; в самом широком смысле это наиболее общая категория бытия, охватывающая живые существа, объекты, места, события, идеи, числа, свойства и отношения ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))"
+      "en": "- Root of the subclass hierarchy: every other entity reaches it through its explicit `subclassOf` or `instanceOf` relation, and no parent edge is synthesized\n- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))",
+      "ru": "- Root of the subclass hierarchy: every other entity reaches it through its explicit `subclassOf` or `instanceOf` relation, and no parent edge is synthesized\n- An entity is something that exists; in its broadest sense it is the most general category of being, encompassing living beings, objects, places, events, ideas, numbers, properties and relations ([Wikipedia: \"Entity\"](https://en.wikipedia.org/wiki/Entity))"
     },
     "essentialAttributes": {
       "wikidataItemIDStack": {
@@ -618,6 +621,7 @@
       "disjointUnionOf -> abstract"
     ],
     "relationsIn": [
+      "abstract -> subclassOf",
       "angle -> subclassOf",
       "circle -> subclassOf",
       "geometric figure -> subclassOf",
@@ -629,7 +633,7 @@
       "segment -> subclassOf",
       "triangle -> subclassOf"
     ],
-    "subclassCount": 53,
+    "subclassCount": 57,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -664,15 +668,15 @@
     "namespace": "logic",
     "names": {
       "en": "frame of reference",
-      "ru": "система отсчёта"
+      "ru": "frame of reference"
     },
     "definitions": {
       "en": "The background knowledge, assumptions, and cognitive framework that shape interpretation of information.",
-      "ru": "Фоновое знание, допущения и познавательная рамка, формирующие интерпретацию информации."
+      "ru": "The background knowledge, assumptions, and cognitive framework that shape interpretation of information."
     },
     "descriptions": {
       "en": "- Provides the structure through which information is interpreted\n- A frame of reference is an abstract coordinate system whose origin, orientation and scale are specified, against which observations and measurements are made ([Wikipedia: \"Frame of reference\"](https://en.wikipedia.org/wiki/Frame_of_reference))",
-      "ru": "- Обеспечивает структуру, через которую интерпретируется информация\n- Система отсчёта — это абстрактная система координат, начало, ориентация и масштаб которой заданы, относительно которой производятся наблюдения и измерения ([Wikipedia: \"Frame of reference\"](https://en.wikipedia.org/wiki/Frame_of_reference))"
+      "ru": "- Provides the structure through which information is interpreted\n- A frame of reference is an abstract coordinate system whose origin, orientation and scale are specified, against which observations and measurements are made ([Wikipedia: \"Frame of reference\"](https://en.wikipedia.org/wiki/Frame_of_reference))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -728,15 +732,15 @@
     "namespace": "logic",
     "names": {
       "en": "inference principle",
-      "ru": "принцип вывода"
+      "ru": "inference principle"
     },
     "definitions": {
       "en": "An abstract principle that governs the justified passage from premises to a conclusion within a logical framework.",
-      "ru": "Абстрактный принцип, управляющий обоснованным переходом от предпосылок к заключению в рамках логической системы."
+      "ru": "An abstract principle that governs the justified passage from premises to a conclusion within a logical framework."
     },
     "descriptions": {
       "en": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Guard (inference principle): a `law` or an `induction law` instance MUST name the `inference principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))",
-      "ru": "- Нормативная роль: предписывает, какие переходы от предпосылок к заключениям обоснованы\n- Guard (принцип вывода): экземпляр `law` или `induction law` ОБЯЗАН называть экземпляр `inference principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Вывод традиционно делится на дедукцию и индукцию, различение восходящее как минимум к Аристотелю ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))"
+      "ru": "- Normative role: prescribes which passages from premises to conclusions are justified\n- Guard (inference principle): a `law` or an `induction law` instance MUST name the `inference principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Inference is traditionally divided into deduction and induction, a distinction dating at least to Aristotle ([Wikipedia: \"Inference\"](https://en.wikipedia.org/wiki/Inference))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -761,11 +765,82 @@
     "instanceCount": 0
   },
   {
+    "id": "instruction",
+    "label": "instruction(1)",
+    "labels": {
+      "en": "instruction(1)",
+      "ru": "instruction(1)"
+    },
+    "x": 200,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "instruction_schema",
+    "namespace": "research",
+    "names": {
+      "en": "instruction",
+      "ru": "instruction"
+    },
+    "definitions": {
+      "en": "A normative directive that conveys a course of action to be carried out by the audience it addresses.",
+      "ru": "A normative directive that conveys a course of action to be carried out by the audience it addresses."
+    },
+    "descriptions": {
+      "en": "- Directive, not declarative: an instruction guides action and carries no truth value, unlike a `proposition`; it is a `rule` in virtue of being a normative prescription\n- Communicative: an instruction is issued to an addressee who is to follow it, which distinguishes it from a framework-relative `rule` that holds independently of any act of issuing\n- What it conveys is a course of action — the `process` it prescribes; the instruction is not the process: performing the process realizes the instruction, the instruction directs it\n- A `methodological approach` is assembled from the instructions that tell how to perform its steps, so an instruction is one of its compositional parts\n- Examples: a recipe step, an assembly guideline, a construction instruction, a directive given to an agent ([Wikidata: \"instruction\"](https://www.wikidata.org/wiki/Q12772763))",
+      "ru": "- Directive, not declarative: an instruction guides action and carries no truth value, unlike a `proposition`; it is a `rule` in virtue of being a normative prescription\n- Communicative: an instruction is issued to an addressee who is to follow it, which distinguishes it from a framework-relative `rule` that holds independently of any act of issuing\n- What it conveys is a course of action — the `process` it prescribes; the instruction is not the process: performing the process realizes the instruction, the instruction directs it\n- A `methodological approach` is assembled from the instructions that tell how to perform its steps, so an instruction is one of its compositional parts\n- Examples: a recipe step, an assembly guideline, a construction instruction, a directive given to an agent ([Wikidata: \"instruction\"](https://www.wikidata.org/wiki/Q12772763))"
+    },
+    "essentialAttributes": {
+      "isNormative": true,
+      "conveysCourseOfAction": true,
+      "wikidataItemIDStack": {
+        "instruction": {
+          "ID": "Q12772763"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "instruction": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "compositionallyPartOf -> methodological approach",
+      "subclassOf -> rule"
+    ],
+    "relationsIn": [
+      "methodological approach -> hasCompositionalPart",
+      "euclidean geometry canonical instance naming instruction -> instanceOf"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 1
+  },
+  {
     "id": "lemma",
     "label": "lemma(0)",
     "labels": {
       "en": "lemma(0)",
-      "ru": "лемма(0)"
+      "ru": "lemma(0)"
     },
     "x": 200,
     "y": 1200,
@@ -791,15 +866,15 @@
     "namespace": "logic",
     "names": {
       "en": "lemma",
-      "ru": "лемма"
+      "ru": "lemma"
     },
     "definitions": {
       "en": "A subsidiary theorem proved in order to establish a more complex theorem.",
-      "ru": "Вспомогательная теорема, доказываемая для установления более сложной теоремы."
+      "ru": "A subsidiary theorem proved in order to establish a more complex theorem."
     },
     "descriptions": {
       "en": "- A subclass of `theorem`: a lemma is itself proved and therefore truth-bearing in the same way\n- Its distinguishing role is instrumental — it supports a larger theorem rather than being an end in itself\n- A lemma is a theorem used for proving more complex theorems ([Wikidata: \"lemma\"](https://www.wikidata.org/wiki/Q207505))",
-      "ru": "- Подкласс `theorem`: лемма сама доказана и потому истинностно-способна так же\n- Её отличительная роль инструментальна — она поддерживает более крупную теорему, а не является целью самой по себе\n- Лемма — это теорема, используемая для доказательства более сложных теорем ([Wikidata: \"lemma\"](https://www.wikidata.org/wiki/Q207505))"
+      "ru": "- A subclass of `theorem`: a lemma is itself proved and therefore truth-bearing in the same way\n- Its distinguishing role is instrumental — it supports a larger theorem rather than being an end in itself\n- A lemma is a theorem used for proving more complex theorems ([Wikidata: \"lemma\"](https://www.wikidata.org/wiki/Q207505))"
     },
     "essentialAttributes": {
       "supportsLargerTheorem": true,
@@ -827,6 +902,71 @@
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
+  },
+  {
+    "id": "methodological approach",
+    "label": "method appr(1)",
+    "labels": {
+      "en": "method appr(1)",
+      "ru": "methodologic(1)"
+    },
+    "x": 400,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "research",
+    "names": {
+      "en": "methodological approach",
+      "ru": "methodological approach"
+    },
+    "definitions": {
+      "en": "The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective.",
+      "ru": "The systematic framework of methods, techniques, and procedures used to reason about a subject within a perspective."
+    },
+    "descriptions": {
+      "en": "- Methodology is the study of research methods and the structured procedures for bringing about a goal such as acquiring knowledge; a method involves steps like choosing a sample, collecting data, and interpreting it ([Wikipedia: \"Methodology\"](https://en.wikipedia.org/wiki/Methodology))",
+      "ru": "- Methodology is the study of research methods and the structured procedures for bringing about a goal such as acquiring knowledge; a method involves steps like choosing a sample, collecting data, and interpreting it ([Wikipedia: \"Methodology\"](https://en.wikipedia.org/wiki/Methodology))"
+    },
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "methodological approach": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "conceptuallyContainedIn -> perspective of consideration",
+      "hasCompositionalPart -> instruction",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "instruction -> compositionallyPartOf",
+      "perspective of consideration -> hasConceptualPart",
+      "euclidean geometry canonical instance naming methodological approach -> instanceOf"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 1
   },
   {
     "id": "perspective of consideration",
@@ -859,15 +999,15 @@
     "namespace": "logic",
     "names": {
       "en": "perspective of consideration",
-      "ru": "перспектива рассмотрения"
+      "ru": "perspective of consideration"
     },
     "definitions": {
       "en": "The comprehensive framework through which reasoning or evaluation is conducted, integrating nine components into a unified structure that determines how information is interpreted.",
-      "ru": "Всеобъемлющая рамка, в которой проводится рассуждение или оценивание, объединяющая девять компонентов в единую структуру, определяющую, как интерпретируется информация."
+      "ru": "The comprehensive framework through which reasoning or evaluation is conducted, integrating nine components into a unified structure that determines how information is interpreted."
     },
     "descriptions": {
       "en": "- Different perspectives yield different valid interpretations of the same phenomenon\n- A perspective is a specific attitude or point of view through which something is regarded, shaping how information is interpreted ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))",
-      "ru": "- Разные перспективы дают разные корректные интерпретации одного и того же явления\n- Перспектива — это конкретная позиция или точка зрения, через которую нечто рассматривается, формирующая то, как интерпретируется информация ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))"
+      "ru": "- Different perspectives yield different valid interpretations of the same phenomenon\n- A perspective is a specific attitude or point of view through which something is regarded, shaping how information is interpreted ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -881,6 +1021,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "hasConceptualPart -> frame of reference",
+      "hasConceptualPart -> methodological approach",
       "hasConceptualPart -> scope of consideration",
       "hasConceptualPart -> viewpoint",
       "subclassOf -> abstract",
@@ -888,6 +1029,7 @@
     ],
     "relationsIn": [
       "frame of reference -> conceptuallyContainedIn",
+      "methodological approach -> conceptuallyContainedIn",
       "scope of consideration -> conceptuallyContainedIn",
       "viewpoint -> conceptuallyContainedIn",
       "euclidean geometry perspective of consideration -> instanceOf"
@@ -927,15 +1069,15 @@
     "namespace": "logic",
     "names": {
       "en": "premise",
-      "ru": "предпосылка"
+      "ru": "premise"
     },
     "definitions": {
       "en": "A proposition positioned as an input from which an inference proceeds.",
-      "ru": "Суждение, позиционированное как вход, из которого исходит вывод."
+      "ru": "A proposition positioned as an input from which an inference proceeds."
     },
     "descriptions": {
       "en": "- The input structural role of `proposition`; complements `conclusion`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both\n- Orthogonal to evidence: evidence becomes a premise only when formulated as a proposition inside an inference\n- A premise is a proposition offered to support a conclusion; an argument is made up of a set of premises together with a conclusion ([Wikipedia: \"Premise\"](https://en.wikipedia.org/wiki/Premise))",
-      "ru": "- Входная структурная роль `proposition`; дополняет `conclusion`\n- `proposition`, рассматриваемое с точки зрения своей структурной роли в выводе, а не отдельный вид содержания\n- Ортогонально классификации логической формы `quantified statement`; сущность может нести обе\n- Ортогонально свидетельству: свидетельство становится предпосылкой только будучи сформулированным как суждение внутри вывода\n- Предпосылка — это суждение, предлагаемое в поддержку заключения; рассуждение состоит из набора предпосылок вместе с заключением ([Wikipedia: \"Premise\"](https://en.wikipedia.org/wiki/Premise))"
+      "ru": "- The input structural role of `proposition`; complements `conclusion`\n- A `proposition` considered qua its structural role in an inference, not a separate kind of content\n- Orthogonal to the logical-form classification `quantified statement`; an entity may carry both\n- Orthogonal to evidence: evidence becomes a premise only when formulated as a proposition inside an inference\n- A premise is a proposition offered to support a conclusion; an argument is made up of a set of premises together with a conclusion ([Wikipedia: \"Premise\"](https://en.wikipedia.org/wiki/Premise))"
     },
     "essentialAttributes": {
       "wikidataItemIDStack": {
@@ -1004,15 +1146,15 @@
     "namespace": "logic",
     "names": {
       "en": "principle",
-      "ru": "принцип"
+      "ru": "principle"
     },
     "definitions": {
       "en": "An abstract entity serving as a fundamental rule or truth from which others are derived.",
-      "ru": "Абстрактная сущность, служащая фундаментальным правилом или истиной, из которых выводятся другие."
+      "ru": "An abstract entity serving as a fundamental rule or truth from which others are derived."
     },
     "descriptions": {
       "en": "- Normative/foundational role; not itself a law\n- Encompasses `inference principle` (and its `induction`/`deduction` specializations) and other governing rules\n- A principle is a fundamental truth or proposition that serves as the foundation for a system of beliefs, behavior, or a chain of reasoning ([Wikipedia: \"Principle\"](https://en.wikipedia.org/wiki/Principle))",
-      "ru": "- Нормативная/основополагающая роль; сам по себе не является законом\n- Охватывает `inference principle` (и его специализации `induction`/`deduction`) и другие управляющие правила\n- Принцип — это фундаментальная истина или суждение, служащее основанием для системы убеждений, поведения или цепи рассуждений ([Wikipedia: \"Principle\"](https://en.wikipedia.org/wiki/Principle))"
+      "ru": "- Normative/foundational role; not itself a law\n- Encompasses `inference principle` (and its `induction`/`deduction` specializations) and other governing rules\n- A principle is a fundamental truth or proposition that serves as the foundation for a system of beliefs, behavior, or a chain of reasoning ([Wikipedia: \"Principle\"](https://en.wikipedia.org/wiki/Principle))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -1039,7 +1181,7 @@
     "label": "proof(2)",
     "labels": {
       "en": "proof(2)",
-      "ru": "доказательст(2)"
+      "ru": "proof(2)"
     },
     "x": 0,
     "y": 900,
@@ -1065,15 +1207,15 @@
     "namespace": "logic",
     "names": {
       "en": "proof",
-      "ru": "доказательство"
+      "ru": "proof"
     },
     "definitions": {
       "en": "A deductive demonstration that a proposition follows necessarily from axioms and previously established propositions by the inference rules of a deductive system.",
-      "ru": "Дедуктивная демонстрация того, что суждение с необходимостью следует из аксиом и ранее установленных суждений по правилам вывода дедуктивной системы."
+      "ru": "A deductive demonstration that a proposition follows necessarily from axioms and previously established propositions by the inference rules of a deductive system."
     },
     "descriptions": {
       "en": "- A proof is a deductive `argument`: its premises are `axiom`s and previously established propositions, and its conclusion is the proved proposition\n- The inferential passage is governed by the `deduction principle`; each derivation step is licensed by a `rule of inference`\n- A proof aims at a `thesis` (the proposition to be established) and, when successful, proves it\n- Contrasted with an `axiom`: an axiom is taken to be true without proof, whereas a proposition becomes a `theorem` through a proof\n- Guard (instance dependency): `dependsOn` is class-level only, so a `proof` instance MUST assert its existential dependence via `{instance} instanceDependsOn {instance}` relation items on a `thesis` instance, each `rule of inference` instance licensing a derivation step, and the `axiom` instances it uses\n- Guard (inference principle): a `proof` instance MUST name the `deduction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Guard (instance dependency, inbound): `dependsOn` is class-level only, so the instance-level dependency of a `theorem` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is the `proof` instance that establishes it\n- A mathematical proof is an inferential argument for a mathematical statement that shows the statement follows from previously established statements such as theorems and axioms ([Wikipedia: \"Mathematical proof\"](https://en.wikipedia.org/wiki/Mathematical_proof))",
-      "ru": "- Доказательство — это дедуктивное `argument`: его предпосылки — `axiom` и ранее установленные суждения, а заключение — доказываемое суждение\n- Выводный переход управляется `deduction principle`; каждый шаг вывода санкционируется `rule of inference`\n- Доказательство нацелено на `thesis` (суждение, которое нужно установить) и, будучи успешным, доказывает его\n- В противопоставление `axiom`: аксиома принимается истинной без доказательства, тогда как суждение становится `theorem` через доказательство\n- Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `proof` ОБЯЗАН утверждать свою экзистенциальную зависимость через элементы отношения `{instance} instanceDependsOn {instance}` от экземпляра `thesis`, каждого экземпляра `rule of inference`, санкционирующего шаг вывода, и используемых им экземпляров `axiom`\n- Guard (принцип вывода): экземпляр `proof` ОБЯЗАН называть экземпляр `deduction principle`, который он применяет, через элемент отношения `{instance} appliesInferencePrinciple {instance}`\n- Guard (зависимость экземпляра, входящая): `dependsOn` существует только на уровне класса, поэтому зависимость экземпляра `theorem` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `proof`, который его устанавливает\n- Математическое доказательство — это выводное рассуждение для математического утверждения, показывающее, что утверждение следует из ранее установленных утверждений, таких как теоремы и аксиомы ([Wikipedia: \"Mathematical proof\"](https://en.wikipedia.org/wiki/Mathematical_proof))"
+      "ru": "- A proof is a deductive `argument`: its premises are `axiom`s and previously established propositions, and its conclusion is the proved proposition\n- The inferential passage is governed by the `deduction principle`; each derivation step is licensed by a `rule of inference`\n- A proof aims at a `thesis` (the proposition to be established) and, when successful, proves it\n- Contrasted with an `axiom`: an axiom is taken to be true without proof, whereas a proposition becomes a `theorem` through a proof\n- Guard (instance dependency): `dependsOn` is class-level only, so a `proof` instance MUST assert its existential dependence via `{instance} instanceDependsOn {instance}` relation items on a `thesis` instance, each `rule of inference` instance licensing a derivation step, and the `axiom` instances it uses\n- Guard (inference principle): a `proof` instance MUST name the `deduction principle` instance it applies via an `{instance} appliesInferencePrinciple {instance}` relation item\n- Guard (instance dependency, inbound): `dependsOn` is class-level only, so the instance-level dependency of a `theorem` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is the `proof` instance that establishes it\n- A mathematical proof is an inferential argument for a mathematical statement that shows the statement follows from previously established statements such as theorems and axioms ([Wikipedia: \"Mathematical proof\"](https://en.wikipedia.org/wiki/Mathematical_proof))"
     },
     "essentialAttributes": {
       "isDeductivelyValid": true
@@ -1134,15 +1276,15 @@
     "namespace": "logic",
     "names": {
       "en": "proposition",
-      "ru": "суждение"
+      "ru": "proposition"
     },
     "definitions": {
       "en": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.",
-      "ru": "Декларативное утверждение или заверение, выражающее законченную мысль и могущее быть оценённым как истинное или ложное."
+      "ru": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false."
     },
     "descriptions": {
       "en": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Synonym (claim): a proposition may be called a claim",
-      "ru": "- Несёт истинностное значение, независимо от структурной роли\n- Два ортогональных измерения классификации: роль в рассуждении (`premise`/`conclusion`) и логическая форма (`quantified statement`)\n- Суждения — это значения декларативных предложений, объекты убеждений и носители истинностных значений ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
+      "ru": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Synonym (claim): a proposition may be called a claim"
     },
     "essentialAttributes": {
       "wikidataItemIDStack": {
@@ -1205,15 +1347,15 @@
     "namespace": "logic",
     "names": {
       "en": "propositional argument",
-      "ru": "пропозициональное рассуждение"
+      "ru": "propositional argument"
     },
     "definitions": {
       "en": "An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.",
-      "ru": "Абстрактная структура рассуждения, в которой предпосылки и заключение являются суждениями, а вывод идёт по правилам пропозициональной логики."
+      "ru": "An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic."
     },
     "descriptions": {
       "en": "- Validity depends solely on logical form\n- Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)\n- Propositional logic deals with propositions and the relations between them, forming compound propositions with connectives such as conjunction, disjunction and implication ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))",
-      "ru": "- Корректность зависит исключительно от логической формы\n- Состоит из `premise` (hasPremise) и `conclusion` (hasConclusion)\n- Пропозициональная логика имеет дело с суждениями и отношениями между ними, образуя составные суждения с помощью связок, таких как конъюнкция, дизъюнкция и импликация ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))"
+      "ru": "- Validity depends solely on logical form\n- Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)\n- Propositional logic deals with propositions and the relations between them, forming compound propositions with connectives such as conjunction, disjunction and implication ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))"
     },
     "essentialAttributes": {
       "usesPropositionalLogic": true
@@ -1245,7 +1387,7 @@
     "label": "rule of infe(3)",
     "labels": {
       "en": "rule of infe(3)",
-      "ru": "правило выво(3)"
+      "ru": "rule of infe(3)"
     },
     "x": 0,
     "y": 600,
@@ -1271,15 +1413,15 @@
     "namespace": "logic",
     "names": {
       "en": "rule of inference",
-      "ru": "правило вывода"
+      "ru": "rule of inference"
     },
     "definitions": {
       "en": "A sound logical pattern that licenses the passage from one or more premises to a conclusion solely in virtue of logical form.",
-      "ru": "Корректная логическая схема, санкционирующая переход от одной или нескольких предпосылок к заключению исключительно в силу логической формы."
+      "ru": "A sound logical pattern that licenses the passage from one or more premises to a conclusion solely in virtue of logical form."
     },
     "descriptions": {
       "en": "- An `inference principle`; examples are modus ponens, modus tollens, hypothetical syllogism and universal instantiation\n- Soundness: any assignment of truth values that makes all the rule's premises true also makes its conclusion true\n- Rules of inference are the essential building blocks of valid arguments — an `argument` depends on the rule of inference licensing its inference\n- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `argument` or a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `rule of inference` instance\n- A rule of inference is a logical form consisting of premises and a conclusion that can be inferred from them ([Wikipedia: \"Rule of inference\"](https://en.wikipedia.org/wiki/Rule_of_inference))",
-      "ru": "- `inference principle`; примеры — modus ponens, modus tollens, гипотетический силлогизм и универсальная инстанциация\n- Корректность: любое приписывание истинностных значений, делающее все предпосылки правила истинными, делает истинным и его заключение\n- Правила вывода — это существенные строительные блоки корректных рассуждений; `argument` зависит от правила вывода, санкционирующего его вывод\n- GUARD (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому зависимость экземпляра `argument` или `proof` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `rule of inference`\n- Правило вывода — это логическая форма, состоящая из предпосылок и заключения, которое может быть выведено из них ([Wikipedia: \"Rule of inference\"](https://en.wikipedia.org/wiki/Rule_of_inference))"
+      "ru": "- An `inference principle`; examples are modus ponens, modus tollens, hypothetical syllogism and universal instantiation\n- Soundness: any assignment of truth values that makes all the rule's premises true also makes its conclusion true\n- Rules of inference are the essential building blocks of valid arguments — an `argument` depends on the rule of inference licensing its inference\n- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of an `argument` or a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `rule of inference` instance\n- A rule of inference is a logical form consisting of premises and a conclusion that can be inferred from them ([Wikipedia: \"Rule of inference\"](https://en.wikipedia.org/wiki/Rule_of_inference))"
     },
     "essentialAttributes": {
       "isSound": true
@@ -1308,10 +1450,10 @@
   },
   {
     "id": "rule",
-    "label": "rule(1)",
+    "label": "rule(2)",
     "labels": {
-      "en": "rule(1)",
-      "ru": "правило(1)"
+      "en": "rule(2)",
+      "ru": "rule(2)"
     },
     "x": 1200,
     "y": 300,
@@ -1337,15 +1479,15 @@
     "namespace": "logic",
     "names": {
       "en": "rule",
-      "ru": "правило"
+      "ru": "rule"
     },
     "definitions": {
       "en": "An abstract normative pattern that prescribes or determines how something is to be done, generated, or evaluated within a framework.",
-      "ru": "Абстрактный нормативный образец, предписывающий или определяющий, как нечто должно быть сделано, порождено или оценено в рамках системы."
+      "ru": "An abstract normative pattern that prescribes or determines how something is to be done, generated, or evaluated within a framework."
     },
     "descriptions": {
       "en": "- Normative, not descriptive: a rule fixes what should be done or how a mapping or procedure runs, in contrast to a `law`, which describes an invariant regularity — the two classes are disjoint\n- A `rule of inference` is a rule licensing the passage from premises to a conclusion; the `isRuleGoverned` mapping of a `transformation` is determined by a rule\n- A fundamental rule from which others are derived serves as a `principle`; not every rule is fundamental (rules of a game, formatting rules), so `rule` is not a subclass of `principle`\n- A `formula` may express a rule in a precise formal notation, and `abstraction` may produce a general concept or rule from particulars\n- Framework-relative: a rule is adopted and valid only within the framework that posits it (e.g. the rules of a deductive system)\n- A rule is a prescription — a determinate method for performing any operation ([Wikidata: \"rule\"](https://www.wikidata.org/wiki/Q1151067))",
-      "ru": "- Нормативно, а не дескриптивно: правило фиксирует то, что должно быть сделано, или то, как выполняется отображение или процедура, в отличие от `law`, который описывает инвариантную регулярность, — эти два класса непересекающиеся\n- `rule of inference` — это правило, санкционирующее переход от предпосылок к заключению; отображение `isRuleGoverned` преобразования `transformation` определяется правилом\n- Фундаментальное правило, из которого выводятся другие, служит `principle`; не каждое правило фундаментально (правила игры, правила форматирования), поэтому `rule` не является подклассом `principle`\n- `formula` может выражать правило в точной формальной нотации, а `abstraction` может порождать общее понятие или правило из частного\n- Относительно системы: правило принимается и действительно только в рамках системы, которая его полагает (например, правила дедуктивной системы)\n- Правило — это предписание, определённый способ выполнения любой операции ([Wikidata: \"rule\"](https://www.wikidata.org/wiki/Q1151067))"
+      "ru": "- Normative, not descriptive: a rule fixes what should be done or how a mapping or procedure runs, in contrast to a `law`, which describes an invariant regularity — the two classes are disjoint\n- A `rule of inference` is a rule licensing the passage from premises to a conclusion; the `isRuleGoverned` mapping of a `transformation` is determined by a rule\n- A fundamental rule from which others are derived serves as a `principle`; not every rule is fundamental (rules of a game, formatting rules), so `rule` is not a subclass of `principle`\n- A `formula` may express a rule in a precise formal notation, and `abstraction` may produce a general concept or rule from particulars\n- Framework-relative: a rule is adopted and valid only within the framework that posits it (e.g. the rules of a deductive system)\n- A rule is a prescription — a determinate method for performing any operation ([Wikidata: \"rule\"](https://www.wikidata.org/wiki/Q1151067))"
     },
     "essentialAttributes": {
       "isNormative": true,
@@ -1368,9 +1510,10 @@
       "subclassOf -> abstract"
     ],
     "relationsIn": [
+      "instruction -> subclassOf",
       "rule of inference -> subclassOf"
     ],
-    "subclassCount": 1,
+    "subclassCount": 2,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -1381,7 +1524,7 @@
       "en": "scope(1)",
       "ru": "обл. рассм.(1)"
     },
-    "x": 400,
+    "x": 600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1405,15 +1548,15 @@
     "namespace": "logic",
     "names": {
       "en": "scope of consideration",
-      "ru": "объем рассмотрения"
+      "ru": "scope of consideration"
     },
     "definitions": {
       "en": "The limits or range of what is considered in an analysis.",
-      "ru": "Границы или диапазон того, что рассматривается в анализе."
+      "ru": "The limits or range of what is considered in an analysis."
     },
     "descriptions": {
       "en": "- In logic and formal semantics, scope is the range to which an operator (a quantifier or connective) applies, determining what falls inside or outside its application ([Wikipedia: \"Scope (formal semantics)\"](https://en.wikipedia.org/wiki/Scope_%28formal_semantics%29))",
-      "ru": "- В логике и формальной семантике область действия — это диапазон, к которому применяется оператор (квантор или связка), определяющий, что входит в его применение, а что нет ([Wikipedia: \"Scope (formal semantics)\"](https://en.wikipedia.org/wiki/Scope_%28formal_semantics%29))"
+      "ru": "- In logic and formal semantics, scope is the range to which an operator (a quantifier or connective) applies, determining what falls inside or outside its application ([Wikipedia: \"Scope (formal semantics)\"](https://en.wikipedia.org/wiki/Scope_%28formal_semantics%29))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -1468,15 +1611,15 @@
     "namespace": "logic",
     "names": {
       "en": "system",
-      "ru": "система"
+      "ru": "system"
     },
     "definitions": {
       "en": "A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose.",
-      "ru": "Набор взаимодействующих элементов, образующих единое целое, ограниченное от своего окружения, со структурой и целью."
+      "ru": "A set of interacting elements forming a unified whole, bounded from its environment, with structure and purpose."
     },
     "descriptions": {
       "en": "- Characterized by boundaries, structure, function, and emergent properties\n- A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole, described by its boundaries, structure and purpose ([Wikipedia: \"System\"](https://en.wikipedia.org/wiki/System))",
-      "ru": "- Характеризуется границами, структурой, функцией и эмерджентными свойствами\n- Система — это группа взаимодействующих или взаимосвязанных элементов, действующих по набору правил и образующих единое целое, описываемое своими границами, структурой и целью ([Wikipedia: \"System\"](https://en.wikipedia.org/wiki/System))"
+      "ru": "- Characterized by boundaries, structure, function, and emergent properties\n- A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole, described by its boundaries, structure and purpose ([Wikipedia: \"System\"](https://en.wikipedia.org/wiki/System))"
     },
     "essentialAttributes": {
       "hasBoundary": true,
@@ -1540,15 +1683,15 @@
     "namespace": "logic",
     "names": {
       "en": "theorem",
-      "ru": "теорема"
+      "ru": "theorem"
     },
     "definitions": {
       "en": "A general statement that has been established through deductive reasoning from premises.",
-      "ru": "Суждение, доказанное из аксиом посредством дедуктивного рассуждения."
+      "ru": "A general statement that has been established through deductive reasoning from premises."
     },
     "descriptions": {
       "en": "- A deductive law is a product of applying the deduction principle (not the principle itself)\n- It is justified by logical entailment rather than evidential support (hence necessary and non-revisable within its logical framework)\n- It stands or falls with the logical validity of the deduction and the truth of its premises\n- Classic example: mathematical theorems derived from axioms\n- Synonym (derived law): a deductive law may be an empirical law once explained by reduction to a more general law, becoming deductively derived; it is obtained by reducing an empirical law to a more general law, so that it can now be deduced from that law (the explanation of an empirical law consists in reducing it to a more general law)\n- Synonym (theorem): a deductive law corresponds to a theorem — a proposition proved from axioms through deductive reasoning; it is a product of deduction (unlike `axiom`, not postulated), and its proof uses the inference rules of a deductive system to show it is a logical consequence of the axioms ([Wikipedia: \"Theorem\"](https://en.wikipedia.org/wiki/Theorem))\n- Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning\n- Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 3 (exclusion): a deductive law MUST NOT be an inference principle — the two classes are disjoint\n- Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization\n- Deductive validity means it is impossible for the premises to be true and the conclusion false, so the conclusion is entailed by the premises ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))",
-      "ru": "- Продукт дедукции (в отличие от `axiom`, не постулируется)\n- GUARD (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `theorem` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `proof` через элемент отношения `{instance} instanceDependsOn {instance}`\n- В математике и формальной логике теорема — это утверждение, которое было доказано; её доказательство использует правила вывода дедуктивной системы, чтобы показать, что она является логическим следствием аксиом ([Wikipedia: \"Theorem\"](https://en.wikipedia.org/wiki/Theorem))"
+      "ru": "- A deductive law is a product of applying the deduction principle (not the principle itself)\n- It is justified by logical entailment rather than evidential support (hence necessary and non-revisable within its logical framework)\n- It stands or falls with the logical validity of the deduction and the truth of its premises\n- Classic example: mathematical theorems derived from axioms\n- Synonym (derived law): a deductive law may be an empirical law once explained by reduction to a more general law, becoming deductively derived; it is obtained by reducing an empirical law to a more general law, so that it can now be deduced from that law (the explanation of an empirical law consists in reducing it to a more general law)\n- Synonym (theorem): a deductive law corresponds to a theorem — a proposition proved from axioms through deductive reasoning; it is a product of deduction (unlike `axiom`, not postulated), and its proof uses the inference rules of a deductive system to show it is a logical consequence of the axioms ([Wikipedia: \"Theorem\"](https://en.wikipedia.org/wiki/Theorem))\n- Guard 1 (classification): a deductive law MUST be a lawlike general statement established through deductive reasoning\n- Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises via an {instance} appliesInferencePrinciple {principle} relation item\n- Guard 3 (exclusion): a deductive law MUST NOT be an inference principle — the two classes are disjoint\n- Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization\n- Deductive validity means it is impossible for the premises to be true and the conclusion false, so the conclusion is entailed by the premises ([Wikipedia: \"Deductive reasoning\"](https://en.wikipedia.org/wiki/Deductive_reasoning))"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -1586,7 +1729,7 @@
     "label": "thesis(4)",
     "labels": {
       "en": "thesis(4)",
-      "ru": "тезис(4)"
+      "ru": "thesis(4)"
     },
     "x": 800,
     "y": 450,
@@ -1612,15 +1755,15 @@
     "namespace": "logic",
     "names": {
       "en": "thesis",
-      "ru": "тезис"
+      "ru": "thesis"
     },
     "definitions": {
       "en": "A proposition that a proof sets out to establish — the target claim the reasoning aims to prove.",
-      "ru": "Суждение, которое доказательство ставит своей целью установить — целевое утверждение, которое рассуждение стремится доказать."
+      "ru": "A proposition that a proof sets out to establish — the target claim the reasoning aims to prove."
     },
     "descriptions": {
       "en": "- The object of a proof: a proof depends on its thesis and, when successful, proves it\n- Once established by a proof the thesis is a `theorem`\n- Distinct from `axiom` (taken to be true without proof) and `hypothesis` (a testable premise awaiting evidential support)\n- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `thesis` instance\n- A thesis is a statement put forward to be maintained or proved by argument ([Wikipedia: \"Thesis statement\"](https://en.wikipedia.org/wiki/Thesis_statement))",
-      "ru": "- Объект доказательства: доказательство зависит от своего тезиса и, будучи успешным, доказывает его\n- Однажды установленный доказательством, тезис становится `theorem`\n- Отличается от `axiom` (принимается истинным без доказательства) и `hypothesis` (проверяемая предпосылка, ожидающая эвиденциальной поддержки)\n- GUARD (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому зависимость экземпляра `proof` ОБЯЗАНА быть выражена элементом отношения `{instance} instanceDependsOn {instance}`, диапазон которого — экземпляр `thesis`\n- Тезис — это утверждение, выдвигаемое для того, чтобы его отстаивали или доказывали аргументацией ([Wikipedia: \"Thesis statement\"](https://en.wikipedia.org/wiki/Thesis_statement))"
+      "ru": "- The object of a proof: a proof depends on its thesis and, when successful, proves it\n- Once established by a proof the thesis is a `theorem`\n- Distinct from `axiom` (taken to be true without proof) and `hypothesis` (a testable premise awaiting evidential support)\n- GUARD (instance dependency): `dependsOn` is class-level only, so the instance-level dependency of a `proof` MUST be expressed as an `{instance} instanceDependsOn {instance}` relation item whose range is a `thesis` instance\n- A thesis is a statement put forward to be maintained or proved by argument ([Wikipedia: \"Thesis statement\"](https://en.wikipedia.org/wiki/Thesis_statement))"
     },
     "essentialAttributes": {
       "isTargetOfProof": true
@@ -1656,7 +1799,7 @@
       "en": "viewpoint(1)",
       "ru": "точка зр.(1)"
     },
-    "x": 600,
+    "x": 800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1680,15 +1823,15 @@
     "namespace": "logic",
     "names": {
       "en": "viewpoint",
-      "ru": "точка зрения"
+      "ru": "viewpoint"
     },
     "definitions": {
       "en": "The position or angle from which something is observed or evaluated.",
-      "ru": "Позиция или угол, с которого нечто наблюдается или оценивается."
+      "ru": "The position or angle from which something is observed or evaluated."
     },
     "descriptions": {
       "en": "- A point of view is a specific attitude or manner through which a person thinks about something, influencing perception and judgement ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))",
-      "ru": "- Точка зрения — это конкретная позиция или способ, которым человек мыслит о чём-либо, влияющие на восприятие и суждение ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))"
+      "ru": "- A point of view is a specific attitude or manner through which a person thinks about something, influencing perception and judgement ([Wikipedia: \"Point of view (philosophy)\"](https://en.wikipedia.org/wiki/Point_of_view_%28philosophy%29))"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -1719,7 +1862,7 @@
       "en": "Euclid commo(0)",
       "ru": "общ. пон. 1(0)"
     },
-    "x": 200,
+    "x": 400,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1743,15 +1886,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid common notion 1",
-      "ru": "общее понятие Евклида 1"
+      "ru": "Euclid common notion 1"
     },
     "definitions": {
       "en": "Things which are equal to the same thing are also equal to one another.",
-      "ru": "Равные одному и тому же равны между собой."
+      "ru": "Things which are equal to the same thing are also equal to one another."
     },
     "descriptions": {
-      "en": "A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Постулат или общее понятие «Начал» Евклида, книга I; экземпляр `axiom`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -1794,7 +1937,7 @@
       "en": "Euclid comm2(0)",
       "ru": "общ. пон. 2(0)"
     },
-    "x": 400,
+    "x": 600,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1818,15 +1961,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid common notion 2",
-      "ru": "общее понятие Евклида 2"
+      "ru": "Euclid common notion 2"
     },
     "definitions": {
       "en": "If equals be added to equals, the wholes are equal.",
-      "ru": "Если к равным прибавить равные, то целые равны."
+      "ru": "If equals be added to equals, the wholes are equal."
     },
     "descriptions": {
-      "en": "A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Постулат или общее понятие «Начал» Евклида, книга I; экземпляр `axiom`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -1867,7 +2010,7 @@
       "en": "Euclid comm3(0)",
       "ru": "общ. пон. 3(0)"
     },
-    "x": 600,
+    "x": 800,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1891,15 +2034,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid common notion 3",
-      "ru": "общее понятие Евклида 3"
+      "ru": "Euclid common notion 3"
     },
     "definitions": {
       "en": "If equals be subtracted from equals, the remainders are equal.",
-      "ru": "Если от равных отнять равные, то остатки равны."
+      "ru": "If equals be subtracted from equals, the remainders are equal."
     },
     "descriptions": {
-      "en": "A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Постулат или общее понятие «Начал» Евклида, книга I; экземпляр `axiom`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -1942,7 +2085,7 @@
       "en": "Euclid comm4(0)",
       "ru": "общ. пон. 4(0)"
     },
-    "x": 800,
+    "x": 1000,
     "y": 750,
     "fixed": {
       "x": true,
@@ -1966,15 +2109,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid common notion 4",
-      "ru": "общее понятие Евклида 4"
+      "ru": "Euclid common notion 4"
     },
     "definitions": {
       "en": "Things which coincide with one another are equal to one another.",
-      "ru": "Совмещающиеся друг с другом равны между собой."
+      "ru": "Things which coincide with one another are equal to one another."
     },
     "descriptions": {
-      "en": "A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Постулат или общее понятие «Начал» Евклида, книга I; экземпляр `axiom`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2015,7 +2158,7 @@
       "en": "Euclid comm5(0)",
       "ru": "общ. пон. 5(0)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2039,15 +2182,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid common notion 5",
-      "ru": "общее понятие Евклида 5"
+      "ru": "Euclid common notion 5"
     },
     "definitions": {
       "en": "The whole is greater than the part.",
-      "ru": "Целое больше части."
+      "ru": "The whole is greater than the part."
     },
     "descriptions": {
-      "en": "A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Постулат или общее понятие «Начал» Евклида, книга I; экземпляр `axiom`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2088,7 +2231,7 @@
       "en": "Euclid postu(0)",
       "ru": "постулат 1(0)"
     },
-    "x": 1200,
+    "x": 1400,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2112,15 +2255,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid postulate 1",
-      "ru": "постулат Евклида 1"
+      "ru": "Euclid postulate 1"
     },
     "definitions": {
       "en": "To draw a straight line from any point to any point.",
-      "ru": "Через любые две точки можно провести прямую."
+      "ru": "To draw a straight line from any point to any point."
     },
     "descriptions": {
-      "en": "A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Постулат или общее понятие «Начал» Евклида, книга I; экземпляр `axiom`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2163,7 +2306,7 @@
       "en": "Euclid post2(0)",
       "ru": "постулат 2(0)"
     },
-    "x": 1400,
+    "x": 1600,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2187,15 +2330,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid postulate 2",
-      "ru": "постулат Евклида 2"
+      "ru": "Euclid postulate 2"
     },
     "definitions": {
       "en": "To produce a finite straight line continuously in a straight line.",
-      "ru": "Ограниченную прямую можно непрерывно продолжать по прямой."
+      "ru": "To produce a finite straight line continuously in a straight line."
     },
     "descriptions": {
-      "en": "A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Постулат или общее понятие «Начал» Евклида, книга I; экземпляр `axiom`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2236,7 +2379,7 @@
       "en": "Euclid post3(0)",
       "ru": "постулат 3(0)"
     },
-    "x": 1600,
+    "x": 1800,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2260,15 +2403,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid postulate 3",
-      "ru": "постулат Евклида 3"
+      "ru": "Euclid postulate 3"
     },
     "definitions": {
       "en": "To describe a circle with any centre and distance.",
-      "ru": "Из любого центра любым радиусом можно описать окружность."
+      "ru": "To describe a circle with any centre and distance."
     },
     "descriptions": {
-      "en": "A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Постулат или общее понятие «Начал» Евклида, книга I; экземпляр `axiom`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2311,7 +2454,7 @@
       "en": "Euclid post4(0)",
       "ru": "постулат 4(0)"
     },
-    "x": 1800,
+    "x": 2000,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2335,15 +2478,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid postulate 4",
-      "ru": "постулат Евклида 4"
+      "ru": "Euclid postulate 4"
     },
     "definitions": {
       "en": "That all right angles are equal to one another.",
-      "ru": "Все прямые углы равны между собой."
+      "ru": "That all right angles are equal to one another."
     },
     "descriptions": {
-      "en": "A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Постулат или общее понятие «Начал» Евклида, книга I; экземпляр `axiom`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2384,7 +2527,7 @@
       "en": "Euclid post5(0)",
       "ru": "постулат 5(0)"
     },
-    "x": 2000,
+    "x": 2200,
     "y": 750,
     "fixed": {
       "x": true,
@@ -2408,15 +2551,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid postulate 5",
-      "ru": "постулат Евклида 5"
+      "ru": "Euclid postulate 5"
     },
     "definitions": {
       "en": "That, if a straight line falling on two straight lines makes the interior angles on the same side less than two right angles, the two straight lines, if produced indefinitely, meet on that side on which the angles are less than two right angles.",
-      "ru": "Если прямая, падающая на две прямые, образует внутренние односторонние углы, в сумме меньшие двух прямых, то эти прямые при неограниченном продолжении пересекутся с той стороны, где сумма углов меньше двух прямых."
+      "ru": "That, if a straight line falling on two straight lines makes the interior angles on the same side less than two right angles, the two straight lines, if produced indefinitely, meet on that side on which the angles are less than two right angles."
     },
     "descriptions": {
-      "en": "A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Постулат или общее понятие «Начал» Евклида, книга I; экземпляр `axiom`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A postulate/common notion of Euclid's Elements, Book I; an instance of `axiom`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2481,15 +2624,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid proposition I.1 proof",
-      "ru": "доказательство предложения Евклида I.1"
+      "ru": "Euclid proposition I.1 proof"
     },
     "definitions": {
       "en": "Euclid's construction and proof that the triangle built on a given segment by two intersecting circles is equilateral.",
-      "ru": "Построение и доказательство Евклида, что треугольник, построенный на данном отрезке двумя пересекающимися окружностями, равносторонний."
+      "ru": "Euclid's construction and proof that the triangle built on a given segment by two intersecting circles is equilateral."
     },
     "descriptions": {
-      "en": "A proof instance under the euclidean geometry perspective of consideration\nApplies the deduction principle and the postulates 1 and 3\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Экземпляр `proof` в перспективе рассмотрения евклидовой геометрии\nПрименяет принцип дедукции и постулаты 1 и 3\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A proof instance under the euclidean geometry perspective of consideration\n- Applies the deduction principle and the postulates 1 and 3\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A proof instance under the euclidean geometry perspective of consideration\n- Applies the deduction principle and the postulates 1 and 3\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isDeductivelyValid": true,
@@ -2558,15 +2701,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid proposition I.1",
-      "ru": "предложение Евклида I.1"
+      "ru": "Euclid proposition I.1"
     },
     "definitions": {
       "en": "To construct an equilateral triangle on a given finite straight line.",
-      "ru": "На данной конечной прямой построить равносторонний треугольник."
+      "ru": "To construct an equilateral triangle on a given finite straight line."
     },
     "descriptions": {
-      "en": "The first theorem of Euclid's Elements, Book I; an instance of `theorem`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Теорема книги I «Начал» Евклида; экземпляр `theorem`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- The first theorem of Euclid's Elements, Book I; an instance of `theorem`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- The first theorem of Euclid's Elements, Book I; an instance of `theorem`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2628,15 +2771,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid proposition I.15 proof",
-      "ru": "доказательство предложения Евклида I.15"
+      "ru": "Euclid proposition I.15 proof"
     },
     "definitions": {
       "en": "Euclid's proof that vertical angles are equal, from the equality of angles on a straight line and the common notion that equals subtracted from equals leave equals.",
-      "ru": "Доказательство Евклида, что вертикальные углы равны, исходя из равенства углов на прямой и общего понятия о вычитании равных из равных."
+      "ru": "Euclid's proof that vertical angles are equal, from the equality of angles on a straight line and the common notion that equals subtracted from equals leave equals."
     },
     "descriptions": {
-      "en": "A proof instance under the euclidean geometry perspective of consideration\nApplies the deduction principle and the common notions 1 and 3\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Экземпляр `proof` в перспективе рассмотрения евклидовой геометрии\nПрименяет принцип дедукции и общие понятия 1 и 3\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A proof instance under the euclidean geometry perspective of consideration\n- Applies the deduction principle and the common notions 1 and 3\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A proof instance under the euclidean geometry perspective of consideration\n- Applies the deduction principle and the common notions 1 and 3\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isDeductivelyValid": true,
@@ -2705,15 +2848,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid proposition I.15",
-      "ru": "предложение Евклида I.15"
+      "ru": "Euclid proposition I.15"
     },
     "definitions": {
       "en": "If two straight lines cut one another, the vertical (opposite) angles are equal.",
-      "ru": "Если две прямые пересекаются, то вертикальные (противолежащие) углы равны."
+      "ru": "If two straight lines cut one another, the vertical (opposite) angles are equal."
     },
     "descriptions": {
-      "en": "A theorem of Euclid's Elements, Book I; an instance of `theorem`\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Теорема книги I «Начал» Евклида; экземпляр `theorem`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A theorem of Euclid's Elements, Book I; an instance of `theorem`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A theorem of Euclid's Elements, Book I; an instance of `theorem`\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2775,15 +2918,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid proposition I.32",
-      "ru": "предложение Евклида I.32"
+      "ru": "Euclid proposition I.32"
     },
     "definitions": {
       "en": "In any triangle, if one side is produced, the exterior angle equals the sum of the two interior opposite angles, and the three interior angles sum to two right angles.",
-      "ru": "В любом треугольнике, если продолжить одну сторону, внешний угол равен сумме двух внутренних противолежащих углов, а три внутренних угла в сумме составляют два прямых."
+      "ru": "In any triangle, if one side is produced, the exterior angle equals the sum of the two interior opposite angles, and the three interior angles sum to two right angles."
     },
     "descriptions": {
-      "en": "A theorem of Euclid's Elements, Book I; its proof uses the parallel postulate (postulate 5)\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Теорема книги I «Начал» Евклида; экземпляр `theorem`\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A theorem of Euclid's Elements, Book I; its proof uses the parallel postulate (postulate 5)\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A theorem of Euclid's Elements, Book I; its proof uses the parallel postulate (postulate 5)\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2842,15 +2985,15 @@
     "namespace": "geometry",
     "names": {
       "en": "Euclid proposition I.47",
-      "ru": "предложение Евклида I.47"
+      "ru": "Euclid proposition I.47"
     },
     "definitions": {
       "en": "In right-angled triangles the square on the side subtending the right angle equals the sum of the squares on the sides containing the right angle (the Pythagorean theorem).",
-      "ru": "В прямоугольных треугольниках квадрат на стороне, стягивающей прямой угол, равен сумме квадратов на сторонах, заключающих прямой угол (теорема Пифагора)."
+      "ru": "In right-angled triangles the square on the side subtending the right angle equals the sum of the squares on the sides containing the right angle (the Pythagorean theorem)."
     },
     "descriptions": {
-      "en": "A theorem of Euclid's Elements, Book I; an instance of `theorem`\n[Wikipedia: \"Pythagorean theorem\"](https://en.wikipedia.org/wiki/Pythagorean_theorem)",
-      "ru": "Теорема книги I «Начал» Евклида; экземпляр `theorem`\n[Wikipedia: «теорема Пифагора»](https://en.wikipedia.org/wiki/Pythagorean_theorem)"
+      "en": "- A theorem of Euclid's Elements, Book I; an instance of `theorem`\n- [Wikipedia: \"Pythagorean theorem\"](https://en.wikipedia.org/wiki/Pythagorean_theorem)",
+      "ru": "- A theorem of Euclid's Elements, Book I; an instance of `theorem`\n- [Wikipedia: \"Pythagorean theorem\"](https://en.wikipedia.org/wiki/Pythagorean_theorem)"
     },
     "essentialAttributes": {
       "isPropositionalAtomic": true,
@@ -2919,15 +3062,15 @@
     "namespace": "geometry",
     "names": {
       "en": "angle",
-      "ru": "угол"
+      "ru": "angle"
     },
     "definitions": {
       "en": "The figure formed by two straight lines meeting at a common point, or the inclination of two lines to one another.",
-      "ru": "Фигура, образованная двумя прямыми, встречающимися в общей точке, или наклон двух прямых друг к другу."
+      "ru": "The figure formed by two straight lines meeting at a common point, or the inclination of two lines to one another."
     },
     "descriptions": {
-      "en": "Angles are compared by congruence (Euclid's common notion 4)\n[Wikipedia: \"Angle\"](https://en.wikipedia.org/wiki/Angle)",
-      "ru": "Углы сравниваются по конгруэнтности (общее понятие Евклида 4)\n[Wikipedia: «Угол»](https://en.wikipedia.org/wiki/Angle)"
+      "en": "- Angles are compared by congruence (Euclid's common notion 4)\n- [Wikipedia: \"Angle\"](https://en.wikipedia.org/wiki/Angle)",
+      "ru": "- Angles are compared by congruence (Euclid's common notion 4)\n- [Wikipedia: \"Angle\"](https://en.wikipedia.org/wiki/Angle)"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -2993,15 +3136,15 @@
     "namespace": "geometry",
     "names": {
       "en": "circle",
-      "ru": "окружность"
+      "ru": "circle"
     },
     "definitions": {
       "en": "A plane figure consisting of all points at a fixed distance from a given centre point.",
-      "ru": "Плоская фигура, состоящая из всех точек, равноудалённых от данной центральной точки."
+      "ru": "A plane figure consisting of all points at a fixed distance from a given centre point."
     },
     "descriptions": {
-      "en": "Drawn by Euclid's postulate 3\n[Wikipedia: \"Circle\"](https://en.wikipedia.org/wiki/Circle)",
-      "ru": "Строится постулатом Евклида 3\n[Wikipedia: «Окружность»](https://en.wikipedia.org/wiki/Circle)"
+      "en": "- Drawn by Euclid's postulate 3\n- [Wikipedia: \"Circle\"](https://en.wikipedia.org/wiki/Circle)",
+      "ru": "- Drawn by Euclid's postulate 3\n- [Wikipedia: \"Circle\"](https://en.wikipedia.org/wiki/Circle)"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -3037,13 +3180,79 @@
     "instanceCount": 0
   },
   {
-    "id": "euclidean geometry frame of reference",
-    "label": "geom frame(0)",
+    "id": "euclidean geometry canonical instance naming instruction",
+    "label": "euclidean ge(0)",
     "labels": {
-      "en": "geom frame(0)",
-      "ru": "евкл. отсч.(0)"
+      "en": "euclidean ge(0)",
+      "ru": "euclidean ge(0)"
     },
-    "x": 2200,
+    "x": 400,
+    "y": 900,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "geometricInstanceNamingInstruction_schema",
+    "namespace": "geometry",
+    "names": {
+      "en": "euclidean geometry canonical instance naming instruction",
+      "ru": "euclidean geometry canonical instance naming instruction"
+    },
+    "definitions": {
+      "en": "A wiki-local naming instruction that directs how, for each geometric entity class, the canonical instance name recorded in `canonicalInstanceName` is constructed from the canonical names of the instance's constituent geometric objects.",
+      "ru": "A wiki-local naming instruction that directs how, for each geometric entity class, the canonical instance name recorded in `canonicalInstanceName` is constructed from the canonical names of the instance's constituent geometric objects."
+    },
+    "descriptions": {
+      "en": "- Point: a single capital Latin letter, assigned in order of introduction (A, B, C, ...)\n- Segment or line determined by two points: the two endpoint letters concatenated in order (AB, AC, BC)\n- Angle determined by three points: the three letters with the vertex named in the middle (BAC for the angle at A formed by the rays AB and AC) ([Wikipedia: \"Angle\"](https://en.wikipedia.org/wiki/Angle))\n- Circle: `circle(<centre>, <through-point>)`, e.g. `circle(A, B)` for the circle centred at A passing through B\n- Triangle: `triangle(<v1>, <v2>, <v3>)`, e.g. `triangle(A, B, C)`\n- The constructed name is recorded in the essential attribute `canonicalInstanceName`; because `geometric object` is identified by its essential attributes, the canonical name distinguishes the instance",
+      "ru": "- Point: a single capital Latin letter, assigned in order of introduction (A, B, C, ...)\n- Segment or line determined by two points: the two endpoint letters concatenated in order (AB, AC, BC)\n- Angle determined by three points: the three letters with the vertex named in the middle (BAC for the angle at A formed by the rays AB and AC) ([Wikipedia: \"Angle\"](https://en.wikipedia.org/wiki/Angle))\n- Circle: `circle(<centre>, <through-point>)`, e.g. `circle(A, B)` for the circle centred at A passing through B\n- Triangle: `triangle(<v1>, <v2>, <v3>)`, e.g. `triangle(A, B, C)`\n- The constructed name is recorded in the essential attribute `canonicalInstanceName`; because `geometric object` is identified by its essential attributes, the canonical name distinguishes the instance"
+    },
+    "essentialAttributes": {
+      "isNormative": true,
+      "conveysCourseOfAction": true,
+      "derivesNameFromConstituents": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "euclidean geometry canonical instance naming instruction": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "compositionallyPartOf -> euclidean geometry canonical instance naming methodological approach",
+      "instanceOf -> instruction"
+    ],
+    "relationsIn": [
+      "euclidean geometry canonical instance naming methodological approach -> hasCompositionalPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "euclidean geometry canonical instance naming methodological approach",
+    "label": "euclidean g2(0)",
+    "labels": {
+      "en": "euclidean g2(0)",
+      "ru": "euclidean g2(0)"
+    },
+    "x": 2400,
     "y": 750,
     "fixed": {
       "x": true,
@@ -3063,19 +3272,83 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "geometryNamespacedEntity_schema",
+    "schema": "NSEntity_schema",
+    "namespace": "geometry",
+    "names": {
+      "en": "euclidean geometry canonical instance naming methodological approach",
+      "ru": "euclidean geometry canonical instance naming methodological approach"
+    },
+    "definitions": {
+      "en": "The methodological approach that fixes how geometric instances are canonically named in this wiki.",
+      "ru": "The methodological approach that fixes how geometric instances are canonically named in this wiki."
+    },
+    "descriptions": {
+      "en": "- Applied when a geometric instance entity is created, fixing the instance's canonical name through the wiki's naming conventions\n- Underlies the `canonicalInstanceName` essential attribute values that geometric instances carry",
+      "ru": "- Applied when a geometric instance entity is created, fixing the instance's canonical name through the wiki's naming conventions\n- Underlies the `canonicalInstanceName` essential attribute values that geometric instances carry"
+    },
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "euclidean geometry canonical instance naming methodological approach": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "geometry"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "conceptuallyContainedIn -> euclidean geometry perspective of consideration",
+      "hasCompositionalPart -> euclidean geometry canonical instance naming instruction",
+      "instanceOf -> methodological approach"
+    ],
+    "relationsIn": [
+      "euclidean geometry canonical instance naming instruction -> compositionallyPartOf",
+      "euclidean geometry perspective of consideration -> hasConceptualPart"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "euclidean geometry frame of reference",
+    "label": "geom frame(0)",
+    "labels": {
+      "en": "geom frame(0)",
+      "ru": "евкл. отсч.(0)"
+    },
+    "x": 2600,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#8E44AD",
+      "border": "#8E44AD",
+      "highlight": {
+        "background": "#8E44AD",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
     "namespace": "geometry",
     "names": {
       "en": "euclidean geometry frame of reference",
-      "ru": "система отсчёта евклидовой геометрии"
+      "ru": "euclidean geometry frame of reference"
     },
     "definitions": {
       "en": "Euclid's Elements, Book I — its definitions, postulates, common notions, and the deductive exposition built on them.",
-      "ru": "«Начала» Евклида, книга I — её определения, постулаты, общие понятия и построенное на них дедуктивное изложение."
+      "ru": "Euclid's Elements, Book I — its definitions, postulates, common notions, and the deductive exposition built on them."
     },
     "descriptions": {
-      "en": "A part of the euclidean geometry perspective of consideration\n[Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
-      "ru": "Часть перспективы рассмотрения евклидовой геометрии\n[Wikipedia: «Начала Евклида»](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
+      "en": "- A part of the euclidean geometry perspective of consideration\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)",
+      "ru": "- A part of the euclidean geometry perspective of consideration\n- [Wikipedia: \"Euclid's Elements\"](https://en.wikipedia.org/wiki/Euclid%27s_Elements)"
     },
     "essentialAttributes": {
       "wikidataItemIDStack": {
@@ -3111,7 +3384,7 @@
       "en": "geom persp(0)",
       "ru": "евкл. персп.(0)"
     },
-    "x": 800,
+    "x": 1000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -3131,19 +3404,19 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "geometryNamespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "geometry",
     "names": {
       "en": "euclidean geometry perspective of consideration",
-      "ru": "перспектива рассмотрения евклидовой геометрии"
+      "ru": "euclidean geometry perspective of consideration"
     },
     "definitions": {
       "en": "The perspective through which plane figures are studied axiomatically — from a small set of postulates and common notions, by deductive proof.",
-      "ru": "Перспектива, в которой плоские фигуры изучаются аксиоматически — из небольшого набора постулатов и общих понятий, путём дедуктивного доказательства."
+      "ru": "The perspective through which plane figures are studied axiomatically — from a small set of postulates and common notions, by deductive proof."
     },
     "descriptions": {
-      "en": "This wiki's own perspective of consideration\nPurpose: to model Euclid's plane geometry as an axiomatic-deductive theory\nViewpoint: the geometer working from first principles\n[Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)",
-      "ru": "Собственная перспектива рассмотрения этой вики\nЦель: смоделировать планиметрию Евклида как аксиоматико-дедуктивную теорию\nТочка зрения: геометр, работающий от первых начал\n[Wikipedia: «Евклидова геометрия»](https://en.wikipedia.org/wiki/Euclidean_geometry)"
+      "en": "- This wiki's own perspective of consideration\n- Purpose: to model Euclid's plane geometry as an axiomatic-deductive theory\n- Viewpoint: the geometer working from first principles\n- [Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)",
+      "ru": "- This wiki's own perspective of consideration\n- Purpose: to model Euclid's plane geometry as an axiomatic-deductive theory\n- Viewpoint: the geometer working from first principles\n- [Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)"
     },
     "essentialAttributes": {
       "wikidataItemIDStack": {
@@ -3162,12 +3435,14 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "hasConceptualPart -> euclidean geometry canonical instance naming methodological approach",
       "hasConceptualPart -> euclidean geometry frame of reference",
       "hasConceptualPart -> euclidean geometry scope of consideration",
       "hasConceptualPart -> euclidean geometry viewpoint",
       "instanceOf -> perspective of consideration"
     ],
     "relationsIn": [
+      "euclidean geometry canonical instance naming methodological approach -> conceptuallyContainedIn",
       "euclidean geometry frame of reference -> conceptuallyContainedIn",
       "euclidean geometry scope of consideration -> conceptuallyContainedIn",
       "euclidean geometry viewpoint -> conceptuallyContainedIn"
@@ -3183,7 +3458,7 @@
       "en": "geom scope(0)",
       "ru": "евкл. обл.(0)"
     },
-    "x": 2400,
+    "x": 2800,
     "y": 750,
     "fixed": {
       "x": true,
@@ -3203,19 +3478,19 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "geometryNamespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "geometry",
     "names": {
       "en": "euclidean geometry scope of consideration",
-      "ru": "область рассмотрения евклидовой геометрии"
+      "ru": "euclidean geometry scope of consideration"
     },
     "definitions": {
       "en": "Plane (two-dimensional) figures and their constructions; solid geometry, coordinate methods, and non-Euclidean geometries are out of scope.",
-      "ru": "Плоские (двумерные) фигуры и их построения; стереометрия, координатные методы и неевклидовы геометрии вне области рассмотрения."
+      "ru": "Plane (two-dimensional) figures and their constructions; solid geometry, coordinate methods, and non-Euclidean geometries are out of scope."
     },
     "descriptions": {
-      "en": "A part of the euclidean geometry perspective of consideration\n[Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)",
-      "ru": "Часть перспективы рассмотрения евклидовой геометрии\n[Wikipedia: «Евклидова геометрия»](https://en.wikipedia.org/wiki/Euclidean_geometry)"
+      "en": "- A part of the euclidean geometry perspective of consideration\n- [Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)",
+      "ru": "- A part of the euclidean geometry perspective of consideration\n- [Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -3245,7 +3520,7 @@
       "en": "geom view(0)",
       "ru": "евкл. т.зр.(0)"
     },
-    "x": 2600,
+    "x": 3000,
     "y": 750,
     "fixed": {
       "x": true,
@@ -3265,19 +3540,19 @@
       "size": 14
     },
     "margin": 10,
-    "schema": "geometryNamespacedEntity_schema",
+    "schema": "NSEntity_schema",
     "namespace": "geometry",
     "names": {
       "en": "euclidean geometry viewpoint",
-      "ru": "точка зрения евклидовой геометрии"
+      "ru": "euclidean geometry viewpoint"
     },
     "definitions": {
       "en": "The position of the geometer working from first principles: a claim is judged by whether it follows by deductive proof from the postulates and common notions.",
-      "ru": "Позиция геометра, работающего от первых начал: утверждение оценивается по тому, следует ли оно дедуктивным доказательством из постулатов и общих понятий."
+      "ru": "The position of the geometer working from first principles: a claim is judged by whether it follows by deductive proof from the postulates and common notions."
     },
     "descriptions": {
-      "en": "A part of the euclidean geometry perspective of consideration\n[Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)",
-      "ru": "Часть перспективы рассмотрения евклидовой геометрии\n[Wikipedia: «Евклидова геометрия»](https://en.wikipedia.org/wiki/Euclidean_geometry)"
+      "en": "- A part of the euclidean geometry perspective of consideration\n- [Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)",
+      "ru": "- A part of the euclidean geometry perspective of consideration\n- [Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)"
     },
     "essentialAttributes": {},
     "accidentalAttributes": {
@@ -3307,7 +3582,7 @@
       "en": "euclidean pl(0)",
       "ru": "евкл. план.(0)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -3331,15 +3606,15 @@
     "namespace": "geometry",
     "names": {
       "en": "euclidean plane geometry",
-      "ru": "евклидова планиметрия"
+      "ru": "euclidean plane geometry"
     },
     "definitions": {
       "en": "The conceptual system of plane geometry developed in Euclid's Elements, Book I: its definitions, postulates, common notions, and the theorems proved from them.",
-      "ru": "Понятийная система планиметрии, развитая в книге I «Начал» Евклида: определения, постулаты, общие понятия и доказанные из них теоремы."
+      "ru": "The conceptual system of plane geometry developed in Euclid's Elements, Book I: its definitions, postulates, common notions, and the theorems proved from them."
     },
     "descriptions": {
-      "en": "An instance of `conceptual system`\nEncompasses the postulates, common notions, and theorems of Book I\n[Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)",
-      "ru": "Экземпляр `conceptual system`\nОхватывает постулаты, общие понятия и теоремы книги I\n[Wikipedia: «Евклидова геометрия»](https://en.wikipedia.org/wiki/Euclidean_geometry)"
+      "en": "- An instance of `conceptual system`\n- Encompasses the postulates, common notions, and theorems of Book I\n- [Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)",
+      "ru": "- An instance of `conceptual system`\n- Encompasses the postulates, common notions, and theorems of Book I\n- [Wikipedia: \"Euclidean geometry\"](https://en.wikipedia.org/wiki/Euclidean_geometry)"
     },
     "essentialAttributes": {
       "composedOfAbstractObjects": true,
@@ -3426,15 +3701,15 @@
     "namespace": "geometry",
     "names": {
       "en": "geometric figure",
-      "ru": "геометрическая фигура"
+      "ru": "geometric figure"
     },
     "definitions": {
       "en": "A composite geometric object bounded by one or more primitives — a segment, an angle, a triangle, or a circle.",
-      "ru": "Составной геометрический объект, ограниченный одним или несколькими примитивами, — отрезок, угол, треугольник или окружность."
+      "ru": "A composite geometric object bounded by one or more primitives — a segment, an angle, a triangle, or a circle."
     },
     "descriptions": {
-      "en": "Figures are constructed from primitives and bounded by them\n[Wikipedia: \"Geometric shape\"](https://en.wikipedia.org/wiki/Geometric_shape)",
-      "ru": "Фигуры строятся из примитивов и ограничиваются ими\n[Wikipedia: «Геометрическая фигура»](https://en.wikipedia.org/wiki/Geometric_shape)"
+      "en": "- Figures are constructed from primitives and bounded by them\n- [Wikipedia: \"Geometric shape\"](https://en.wikipedia.org/wiki/Geometric_shape)",
+      "ru": "- Figures are constructed from primitives and bounded by them\n- [Wikipedia: \"Geometric shape\"](https://en.wikipedia.org/wiki/Geometric_shape)"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -3501,15 +3776,15 @@
     "namespace": "geometry",
     "names": {
       "en": "geometric object",
-      "ru": "геометрический объект"
+      "ru": "geometric object"
     },
     "definitions": {
       "en": "An ideal, non-spatiotemporal object studied by Euclidean plane geometry — a point, a line, a plane, or a composite figure built from them.",
-      "ru": "Идеальный, не пространственно-временной объект, изучаемый евклидовой планиметрией — точка, прямая, плоскость или составная фигура, построенная из них."
+      "ru": "An ideal, non-spatiotemporal object studied by Euclidean plane geometry — a point, a line, a plane, or a composite figure built from them."
     },
     "descriptions": {
-      "en": "Root class of the geometry wiki\nAn idealization, not a physical object: drawings and measurements only approximate it\n[Wikipedia: \"Geometry\"](https://en.wikipedia.org/wiki/Geometry)",
-      "ru": "Корневой класс вики по геометрии\nИдеализация, а не физический объект: чертежи и измерения лишь приближают его\n[Wikipedia: «Геометрия»](https://en.wikipedia.org/wiki/Geometry)"
+      "en": "- Root class of the geometry wiki\n- An idealization, not a physical object: drawings and measurements only approximate it\n- [Wikipedia: \"Geometry\"](https://en.wikipedia.org/wiki/Geometry)",
+      "ru": "- Root class of the geometry wiki\n- An idealization, not a physical object: drawings and measurements only approximate it\n- [Wikipedia: \"Geometry\"](https://en.wikipedia.org/wiki/Geometry)"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -3573,15 +3848,15 @@
     "namespace": "geometry",
     "names": {
       "en": "geometric primitive",
-      "ru": "геометрический примитив"
+      "ru": "geometric primitive"
     },
     "definitions": {
       "en": "An undefined primitive geometric object — a point, a line, or a plane — introduced without definition and governed by the postulates.",
-      "ru": "Неопределяемый первичный геометрический объект — точка, прямая или плоскость, — вводимый без определения и подчиняющийся постулатам."
+      "ru": "An undefined primitive geometric object — a point, a line, or a plane — introduced without definition and governed by the postulates."
     },
     "descriptions": {
-      "en": "Primitives are the starting vocabulary of the theory\nTheir behaviour is fixed only by the postulates and common notions\n[Wikipedia: \"Foundations of geometry\"](https://en.wikipedia.org/wiki/Foundations_of_geometry)",
-      "ru": "Примитивы — исходный словарь теории\nИх поведение задаётся только постулатами и общими понятиями\n[Wikipedia: «Основания геометрии»](https://en.wikipedia.org/wiki/Foundations_of_geometry)"
+      "en": "- Primitives are the starting vocabulary of the theory\n- Their behaviour is fixed only by the postulates and common notions\n- [Wikipedia: \"Foundations of geometry\"](https://en.wikipedia.org/wiki/Foundations_of_geometry)",
+      "ru": "- Primitives are the starting vocabulary of the theory\n- Their behaviour is fixed only by the postulates and common notions\n- [Wikipedia: \"Foundations of geometry\"](https://en.wikipedia.org/wiki/Foundations_of_geometry)"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -3642,15 +3917,15 @@
     "namespace": "geometry",
     "names": {
       "en": "line",
-      "ru": "прямая"
+      "ru": "line"
     },
     "definitions": {
       "en": "A breadthless length that extends indefinitely in both directions — the primitive one-dimensional geometric object.",
-      "ru": "Линия без ширины, неограниченно продолжающаяся в обе стороны, — первичный одномерный геометрический объект."
+      "ru": "A breadthless length that extends indefinitely in both directions — the primitive one-dimensional geometric object."
     },
     "descriptions": {
-      "en": "An undefined primitive; straight lines are the objects of Euclid's postulates 1 and 2\n[Wikipedia: \"Line (geometry)\"](https://en.wikipedia.org/wiki/Line_(geometry))",
-      "ru": "Неопределяемый примитив; прямые — предмет постулатов Евклида 1 и 2\n[Wikipedia: «Прямая»](https://en.wikipedia.org/wiki/Line_(geometry))"
+      "en": "- An undefined primitive; straight lines are the objects of Euclid's postulates 1 and 2\n- [Wikipedia: \"Line (geometry)\"](https://en.wikipedia.org/wiki/Line_(geometry))",
+      "ru": "- An undefined primitive; straight lines are the objects of Euclid's postulates 1 and 2\n- [Wikipedia: \"Line (geometry)\"](https://en.wikipedia.org/wiki/Line_(geometry))"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -3715,15 +3990,15 @@
     "namespace": "geometry",
     "names": {
       "en": "plane",
-      "ru": "плоскость"
+      "ru": "plane"
     },
     "definitions": {
       "en": "A surface that lies evenly with the straight lines on itself and extends indefinitely in two dimensions.",
-      "ru": "Поверхность, которая ровно лежит со всеми прямыми на ней и неограниченно простирается в двух измерениях."
+      "ru": "A surface that lies evenly with the straight lines on itself and extends indefinitely in two dimensions."
     },
     "descriptions": {
-      "en": "An undefined primitive; the ambient space of Euclidean plane geometry\n[Wikipedia: \"Plane (geometry)\"](https://en.wikipedia.org/wiki/Plane_(geometry))",
-      "ru": "Неопределяемый примитив; объемлющее пространство евклидовой планиметрии\n[Wikipedia: «Плоскость (геометрия)»](https://en.wikipedia.org/wiki/Plane_(geometry))"
+      "en": "- An undefined primitive; the ambient space of Euclidean plane geometry\n- [Wikipedia: \"Plane (geometry)\"](https://en.wikipedia.org/wiki/Plane_(geometry))",
+      "ru": "- An undefined primitive; the ambient space of Euclidean plane geometry\n- [Wikipedia: \"Plane (geometry)\"](https://en.wikipedia.org/wiki/Plane_(geometry))"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -3788,15 +4063,15 @@
     "namespace": "geometry",
     "names": {
       "en": "point",
-      "ru": "точка"
+      "ru": "point"
     },
     "definitions": {
       "en": "That which has no part — the primitive geometric object with position but no length, area, or volume.",
-      "ru": "То, что не имеет частей, — первичный геометрический объект, обладающий положением, но не имеющий длины, площади и объёма."
+      "ru": "That which has no part — the primitive geometric object with position but no length, area, or volume."
     },
     "descriptions": {
-      "en": "An undefined primitive; Euclid's first definition\n[Wikipedia: \"Point (geometry)\"](https://en.wikipedia.org/wiki/Point_(geometry))",
-      "ru": "Неопределяемый примитив; первое определение Евклида\n[Wikipedia: «Точка (геометрия)»](https://en.wikipedia.org/wiki/Point_(geometry))"
+      "en": "- An undefined primitive; Euclid's first definition\n- [Wikipedia: \"Point (geometry)\"](https://en.wikipedia.org/wiki/Point_(geometry))",
+      "ru": "- An undefined primitive; Euclid's first definition\n- [Wikipedia: \"Point (geometry)\"](https://en.wikipedia.org/wiki/Point_(geometry))"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -3860,15 +4135,15 @@
     "namespace": "geometry",
     "names": {
       "en": "segment",
-      "ru": "отрезок"
+      "ru": "segment"
     },
     "definitions": {
       "en": "A part of a line bounded by two distinct endpoints.",
-      "ru": "Часть прямой, ограниченная двумя различными концами."
+      "ru": "A part of a line bounded by two distinct endpoints."
     },
     "descriptions": {
-      "en": "The finite straight line of Euclid's postulates 1 and 2\n[Wikipedia: \"Line segment\"](https://en.wikipedia.org/wiki/Line_segment)",
-      "ru": "Конечная прямая из постулатов Евклида 1 и 2\n[Wikipedia: «Отрезок»](https://en.wikipedia.org/wiki/Line_segment)"
+      "en": "- The finite straight line of Euclid's postulates 1 and 2\n- [Wikipedia: \"Line segment\"](https://en.wikipedia.org/wiki/Line_segment)",
+      "ru": "- The finite straight line of Euclid's postulates 1 and 2\n- [Wikipedia: \"Line segment\"](https://en.wikipedia.org/wiki/Line_segment)"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -3933,15 +4208,15 @@
     "namespace": "geometry",
     "names": {
       "en": "triangle",
-      "ru": "треугольник"
+      "ru": "triangle"
     },
     "definitions": {
       "en": "A plane figure bounded by three straight segments meeting at three vertices.",
-      "ru": "Плоская фигура, ограниченная тремя прямолинейными отрезками, сходящимися в трёх вершинах."
+      "ru": "A plane figure bounded by three straight segments meeting at three vertices."
     },
     "descriptions": {
-      "en": "The subject of Euclid's propositions I.1, I.32 and I.47\n[Wikipedia: \"Triangle\"](https://en.wikipedia.org/wiki/Triangle)",
-      "ru": "Предмет предложений Евклида I.1, I.32 и I.47\n[Wikipedia: «Треугольник»](https://en.wikipedia.org/wiki/Triangle)"
+      "en": "- The subject of Euclid's propositions I.1, I.32 and I.47\n- [Wikipedia: \"Triangle\"](https://en.wikipedia.org/wiki/Triangle)",
+      "ru": "- The subject of Euclid's propositions I.1, I.32 and I.47\n- [Wikipedia: \"Triangle\"](https://en.wikipedia.org/wiki/Triangle)"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -3979,6 +4254,30 @@
 ];
         const allEdges = [
   {
+    "from": "instruction",
+    "to": "methodological approach",
+    "label": "compositionallyPartOf",
+    "labels": {
+      "en": "compositionallyPartOf",
+      "ru": "compositionallyPartOf"
+    },
+    "relType": "compositionallyPartOf",
+    "domain": "instruction",
+    "range": "methodological approach",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 0
+  },
+  {
     "from": "frame of reference",
     "to": "perspective of consideration",
     "label": "conceptuallyContainedIn",
@@ -4000,7 +4299,31 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 0
+    "id": 1
+  },
+  {
+    "from": "methodological approach",
+    "to": "perspective of consideration",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "conceptuallyContainedIn",
+    "domain": "methodological approach",
+    "range": "perspective of consideration",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 2
   },
   {
     "from": "scope of consideration",
@@ -4024,7 +4347,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 1
+    "id": 3
   },
   {
     "from": "viewpoint",
@@ -4048,7 +4371,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 2
+    "id": 4
   },
   {
     "from": "argument",
@@ -4072,7 +4395,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 3
+    "id": 5
   },
   {
     "from": "proof",
@@ -4096,7 +4419,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 4
+    "id": 6
   },
   {
     "from": "proof",
@@ -4120,7 +4443,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 5
+    "id": 7
   },
   {
     "from": "proof",
@@ -4144,7 +4467,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 6
+    "id": 8
   },
   {
     "from": "theorem",
@@ -4168,7 +4491,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 7
+    "id": 9
   },
   {
     "from": "theorem",
@@ -4192,31 +4515,31 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 8
+    "id": 10
   },
   {
     "from": "entity",
     "to": "abstract",
-    "label": "disjointUnionOf",
+    "label": "subclassOf",
     "labels": {
-      "en": "disjointUnionOf",
-      "ru": "disjointUnionOf"
+      "en": "subclassOf",
+      "ru": "subclassOf"
     },
-    "relType": "disjointUnionOf",
-    "domain": "entity",
-    "range": "abstract",
+    "relType": "subclassOf",
+    "domain": "abstract",
+    "range": "entity",
     "color": {
-      "color": "#9370DB"
+      "color": "#4A90D9"
     },
     "dashes": false,
     "arrows": "to",
     "font": {
       "size": 10,
       "align": "middle",
-      "color": "#9370DB"
+      "color": "#4A90D9"
     },
     "possible": false,
-    "id": 9
+    "id": 11
   },
   {
     "from": "abstract",
@@ -4240,7 +4563,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 10
+    "id": 12
   },
   {
     "from": "system",
@@ -4264,7 +4587,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 11
+    "id": 13
   },
   {
     "from": "abstract",
@@ -4288,7 +4611,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 12
+    "id": 14
   },
   {
     "from": "proposition",
@@ -4312,7 +4635,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 13
+    "id": 15
   },
   {
     "from": "abstract",
@@ -4336,7 +4659,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 14
+    "id": 16
   },
   {
     "from": "abstract",
@@ -4360,7 +4683,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 15
+    "id": 17
   },
   {
     "from": "system",
@@ -4384,7 +4707,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 16
+    "id": 18
   },
   {
     "from": "abstract",
@@ -4408,7 +4731,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 17
+    "id": 19
   },
   {
     "from": "proposition",
@@ -4432,7 +4755,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 18
+    "id": 20
   },
   {
     "from": "abstract",
@@ -4456,7 +4779,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 19
+    "id": 21
   },
   {
     "from": "conceptual framework",
@@ -4480,7 +4803,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 20
+    "id": 22
   },
   {
     "from": "abstract",
@@ -4504,7 +4827,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 21
+    "id": 23
   },
   {
     "from": "principle",
@@ -4528,7 +4851,55 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 22
+    "id": 24
+  },
+  {
+    "from": "rule",
+    "to": "instruction",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "instruction",
+    "range": "rule",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 25
+  },
+  {
+    "from": "abstract",
+    "to": "methodological approach",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "methodological approach",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 26
   },
   {
     "from": "abstract",
@@ -4552,7 +4923,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 23
+    "id": 27
   },
   {
     "from": "conceptual framework",
@@ -4576,7 +4947,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 24
+    "id": 28
   },
   {
     "from": "abstract",
@@ -4600,7 +4971,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 25
+    "id": 29
   },
   {
     "from": "proposition",
@@ -4624,7 +4995,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 26
+    "id": 30
   },
   {
     "from": "abstract",
@@ -4648,7 +5019,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 27
+    "id": 31
   },
   {
     "from": "abstract",
@@ -4672,7 +5043,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 28
+    "id": 32
   },
   {
     "from": "argument",
@@ -4696,7 +5067,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 29
+    "id": 33
   },
   {
     "from": "abstract",
@@ -4720,7 +5091,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 30
+    "id": 34
   },
   {
     "from": "abstract",
@@ -4744,7 +5115,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 31
+    "id": 35
   },
   {
     "from": "argument",
@@ -4768,7 +5139,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 32
+    "id": 36
   },
   {
     "from": "system",
@@ -4792,7 +5163,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 33
+    "id": 37
   },
   {
     "from": "abstract",
@@ -4816,7 +5187,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 34
+    "id": 38
   },
   {
     "from": "inference principle",
@@ -4840,7 +5211,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 35
+    "id": 39
   },
   {
     "from": "rule",
@@ -4864,7 +5235,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 36
+    "id": 40
   },
   {
     "from": "abstract",
@@ -4888,7 +5259,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 37
+    "id": 41
   },
   {
     "from": "abstract",
@@ -4912,7 +5283,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 38
+    "id": 42
   },
   {
     "from": "abstract",
@@ -4936,103 +5307,103 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 39
-  },
-  {
-    "from": "abstract",
-    "to": "theorem",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "theorem",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 40
-  },
-  {
-    "from": "proposition",
-    "to": "theorem",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "theorem",
-    "range": "proposition",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 41
-  },
-  {
-    "from": "abstract",
-    "to": "thesis",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "thesis",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 42
-  },
-  {
-    "from": "proposition",
-    "to": "thesis",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "thesis",
-    "range": "proposition",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
     "id": 43
+  },
+  {
+    "from": "abstract",
+    "to": "theorem",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "theorem",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 44
+  },
+  {
+    "from": "proposition",
+    "to": "theorem",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "theorem",
+    "range": "proposition",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 45
+  },
+  {
+    "from": "abstract",
+    "to": "thesis",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "thesis",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 46
+  },
+  {
+    "from": "proposition",
+    "to": "thesis",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "thesis",
+    "range": "proposition",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 47
   },
   {
     "from": "abstract",
@@ -5056,7 +5427,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 44
+    "id": 48
+  },
+  {
+    "from": "euclidean geometry canonical instance naming instruction",
+    "to": "euclidean geometry canonical instance naming methodological approach",
+    "label": "compositionallyPartOf",
+    "labels": {
+      "en": "compositionallyPartOf",
+      "ru": "compositionallyPartOf"
+    },
+    "relType": "compositionallyPartOf",
+    "domain": "euclidean geometry canonical instance naming instruction",
+    "range": "euclidean geometry canonical instance naming methodological approach",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 49
   },
   {
     "from": "Euclid common notion 1",
@@ -5080,7 +5475,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 45
+    "id": 50
   },
   {
     "from": "Euclid common notion 2",
@@ -5104,7 +5499,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 46
+    "id": 51
   },
   {
     "from": "Euclid common notion 3",
@@ -5128,7 +5523,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 47
+    "id": 52
   },
   {
     "from": "Euclid common notion 4",
@@ -5152,7 +5547,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 48
+    "id": 53
   },
   {
     "from": "Euclid common notion 5",
@@ -5176,7 +5571,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 49
+    "id": 54
   },
   {
     "from": "Euclid postulate 1",
@@ -5200,7 +5595,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 50
+    "id": 55
   },
   {
     "from": "Euclid postulate 2",
@@ -5224,7 +5619,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 51
+    "id": 56
   },
   {
     "from": "Euclid postulate 3",
@@ -5248,7 +5643,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 52
+    "id": 57
   },
   {
     "from": "Euclid postulate 4",
@@ -5272,7 +5667,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 53
+    "id": 58
   },
   {
     "from": "Euclid postulate 5",
@@ -5296,7 +5691,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 54
+    "id": 59
   },
   {
     "from": "Euclid proposition I.1",
@@ -5320,7 +5715,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 55
+    "id": 60
   },
   {
     "from": "Euclid proposition I.15",
@@ -5344,7 +5739,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 56
+    "id": 61
   },
   {
     "from": "Euclid proposition I.32",
@@ -5368,7 +5763,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 57
+    "id": 62
   },
   {
     "from": "Euclid proposition I.47",
@@ -5392,7 +5787,31 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 58
+    "id": 63
+  },
+  {
+    "from": "euclidean geometry canonical instance naming methodological approach",
+    "to": "euclidean geometry perspective of consideration",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "conceptuallyContainedIn",
+    "domain": "euclidean geometry canonical instance naming methodological approach",
+    "range": "euclidean geometry perspective of consideration",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 64
   },
   {
     "from": "euclidean geometry frame of reference",
@@ -5416,7 +5835,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 59
+    "id": 65
   },
   {
     "from": "euclidean geometry scope of consideration",
@@ -5440,7 +5859,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 60
+    "id": 66
   },
   {
     "from": "euclidean geometry viewpoint",
@@ -5464,7 +5883,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 61
+    "id": 67
   },
   {
     "from": "angle",
@@ -5488,7 +5907,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 62
+    "id": 68
   },
   {
     "from": "angle",
@@ -5512,7 +5931,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 63
+    "id": 69
   },
   {
     "from": "line",
@@ -5536,7 +5955,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 64
+    "id": 70
   },
   {
     "from": "point",
@@ -5560,7 +5979,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 65
+    "id": 71
   },
   {
     "from": "point",
@@ -5584,7 +6003,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 66
+    "id": 72
   },
   {
     "from": "segment",
@@ -5608,7 +6027,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 67
+    "id": 73
   },
   {
     "from": "segment",
@@ -5632,7 +6051,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 68
+    "id": 74
   },
   {
     "from": "segment",
@@ -5656,7 +6075,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 69
+    "id": 75
   },
   {
     "from": "triangle",
@@ -5680,7 +6099,55 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 70
+    "id": 76
+  },
+  {
+    "from": "euclidean geometry canonical instance naming methodological approach",
+    "to": "euclidean geometry canonical instance naming instruction",
+    "label": "compositionallyPartOf",
+    "labels": {
+      "en": "compositionallyPartOf",
+      "ru": "compositionallyPartOf"
+    },
+    "relType": "hasCompositionalPart",
+    "domain": "euclidean geometry canonical instance naming methodological approach",
+    "range": "euclidean geometry canonical instance naming instruction",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 77
+  },
+  {
+    "from": "euclidean geometry perspective of consideration",
+    "to": "euclidean geometry canonical instance naming methodological approach",
+    "label": "conceptuallyContainedIn",
+    "labels": {
+      "en": "conceptuallyContainedIn",
+      "ru": "conceptuallyContainedIn"
+    },
+    "relType": "hasConceptualPart",
+    "domain": "euclidean geometry perspective of consideration",
+    "range": "euclidean geometry canonical instance naming methodological approach",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 78
   },
   {
     "from": "euclidean geometry perspective of consideration",
@@ -5704,7 +6171,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 71
+    "id": 79
   },
   {
     "from": "euclidean geometry perspective of consideration",
@@ -5728,7 +6195,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 72
+    "id": 80
   },
   {
     "from": "euclidean geometry perspective of consideration",
@@ -5752,7 +6219,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 73
+    "id": 81
   },
   {
     "from": "euclidean plane geometry",
@@ -5776,7 +6243,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 74
+    "id": 82
   },
   {
     "from": "euclidean plane geometry",
@@ -5800,7 +6267,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 75
+    "id": 83
   },
   {
     "from": "euclidean plane geometry",
@@ -5824,7 +6291,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 76
+    "id": 84
   },
   {
     "from": "euclidean plane geometry",
@@ -5848,7 +6315,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 77
+    "id": 85
   },
   {
     "from": "euclidean plane geometry",
@@ -5872,7 +6339,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 78
+    "id": 86
   },
   {
     "from": "euclidean plane geometry",
@@ -5896,7 +6363,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 79
+    "id": 87
   },
   {
     "from": "euclidean plane geometry",
@@ -5920,7 +6387,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 80
+    "id": 88
   },
   {
     "from": "euclidean plane geometry",
@@ -5944,7 +6411,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 81
+    "id": 89
   },
   {
     "from": "euclidean plane geometry",
@@ -5968,7 +6435,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 82
+    "id": 90
   },
   {
     "from": "euclidean plane geometry",
@@ -5992,7 +6459,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 83
+    "id": 91
   },
   {
     "from": "euclidean plane geometry",
@@ -6016,7 +6483,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 84
+    "id": 92
   },
   {
     "from": "euclidean plane geometry",
@@ -6040,7 +6507,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 85
+    "id": 93
   },
   {
     "from": "euclidean plane geometry",
@@ -6064,7 +6531,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 86
+    "id": 94
   },
   {
     "from": "euclidean plane geometry",
@@ -6088,7 +6555,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 87
+    "id": 95
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -6112,7 +6579,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 88
+    "id": 96
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -6136,7 +6603,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 89
+    "id": 97
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -6160,7 +6627,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 90
+    "id": 98
   },
   {
     "from": "Euclid proposition I.1 proof",
@@ -6184,7 +6651,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 91
+    "id": 99
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -6208,7 +6675,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 92
+    "id": 100
   },
   {
     "from": "Euclid proposition I.15 proof",
@@ -6232,202 +6699,10 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 93
-  },
-  {
-    "from": "Euclid common notion 1",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 1",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 94
-  },
-  {
-    "from": "Euclid common notion 1",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 1",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 95
-  },
-  {
-    "from": "Euclid common notion 2",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 2",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 96
-  },
-  {
-    "from": "Euclid common notion 2",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 2",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 97
-  },
-  {
-    "from": "Euclid common notion 3",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 3",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 98
-  },
-  {
-    "from": "Euclid common notion 3",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 3",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 99
-  },
-  {
-    "from": "Euclid common notion 4",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 4",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 100
-  },
-  {
-    "from": "Euclid common notion 4",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid common notion 4",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
     "id": 101
   },
   {
-    "from": "Euclid common notion 5",
+    "from": "Euclid common notion 1",
     "to": "axiom",
     "label": "instanceOf",
     "labels": {
@@ -6435,7 +6710,7 @@
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid common notion 5",
+    "domain": "Euclid common notion 1",
     "range": "axiom",
     "color": {
       "color": "#999999"
@@ -6451,6 +6726,198 @@
     "id": 102
   },
   {
+    "from": "Euclid common notion 1",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 1",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 103
+  },
+  {
+    "from": "Euclid common notion 2",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 2",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 104
+  },
+  {
+    "from": "Euclid common notion 2",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 2",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 105
+  },
+  {
+    "from": "Euclid common notion 3",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 3",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 106
+  },
+  {
+    "from": "Euclid common notion 3",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 3",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 107
+  },
+  {
+    "from": "Euclid common notion 4",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 4",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 108
+  },
+  {
+    "from": "Euclid common notion 4",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 4",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 109
+  },
+  {
+    "from": "Euclid common notion 5",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid common notion 5",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 110
+  },
+  {
     "from": "Euclid common notion 5",
     "to": "premise",
     "label": "instanceOf",
@@ -6472,202 +6939,10 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 103
-  },
-  {
-    "from": "Euclid postulate 1",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 1",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 104
-  },
-  {
-    "from": "Euclid postulate 1",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 1",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 105
-  },
-  {
-    "from": "Euclid postulate 2",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 2",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 106
-  },
-  {
-    "from": "Euclid postulate 2",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 2",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 107
-  },
-  {
-    "from": "Euclid postulate 3",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 3",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 108
-  },
-  {
-    "from": "Euclid postulate 3",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 3",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 109
-  },
-  {
-    "from": "Euclid postulate 4",
-    "to": "axiom",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 4",
-    "range": "axiom",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 110
-  },
-  {
-    "from": "Euclid postulate 4",
-    "to": "premise",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid postulate 4",
-    "range": "premise",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
     "id": 111
   },
   {
-    "from": "Euclid postulate 5",
+    "from": "Euclid postulate 1",
     "to": "axiom",
     "label": "instanceOf",
     "labels": {
@@ -6675,7 +6950,7 @@
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid postulate 5",
+    "domain": "Euclid postulate 1",
     "range": "axiom",
     "color": {
       "color": "#999999"
@@ -6691,6 +6966,198 @@
     "id": 112
   },
   {
+    "from": "Euclid postulate 1",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 1",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 113
+  },
+  {
+    "from": "Euclid postulate 2",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 2",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 114
+  },
+  {
+    "from": "Euclid postulate 2",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 2",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 115
+  },
+  {
+    "from": "Euclid postulate 3",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 3",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 116
+  },
+  {
+    "from": "Euclid postulate 3",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 3",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 117
+  },
+  {
+    "from": "Euclid postulate 4",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 4",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 118
+  },
+  {
+    "from": "Euclid postulate 4",
+    "to": "premise",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 4",
+    "range": "premise",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 119
+  },
+  {
+    "from": "Euclid postulate 5",
+    "to": "axiom",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid postulate 5",
+    "range": "axiom",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 120
+  },
+  {
     "from": "Euclid postulate 5",
     "to": "premise",
     "label": "instanceOf",
@@ -6712,211 +7179,19 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 113
-  },
-  {
-    "from": "Euclid proposition I.1",
-    "to": "conclusion",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.1",
-    "range": "conclusion",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 114
-  },
-  {
-    "from": "Euclid proposition I.1",
-    "to": "theorem",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.1",
-    "range": "theorem",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 115
-  },
-  {
-    "from": "Euclid proposition I.1",
-    "to": "thesis",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.1",
-    "range": "thesis",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 116
-  },
-  {
-    "from": "Euclid proposition I.1 proof",
-    "to": "proof",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.1 proof",
-    "range": "proof",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 117
-  },
-  {
-    "from": "Euclid proposition I.1 proof",
-    "to": "propositional argument",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.1 proof",
-    "range": "propositional argument",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 118
-  },
-  {
-    "from": "Euclid proposition I.15",
-    "to": "conclusion",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.15",
-    "range": "conclusion",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 119
-  },
-  {
-    "from": "Euclid proposition I.15",
-    "to": "theorem",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.15",
-    "range": "theorem",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 120
-  },
-  {
-    "from": "Euclid proposition I.15",
-    "to": "thesis",
-    "label": "instanceOf",
-    "labels": {
-      "en": "instanceOf",
-      "ru": "instanceOf"
-    },
-    "relType": "instanceOf",
-    "domain": "Euclid proposition I.15",
-    "range": "thesis",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
     "id": 121
   },
   {
-    "from": "Euclid proposition I.15 proof",
-    "to": "proof",
+    "from": "Euclid proposition I.1",
+    "to": "conclusion",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid proposition I.15 proof",
-    "range": "proof",
+    "domain": "Euclid proposition I.1",
+    "range": "conclusion",
     "color": {
       "color": "#999999"
     },
@@ -6931,16 +7206,16 @@
     "id": 122
   },
   {
-    "from": "Euclid proposition I.15 proof",
-    "to": "propositional argument",
+    "from": "Euclid proposition I.1",
+    "to": "theorem",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid proposition I.15 proof",
-    "range": "propositional argument",
+    "domain": "Euclid proposition I.1",
+    "range": "theorem",
     "color": {
       "color": "#999999"
     },
@@ -6955,16 +7230,16 @@
     "id": 123
   },
   {
-    "from": "Euclid proposition I.32",
-    "to": "conclusion",
+    "from": "Euclid proposition I.1",
+    "to": "thesis",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid proposition I.32",
-    "range": "conclusion",
+    "domain": "Euclid proposition I.1",
+    "range": "thesis",
     "color": {
       "color": "#999999"
     },
@@ -6979,16 +7254,16 @@
     "id": 124
   },
   {
-    "from": "Euclid proposition I.32",
-    "to": "theorem",
+    "from": "Euclid proposition I.1 proof",
+    "to": "proof",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid proposition I.32",
-    "range": "theorem",
+    "domain": "Euclid proposition I.1 proof",
+    "range": "proof",
     "color": {
       "color": "#999999"
     },
@@ -7003,16 +7278,16 @@
     "id": 125
   },
   {
-    "from": "Euclid proposition I.32",
-    "to": "thesis",
+    "from": "Euclid proposition I.1 proof",
+    "to": "propositional argument",
     "label": "instanceOf",
     "labels": {
       "en": "instanceOf",
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid proposition I.32",
-    "range": "thesis",
+    "domain": "Euclid proposition I.1 proof",
+    "range": "propositional argument",
     "color": {
       "color": "#999999"
     },
@@ -7027,7 +7302,7 @@
     "id": 126
   },
   {
-    "from": "Euclid proposition I.47",
+    "from": "Euclid proposition I.15",
     "to": "conclusion",
     "label": "instanceOf",
     "labels": {
@@ -7035,7 +7310,7 @@
       "ru": "instanceOf"
     },
     "relType": "instanceOf",
-    "domain": "Euclid proposition I.47",
+    "domain": "Euclid proposition I.15",
     "range": "conclusion",
     "color": {
       "color": "#999999"
@@ -7051,6 +7326,198 @@
     "id": 127
   },
   {
+    "from": "Euclid proposition I.15",
+    "to": "theorem",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.15",
+    "range": "theorem",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 128
+  },
+  {
+    "from": "Euclid proposition I.15",
+    "to": "thesis",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.15",
+    "range": "thesis",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 129
+  },
+  {
+    "from": "Euclid proposition I.15 proof",
+    "to": "proof",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.15 proof",
+    "range": "proof",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 130
+  },
+  {
+    "from": "Euclid proposition I.15 proof",
+    "to": "propositional argument",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.15 proof",
+    "range": "propositional argument",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 131
+  },
+  {
+    "from": "Euclid proposition I.32",
+    "to": "conclusion",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.32",
+    "range": "conclusion",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 132
+  },
+  {
+    "from": "Euclid proposition I.32",
+    "to": "theorem",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.32",
+    "range": "theorem",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 133
+  },
+  {
+    "from": "Euclid proposition I.32",
+    "to": "thesis",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.32",
+    "range": "thesis",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 134
+  },
+  {
+    "from": "Euclid proposition I.47",
+    "to": "conclusion",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "Euclid proposition I.47",
+    "range": "conclusion",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 135
+  },
+  {
     "from": "Euclid proposition I.47",
     "to": "theorem",
     "label": "instanceOf",
@@ -7072,7 +7539,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 128
+    "id": 136
   },
   {
     "from": "Euclid proposition I.47",
@@ -7096,7 +7563,55 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 129
+    "id": 137
+  },
+  {
+    "from": "euclidean geometry canonical instance naming instruction",
+    "to": "instruction",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "euclidean geometry canonical instance naming instruction",
+    "range": "instruction",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 138
+  },
+  {
+    "from": "euclidean geometry canonical instance naming methodological approach",
+    "to": "methodological approach",
+    "label": "instanceOf",
+    "labels": {
+      "en": "instanceOf",
+      "ru": "instanceOf"
+    },
+    "relType": "instanceOf",
+    "domain": "euclidean geometry canonical instance naming methodological approach",
+    "range": "methodological approach",
+    "color": {
+      "color": "#999999"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#999999"
+    },
+    "possible": false,
+    "id": 139
   },
   {
     "from": "euclidean geometry frame of reference",
@@ -7120,7 +7635,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 130
+    "id": 140
   },
   {
     "from": "euclidean geometry perspective of consideration",
@@ -7144,7 +7659,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 131
+    "id": 141
   },
   {
     "from": "euclidean geometry scope of consideration",
@@ -7168,7 +7683,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 132
+    "id": 142
   },
   {
     "from": "euclidean geometry viewpoint",
@@ -7192,7 +7707,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 133
+    "id": 143
   },
   {
     "from": "euclidean plane geometry",
@@ -7216,7 +7731,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 134
+    "id": 144
   },
   {
     "from": "geometric figure",
@@ -7240,7 +7755,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 135
+    "id": 145
   },
   {
     "from": "geometric figure",
@@ -7264,7 +7779,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 136
+    "id": 146
   },
   {
     "from": "geometric object",
@@ -7288,7 +7803,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 137
+    "id": 147
   },
   {
     "from": "geometric object",
@@ -7312,7 +7827,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 138
+    "id": 148
   },
   {
     "from": "geometric primitive",
@@ -7336,7 +7851,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 139
+    "id": 149
   },
   {
     "from": "geometric primitive",
@@ -7360,7 +7875,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 140
+    "id": 150
   },
   {
     "from": "geometric primitive",
@@ -7384,7 +7899,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 141
+    "id": 151
   },
   {
     "from": "geometric figure",
@@ -7408,7 +7923,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 142
+    "id": 152
   },
   {
     "from": "geometric figure",
@@ -7432,7 +7947,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 143
+    "id": 153
   },
   {
     "from": "entity",
@@ -7456,7 +7971,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 144
+    "id": 154
   },
   {
     "from": "entity",
@@ -7480,7 +7995,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 145
+    "id": 155
   },
   {
     "from": "entity",
@@ -7504,7 +8019,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 146
+    "id": 156
   },
   {
     "from": "entity",
@@ -7528,7 +8043,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 147
+    "id": 157
   },
   {
     "from": "entity",
@@ -7552,7 +8067,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 148
+    "id": 158
   },
   {
     "from": "entity",
@@ -7576,7 +8091,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 149
+    "id": 159
   },
   {
     "from": "entity",
@@ -7600,7 +8115,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 150
+    "id": 160
   },
   {
     "from": "entity",
@@ -7624,7 +8139,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 151
+    "id": 161
   },
   {
     "from": "entity",
@@ -7648,7 +8163,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 152
+    "id": 162
   },
   {
     "from": "entity",
@@ -7672,10 +8187,10 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 153
+    "id": 163
   },
   {
-    "id": 154,
+    "id": 164,
     "from": "proof",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -7702,7 +8217,34 @@
     "hidden": true
   },
   {
-    "id": 155,
+    "id": 165,
+    "from": "methodological approach",
+    "to": "principle",
+    "label": "appliesInferencePrinciple",
+    "labels": {
+      "en": "appliesInferencePrinciple",
+      "ru": "appliesInferencePrinciple"
+    },
+    "domain": "methodological approach",
+    "range": "principle",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 166,
     "from": "segment",
     "to": "angle",
     "label": "congruentTo",
@@ -7729,7 +8271,7 @@
     "hidden": true
   },
   {
-    "id": 156,
+    "id": 167,
     "from": "angle",
     "to": "segment",
     "label": "congruentTo",
@@ -7756,7 +8298,7 @@
     "hidden": true
   },
   {
-    "id": 157,
+    "id": 168,
     "from": "line",
     "to": "point",
     "label": "liesOn",
@@ -7783,7 +8325,7 @@
     "hidden": true
   },
   {
-    "id": 158,
+    "id": 169,
     "from": "plane",
     "to": "point",
     "label": "liesOn",
@@ -7810,7 +8352,7 @@
     "hidden": true
   },
   {
-    "id": 159,
+    "id": 170,
     "from": "circle",
     "to": "point",
     "label": "liesOn",
@@ -7837,7 +8379,7 @@
     "hidden": true
   },
   {
-    "id": 160,
+    "id": 171,
     "from": "point",
     "to": "line",
     "label": "liesOn",
@@ -7864,7 +8406,7 @@
     "hidden": true
   },
   {
-    "id": 161,
+    "id": 172,
     "from": "point",
     "to": "plane",
     "label": "liesOn",
@@ -7891,7 +8433,7 @@
     "hidden": true
   },
   {
-    "id": 162,
+    "id": 173,
     "from": "point",
     "to": "circle",
     "label": "liesOn",
@@ -7918,7 +8460,7 @@
     "hidden": true
   },
   {
-    "id": 163,
+    "id": 174,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
