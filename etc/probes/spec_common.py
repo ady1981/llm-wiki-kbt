@@ -17,6 +17,12 @@ repository states about itself (the `item_schema`, `entity_schema` and
   declaration of the relation item attribute names;
 - a child schema item must not contradict an inherited value key (idempotence).
 
+The language key sets are derived from the loaded registry by `language_sets`
+(the root items of `primary_schema.yaml` are the declaration: `item_schema`
+rule attributes, `entity_schema` `JSONSchema` properties, `relation_schema`
+rule attributes); the module constants are the fallback for runs where those
+root items are absent (standalone `--schema-file`).
+
 Both `probe_schema_spec.py` and `probe_item_spec.py` (for schema-form entries
 of an item collection) use this module.
 """
@@ -31,25 +37,36 @@ except ImportError:  # pragma: no cover - the probe reports this itself
     Draft202012Validator = None
 
 
-# the canonical root attribute names of an entity item (fixed by entity_schema)
+# Fallback mirrors of the language declaration in
+# `wikis/meta_ontology/schemas/primary_schema.yaml`, used by `language_sets`
+# only when the defining root item is absent from the registry (standalone
+# `--schema-file` runs); keep them in sync with that file.
+
+# the canonical root attribute names of an entity item
+# (fallback mirror of the `entity_schema` `JSONSchema` properties)
 ENTITY_ROOT_KEYS = {
     "name", "constructedNameTemplate", "kind", "schema", "definition",
     "description", "essentialAttributes", "accidentalAttributes", "meta",
 }
-# the only names an *extending* entity schema item may refine in its JSONSchema
-ENTITY_REFINABLE_KEYS = {"essentialAttributes", "accidentalAttributes", "meta"}
-# structural keys and container keys of any schema item (declared by item_schema)
+# structural keys and container keys of any schema item
+# (fallback mirror of the `item_schema` rule attributes)
 SCHEMA_ITEM_KEYS = {
     "name", "extends", "kind", "description", "extraItemSchemaRules",
     "JSONSchema", "relationJSONSchema", "name_translation",
 }
 # value keys a relation schema item may carry as item defaults
+# (fallback mirror of the `relation_schema` rule attributes minus the
+# schema-item keys)
 RELATION_VALUE_KEYS = {
     "domain", "range", "domainGuard", "rangeGuard", "isTransitive",
     "isSymmetric", "isFunctional", "isInverseFunctional", "aggregationType",
 }
-# a child schema item must not contradict these inherited value keys
-INHERITED_VALUE_KEYS = RELATION_VALUE_KEYS | {"kind"}
+# the only names an *extending* entity schema item may refine in its JSONSchema.
+# Policy constant, hard-coded deliberately: the restriction is stated in prose
+# (the `entity_schema` JSONSchema rule description in `primary_schema.yaml`,
+# AGENTS.md §3 "Entity schema containers") and is not machine-readable in the
+# schema language, so it is not derived from the registry.
+ENTITY_REFINABLE_KEYS = {"essentialAttributes", "accidentalAttributes", "meta"}
 
 RULE_TYPES = {"hasAttribute", "mustHaveAttribute"}
 RULE_KEYS = {"ruleType", "ruleParameters", "description", "example"}
@@ -150,6 +167,37 @@ def declared_attrs(registry, name):
     return out
 
 
+def language_sets(registry):
+    """Derive the schema-language key sets from the registry's root schema items.
+
+    `primary_schema.yaml` declares the language: the `item_schema` rule
+    attributes are the schema-item keys, the `entity_schema` `JSONSchema`
+    properties are the canonical entity-item root attribute names, and the
+    `relation_schema` rule attributes minus the schema-item keys are the
+    relation value keys (which, with `kind`, form the inherited value keys a
+    child schema item must not contradict). A set whose defining root item is
+    absent from the registry falls back to its mirror constant, so standalone
+    `--schema-file` runs without `primary_schema.yaml` keep working.
+    """
+    schema_item_keys = (set(declared_attrs(registry, "item_schema"))
+                        if "item_schema" in registry else set()) \
+        or set(SCHEMA_ITEM_KEYS)
+    entity_schema = registry.get("entity_schema")
+    js = entity_schema.get("JSONSchema") if isinstance(entity_schema, dict) else None
+    props = js.get("properties") if isinstance(js, dict) else None
+    entity_root_keys = (set(props) if isinstance(props, dict) and props else set()) \
+        or set(ENTITY_ROOT_KEYS)
+    relation_value_keys = ((declared_attrs(registry, "relation_schema") - schema_item_keys)
+                           if "relation_schema" in registry else set()) \
+        or set(RELATION_VALUE_KEYS)
+    return {
+        "schema_item_keys": schema_item_keys,
+        "entity_root_keys": entity_root_keys,
+        "relation_value_keys": relation_value_keys,
+        "inherited_value_keys": relation_value_keys | {"kind"},
+    }
+
+
 def is_root_container_definer(registry, name, container):
     """True when no ancestor of `name` (self excluded) declares `container`."""
     chain = chain_of(registry, name)
@@ -172,6 +220,7 @@ def check_json_schema(container):
 
 def validate_schema_item(item, registry, add, file_label):
     """Validate one schema item; report findings through `add(code, msg)`."""
+    sets = language_sets(registry)
     name = item.get("name")
     if not name:
         add("schema.malformed_item", f"{file_label}: {str(item)[:80]}")
@@ -185,9 +234,9 @@ def validate_schema_item(item, registry, add, file_label):
     if ext and kind not in ("entity", "relation"):
         add("schema.kind_unresolved", f"{file_label}: {name}")
     # root keys: only the schema-item attributes declared along the chain
-    allowed = SCHEMA_ITEM_KEYS | declared_attrs(registry, name)
+    allowed = sets["schema_item_keys"] | declared_attrs(registry, name)
     if kind == "relation":
-        allowed |= RELATION_VALUE_KEYS
+        allowed |= sets["relation_value_keys"]
     for key in item:
         if key.startswith("__"):
             continue
@@ -223,7 +272,7 @@ def validate_schema_item(item, registry, add, file_label):
             props = js.get("properties")
             if isinstance(props, dict):
                 for pk in props:
-                    if pk not in ENTITY_ROOT_KEYS:
+                    if pk not in sets["entity_root_keys"]:
                         add("schema.unknown_entity_root_key", f"{file_label}: {name} JSONSchema.properties.{pk}")
                     elif pk not in ENTITY_REFINABLE_KEYS \
                             and not is_root_container_definer(registry, name, "JSONSchema"):
@@ -243,7 +292,7 @@ def validate_schema_item(item, registry, add, file_label):
             add("schema.container_not_closed", f"{file_label}: {name} root relationJSONSchema is not closed")
     # idempotency: a child must not overwrite an inherited value
     chain = chain_of(registry, name)
-    for key in INHERITED_VALUE_KEYS:
+    for key in sets["inherited_value_keys"]:
         if key in item:
             for anc_name in chain[1:]:
                 anc = registry.get(anc_name) or {}

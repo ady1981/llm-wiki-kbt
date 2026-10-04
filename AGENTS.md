@@ -130,6 +130,7 @@ Where to find things:
 1. every entity's `description` must be a textual list of bullet items: each non-empty line begins with `-`, one statement per bullet, with no running paragraph
 2. an entity declared via `translatedEntity_schema` carries its description in `accidentalAttributes.description_translation` instead (the translation of the base entity's `description`), and the same bullet-list format applies there
 3. the bullet list carries the definition's supplementary content (context, examples, relational detail); an inline reference link (e.g. `[Wikipedia: …](…)`) is its own bullet
+4. the requirement is stated in `entity_schema` (`wikis/meta_ontology/schemas/primary_schema.yaml`) and checked by `etc/probes/probe_corpus.py` (code `entity.description_not_bullets`)
 
 ### `sameIdentityAs` synonym/origin convention
 

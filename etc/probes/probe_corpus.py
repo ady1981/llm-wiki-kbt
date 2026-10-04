@@ -447,6 +447,24 @@ def main():
                 justified = bool(ea) or (bool(desc) and desc != defn)
                 if not justified:
                     add("entity.necessity_unjustified", f)
+            # entity description format: every non-empty line of the description is a
+            # `-` bullet (AGENTS.md, "Entity description format"); a translated entity
+            # carries its description in `accidentalAttributes.description_translation`,
+            # where the same format applies
+            fmt_texts = []
+            if isinstance(e.get("description"), str):
+                fmt_texts.append(("description", e["description"]))
+            if nm in w["translated"]:
+                dt = wc.accidental_attributes_of(e).get("description_translation")
+                if isinstance(dt, str):
+                    fmt_texts.append(("accidentalAttributes.description_translation", dt))
+            for fmt_field, fmt_text in fmt_texts:
+                bad_line = next((ln for ln in fmt_text.splitlines()
+                                 if ln.strip() and not ln.lstrip().startswith("-")), None)
+                if bad_line is not None:
+                    add("entity.description_not_bullets",
+                        f"{f}: {nm}: {fmt_field} line {bad_line.strip()[:60]!r} "
+                        f"does not begin with '-'")
             if sch and sch in schemas:
                 names = [s["name"] for s in chain(schemas, sch)]
                 if "NSEntity_schema" in names:

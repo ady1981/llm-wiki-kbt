@@ -72,7 +72,7 @@
   relationJSONSchema:
     properties:
       superclass:
-        description: Superclass entities. Check that the `domain` field have the same values
+        description: Superclass entities; the values must equal the `domain` values (authoring guidance; not probed)
         type: array
         items:
           type: string
@@ -82,7 +82,7 @@
   relationJSONSchema:
     properties:
       wholeClass:
-        description: The whole class entity. Check that the `domain` field have the same value
+        description: The whole class entities; the values must equal the whole-side endpoint — the `domain` on this has-direction family (checked by `etc/probes/probe_corpus.py`, code `relation.wholeClass_ne_range`)
         type: array
         items:
           type: string
