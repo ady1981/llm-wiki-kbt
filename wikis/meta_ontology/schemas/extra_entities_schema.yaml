@@ -1,61 +1,58 @@
 - name: NSEntity_schema
   extends: entity_schema
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: meta
-        JSONSchema:
-          properties:
-            entityNamespace:
-              type: string
-              description: |
-                The entity namespace (group) this entity belongs to (e.g. `meta.entityNamespace: meta`). Free string.
-            admitsDirectInstances:
-              type: boolean
-              description: |
-                Whether the entity admits direct instances (e.g. `meta.admitsDirectInstances: false`). `false` marks meta/helper classes (`entity`, `abstract`, `concrete`) that cannot be directly instantiated; when absent the entity is assumed to admit direct instances. Boolean.
-          additionalProperties: true
-
+  JSONSchema:
+    properties:
+      meta:
+        properties:
+          entityNamespace:
+            type: string
+            description: |
+              The entity namespace (group) this entity belongs to (e.g. `meta.entityNamespace: meta`). Free string.
+          admitsDirectInstances:
+            type: boolean
+            description: |
+              Whether the entity admits direct instances (e.g. `meta.admitsDirectInstances: false`). `false` marks meta/helper classes (`entity`, `abstract`, `concrete`) that cannot be directly instantiated; when absent the entity is assumed to admit direct instances. Boolean.
+          sources:
+            type: array
+            description: Source passages the entity's content was drawn from.
+            items:
+              type: object
+              properties:
+                passage:
+                  type: string
+                  description: A used passage taken from the source.
+                reference:
+                  type: object
+                  properties:
+                    linkType:
+                      type: string
+                      enum: [file, HRef]
+                      description: "`file` — a locally accessible file; `HRef` — an Internet link."
+                    link:
+                      type: string
+                      description: A reference to the file or a link to an Internet resource.
+                  required: [linkType, link]
+                  additionalProperties: false
+              required: [passage, reference]
+              additionalProperties: false
+        additionalProperties: true
 - name: aspectedEntity_schema
   extends: NSEntity_schema
   description: |
-    - Feature-cardinality requirements (e.g. "at least one essential feature") are instance-level requirements: they bind named instance entities, while class-level files are exempt and carry empty or exemplar feature objects whose concrete values are filled by instance entities
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters: essentialFeatures
-      description: The essentialFeatures values unequivocally follow from specified perspective of consideration. The JSONSchema should be specified.
-    - ruleType: hasAttribute
-      ruleParameters: accidentalFeatures
-      description: The accidentalFeatures values unequivocally follow from specified perspective of consideration. The JSONSchema should be specified.
-
+    - The aspect-relative entity schemas bind instance-level requirements on the essential attributes of their instances; class-level files are exempt and carry the exemplar values filled by instance entities
 - name: observation_schema
   extends: aspectedEntity_schema
   description: |
-    - Every instance MUST carry at least one essential feature (guard 6 prerequisite: the law draws on these essential features); per aspectedEntity_schema this is an instance-level requirement — the class-level file (`observation`) is exempt and carries an empty feature object filled by instance entities
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: essentialFeatures
-        JSONSchema:
-          type: object
-          additionalProperties: true
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: accidentalFeatures
-        JSONSchema:
-          type: object
-          additionalProperties: true
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - bearsOnTruth
-          properties:
-            bearsOnTruth:
-              type: boolean
-              description: Whether the information bears on the truth of a proposition.
-
+    - Every instance MUST carry the `bearsOnTruth` essential attribute (guard 6 prerequisite: the law draws on these essential attributes); per aspectedEntity_schema this is an instance-level requirement — the class-level file (`observation`) carries the exemplar value filled by instance entities
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - bearsOnTruth
+        properties:
+          bearsOnTruth:
+            type: boolean
+            description: Whether the information bears on the truth of a proposition.
 - name: induction_law_schema
   extends: aspectedEntity_schema
   description: |
@@ -64,40 +61,17 @@
     - Guard 2 (observation): an induction law MUST be supported by at least one observation
     - Guard 3 (principle): an induction law MUST reference the induction principle applied to those observations
     - Guard 4 (exclusion): an induction law MUST NOT be an inference principle — not every instance of inference principle can become an induction law; the two classes are disjoint
-    - Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones, recorded in essentialFeatures.generalizedEssentialAttributes.
-    - Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry specified essentialFeatures the law can draw from)
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: essentialFeatures
-        JSONSchema:
-          type: object
-          required:
-            - generalizedEssentialAttributes
-          properties:
-            generalizedEssentialAttributes:
-              type: array
-              items:
-                type: string
-              minItems: 1
-          additionalProperties: true
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: accidentalFeatures
-        JSONSchema:
-          type: object
-          additionalProperties: true
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isEvidentiallySupported
-          properties:
-            isEvidentiallySupported:
-              type: boolean
-              description: Whether the law is supported by evidence.
-
+    - Guard 5 (essentiality): an induction law MUST be based on the essential attributes of its underlying observations — generalizing over at least one essential attribute and only over essential attributes, never over accidental ones. The essentiality check (that each generalized attribute is essential rather than accidental of the linked observations) is a SOFT (documentation-level) constraint enforced by these MUST bullets and a manual verification step
+    - Guard 6 (observation-schema constraint): every observation entity linked via the hasObservation relation MUST conform to aspectedEntity_schema (carry the essential attributes the law can draw from)
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isEvidentiallySupported
+        properties:
+          isEvidentiallySupported:
+            type: boolean
+            description: Whether the law is supported by evidence.
 - name: deductive_law_schema
   extends: aspectedEntity_schema
   description: |
@@ -106,562 +80,435 @@
     - Guard 2 (principle): a deductive law MUST reference the deduction principle applied to its premises
     - Guard 3 (exclusion): a deductive law MUST NOT be an inference principle — not every instance of inference principle can become a deductive law; the two classes are disjoint
     - Guard 4 (entailment): a deductive law MUST be such that its truth is logically entailed by its premises — the conclusion follows necessarily from the premises by logical form, not by empirical generalization
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: essentialFeatures
-        JSONSchema:
-          type: object
-          additionalProperties: true
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: accidentalFeatures
-        JSONSchema:
-          type: object
-          additionalProperties: true
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isLogicallyEntailed
-          properties:
-            isLogicallyEntailed:
-              type: boolean
-              description: Whether the law's truth is logically entailed by its premises.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isLogicallyEntailed
+        properties:
+          isLogicallyEntailed:
+            type: boolean
+            description: Whether the law's truth is logically entailed by its premises.
 - name: proposition_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          properties:
-            isPropositionalAtomic:
-              type: boolean
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        properties:
+          isPropositionalAtomic:
+            type: boolean
 - name: abstract_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isSpatiotemporal
-          properties:
-            isSpatiotemporal:
-              type: boolean
-              description: Whether the entity exists in space and time.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isSpatiotemporal
+        properties:
+          isSpatiotemporal:
+            type: boolean
+            description: Whether the entity exists in space and time.
 - name: concrete_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isSpatiotemporal
-          properties:
-            isSpatiotemporal:
-              type: boolean
-              description: Whether the entity exists in space and time.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isSpatiotemporal
+        properties:
+          isSpatiotemporal:
+            type: boolean
+            description: Whether the entity exists in space and time.
 - name: atomic_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - markedAsIndecomposable
-          properties:
-            markedAsIndecomposable:
-              type: boolean
-              description: Whether the entity is marked as indecomposable in a given abstract direction.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - markedAsIndecomposable
+        properties:
+          markedAsIndecomposable:
+            type: boolean
+            description: Whether the entity is marked as indecomposable in a given abstract direction.
 - name: attribute_schema
   extends: abstract_schema
-
 - name: essential_attribute_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isIdentityConstitutive
-          properties:
-            isIdentityConstitutive:
-              type: boolean
-              description: Whether the attribute is constitutive of the bearer's identity (essential) or not (accidental).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isIdentityConstitutive
+        properties:
+          isIdentityConstitutive:
+            type: boolean
+            description: Whether the attribute is constitutive of the bearer's identity (essential) or not (accidental).
 - name: accidental_attribute_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isIdentityConstitutive
-          properties:
-            isIdentityConstitutive:
-              type: boolean
-              description: Whether the attribute is constitutive of the bearer's identity (essential) or not (accidental).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isIdentityConstitutive
+        properties:
+          isIdentityConstitutive:
+            type: boolean
+            description: Whether the attribute is constitutive of the bearer's identity (essential) or not (accidental).
 - name: aspectual_attribute_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isAspectRelative
-          properties:
-            isAspectRelative:
-              type: boolean
-              description: Whether the attribute is relative to a specific aspect of a perspective of consideration.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isAspectRelative
+        properties:
+          isAspectRelative:
+            type: boolean
+            description: Whether the attribute is relative to a specific aspect of a perspective of consideration.
 - name: ID_attribute_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          properties:
-            IDContent:
-              type: string
-              description: The unique identifier datum carried by an ID attribute (its value).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        properties:
+          IDContent:
+            type: string
+            description: The unique identifier datum carried by an ID attribute (its value).
 - name: concept_intension_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - determinesConceptExtension
-          properties:
-            determinesConceptExtension:
-              type: boolean
-              description: Whether the concept's intension determines its extension.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - determinesConceptExtension
+        properties:
+          determinesConceptExtension:
+            type: boolean
+            description: Whether the concept's intension determines its extension.
 - name: concept_extension_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isDeterminedByConceptIntension
-          properties:
-            isDeterminedByConceptIntension:
-              type: boolean
-              description: Whether the concept's extension is determined by its intension.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isDeterminedByConceptIntension
+        properties:
+          isDeterminedByConceptIntension:
+            type: boolean
+            description: Whether the concept's extension is determined by its intension.
 - name: intrinsic_value_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isIntrinsic
-          properties:
-            isIntrinsic:
-              type: boolean
-              description: Whether the value is held for its own sake (intrinsic) or as a means (extrinsic).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isIntrinsic
+        properties:
+          isIntrinsic:
+            type: boolean
+            description: Whether the value is held for its own sake (intrinsic) or as a means (extrinsic).
 - name: extrinsic_value_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isIntrinsic
-          properties:
-            isIntrinsic:
-              type: boolean
-              description: Whether the value is held for its own sake (intrinsic) or as a means (extrinsic).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isIntrinsic
+        properties:
+          isIntrinsic:
+            type: boolean
+            description: Whether the value is held for its own sake (intrinsic) or as a means (extrinsic).
 - name: frame_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - organizesStereotypedSituation
-          properties:
-            organizesStereotypedSituation:
-              type: boolean
-              description: Whether the frame organizes knowledge about a stereotyped situation.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - organizesStereotypedSituation
+        properties:
+          organizesStereotypedSituation:
+            type: boolean
+            description: Whether the frame organizes knowledge about a stereotyped situation.
 - name: facet_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isAspectPart
-          properties:
-            isAspectPart:
-              type: boolean
-              description: Whether the entity is a part of an aspect.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isAspectPart
+        properties:
+          isAspectPart:
+            type: boolean
+            description: Whether the entity is a part of an aspect.
 - name: formula_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isSymbolic
-          properties:
-            isSymbolic:
-              type: boolean
-              description: Whether the entity is a formal symbolic expression.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isSymbolic
+        properties:
+          isSymbolic:
+            type: boolean
+            description: Whether the entity is a formal symbolic expression.
 - name: system_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - hasBoundary
-            - hasStructure
-            - hasEmergentProperties
-          properties:
-            hasBoundary:
-              type: boolean
-              description: Whether the system has a boundary separating it from its environment.
-            hasStructure:
-              type: boolean
-              description: Whether the system has an internal structure of interacting elements.
-            hasEmergentProperties:
-              type: boolean
-              description: Whether the system exhibits emergent properties.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - hasBoundary
+        - hasStructure
+        - hasEmergentProperties
+        properties:
+          hasBoundary:
+            type: boolean
+            description: Whether the system has a boundary separating it from its environment.
+          hasStructure:
+            type: boolean
+            description: Whether the system has an internal structure of interacting elements.
+          hasEmergentProperties:
+            type: boolean
+            description: Whether the system exhibits emergent properties.
 - name: conceptual_system_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - composedOfAbstractObjects
-          properties:
-            composedOfAbstractObjects:
-              type: boolean
-              description: Whether the system is composed of non-physical (abstract) objects.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - composedOfAbstractObjects
+        properties:
+          composedOfAbstractObjects:
+            type: boolean
+            description: Whether the system is composed of non-physical (abstract) objects.
 - name: propositional_argument_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - usesPropositionalLogic
-          properties:
-            usesPropositionalLogic:
-              type: boolean
-              description: Whether inference proceeds via rules of propositional logic.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - usesPropositionalLogic
+        properties:
+          usesPropositionalLogic:
+            type: boolean
+            description: Whether inference proceeds via rules of propositional logic.
 - name: quantified_argument_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - usesQuantifierLogic
-          properties:
-            usesQuantifierLogic:
-              type: boolean
-              description: Whether inference proceeds via rules of quantifier logic.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - usesQuantifierLogic
+        properties:
+          usesQuantifierLogic:
+            type: boolean
+            description: Whether inference proceeds via rules of quantifier logic.
 - name: law_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isUniversal
-            - isUnconditional
-          properties:
-            isUniversal:
-              type: boolean
-              description: Whether the law holds for every case in its scope.
-            isUnconditional:
-              type: boolean
-              description: Whether the law holds unconditionally within its scope.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isUniversal
+        - isUnconditional
+        properties:
+          isUniversal:
+            type: boolean
+            description: Whether the law holds for every case in its scope.
+          isUnconditional:
+            type: boolean
+            description: Whether the law holds unconditionally within its scope.
 - name: research_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isSystematicInquiry
-          properties:
-            isSystematicInquiry:
-              type: boolean
-              description: Whether the process is systematic inquiry.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isSystematicInquiry
+        properties:
+          isSystematicInquiry:
+            type: boolean
+            description: Whether the process is systematic inquiry.
 - name: experimental_research_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - manipulatesCauses
-          properties:
-            manipulatesCauses:
-              type: boolean
-              description: Whether the research manipulates causes (independent variables) to observe effects.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - manipulatesCauses
+        properties:
+          manipulatesCauses:
+            type: boolean
+            description: Whether the research manipulates causes (independent variables) to observe effects.
 - name: observational_research_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - avoidsIntervention
-          properties:
-            avoidsIntervention:
-              type: boolean
-              description: Whether the research observes without intervention.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - avoidsIntervention
+        properties:
+          avoidsIntervention:
+            type: boolean
+            description: Whether the research observes without intervention.
 - name: experiment_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isControlled
-            - manipulatesVariables
-          properties:
-            isControlled:
-              type: boolean
-              description: Whether the event is controlled by the researcher.
-            manipulatesVariables:
-              type: boolean
-              description: Whether the researcher manipulates variables.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isControlled
+        - manipulatesVariables
+        properties:
+          isControlled:
+            type: boolean
+            description: Whether the event is controlled by the researcher.
+          manipulatesVariables:
+            type: boolean
+            description: Whether the researcher manipulates variables.
 - name: observational_study_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - avoidsIntervention
-          properties:
-            avoidsIntervention:
-              type: boolean
-              description: Whether the research observes without intervention.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - avoidsIntervention
+        properties:
+          avoidsIntervention:
+            type: boolean
+            description: Whether the research observes without intervention.
 - name: phenomenon_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isObservable
-          properties:
-            isObservable:
-              type: boolean
-              description: Whether the entity is observable.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isObservable
+        properties:
+          isObservable:
+            type: boolean
+            description: Whether the entity is observable.
 - name: event_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - hasTemporalBoundaries
-          properties:
-            hasTemporalBoundaries:
-              type: boolean
-              description: Whether the entity has temporal boundaries (beginning, duration, end).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - hasTemporalBoundaries
+        properties:
+          hasTemporalBoundaries:
+            type: boolean
+            description: Whether the entity has temporal boundaries (beginning, duration, end).
 - name: cause_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - necessitatesEffect
-          properties:
-            necessitatesEffect:
-              type: boolean
-              description: Whether the cause necessitates its effect.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - necessitatesEffect
+        properties:
+          necessitatesEffect:
+            type: boolean
+            description: Whether the cause necessitates its effect.
 - name: effect_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isNecessitatedByCause
-          properties:
-            isNecessitatedByCause:
-              type: boolean
-              description: Whether the effect is necessitated by its cause.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isNecessitatedByCause
+        properties:
+          isNecessitatedByCause:
+            type: boolean
+            description: Whether the effect is necessitated by its cause.
 - name: decompositional_method_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - decomposesProblem
-          properties:
-            decomposesProblem:
-              type: boolean
-              description: Whether the method decomposes a problem into subproblems.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - decomposesProblem
+        properties:
+          decomposesProblem:
+            type: boolean
+            description: Whether the method decomposes a problem into subproblems.
 - name: conceptual_framework_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - organizesIdeas
-          properties:
-            organizesIdeas:
-              type: boolean
-              description: Whether the framework organizes ideas and conceptual distinctions.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - organizesIdeas
+        properties:
+          organizesIdeas:
+            type: boolean
+            description: Whether the framework organizes ideas and conceptual distinctions.
 - name: concern_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - hasHypothesisContent
-          properties:
-            hasHypothesisContent:
-              type: boolean
-              description: Whether the entity carries a hypothesis as its required content.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - hasHypothesisContent
+        properties:
+          hasHypothesisContent:
+            type: boolean
+            description: Whether the entity carries a hypothesis as its required content.
 - name: problem_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - hasStateDiscrepancy
-          properties:
-            hasStateDiscrepancy:
-              type: boolean
-              description: Whether there is a discrepancy between a current and a desired state.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - hasStateDiscrepancy
+        properties:
+          hasStateDiscrepancy:
+            type: boolean
+            description: Whether there is a discrepancy between a current and a desired state.
 - name: solution_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - resolvesProblem
-          properties:
-            resolvesProblem:
-              type: boolean
-              description: Whether the entity resolves a problem by eliminating the discrepancy.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - resolvesProblem
+        properties:
+          resolvesProblem:
+            type: boolean
+            description: Whether the entity resolves a problem by eliminating the discrepancy.
 - name: reductionToMoreGeneralLaw_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - reducesToMoreGeneralLaw
-          properties:
-            reducesToMoreGeneralLaw:
-              type: boolean
-              description: Whether the method explains an empirical law by reducing it to a more general law.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - reducesToMoreGeneralLaw
+        properties:
+          reducesToMoreGeneralLaw:
+            type: boolean
+            description: Whether the method explains an empirical law by reducing it to a more general law.
 - name: causalInterpolation_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - interpolatesIntermediateCausalLinks
-          properties:
-            interpolatesIntermediateCausalLinks:
-              type: boolean
-              description: Whether the method inserts intermediate causal links between a cause and its effect.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - interpolatesIntermediateCausalLinks
+        properties:
+          interpolatesIntermediateCausalLinks:
+            type: boolean
+            description: Whether the method inserts intermediate causal links between a cause and its effect.
 - name: unificationOfLaws_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - unifiesLaws
-          properties:
-            unifiesLaws:
-              type: boolean
-              description: Whether the method unites several laws under one more general law.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - unifiesLaws
+        properties:
+          unifiesLaws:
+            type: boolean
+            description: Whether the method unites several laws under one more general law.
 - name: theory_schema
   extends: NSEntity_schema
   description: |
@@ -671,26 +518,23 @@
     - Guard 3 (explanatory scope): a theory MUST explain a broad class of phenomena and the laws it subsumes
     - Guard 4 (evidence): a theory MUST be supported by a body of evidence from many independent strands rather than a single foundation
     - Guard 5 (exclusion): a theory MUST NOT be a law or a hypothesis — the classes are disjoint
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isTestable
-            - explainsPhenomena
-            - isEvidentiallySupported
-          properties:
-            isTestable:
-              type: boolean
-              description: Whether the theory makes falsifiable or testable predictions.
-            explainsPhenomena:
-              type: boolean
-              description: Whether the theory provides a comprehensive explanation of a broad class of phenomena.
-            isEvidentiallySupported:
-              type: boolean
-              description: Whether the theory is supported by a body of evidence from independent strands.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isTestable
+        - explainsPhenomena
+        - isEvidentiallySupported
+        properties:
+          isTestable:
+            type: boolean
+            description: Whether the theory makes falsifiable or testable predictions.
+          explainsPhenomena:
+            type: boolean
+            description: Whether the theory provides a comprehensive explanation of a broad class of phenomena.
+          isEvidentiallySupported:
+            type: boolean
+            description: Whether the theory is supported by a body of evidence from independent strands.
 - name: proof_schema
   extends: NSEntity_schema
   description: |
@@ -698,442 +542,357 @@
     - Guard 1 (validity): a proof MUST be a chain of valid deductive steps — each step is an axiom, a previously established proposition, or follows from earlier steps by the rules of the deductive system
     - Guard 2 (starting points): a proof MUST start from premises taken without proof (axioms) and/or previously established propositions; this is what contrasts it with axiom, which is taken to be true without proof
     - Guard 3 (result): a proof establishes the truth of its thesis; when successful the proved proposition is a theorem
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isDeductivelyValid
-          properties:
-            isDeductivelyValid:
-              type: boolean
-              description: Whether the demonstration establishes its conclusion by valid deductive steps.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isDeductivelyValid
+        properties:
+          isDeductivelyValid:
+            type: boolean
+            description: Whether the demonstration establishes its conclusion by valid deductive steps.
 - name: argument_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isPremiseConclusionStructure
-          properties:
-            isPremiseConclusionStructure:
-              type: boolean
-              description: Whether the reasoning structure consists of premises offered as support for a conclusion.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isPremiseConclusionStructure
+        properties:
+          isPremiseConclusionStructure:
+            type: boolean
+            description: Whether the reasoning structure consists of premises offered as support for a conclusion.
 - name: thesis_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isTargetOfProof
-          properties:
-            isTargetOfProof:
-              type: boolean
-              description: Whether the proposition is the target claim a proof aims to establish.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isTargetOfProof
+        properties:
+          isTargetOfProof:
+            type: boolean
+            description: Whether the proposition is the target claim a proof aims to establish.
 - name: rule_of_inference_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isSound
-          properties:
-            isSound:
-              type: boolean
-              description: Whether any assignment of truth values making the rule's premises true also makes its conclusion true.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isSound
+        properties:
+          isSound:
+            type: boolean
+            description: Whether any assignment of truth values making the rule's premises true also makes its conclusion true.
 - name: approximateGeneralization_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - generalizesApproximately
-          properties:
-            generalizesApproximately:
-              type: boolean
-              description: Whether the method generalizes to a most-part, exception-admitting statement rather than a universal one.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - generalizesApproximately
+        properties:
+          generalizesApproximately:
+            type: boolean
+            description: Whether the method generalizes to a most-part, exception-admitting statement rather than a universal one.
 - name: reasoningByAnalogy_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - infersFromSimilarity
-          properties:
-            infersFromSimilarity:
-              type: boolean
-              description: Whether the method infers a further similarity from observed similarities between two entities.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - infersFromSimilarity
+        properties:
+          infersFromSimilarity:
+            type: boolean
+            description: Whether the method infers a further similarity from observed similarities between two entities.
 - name: soundness_schema
   extends: attribute_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isTruthPreserving
-          properties:
-            isTruthPreserving:
-              type: boolean
-              description: Whether truth is preserved from the premises (or provability) to the conclusion (or validity).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isTruthPreserving
+        properties:
+          isTruthPreserving:
+            type: boolean
+            description: Whether truth is preserved from the premises (or provability) to the conclusion (or validity).
 - name: invariant_attribute_schema
   extends: attribute_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isPreservedUnderModification
-          properties:
-            isPreservedUnderModification:
-              type: boolean
-              description: Whether the attribute keeps the same value against the specified modification.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isPreservedUnderModification
+        properties:
+          isPreservedUnderModification:
+            type: boolean
+            description: Whether the attribute keeps the same value against the specified modification.
 - name: symmetry_attribute_schema
   extends: attribute_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isSelfMappingUnderTransformation
-          properties:
-            isSelfMappingUnderTransformation:
-              type: boolean
-              description: Whether a transformation maps the entity onto itself.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isSelfMappingUnderTransformation
+        properties:
+          isSelfMappingUnderTransformation:
+            type: boolean
+            description: Whether a transformation maps the entity onto itself.
 - name: transformation_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isRuleGoverned
-            - isMapping
-          properties:
-            isRuleGoverned:
-              type: boolean
-              description: Whether a rule determines the mapping from input to output.
-            isMapping:
-              type: boolean
-              description: Whether the transformation associates each input with an output.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isRuleGoverned
+        - isMapping
+        properties:
+          isRuleGoverned:
+            type: boolean
+            description: Whether a rule determines the mapping from input to output.
+          isMapping:
+            type: boolean
+            description: Whether the transformation associates each input with an output.
 - name: abstraction_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - derivesGeneralFromParticular
-          properties:
-            derivesGeneralFromParticular:
-              type: boolean
-              description: Whether the mapping derives a general concept or rule from particular examples.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - derivesGeneralFromParticular
+        properties:
+          derivesGeneralFromParticular:
+            type: boolean
+            description: Whether the mapping derives a general concept or rule from particular examples.
 - name: state_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - hasStableVariableValues
-          properties:
-            hasStableVariableValues:
-              type: boolean
-              description: Whether the condition is given by stable values of a set of variables.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - hasStableVariableValues
+        properties:
+          hasStableVariableValues:
+            type: boolean
+            description: Whether the condition is given by stable values of a set of variables.
 - name: rule_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isNormative
-          properties:
-            isNormative:
-              type: boolean
-              description: Whether the item prescribes or determines how something is to be done, generated, or evaluated (as opposed to describing how it is).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isNormative
+        properties:
+          isNormative:
+            type: boolean
+            description: Whether the item prescribes or determines how something is to be done, generated, or evaluated (as opposed to describing how it is).
 - name: instruction_schema
   extends: rule_schema
   description: |
     - A directive, not a declarative statement: an instruction conveys a course of action and carries no truth value, unlike a `proposition`
     - Extends `rule_schema` because both are normative; an instruction is additionally directed to the audience that is to follow it
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - conveysCourseOfAction
-          properties:
-            conveysCourseOfAction:
-              type: boolean
-              description: Whether the directive conveys a course of action for its audience to follow.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - conveysCourseOfAction
+        properties:
+          conveysCourseOfAction:
+            type: boolean
+            description: Whether the directive conveys a course of action for its audience to follow.
 - name: occurrence_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - hasTemporalOccurrence
-          properties:
-            hasTemporalOccurrence:
-              type: boolean
-              description: Whether the entity takes place in time (something that happens rather than a thing that persists).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - hasTemporalOccurrence
+        properties:
+          hasTemporalOccurrence:
+            type: boolean
+            description: Whether the entity takes place in time (something that happens rather than a thing that persists).
 - name: process_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - unfoldsOverTime
-          properties:
-            unfoldsOverTime:
-              type: boolean
-              description: Whether the entity consists of a series of events occurring over an extended period of time.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - unfoldsOverTime
+        properties:
+          unfoldsOverTime:
+            type: boolean
+            description: Whether the entity consists of a series of events occurring over an extended period of time.
 - name: truth_schema
   extends: attribute_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - correspondsToReality
-          properties:
-            correspondsToReality:
-              type: boolean
-              description: Whether the item is in accord with fact or reality.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - correspondsToReality
+        properties:
+          correspondsToReality:
+            type: boolean
+            description: Whether the item is in accord with fact or reality.
 - name: scientific_method_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - testsHypotheses
-          properties:
-            testsHypotheses:
-              type: boolean
-              description: Whether the method constructs and tests scientific hypotheses.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - testsHypotheses
+        properties:
+          testsHypotheses:
+            type: boolean
+            description: Whether the method constructs and tests scientific hypotheses.
 - name: scientific_hypothesis_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isFalsifiable
-          properties:
-            isFalsifiable:
-              type: boolean
-              description: Whether the hypothesis makes predictions that can be shown false by observation or experiment.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isFalsifiable
+        properties:
+          isFalsifiable:
+            type: boolean
+            description: Whether the hypothesis makes predictions that can be shown false by observation or experiment.
 - name: ad_hoc_hypothesis_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - resistsFalsification
-          properties:
-            resistsFalsification:
-              type: boolean
-              description: Whether the hypothesis is introduced to save a theory from being falsified without adding independent testable content.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - resistsFalsification
+        properties:
+          resistsFalsification:
+            type: boolean
+            description: Whether the hypothesis is introduced to save a theory from being falsified without adding independent testable content.
 - name: lemma_schema
   extends: proposition_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - supportsLargerTheorem
-          properties:
-            supportsLargerTheorem:
-              type: boolean
-              description: Whether the lemma is a subsidiary theorem used to prove a more complex theorem.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - supportsLargerTheorem
+        properties:
+          supportsLargerTheorem:
+            type: boolean
+            description: Whether the lemma is a subsidiary theorem used to prove a more complex theorem.
 - name: role_schema
   extends: NSEntity_schema
   description: |
     - A role is a relationally specified status: its identity is constituted by its relations to its `bearer` and its `relational context`, not by intrinsic features
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isRelationallyDependent
-          properties:
-            isRelationallyDependent:
-              type: boolean
-              description: Whether the entity is what it is only in relation to other entities within a context, rather than by intrinsic features of its bearer.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isRelationallyDependent
+        properties:
+          isRelationallyDependent:
+            type: boolean
+            description: Whether the entity is what it is only in relation to other entities within a context, rather than by intrinsic features of its bearer.
 - name: syntheticMethod_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - derivesConsequencesFromPrinciples
-          properties:
-            derivesConsequencesFromPrinciples:
-              type: boolean
-              description: Whether the method proceeds from principles (grounds) to their consequences.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - derivesConsequencesFromPrinciples
+        properties:
+          derivesConsequencesFromPrinciples:
+            type: boolean
+            description: Whether the method proceeds from principles (grounds) to their consequences.
 - name: analyticMethod_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - derivesPrinciplesFromConsequences
-          properties:
-            derivesPrinciplesFromConsequences:
-              type: boolean
-              description: Whether the method proceeds from given consequences back to their principles (grounds).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - derivesPrinciplesFromConsequences
+        properties:
+          derivesPrinciplesFromConsequences:
+            type: boolean
+            description: Whether the method proceeds from given consequences back to their principles (grounds).
 - name: fact_schema
   extends: abstract_schema
   description: |
     - Truthmaker schema: a fact is an abstract obtaining state of affairs that grounds the truth of a proposition, linked from a proposition by `correspondsTo_schema`
     - A fact is not a proposition: a proposition represents and may be false, while a fact obtains; the classes are disjoint
     - Guard: `isObtaining` MUST be true — an obtaining (actual) state of affairs, not a merely possible one
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required: [isObtaining]
-          properties:
-            isObtaining:
-              type: boolean
-              description: Whether the state of affairs obtains (is actual) rather than being merely possible.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isObtaining
+        properties:
+          isObtaining:
+            type: boolean
+            description: Whether the state of affairs obtains (is actual) rather than being merely possible.
 - name: concrete_fact_schema
   extends: concrete_schema
   description: |
     - A concrete fact is a spatiotemporal obtaining state of affairs — the concrete realization of an abstract `fact`, linked by `realizes_schema`
     - `fact` (abstract) and `concrete fact` (concrete) are disjoint through the abstract/concrete partition, so the concrete counterpart is related, not subsumed
     - Guard: `isObtaining` MUST be true
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required: [isObtaining]
-          properties:
-            isObtaining:
-              type: boolean
-              description: Whether the state of affairs obtains (is actual) rather than being merely possible.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isObtaining
+        properties:
+          isObtaining:
+            type: boolean
+            description: Whether the state of affairs obtains (is actual) rather than being merely possible.
 - name: grounded_proposition_schema
   extends: proposition_schema
   description: |
     - A grounded proposition is a proposition that has a fact as its truthmaker
     - Guard: `isGrounded` MUST be true — only a proposition that is grounded corresponds to a fact and is grounded by it
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required: [isGrounded]
-          properties:
-            isGrounded:
-              type: boolean
-              description: Whether the proposition has a fact as its truthmaker (is grounded).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isGrounded
+        properties:
+          isGrounded:
+            type: boolean
+            description: Whether the proposition has a fact as its truthmaker (is grounded).
 - name: fact_checking_method_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required: [checksClaimsAgainstFacts]
-          properties:
-            checksClaimsAgainstFacts:
-              type: boolean
-              description: Whether the method determines whether a claim or proposition corresponds to a fact.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - checksClaimsAgainstFacts
+        properties:
+          checksClaimsAgainstFacts:
+            type: boolean
+            description: Whether the method determines whether a claim or proposition corresponds to a fact.
 - name: fact_checking_act_schema
   extends: NSEntity_schema
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required: [comparesClaimWithFacts]
-          properties:
-            comparesClaimWithFacts:
-              type: boolean
-              description: Whether the act compares the checked claim with facts taken as the standard.
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - comparesClaimWithFacts
+        properties:
+          comparesClaimWithFacts:
+            type: boolean
+            description: Whether the act compares the checked claim with facts taken as the standard.
 - name: definition_method_schema
   extends: NSEntity_schema
   description: |
     - A definition method is a methodological approach that fixes the meaning of a defined entity (the definiendum) by constructing its definition (the definiens); the `definitionalBasis` essential attribute records how the definiens is constituted and distinguishes one method from another
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - isIdentifiedByEssentialAttributes
-            - definitionalBasis
-          properties:
-            isIdentifiedByEssentialAttributes:
-              type: boolean
-              description: Whether the method is identified by the values of its essential attributes.
-            definitionalBasis:
-              type: string
-              description: How the definiens of the method is constituted (e.g. `genus + differentia`).
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isIdentifiedByEssentialAttributes
+        - definitionalBasis
+        properties:
+          isIdentifiedByEssentialAttributes:
+            type: boolean
+            description: Whether the method is identified by the values of its essential attributes.
+          definitionalBasis:
+            type: string
+            description: How the definiens of the method is constituted (e.g. `genus + differentia`).

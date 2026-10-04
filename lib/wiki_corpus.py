@@ -452,6 +452,77 @@ def inherited_values(chain, registry, data):
     return fills
 
 
+# the JSON Schema container key on a schema item, selected by the item kind
+ITEM_SCHEMA_CONTAINER = {"entity": "JSONSchema", "relation": "relationJSONSchema"}
+
+
+def resolved_kind(registry, chain):
+    """The `kind` of a schema chain (nearest first wins); None when none declares it."""
+    for name in chain:
+        item = registry.get(name)
+        if isinstance(item, dict) and item.get("kind"):
+            return item["kind"]
+    return None
+
+
+def merge_schema_containers(base, overlay):
+    """Deep-merge two JSON Schema containers along an `extends` chain.
+
+    Nested maps merge recursively; the `required` and `anyOf` lists are unioned
+    (a schema may only add obligations); any other value is taken from the child.
+    Conflicting scalar values are not rejected here — they are reported by the
+    schema-specification probe — the merged effective schema simply lets the child
+    value win.
+    """
+    if not isinstance(base, dict) or not isinstance(overlay, dict):
+        return copy.deepcopy(overlay)
+    out = copy.deepcopy(base)
+    for key, value in overlay.items():
+        if key not in out:
+            out[key] = copy.deepcopy(value)
+        elif isinstance(out[key], dict) and isinstance(value, dict):
+            out[key] = merge_schema_containers(out[key], value)
+        elif key in ("required", "anyOf") and isinstance(out[key], list) and isinstance(value, list):
+            merged = list(out[key])
+            for entry in value:
+                if entry not in merged:
+                    merged.append(copy.deepcopy(entry))
+            out[key] = merged
+        else:
+            out[key] = copy.deepcopy(value)
+    return out
+
+
+def effective_item_schema(registry, name):
+    """The merged JSON Schema that validates items declared with schema `name`.
+
+    Returns `(schema, kind, chain)` where `schema` is the deep merge of the
+    kind-appropriate container (`JSONSchema` for an entity schema,
+    `relationJSONSchema` for a relation schema) along the `extends` chain
+    (root first, the item's own schema last), `kind` is the resolved item kind
+    and `chain` is the nearest-first schema chain. `schema` is None when the
+    chain resolves to no container (e.g. an unresolved schema).
+    """
+    chain, seen, cur = [], set(), name
+    while cur and cur not in seen:
+        seen.add(cur)
+        item = registry.get(cur)
+        if not isinstance(item, dict):
+            break
+        chain.append(cur)
+        cur = item.get("extends")
+    kind = resolved_kind(registry, chain)
+    container = ITEM_SCHEMA_CONTAINER.get(kind)
+    if container is None:
+        return None, kind, chain
+    merged = None
+    for schema_name in reversed(chain):
+        part = (registry.get(schema_name) or {}).get(container)
+        if isinstance(part, dict):
+            merged = merge_schema_containers(merged, part)
+    return merged, kind, chain
+
+
 def choose_primary(name, wiki_arg, wikis):
     if wiki_arg is not None:
         if is_translation(wiki_arg):

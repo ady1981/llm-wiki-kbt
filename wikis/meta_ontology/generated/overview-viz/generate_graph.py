@@ -128,7 +128,6 @@ UI_TEXT = {
         "essentialAttributes": "Essential Attributes",
         "accidentalAttributes": "Accidental Attributes",
         "meta": "Meta",
-        "essentialFeatures": "Essential Features",
         "outgoingRelations": "Outgoing Relations",
         "incomingRelations": "Incoming Relations",
         "schema": "Schema",
@@ -167,7 +166,6 @@ UI_TEXT = {
         "essentialAttributes": "\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0435 \u043f\u0440\u0438\u0437\u043d\u0430\u043a\u0438",
         "accidentalAttributes": "\u0421\u043b\u0443\u0447\u0430\u0439\u043d\u044b\u0435 \u043f\u0440\u0438\u0437\u043d\u0430\u043a\u0438",
         "meta": "\u041c\u0435\u0442\u0430",
-        "essentialFeatures": "\u0421\u0443\u0449\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0435 \u0441\u0432\u043e\u0439\u0441\u0442\u0432\u0430",
         "outgoingRelations": "\u0418\u0441\u0445\u043e\u0434\u044f\u0449\u0438\u0435 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044f",
         "incomingRelations": "\u0412\u0445\u043e\u0434\u044f\u0449\u0438\u0435 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044f",
         "schema": "\u0421\u0445\u0435\u043c\u0430",
@@ -412,7 +410,6 @@ def parse_entities():
                     "essentialAttributes": data.get("essentialAttributes") or {},
                     "accidentalAttributes": data.get("accidentalAttributes") or {},
                     "meta": data.get("meta") or {},
-                    "essentialFeatures": data.get("essentialFeatures") or {},
                 }
     return entities
 
@@ -939,7 +936,6 @@ def build_graph_data(entities, relations, levels, subclass_counts, part_counts, 
             "essentialAttributes": ent["essentialAttributes"],
             "accidentalAttributes": ent["accidentalAttributes"],
             "meta": ent["meta"],
-            "essentialFeatures": ent["essentialFeatures"],
             "relationsOut": entity_relations[name]["out"],
             "relationsIn": entity_relations[name]["in"],
             "subclassCount": sc,
@@ -1527,12 +1523,6 @@ def generate_html(graph_data):
                 lines.push('');
                 lines.push(t.meta + ':');
                 for (const k in meta) {{ lines.push('  ' + k + ': ' + fmt(meta[k])); }}
-            }}
-            const feat = n.essentialFeatures || {{}};
-            if (Object.keys(feat).length) {{
-                lines.push('');
-                lines.push(t.essentialFeatures + ':');
-                lines.push('  ' + JSON.stringify(feat));
             }}
             const out = n.relationsOut || [];
             if (out.length) {{

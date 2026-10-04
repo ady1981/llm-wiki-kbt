@@ -1,53 +1,49 @@
 - name: compositionallyPartOf_schema
   extends: partOf_schema
   description: This relation describes a compositional ( mereological ) relationship where the domain entity is a part of the range entity as one of its constituent elements
-
 - name: spatiallyLocatedIn_schema
   extends: partOf_schema
   description: This relation describes a relationship where the domain entity is physically or spatially located within the boundaries of the range entity.
-  domain: [concrete]
-  range: [concrete]
-
+  domain:
+  - concrete
+  range:
+  - concrete
 - name: conceptuallyContainedIn_schema
   extends: partOf_schema
   description: |
     This relation describes a relationship where the domain entity is conceptually, logically, or metaphorically contained within the range entity (e.g., abstract concepts, mathematical objects, ideas). The range provides the conceptual framework or context.
-  domain: [abstract]
-  range: [abstract]
-
+  domain:
+  - abstract
+  range:
+  - abstract
 - name: structuralPartOf_schema
   extends: compositionallyPartOf_schema
   description: This relation describes a relationship where the parts are essential constituents that make up the whole, and the whole cannot exist or function as intended without these specific parts
-
 - name: disjointWith_schema
   extends: relation_schema
   description: The disjointWith relation defines that two classes are disjoint, meaning they have no overlapping instances
   domainGuard: class
   rangeGuard: class
-  isSymmetric: true
   isTransitive: false
-
+  isSymmetric: true
 - name: unionOf_schema
   extends: relation_schema
   description: Specifies that the class is equivalent to the union of several other classes
   domainGuard: class
   rangeGuard: class
   aggregationType: collective
-
 - name: disjointUnionOf_schema
   extends: unionOf_schema
   description: Specifies that the class is equivalent to the union of several other classes and these constituent classes are pairwise disjoint
   domainGuard: class
   rangeGuard: class
-
 - name: byInstancesEquivalentTo_schema
   extends: relation_schema
   description: Describes that instances set of the "domain" is equivalent to instances set of "range"
   domainGuard: class
   rangeGuard: class
-  isSymmetric: true
   isTransitive: true
-
+  isSymmetric: true
 - name: dependsOn_schema
   extends: relation_schema
   description: |
@@ -55,19 +51,17 @@
     - `instanceDependsOn` relation should be declared for every dependent instance
   domainGuard: class
   rangeGuard: class
-  aggregationType: union
-  isSymmetric: false
   isTransitive: true
-
+  isSymmetric: false
+  aggregationType: union
 - name: instanceDependsOn_schema
   extends: relation_schema
   description: |
     - The instance-level counterpart of `dependsOn_schema`: describes that the `domain` entity existentially depends on the `range` entity
   domainGuard: instance
   rangeGuard: instance
-  isSymmetric: false
   isTransitive: true
-
+  isSymmetric: false
 - name: superclassOf_schema
   extends: relation_schema
   description: The backward-directional relation to subclassOf_schema
@@ -75,56 +69,38 @@
   rangeGuard: class
   isTransitive: true
   isSymmetric: false
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: superclass
-        JSONSchema:
-          description: Superclass entities. Check that the `domain` field have the same values
-          type: array
-          items:
-            type: string
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: is_correct
-        description: Is the `domain` a superclass of the `range` (and the `range` is subclass of the `domain`)?
-
+  relationJSONSchema:
+    properties:
+      superclass:
+        description: Superclass entities. Check that the `domain` field have the same values
+        type: array
+        items:
+          type: string
 - name: hasPart_schema
   extends: relation_schema
   description: 'The backward-directional relation to `partOf_schema`: the whole is the `domain` and the part is the `range`.'
-
+  relationJSONSchema:
+    properties:
+      wholeClass:
+        description: The whole class entity. Check that the `domain` field have the same value
+        type: array
+        items:
+          type: string
 - name: hasCompositionalPart_schema
   extends: hasPart_schema
   description: The backward-directional relation to compositionallyPartOf_schema
   isSymmetric: false
-  extraItemSchemaRules:
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: wholeClass
-        JSONSchema:
-          description: The whole class entity. Check that the `domain` field have the same value
-          type: array
-          items:
-            type: string
-    - ruleType: hasAttribute
-      ruleParameters:
-        attribute: is_correct
-        description: Is the `domain` the whole that has the `range` as a compositional part?
-
 - name: hasSpatialPart_schema
   extends: hasPart_schema
   description: The backward-directional relation to spatiallyLocatedIn_schema
   isSymmetric: false
-
 - name: hasConceptualPart_schema
   extends: hasPart_schema
   description: The backward-directional relation to conceptuallyContainedIn_schema
   isSymmetric: false
-
 - name: hasStructuralPart_schema
   extends: hasCompositionalPart_schema
   description: The backward-directional relation to structuralPartOf_schema
-
 - name: hasObservation_schema
   extends: relation_schema
   description: |
@@ -134,11 +110,10 @@
     - Deductive laws are justified by logical entailment rather than evidential support (see deductive law) and MUST NOT take hasObservation links
     - Range is given as CLASS NAMES — subclasses satisfy the range; an instance links to the class that types its observation, not necessarily to a named individual observation; this class-name-as-range convention is chosen for hasObservation to keep the schema robust to observation-instance naming
   domain:
-    - induction law
+  - induction law
   range:
-    - observation
+  - observation
   aggregationType: union
-
 - name: appliesInferencePrinciple_schema
   extends: relation_schema
   description: |
@@ -147,13 +122,12 @@
     - A proof applies the deduction principle: like a deductive law, the proof names the deduction-type principle governing its inferential passage
     - A methodological approach applies the inference principle that governs its inferential passage: the synthetic (progressive) method applies the deduction principle, and the analytic (regressive) method applies the induction principle
   domain:
-    - law
-    - proof
-    - methodological approach
+  - law
+  - proof
+  - methodological approach
   range:
-    - principle
+  - principle
   aggregationType: union
-
 - name: isPropositionalFormulationOf_schema
   extends: relation_schema
   description: |
@@ -162,14 +136,13 @@
     - Domain is given as CLASS NAMES — subclasses and instances satisfy the domain; an instance links to the class that types its premise, not necessarily to a named individual premise
     - Range is given as CLASS NAMES — subclasses and instances satisfy the range; an instance links to the class that types its observation, not necessarily to a named individual observation
     - NOTE: this class-name-as-range convention reuses the deliberate pattern chosen for hasObservation_schema and appliesInferencePrinciple_schema; any subclass-of-domain / subclass-of-range is a valid value
-  isSymmetric: false
-  isTransitive: false
   domain:
-    - premise
+  - premise
   range:
-    - observation
+  - observation
+  isTransitive: false
+  isSymmetric: false
   aggregationType: union
-
 - name: observes_schema
   extends: relation_schema
   description: |
@@ -178,29 +151,27 @@
     - Complementary to the indirect evidential path: an induction law generalizesOver a phenomenon, mediated by the observations linked to it via hasObservation
     - The observation is an abstract item, while the phenomenon is a concrete, observable event/fact/appearance — the relation ties the epistemic item to the concrete item it is of
   domain:
-    - observation
+  - observation
   range:
-    - phenomenon
+  - phenomenon
   domainGuard: instance
   rangeGuard: instance
-  isSymmetric: false
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
 - name: establishedAsLaw_schema
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity is established as the lawlike range entity
     - It makes explicit the law-vs-general-statement transition noted in general statement.yaml and induction law.yaml: a general statement, once established through inductive reasoning as a lawlike regularity, becomes a law (specifically an induction law when induced from observations)
     - Range is given as CLASS NAMES — subclasses satisfy the range; an entity links to the entity that types its established law, reusing the class-name-as-range convention chosen for hasObservation_schema and appliesInferencePrinciple_schema
-  isSymmetric: false
-  isTransitive: false
   domain:
-    - general statement
+  - general statement
   range:
-    - law
-
+  - law
+  isTransitive: false
+  isSymmetric: false
 - name: causes_schema
   extends: relation_schema
   description: |
@@ -209,14 +180,13 @@
     - Any entity type can stand in causal relations (events, processes, states, objects acting as causal agents)
     - Direct causation is not transitive (causal chains are)
   domain:
-    - entity
+  - entity
   range:
-    - entity
+  - entity
   isTransitive: false
   isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
 - name: isConsistentWith_schema
   extends: relation_schema
   description: |
@@ -224,28 +194,26 @@
     two instances. The instances are logically compatible and can be
     simultaneously true without contradiction.
   domain:
-    - conclusion
+  - conclusion
   range:
-    - conclusion
+  - conclusion
   domainGuard: instance
   rangeGuard: instance
-  isSymmetric: true
   isTransitive: false
+  isSymmetric: true
   isFunctional: false
   isInverseFunctional: false
-
 - name: implements_schema
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity implements the range entity
     - Connects concrete research instances to their abstract methodological types
   domain:
-    - event
+  - event
   range:
-    - research
-  isSymmetric: false
+  - research
   isTransitive: false
-
+  isSymmetric: false
 - name: hypothesisHasObservation_schema
   extends: relation_schema
   description: |
@@ -253,15 +221,14 @@
     - A hypothesis is a candidate awaiting evidential support; unlike induction law, a hypothesis does not REQUIRE an observation to exist — this relation is optional
     - Range uses class-name-as-range convention: subclasses satisfy the range
   domain:
-    - hypothesis
+  - hypothesis
   range:
-    - observation
-  isSymmetric: false
+  - observation
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
-
 - name: hypothesisSupportsLaw_schema
   extends: relation_schema
   description: |
@@ -269,14 +236,13 @@
     - It makes explicit the hypothesis-to-law evidential pathway: a hypothesis, when confirmed through inductive reasoning from evidence, supports the establishment of a law (specifically an induction law)
     - Range uses class-name-as-range convention
   domain:
-    - hypothesis
+  - hypothesis
   range:
-    - law
-  isSymmetric: false
+  - law
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
 - name: hypothesisHasFalsifyingObservation_schema
   extends: relation_schema
   description: |
@@ -285,65 +251,57 @@
     - Like hypothesisHasObservation, this relation is optional: a hypothesis may exist without falsifying observation
     - Guard: a single observation item MUST NOT link to the same hypothesis via both hypothesisHasObservation and hypothesisHasFalsifyingObservation
   domain:
-    - hypothesis
+  - hypothesis
   range:
-    - observation
-  isSymmetric: false
+  - observation
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
-
 - name: hasResult_schema
   extends: relation_schema
   description: |
     A relation where the domain entity has the
     range entity as one of its atomic outputs
   domain:
-    - research
+  - research
   range:
-    - entity
+  - entity
   isTransitive: false
   isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
 - name: hasPremise_schema
   extends: hasStructuralPart_schema
   description: This relation describes the structural parts of an argument — the premises that serve as inputs to inference (propositional or quantifier logic)
   domain:
-    - argument
+  - argument
   range:
-    - premise
-  aggregationType: union
+  - premise
   isFunctional: false
   isInverseFunctional: false
-
+  aggregationType: union
 - name: hasConclusion_schema
   extends: hasStructuralPart_schema
   description: This relation describes the structural parts of an argument — the conclusions derived from premises via inference (propositional or quantifier logic)
   domain:
-    - argument
+  - argument
   range:
-    - conclusion
-  aggregationType: union
+  - conclusion
   isFunctional: false
   isInverseFunctional: false
-
+  aggregationType: union
 - name: hasQuantifiedStatement_schema
   extends: hasStructuralPart_schema
-  description: >
-    Describes a structural part relationship where the domain entity
-    contains the range entity as one of its premises or conclusions — the
-    quantified statement is an essential constituent that gives the argument
-    its quantificational character.
+  description: |
+    Describes a structural part relationship where the domain entity contains the range entity as one of its premises or conclusions — the quantified statement is an essential constituent that gives the argument its quantificational character.
   domain:
-    - quantified argument
+  - quantified argument
   range:
-    - quantified statement
+  - quantified statement
   isFunctional: false
   isInverseFunctional: false
-
 - name: concernHasHypothesis_schema
   extends: relation_schema
   description: |
@@ -352,15 +310,14 @@
     - Hypothesis is the ONLY possible content type for a concern; other statement kinds (proposition, law, etc.) are not valid content
     - GUARD (content-argument alignment): If the concern also has a concernIsExpressedAs link to an argument, the hypotheses linked via concernHasHypothesis SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of that argument. This is a soft constraint enforced at instance validation time.
   domain:
-    - concern
+  - concern
   range:
-    - hypothesis
-  aggregationType: union
-  isSymmetric: false
+  - hypothesis
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
+  aggregationType: union
 - name: concernIsExpressedAs_schema
   extends: relation_schema
   description: |
@@ -369,15 +326,14 @@
     - Range uses CLASS NAMES convention
     - GUARD (content-argument alignment): The hypotheses linked via concernHasHypothesis from the same concern SHOULD appear among the premises (via hasPremise) and conclusions (via hasConclusion) of the linked argument. This is a soft constraint enforced at instance validation time.
   domain:
-    - concern
+  - concern
   range:
-    - argument
-  aggregationType: union
-  isSymmetric: false
+  - argument
   isTransitive: false
+  isSymmetric: false
   isFunctional: true
   isInverseFunctional: false
-
+  aggregationType: union
 - name: isFormulaOf_schema
   extends: relation_schema
   description: |
@@ -385,67 +341,62 @@
     is the formal symbolic expression of the range entity.
     A formula expresses the statement in a precise formal notation.
   domain:
-    - formula
+  - formula
   range:
-    - rule
-    - abstract
+  - rule
+  - abstract
   domainGuard: instance
   isTransitive: false
   isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
-
 - name: escalates_schema
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity escalates into the range entity
     - It captures the escalation semantics: if the concern's hypothesis content holds (the concern's hypothesis is true), the concern escalates into a problem
   domain:
-    - concern
+  - concern
   range:
-    - problem
+  - problem
   domainGuard: instance
-  isSymmetric: false
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
 - name: notEscalates_schema
   extends: relation_schema
   description: This relation describes a relationship where the domain entity does not escalate into the range entity
   domain:
-    - concern
+  - concern
   range:
-    - problem
+  - problem
   domainGuard: instance
-  isSymmetric: false
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
 - name: oppositeTo_schema
   extends: relation_schema
   description: This relation describes that the domain entity is opposite to the range entity in a specified scale. The scale should be specified in a sub-relation schema
   domain:
-    - entity
+  - entity
   range:
-    - entity
+  - entity
   isSymmetric: true
-
 - name: generalizesOver_schema
   extends: relation_schema
   description: |
     This relation describes a relationship where the domain entity generalizes over the range entity.
   domain:
-    - induction law
+  - induction law
   range:
-    - phenomenon
-    - law
-  isSymmetric: false
+  - phenomenon
+  - law
   isTransitive: false
+  isSymmetric: false
   aggregationType: union
-
 - name: explains_schema
   extends: relation_schema
   description: |
@@ -456,19 +407,18 @@
     - Explanation is the converse face of prediction: the covering-law model treats explanation and prediction as structurally identical, but the `explains` relation is asserted to account for an item already given rather than to forecast it
     - A theory explains a broad class of phenomena and the laws it subsumes; a hypothesis explains the phenomenon it is proposed to account for
   domain:
-    - theory
-    - hypothesis
+  - theory
+  - hypothesis
   range:
-    - phenomenon
-    - law
+  - phenomenon
+  - law
   domainGuard: instance
   rangeGuard: instance
-  isSymmetric: false
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
-
 - name: proves_schema
   extends: relation_schema
   description: |
@@ -476,86 +426,80 @@
     - It makes explicit the definition of theorem — a proposition proved from axioms through deductive reasoning: a proposition becomes a theorem through a proof
     - The proof's target is its thesis: a proof depends on its thesis and, when successful, proves it
   domain:
-    - proof
+  - proof
   range:
-    - proposition
+  - proposition
   domainGuard: instance
   rangeGuard: instance
-  isSymmetric: false
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
 - name: transforms_schema
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity acts on and carries the range entity (its subject) into another form or state
     - It makes explicit what a transformation transforms: the entity (or system) it is applied to
   domain:
-    - transformation
+  - transformation
   range:
-    - entity
-  isSymmetric: false
+  - entity
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
 - name: isPreservedUnder_schema
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity keeps the same value under the range entity
     - It makes explicit the `isPreservedUnderModification` essential attribute of `invariant attribute`: the modification against which the attribute is preserved is a transformation
   domain:
-    - invariant attribute
+  - invariant attribute
   range:
-    - transformation
-  isSymmetric: false
+  - transformation
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
 - name: isSelfMappingUnder_schema
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity holds because the range entity maps the entity onto itself
     - It makes explicit the `isSelfMappingUnderTransformation` essential attribute of `symmetry attribute`: the transformation under which the entity is mapped onto itself
   domain:
-    - symmetry attribute
+  - symmetry attribute
   range:
-    - transformation
-  isSymmetric: false
+  - transformation
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-
 - name: hasInitialState_schema
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity starts from the range entity
     - It makes explicit the input side of a transformation: the state a system is in before the transformation is applied
   domain:
-    - transformation
+  - transformation
   range:
-    - state
-  isSymmetric: false
+  - state
   isTransitive: false
+  isSymmetric: false
   isFunctional: true
   isInverseFunctional: false
-
 - name: hasFinalState_schema
   extends: relation_schema
   description: |
     - This relation describes a relationship where the domain entity ends in the range entity
     - It makes explicit the output side of a transformation: the state a system is in after the transformation is applied
   domain:
-    - transformation
+  - transformation
   range:
-    - state
-  isSymmetric: false
+  - state
   isTransitive: false
+  isSymmetric: false
   isFunctional: true
   isInverseFunctional: false
-
 - name: hasCurrentState_schema
   extends: relation_schema
   description: |
@@ -563,14 +507,13 @@
     - It makes explicit the current-state side of the problem definition (problem.yaml): a problem is a question or gap characterized by a discrepancy between a current state and a desired state; a `solution` resolves the problem by eliminating that discrepancy
     - Parallel to hasInitialState_schema (the input side of a transformation): the current state is the "where we are" pole of the discrepancy
   domain:
-    - problem
+  - problem
   range:
-    - state
-  isSymmetric: false
+  - state
   isTransitive: false
+  isSymmetric: false
   isFunctional: true
   isInverseFunctional: false
-
 - name: hasDesiredState_schema
   extends: relation_schema
   description: |
@@ -578,48 +521,45 @@
     - It makes explicit the desired-state side of the problem definition (problem.yaml): a problem is a question or gap characterized by a discrepancy between a current state and a desired state; a `solution` resolves the problem by eliminating that discrepancy
     - Parallel to hasFinalState_schema (the output side of a transformation): the desired state is the "where we want to be" pole of the discrepancy
   domain:
-    - problem
+  - problem
   range:
-    - state
-  isSymmetric: false
+  - state
   isTransitive: false
+  isSymmetric: false
   isFunctional: true
   isInverseFunctional: false
-
 - name: correspondsTo_schema
   extends: relation_schema
   description: |
     - Describes that the domain proposition corresponds to the range fact — the truthmaking link from a proposition to the obtaining state of affairs that makes it true
     - It is the formal correlate of `truth_schema`'s `correspondsToReality` essential attribute: a true proposition is one that corresponds to a fact
   domain:
-    - proposition
+  - proposition
   range:
-    - fact
+  - fact
   domainGuard: instance
   rangeGuard: instance
-  isSymmetric: false
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
-
 - name: grounds_schema
   extends: relation_schema
   description: |
     - The backward-directional relation to `correspondsTo_schema`: describes that the domain fact grounds the range proposition — the fact is the truthmaker that makes the proposition true
     - Each direction of the pair is derived from the other, mirroring the `partOf`/`hasPart` dual pair convention
   domain:
-    - fact
+  - fact
   range:
-    - proposition
+  - proposition
   domainGuard: instance
   rangeGuard: instance
-  isSymmetric: false
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
-
 - name: realizes_schema
   extends: relation_schema
   description: |
@@ -627,29 +567,28 @@
     - Concrete-to-abstract bridge between `concrete fact` and `fact`, the same pattern as `implements_schema` (a concrete event realizes an abstract methodological type)
     - The counterpart link exists because the abstract/concrete partition forbids subsuming the concrete counterpart under the abstract fact
   domain:
-    - concrete fact
+  - concrete fact
   range:
-    - fact
+  - fact
   domainGuard: instance
   rangeGuard: instance
-  isSymmetric: false
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
-
 - name: prescribes_schema
   extends: relation_schema
   description: |
     - Describes that the domain `instruction` conveys the range entity as the course of action its audience is to carry out
     - The instruction is abstract and prescriptive while the range is the process it directs; the instruction is not the process and the process is not the instruction
   domain:
-    - instruction
+  - instruction
   range:
-    - process
+  - process
   domainGuard: instance
   rangeGuard: instance
-  isSymmetric: false
   isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false

@@ -194,10 +194,19 @@ Semantics of ``lint``
   and their report files are resolved next to this script under
   ``etc/probes/`` — the probes write their reports next to themselves
   regardless of the root.
-- ``etc/probes/probe_corpus.py`` (always): findings = the sum of the counts
-  of ``probe_corpus.report.json``, excluding the informational codes
-  ``relation.is_correct_false`` and ``entity.shadows_base_same`` /
-  ``entity.shadows_base_divergent`` (facts, not violations).
+- ``etc/probes/probe_corpus.py`` (always): corpus semantics and layout; findings
+  = the sum of the counts of ``probe_corpus.report.json``, excluding the
+  informational codes ``relation.is_correct_false`` and
+  ``entity.shadows_base_same`` / ``entity.shadows_base_divergent`` (facts, not
+  violations). Structural item-vs-schema checks are owned by
+  ``probe_item_spec.py``.
+- ``etc/probes/probe_schema_spec.py`` (always): validates the wiki's schema
+  items against the schema language; findings = the sum of its report counts.
+  It self-skips (reusing its previous report) when no schema file in the wiki's
+  ``items_schema`` chain changed since the last run.
+- ``etc/probes/probe_item_spec.py`` (always): validates the wiki's items against
+  their schema specification only (no corpus semantics); findings = the sum of
+  its report counts.
 - ``etc/probes/probe_sat.py`` (always): its output is captured to parse the
   ``classes: N, unsatisfiable: M`` and ``instances: N, unsatisfiable: M``
   lines of the ``=== as committed`` block (the first line of each kind) and
@@ -218,6 +227,7 @@ Semantics of ``lint``
   automatically, a new informational key has to be added to the set.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -253,9 +263,17 @@ SAT_PROBE = "probe_sat.py"
 
 PIPELINE_PROBE = "probe_pipeline.py"
 
+SCHEMA_SPEC_PROBE = "probe_schema_spec.py"
+
+ITEM_SPEC_PROBE = "probe_item_spec.py"
+
 CORPUS_REPORT = "probe_corpus.report.json"
 
 PIPELINE_REPORT = "probe_pipeline.report.json"
+
+SCHEMA_SPEC_REPORT = "probe_schema_spec.report.json"
+
+ITEM_SPEC_REPORT = "probe_item_spec.report.json"
 
 CORPUS_INFO_CODES = {
     "relation.is_correct_false",
@@ -439,6 +457,26 @@ def read_probe_report(report_path):
             return json.load(f)
     except (OSError, ValueError) as e:
         raise wc.CorpusError(f"cannot read probe report '{report_path}': {e}")
+
+
+def schema_inputs_signature(wiki_name):
+    """The [{file, sha256}] signature of a wiki's `items_schema` files, matching
+    `probe_schema_spec.py`'s `input_signature` so an unchanged schema can skip the
+    probe invocation entirely."""
+    cfg = ROOT / "wikis" / wiki_name / "wiki_config.yaml"
+    try:
+        data = yaml.safe_load(cfg.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return None
+    signature = []
+    for p in data.get("items_schema") or []:
+        fp = ROOT / p
+        try:
+            digest = hashlib.sha256(fp.read_bytes()).hexdigest()
+        except OSError:
+            digest = None
+        signature.append([p, digest])
+    return signature
 
 
 def probe_sat_findings(result):
@@ -891,7 +929,9 @@ def cmd_lint(args):
     corpus_probe = PROBES_DIR / CORPUS_PROBE
     sat_probe = PROBES_DIR / SAT_PROBE
     pipeline_probe = PROBES_DIR / PIPELINE_PROBE
-    for probe in (corpus_probe, sat_probe, pipeline_probe):
+    schema_probe = PROBES_DIR / SCHEMA_SPEC_PROBE
+    item_probe = PROBES_DIR / ITEM_SPEC_PROBE
+    for probe in (corpus_probe, sat_probe, pipeline_probe, schema_probe, item_probe):
         if not probe.is_file():
             raise wc.CorpusError(f"probe script '{probe}' not found")
     findings = 0
@@ -909,6 +949,31 @@ def cmd_lint(args):
     corpus_total = sum(violation_size(count) for count in violations.values())
     print(f"probe_corpus: {corpus_total} findings{findings_suffix(violations)}")
     findings += corpus_total
+    # the schema-specification probe is not invoked when no schema file in the
+    # wiki's items_schema chain changed since its previous report; the stored
+    # report (and its findings) is reused
+    schema_report_path = PROBES_DIR / SCHEMA_SPEC_REPORT
+    previous = None
+    try:
+        previous = read_probe_report(schema_report_path)
+    except wc.CorpusError:
+        previous = None
+    signature = schema_inputs_signature(args.wiki_name)
+    if previous and previous.get("wiki") == args.wiki_name \
+            and previous.get("full") is False and previous.get("inputs") == signature:
+        print("probe_schema_spec: skipped (schema files unchanged, reusing the previous report)")
+        schema_counts = previous.get("counts") or {}
+    else:
+        run_probe(schema_probe, args.wiki_name)
+        schema_counts = read_probe_report(schema_report_path).get("counts") or {}
+    schema_total = sum(violation_size(count) for count in schema_counts.values())
+    print(f"probe_schema_spec: {schema_total} findings{findings_suffix(schema_counts)}")
+    findings += schema_total
+    run_probe(item_probe, args.wiki_name)
+    item_counts = read_probe_report(PROBES_DIR / ITEM_SPEC_REPORT).get("counts") or {}
+    item_total = sum(violation_size(count) for count in item_counts.values())
+    print(f"probe_item_spec: {item_total} findings{findings_suffix(item_counts)}")
+    findings += item_total
     sat_result = run_probe(sat_probe, args.wiki_name, capture=True)
     sat_total = probe_sat_findings(sat_result)
     print(f"probe_sat: {sat_total} unsatisfiable (classes + instances)")
