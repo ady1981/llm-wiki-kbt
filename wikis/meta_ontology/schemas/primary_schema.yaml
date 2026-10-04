@@ -2,12 +2,12 @@
   description: |
     1. A root item schema.
     2. Hard rules:
-       1. Any item inherits attribute values of its schema (the expansion machinery: `lib/wiki_corpus.py`, printed by `entity_ctl expand`)
-       2. Any item attribute value is idempotent (any overwrite is not allowed); for schema items this is checked by `etc/probes/probe_schema_spec.py` (code `schema.overwrites_inherited_value`), and a derived wiki's same-named entity re-declaration is reported by `etc/probes/probe_corpus.py` (informational codes `entity.shadows_base_same` / `entity.shadows_base_divergent`)
-       3. `extraItemSchemaRules` declare the attributes of the schema items that extend this schema item (not of the items a schema item validates); checked by `etc/probes/probe_schema_spec.py` (codes `schema.unknown_key`, `schema.rule_unknown_key`, `schema.rule_unknown_type`, `schema.rule_unknown_param_key`, `schema.must_have_without_attribute`)
-       4. The attributes of the items a schema item validates are declared by its `JSONSchema` container (for entity items) or `relationJSONSchema` container (for relation items); the effective item schema is the deep merge of that container along the `extends` chain (`lib/wiki_corpus.py effective_item_schema`); the containers are checked by `etc/probes/probe_schema_spec.py` (codes `schema.invalid_container`, `schema.container_not_closed`, `schema.container_kind_mismatch`), and items are validated against the merged container by `etc/probes/probe_item_spec.py` (codes `item.schema_violation`, `item.schema_unresolved`, `item.schema_kind_mismatch`, `item.invalid_container`)
-       5. `hasAttribute` means a schema item being extended may carry the attribute (it is permitted, not required); when present, the value must satisfy the attached JSONSchema (authoring guidance; the attached JSONSchema is not probed)
-       6. `mustHaveAttribute` means a schema item being extended must carry the attribute; its value must satisfy the attached JSONSchema (the `name` obligation is enforced by `etc/probes/probe_schema_spec.py` through the code `schema.malformed_item`; the attached-JSONSchema validation is not probed)
+       1. Any item inherits attribute values of its schema
+       2. Any item attribute value is idempotent (any overwrite is not allowed)
+       3. `extraItemSchemaRules` declare the attributes of the schema items that extend this schema item (not of the items a schema item validates)
+       4. The attributes of the items a schema item validates are declared by its `JSONSchema` container (for entity items) or `relationJSONSchema` container (for relation items); the effective item schema is the deep merge of that container along the `extends` chain
+       5. `hasAttribute` means a schema item being extended may carry the attribute (it is permitted, not required); when present, the value must satisfy the attached JSONSchema (authoring guidance)
+       6. `mustHaveAttribute` means a schema item being extended must carry the attribute; its value must satisfy the attached JSONSchema (authoring guidance)
   extraItemSchemaRules:
     - ruleType: mustHaveAttribute
       ruleParameters: name
@@ -37,33 +37,33 @@
   description: |
     1. A root item schema for entity.
     2. Hard rules:
-       1. Entity creation necessity requirement (checked by `etc/probes/probe_corpus.py`, code `entity.necessity_unjustified`):
+       1. Entity creation necessity requirement:
           1. The necessity of an entity must be justified: before creating an entity, establish why it is needed rather than assuming its name or mere existence calls for it.
           2. The existence of the entity is not by itself enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition).
           3. An entity that only restates its name, definition or relation, adding nothing specific, is not justified.
-       2. Entity parent relation requirement (checked by `etc/probes/probe_corpus.py`, code `entity.no_subclassOr_instanceOf`):
+       2. Entity parent relation requirement:
           1. Every entity, except the root `entity`, must be the domain of an explicit `subclassOf` or `instanceOf` relation item (or the range of a `superclassOf` item); no parent edge is synthesized and a derived edge (e.g. the `disjointUnionOf` member subsumption) does not satisfy the requirement.
           2. A translated entity is covered by the relation items of its origin wiki, so its parent is declared there.
        3. Entity identification by essential attributes:
           1. An entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it. A name does not identify an entity: the same concept may carry different names (`sameIdentityAs` synonyms, translations).
-          2. An entity opts in to the strict form of the rule via `essentialAttributes.isIdentifiedByEssentialAttributes: true`. The commitment is in effect on an entity when the flag is explicitly `true` on it or is inherited from a committed ancestor: it propagates down the class hierarchy, so every subclass of a committed class, and every instance of the class or of any subclass, is committed like an explicitly opted-in entity (the effective value is calculated by the `lib/wiki_corpus.py` attribute expansion, the same code `entity_ctl expand` uses).
-          3. Uniqueness within one `schema` grouping: no two entities whose commitment is in effect and that are declared with the same `schema` may share the same values of all essential attributes (checked by `etc/probes/probe_corpus.py`, code `entity.essential_values_not_unique`).
-          4. Uniqueness within one taxonomic class, beyond the same-`schema` grouping: for every class, no two of its members whose commitment is in effect — its direct subclass entities and direct instance entities — may share the same combination of essential attribute values, whatever item schemas declare them (checked by `etc/probes/probe_corpus.py`, code `entity.essential_values_not_unique_in_class`).
+          2. An entity opts in to the strict form of the rule via `essentialAttributes.isIdentifiedByEssentialAttributes: true`. The commitment is in effect on an entity when the flag is explicitly `true` on it or is inherited from a committed ancestor: it propagates down the class hierarchy, so every subclass of a committed class, and every instance of the class or of any subclass, is committed like an explicitly opted-in entity.
+          3. Uniqueness within one `schema` grouping: no two entities whose commitment is in effect and that are declared with the same `schema` may share the same values of all essential attributes.
+          4. Uniqueness within one taxonomic class, beyond the same-`schema` grouping: for every class, no two of its members whose commitment is in effect — its direct subclass entities and direct instance entities — may share the same combination of essential attribute values, whatever item schemas declare them.
           5. Both comparisons use the declared essential attribute values; the flag itself is normalised away (it is effective on every compared entity); a `sameIdentityAs` identity group counts as one entity, so a synonym is never a duplicate of its origin; translated entities are excluded.
-          6. An explicit `true` below a committed class is an idempotent restatement; an explicit `false` there contradicts the inherited defined value and is a violation (checked by `etc/probes/probe_corpus.py`, code `sem.identification_optout_violated`); when no ancestor is committed, `false` or an absent flag exempts the entity.
+          6. An explicit `true` below a committed class is an idempotent restatement; an explicit `false` there contradicts the inherited defined value and is a violation; when no ancestor is committed, `false` or an absent flag exempts the entity.
           7. Changing the value of a defined essential attribute changes the entity's identity (the item becomes a different entity); this grounds the idempotence rule (no overwrites of defined attribute values).
           8. An ID essential attribute (e.g. `essentialAttributes.IDContent`) is the special case where a single essential attribute value identifies the entity and models its persistence (see the `identity and persistence via ID essential attribute axiom` entity).
-          9. The identification rules apply equally to entity synonyms: a synonym (`sameIdentityAs` domain) is the same concept as its origin (range) and must carry completely equal `essentialAttributes`, the flag included, so the commitment is shared identity-wide (checked by `etc/probes/probe_corpus.py`, code `sem.sameIdentityAs_essentials_divergent`).
+          9. The identification rules apply equally to entity synonyms: a synonym (`sameIdentityAs` domain) is the same concept as its origin (range) and must carry completely equal `essentialAttributes`, the flag included, so the commitment is shared identity-wide.
   extraItemSchemaRules:
     - ruleType: hasAttribute
       ruleParameters: JSONSchema
-      description: An extending entity schema item may refine only `essentialAttributes`, `accidentalAttributes` and `meta` (checked by `etc/probes/probe_schema_spec.py`, codes `schema.entity_root_refinement`, `schema.unknown_entity_root_key`)
+      description: An extending entity schema item may refine only `essentialAttributes`, `accidentalAttributes` and `meta`
   JSONSchema:
     type: object
     properties:
       name:
         type: string
-        description: The entity's name; words are typically separated by a space (authoring guidance; not probed).
+        description: The entity's name; words are typically separated by a space (authoring guidance).
       constructedNameTemplate:
         type: string
         description: A template constructing the entity name instead of a literal `name`.
@@ -71,20 +71,20 @@
         const: entity
       schema:
         type: string
-        description: The item schema to apply; its resolution against the wiki's `items_schema` set is checked by `etc/probes/probe_item_spec.py` (codes `item.schema_unresolved`, `item.schema_kind_mismatch`).
+        description: The item schema to apply.
       definition:
         type: string
         minLength: 1
         description: |
-          The `definition` field of an entity item expresses a concept's intension. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content (authoring guidance; not probed).
+          The `definition` field of an entity item expresses a concept's intension. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content (authoring guidance).
       description:
         type: string
         minLength: 1
-        description: A textual list of bullet items supplementing the definition — each non-empty line begins with `-`, one statement per bullet (the format is checked by `etc/probes/probe_corpus.py`, code `entity.description_not_bullets`).
+        description: A textual list of bullet items supplementing the definition — each non-empty line begins with `-`, one statement per bullet.
       essentialAttributes:
         type: object
         description: |
-          The essential attributes of the entity: the attribute values that constitute the entity's identity (see the identification rules above; the uniqueness requirement is checked by `etc/probes/probe_corpus.py`, codes `entity.essential_values_not_unique`, `entity.essential_values_not_unique_in_class`). The object may be empty; child entity schemas specify the concrete essential attribute keys as `JSONSchema.properties.essentialAttributes` refinements.
+          The essential attributes of the entity: the attribute values that constitute the entity's identity (see the identification rules above). The object may be empty; child entity schemas specify the concrete essential attribute keys as `JSONSchema.properties.essentialAttributes` refinements.
         properties:
           wikidataItemID:
             type: string
@@ -96,9 +96,7 @@
               carries the QID: a class records its own QID under its own name, and a `sameIdentityAs`
               synonym records it under the origin (canonical) name, since the synonym shares the
               origin's identity. Through `subclassOf` essential-attribute inheritance the stack of a
-              class also collects the QIDs of its transitive superclasses, each keyed by its own name
-              (the inheritance is implemented by the `lib/wiki_corpus.py` essential-attribute
-              expansion; no probe checks the stack contents).
+              class also collects the QIDs of its transitive superclasses, each keyed by its own name.
               Instances do not use the stack: an instance of a class records its QID in `wikidataItemID`.
             additionalProperties:
               type: object
@@ -114,10 +112,10 @@
           isIdentifiedByEssentialAttributes:
             type: boolean
             description: |
-              Whether the entity commits to being identified by the values of its essential attributes: while the commitment is in effect, no peer entity may share the same essential attribute values — neither within the entity's `schema` grouping nor within a taxonomic class it belongs to (the full semantics: the identification rules in the `entity_schema` description; checked by `etc/probes/probe_corpus.py`, codes `entity.essential_values_not_unique`, `entity.essential_values_not_unique_in_class`).
+              Whether the entity commits to being identified by the values of its essential attributes: while the commitment is in effect, no peer entity may share the same essential attribute values — neither within the entity's `schema` grouping nor within a taxonomic class it belongs to (the full semantics: the identification rules in the `entity_schema` description).
               - The commitment is in effect when the flag is explicitly `true` or inherited from a committed ancestor class along the `subclassOf`/`instanceOf` chains.
-              - An explicit `false` under a committed ancestor is a violation (code `sem.identification_optout_violated`); otherwise `false` or an absent flag exempts the entity.
-              - A `sameIdentityAs` synonym carries the same flag and the same essential attribute values as its origin (code `sem.sameIdentityAs_essentials_divergent`).
+              - An explicit `false` under a committed ancestor is a violation; otherwise `false` or an absent flag exempts the entity.
+              - A `sameIdentityAs` synonym carries the same flag and the same essential attribute values as its origin.
         additionalProperties: true
       accidentalAttributes:
         type: object
@@ -128,7 +126,7 @@
             type: object
             description: |
               The stack of methods of definition applied to the entity, keyed by the entity's own `name`: the entry an entity records under its own name names the actual method of definition applied to create it.
-              Every entity creation must specify that method here; the value must name an existing `entity definition method` entity — the class itself or one of its subclasses (checked by `etc/probes/probe_corpus.py`, codes `entity.definitionMethod_missing`, `entity.definitionMethod_unknown`).
+              Every entity creation must specify that method here; the value must name an existing `entity definition method` entity — the class itself or one of its subclasses.
             additionalProperties:
               type: string
               minLength: 1
@@ -137,7 +135,7 @@
       meta:
         type: object
         description: |
-          The meta parameters of the entity: item-level annotations that do not affect the entity's identity and are not inherited along the parent chains (unlike `essentialAttributes` and `accidentalAttributes`; the own-only access is `lib/wiki_corpus.py meta_of`). The object may be empty; child entity schemas specify the concrete meta keys as `JSONSchema.properties.meta` refinements.
+          The meta parameters of the entity: item-level annotations that do not affect the entity's identity and are not inherited along the parent chains (unlike `essentialAttributes` and `accidentalAttributes`). The object may be empty; child entity schemas specify the concrete meta keys as `JSONSchema.properties.meta` refinements.
         additionalProperties: true
     anyOf:
       - required: [name]
@@ -178,35 +176,35 @@
     properties:
       name:
         type: string
-        description: The relation item's name; the constructed form `{domain} {relationType} {range}` is checked by `etc/probes/probe_corpus.py` (code `relation.name_ne_constructed`).
+        description: The relation item's name.
       constructedNameTemplate:
         type: string
       kind:
         const: relation
       schema:
         type: string
-        description: The item schema to apply; its resolution is checked by `etc/probes/probe_item_spec.py` (code `item.schema_unresolved`).
+        description: The item schema to apply.
       description:
         type: string
-        description: The relation item's description; it must not restate data calculable from the item's own structured data (the `AGENTS.md` section 'No calculable text'; authoring guidance, not probed).
+        description: The relation item's description; it must not restate data calculable from the item's own structured data (authoring guidance).
       domain:
         type: array
-        description: The domain entities for this relation. The aggregation meaning of the entities in the `domain` should be described (authoring guidance; not probed). The `domain` value declared on a relation schema constrains its items' endpoints (checked by `etc/probes/probe_corpus.py`, code `sem.endpoint_outside_schema_domain`).
+        description: The domain entities for this relation. The aggregation meaning of the entities in the `domain` should be described (authoring guidance).
         items:
           type: string
       range:
         type: array
-        description: The range entities for this relation. The aggregation meaning of the entities in the `range` should be described (authoring guidance; not probed). The `range` value declared on a relation schema constrains its items' endpoints (checked by `etc/probes/probe_corpus.py`, code `sem.endpoint_outside_schema_range`).
+        description: The range entities for this relation. The aggregation meaning of the entities in the `range` should be described (authoring guidance).
         items:
           type: string
       domainGuard:
         type: string
-        description: The domain endpoint guard level; enforced by `etc/probes/probe_corpus.py` (codes `sem.guard_class_violated`, `sem.guard_instance_violated`).
+        description: The domain endpoint guard level.
         enum: [class, instance, both]
         default: both
       rangeGuard:
         type: string
-        description: The range endpoint guard level; enforced by `etc/probes/probe_corpus.py` (codes `sem.guard_class_violated`, `sem.guard_instance_violated`).
+        description: The range endpoint guard level.
         enum: [class, instance, both]
         default: both
       isTransitive:
@@ -221,10 +219,9 @@
         type: string
         description: |
           Aggregation semantics for multiple domain/range values.
-          crossProduct (default): all domain×range combinations hold simultaneously.
+          crossProduct: all domain×range combinations hold simultaneously.
           union: any single domain→range combination is valid independently.
           collective: the `range` values jointly form one collective value; the relation holds between the `domain` and the set of `range` values as a whole (used by `unionOf`/`disjointUnionOf`).
-          The class-level creation criterion qualified by this value is checked by hand (the `AGENTS.md` section 'Class-level relation creation'; not probed).
         enum: [crossProduct, union, collective]
         default: crossProduct
       reasoning:
@@ -232,7 +229,7 @@
         description: Extra reasoning for correct answer
       is_correct:
         type: boolean
-        description: Is this a correct relation of the `domain` entity to the `range` entity? (an item carrying `is_correct` set to `false` is reported as information by `etc/probes/probe_corpus.py`, code `relation.is_correct_false`)
+        description: Is this a correct relation of the `domain` entity to the `range` entity?
     anyOf:
       - required: [name]
       - required: [constructedNameTemplate]
@@ -253,7 +250,7 @@
         type: array
         items:
           type: string
-        description: Superclass entities; the values must equal the `range` values (checked by `etc/probes/probe_corpus.py`, code `relation.superclass_ne_range`)
+        description: Superclass entities; the values must equal the `range` values
 
 - name: partOf_schema
   extends: relation_schema
@@ -266,7 +263,7 @@
         type: array
         items:
           type: string
-        description: The whole entities; the values must equal the whole-side endpoint — the `range` on this part-direction family (checked by `etc/probes/probe_corpus.py`, code `relation.whole_ne_range`)
+        description: The whole entities; the values must equal the whole-side endpoint — the `range` on this part-direction family
 
 - name: instanceOf_schema
   extends: relation_schema
@@ -281,8 +278,8 @@
   extends: relation_schema
   description: |
     1. Describes that the `domain` term (the synonym) is the same as the `range` term (the origin) and both correspond to the same concept or instance
-    2. Synonym/origin convention: the `domain` entity must be almost equal to the `range` entity — `definition` and `description` must be completely equal, and all relations except `subclassOf` must be completely equal (the same relation set, in the same direction); only `subclassOf` relations may differ, because the two names may occupy different taxonomic positions (checked by `etc/probes/probe_corpus.py`, codes `sem.sameIdentityAs_definition_divergent`, `sem.sameIdentityAs_description_divergent`, `sem.sameIdentityAs_relations_divergent`)
-    3. The essential attribute values (`essentialAttributes`) must be completely equal: an entity is identified by the values of its essential attributes, and a synonym shares its origin's identity, so divergent essential values would assert one identity carried by two different entities (checked by `etc/probes/probe_corpus.py`, code `sem.sameIdentityAs_essentials_divergent`)
-    4. If the synonym gives extra essential information, it must be described in the origin entity; the synonym then restates the origin (authoring guidance; not probed)
+    2. Synonym/origin convention: the `domain` entity must be almost equal to the `range` entity — `definition` and `description` must be completely equal, and all relations except `subclassOf` must be completely equal (the same relation set, in the same direction); only `subclassOf` relations may differ, because the two names may occupy different taxonomic positions
+    3. The essential attribute values (`essentialAttributes`) must be completely equal: an entity is identified by the values of its essential attributes, and a synonym shares its origin's identity, so divergent essential values would assert one identity carried by two different entities
+    4. If the synonym gives extra essential information, it must be described in the origin entity; the synonym then restates the origin (authoring guidance)
   isSymmetric: true
   isTransitive: true

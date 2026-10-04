@@ -72,7 +72,7 @@
   relationJSONSchema:
     properties:
       superclass:
-        description: Superclass entities; the values must equal the `domain` values (authoring guidance; not probed)
+        description: Superclass entities; the values must equal the `domain` values (authoring guidance)
         type: array
         items:
           type: string
@@ -82,7 +82,7 @@
   relationJSONSchema:
     properties:
       whole:
-        description: The whole entities; the values must equal the whole-side endpoint — the `domain` on this has-direction family (checked by `etc/probes/probe_corpus.py`, code `relation.whole_ne_range`)
+        description: The whole entities; the values must equal the whole-side endpoint — the `domain` on this has-direction family
         type: array
         items:
           type: string
@@ -178,7 +178,6 @@
     - A relation schema for the causal relation — the fundamental necessitarian link between a cause and its effect
     - Captures the counterfactual dependence: if the cause had not occurred, the effect would not have occurred
     - Any entity type can stand in causal relations (events, processes, states, objects acting as causal agents)
-    - Direct causation is not transitive (causal chains are)
   domain:
   - entity
   range:
