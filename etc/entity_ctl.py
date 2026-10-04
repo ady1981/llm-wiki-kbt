@@ -24,10 +24,11 @@ entity diff object — lives in ``lib/wiki_corpus.py``; this script is its CLI.
 
 Parent edges
 ------------
-- Per ``AGENTS.md``, every entity except the root ``entity`` must be the
-  domain of an explicit ``subclassOf`` or ``instanceOf`` relation item, and no
-  parent edge is synthesized: the subclass map used by both commands carries
-  only the explicitly asserted relations.
+- Per the ``entity_schema`` description (``primary_schema.yaml``), every entity
+  except the root ``entity`` must be the domain of an explicit ``subclassOf``
+  or ``instanceOf`` relation item, and no parent edge is synthesized: the
+  subclass map used by both commands carries only the explicitly asserted
+  relations.
 - ``entity`` is the root and has no parent; the rest of the class hierarchy
   reaches it through the explicit ``subclassOf`` chains (e.g.
   ``concrete subclassOf entity``, ``abstract subclassOf entity``), so
@@ -157,8 +158,9 @@ Semantics of ``get_relations``
   facet, hasPart: facet}``.
 - Only outgoing items are listed (the entity in the item's ``domain``);
   an item in which the entity is only the ``range`` is not listed.
-- The relation set is the effective one, per ``AGENTS.md`` ("Schema extension
-  is subsumption for relation items"): a relation item also asserts every
+- The relation set is the effective one, per the ``relation_schema``
+  description in ``primary_schema.yaml`` (schema extension is subsumption for
+  relation items): a relation item also asserts every
   relation schema its schema extends, so an item declared with
   ``conceptuallyContainedIn_schema`` contributes both ``conceptuallyContainedIn``
   and ``partOf``, and one declared with ``hasConceptualPart_schema``
@@ -351,8 +353,9 @@ def scope_relations(wikis, scope, file_items=None):
 def effective_relation_types(registry, schema):
     """The relation type names a relation item with `schema` effectively asserts.
 
-    Per `AGENTS.md` ("Schema extension is subsumption for relation items") an
-    item declared with an extending relation schema also asserts the extended
+    Per the `relation_schema` description in `primary_schema.yaml` (schema
+    extension is subsumption for relation items) an item declared with an
+    extending relation schema also asserts the extended
     relation: every relation-named schema of the item's `extends` chain (up to
     but excluding the root `relation_schema`) contributes its type name (the
     `_schema` suffix stripped). An unresolved schema falls back to its own type

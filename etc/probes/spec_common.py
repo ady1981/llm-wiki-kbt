@@ -63,9 +63,9 @@ RELATION_VALUE_KEYS = {
 }
 # the only names an *extending* entity schema item may refine in its JSONSchema.
 # Policy constant, hard-coded deliberately: the restriction is stated in prose
-# (the `entity_schema` JSONSchema rule description in `primary_schema.yaml`,
-# AGENTS.md §3 "Entity schema containers") and is not machine-readable in the
-# schema language, so it is not derived from the registry.
+# (the `entity_schema` JSONSchema rule description in `primary_schema.yaml`)
+# and is not machine-readable in the schema language, so it is not derived
+# from the registry.
 ENTITY_REFINABLE_KEYS = {"essentialAttributes", "accidentalAttributes", "meta"}
 
 RULE_TYPES = {"hasAttribute", "mustHaveAttribute"}

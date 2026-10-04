@@ -374,7 +374,7 @@ def identification_comparison_values(item):
     """Essential attribute values with the identification flag normalised away.
 
     The flag is effective on every compared entity, so it is not part of the
-    comparison (AGENTS.md, `Entity identification by essential attributes`).
+    comparison (the `entity_schema` description in `primary_schema.yaml`).
     """
     return {k: v for k, v in essential_attributes_of(item).items()
             if k != IDENTIFICATION_FLAG}

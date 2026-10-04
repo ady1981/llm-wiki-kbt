@@ -87,8 +87,8 @@ Semantics of ``ingest``
   the agent to write the new items into the wiki folders of the wiki
   (``entities/``, ``relations/{relation_type}/``, ``schemas/``).
 - the rendered instruction carries a step that appends one record about the
-  ingest into ``wikis/<wiki_name>/log.md`` (the record format the root
-  ``AGENTS.md`` states): the ingest agent writes it with the created/updated
+  ingest into ``wikis/<wiki_name>/log.md`` (the record format is stated by the
+  rendered instruction itself): the ingest agent writes it with the created/updated
   item file lists and the reasoning log path of the run; the file is created
   by the first record, existing records are never edited or reordered, and one
   record is appended per ingested content file (the raw documents form appends

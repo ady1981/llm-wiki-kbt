@@ -448,9 +448,9 @@ def main():
                 if not justified:
                     add("entity.necessity_unjustified", f)
             # entity description format: every non-empty line of the description is a
-            # `-` bullet (AGENTS.md, "Entity description format"); a translated entity
-            # carries its description in `accidentalAttributes.description_translation`,
-            # where the same format applies
+            # `-` bullet (the `description` property description in
+            # `primary_schema.yaml`); a translated entity carries its description in
+            # `accidentalAttributes.description_translation`, where the same format applies
             fmt_texts = []
             if isinstance(e.get("description"), str):
                 fmt_texts.append(("description", e["description"]))

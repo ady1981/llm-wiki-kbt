@@ -47,7 +47,8 @@ REQUIREMENTS:
   dangling: when no directed path to `entity` exists through the actual
   dependency relations, an implicit `subclassOf entity` visualization edge is
   added so the node joins the tree (this applies to an own entity that only
-  carries `partOf` links and no dependency relation). Under AGENTS.md every
+  carries `partOf` links and no dependency relation). Under the `entity_schema`
+  description (primary_schema.yaml) every
   entity already reaches `entity` through an explicit `subclassOf`/`instanceOf`
   relation, so this edge is a visualization-only fallback.
 - EVERY instance (`instanceOf` domain) MUST be rendered BELOW its class
@@ -819,7 +820,7 @@ def ensure_own_paths_to_entity(entities, relations):
     reference --subclassOf--> abstract --disjointUnionOf--> entity`.
 
     Every entity reaches `entity` through an explicit `subclassOf`/`instanceOf`
-    relation (AGENTS.md). This visualizes that: for each own-namespace entity with
+    relation (the `entity_schema` description in primary_schema.yaml). This visualizes that: for each own-namespace entity with
     no directed path to `entity` through the actual relations, one implicit
     `subclassOf entity` visualization edge is added so no own node is left
     dangling. Returns `(relations, added)` where `added` names the entities that
@@ -902,7 +903,8 @@ def restore_instance_classes(entities, relations, all_entities):
 def containment_pairs(entities, relations, part_of_family):
     """Return unique `(part, whole)` pairs for rendered partOf-family relations.
 
-    The part is the relation `domain`, the whole the `range` (AGENTS.md: for
+    The part is the relation `domain`, the whole the `range` (the
+    `partOf_schema`/`hasPart_schema` descriptions in primary_schema.yaml: for
     `{part} {relation} {whole}` the relation is read part -> whole). Only
     relations whose endpoints are both rendered contribute, so containment
     orders the hierarchy without ever pulling in a new node.
