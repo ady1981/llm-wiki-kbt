@@ -1,9 +1,13 @@
 # Зонды
 
 ```bash
-pip install pyyaml
+pip install pyyaml jsonschema
 python etc/probes/probe_corpus.py --wiki meta_ontology
 python etc/probes/probe_corpus.py --wiki euclidean_geometry --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml
+python etc/probes/probe_schema_spec.py --wiki meta_ontology
+python etc/probes/probe_item_spec.py --wiki meta_ontology
+python etc/probes/probe_schema_spec.py --schema-file wikis/meta_ontology/schemas/primary_schema.yaml --schema-file wikis/meta_ontology/schemas/extra_entities_schema.yaml
+python etc/probes/probe_item_spec.py --schema-file wikis/meta_ontology/schemas/primary_schema.yaml --item-file wikis/meta_ontology/entities/law.yaml
 python etc/probes/probe_pipeline.py --wiki meta_ontology_self_consistency
 python etc/probes/probe_sat.py --wiki meta_ontology
 ```
@@ -17,7 +21,9 @@ python etc/probes/probe_sat.py --wiki meta_ontology
 
 | Скрипт | На какой вопрос отвечает | Время | Что пишет |
 |---|---|---|---|
-| `probe_corpus.py` | соблюдает ли корпус правила, которые репозиторий сам о себе заявляет | ~3 с | `probe_corpus.report.json`, сводка в stdout |
+| `probe_corpus.py` | соблюдает ли корпус правила, которые репозиторий сам о себе заявляет (семантика и раскладка) | ~3 с | `probe_corpus.report.json`, сводка в stdout |
+| `probe_schema_spec.py` | корректны ли элементы-схемы как декларации языка схем (необязательно — пропускается, если файлы схем не менялись) | ~ кэш | `probe_schema_spec.report.json`, сводка в stdout |
+| `probe_item_spec.py` | соответствуют ли элементы своему элементу-схеме (только спецификация схемы, без семантики) | ~1 с | `probe_item_spec.report.json`, сводка в stdout |
 | `probe_pipeline.py` | цел ли конвейер `self_consistency`, актуальны ли примеры и сгенерированные таблицы | ~2 с | `probe_pipeline.report.json`, то же в stdout |
 | `probe_sat.py` | выполнимы ли классы и экземпляры; если нет — какие файлы виноваты; чинит ли предложенная правка | ~4 с | только stdout |
 
@@ -51,12 +57,13 @@ python etc/probes/probe_sat.py --wiki meta_ontology
 
 | Группа | Коды | Источник правила |
 |---|---|---|
-| `io.*`, `yaml.*` | `io.error`, `parse_error`, `not_utf8`, `bom`, `crlf`, `duplicate_key`, `file_not_list`, `file_item_malformed`, `file_duplicate_item` | повтор ключа — нарушение «attribute values are idempotent» (`AGENTS.md`); PyYAML молча берёт последнее значение, поэтому загрузчик свой; структура `--file`-коллекции — те же требования, что у `etc/entity_ctl.py --file` |
+| `io.*`, `yaml.*` | `io.error`, `parse_error`, `not_utf8`, `bom`, `crlf`, `duplicate_key`, `file_not_list`, `file_item_malformed`, `file_duplicate_item` | повтор ключа — нарушение «attribute values are idempotent» (`item_schema` в `primary_schema.yaml`); PyYAML молча берёт последнее значение, поэтому загрузчик свой; структура `--file`-коллекции — те же требования, что у `etc/entity_ctl.py --file` |
 | `config.*` | `missing`, `missing_schema_file`, `perspective_file_missing` | `AGENTS.md`, раздел про `wiki_config.yaml` |
-| `schema.*` | `malformed_item`, `duplicate_name`, `name_without_suffix`, `extends_unresolved`, `unknown_key`, `rule_unknown_key`, `rule_unknown_type`, `rule_unknown_param_key`, `must_have_without_attribute`, `json_schema_without_attribute`, `overwrites_inherited_value` | `item_schema` в `primary_schema.yaml` (правила `hasAttribute`/`mustHaveAttribute`); правило «every relation should be specified via `{relation}_schema`»; запрет перезаписи унаследованных значений |
-| `entity.*` | `not_mapping`, `no_name`, `name_ne_filename`, `duplicate_name_in_wiki`, `kind_not_entity`, `no_schema`, `schema_unresolved`, `schema_is_not_entity_schema`, `no_definition`, `no_description`, `no_entityNamespace`, `required_attr_missing`, `must_have_attr_missing`, `attr_type_mismatch`, `name_equals_relation_name`, `necessity_unjustified`, `essential_values_not_unique`, `essential_values_not_unique_in_class`, `definitionMethod_missing`, `definitionMethod_unknown`, `shadows_base_same`, `shadows_base_divergent` | `entity_schema`, `NSEntity_schema`, правила `mustHaveAttribute` в `entity_schema` (`primary_schema.yaml`) и блоки `JSONSchema` в `extra_entities_schema.yaml`; правило «any relation cannot have the same name as an entity»; требование обоснования необходимости сущности в `entity_schema` (`AGENTS.md`, раздел «Entity creation necessity justification»; `description` должна дополнять `definition`); правило идентификации сущности по значениям существенных атрибутов (`AGENTS.md`, раздел «Entity identification by essential attributes»); уникальность на уровне класса (`essential_values_not_unique_in_class`) — тот же раздел `AGENTS.md` и `entity_schema`; правило объявления метода определения сущности (`AGENTS.md`, раздел «Entity definition method declaration»; `entity_schema`) |
-| `relation.*` | `not_mapping`, `file_outside_type_dir`, `kind_not_relation`, `no_schema`, `schema_unresolved`, `schema_is_not_relation_schema`, `dir_ne_schema`, `name_ne_filename`, `name_ne_constructed`, `domain_or_range_not_list`, `must_have_attr_missing`, `endpoint_unknown_entity`, `superclass_ne_range`, `wholeClass_ne_range`, `is_correct_false` | раскладка `relations/{relation_type}/` из `AGENTS.md`; `relation_schema`, `subclassOf_schema`, `partOf_schema`, правила `mustHaveAttribute` |
-| `sem.*` | `subclassOf_cycle`, `second_order_instantiation`, `instance_in_subclassOf_domain`, `instance_in_subclassOf_range`, `disjointness_violated_by_class`, `disjointness_violated_by_instance`, `disjoint_classes_in_subclass_relation`, `endpoint_outside_schema_domain`, `endpoint_outside_schema_range`, `guard_class_violated`, `guard_instance_violated`, `guard_whole_part_level_violated`, `instanceOf_range_not_instantiable`, `sameIdentityAs_definition_divergent`, `sameIdentityAs_description_divergent`, `sameIdentityAs_relations_divergent`, `sameIdentityAs_essentials_divergent`, `identification_optout_violated`, `entity_without_any_relation` | сущности-аксиомы базовой вики (`second order instantiation axiom`, `disjointUnionOf member subsumption axiom` и другие), `domainGuard`/`rangeGuard`, `domain`/`range` в схемах отношений, аксиома `non instantiability representation convention axiom` и `meta.admitsDirectInstances` (`NSEntity_schema`), конвенция `sameIdentityAs` «синоним/оригинал» из `AGENTS.md`, правило распространения обязательства идентификации по существенным признакам вниз по иерархии классов (`AGENTS.md`, раздел «Entity identification by essential attributes»; `entity_schema`) |
+| `schema.*` | `malformed_item`, `duplicate_name`, `name_without_suffix`, `extends_unresolved`, `kind_unresolved`, `unknown_key`, `rule_unknown_key`, `rule_unknown_type`, `rule_unknown_param_key`, `must_have_without_attribute`, `container_kind_mismatch`, `invalid_container`, `unknown_entity_root_key`, `entity_root_refinement`, `container_not_closed`, `overwrites_inherited_value` | язык схем: `item_schema` (`extraItemSchemaRules` объявляет атрибуты расширяющих элементов-схем), `entity_schema` (`JSONSchema` — закрытый канонический набор корневых имён, расширять можно только `essentialAttributes`/`accidentalAttributes`/`meta`), `relation_schema` (`relationJSONSchema` — закрытый набор имён атрибутов отношения); проверяет `probe_schema_spec.py` |
+| `item.*` | `file_error`, `file_not_list_or_item`, `no_schema`, `schema_unresolved`, `schema_kind_mismatch`, `invalid_container`, `jsonschema_missing`, `schema_violation` | соответствие элемента спецификации его схемы (слияние контейнера `JSONSchema`/`relationJSONSchema` по цепочке `extends` и валидация `jsonschema`); проверяет `probe_item_spec.py`; корпусная семантика — не здесь |
+| `entity.*` | `not_mapping`, `no_name`, `name_ne_filename`, `duplicate_name_in_wiki`, `kind_not_entity`, `no_entityNamespace`, `name_equals_relation_name`, `necessity_unjustified`, `essential_values_not_unique`, `essential_values_not_unique_in_class`, `definitionMethod_missing`, `definitionMethod_unknown`, `no_subclassOr_instanceOf`, `description_not_bullets`, `shadows_base_same`, `shadows_base_divergent` | правило «any relation cannot have the same name as an entity»; требование обоснования необходимости сущности, требование родительского отношения и правило идентификации сущности по значениям существенных атрибутов — описание `entity_schema` в `primary_schema.yaml`; уникальность на уровне класса (`essential_values_not_unique_in_class`); правило объявления метода определения сущности — `accidentalAttributes.definitionMethodStack` в `primary_schema.yaml`; формат описания сущности — свойство `description` в `primary_schema.yaml` (`description_not_bullets`: каждая непустая строка `description` — или `accidentalAttributes.description_translation` у translated-сущности — начинается с `-`); `meta.entityNamespace` и `meta.admitsDirectInstances` (`NSEntity_schema`) |
+| `relation.*` | `not_mapping`, `file_outside_type_dir`, `kind_not_relation`, `dir_ne_schema`, `name_ne_filename`, `name_ne_constructed`, `domain_or_range_not_list`, `endpoint_unknown_entity`, `superclass_ne_range`, `whole_ne_range`, `is_correct_false` | раскладка `relations/{relation_type}/` из `AGENTS.md`; согласованность `superclass`/`whole` с концами отношения; `is_correct_false` — сведение, а не нарушение |
+| `sem.*` | `subclassOf_cycle`, `second_order_instantiation`, `instance_in_subclassOf_domain`, `instance_in_subclassOf_range`, `disjointness_violated_by_class`, `disjointness_violated_by_instance`, `disjoint_classes_in_subclass_relation`, `endpoint_outside_schema_domain`, `endpoint_outside_schema_range`, `guard_class_violated`, `guard_instance_violated`, `guard_whole_part_level_violated`, `instanceOf_range_not_instantiable`, `sameIdentityAs_definition_divergent`, `sameIdentityAs_description_divergent`, `sameIdentityAs_relations_divergent`, `sameIdentityAs_essentials_divergent`, `identification_optout_violated`, `entity_without_any_relation` | сущности-аксиомы базовой вики (`second order instantiation axiom`, `disjointUnionOf member subsumption axiom` и другие), `domainGuard`/`rangeGuard`, `domain`/`range` в схемах отношений, аксиома `non instantiability representation convention axiom` и `meta.admitsDirectInstances` (`NSEntity_schema`), конвенция `sameIdentityAs` «синоним/оригинал» — описание `sameIdentityAs_schema` в `primary_schema.yaml`, правило распространения обязательства идентификации по существенным признакам вниз по иерархии классов — описание `entity_schema` в `primary_schema.yaml` |
 
 Два кода — не нарушения, а сведения: `relation.is_correct_false` (такое отношение есть) и `entity.shadows_base_*`
 (вики объявляет сущность с именем из базовой; `divergent` — содержимое при этом отличается).
@@ -69,30 +76,22 @@ python etc/probes/probe_sat.py --wiki meta_ontology
 **Как зонд толкует неоднозначные места спецификации.** Язык схем сейчас допускает разные прочтения (см. M2 в ревью),
 поэтому допущения выписаны явно:
 
-- `hasAttribute` понимается как «атрибут допустим» (может быть), `mustHaveAttribute` — как «атрибут обязателен»
-  (должен быть). Обязательность берётся из правил `mustHaveAttribute` по всей цепочке схем; у правила с
-  `attribute.oneOf` достаточно любого из перечисленных атрибутов. Для хорошо известных атрибутов (`name`, `kind`,
-  `schema`, `definition`, `description`, `domain`, `range`) остаются отдельные коды, для остальных — общий
-  `must_have_attr_missing`. Коды `no_definition`/`no_description` следуют схеме: они срабатывают только когда
-  цепочка схем сущности объявляет `mustHaveAttribute` для этого атрибута (так, `translatedEntity_schema` в русской
-  вики их не требует).
-- `required` внутри JSON-схемы обязательного атрибута делает обязательными и его вложенные ключи; у допустимого
-  (`hasAttribute`) атрибута `required` проверяется только когда атрибут фактически присутствует.
-- JSON-схема атрибута берётся из `ruleParameters.JSONSchema`, а имя атрибута — из `ruleParameters.attribute`
-  (или строкой `ruleParameters: <attribute>`). Из неё проверяются только `required` и типы `boolean`/`string`.
+- Обязательность и типы атрибутов элемента теперь выводятся из контейнера `JSONSchema`/`relationJSONSchema`
+  его схемы (слияние по цепочке `extends`) и проверяются `probe_item_spec.py`; сам `probe_corpus` этих кодов
+  (`no_definition`, `no_description`, `required_attr_missing`, `must_have_attr_missing`, `attr_type_mismatch`,
+  `schema_unresolved`, `schema_is_not_*_schema`) больше не выдаёт.
 - Экземпляр — это сущность, стоящая в `domain` хотя бы одного `instanceOf`; всё остальное — класс
   (`instance kind distinction axiom`).
 - Guard целого и части: у part-whole отношения целое — это `range` у `partOf_schema` и `domain` у `hasPart_schema`;
   если целое — экземпляр, то каждая часть обязана быть экземпляром (экземпляр-целое не может иметь часть-класс,
   иначе говоря, часть-класс вынуждает целое-класс). Проверка охватывает все схемы, наследующие `partOf_schema`
-  или `hasPart_schema`; обратное не ограничивается — у целого-класса части могут быть и классами, и экземплярами
-  (`AGENTS.md`, раздел «Whole/part abstraction-level guard»).
+  или `hasPart_schema`; обратное не ограничивается — у целого-класса части могут быть и классами, и экземплярами.
 - `disjointUnionOf` делает члены объединения подклассами объединяющего класса и попарно непересекающимися.
 - Конец отношения соответствует `domain`/`range` схемы, если в списке схемы есть он сам, его предок по `subclassOf`
   либо — для экземпляра — его класс или предок класса. `entity` в списке схемы значит «что угодно». Термин
   проходит эту проверку и тогда, когда её проходит любой термин из его класса эквивалентности по `sameIdentityAs`.
 - `sameIdentityAs` — эквивалентность: у синонима (`domain`) и оригинала (`range`) должны совпадать `definition`,
-  `description`, `essentialAttributes` и все отношения, кроме `subclassOf` (конвенция «синоним/оригинал» из `AGENTS.md`). Эквивалентность
+  `description`, `essentialAttributes` и все отношения, кроме `subclassOf` (конвенция «синоним/оригинал» — описание `sameIdentityAs_schema` в `primary_schema.yaml`). Эквивалентность
   замыкается транзитивно, а концы отношений приводятся к представителю класса эквивалентности, поэтому рёбра внутри
   класса не выглядят расхождением; `subclassOf` из сравнения исключён — двум именам одного концепта разрешено
   занимать разные таксономические позиции.
@@ -119,18 +118,67 @@ python etc/probes/probe_sat.py --wiki meta_ontology
   базовая вики — пары своего графа, производная — свои коллизии, но не переотчитывается за чисто базовую пару.
   Ребро по умолчанию `subclassOf entity` не материализуется — членами класса считаются только явно заявленные
   прямые подклассы (`subclassOf`/`superclassOf`/члены `disjointUnionOf`) и прямые экземпляры (`instanceOf`).
+- Требование родительского отношения (`entity.no_subclassOr_instanceOf`): каждая сущность, кроме корневой
+  `entity`, обязана быть доменом явного `subclassOf` или `instanceOf` (или диапазоном `superclassOf`);
+  неявных рёбер нет, а производное ребро (подразумевание члена `disjointUnionOf`) правило не удовлетворяет.
+  Translated-сущности исключены: их родителя объявляет исходная вика, и он действует в общей области действия.
 - Объявление метода определения: каждая сущность (кроме `translatedEntity_schema`) обязана нести
   `accidentalAttributes.definitionMethodStack.{имя сущности}` с непустым строковым значением
   (`entity.definitionMethod_missing`), и это значение должно быть именем существующего
   `entity definition method` — самого класса или одного из его подклассов, по объединённому
   графу базовой вики и вики (`entity.definitionMethod_unknown`).
-- Ключ схемы считается неизвестным относительно списка `KNOWN_SCHEMA_KEYS` в начале скрипта.
+- Ключ схемы считается неизвестным, если он не объявлен правилом `hasAttribute`/`mustHaveAttribute`
+  элементов-схем по цепочке `extends` (плюс структурные ключи `item_schema`).
 
 **Чего зонд не делает.** Не проверяет требования замкнутого мира вроде «у экземпляра induction law есть хотя бы одно
-`hasObservation`» (единственное такое требование, для `concern`, проверяет `probe_pipeline.py`). Файлы примеров разбирает
+`hasObservation`» (единственное такое требование, для `concern`, проверяет `probe_pipeline.py`). Структурные проверки
+элементов по их схемам переданы `probe_item_spec.py`. Файлы примеров разбирает
 только явно — через `--file …` в контексте целевой вики `--wiki`; без него, как и раньше, не трогает.
 Непересекаемость проверяет только вдоль цепочек `subclassOf`, без перебора случаев, поэтому его числа — оценка снизу;
 полную проверку делает `probe_sat.py`.
+
+## `probe_schema_spec.py`
+
+Проверяет элементы-схемы как декларации языка схем. Вход — либо `--wiki <wiki>` (файлы из `items_schema` её
+`wiki_config.yaml`), либо повторяемый `--schema-file <file>` (несколько модульных файлов схем). Правила языка
+живут в `spec_common.py`, общем с `probe_item_spec.py`:
+
+- у элемента-схемы есть уникальное имя с суффиксом `_schema`; `extends` разрешается в загруженном наборе, и `kind`
+  по цепочке — `entity` или `relation`;
+- корневые ключи элемента-схемы ограничены атрибутами, объявленными правилами `extraItemSchemaRules` его предков
+  (плюс структурные ключи `item_schema`); правило `hasAttribute`/`mustHaveAttribute` теперь описывает атрибуты
+  **расширяющих элементов-схем**, а не элементов;
+- `JSONSchema` элемента-сущности может уточнять только `essentialAttributes`, `accidentalAttributes` и `meta`
+  (и не вводить другие корневые имена элемента), `relationJSONSchema` элемента-отношения — закрытый набор имён
+  атрибутов отношения; контейнеры проверяются как JSON Schema (метасхема `jsonschema`);
+- дочерний элемент-схема не переписывает унаследованное значение (`domain`/`range`/`domainGuard`/…/`kind`).
+
+Наборы ключей языка (`spec_common.language_sets`) выводятся из корневых элементов `primary_schema.yaml`: правила
+`item_schema` дают структурные ключи элемента-схемы, `JSONSchema`-свойства `entity_schema` — корневые имена
+элемента-сущности, правила `relation_schema` (минус ключи элемента-схемы) — ключи значений отношения, которые
+вместе с `kind` образуют непереопределяемые наследуемые значения. Константы `spec_common.py` — запасное зеркало
+для запусков, где этих корней нет в реестре (`--schema-file` без `primary_schema.yaml`). `ENTITY_REFINABLE_KEYS`
+остаётся политикой в коде: ограничение заявлено прозой (описание правила `JSONSchema` у `entity_schema`
+в `primary_schema.yaml`) и машиночитаемо в языке схем не выражено.
+
+Зонд самокэшируется: в отчёт `probe_schema_spec.report.json` пишутся SHA-256 всех входных файлов, и если набор и
+хеши не изменились с прошлого запуска, проверка пропускается, а прошлый отчёт переиспользуется (в `wiki_ctl lint`
+это бесплатно для неизменной схемы). `--full` и смена набора входов заставляют пересчитать.
+
+## `probe_item_spec.py`
+
+Проверяет элементы **только по спецификации их схемы** (без корпусной семантики: концы, guard-ы, идентичность,
+непересекаемость, имена файлов — за `probe_corpus.py`, `probe_sat.py`, `probe_pipeline.py`). Вход — `--wiki <wiki>`
+(схемы из `items_schema` плюс `entities/*.yaml` и `relations/*/*.yaml`) либо `--schema-file`… вместе с
+`--item-file`… (один элемент или YAML-список, как `examples/*.yaml`).
+
+Для каждого элемента по цепочке `extends` его схемы глубоко сливается контейнер `JSONSchema` (сущность) или
+`relationJSONSchema` (отношение) — `properties` сливаются рекурсивно, `required` объединяются — и элемент
+валидируется библиотекой `jsonschema`: закрытый набор корневых атрибутов, обязательные, альтернатива
+`name`/`constructedNameTemplate`, вложенные типы и обязательные ключи. Коды: `item.schema_unresolved`,
+`item.schema_kind_mismatch`, `item.invalid_container`, `item.schema_violation` (с путём и сообщением) и файловые
+`item.file_error`/`item.file_not_list_or_item`. Запись элемента, несущая `extends` (или имя `*_schema` без `schema`),
+считается элементом-схемой и проверяется правилами `probe_schema_spec.py`.
 
 ## `probe_pipeline.py`
 
@@ -171,7 +219,6 @@ python etc/probes/probe_sat.py --wiki meta_ontology
 | `A disjointWith B` | ¬A ∨ ¬B |
 | `C disjointUnionOf M1, …, Mn` | ¬C ∨ M1 ∨ … ∨ Mn; ¬Mi ∨ C для каждого члена; ¬Mi ∨ ¬Mj для каждой пары |
 | `A sameIdentityAs B`, оба класса | ¬A ∨ B и ¬B ∨ A |
-| правило `AGENTS.md` «all entities are subclass of `entity`» | ¬A ∨ entity для каждого класса |
 | `x instanceOf A, B` | проверяется выполнимость A ∧ B вместе со всеми дизъюнктами выше |
 
 Класс невыполним, если вместе с остальными утверждениями у него не может быть ни одного экземпляра. Экземпляр

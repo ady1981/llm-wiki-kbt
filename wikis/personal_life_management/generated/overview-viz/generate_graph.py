@@ -45,10 +45,12 @@ REQUIREMENTS:
   reference --subclassOf--> abstract --disjointUnionOf--> entity`. A personal-life
   entity is never dropped merely because it is an instance, and it is never left
   dangling: when no directed path to `entity` exists through the actual
-  dependency relations, the implicit default `subclassOf entity` (AGENTS.md: all
-  entities are subclasses of `entity`) is materialized as an edge so the node
-  joins the tree (this applies to an own entity that only carries `partOf` links
-  and no dependency relation).
+  dependency relations, an implicit `subclassOf entity` visualization edge is
+  added so the node joins the tree (this applies to an own entity that only
+  carries `partOf` links and no dependency relation). Under the `entity_schema`
+  description (primary_schema.yaml) every
+  entity already reaches `entity` through an explicit `subclassOf`/`instanceOf`
+  relation, so this edge is a visualization-only fallback.
 - EVERY instance (`instanceOf` domain) MUST be rendered BELOW its class
   (`instanceOf` range) in the vertical hierarchy. `compute_levels` treats
   `instanceOf` like any other dependency edge, classes dropped by the instance
@@ -817,12 +819,12 @@ def ensure_own_paths_to_entity(entities, relations):
     `personal information management frame of reference --instanceOf--> frame of
     reference --subclassOf--> abstract --disjointUnionOf--> entity`.
 
-    Every entity is a subclass of `entity` by default (AGENTS.md). This makes
-    the default explicit in the visualization: for each own-namespace entity with
+    Every entity reaches `entity` through an explicit `subclassOf`/`instanceOf`
+    relation (the `entity_schema` description in primary_schema.yaml). This visualizes that: for each own-namespace entity with
     no directed path to `entity` through the actual relations, one implicit
-    `subclassOf entity` edge is added so no own node is left dangling. Returns
-    `(relations, added)` where `added` names the entities that received such an
-    edge.
+    `subclassOf entity` visualization edge is added so no own node is left
+    dangling. Returns `(relations, added)` where `added` names the entities that
+    received such an edge.
     """
     if "entity" not in entities:
         return relations, []
@@ -901,7 +903,8 @@ def restore_instance_classes(entities, relations, all_entities):
 def containment_pairs(entities, relations, part_of_family):
     """Return unique `(part, whole)` pairs for rendered partOf-family relations.
 
-    The part is the relation `domain`, the whole the `range` (AGENTS.md: for
+    The part is the relation `domain`, the whole the `range` (the
+    `partOf_schema`/`hasPart_schema` descriptions in primary_schema.yaml: for
     `{part} {relation} {whole}` the relation is read part -> whole). Only
     relations whose endpoints are both rendered contribute, so containment
     orders the hierarchy without ever pulling in a new node.

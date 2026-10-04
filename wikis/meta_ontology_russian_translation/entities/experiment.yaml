@@ -1,10 +1,11 @@
 name: experiment
 schema: translatedEntity_schema
 kind: entity
-name_translation: эксперимент
-definition_translation: |
-  Контролируемое событие, в котором исследователь манипулирует переменными (причинами) для наблюдения следствий, проводимое для проверки гипотезы или установления причинных связей.
-description_translation: |
-  - Реализует `experimental research` (отношение implements)
-  - Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `experiment` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `experimental research` через элемент отношения `{instance} instanceDependsOn {instance}`
-  - Эксперимент — это процедура, проводимая для подтверждения или опровержения гипотезы; он всегда опирается на воспроизводимую процедуру и логический анализ результатов ([Wikipedia: "Experiment"](https://en.wikipedia.org/wiki/Experiment))
+accidentalAttributes:
+  name_translation: эксперимент
+  definition_translation: |
+    Контролируемое событие, в котором исследователь манипулирует переменными (причинами) для наблюдения следствий, проводимое для проверки гипотезы или установления причинных связей.
+  description_translation: |
+    - Реализует `experimental research` (отношение implements)
+    - Guard (зависимость экземпляра): `dependsOn` существует только на уровне класса, поэтому экземпляр `experiment` ОБЯЗАН утверждать свою экзистенциальную зависимость от экземпляра `experimental research` через элемент отношения `{instance} instanceDependsOn {instance}`
+    - Эксперимент — это процедура, проводимая для подтверждения или опровержения гипотезы; он всегда опирается на воспроизводимую процедуру и логический анализ результатов ([Wikipedia: "Experiment"](https://en.wikipedia.org/wiki/Experiment))

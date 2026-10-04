@@ -24,7 +24,6 @@ from pathlib import Path
 import yaml
 
 DEFAULT_BLAME = ("law", "phenomenon")
-ENTITY_RULE = "AGENTS.md: every entity is a subclass of `entity` by default"
 SC = "meta_ontology_self_consistency"   # the fixed second input: its instances share the ontology
 
 
@@ -133,9 +132,6 @@ class Theory:
 
 def build(rels, classes):
     t = Theory()
-    for c in sorted(classes):
-        if c != "entity":
-            t.add(ENTITY_RULE, (c, False), ("entity", True))
     for kind, dom, rng, src in rels:
         if kind == "subclassOf":
             for a in dom:

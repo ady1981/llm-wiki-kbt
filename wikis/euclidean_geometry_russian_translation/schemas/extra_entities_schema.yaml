@@ -5,22 +5,47 @@
     - An entity schema for euclidean geometry entities that carry Russian translations of their name, definition and description
     - A translated entity is the same concept as the euclidean_geometry entity of the same name; it only adds the annotative
       accidental attributes `name_translation`, `definition_translation` and `description_translation`
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: name_translation
-        JSONSchema:
-          description: The Russian translation of the entity name.
-          type: string
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: definition_translation
-        JSONSchema:
-          description: The Russian translation of the entity definition.
-          type: string
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: description_translation
-        JSONSchema:
-          description: The Russian translation of the entity description.
-          type: string
+  JSONSchema:
+    type: object
+    properties:
+      name:
+        type: string
+      constructedNameTemplate:
+        type: string
+      kind:
+        const: entity
+      schema:
+        type: string
+      definition:
+        type: string
+      description:
+        type: string
+      essentialAttributes:
+        type: object
+        additionalProperties: true
+      accidentalAttributes:
+        type: object
+        description: The annotative translation attributes and any base accidental attributes.
+        required:
+          - name_translation
+          - definition_translation
+          - description_translation
+        properties:
+          name_translation:
+            type: string
+            description: The Russian translation of the entity name.
+          definition_translation:
+            type: string
+            description: The Russian translation of the entity definition.
+          description_translation:
+            type: string
+            description: The Russian translation of the entity description.
+        additionalProperties: true
+      meta:
+        type: object
+        additionalProperties: true
+    anyOf:
+      - required: [name]
+      - required: [constructedNameTemplate]
+    required: [kind, schema, accidentalAttributes]
+    additionalProperties: false

@@ -3,48 +3,41 @@
   description: |
     - An entity schema for a geometric object — an ideal, non-spatiotemporal object studied by Euclidean plane geometry
     - Objects are idealizations: physical drawings and measurements only approximate them
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          description: The essential attributes of a geometric object under the euclidean geometry perspective of consideration
-          type: object
-          required:
-            - isSpatiotemporal
-          properties:
-            isSpatiotemporal:
-              type: boolean
-              description: Whether the object exists in space and time; false for ideal geometric objects.
-            isIdealized:
-              type: boolean
-              description: Whether the object is an idealization rather than a physical object.
-          additionalProperties: true
-
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        description: The essential attributes of a geometric object under the euclidean geometry perspective of consideration
+        type: object
+        required:
+        - isSpatiotemporal
+        properties:
+          isSpatiotemporal:
+            type: boolean
+            description: Whether the object exists in space and time; false for ideal geometric objects.
+          isIdealized:
+            type: boolean
+            description: Whether the object is an idealization rather than a physical object.
+        additionalProperties: true
 - name: geometric_primitive_schema
   extends: geometric_object_schema
   description: |
     - An entity schema for an undefined geometric primitive — a point, a line, or a plane
     - Primitives are introduced without definition and governed by the postulates
-
 - name: geometric_figure_schema
   extends: geometric_object_schema
   description: |
     - An entity schema for a composite geometric figure — a segment, an angle, a triangle, or a circle
     - Figures are built from primitives and bounded by them
-
 - name: geometricInstanceNamingInstruction_schema
   extends: instruction_schema
   description: |
     - An entity schema for a wiki-local instruction that directs how the canonical instance name (`canonicalInstanceName`) of a geometric instance is constructed from the canonical names of its constituent geometric objects
-  extraItemSchemaRules:
-    - ruleType: mustHaveAttribute
-      ruleParameters:
-        attribute: essentialAttributes
-        JSONSchema:
-          required:
-            - derivesNameFromConstituents
-          properties:
-            derivesNameFromConstituents:
-              type: boolean
-              description: Whether the instruction directs that an instance's canonical name be derived from the canonical names of its constituent objects.
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - derivesNameFromConstituents
+        properties:
+          derivesNameFromConstituents:
+            type: boolean
+            description: Whether the instruction directs that an instance's canonical name be derived from the canonical names of its constituent objects.

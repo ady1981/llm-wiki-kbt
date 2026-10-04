@@ -185,40 +185,21 @@ def merge_file_items(wikis, wiki_name, file_arg):
 
 
 # ---------- schemas -------------------------------------------------------------------
-KNOWN_SCHEMA_KEYS = {
-    "name", "extends", "kind", "description", "extraItemSchemaRules", "itemSchemaRulesExamples",
-    "domain", "range", "domainGuard", "rangeGuard", "isTransitive", "isSymmetric", "isFunctional",
-    "isInverseFunctional", "aggregationType", "name_translation",
-}
-KNOWN_RULE_KEYS = {"ruleType", "ruleParameters", "description", "example"}
-KNOWN_RULE_PARAM_KEYS = {"attribute", "JSONSchema", "description"}
-# `hasAttribute` is permissive (the item may carry the attribute); `mustHaveAttribute` is
-# obligatory (the item must carry it). The other two are meta-rules of the schema language.
-KNOWN_RULE_TYPES = {"hasAttribute", "mustHaveAttribute",
-                    "allowExtraRuleParameterJSONSchema", "allowExtraDatatypeAttributes"}
-# Attributes whose presence the per-item checks below already enforce with a dedicated finding
-# code; the generic must-have sweep skips them to avoid reporting the same gap twice.
-ENTITY_SPECIFIC = {"name", "constructedNameTemplate", "kind", "schema", "definition", "description"}
-RELATION_SPECIFIC = {"name", "constructedNameTemplate", "kind", "schema", "domain", "range"}
-
-
+# Schema-language validation (root keys, rule well-formedness, container shape, the closed
+# item attribute set) is owned by `probe_schema_spec.py`; here the schemas are loaded only to
+# resolve item semantics (guards, domain/range, translation detection).
 def load_schemas(paths):
     schemas = {}
     for p in paths:
         fp = ROOT / p
         if not fp.exists():
-            add("config.missing_schema_file", p)
             continue
         data = load(fp) or []
         for item in data:
             if not isinstance(item, dict) or "name" not in item:
-                add("schema.malformed_item", f"{p}: {str(item)[:80]}")
                 continue
-            n = item["name"]
-            if n in schemas and schemas[n]["__file"] != p:
-                add("schema.duplicate_name", f"{n}: {schemas[n]['__file']} and {p}")
             item["__file"] = p
-            schemas[n] = item
+            schemas.setdefault(item["name"], item)
     return schemas
 
 
@@ -242,100 +223,16 @@ def resolved(schemas, name, key):
     return None
 
 
-def rule_attributes(rp):
-    """Attribute names governed by a rule's `ruleParameters`; `oneOf` yields its alternatives."""
-    if isinstance(rp, str):
-        return [rp]
-    if not isinstance(rp, dict):
-        return None
-    attr = rp.get("attribute")
-    if isinstance(attr, str):
-        return [attr]
-    if isinstance(attr, dict) and isinstance(attr.get("oneOf"), list):
-        return [a for a in attr["oneOf"] if isinstance(a, str)]
-    return None
-
-
-def must_have_rules(schemas, name):
-    """(owner schema, attribute names, one_of) for every `mustHaveAttribute` rule in the chain.
-    `one_of` is True when the rule is an `attribute.oneOf` alternation (at least one is required)."""
-    out = []
+def requires_translation(schemas, name):
+    """True when a schema chain requires `accidentalAttributes.name_translation`."""
     for s in chain(schemas, name):
-        for r in s.get("extraItemSchemaRules") or []:
-            if r.get("ruleType") != "mustHaveAttribute":
-                continue
-            rp = r.get("ruleParameters")
-            attrs = rule_attributes(rp)
-            if not attrs:
-                continue
-            out.append((s["name"], attrs, isinstance(rp, dict) and isinstance(rp.get("attribute"), dict)))
-    return out
-
-
-def present(v):
-    """A required attribute counts as carried when non-null and, for strings, non-blank."""
-    if v is None:
-        return False
-    if isinstance(v, str):
-        return v.strip() != ""
-    return True
-
-
-def satisfies(item, attrs, one_of):
-    if one_of:
-        return any(present(item.get(a)) for a in attrs)
-    return all(present(item.get(a)) for a in attrs)
-
-
-def schema_requires(schemas, name, attr):
-    """True when the schema chain declares a `mustHaveAttribute` rule for `attr`."""
-    for _owner, attrs, _one_of in must_have_rules(schemas, name):
-        if attr in attrs:
+        js = s.get("JSONSchema")
+        if not isinstance(js, dict):
+            continue
+        aa = (js.get("properties") or {}).get("accidentalAttributes")
+        if isinstance(aa, dict) and "name_translation" in (aa.get("required") or []):
             return True
     return False
-
-
-def lint_schemas(schemas, only_under=None):
-    """Lint schema items; `only_under` restricts reporting to schemas declared under that path
-    (a wiki that imports the base schemas must not report the base findings a second time)."""
-    for n, s in schemas.items():
-        f = s["__file"]
-        if only_under and only_under not in f:
-            continue
-        if not n.endswith("_schema"):
-            add("schema.name_without_suffix", f"{f}: {n}")
-        ext = s.get("extends")
-        if ext and ext not in schemas:
-            add("schema.extends_unresolved", f"{f}: {n} extends {ext}")
-        for k in s:
-            if k not in KNOWN_SCHEMA_KEYS and not k.startswith("__"):
-                add("schema.unknown_key", f"{f}: {n}.{k}")
-        for r in s.get("extraItemSchemaRules") or []:
-            for k in r:
-                if k not in KNOWN_RULE_KEYS:
-                    add("schema.rule_unknown_key", f"{f}: {n} rule key '{k}'")
-            rt = r.get("ruleType")
-            if rt not in KNOWN_RULE_TYPES:
-                add("schema.rule_unknown_type", f"{f}: {n} ruleType {rt!r}")
-            rp = r.get("ruleParameters")
-            if isinstance(rp, dict):
-                for k in rp:
-                    if k not in KNOWN_RULE_PARAM_KEYS:
-                        add("schema.rule_unknown_param_key", f"{f}: {n} rule parameter key '{k}'")
-                if "JSONSchema" in rp and rule_attributes(rp) is None:
-                    add("schema.json_schema_without_attribute", f"{f}: {n}")
-            if rt == "mustHaveAttribute" and not rule_attributes(rp):
-                add("schema.must_have_without_attribute", f"{f}: {n}")
-        # idempotency: a child must not overwrite a value defined by an ancestor
-        ch = chain(schemas, n)
-        for key in ("domain", "range", "domainGuard", "rangeGuard", "isTransitive", "isSymmetric",
-                    "isFunctional", "isInverseFunctional", "aggregationType", "kind"):
-            if key in s:
-                for anc in ch[1:]:
-                    if key in anc and anc[key] != s[key]:
-                        add("schema.overwrites_inherited_value",
-                            f"{f}: {n}.{key}={s[key]!r} overwrites {anc['name']}.{key}={anc[key]!r}")
-                        break
 
 
 # ---------- wiki loading --------------------------------------------------------------
@@ -491,18 +388,17 @@ def main():
         schema_paths = cfg.get("items_schema") or []
         schemas = load_schemas(schema_paths)
         w["schemas"] = schemas
-        lint_schemas(schemas, only_under=f"wikis/{wname}/")
 
         # A translated entity restates a same-named entity of its origin wiki through
         # annotative translation attributes only; it is connected through the origin
         # wiki's relation items and is not a divergent shadow. Any entity schema whose
-        # chain requires `name_translation` marks a translated restatement — the base
-        # `translatedEntity_schema` and the wiki-local variants
-        # (`translatedGeometryEntity_schema`, `translatedPersonalLifeEntity_schema`) alike.
+        # `JSONSchema` chain requires `accidentalAttributes.name_translation` marks a
+        # translated restatement — the base `translatedEntity_schema` and the wiki-local
+        # variants (`translatedGeometryEntity_schema`, `translatedPersonalLifeEntity_schema`) alike.
         w["translated"] = {
             nm for nm, e in w["entities"].items()
             if e.get("schema") in schemas
-            and schema_requires(schemas, e["schema"], "name_translation")
+            and requires_translation(schemas, e["schema"])
         }
 
         # the perspective instance is resolved in the wiki's own `entities/` first,
@@ -541,12 +437,6 @@ def main():
             if e.get("kind") != "entity":
                 add("entity.kind_not_entity", f"{f}: kind={e.get('kind')!r}")
             sch = e.get("schema")
-            requires_definition = bool(sch in schemas and schema_requires(schemas, sch, "definition"))
-            requires_description = bool(sch in schemas and schema_requires(schemas, sch, "description"))
-            if not e.get("definition") and (requires_definition or not sch):
-                add("entity.no_definition", f)
-            if not e.get("description") and (requires_description or not sch):
-                add("entity.no_description", f)
             # entity-creation necessity: the entity must carry extra specific information,
             # either via a non-empty `essentialAttributes` or via a `description` that
             # supplements the definition (translated entities restate a justified base entity)
@@ -557,51 +447,30 @@ def main():
                 justified = bool(ea) or (bool(desc) and desc != defn)
                 if not justified:
                     add("entity.necessity_unjustified", f)
-            if not sch:
-                add("entity.no_schema", f)
-            elif sch not in schemas:
-                add("entity.schema_unresolved", f"{f}: {sch}")
-            else:
-                if resolved(schemas, sch, "kind") != "entity":
-                    add("entity.schema_is_not_entity_schema", f"{f}: {sch}")
+            # entity description format: every non-empty line of the description is a
+            # `-` bullet (the `description` property description in
+            # `primary_schema.yaml`); a translated entity carries its description in
+            # `accidentalAttributes.description_translation`, where the same format applies
+            fmt_texts = []
+            if isinstance(e.get("description"), str):
+                fmt_texts.append(("description", e["description"]))
+            if nm in w["translated"]:
+                dt = wc.accidental_attributes_of(e).get("description_translation")
+                if isinstance(dt, str):
+                    fmt_texts.append(("accidentalAttributes.description_translation", dt))
+            for fmt_field, fmt_text in fmt_texts:
+                bad_line = next((ln for ln in fmt_text.splitlines()
+                                 if ln.strip() and not ln.lstrip().startswith("-")), None)
+                if bad_line is not None:
+                    add("entity.description_not_bullets",
+                        f"{f}: {nm}: {fmt_field} line {bad_line.strip()[:60]!r} "
+                        f"does not begin with '-'")
+            if sch and sch in schemas:
                 names = [s["name"] for s in chain(schemas, sch)]
                 if "NSEntity_schema" in names:
                     ns = wc.meta_of(e).get("entityNamespace")
                     if not ns:
                         add("entity.no_entityNamespace", f)
-                # required nested keys of an attribute: `hasAttribute` is permissive, so its
-                # `required` applies only when the attribute is actually carried, while
-                # `mustHaveAttribute` makes both the attribute and its `required` keys obligatory
-                for s in chain(schemas, sch):
-                    for r in s.get("extraItemSchemaRules") or []:
-                        rt = r.get("ruleType")
-                        rp = r.get("ruleParameters")
-                        if not isinstance(rp, dict):
-                            continue
-                        js = rp.get("JSONSchema")
-                        attr = rp.get("attribute")
-                        if not isinstance(js, dict) or not isinstance(attr, str):
-                            continue
-                        val = e.get(attr)
-                        if rt == "hasAttribute" and not present(val):
-                            continue
-                        for req in js.get("required") or []:
-                            if not isinstance(val, dict) or req not in val:
-                                add("entity.required_attr_missing",
-                                    f"{f}: {attr}.{req} required by {s['name']}")
-                        if isinstance(val, dict):
-                            for pk, pv in (js.get("properties") or {}).items():
-                                if pk in val and pv.get("type") == "boolean" and not isinstance(val[pk], bool):
-                                    add("entity.attr_type_mismatch", f"{f}: {attr}.{pk}={val[pk]!r} not boolean")
-                                if pk in val and pv.get("type") == "string" and not isinstance(val[pk], str):
-                                    add("entity.attr_type_mismatch", f"{f}: {attr}.{pk}={val[pk]!r} not string")
-                # top-level must-have attributes, beyond those checked with a dedicated code above
-                for owner, attrs, one_of in must_have_rules(schemas, sch):
-                    if set(attrs) <= ENTITY_SPECIFIC:
-                        continue
-                    if not satisfies(e, attrs, one_of):
-                        add("entity.must_have_attr_missing",
-                            f"{f}: {'/'.join(attrs)} required by {owner}")
             if nm in rel_names:
                 add("entity.name_equals_relation_name", f"{f}: {nm}")
             if wname != BASE and nm in base["entities"] and nm not in w["translated"]:
@@ -624,20 +493,7 @@ def main():
             if r.get("kind") != "relation":
                 add("relation.kind_not_relation", f"{f}: kind={r.get('kind')!r}")
             if not sch:
-                add("relation.no_schema", f)
                 continue
-            if sch not in schemas:
-                add("relation.schema_unresolved", f"{f}: {sch}")
-            elif resolved(schemas, sch, "kind") != "relation":
-                add("relation.schema_is_not_relation_schema", f"{f}: {sch}")
-            if sch in schemas:
-                # top-level must-have attributes, beyond those checked with a dedicated code below
-                for owner, attrs, one_of in must_have_rules(schemas, sch):
-                    if set(attrs) <= RELATION_SPECIFIC:
-                        continue
-                    if not satisfies(r, attrs, one_of):
-                        add("relation.must_have_attr_missing",
-                            f"{f}: {'/'.join(attrs)} required by {owner}")
             rtype = sch[:-7] if sch.endswith("_schema") else sch
             if rtype != r["__dir"]:
                 add("relation.dir_ne_schema", f"{f}: schema={sch}")
@@ -660,12 +516,12 @@ def main():
                             "conceptuallyContainedIn", "spatiallyLocatedIn")
             inverse_part = ("hasPart", "hasCompositionalPart", "hasConceptualPart",
                             "hasSpatialPart", "hasStructuralPart")
-            if "wholeClass" in r:
-                # wholeClass names the whole: the `range` on forward part relations,
+            if "whole" in r:
+                # whole names the whole: the `range` on forward part relations,
                 # the `domain` on backward-directional has*Part relations
                 mirror = d if rtype in inverse_part else g
-                if sorted(map(str, as_list(r["wholeClass"]))) != sorted(map(str, mirror)):
-                    add("relation.wholeClass_ne_range", f)
+                if sorted(map(str, as_list(r["whole"]))) != sorted(map(str, mirror)):
+                    add("relation.whole_ne_range", f)
             if r.get("is_correct") is False:
                 add("relation.is_correct_false", f)
             if rtype == "instanceOf":
@@ -752,6 +608,27 @@ def main():
             else:
                 add("entity.definitionMethod_missing",
                     f"{e['__file']}: accidentalAttributes.definitionMethodStack.{nm}")
+
+        # entity parent relation requirement: every entity except the root `entity` must be
+        # the domain of an explicit `subclassOf` or `instanceOf` item (or the range of a
+        # `superclassOf` item). No parent edge is synthesized, and a derived edge (the
+        # `disjointUnionOf` member subsumption folded into `sub`) does not satisfy the rule,
+        # so the explicit parents are collected from the scope relation items by type.
+        # Translated entities restate a base entity whose parent the origin wiki declares
+        # and are exempt.
+        explicit_parent = set()
+        for scope_name in w["scope"]:
+            for r in wikis[scope_name]["relations"]:
+                rtype = r.get("__dir")
+                if rtype in ("subclassOf", "instanceOf"):
+                    explicit_parent.update(map(str, as_list(r.get("domain"))))
+                elif rtype == "superclassOf":
+                    explicit_parent.update(map(str, as_list(r.get("range"))))
+        for nm, e in w["entities"].items():
+            if nm in w["translated"] or nm == wc.DEFAULT_SUPERCLASS:
+                continue
+            if nm not in explicit_parent:
+                add("entity.no_subclassOr_instanceOf", f"{e['__file']}: {nm}")
 
         # Report only what this wiki itself asserts: every wiki is evaluated on the graph of
         # its scope, and the scope findings must not be counted again for each member wiki.
@@ -951,8 +828,8 @@ def main():
         # wiki reports the pairs of its own graph, and a derived wiki never re-reports a
         # base-internal pair. The same declared-value comparison applies: the flag is
         # normalised away, a `sameIdentityAs` identity group counts once (collapsed through
-        # `reps`) and a translated entity is excluded. The default `subclassOf entity` edges
-        # are not materialised (the same explicit graph every other check of the loop uses),
+        # `reps`) and a translated entity is excluded. No default `subclassOf entity`
+        # edge is materialised (the same explicit graph every other check of the loop uses),
         # so a class's members are its explicitly asserted direct subclasses and instances.
         direct_children = defaultdict(set)   # class -> direct subclass entities
         for child, parents in sub.items():

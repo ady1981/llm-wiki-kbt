@@ -222,8 +222,9 @@ rows = set(re.findall(r"^\|\s*`?([^|`]+?)`?\s*\|", wd, re.M))
 out["wikidata_entities_with_QID"] = len(with_qid)
 out["wikidata_QID_entities_missing_from_table"] = sorted(n for n in with_qid if n not in wd)
 # A sameIdentityAs synonym is the same concept as its origin and carries completely
-# equal essentialAttributes (AGENTS.md), so a QID shared within one equivalence class
-# is expected, not a conflict; only distinct identity classes sharing a QID are.
+# equal essentialAttributes (the sameIdentityAs_schema description in
+# primary_schema.yaml), so a QID shared within one equivalence class is expected,
+# not a conflict; only distinct identity classes sharing a QID are.
 _sid_parent = {}
 
 

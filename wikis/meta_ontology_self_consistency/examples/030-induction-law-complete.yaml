@@ -4,17 +4,6 @@
   definition: The observation of a white swan at Lake Zurich on 2024-01-15
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
-  essentialFeatures:
-    isIndividualCase: true
-    observedProperty: swan_color
-    observedValue: white
-    species: Cygnus olor
-    location: Lake Zurich
-    observationDate: '2024-01-15'
-  accidentalFeatures:
-    observer: Dr. Maria Schmidt
-    weatherConditions: clear, 5°C
-    timeOfDay: '10:30'
 
 - name: swan_observation_2
   kind: entity
@@ -22,17 +11,6 @@
   definition: The observation of a white swan at Lake Geneva on 2024-02-20
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
-  essentialFeatures:
-    isIndividualCase: true
-    observedProperty: swan_color
-    observedValue: white
-    species: Cygnus olor
-    location: Lake Geneva
-    observationDate: '2024-02-20'
-  accidentalFeatures:
-    observer: Prof. Hans Weber
-    weatherConditions: cloudy, 8°C
-    timeOfDay: '14:15'
 
 - name: swan_observation_3
   kind: entity
@@ -40,17 +18,6 @@
   definition: The observation of a white swan at Lake Constance on 2024-03-10
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
-  essentialFeatures:
-    isIndividualCase: true
-    observedProperty: swan_color
-    observedValue: white
-    species: Cygnus olor
-    location: Lake Constance
-    observationDate: '2024-03-10'
-  accidentalFeatures:
-    observer: Dr. Anna Mueller
-    weatherConditions: sunny, 12°C
-    timeOfDay: '09:45'
 
 - name: all_observed_swans_are_white_premise_1
   kind: entity
@@ -150,18 +117,6 @@
     - Established through enumerative induction from observations
     - Must have hasObservation links to supporting observations (Guard 2)
     - Must have appliesInferencePrinciple link to induction principle (Guard 3)
-  essentialFeatures:
-    generalizedEssentialAttributes:
-      - swan_color
-      - species
-    lawStatement: All swans (Cygnus olor) are white
-    inductionType: enumerative
-    numberOfSupportingObservations: 3
-  accidentalFeatures:
-    establishedDate: '2024-03-15'
-    establishedBy: Dr. Maria Schmidt
-    confidenceLevel: moderate
-    knownCounterexamples: None observed in European lakes 2024
 
 - name: all_swans_are_white_induction_law instanceOf induction law
   kind: relation
@@ -257,19 +212,6 @@
   definition: Kepler's first law of planetary motion — planets orbit the Sun in ellipses with the Sun at one focus, historically induced from Tycho Brahe's observational data
   description: |
     - Historically established through eliminative induction from observational data
-  essentialFeatures:
-    generalizedEssentialAttributes:
-      - orbital_shape
-      - focal_point
-      - orbital_period
-      - semi_major_axis
-    lawStatement: Planets orbit the Sun in ellipses with the Sun at one focus
-    inductionType: eliminative_induction
-    numberOfSupportingObservations: multiple planetary positions over years
-  accidentalFeatures:
-    historicalOrigin: Johannes Kepler, 1609
-    basedOnDataFrom: Tycho Brahe's observations
-    supersededBy: Newton's law of universal gravitation (as deductive law)
 
 - name: kepler_first_law_induction_law instanceOf induction law
   kind: relation
@@ -301,19 +243,6 @@
   definition: Ohm's law — the current through a conductor between two points is directly proportional to the voltage across the two points, induced from experimental measurements
   description: |
     - Established through experimental induction from controlled measurements
-  essentialFeatures:
-    generalizedEssentialAttributes:
-      - voltage
-      - current
-      - resistance
-      - proportionality_constant
-    lawStatement: V = I × R (Voltage = Current × Resistance)
-    inductionType: experimental_induction
-    numberOfSupportingObservations: multiple controlled measurements
-  accidentalFeatures:
-    historicalOrigin: Georg Ohm, 1827
-    experimentalConditions: constant temperature, metallic conductors
-    domainOfValidity: ohmic materials at constant temperature
 
 - name: ohm_law_induction_law instanceOf induction law
   kind: relation

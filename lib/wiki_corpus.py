@@ -27,7 +27,8 @@ An instance (the domain of an `instanceOf` item) is linked to its
 `instanceOf` classes by the same edge map the `subclassOf` items use: the
 `instanceOf` edges live in `edges`, so the parents of an instance are its
 `instanceOf` classes and every parent-chain walk reaches them uniformly.
-Instances get no default `subclassOf entity` edge.
+No parent edge is synthesized: an entity's parents are only those asserted
+by explicit relation items (the root `entity` has none).
 
 Semantics of the attribute calculation
 --------------------------------------
@@ -195,11 +196,11 @@ def scoped_subclass_map(wikis, scope, file_items=None):
     """Edge maps of the scope: merged parent edges, `instanceOf` edges and instances.
 
     The first map links each entity name to its direct parents in scope:
-    explicit `subclassOf` items plus the AGENTS.md default rule: every class
-    entity is a subclass of `entity` by default. An instance (the domain of
-    an `instanceOf` item) is linked to its `instanceOf` classes instead — it
-    gets no default edge, and the `instanceOf` edges let both `expand` and
-    `get_classes` walk from the instance up its class chain.
+    the explicitly asserted `subclassOf` items (no parent edge is
+    synthesized — the root `entity` has none). An instance (the domain of
+    an `instanceOf` item) is linked to its `instanceOf` classes instead, and
+    the `instanceOf` edges let both `expand` and `get_classes` walk from the
+    instance up its class chain.
     The second map links each instance to its `instanceOf` classes only;
     `expand` uses it to append the `instanceOfClass` field of an instance.
     The third value is the set of instance names (the domains of the
@@ -231,14 +232,6 @@ def scoped_subclass_map(wikis, scope, file_items=None):
                 add_subclass_edges(item, edges)
             elif rtype == "instanceOf":
                 add_instance_edges(item, edges, instances, instance_edges)
-    for wname in scope:
-        for name in wikis[wname]["entities"]:
-            if name != DEFAULT_SUPERCLASS and name not in instances:
-                edges.setdefault(name, set()).add(DEFAULT_SUPERCLASS)
-    if file_items is not None:
-        for name in file_items["entities"]:
-            if name != DEFAULT_SUPERCLASS and name not in instances:
-                edges.setdefault(name, set()).add(DEFAULT_SUPERCLASS)
     return edges, instance_edges, instances
 
 
@@ -381,7 +374,7 @@ def identification_comparison_values(item):
     """Essential attribute values with the identification flag normalised away.
 
     The flag is effective on every compared entity, so it is not part of the
-    comparison (AGENTS.md, `Entity identification by essential attributes`).
+    comparison (the `entity_schema` description in `primary_schema.yaml`).
     """
     return {k: v for k, v in essential_attributes_of(item).items()
             if k != IDENTIFICATION_FLAG}
@@ -452,6 +445,77 @@ def inherited_values(chain, registry, data):
     return fills
 
 
+# the JSON Schema container key on a schema item, selected by the item kind
+ITEM_SCHEMA_CONTAINER = {"entity": "JSONSchema", "relation": "relationJSONSchema"}
+
+
+def resolved_kind(registry, chain):
+    """The `kind` of a schema chain (nearest first wins); None when none declares it."""
+    for name in chain:
+        item = registry.get(name)
+        if isinstance(item, dict) and item.get("kind"):
+            return item["kind"]
+    return None
+
+
+def merge_schema_containers(base, overlay):
+    """Deep-merge two JSON Schema containers along an `extends` chain.
+
+    Nested maps merge recursively; the `required` and `anyOf` lists are unioned
+    (a schema may only add obligations); any other value is taken from the child.
+    Conflicting scalar values are not rejected here — they are reported by the
+    schema-specification probe — the merged effective schema simply lets the child
+    value win.
+    """
+    if not isinstance(base, dict) or not isinstance(overlay, dict):
+        return copy.deepcopy(overlay)
+    out = copy.deepcopy(base)
+    for key, value in overlay.items():
+        if key not in out:
+            out[key] = copy.deepcopy(value)
+        elif isinstance(out[key], dict) and isinstance(value, dict):
+            out[key] = merge_schema_containers(out[key], value)
+        elif key in ("required", "anyOf") and isinstance(out[key], list) and isinstance(value, list):
+            merged = list(out[key])
+            for entry in value:
+                if entry not in merged:
+                    merged.append(copy.deepcopy(entry))
+            out[key] = merged
+        else:
+            out[key] = copy.deepcopy(value)
+    return out
+
+
+def effective_item_schema(registry, name):
+    """The merged JSON Schema that validates items declared with schema `name`.
+
+    Returns `(schema, kind, chain)` where `schema` is the deep merge of the
+    kind-appropriate container (`JSONSchema` for an entity schema,
+    `relationJSONSchema` for a relation schema) along the `extends` chain
+    (root first, the item's own schema last), `kind` is the resolved item kind
+    and `chain` is the nearest-first schema chain. `schema` is None when the
+    chain resolves to no container (e.g. an unresolved schema).
+    """
+    chain, seen, cur = [], set(), name
+    while cur and cur not in seen:
+        seen.add(cur)
+        item = registry.get(cur)
+        if not isinstance(item, dict):
+            break
+        chain.append(cur)
+        cur = item.get("extends")
+    kind = resolved_kind(registry, chain)
+    container = ITEM_SCHEMA_CONTAINER.get(kind)
+    if container is None:
+        return None, kind, chain
+    merged = None
+    for schema_name in reversed(chain):
+        part = (registry.get(schema_name) or {}).get(container)
+        if isinstance(part, dict):
+            merged = merge_schema_containers(merged, part)
+    return merged, kind, chain
+
+
 def choose_primary(name, wiki_arg, wikis):
     if wiki_arg is not None:
         if is_translation(wiki_arg):
@@ -514,8 +578,8 @@ def is_class_entity(name, instances):
 def superclass_closure(name, edges):
     """Transitive superclass names of `name` (sorted, `name` itself excluded).
 
-    Walks the `subclassOf` edges upward; via the default rule every class
-    chain terminates at `entity`, so `entity` is in the result for any class.
+    Walks the explicitly asserted `subclassOf` edges upward; the root
+    `entity` has no parent, so a class chain terminates there.
     """
     out, queue = set(), list(edges.get(name, ()))
     while queue:

@@ -4,14 +4,6 @@
   definition: Observation of Mars at opposition on September 13, 2003, recording its apparent elliptical orbital position
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
-  essentialFeatures:
-    observedBody: Mars
-    observedDate: "2003-09-13"
-    observedOrbitalPosition: perihelion_approach
-    observedMotionPattern: elliptical_trajectory_segment
-  accidentalFeatures:
-    weatherConditions: clear
-    observerLocation: Earth
 
 - name: mars_observation_2
   kind: entity
@@ -19,14 +11,6 @@
   definition: Observation of Mars at quadrature on January 29, 2010, recording its apparent elliptical orbital position
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
-  essentialFeatures:
-    observedBody: Mars
-    observedDate: "2010-01-29"
-    observedOrbitalPosition: quadrature
-    observedMotionPattern: elliptical_trajectory_segment
-  accidentalFeatures:
-    weatherConditions: partly_cloudy
-    observerLocation: Earth
 
 - name: mars_observation_3
   kind: entity
@@ -34,14 +18,6 @@
   definition: Observation of Mars at conjunction on March 14, 2012, recording its apparent elliptical orbital position
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
-  essentialFeatures:
-    observedBody: Mars
-    observedDate: "2012-03-14"
-    observedOrbitalPosition: aphelion_approach
-    observedMotionPattern: elliptical_trajectory_segment
-  accidentalFeatures:
-    weatherConditions: clear
-    observerLocation: Earth
 
 - name: mars_observation_1 instanceOf observation
   kind: relation
@@ -74,12 +50,6 @@
   description: |
     - Must have hasObservation links to supporting observations (Guard 2)
     - Must have appliesInferencePrinciple link to induction principle (Guard 3)
-  essentialFeatures:
-    generalizedEssentialAttributes:
-      - observedOrbitalPosition
-      - observedMotionPattern
-  accidentalFeatures:
-    historicalContext: derived from Tycho Brahe's data
 
 - name: kepler_first_law instanceOf induction law
   kind: relation
@@ -234,46 +204,16 @@
   kind: entity
   schema: observation_schema
   definition: Observation of a body at rest on a level, near-frictionless surface with zero net force, recording that it remains at rest
-  essentialFeatures:
-    observedBody: body_at_rest
-    netForce: zero
-    observedMotionState: at_rest
-    observedVelocityChange: none
-  accidentalFeatures:
-    observer: Galileo Galilei
-    surfaceFriction: negligible
-    location: inclined_plane_apparatus
-    observationDate: "1604"
 
 - name: inertia_observation_2
   kind: entity
   schema: observation_schema
   definition: Observation of a body sliding on a near-frictionless horizontal surface with zero net force, recording its uniform straight-line motion at constant speed
-  essentialFeatures:
-    observedBody: sliding_body
-    netForce: zero
-    observedMotionState: uniform_straight_line_motion
-    observedVelocityChange: none
-  accidentalFeatures:
-    observer: Galileo Galilei
-    surfaceFriction: negligible
-    location: horizontal_plane_apparatus
-    observationDate: "1604"
 
 - name: inertia_observation_3
   kind: entity
   schema: observation_schema
   definition: Observation of a ball rolling down successively shallower inclined planes, extrapolating that as the slope tends to zero the acceleration tends to zero and the motion approaches uniform straight-line motion
-  essentialFeatures:
-    observedBody: rolling_ball
-    netForce: tending_to_zero
-    observedMotionState: approaching_uniform_straight_line_motion
-    observedVelocityChange: approaching_zero
-  accidentalFeatures:
-    observer: Galileo Galilei
-    surfaceFriction: negligible
-    location: inclined_plane_apparatus
-    observationDate: "1604"
 
 - name: inertia_observation_1 instanceOf observation
   kind: relation
@@ -305,16 +245,6 @@
   definition: Newton's first law of motion — the principle of inertia — every body perseveres in its state of rest, or of uniform motion in a straight line, unless it is compelled to change that state by forces impressed upon it, as induced from Galileo's inclined-plane observations and codified by Isaac Newton in the Principia (1687)
   description: |
     - Established through enumerative induction from observations of force-free motion
-  essentialFeatures:
-    generalizedEssentialAttributes:
-      - netForce
-      - observedMotionState
-      - observedVelocityChange
-  accidentalFeatures:
-    historicalOrigin: Developed by Galileo Galilei from inclined-plane experiments; codified by Isaac Newton, Principia, 1687
-    alternativeNames: Newton's first law of motion; the principle of inertia
-    domainOfValidity: inertial frames of reference in classical mechanics
-    refinedBy: General relativity (extends inertia to non-inertial frames)
 
 - name: the Law of Inertia instanceOf induction law
   kind: relation
