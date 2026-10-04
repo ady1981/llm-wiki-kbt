@@ -7,11 +7,11 @@
           entityNamespace:
             type: string
             description: |
-              The entity namespace (group) this entity belongs to (e.g. `meta.entityNamespace: meta`). Free string.
+              The entity namespace (group) this entity belongs to (e.g. `meta.entityNamespace: meta`).
           admitsDirectInstances:
             type: boolean
             description: |
-              Whether the entity admits direct instances (e.g. `meta.admitsDirectInstances: false`). `false` marks meta/helper classes (`entity`, `abstract`, `concrete`) that cannot be directly instantiated; when absent the entity is assumed to admit direct instances. Boolean.
+              Whether the entity admits direct instances (e.g. `meta.admitsDirectInstances: false`). `false` marks meta/helper classes (`entity`, `abstract`, `concrete`) that cannot be directly instantiated; when absent the entity is assumed to admit direct instances.
           sources:
             type: array
             description: Source passages the entity's content was drawn from.
@@ -43,7 +43,7 @@
 - name: observation_schema
   extends: aspectedEntity_schema
   description: |
-    - Every instance MUST carry the `bearsOnTruth` essential attribute (guard 6 prerequisite: the law draws on these essential attributes); per aspectedEntity_schema this is an instance-level requirement — the class-level file (`observation`) carries the exemplar value filled by instance entities
+    - Per aspectedEntity_schema this is an instance-level requirement on the `bearsOnTruth` essential attribute — the class-level file (`observation`) carries the exemplar value filled by instance entities; guard 6 draws on these essential attributes
   JSONSchema:
     properties:
       essentialAttributes:
@@ -691,7 +691,7 @@
   extends: rule_schema
   description: |
     - A directive, not a declarative statement: an instruction conveys a course of action and carries no truth value, unlike a `proposition`
-    - Extends `rule_schema` because both are normative; an instruction is additionally directed to the audience that is to follow it
+    - An instruction is additionally directed to the audience that is to follow it
   JSONSchema:
     properties:
       essentialAttributes:
@@ -818,7 +818,6 @@
   description: |
     - Truthmaker schema: a fact is an abstract obtaining state of affairs that grounds the truth of a proposition, linked from a proposition by `correspondsTo_schema`
     - A fact is not a proposition: a proposition represents and may be false, while a fact obtains; the classes are disjoint
-    - Guard: `isObtaining` MUST be true — an obtaining (actual) state of affairs, not a merely possible one
   JSONSchema:
     properties:
       essentialAttributes:
@@ -833,7 +832,6 @@
   description: |
     - A concrete fact is a spatiotemporal obtaining state of affairs — the concrete realization of an abstract `fact`, linked by `realizes_schema`
     - `fact` (abstract) and `concrete fact` (concrete) are disjoint through the abstract/concrete partition, so the concrete counterpart is related, not subsumed
-    - Guard: `isObtaining` MUST be true
   JSONSchema:
     properties:
       essentialAttributes:
@@ -847,7 +845,6 @@
   extends: proposition_schema
   description: |
     - A grounded proposition is a proposition that has a fact as its truthmaker
-    - Guard: `isGrounded` MUST be true — only a proposition that is grounded corresponds to a fact and is grounded by it
   JSONSchema:
     properties:
       essentialAttributes:
