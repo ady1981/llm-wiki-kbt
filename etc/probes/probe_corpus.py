@@ -516,12 +516,12 @@ def main():
                             "conceptuallyContainedIn", "spatiallyLocatedIn")
             inverse_part = ("hasPart", "hasCompositionalPart", "hasConceptualPart",
                             "hasSpatialPart", "hasStructuralPart")
-            if "wholeClass" in r:
-                # wholeClass names the whole: the `range` on forward part relations,
+            if "whole" in r:
+                # whole names the whole: the `range` on forward part relations,
                 # the `domain` on backward-directional has*Part relations
                 mirror = d if rtype in inverse_part else g
-                if sorted(map(str, as_list(r["wholeClass"]))) != sorted(map(str, mirror)):
-                    add("relation.wholeClass_ne_range", f)
+                if sorted(map(str, as_list(r["whole"]))) != sorted(map(str, mirror)):
+                    add("relation.whole_ne_range", f)
             if r.get("is_correct") is False:
                 add("relation.is_correct_false", f)
             if rtype == "instanceOf":
