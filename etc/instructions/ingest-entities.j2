@@ -8,13 +8,13 @@ For {{wiki_name}} wiki.
       - if the proposition is:
         - true:
           - if the {entity} is an instance?:
-            - false: create an extra class entity for the {entity} in the wiki (including meta.sources with the used passage and file reference, and accidentalAttributes.definitionMethodStack.<the entity's own name> naming an existing 'entity definition method' entity)
+            - false: create an extra class entity for the {entity} in the wiki (including meta.sources with the used passage and reference (`linkType`, `link`, and, when the source is textual, the 1-based `lineNumber`), and accidentalAttributes.definitionMethodStack.<the entity's own name> naming an existing 'entity definition method' entity)
             - true:
               - is there existing class entity for the instance {entity}?:
-                - true: create an extra instance entity for the {entity} and 'instanceOf' relation for the instance entity to existing class entity (including meta.sources with the used passage and file reference, and accidentalAttributes.definitionMethodStack.<the entity's own name> naming an existing 'entity definition method' entity)
+                - true: create an extra instance entity for the {entity} and 'instanceOf' relation for the instance entity to existing class entity (including meta.sources with the used passage and reference (`linkType`, `link`, and, when the source is textual, the 1-based `lineNumber`), and accidentalAttributes.definitionMethodStack.<the entity's own name> naming an existing 'entity definition method' entity)
                 - false:
                   - create an extra class entity for the {entity} in the wiki (including accidentalAttributes.definitionMethodStack.<the entity's own name> naming an existing 'entity definition method' entity)
-                  - create an extra instance entity for the {entity} and 'instanceOf' relation for the instance entity to class entity (including meta.sources with the used passage and file reference)
+                  - create an extra instance entity for the {entity} and 'instanceOf' relation for the instance entity to class entity (including meta.sources with the used passage and reference (`linkType`, `link`, and, when the source is textual, the 1-based `lineNumber`))
         - false: try to append the information to the wiki base as relational information
     - for existing entity and relational information:
       - identify relations in the text:
