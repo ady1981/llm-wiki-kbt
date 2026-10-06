@@ -1,9 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import { dumpYaml, LiteralString, parseYaml } from '../lib/yaml-io.mjs';
-
-const PYTHON = process.env.PYTHON || 'python3';
 
 const L = (s) => new LiteralString(s);
 
@@ -70,25 +67,20 @@ test('dumpYaml output round-trips through parseYaml', () => {
 });
 
 test('parseYaml resolves PyYAML safe_load-compatible values', () => {
-  const texts = [
-    'a: yes',
-    'b: ~',
-    'c: null',
-    'd: 42',
-    'e: 1.5',
-    'f: 0x1A',
-    'g: Q35120',
-    'x: |\n  line1\n  line2\n',
-    'y:\n- 1\n- 2',
-    'deep:\n  a:\n    b: c',
-    's: it\'s a "test"',
+  const cases = [
+    ['a: yes', { a: true }],
+    ['b: ~', { b: null }],
+    ['c: null', { c: null }],
+    ['d: 42', { d: 42 }],
+    ['e: 1.5', { e: 1.5 }],
+    ['f: 0x1A', { f: 26 }],
+    ['g: Q35120', { g: 'Q35120' }],
+    ['x: |\n  line1\n  line2\n', { x: 'line1\nline2\n' }],
+    ['y:\n- 1\n- 2', { y: [1, 2] }],
+    ['deep:\n  a:\n    b: c', { deep: { a: { b: 'c' } } }],
+    ['s: it\'s a "test"', { s: 'it\'s a "test"' }],
   ];
-  for (const text of texts) {
-    const result = spawnSync(PYTHON, ['-c', `
-import json, sys, yaml
-sys.stdout.write(json.dumps(yaml.safe_load(sys.stdin.read()), ensure_ascii=False))
-`], { input: text, encoding: 'utf8' });
-    assert.equal(result.status, 0, `python harness failed: ${result.stderr}`);
-    assert.deepEqual(parseYaml(text), JSON.parse(result.stdout), `parse of ${JSON.stringify(text)} differs`);
+  for (const [text, expected] of cases) {
+    assert.deepEqual(parseYaml(text), expected, `parse of ${JSON.stringify(text)} differs`);
   }
 });

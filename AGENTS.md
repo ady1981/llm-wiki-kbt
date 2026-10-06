@@ -45,12 +45,12 @@ Where to find things:
 9. the `{wiki}` raw documents: `wikis/{wiki}/raw/documents/` (read-only); the converted `.md` equivalents: `wikis/{wiki}/raw/converted/`
 10. the `{wiki}` generated artifacts: `wikis/{wiki}/generated/`
 11. tooling:
-   1. `etc/wiki_ctl.py`, `etc/entity_ctl.py`, `etc/relation_ctl.py` - the control utilities (see Operations)
+   1. `etc/wiki-ctl.mjs`, `etc/entity-ctl.mjs`, `etc/relation-ctl.mjs` - the control utilities (see Operations)
    2. `etc/probes/` - the verification probes; detailed notes and finding codes in `etc/probes/README.md`
    3. `etc/instructions/*.j2` - the instruction templates rendered by `wiki_ctl` for the opencode agent runs (ingest, perspective update)
    4. `etc/wiki-template/` - the folder template of a new wiki, copied by `create_wiki` (see Operations, LLM Wiki pattern commands)
-   5. `lib/wiki_corpus.py` - the shared corpus engine
-   6. `lib/wiki_web.py` - the shared overview graph engine
+   5. `lib/wiki-corpus.mjs` - the shared corpus engine
+   6. `lib/wiki-web.mjs` - the shared overview graph engine
    7. `wikis/meta_ontology/etc/reasoning_log_schema.json` - the JSON Schema of the ingest reasoning log
    8. `wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py` - the pipeline relations regeneration script
 
@@ -74,26 +74,26 @@ Where to find things:
 3. therefore `Domain: …` / `Range: …` labels, `Extends {schema}` sentences, guard-level statements, boolean-flag prose (non-symmetric / non-transitive / non-functional) and `aggregationType` prose (`AGGREGATION: union`) must not be written
 4. item text must not cite line numbers of corpus files (`{file}.yaml:NN`): a line number is calculated from the file and goes stale on every edit; cite the item name instead
 5. keep only what cannot be derived from the item's structured data: semantics, unverified guards/axioms, modeling conventions, examples and rationale
-6. guard prose is kept only for an unverified guard — a guard no probe checks; a guard checked by `etc/probes/probe_corpus.py` (e.g. `domainGuard`/`rangeGuard`, the whole/part abstraction-level guard, the `instanceOf` range guard) or by `etc/probes/probe_pipeline.py` (the `concernHasHypothesis` content-presence guard) must not be restated in the description, because the probe owns and enforces it
+6. guard prose is kept only for an unverified guard — a guard no probe checks; a guard checked by `etc/probes/probe-corpus.mjs` (e.g. `domainGuard`/`rangeGuard`, the whole/part abstraction-level guard, the `instanceOf` range guard) or by `etc/probes/probe-pipeline.mjs` (the `concernHasHypothesis` content-presence guard) must not be restated in the description, because the probe owns and enforces it
 7. authoring guidance only; not enforced by `etc/probes/` (apply by hand)
 
 ## 4. Operations
 
 ### LLM Wiki pattern commands
 
-An agent already in an opencode session (the interactive case) applies the instruction template directly — without an extra `opencode run` CLI call; in the batch case `etc/wiki_ctl.py` renders the template and runs the opencode agent with the root `AGENTS.md` as the system instruction. Both ingest templates take `{{output_details}}` = the default phrase (write the new items into `wikis/<wiki>/`) unless the request says otherwise, and `{{extra_instructions}}` = empty.
+An agent already in an opencode session (the interactive case) applies the instruction template directly — without an extra `opencode run` CLI call; in the batch case `etc/wiki-ctl.mjs` renders the template and runs the opencode agent with the root `AGENTS.md` as the system instruction. Both ingest templates take `{{output_details}}` = the default phrase (write the new items into `wikis/<wiki>/`) unless the request says otherwise, and `{{extra_instructions}}` = empty.
 
-1. `create_wiki '<wiki_name>'` — create a new wiki `wikis/{wiki_name}/` from the template `etc/wiki-template/`: a pure scaffolding step an agent already in an opencode session (the interactive case) applies directly — no instruction file; no `log.md` record is written (the log records ingested content files only); the validation and copy steps are the `create_wiki` semantics of `etc/wiki_ctl.py`
+1. `create_wiki '<wiki_name>'` — create a new wiki `wikis/{wiki_name}/` from the template `etc/wiki-template/`: a pure scaffolding step an agent already in an opencode session (the interactive case) applies directly — no instruction file; no `log.md` record is written (the log records ingested content files only); the validation and copy steps are the `create_wiki` semantics of `etc/wiki-ctl.mjs`
 2. `ingest` — bring content into a specified wiki: the wiki's new raw documents, or one explicitly specified content file:
    1. `ingest '<wiki_name>'` (the raw documents form): apply the instruction file `etc/instructions/ingest-raw-documents.j2` with `{{wiki_name}}` = the specified wiki
    2. `ingest '<wiki_name>' '<content_filepath>'` (the explicit content file form): apply the instruction file `etc/instructions/ingest-entities.j2` with `{{wiki_name}}` = the specified wiki, `{{content_filepath}}` = the specified content file (absolute path) and `{{reasoning_log_filepath}}` = a file path `temp/wiki_ingest_<wiki>_<YYYYMMDD-HHMMSS>.json`; the single-brace `{entity}`/`{relation}`/`{domain}`/`{range}` placeholders stay literal
 3. `update_perspective` — update a specified wiki's perspective of consideration: apply the instruction file `etc/instructions/update-perspective-of-consideration.j2` with `{{wiki_name}}` = the specified wiki and `{{instruction_filepath}}` = the specified instruction file (absolute path)
-4. `lint` — verify a wiki against the rules the repository states about itself: `etc/wiki_ctl.py lint '<wiki_name>'` — runs the applicable verification probes and exits non-zero when findings are present; run it after ingest and periodically on a user request, not after every corpus change
+4. `lint` — verify a wiki against the rules the repository states about itself: `etc/wiki-ctl.mjs lint '<wiki_name>'` — runs the applicable verification probes and exits non-zero when findings are present; run it after ingest and periodically on a user request, not after every corpus change
 
 ### Control and verification utilities
 
-1. `etc/wiki_ctl.py` — the wiki control utility (the batch `opencode run` wrappers and the lint gate); for the full flag reference and the per-command semantics call `etc/wiki_ctl.py --help`
-2. `etc/entity_ctl.py` and `etc/relation_ctl.py` — the read-only inspection utilities for entity and relation items (stdout only); for the full flag reference call each script with `--help`
+1. `etc/wiki-ctl.mjs` — the wiki control utility (the batch `opencode run` wrappers and the lint gate); for the full flag reference and the per-command semantics call `etc/wiki-ctl.mjs --help`
+2. `etc/entity-ctl.mjs` and `etc/relation-ctl.mjs` — the read-only inspection utilities for entity and relation items (stdout only); for the full flag reference call each script with `--help`
 3. `etc/probes/` — the verification probes; the detailed notes, the per-probe usage and the finding codes are in `etc/probes/README.md`
 4. `test/*.test.mjs` — the full code test suite (`npm test`): run it only on an explicit user request, never proactively (e.g. not after every code change; a targeted single test during debugging is fine)
 

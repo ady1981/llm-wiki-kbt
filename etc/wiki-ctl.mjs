@@ -35,11 +35,11 @@ const INGEST_RAW_TEMPLATE = 'etc/instructions/ingest-raw-documents.j2';
 const UPDATE_PERSPECTIVE_TEMPLATE = 'etc/instructions/update-perspective-of-consideration.j2';
 const WIKI_TEMPLATE = 'etc/wiki-template';
 
-const CORPUS_PROBE = 'probe_corpus.py';
-const SAT_PROBE = 'probe_sat.py';
-const PIPELINE_PROBE = 'probe_pipeline.py';
-const SCHEMA_SPEC_PROBE = 'probe_schema_spec.py';
-const ITEM_SPEC_PROBE = 'probe_item_spec.py';
+const CORPUS_PROBE = 'probe-corpus.mjs';
+const SAT_PROBE = 'probe-sat.mjs';
+const PIPELINE_PROBE = 'probe-pipeline.mjs';
+const SCHEMA_SPEC_PROBE = 'probe-schema-spec.mjs';
+const ITEM_SPEC_PROBE = 'probe-item-spec.mjs';
 
 const CORPUS_REPORT = 'probe_corpus.report.json';
 const PIPELINE_REPORT = 'probe_pipeline.report.json';
@@ -88,8 +88,6 @@ const AUTO_EXTRA_INSTRUCTIONS = (
   "- don't ask questions. If you cannot run without a selected decision "
   + 'write the questions into stderr stream and exit abnormally'
 );
-
-const PYTHON = process.env.PYTHON || 'python3';
 
 const MKSTEMP_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789_';
 
@@ -264,7 +262,7 @@ function findOpencodeSession(opencode, title, directory) {
  * exit is an invocation error, not a finding.
  */
 function runProbe(probePath, wikiName, capture = false) {
-  const command = [PYTHON, probePath, '--wiki', wikiName, String(ROOT)];
+  const command = [process.execPath, probePath, '--wiki', wikiName, String(ROOT)];
   process.stderr.write(`running: ${shellJoin(command)}\n`);
   const result = spawnSync(command[0], command.slice(1), {
     encoding: capture ? 'utf8' : 'buffer',
@@ -333,7 +331,7 @@ function probeSatFindings(result) {
   }
   if (!(Object.hasOwn(counts, 'classes') && Object.hasOwn(counts, 'instances'))) {
     throw new wc.CorpusError(
-      "probe_sat.py stdout has no parseable "
+      "probe-sat.mjs stdout has no parseable "
       + "'classes/instances: N, unsatisfiable: M' lines"
     );
   }
