@@ -71,6 +71,7 @@ Also note:
 | `wikis/meta_ontology_self_consistency/` | worked examples, their discussions and the concerns they raised |
 | `wikis/meta_ontology_russian_translation/` | Russian names for the base ontology entities |
 | `etc/wiki-template/` | a starting point for a new wiki |
+| `demo/browser/` | a live browser demo of the interactive graph (served from the repository root) |
 
 Domain wikis (Kubernetes, PostgreSQL, OpenSearch, LLM prompt patterns and others) live on the `knowledge` branch.
 
@@ -79,6 +80,14 @@ An interactive graph of the base ontology is in `wikis/meta_ontology/generated/o
 ```bash
 node wikis/meta_ontology/generated/overview-viz/generate-graph.mjs
 ```
+
+A live browser demo that mounts the graph from `demo/browser/corpus-manifest.json` is in `demo/browser/`. It must be served from the repository root, because `app.mjs` imports the engines from `lib/`:
+
+```bash
+npm run demo:serve
+```
+
+Then open <http://localhost:3000/demo/browser/> (the root URL itself has no `index.html`). After corpus changes, regenerate the manifest with `npm run demo:manifest`.
 
 ## Differences between the LLM Wiki pattern (Karpathy) and llm-wiki-kbt
 

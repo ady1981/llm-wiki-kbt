@@ -71,6 +71,7 @@ llm-wiki-kbt 的做法是按照 Wiki 使用者看待信息的方式（使用者�
 | `wikis/meta_ontology_self_consistency/` | 逐个分析的示例、相关讨论以及由此提出的疑虑 |
 | `wikis/meta_ontology_russian_translation/` | 基础本体各实体的俄语名称 |
 | `etc/wiki-template/` | 新建 Wiki 的模板 |
+| `demo/browser/` | 交互式关系图的实时浏览器演示（从仓库根目录启动服务） |
 
 各领域的 Wiki（Kubernetes、PostgreSQL、OpenSearch、LLM 提示词模式等）位于 `knowledge` 分支。
 
@@ -79,6 +80,14 @@ llm-wiki-kbt 的做法是按照 Wiki 使用者看待信息的方式（使用者�
 ```bash
 node wikis/meta_ontology/generated/overview-viz/generate-graph.mjs
 ```
+
+`demo/browser/` 中有一个实时浏览器演示，它从 `demo/browser/corpus-manifest.json` 加载并绘制关系图。由于 `app.mjs` 从 `lib/` 导入引擎，必须从仓库根目录启动服务：
+
+```bash
+npm run demo:serve
+```
+
+然后打开 <http://localhost:3000/demo/browser/>（根 URL 下没有 `index.html`）。语料变更后，用 `npm run demo:manifest` 重新生成清单。
 
 ## LLM Wiki 模式（Karpathy）与 llm-wiki-kbt 的差异
 

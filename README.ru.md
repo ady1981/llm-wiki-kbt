@@ -71,6 +71,7 @@ LLM Wiki база знаний для LLM-агента:
 | `wikis/meta_ontology_self_consistency/` | разобранные примеры, их обсуждения и возникшие соображения |
 | `wikis/meta_ontology_russian_translation/` | русские названия сущностей базовой онтологии |
 | `etc/wiki-template/` | заготовка новой вики |
+| `demo/browser/` | живое браузерное демо интерактивного графа (обслуживается из корня репозитория) |
 
 Предметные вики (Kubernetes, PostgreSQL, OpenSearch, паттерны промптов для LLM и другие) лежат в ветке `knowledge`.
 
@@ -79,6 +80,14 @@ LLM Wiki база знаний для LLM-агента:
 ```bash
 node wikis/meta_ontology/generated/overview-viz/generate-graph.mjs
 ```
+
+Живое браузерное демо, собирающее граф из `demo/browser/corpus-manifest.json`, находится в `demo/browser/`. Запускать его нужно из корня репозитория, так как `app.mjs` импортирует движки из `lib/`:
+
+```bash
+npm run demo:serve
+```
+
+Затем откройте <http://localhost:3000/demo/browser/> (по корневому URL нет `index.html`). После изменений корпуса пересоберите манифест: `npm run demo:manifest`.
 
 ## Отличия паттерна LLM Wiki (Karpathy) и llm-wiki-kbt
 
