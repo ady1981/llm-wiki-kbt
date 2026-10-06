@@ -4,8 +4,7 @@ import { dirname, resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { NodeFileSource } from '../../../../lib/node-file-source.mjs';
-import * as wc from '../../../../lib/wiki-corpus.mjs';
-import { generateOverviewGraph } from '../../../../lib/wiki-web.mjs';
+import { buildPageCorpus, generateOverviewGraph } from '../../../../lib/wiki-web.mjs';
 
 const SCRIPT = fileURLToPath(import.meta.url);
 const SCRIPT_DIR = dirname(SCRIPT);
@@ -167,35 +166,6 @@ const RU_ABBREVIATIONS = {
   'unification of laws': 'объед. зак',
   'viewpoint': 'точка зрения',
 };
-
-/**
- * The embedded corpus of the meta_ontology page: the entity items of the
- * wiki plus its config-linked wikis, their relation items indexed by name
- * and the wiki's schema registry, loaded through the corpus facade
- * (lib/wiki-corpus.mjs) at generation time.
- */
-export function buildPageCorpus(source, root, primaryName) {
-  const wikis = wc.loadWikis(source, root);
-  if (!Object.hasOwn(wikis, primaryName)) {
-    throw new wc.CorpusError(`unknown wiki '${primaryName}'`);
-  }
-  const primary = wikis[primaryName];
-  const linked = wc.configLinkedWikis(primary, wikis);
-  const names = [primaryName, ...linked];
-  const out = { wikis: {} };
-  for (const name of names) {
-    const w = wikis[name];
-    out.wikis[name] = {
-      name: name,
-      dir: w.dir,
-      config: w.config,
-      entities: w.entities,
-      relations: wc.relationIndex(source, wikis, name, new Map()),
-      registry: wc.schemaRegistry(source, root, w),
-    };
-  }
-  return out;
-}
 
 export function buildConfig(options = {}) {
   const slim = options.slim === true;

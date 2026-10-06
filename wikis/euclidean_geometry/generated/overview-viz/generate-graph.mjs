@@ -25,12 +25,15 @@
 //   or field with no Russian translation falls back to English.
 // - ABBREVIATIONS/RU_ABBREVIATIONS suggest the preferred short node labels;
 //   uniqueness is always enforced by the engine (`compute_abbreviations`).
+// - By default the page embeds the corpus of the euclidean_geometry wiki and
+//   its config-linked wikis for the in-page WebMCP tools; `--slim` writes the
+//   corpus-less `index.slim.html` variant with no WebMCP polyfill.
 import { readFileSync } from 'node:fs';
 import { dirname, resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { NodeFileSource } from '../../../../lib/node-file-source.mjs';
-import { generateOverviewGraph } from '../../../../lib/wiki-web.mjs';
+import { buildPageCorpus, generateOverviewGraph } from '../../../../lib/wiki-web.mjs';
 
 const SCRIPT = fileURLToPath(import.meta.url);
 const SCRIPT_DIR = dirname(SCRIPT);
@@ -198,33 +201,50 @@ const RU_ABBREVIATIONS = {
   'viewpoint': 'точка зр.',
 };
 
-export const CONFIG = {
-  wiki_dir: WIKI_DIR,
-  output_html: resolvePath(SCRIPT_DIR, 'index.html'),
-  own_namespace: OWN_NAMESPACE,
-  base_wiki_dir: BASE_WIKI_DIR,
-  namespace_colors: NAMESPACE_COLORS,
-  abbreviations: ABBREVIATIONS,
-  ru_abbreviations: RU_ABBREVIATIONS,
-  ui_text_overrides: {
-    en: { title: 'Euclidean Geometry Graph' },
-    ru: { title: 'Граф евклидовой геометрии' },
-  },
-  translation_sources: [
-    {
-      entities_dir: resolvePath(META_TRANSLATION_WIKI_DIR, 'entities'),
-      schemas_dir: resolvePath(META_TRANSLATION_WIKI_DIR, 'schemas'),
+export function buildConfig(options = {}) {
+  const slim = options.slim === true;
+  const source = new NodeFileSource();
+  const config = {
+    wiki_dir: WIKI_DIR,
+    output_html: resolvePath(SCRIPT_DIR, slim ? 'index.slim.html' : 'index.html'),
+    own_namespace: OWN_NAMESPACE,
+    base_wiki_dir: BASE_WIKI_DIR,
+    namespace_colors: NAMESPACE_COLORS,
+    abbreviations: ABBREVIATIONS,
+    ru_abbreviations: RU_ABBREVIATIONS,
+    ui_text_overrides: {
+      en: { title: 'Euclidean Geometry Graph' },
+      ru: { title: 'Граф евклидовой геометрии' },
     },
-    {
-      entities_dir: resolvePath(TRANSLATION_WIKI_DIR, 'entities'),
-      schemas_dir: resolvePath(TRANSLATION_WIKI_DIR, 'schemas'),
-    },
-  ],
-  pageModuleSource: readFileSync(resolvePath(REPO_ROOT, 'lib/wiki-web-page.mjs'), 'utf8'),
-};
+    translation_sources: [
+      {
+        entities_dir: resolvePath(META_TRANSLATION_WIKI_DIR, 'entities'),
+        schemas_dir: resolvePath(META_TRANSLATION_WIKI_DIR, 'schemas'),
+      },
+      {
+        entities_dir: resolvePath(TRANSLATION_WIKI_DIR, 'entities'),
+        schemas_dir: resolvePath(TRANSLATION_WIKI_DIR, 'schemas'),
+      },
+    ],
+    pageModuleSource: readFileSync(resolvePath(REPO_ROOT, 'lib/wiki-web-page.mjs'), 'utf8'),
+  };
+  if (slim) {
+    config.polyfill = false;
+    return config;
+  }
+  console.log('Embedding the corpus for the in-page tools...');
+  const corpus = buildPageCorpus(source, REPO_ROOT, 'euclidean_geometry');
+  const entityCount = Object.values(corpus.wikis).reduce((acc, w) => acc + Object.keys(w.entities).length, 0);
+  const relationCount = Object.values(corpus.wikis).reduce((acc, w) => acc + Object.keys(w.relations).length, 0);
+  console.log(`  Embedded ${Object.keys(corpus.wikis).length} wiki(s), ${entityCount} entities, ${relationCount} relations`);
+  config.corpus = corpus;
+  config.corpusCoreModuleSource = readFileSync(resolvePath(REPO_ROOT, 'lib/wiki-corpus-core.mjs'), 'utf8');
+  return config;
+}
 
 function main() {
-  generateOverviewGraph(CONFIG, new NodeFileSource());
+  const slim = process.argv.includes('--slim');
+  generateOverviewGraph(buildConfig({ slim }), new NodeFileSource());
 }
 
 if (process.argv[1] && resolvePath(process.argv[1]) === SCRIPT) {

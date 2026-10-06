@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { NodeFileSource } from '../lib/node-file-source.mjs';
 import * as core from '../lib/wiki-corpus-core.mjs';
 import { registerOverviewWebMcp } from '../lib/wiki-web-page.mjs';
-import { buildPageCorpus } from '../wikis/meta_ontology/generated/overview-viz/generate-graph.mjs';
+import { buildPageCorpus } from '../lib/wiki-web.mjs';
 
 const REPO = resolve(fileURLToPath(import.meta.url), '../..');
 const ENTITY_CLI = join(REPO, 'etc/entity-ctl.mjs');
