@@ -95,6 +95,7 @@ An agent already in an opencode session (the interactive case) applies the instr
 1. `etc/wiki_ctl.py` — the wiki control utility (the batch `opencode run` wrappers and the lint gate); for the full flag reference and the per-command semantics call `etc/wiki_ctl.py --help`
 2. `etc/entity_ctl.py` and `etc/relation_ctl.py` — the read-only inspection utilities for entity and relation items (stdout only); for the full flag reference call each script with `--help`
 3. `etc/probes/` — the verification probes; the detailed notes, the per-probe usage and the finding codes are in `etc/probes/README.md`
+4. `test/*.test.mjs` — the full code test suite (`npm test`): run it only on an explicit user request, never proactively (e.g. not after every code change; a targeted single test during debugging is fine)
 
 ## 5. `wikis/{wiki}/log.md` format
 

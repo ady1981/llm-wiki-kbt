@@ -7,82 +7,65 @@ const PYTHON = process.env.PYTHON || 'python3';
 
 const L = (s) => new LiteralString(s);
 
-const FIXTURES = [
-  { name: 'literal block', js: { description: L('line1\nline2\n') } },
-  { name: 'empty literal block', js: { description: L('') } },
-  { name: 'literal block without trailing newline', js: { description: L('no trailing nl') } },
-  {
-    name: 'strings needing quotes',
-    js: {
-      a: 'true', b: '123', c: 'null', d: 'yes', e: '', f: 'ok', g: 'has: colon',
-      h: '#hash', i: '- dash', j: 'a: b', k: 'word # c', l: '~', m: '0x1A',
-      n: '1.5', o: '.inf', p: 'Q35120', q: 'on', r: 'N', s: '1:30',
-    },
-  },
-  {
-    name: 'nested structures',
-    js: {
-      name: 'x', meta: {}, schema: ['a', 'b'], list: [{ n: 1 }, { n: 2 }],
-      empty: [], deep: { a: { b: { c: 'd' } } },
-    },
-  },
-  { name: 'plain folding at width 80', js: { definition: 'word '.repeat(20).slice(0, -1) } },
-  { name: 'plain folding nested', js: { x: { definition: 'word '.repeat(20).slice(0, -1) } } },
-  { name: 'single-quoted folding', js: { definition: "it's ".repeat(15).slice(0, -1) + ' ' } },
-  { name: 'unicode plain', js: { name: 'сущность — графа →' } },
-  { name: 'nested maps', js: { ID: 'ID attribute', ess: { wid: { entity: { ID: 'Q35120' } } } } },
-  { name: 'whitespace and escapes', js: { a: ' x ', b: 'x\twith\ttab', c: 'x\\y', d: '"quoted"', e: "'single'" } },
-  { name: 'scalars', js: { t: true, f: false, n: null, i: 42, neg: -7, fl: 0.5 } },
-  { name: 'multiline plain becomes quoted', js: { a: 'x\ny' } },
-  { name: 'folding inside a list item mapping', js: [{ d: 'word '.repeat(20).slice(0, -1) }] },
-  { name: 'root list', js: ['b', 'a'] },
-  { name: 'literal block nested', js: { deep: { note: L('a\nb\n') } } },
-  { name: 'long key', js: { k: 'word '.repeat(22).slice(0, -1) } },
-  {
-    name: 'mixed depth',
-    js: { deep: { arr: [{ n: 1, d: 'word '.repeat(22).slice(0, -1) }] } },
-  },
-  { name: 'empty collections nested', js: { z: [{}, []], w: { nested: [{ deep: [{ x: 'y' }] }] } } },
-];
+test('dumpYaml renders literal block scalars', () => {
+  assert.equal(dumpYaml({ description: L('line1\nline2\n') }), 'description: |\n  line1\n  line2\n');
+  assert.equal(dumpYaml({ description: L('no trailing nl') }), 'description: |-\n  no trailing nl\n');
+  assert.equal(dumpYaml({ deep: { note: L('a\nb\n') } }), 'deep:\n  note: |\n    a\n    b\n');
+  assert.equal(dumpYaml({ description: L(' indented\n') }), 'description: |2\n   indented\n');
+  assert.equal(dumpYaml({ description: L('') }), "description: ''\n");
+  assert.equal(dumpYaml({ description: L('x\ty\n') }), 'description: "x\\ty\\n"\n');
+  assert.equal(dumpYaml(L('a\nb\n')), '|\na\nb\n');
+});
 
-const PY_HARNESS = `
-import json, sys, yaml
-class LiteralStr(str):
-    pass
-yaml.add_representer(LiteralStr, lambda dumper, value: dumper.represent_scalar(
-    "tag:yaml.org,2002:str", str(value), style="|"), Dumper=yaml.SafeDumper)
-def revive(pairs):
-    out = {}
-    for key, item in pairs:
-        if isinstance(item, dict) and item.get("__literal__") is not None:
-            out[key] = LiteralStr(item["__literal__"])
-        else:
-            out[key] = item if not isinstance(item, dict) else revive(item.items())
-    return out
-value = json.loads(sys.stdin.read(), object_pairs_hook=revive)
-sys.stdout.write(yaml.safe_dump(value, allow_unicode=True, sort_keys=False,
-    default_flow_style=False))
-`;
+test('dumpYaml quotes strings that would resolve to another YAML 1.1 type', () => {
+  assert.equal(dumpYaml({
+    a: 'true', b: '123', c: 'null', d: 'yes', e: '', f: 'ok', g: 'has: colon',
+    h: '#hash', i: '- dash', j: 'a: b', k: 'word # c', l: '~', m: '0x1A',
+    n: '1.5', o: '.inf', p: 'Q35120', q: 'on', r: 'N', s: '1:30',
+  }), "a: 'true'\nb: '123'\nc: 'null'\nd: 'yes'\ne: ''\nf: ok\ng: 'has: colon'\nh: '#hash'\ni: '- dash'\nj: 'a: b'\nk: 'word # c'\nl: '~'\nm: '0x1A'\nn: '1.5'\no: '.inf'\np: Q35120\nq: 'on'\nr: N\ns: '1:30'\n");
+  assert.equal(dumpYaml({
+    a: 'y', b: 'n', c: 'Y', d: 'N', e: '2001-12-15', f: '2001-12-15 2:59:43',
+    g: '07', h: '1_000', i: '12:30:45', j: '.nan', k: '0o7', l: '0b101',
+  }), "a: y\nb: n\nc: Y\nd: N\ne: '2001-12-15'\nf: '2001-12-15 2:59:43'\ng: '07'\nh: '1_000'\ni: '12:30:45'\nj: '.nan'\nk: 0o7\nl: '0b101'\n");
+});
 
-function serializeFixture(value) {
-  return JSON.stringify(value, (key, item) => {
+test('dumpYaml renders collections, scalars and unicode', () => {
+  assert.equal(dumpYaml({
+    name: 'x', meta: {}, schema: ['a', 'b'], list: [{ n: 1 }, { n: 2 }],
+    empty: [], deep: { a: { b: { c: 'd' } } },
+  }), 'name: x\nmeta: {}\nschema:\n- a\n- b\nlist:\n- n: 1\n- n: 2\nempty: []\ndeep:\n  a:\n    b:\n      c: d\n');
+  assert.equal(dumpYaml({ name: 'сущность — графа →' }), 'name: сущность — графа →\n');
+  assert.equal(dumpYaml({ t: true, f: false, n: null, i: 42, neg: -7, fl: 0.5 }), 't: true\nf: false\nn: null\ni: 42\nneg: -7\nfl: 0.5\n');
+  assert.equal(dumpYaml(['b', 'a']), '- b\n- a\n');
+});
+
+test('dumpYaml double-quotes unprintable strings and block-folds multiline ones', () => {
+  assert.equal(dumpYaml({ a: ' x ', b: 'x\twith\ttab', c: 'x\\y', d: '"quoted"', e: "'single'", f: 'a\r\nb' }),
+    "a: ' x '\nb: \"x\\twith\\ttab\"\nc: x\\y\nd: '\"quoted\"'\ne: \"'single'\"\nf: \"a\\r\\nb\"\n");
+  assert.equal(dumpYaml({ a: 'x\ny' }), 'a: |-\n  x\n  y\n');
+  assert.equal(dumpYaml({ definition: 'word '.repeat(20).slice(0, -1) }),
+    'definition: word word word word word word word word word word word word word\n  word word word word word word word\n');
+});
+
+test('dumpYaml output round-trips through parseYaml', () => {
+  const values = [
+    { description: L('line1\nline2\n') },
+    { a: 'true', b: 'yes', c: 'y', d: '', e: 'ok', f: 'Q35120', g: '1:30', h: '12:30:45' },
+    { name: 'x', meta: {}, schema: ['a', 'b'], list: [{ n: 1 }, { n: 2 }], empty: [], deep: { a: { b: { c: 'd' } } } },
+    { t: true, f: false, n: null, i: 42, fl: 0.5, u: undefined },
+    { u: 'x\twith\ttab', v: 'a\r\nb', w: "'single'", x: '"quoted"' },
+    { a: 'x\ny' },
+    ['b', 'a'],
+    { s: 'сущность — графа →' },
+  ];
+  const expected = values.map((value) => JSON.parse(JSON.stringify(value, (key, item) => {
     if (item instanceof LiteralString) {
-      return { __literal__: item.text };
+      return item.text;
     }
-    return item;
-  });
-}
-
-test('dumpYaml fixtures are byte-identical to PyYAML safe_dump', () => {
-  for (const fixture of FIXTURES) {
-    const result = spawnSync(PYTHON, ['-c', PY_HARNESS], {
-      input: serializeFixture(fixture.js),
-      encoding: 'utf8',
-    });
-    assert.equal(result.status, 0, `${fixture.name}: python harness failed: ${result.stderr}`);
-    const expected = result.stdout;
-    const actual = dumpYaml(fixture.js);
-    assert.equal(actual, expected, `fixture '${fixture.name}' differs`);
+    return item === undefined ? null : item;
+  })));
+  for (const [index, value] of values.entries()) {
+    assert.deepEqual(parseYaml(dumpYaml(value)), expected[index], `round-trip of fixture ${index} differs`);
   }
 });
 

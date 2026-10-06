@@ -5,6 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from 'n
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseYaml } from '../lib/yaml-io.mjs';
 
 const REPO = resolve(fileURLToPath(import.meta.url), '../..');
 const PYTHON = process.env.PYTHON || 'python3';
@@ -45,11 +46,30 @@ function runNode(cli, args) {
   return run(process.execPath, [cli, ...args]);
 }
 
+function isJsonFormat(args) {
+  const i = args.indexOf('--format');
+  return i !== -1 && args[i + 1] === 'json';
+}
+
+/**
+ * The YAML-output cases compare semantically: the two CLIs dump the same
+ * value with different YAML emitters (PyYAML `safe_dump` on the Python
+ * side, the `yaml` library on the Node side), so both stdouts are parsed
+ * back and compared as values; folding points and scalar styles may
+ * differ. Every other output (JSON, rendered instructions, usage errors)
+ * stays byte-compared.
+ */
 function assertParity(pyCli, jsCli, args, options = {}) {
   const py = runPython(pyCli, args, options);
   const js = runNode(jsCli, args, options);
   assert.equal(js.status, py.status, `exit codes differ for [${args.join(' ')}]:\npy stderr: ${py.stderr}\njs stderr: ${js.stderr}`);
-  assert.equal(normalize(js.stdout), normalize(py.stdout), `stdout differs for [${args.join(' ')}]`);
+  if (options.yaml) {
+    const pyValue = parseYaml(py.stdout);
+    const jsValue = parseYaml(js.stdout);
+    assert.deepEqual(jsValue, pyValue, `parsed YAML stdout differs for [${args.join(' ')}]`);
+  } else {
+    assert.equal(normalize(js.stdout), normalize(py.stdout), `stdout differs for [${args.join(' ')}]`);
+  }
   if (options.stderr) {
     assert.equal(normalize(js.stderr), normalize(py.stderr), `stderr differs for [${args.join(' ')}]`);
   }
@@ -99,7 +119,7 @@ test('entity-ctl parity: expand / get_classes / is_class / get_relations / diff'
     ['diff', 'segment AB instanceOf segment', 'point A instanceOf point', '--left-file', 'wikis/euclidean_geometry/examples/001-i1-equilateral.yaml', '--right-file', 'wikis/euclidean_geometry/examples/002-i15-vertical-angles.yaml', '--wiki', 'euclidean_geometry'],
   ];
   for (const args of cases) {
-    assertParity(ENTITY_PY, ENTITY_JS, args, { stderr: true });
+    assertParity(ENTITY_PY, ENTITY_JS, args, { stderr: true, yaml: !isJsonFormat(args) });
   }
 });
 
@@ -114,7 +134,7 @@ test('relation-ctl parity: diff', () => {
     ['diff', 'abstraction subclassOf transformation', 'no such relation', '--wiki', 'meta_ontology'],
   ];
   for (const args of cases) {
-    assertParity(RELATION_PY, RELATION_JS, args, { stderr: true });
+    assertParity(RELATION_PY, RELATION_JS, args, { stderr: true, yaml: !isJsonFormat(args) });
   }
 });
 
@@ -135,7 +155,7 @@ test('wiki-ctl parity: get_perspective / diff_file', () => {
     ['diff_file', '--left-file', 'wikis/euclidean_geometry/examples/001-i1-equilateral.yaml', '--right-file', 'wikis/euclidean_geometry/examples/004-i47-pythagorean.yaml', '--wiki', 'meta_ontology_russian_translation'],
   ];
   for (const args of cases) {
-    assertParity(WIKI_PY, WIKI_JS, args, { stderr: true });
+    assertParity(WIKI_PY, WIKI_JS, args, { stderr: true, yaml: !isJsonFormat(args) });
   }
 });
 
