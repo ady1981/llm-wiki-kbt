@@ -1,39 +1,35 @@
 # Зонды
 
 ```bash
-pip install pyyaml jsonschema
-python etc/probes/probe_corpus.py --wiki meta_ontology
-python etc/probes/probe_corpus.py --wiki euclidean_geometry --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml
-python etc/probes/probe_schema_spec.py --wiki meta_ontology
-python etc/probes/probe_item_spec.py --wiki meta_ontology
-python etc/probes/probe_schema_spec.py --schema-file wikis/meta_ontology/schemas/primary_schema.yaml --schema-file wikis/meta_ontology/schemas/extra_entities_schema.yaml
-python etc/probes/probe_item_spec.py --schema-file wikis/meta_ontology/schemas/primary_schema.yaml --item-file wikis/meta_ontology/entities/law.yaml
-python etc/probes/probe_pipeline.py --wiki meta_ontology_self_consistency
-python etc/probes/probe_sat.py --wiki meta_ontology
+npm install
+node etc/probes/probe-corpus.mjs --wiki meta_ontology
+node etc/probes/probe-corpus.mjs --wiki euclidean_geometry --file wikis/euclidean_geometry/examples/001-i1-equilateral.yaml
+node etc/probes/probe-schema-spec.mjs --wiki meta_ontology
+node etc/probes/probe-item-spec.mjs --wiki meta_ontology
+node etc/probes/probe-schema-spec.mjs --schema-file wikis/meta_ontology/schemas/primary_schema.yaml --schema-file wikis/meta_ontology/schemas/extra_entities_schema.yaml
+node etc/probes/probe-item-spec.mjs --schema-file wikis/meta_ontology/schemas/primary_schema.yaml --item-file wikis/meta_ontology/entities/law.yaml
+node etc/probes/probe-pipeline.mjs --wiki meta_ontology_self_consistency
+node etc/probes/probe-sat.mjs --wiki meta_ontology
 ```
 
 Корень репозитория каждый скрипт определяет по своему расположению (два уровня вверх). Другой корень — например,
 распакованный старый коммит — передаётся первым аргументом. Целевая вика каждого зонда задаётся обязательным
-аргументом `--wiki` (имя папки под `wikis/`): `probe_corpus` проверяет целевую вики вместе с базовой
-`meta_ontology`, `probe_pipeline` — вики конвейера (сейчас `meta_ontology_self_consistency`),
-`probe_sat` — вики, чей фрагмент решается (сейчас базовая `meta_ontology`). В Windows запускать
-с `PYTHONUTF8=1`: скрипты читают файлы как UTF-8 сами, но вывод с кириллицей и «→» в консоли иначе ломается.
+аргументом `--wiki` (имя папки под `wikis/`): `probe-corpus` проверяет целевую вики вместе с базовой
+`meta_ontology`, `probe-pipeline` — вики конвейера (сейчас `meta_ontology_self_consistency`),
+`probe-sat` — вики, чей фрагмент решается (сейчас базовая `meta_ontology`).
 
 | Скрипт | На какой вопрос отвечает | Время | Что пишет |
 |---|---|---|---|
-| `probe_corpus.py` | соблюдает ли корпус правила, которые репозиторий сам о себе заявляет (семантика и раскладка) | ~3 с | `probe_corpus.report.json`, сводка в stdout |
-| `probe_schema_spec.py` | корректны ли элементы-схемы как декларации языка схем (необязательно — пропускается, если файлы схем не менялись) | ~ кэш | `probe_schema_spec.report.json`, сводка в stdout |
-| `probe_item_spec.py` | соответствуют ли элементы своему элементу-схеме (только спецификация схемы, без семантики) | ~1 с | `probe_item_spec.report.json`, сводка в stdout |
-| `probe_pipeline.py` | цел ли конвейер `self_consistency`, актуальны ли примеры и сгенерированные таблицы | ~2 с | `probe_pipeline.report.json`, то же в stdout |
-| `probe_sat.py` | выполнимы ли классы и экземпляры; если нет — какие файлы виноваты; чинит ли предложенная правка | ~4 с | только stdout |
+| `probe-corpus.mjs` | соблюдает ли корпус правила, которые репозиторий сам о себе заявляет (семантика и раскладка) | ~3 с | `probe_corpus.report.json`, сводка в stdout |
+| `probe-schema-spec.mjs` | корректны ли элементы-схемы как декларации языка схем (необязательно — пропускается, если файлы схем не менялись) | ~ кэш | `probe_schema_spec.report.json`, сводка в stdout |
+| `probe-item-spec.mjs` | соответствуют ли элементы своему элементу-схеме (только спецификация схемы, без семантики) | ~1 с | `probe_item_spec.report.json`, сводка в stdout |
+| `probe-pipeline.mjs` | цел ли конвейер `self_consistency`, актуальны ли примеры и сгенерированные таблицы | ~2 с | `probe_pipeline.report.json`, то же в stdout |
+| `probe-sat.mjs` | выполнимы ли классы и экземпляры; если нет — какие файлы виноваты; чинит ли предложенная правка | ~4 с | только stdout |
 
-Файлы `*.stdout.txt` — сохранённый вывод на `master @ 0381de6`, по нему можно сверить повторный запуск
-(у `probe_sat.py` от запуска к запуску меняются только замеры времени).
-
-Код возврата у всех трёх всегда 0: это инструменты ревью, а не шлюз для CI. Чтобы сделать шлюз, достаточно
+Код возврата у всех зондов всегда 0: это инструменты ревью, а не шлюз для CI. Чтобы сделать шлюз, достаточно
 завершаться с ненулевым кодом, когда счётчики по выбранным кодам находок не равны нулю.
 
-## `probe_corpus.py`
+## `probe-corpus.mjs`
 
 Целевая вика — обязательный аргумент `--wiki` — проверяется вместе с базовой `meta_ontology`: для обеих собираются
 схемы по `wiki_config.yaml` и проверяются записи; каждая оценивается поверх графа своей области действия (себя
@@ -57,10 +53,10 @@ python etc/probes/probe_sat.py --wiki meta_ontology
 
 | Группа | Коды | Источник правила |
 |---|---|---|
-| `io.*`, `yaml.*` | `io.error`, `parse_error`, `not_utf8`, `bom`, `crlf`, `duplicate_key`, `file_not_list`, `file_item_malformed`, `file_duplicate_item` | повтор ключа — нарушение «attribute values are idempotent» (`item_schema` в `primary_schema.yaml`); PyYAML молча берёт последнее значение, поэтому загрузчик свой; структура `--file`-коллекции — те же требования, что у `etc/entity_ctl.py --file` |
+| `io.*`, `yaml.*` | `io.error`, `parse_error`, `not_utf8`, `bom`, `crlf`, `duplicate_key`, `file_not_list`, `file_item_malformed`, `file_duplicate_item` | повтор ключа — нарушение «attribute values are idempotent» (`item_schema` в `primary_schema.yaml`); PyYAML молча берёт последнее значение, поэтому загрузчик свой; структура `--file`-коллекции — те же требования, что у `etc/entity-ctl.mjs --file` |
 | `config.*` | `missing`, `missing_schema_file`, `perspective_file_missing` | `AGENTS.md`, раздел про `wiki_config.yaml` |
-| `schema.*` | `malformed_item`, `duplicate_name`, `name_without_suffix`, `extends_unresolved`, `kind_unresolved`, `unknown_key`, `rule_unknown_key`, `rule_unknown_type`, `rule_unknown_param_key`, `must_have_without_attribute`, `container_kind_mismatch`, `invalid_container`, `unknown_entity_root_key`, `entity_root_refinement`, `container_not_closed`, `overwrites_inherited_value` | язык схем: `item_schema` (`extraItemSchemaRules` объявляет атрибуты расширяющих элементов-схем), `entity_schema` (`JSONSchema` — закрытый канонический набор корневых имён, расширять можно только `essentialAttributes`/`accidentalAttributes`/`meta`), `relation_schema` (`relationJSONSchema` — закрытый набор имён атрибутов отношения); проверяет `probe_schema_spec.py` |
-| `item.*` | `file_error`, `file_not_list_or_item`, `no_schema`, `schema_unresolved`, `schema_kind_mismatch`, `invalid_container`, `jsonschema_missing`, `schema_violation` | соответствие элемента спецификации его схемы (слияние контейнера `JSONSchema`/`relationJSONSchema` по цепочке `extends` и валидация `jsonschema`); проверяет `probe_item_spec.py`; корпусная семантика — не здесь |
+| `schema.*` | `malformed_item`, `duplicate_name`, `name_without_suffix`, `extends_unresolved`, `kind_unresolved`, `unknown_key`, `rule_unknown_key`, `rule_unknown_type`, `rule_unknown_param_key`, `must_have_without_attribute`, `container_kind_mismatch`, `invalid_container`, `unknown_entity_root_key`, `entity_root_refinement`, `container_not_closed`, `overwrites_inherited_value` | язык схем: `item_schema` (`extraItemSchemaRules` объявляет атрибуты расширяющих элементов-схем), `entity_schema` (`JSONSchema` — закрытый канонический набор корневых имён, расширять можно только `essentialAttributes`/`accidentalAttributes`/`meta`), `relation_schema` (`relationJSONSchema` — закрытый набор имён атрибутов отношения); проверяет `probe-schema-spec.mjs` |
+| `item.*` | `file_error`, `file_not_list_or_item`, `no_schema`, `schema_unresolved`, `schema_kind_mismatch`, `invalid_container`, `schema_violation` | соответствие элемента спецификации его схемы (слияние контейнера `JSONSchema`/`relationJSONSchema` по цепочке `extends` и валидация встроенным валидатором подмножества JSON Schema); проверяет `probe-item-spec.mjs`; корпусная семантика — не здесь |
 | `entity.*` | `not_mapping`, `no_name`, `name_ne_filename`, `duplicate_name_in_wiki`, `kind_not_entity`, `no_entityNamespace`, `name_equals_relation_name`, `necessity_unjustified`, `essential_values_not_unique`, `essential_values_not_unique_in_class`, `definitionMethod_missing`, `definitionMethod_unknown`, `no_subclassOr_instanceOf`, `description_not_bullets`, `shadows_base_same`, `shadows_base_divergent` | правило «any relation cannot have the same name as an entity»; требование обоснования необходимости сущности, требование родительского отношения и правило идентификации сущности по значениям существенных атрибутов — описание `entity_schema` в `primary_schema.yaml`; уникальность на уровне класса (`essential_values_not_unique_in_class`); правило объявления метода определения сущности — `accidentalAttributes.definitionMethodStack` в `primary_schema.yaml`; формат описания сущности — свойство `description` в `primary_schema.yaml` (`description_not_bullets`: каждая непустая строка `description` — или `accidentalAttributes.description_translation` у translated-сущности — начинается с `-`); `meta.entityNamespace` и `meta.admitsDirectInstances` (`NSEntity_schema`) |
 | `relation.*` | `not_mapping`, `file_outside_type_dir`, `kind_not_relation`, `dir_ne_schema`, `name_ne_filename`, `name_ne_constructed`, `domain_or_range_not_list`, `endpoint_unknown_entity`, `superclass_ne_range`, `whole_ne_range`, `is_correct_false` | раскладка `relations/{relation_type}/` из `AGENTS.md`; согласованность `superclass`/`whole` с концами отношения; `is_correct_false` — сведение, а не нарушение |
 | `sem.*` | `subclassOf_cycle`, `second_order_instantiation`, `instance_in_subclassOf_domain`, `instance_in_subclassOf_range`, `disjointness_violated_by_class`, `disjointness_violated_by_instance`, `disjoint_classes_in_subclass_relation`, `endpoint_outside_schema_domain`, `endpoint_outside_schema_range`, `guard_class_violated`, `guard_instance_violated`, `guard_whole_part_level_violated`, `instanceOf_range_not_instantiable`, `sameIdentityAs_definition_divergent`, `sameIdentityAs_description_divergent`, `sameIdentityAs_relations_divergent`, `sameIdentityAs_essentials_divergent`, `identification_optout_violated`, `entity_without_any_relation` | сущности-аксиомы базовой вики (`second order instantiation axiom`, `disjointUnionOf member subsumption axiom` и другие), `domainGuard`/`rangeGuard`, `domain`/`range` в схемах отношений, аксиома `non instantiability representation convention axiom` и `meta.admitsDirectInstances` (`NSEntity_schema`), конвенция `sameIdentityAs` «синоним/оригинал» — описание `sameIdentityAs_schema` в `primary_schema.yaml`, правило распространения обязательства идентификации по существенным признакам вниз по иерархии классов — описание `entity_schema` в `primary_schema.yaml` |
@@ -77,7 +73,7 @@ python etc/probes/probe_sat.py --wiki meta_ontology
 поэтому допущения выписаны явно:
 
 - Обязательность и типы атрибутов элемента теперь выводятся из контейнера `JSONSchema`/`relationJSONSchema`
-  его схемы (слияние по цепочке `extends`) и проверяются `probe_item_spec.py`; сам `probe_corpus` этих кодов
+  его схемы (слияние по цепочке `extends`) и проверяются `probe-item-spec.mjs`; сам `probe-corpus` этих кодов
   (`no_definition`, `no_description`, `required_attr_missing`, `must_have_attr_missing`, `attr_type_mismatch`,
   `schema_unresolved`, `schema_is_not_*_schema`) больше не выдаёт.
 - Экземпляр — это сущность, стоящая в `domain` хотя бы одного `instanceOf`; всё остальное — класс
@@ -107,7 +103,7 @@ python etc/probes/probe_sat.py --wiki meta_ontology
   явно включённые сущности и унаследовавшие обязательство. Явный `true` ниже такого класса — идемпотентный повтор и
   находкой не является, а явный `false` — нарушение (`identification_optout_violated`). Флаг ищется сначала в базовой
   вики, чтобы translated-переобъявление его не заслоняло. Эффективное значение флага считает общая библиотека
-  `lib/wiki_corpus.py` — тем же расширением существенных атрибутов, что и `etc/entity_ctl.py expand`.
+  `lib/wiki-corpus.mjs` — тем же расширением существенных атрибутов, что и `etc/entity-ctl.mjs expand`.
 - Уникальность на уровне класса (`essential_values_not_unique_in_class`): для каждого класса его прямые
   подклассы-сущности и экземпляры-сущности с действующим обязательством должны различаться по объявленным значениям
   существенных атрибутов — какими бы схемами (`schema`) они ни были записаны. Члены класса собираются из всей видимой
@@ -131,17 +127,17 @@ python etc/probes/probe_sat.py --wiki meta_ontology
   элементов-схем по цепочке `extends` (плюс структурные ключи `item_schema`).
 
 **Чего зонд не делает.** Не проверяет требования замкнутого мира вроде «у экземпляра induction law есть хотя бы одно
-`hasObservation`» (единственное такое требование, для `concern`, проверяет `probe_pipeline.py`). Структурные проверки
-элементов по их схемам переданы `probe_item_spec.py`. Файлы примеров разбирает
+`hasObservation`» (единственное такое требование, для `concern`, проверяет `probe-pipeline.mjs`). Структурные проверки
+элементов по их схемам переданы `probe-item-spec.mjs`. Файлы примеров разбирает
 только явно — через `--file …` в контексте целевой вики `--wiki`; без него, как и раньше, не трогает.
 Непересекаемость проверяет только вдоль цепочек `subclassOf`, без перебора случаев, поэтому его числа — оценка снизу;
-полную проверку делает `probe_sat.py`.
+полную проверку делает `probe-sat.mjs`.
 
-## `probe_schema_spec.py`
+## `probe-schema-spec.mjs`
 
 Проверяет элементы-схемы как декларации языка схем. Вход — либо `--wiki <wiki>` (файлы из `items_schema` её
 `wiki_config.yaml`), либо повторяемый `--schema-file <file>` (несколько модульных файлов схем). Правила языка
-живут в `spec_common.py`, общем с `probe_item_spec.py`:
+живут в `spec-common.mjs`, общем с `probe-item-spec.mjs`:
 
 - у элемента-схемы есть уникальное имя с суффиксом `_schema`; `extends` разрешается в загруженном наборе, и `kind`
   по цепочке — `entity` или `relation`;
@@ -150,37 +146,37 @@ python etc/probes/probe_sat.py --wiki meta_ontology
   **расширяющих элементов-схем**, а не элементов;
 - `JSONSchema` элемента-сущности может уточнять только `essentialAttributes`, `accidentalAttributes` и `meta`
   (и не вводить другие корневые имена элемента), `relationJSONSchema` элемента-отношения — закрытый набор имён
-  атрибутов отношения; контейнеры проверяются как JSON Schema (метасхема `jsonschema`);
+  атрибутов отношения; контейнеры проверяются как JSON Schema (встроенный валидатор подмножества Draft 2020-12);
 - дочерний элемент-схема не переписывает унаследованное значение (`domain`/`range`/`domainGuard`/…/`kind`).
 
-Наборы ключей языка (`spec_common.language_sets`) выводятся из корневых элементов `primary_schema.yaml`: правила
+Наборы ключей языка (`spec-common.mjs`, `languageSets`) выводятся из корневых элементов `primary_schema.yaml`: правила
 `item_schema` дают структурные ключи элемента-схемы, `JSONSchema`-свойства `entity_schema` — корневые имена
 элемента-сущности, правила `relation_schema` (минус ключи элемента-схемы) — ключи значений отношения, которые
-вместе с `kind` образуют непереопределяемые наследуемые значения. Константы `spec_common.py` — запасное зеркало
+вместе с `kind` образуют непереопределяемые наследуемые значения. Константы `spec-common.mjs` — запасное зеркало
 для запусков, где этих корней нет в реестре (`--schema-file` без `primary_schema.yaml`). `ENTITY_REFINABLE_KEYS`
 остаётся политикой в коде: ограничение заявлено прозой (описание правила `JSONSchema` у `entity_schema`
 в `primary_schema.yaml`) и машиночитаемо в языке схем не выражено.
 
 Зонд самокэшируется: в отчёт `probe_schema_spec.report.json` пишутся SHA-256 всех входных файлов, и если набор и
-хеши не изменились с прошлого запуска, проверка пропускается, а прошлый отчёт переиспользуется (в `wiki_ctl lint`
+хеши не изменились с прошлого запуска, проверка пропускается, а прошлый отчёт переиспользуется (в `wiki-ctl.mjs lint`
 это бесплатно для неизменной схемы). `--full` и смена набора входов заставляют пересчитать.
 
-## `probe_item_spec.py`
+## `probe-item-spec.mjs`
 
 Проверяет элементы **только по спецификации их схемы** (без корпусной семантики: концы, guard-ы, идентичность,
-непересекаемость, имена файлов — за `probe_corpus.py`, `probe_sat.py`, `probe_pipeline.py`). Вход — `--wiki <wiki>`
+непересекаемость, имена файлов — за `probe-corpus.mjs`, `probe-sat.mjs`, `probe-pipeline.mjs`). Вход — `--wiki <wiki>`
 (схемы из `items_schema` плюс `entities/*.yaml` и `relations/*/*.yaml`) либо `--schema-file`… вместе с
 `--item-file`… (один элемент или YAML-список, как `examples/*.yaml`).
 
 Для каждого элемента по цепочке `extends` его схемы глубоко сливается контейнер `JSONSchema` (сущность) или
 `relationJSONSchema` (отношение) — `properties` сливаются рекурсивно, `required` объединяются — и элемент
-валидируется библиотекой `jsonschema`: закрытый набор корневых атрибутов, обязательные, альтернатива
+валидируется встроенным валидатором подмножества JSON Schema: закрытый набор корневых атрибутов, обязательные, альтернатива
 `name`/`constructedNameTemplate`, вложенные типы и обязательные ключи. Коды: `item.schema_unresolved`,
 `item.schema_kind_mismatch`, `item.invalid_container`, `item.schema_violation` (с путём и сообщением) и файловые
 `item.file_error`/`item.file_not_list_or_item`. Запись элемента, несущая `extends` (или имя `*_schema` без `schema`),
-считается элементом-схемой и проверяется правилами `probe_schema_spec.py`.
+считается элементом-схемой и проверяется правилами `probe-schema-spec.mjs`.
 
-## `probe_pipeline.py`
+## `probe-pipeline.mjs`
 
 Проверяет путь «пример → обсуждение → соображение, гипотеза, проблема → отношения» в вики, заданной обязательным
 аргументом `--wiki` (сейчас `meta_ontology_self_consistency`; вики без структуры конвейера — `entities`, `relations`,
@@ -200,7 +196,7 @@ python etc/probes/probe_sat.py --wiki meta_ontology
 Сверка QID с самой Wikidata в скрипт не входит: она требует сети. В ревью она сделана одним запросом
 `wbgetentities` по всем 23 идентификаторам.
 
-## `probe_sat.py`
+## `probe-sat.mjs`
 
 Целевая вика — обязательный аргумент `--wiki` (сейчас базовая `meta_ontology`); экземпляры
 `meta_ontology_self_consistency`, разделяющие её онтологию, остаются фиксированным вторым входом.
@@ -231,10 +227,10 @@ python etc/probes/probe_sat.py --wiki meta_ontology
 
 ```bash
 # объяснить конкретные классы
-python probe_sat.py --wiki meta_ontology --blame law --blame phenomenon
+node etc/probes/probe-sat.mjs --wiki meta_ontology --blame law --blame phenomenon
 
 # проверить свою починку: какие файлы отношений убрать (пути от корня репозитория)
-python probe_sat.py --wiki meta_ontology --drop "wikis/meta_ontology/relations/disjointWith/theory disjointWith law.yaml"
+node etc/probes/probe-sat.mjs --wiki meta_ontology --drop "wikis/meta_ontology/relations/disjointWith/theory disjointWith law.yaml"
 ```
 
 Без опций скрипт проверяет закоммиченное состояние; починку он прогоняет только при `--drop`. Проверить можно

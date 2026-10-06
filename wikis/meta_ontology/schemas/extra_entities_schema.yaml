@@ -31,6 +31,10 @@
                     link:
                       type: string
                       description: A reference to the file or a link to an Internet resource.
+                    lineNumber:
+                      type: integer
+                      minimum: 1
+                      description: The 1-based line number of the passage in a textual source; omit it for a non-textual source.
                   required: [linkType, link]
                   additionalProperties: false
               required: [passage, reference]

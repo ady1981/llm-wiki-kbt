@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Browser Demo — Live-Mounted Overview Graph</title>
+    <script type="importmap">
+    {
+        "imports": {
+            "yaml": "https://unpkg.com/yaml@2.9.1/browser/index.js"
+        }
+    }
+    </script>
+    <script src="https://unpkg.com/vis-network@10.1.2/standalone/umd/vis-network.min.js" integrity="sha384-RDdG1CLOxjNlTHh4JYx/rnAueaMHbkBHmeHwrEyljMQw3LF0it4SkuNotIY/FPxD" crossorigin="anonymous"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 24px; background: #f4f6f8; color: #333; }
+        #demo-loading { font-size: 16px; }
+        #demo-error { color: #c0392b; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <p id="demo-loading">Loading the corpus manifest and building the overview graph…</p>
+    <p id="demo-error" hidden></p>
+    <script type="module" src="app.mjs"></script>
+</body>
+</html>

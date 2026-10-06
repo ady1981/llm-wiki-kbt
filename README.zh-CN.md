@@ -71,15 +71,23 @@ llm-wiki-kbt 的做法是按照 Wiki 使用者看待信息的方式（使用者�
 | `wikis/meta_ontology_self_consistency/` | 逐个分析的示例、相关讨论以及由此提出的疑虑 |
 | `wikis/meta_ontology_russian_translation/` | 基础本体各实体的俄语名称 |
 | `etc/wiki-template/` | 新建 Wiki 的模板 |
+| `demo/browser/` | 交互式关系图的实时浏览器演示（从仓库根目录启动服务） |
 
 各领域的 Wiki（Kubernetes、PostgreSQL、OpenSearch、LLM 提示词模式等）位于 `knowledge` 分支。
 
-基础本体的交互式关系图见 `wikis/meta_ontology/generated/overview-viz/index.html`。重新生成的方法（在 Windows 上请先设置 `PYTHONUTF8=1`）：
+基础本体的交互式关系图见 `wikis/meta_ontology/generated/overview-viz/index.html`。重新生成的方法：
 
 ```bash
-pip install pyyaml
-python wikis/meta_ontology/generated/overview-viz/generate_graph.py
+node wikis/meta_ontology/generated/overview-viz/generate-graph.mjs
 ```
+
+`demo/browser/` 中有一个实时浏览器演示，它从 `demo/browser/corpus-manifest.json` 加载并绘制关系图。由于 `app.mjs` 从 `lib/` 导入引擎，必须从仓库根目录启动服务：
+
+```bash
+npm run demo:serve
+```
+
+然后打开 <http://localhost:3000/demo/browser/>（根 URL 下没有 `index.html`）。语料变更后，用 `npm run demo:manifest` 重新生成清单。
 
 ## LLM Wiki 模式（Karpathy）与 llm-wiki-kbt 的差异
 
@@ -89,7 +97,7 @@ python wikis/meta_ontology/generated/overview-viz/generate_graph.py
 - **Wiki 层** —— 由智能体负责的层：以有类型的 YAML 条目写成的实体、关系和 schema；
 - **schema 层** —— 根目录的 `AGENTS.md`：让智能体成为有纪律的 Wiki 维护者的约定与工作流程。
 
-各项操作同样遵循该模式：**ingest**（放入 `raw/documents/` 的文件通过 `log.md` 发现——`ingest '<wiki>'` 会逐个 ingest 没有被任何保留日志记录引用的文件；非文本文件先转换再 ingest，每个文件生成一条 `log.md` 记录）、**lint**（每次 ingest 后以及按用户请求定期运行 `etc/wiki_ctl.py lint '<wiki>'`），以及按时间顺序只追加的 `log.md`。
+各项操作同样遵循该模式：**ingest**（放入 `raw/documents/` 的文件通过 `log.md` 发现——`ingest '<wiki>'` 会逐个 ingest 没有被任何保留日志记录引用的文件；非文本文件先转换再 ingest，每个文件生成一条 `log.md` 记录）、**lint**（每次 ingest 后以及按用户请求定期运行 `etc/wiki-ctl.mjs lint '<wiki>'`），以及按时间顺序只追加的 `log.md`。
 
 不同之处：
 
@@ -97,8 +105,8 @@ python wikis/meta_ontology/generated/overview-viz/generate_graph.py
 - 实体由其本质属性的取值来确定，且属性取值是幂等的（禁止覆盖），因此智能体绝不重写已有论断——只能新增或扩展；
 - 矛盾与缺漏由程序（`etc/probes/`）依据 `AGENTS.md` 中陈述的规则检查，而不是在 lint 时由 LLM 判断；
 - 日志是有界的：只保留最近 150 条记录，因此发现窗口是有限的，人工维护者据此保持 `raw/documents/` 一致；
-- 没有 `index.md`：导航由语料本身计算得出（`etc/entity_ctl.py`、`etc/wiki_ctl.py get_perspective`、各 probe），而不是维护一个目录页面；
-- 查询不是智能体的操作：Wiki 通过只读的检查 CLI（`etc/entity_ctl.py`、`etc/relation_ctl.py`）来阅读。
+- 没有 `index.md`：导航由语料本身计算得出（`etc/entity-ctl.mjs`、`etc/wiki-ctl.mjs get_perspective`、各 probe），而不是维护一个目录页面；
+- 查询不是智能体的操作：Wiki 通过只读的检查 CLI（`etc/entity-ctl.mjs`、`etc/relation-ctl.mjs`）来阅读。
 
 ## 现状
 
@@ -106,10 +114,10 @@ python wikis/meta_ontology/generated/overview-viz/generate_graph.py
 
 已经可用（智能体操作）：
 - **ingest** —— 智能体按照 `AGENTS.md` 中的 ingest 指令，把 `wikis/{wiki}/raw/documents/` 中的新文档转化为 Wiki 的实体和关系；每次运行都会向 `wikis/{wiki}/log.md` 追加一条记录。
-- **lint** —— 智能体用 `etc/probes/` 中的 probe 检查语料（`etc/wiki_ctl.py lint '<wiki>'`）。probe 覆盖结构与部分 schema 规则；不覆盖完整的 JSON Schema 和领域公理，目前也没有 CI gate。
+- **lint** —— 智能体用 `etc/probes/` 中的 probe 检查语料（`etc/wiki-ctl.mjs lint '<wiki>'`）。probe 覆盖结构与部分 schema 规则；不覆盖完整的 JSON Schema 和领域公理，目前也没有 CI gate。
 
 计划中：
-- 演绎推理内核；目前只支持由 `etc/probes/probe_sat.py` 检查的一元片段。
+- 演绎推理内核；目前只支持由 `etc/probes/probe-sat.mjs` 检查的一元片段。
 
 ## 许可证
 

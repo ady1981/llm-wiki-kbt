@@ -7,7 +7,7 @@ PUBLIC_ROOT="$(cd "$REPO_ROOT/../llm-wiki-ktb-public/public" && pwd)"
 
 for wiki in "$REPO_ROOT"/wikis/*/; do
     name="$(basename "$wiki")"
-    src="$wiki/generated/overview-viz/index.html"
+    src="$wiki/generated/overview-viz/index.slim.html"
     if [[ -f "$src" ]]; then
         echo "==> $name"
         mkdir -p "$PUBLIC_ROOT/$name"

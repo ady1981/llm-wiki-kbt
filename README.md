@@ -71,15 +71,23 @@ Also note:
 | `wikis/meta_ontology_self_consistency/` | worked examples, their discussions and the concerns they raised |
 | `wikis/meta_ontology_russian_translation/` | Russian names for the base ontology entities |
 | `etc/wiki-template/` | a starting point for a new wiki |
+| `demo/browser/` | a live browser demo of the interactive graph (served from the repository root) |
 
 Domain wikis (Kubernetes, PostgreSQL, OpenSearch, LLM prompt patterns and others) live on the `knowledge` branch.
 
-An interactive graph of the base ontology is in `wikis/meta_ontology/generated/overview-viz/index.html`. To rebuild it (on Windows set `PYTHONUTF8=1` first):
+An interactive graph of the base ontology is in `wikis/meta_ontology/generated/overview-viz/index.html`. To rebuild it:
 
 ```bash
-pip install pyyaml
-python wikis/meta_ontology/generated/overview-viz/generate_graph.py
+node wikis/meta_ontology/generated/overview-viz/generate-graph.mjs
 ```
+
+A live browser demo that mounts the graph from `demo/browser/corpus-manifest.json` is in `demo/browser/`. It must be served from the repository root, because `app.mjs` imports the engines from `lib/`:
+
+```bash
+npm run demo:serve
+```
+
+Then open <http://localhost:3000/demo/browser/> (the root URL itself has no `index.html`). After corpus changes, regenerate the manifest with `npm run demo:manifest`.
 
 ## Differences between the LLM Wiki pattern (Karpathy) and llm-wiki-kbt
 
@@ -89,7 +97,7 @@ The repository realizes the [LLM Wiki pattern](https://gist.github.com/karpathy/
 - **the wiki** — the agent-owned layer: entities, relations and schemas written as typed YAML items;
 - **the schema** — the root `AGENTS.md`: the conventions and workflows that make the agent a disciplined wiki maintainer.
 
-The operations also follow the pattern: **ingest** (a document dropped into `raw/documents/` is found via `log.md` — `ingest '<wiki>'` ingests the documents referenced by no retained log record, one by one — then converted when non-textual and ingested with one `log.md` record per document), **lint** (`etc/wiki_ctl.py lint '<wiki>'` after every ingest and periodically on user request), and the chronological append-only `log.md`.
+The operations also follow the pattern: **ingest** (a document dropped into `raw/documents/` is found via `log.md` — `ingest '<wiki>'` ingests the documents referenced by no retained log record, one by one — then converted when non-textual and ingested with one `log.md` record per document), **lint** (`etc/wiki-ctl.mjs lint '<wiki>'` after every ingest and periodically on user request), and the chronological append-only `log.md`.
 
 What is done differently:
 
@@ -97,8 +105,8 @@ What is done differently:
 - an entity is identified by its essential attribute values, and attribute values are idempotent (no overwrites), so the agent never rewrites a claim — it can only add or extend;
 - contradictions and gaps are checked by a program (`etc/probes/`) against the rules stated in `AGENTS.md`, not judged by the LLM at lint time;
 - the log is bounded: it is rotated to the last 150 records, so the discovery window is finite and the human curator keeps `raw/documents/` consistent with it;
-- there is no `index.md`: navigation is computed from the corpus itself (`etc/entity_ctl.py`, `etc/wiki_ctl.py get_perspective`, the probes) instead of a maintained catalog page;
-- query is not an agent operation: the wiki is read through the read-only inspection CLIs (`etc/entity_ctl.py`, `etc/relation_ctl.py`).
+- there is no `index.md`: navigation is computed from the corpus itself (`etc/entity-ctl.mjs`, `etc/wiki-ctl.mjs get_perspective`, the probes) instead of a maintained catalog page;
+- query is not an agent operation: the wiki is read through the read-only inspection CLIs (`etc/entity-ctl.mjs`, `etc/relation-ctl.mjs`).
 
 ## Status
 
@@ -106,10 +114,10 @@ Early stage: the base ontology is at version 0.4.0.
 
 Working now (agent operations):
 - **ingest** — the agent turns the new documents of `wikis/{wiki}/raw/documents/` into wiki entities and relations by following the ingest instruction in `AGENTS.md`; each run appends a record to `wikis/{wiki}/log.md`.
-- **lint** — the agent checks the corpus with the probes in `etc/probes/` (`etc/wiki_ctl.py lint '<wiki>'`). The probes cover the structure and part of the schema rules; they do not cover the full JSON Schema or the domain axioms, and there is no CI gate yet.
+- **lint** — the agent checks the corpus with the probes in `etc/probes/` (`etc/wiki-ctl.mjs lint '<wiki>'`). The probes cover the structure and part of the schema rules; they do not cover the full JSON Schema or the domain axioms, and there is no CI gate yet.
 
 Planned:
-- the deductive reasoning kernel; the only fragment currently supported is the monadic fragment checked by `etc/probes/probe_sat.py`.
+- the deductive reasoning kernel; the only fragment currently supported is the monadic fragment checked by `etc/probes/probe-sat.mjs`.
 
 ## License
 

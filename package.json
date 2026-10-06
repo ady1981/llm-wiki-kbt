@@ -1,0 +1,39 @@
+{
+  "name": "llm-wiki-kbt",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "Node.js 24 / ESM port of the schema-based wiki knowledge-base control utilities and engines (isomorphic corpus and overview-graph engines, parity CLIs — byte-parity for JSON output and semantic parity for YAML output, WebMCP-enabled graph page).",
+  "exports": {
+    "./corpus": "./lib/wiki-corpus.mjs",
+    "./corpus-core": "./lib/wiki-corpus-core.mjs",
+    "./web": "./lib/wiki-web.mjs",
+    "./web-page": "./lib/wiki-web-page.mjs",
+    "./file-source": "./lib/file-source.mjs",
+    "./node-file-source": "./lib/node-file-source.mjs",
+    "./yaml-io": "./lib/yaml-io.mjs"
+  },
+  "scripts": {
+    "wiki": "node etc/wiki-ctl.mjs",
+    "entity": "node etc/entity-ctl.mjs",
+    "relation": "node etc/relation-ctl.mjs",
+    "graph:meta-ontology": "node wikis/meta_ontology/generated/overview-viz/generate-graph.mjs",
+    "demo:manifest": "node demo/browser/build-manifest.mjs",
+    "demo:serve": "npx --yes serve -n --no-port-switching -l tcp://127.0.0.1:3000 .",
+    "lint": "eslint .",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.36.0",
+    "eslint": "9.36.0",
+    "globals": "^16.5.0"
+  }
+}

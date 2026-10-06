@@ -92,12 +92,11 @@
           wikidataItemIDStack:
             type: object
             description: |
-              The Wikidata item ID (QID) stack of a class, keyed by the name of the class that
+              - The Wikidata item ID (QID) stack of a class, keyed by the name of the class that
               carries the QID: a class records its own QID under its own name, and a `sameIdentityAs`
               synonym records it under the origin (canonical) name, since the synonym shares the
-              origin's identity. Through `subclassOf` essential-attribute inheritance the stack of a
-              class also collects the QIDs of its transitive superclasses, each keyed by its own name.
-              Instances do not use the stack: an instance of a class records its QID in `wikidataItemID`.
+              origin's identity.
+              - Instances do not use the stack: an instance of a class records its QID in `wikidataItemID`.
             additionalProperties:
               type: object
               properties:
@@ -112,7 +111,7 @@
           isIdentifiedByEssentialAttributes:
             type: boolean
             description: |
-              Whether the entity commits to being identified by the values of its essential attributes: while the commitment is in effect, no peer entity may share the same essential attribute values — neither within the entity's `schema` grouping nor within a taxonomic class it belongs to (the full semantics: the identification rules in the `entity_schema` description).
+              - Whether the entity commits to being identified by the values of its essential attributes: while the commitment is in effect, no peer entity may share the same essential attribute values — neither within the entity's `schema` grouping nor within a taxonomic class it belongs to (the full semantics: the identification rules in the `entity_schema` description).
               - The commitment is in effect when the flag is explicitly `true` or inherited from a committed ancestor class along the `subclassOf`/`instanceOf` chains.
               - An explicit `false` under a committed ancestor is a violation; otherwise `false` or an absent flag exempts the entity.
               - A `sameIdentityAs` synonym carries the same flag and the same essential attribute values as its origin.
@@ -125,8 +124,8 @@
           definitionMethodStack:
             type: object
             description: |
-              The stack of methods of definition applied to the entity, keyed by the entity's own `name`: the entry an entity records under its own name names the actual method of definition applied to create it.
-              Every entity creation must specify that method here; the value must name an existing `entity definition method` entity — the class itself or one of its subclasses.
+              - The stack of methods of definition applied to the entity, keyed by the entity's own `name`: the entry an entity records under its own name names the actual method of definition applied to create it.
+              - Every entity creation must specify that method here; the value must name an existing `entity definition method` entity — the class itself or one of its subclasses.
             additionalProperties:
               type: string
               minLength: 1
