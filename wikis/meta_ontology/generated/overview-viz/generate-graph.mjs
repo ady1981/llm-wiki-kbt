@@ -197,16 +197,12 @@ export function buildPageCorpus(source, root, primaryName) {
   return out;
 }
 
-export function buildConfig() {
+export function buildConfig(options = {}) {
+  const slim = options.slim === true;
   const source = new NodeFileSource();
-  console.log('Embedding the corpus for the in-page tools...');
-  const corpus = buildPageCorpus(source, REPO_ROOT, 'meta_ontology');
-  const entityCount = Object.values(corpus.wikis).reduce((acc, w) => acc + Object.keys(w.entities).length, 0);
-  const relationCount = Object.values(corpus.wikis).reduce((acc, w) => acc + Object.keys(w.relations).length, 0);
-  console.log(`  Embedded ${Object.keys(corpus.wikis).length} wiki(s), ${entityCount} entities, ${relationCount} relations`);
-  return {
+  const config = {
     wiki_dir: WIKI_DIR,
-    output_html: resolvePath(SCRIPT_DIR, 'index.html'),
+    output_html: resolvePath(SCRIPT_DIR, slim ? 'index.slim.html' : 'index.html'),
     own_namespace: null,
     base_wiki_dir: null,
     namespace_colors: NAMESPACE_COLORS,
@@ -222,14 +218,25 @@ export function buildConfig() {
         schemas_dir: resolvePath(TRANSLATION_WIKI_DIR, 'schemas'),
       },
     ],
-    corpus,
-    corpusCoreModuleSource: readFileSync(resolvePath(REPO_ROOT, 'lib/wiki-corpus-core.mjs'), 'utf8'),
     pageModuleSource: readFileSync(resolvePath(REPO_ROOT, 'lib/wiki-web-page.mjs'), 'utf8'),
   };
+  if (slim) {
+    config.polyfill = false;
+    return config;
+  }
+  console.log('Embedding the corpus for the in-page tools...');
+  const corpus = buildPageCorpus(source, REPO_ROOT, 'meta_ontology');
+  const entityCount = Object.values(corpus.wikis).reduce((acc, w) => acc + Object.keys(w.entities).length, 0);
+  const relationCount = Object.values(corpus.wikis).reduce((acc, w) => acc + Object.keys(w.relations).length, 0);
+  console.log(`  Embedded ${Object.keys(corpus.wikis).length} wiki(s), ${entityCount} entities, ${relationCount} relations`);
+  config.corpus = corpus;
+  config.corpusCoreModuleSource = readFileSync(resolvePath(REPO_ROOT, 'lib/wiki-corpus-core.mjs'), 'utf8');
+  return config;
 }
 
 function main() {
-  generateOverviewGraph(buildConfig(), new NodeFileSource());
+  const slim = process.argv.includes('--slim');
+  generateOverviewGraph(buildConfig({ slim }), new NodeFileSource());
 }
 
 if (process.argv[1] && resolvePath(process.argv[1]) === SCRIPT) {
