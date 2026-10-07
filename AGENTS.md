@@ -1,4 +1,4 @@
-# Schema-based Wiki knowledge bases
+# Schema-based wiki knowledge bases
 
 ## 1. Core principles (hard rules)
 
