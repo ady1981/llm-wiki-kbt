@@ -51,7 +51,7 @@ Where to find things:
    4. `etc/wiki-template/` - the folder template of a new wiki, copied by `create_wiki` (see Operations, LLM Wiki pattern commands)
    5. `lib/wiki-corpus.mjs` - the shared corpus engine
    6. `lib/wiki-web.mjs` - the shared overview graph engine
-   7. `wikis/meta_ontology/etc/reasoning_log_schema.json` - the JSON Schema of the ingest reasoning log
+   7. `etc/json_schemas/reasoning_log_schema.json` - the JSON Schema of the ingest reasoning log
    8. `wikis/meta_ontology_self_consistency/etc/generate_pipeline_relations.py` - the pipeline relations regeneration script
 
 ## 3. Schemas and rules
