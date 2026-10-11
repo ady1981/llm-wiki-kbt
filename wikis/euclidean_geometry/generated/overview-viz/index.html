@@ -11461,7 +11461,7 @@
           "name": "entity_schema",
           "extends": "item_schema",
           "kind": "entity",
-          "description": "1. A root item schema for entity.\n2. Hard rules:\n   1. Entity creation necessity requirement:\n      1. The necessity of an entity must be justified: before creating an entity, establish why it is needed rather than assuming its name or mere existence calls for it.\n      2. The existence of the entity is not by itself enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition).\n      3. An entity that only restates its name, definition or relation, adding nothing specific, is not justified.\n   2. Entity parent relation requirement:\n      1. Every entity, except the root `entity`, must be the domain of an explicit `subclassOf` or `instanceOf` relation item (or the range of a `superclassOf` item); no parent edge is synthesized and a derived edge (e.g. the `disjointUnionOf` member subsumption) does not satisfy the requirement.\n      2. A translated entity is covered by the relation items of its origin wiki, so its parent is declared there.\n   3. Entity identification by essential attributes:\n      1. An entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it. A name does not identify an entity: the same concept may carry different names (`sameIdentityAs` synonyms, translations).\n      2. An entity opts in to the strict form of the rule via `essentialAttributes.isIdentifiedByEssentialAttributes: true`. The commitment is in effect on an entity when the flag is explicitly `true` on it or is inherited from a committed ancestor: it propagates down the class hierarchy, so every subclass of a committed class, and every instance of the class or of any subclass, is committed like an explicitly opted-in entity.\n      3. Uniqueness within one `schema` grouping: no two entities whose commitment is in effect and that are declared with the same `schema` may share the same values of all essential attributes.\n      4. Uniqueness within one taxonomic class, beyond the same-`schema` grouping: for every class, no two of its members whose commitment is in effect — its direct subclass entities and direct instance entities — may share the same combination of essential attribute values, whatever item schemas declare them.\n      5. Both comparisons use the declared essential attribute values; the flag itself is normalised away (it is effective on every compared entity); a `sameIdentityAs` identity group counts as one entity, so a synonym is never a duplicate of its origin; translated entities are excluded.\n      6. An explicit `true` below a committed class is an idempotent restatement; an explicit `false` there contradicts the inherited defined value and is a violation; when no ancestor is committed, `false` or an absent flag exempts the entity.\n      7. Changing the value of a defined essential attribute changes the entity's identity (the item becomes a different entity); this grounds the idempotence rule (no overwrites of defined attribute values).\n      8. An ID essential attribute (e.g. `essentialAttributes.IDContent`) is the special case where a single essential attribute value identifies the entity and models its persistence (see the `identity and persistence via ID essential attribute axiom` entity).\n      9. The identification rules apply equally to entity synonyms: a synonym (`sameIdentityAs` domain) is the same concept as its origin (range) and must carry completely equal `essentialAttributes`, the flag included, so the commitment is shared identity-wide.\n",
+          "description": "1. A root item schema for entity.\n2. Hard rules:\n   1. Entity creation necessity requirement:\n      1. The necessity of an entity must be justified: before creating an entity, establish why it is needed rather than assuming its name or mere existence calls for it.\n      2. The existence of the entity is not by itself enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition).\n      3. An entity that only restates its name, definition or relation, adding nothing specific, is not justified.\n   2. Entity parent relation requirement:\n      1. Every entity, except the root `entity`, must be the domain of an explicit `subclassOf` or `instanceOf` relation item (or the range of a `superclassOf` item); no parent edge is synthesized and a derived edge (e.g. the `disjointUnionOf` member subsumption) does not satisfy the requirement.\n      2. A translated entity is covered by the relation items of its origin wiki, so its parent is declared there.\n   3. Entity identification by essential attributes:\n      1. An entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it. A name does not identify an entity: the same concept may carry different names (`sameIdentityAs` synonyms, translations).\n      2. An entity opts in to the strict form of the rule via `essentialAttributes.isIdentifiedByEssentialAttributes: true`. The commitment is in effect on an entity when the flag is explicitly `true` on it or is inherited from a committed ancestor: it propagates down the class hierarchy, so every subclass of a committed class, and every instance of the class or of any subclass, is committed like an explicitly opted-in entity.\n      3. Uniqueness within one `schema` grouping: no two entities whose commitment is in effect and that are declared with the same `schema` may share the same values of all essential attributes.\n      4. Uniqueness within one taxonomic class, beyond the same-`schema` grouping: for every class, no two of its members whose commitment is in effect — its direct subclass entities and direct instance entities — may share the same combination of essential attribute values, whatever item schemas declare them.\n      5. Both comparisons use the declared essential attribute values; the flag itself is normalised away (it is effective on every compared entity); a `sameIdentityAs` identity group counts as one entity, so a synonym is never a duplicate of its origin; translated entities are excluded.\n      6. An explicit `true` below a committed class is an idempotent restatement; an explicit `false` there contradicts the inherited defined value and is a violation; when no ancestor is committed, `false` or an absent flag exempts the entity.\n      7. Changing the value of a defined essential attribute changes the entity's identity (the item becomes a different entity); this grounds the idempotence rule (no overwrites of defined attribute values).\n      8. An ID essential attribute (e.g. `essentialAttributes.IDContent`) is the special case where a single essential attribute value identifies the entity and models its persistence (see the `identity and persistence via ID essential attribute axiom` entity).\n       9. The identification rules apply equally to entity synonyms: a synonym (`sameIdentityAs` domain) is the same concept as its origin (range) and must carry completely equal `essentialAttributes`, the flag included, so the commitment is shared identity-wide.\n   4. Entity definition requirement:\n      1. A definition must be precise and clear.\n      2. A definition must be as brief as possible: the brevity of the definition must not hinder its necessary completeness.\n",
           "extraItemSchemaRules": [
             {
               "ruleType": "hasAttribute",
@@ -11490,7 +11490,7 @@
               "definition": {
                 "type": "string",
                 "minLength": 1,
-                "description": "The `definition` field of an entity item expresses a concept's intension. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content (authoring guidance).\n"
+                "description": "The `definition` field of an entity item expresses a concept's intension, and the entity definition requirement under the hard rules applies to its wording. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content (authoring guidance).\n"
               },
               "description": {
                 "type": "string",
@@ -14330,6 +14330,28 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/analytic method.yaml",
           "wiki": "meta_ontology"
         },
+        "apodictic proposition": {
+          "data": {
+            "name": "apodictic proposition",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A proposition that asserts the necessity of the connection between a subject and its property.",
+            "description": "- Its modality is necessity, as in \"every effect necessarily has a cause\"\n- The strongest modality in the division of propositions by modality, together with problematic (possibility) and assertoric (actuality) propositions\n",
+            "essentialAttributes": {
+              "assertsNecessity": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "apodictic proposition": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/apodictic proposition.yaml",
+          "wiki": "meta_ontology"
+        },
         "argument": {
           "data": {
             "name": "argument",
@@ -14392,6 +14414,28 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/aspectual attribute.yaml",
+          "wiki": "meta_ontology"
+        },
+        "assertoric proposition": {
+          "data": {
+            "name": "assertoric proposition",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A proposition that asserts the actuality of the connection between a subject and its property.",
+            "description": "- Its modality is actuality, as in \"the crime was committed\"\n- Stronger than a problematic proposition (possibility) and weaker than an apodictic one (necessity) in the division of propositions by modality\n",
+            "essentialAttributes": {
+              "assertsActuality": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "assertoric proposition": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/assertoric proposition.yaml",
           "wiki": "meta_ontology"
         },
         "atomic": {
@@ -14513,6 +14557,50 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/canonicalInstanceName.yaml",
           "wiki": "meta_ontology"
         },
+        "categorical proposition": {
+          "data": {
+            "name": "categorical proposition",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A proposition that asserts or denies the connection between a subject and its property unconditionally.",
+            "description": "- Its connection is asserted directly, without a condition or a set of alternatives, as in \"gold is a metal\" or \"a whale is not a fish\"\n- A member of the division of propositions by the character of the connection between the subject and its properties, together with conditional and disjunctive propositions\n",
+            "essentialAttributes": {
+              "hasCategoricalConnection": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "categorical proposition": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/categorical proposition.yaml",
+          "wiki": "meta_ontology"
+        },
+        "category": {
+          "data": {
+            "name": "category",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A concept of maximal scope that admits no further generalization.",
+            "description": "- The upper bound of the generalization chain: moving from less general to more general concepts, one arrives at concepts that do not admit further generalization\n- Because no wider concept subsumes a category, its extension cannot be broadened by generalization\n- In the Aristotelian tradition the categories (substance, quantity, quality, relation, place, time, ...) are the ultimate genera of being ([Wikipedia: \"Categories (Aristotle)\"](https://en.wikipedia.org/wiki/Categories_(Aristotle)))\n",
+            "essentialAttributes": {
+              "admitsNoFurtherGeneralization": true
+            },
+            "meta": {
+              "entityNamespace": "meta"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "category": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/category.yaml",
+          "wiki": "meta_ontology"
+        },
         "cause": {
           "data": {
             "name": "cause",
@@ -14607,6 +14695,28 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/classical logic perspective of consideration.yaml",
+          "wiki": "meta_ontology"
+        },
+        "collective concept": {
+          "data": {
+            "name": "collective concept",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A concept in which a set of homogeneous objects is thought as a single whole.",
+            "description": "- Its referent is the aggregate taken as one whole, not the constituent objects taken individually\n- Contrasted with a distributive concept, under which each member of the set is thought separately\n- Example: a regiment is thought as a single whole although it consists of many soldiers\n",
+            "essentialAttributes": {
+              "isCollective": true
+            },
+            "meta": {
+              "entityNamespace": "meta"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "collective concept": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/collective concept.yaml",
           "wiki": "meta_ontology"
         },
         "common sense": {
@@ -14872,6 +14982,28 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/conditional definition.yaml",
+          "wiki": "meta_ontology"
+        },
+        "conditional proposition": {
+          "data": {
+            "name": "conditional proposition",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A proposition that asserts the connection between a subject and its property as conditional.",
+            "description": "- The connection holds only under an expressed condition, as in \"if the metal is heated, it expands\"\n- A member of the division of propositions by the character of the connection between the subject and its properties, together with categorical and disjunctive propositions\n",
+            "essentialAttributes": {
+              "hasConditionalConnection": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "conditional proposition": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/conditional proposition.yaml",
           "wiki": "meta_ontology"
         },
         "context": {
@@ -15188,6 +15320,28 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/disjointUnionOf member subsumption axiom.yaml",
+          "wiki": "meta_ontology"
+        },
+        "disjunctive proposition": {
+          "data": {
+            "name": "disjunctive proposition",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A proposition that asserts the connection between a subject and its properties through a set of alternatives.",
+            "description": "- Its predicate offers alternatives, of which one is asserted to hold, as in \"the number is either even or odd\"\n- A member of the division of propositions by the character of the connection between the subject and its properties, together with categorical and conditional propositions\n",
+            "essentialAttributes": {
+              "hasDisjunctiveConnection": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "disjunctive proposition": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/disjunctive proposition.yaml",
           "wiki": "meta_ontology"
         },
         "dual relation consistency axiom": {
@@ -16790,6 +16944,28 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/problem.yaml",
+          "wiki": "meta_ontology"
+        },
+        "problematic proposition": {
+          "data": {
+            "name": "problematic proposition",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A proposition that asserts the possibility, rather than the actuality or necessity, of the connection between a subject and its property.",
+            "description": "- Its modality is possibility, as in \"the trial may end in a conviction\"\n- The weakest modality in the division of propositions by modality, together with assertoric (actuality) and apodictic (necessity) propositions\n",
+            "essentialAttributes": {
+              "assertsPossibility": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "problematic proposition": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/problematic proposition.yaml",
           "wiki": "meta_ontology"
         },
         "process": {
@@ -18935,6 +19111,22 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointUnionOf/entity disjointUnionOf concrete, abstract.yaml",
           "wiki": "meta_ontology"
         },
+        "assertoric proposition disjointWith apodictic proposition": {
+          "data": {
+            "name": "assertoric proposition disjointWith apodictic proposition",
+            "kind": "relation",
+            "schema": "disjointWith_schema",
+            "domain": [
+              "assertoric proposition"
+            ],
+            "range": [
+              "apodictic proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/assertoric proposition disjointWith apodictic proposition.yaml",
+          "wiki": "meta_ontology"
+        },
         "axiom disjointWith conclusion": {
           "data": {
             "name": "axiom disjointWith conclusion",
@@ -18999,6 +19191,38 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/axiom disjointWith law.yaml",
           "wiki": "meta_ontology"
         },
+        "categorical proposition disjointWith conditional proposition": {
+          "data": {
+            "name": "categorical proposition disjointWith conditional proposition",
+            "kind": "relation",
+            "schema": "disjointWith_schema",
+            "domain": [
+              "categorical proposition"
+            ],
+            "range": [
+              "conditional proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/categorical proposition disjointWith conditional proposition.yaml",
+          "wiki": "meta_ontology"
+        },
+        "categorical proposition disjointWith disjunctive proposition": {
+          "data": {
+            "name": "categorical proposition disjointWith disjunctive proposition",
+            "kind": "relation",
+            "schema": "disjointWith_schema",
+            "domain": [
+              "categorical proposition"
+            ],
+            "range": [
+              "disjunctive proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/categorical proposition disjointWith disjunctive proposition.yaml",
+          "wiki": "meta_ontology"
+        },
         "concrete disjointWith abstract": {
           "data": {
             "name": "concrete disjointWith abstract",
@@ -19013,6 +19237,22 @@
             "is_correct": true
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/concrete disjointWith abstract.yaml",
+          "wiki": "meta_ontology"
+        },
+        "conditional proposition disjointWith disjunctive proposition": {
+          "data": {
+            "name": "conditional proposition disjointWith disjunctive proposition",
+            "kind": "relation",
+            "schema": "disjointWith_schema",
+            "domain": [
+              "conditional proposition"
+            ],
+            "range": [
+              "disjunctive proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/conditional proposition disjointWith disjunctive proposition.yaml",
           "wiki": "meta_ontology"
         },
         "deduction principle disjointWith induction principle": {
@@ -19386,6 +19626,38 @@
             "is_correct": true
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/phenomenon disjointWith abstract.yaml",
+          "wiki": "meta_ontology"
+        },
+        "problematic proposition disjointWith apodictic proposition": {
+          "data": {
+            "name": "problematic proposition disjointWith apodictic proposition",
+            "kind": "relation",
+            "schema": "disjointWith_schema",
+            "domain": [
+              "problematic proposition"
+            ],
+            "range": [
+              "apodictic proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/problematic proposition disjointWith apodictic proposition.yaml",
+          "wiki": "meta_ontology"
+        },
+        "problematic proposition disjointWith assertoric proposition": {
+          "data": {
+            "name": "problematic proposition disjointWith assertoric proposition",
+            "kind": "relation",
+            "schema": "disjointWith_schema",
+            "domain": [
+              "problematic proposition"
+            ],
+            "range": [
+              "assertoric proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/problematic proposition disjointWith assertoric proposition.yaml",
           "wiki": "meta_ontology"
         },
         "rule disjointWith law": {
@@ -20508,6 +20780,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/analytic method subclassOf methodological approach.yaml",
           "wiki": "meta_ontology"
         },
+        "apodictic proposition subclassOf proposition": {
+          "data": {
+            "name": "apodictic proposition subclassOf proposition",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "apodictic proposition"
+            ],
+            "range": [
+              "proposition"
+            ],
+            "superclass": [
+              "proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/apodictic proposition subclassOf proposition.yaml",
+          "wiki": "meta_ontology"
+        },
         "argument subclassOf abstract": {
           "data": {
             "name": "argument subclassOf abstract",
@@ -20603,6 +20894,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/aspectual attribute subclassOf attribute.yaml",
           "wiki": "meta_ontology"
         },
+        "assertoric proposition subclassOf proposition": {
+          "data": {
+            "name": "assertoric proposition subclassOf proposition",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "assertoric proposition"
+            ],
+            "range": [
+              "proposition"
+            ],
+            "superclass": [
+              "proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/assertoric proposition subclassOf proposition.yaml",
+          "wiki": "meta_ontology"
+        },
         "atomic subclassOf abstract": {
           "data": {
             "name": "atomic subclassOf abstract",
@@ -20695,6 +21005,44 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/bearer subclassOf entity.yaml",
           "wiki": "meta_ontology"
         },
+        "categorical proposition subclassOf proposition": {
+          "data": {
+            "name": "categorical proposition subclassOf proposition",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "categorical proposition"
+            ],
+            "range": [
+              "proposition"
+            ],
+            "superclass": [
+              "proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/categorical proposition subclassOf proposition.yaml",
+          "wiki": "meta_ontology"
+        },
+        "category subclassOf abstract": {
+          "data": {
+            "name": "category subclassOf abstract",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "category"
+            ],
+            "range": [
+              "abstract"
+            ],
+            "superclass": [
+              "abstract"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/category subclassOf abstract.yaml",
+          "wiki": "meta_ontology"
+        },
         "cause subclassOf concrete": {
           "data": {
             "name": "cause subclassOf concrete",
@@ -20770,6 +21118,25 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/claim subclassOf abstract.yaml",
+          "wiki": "meta_ontology"
+        },
+        "collective concept subclassOf abstract": {
+          "data": {
+            "name": "collective concept subclassOf abstract",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "collective concept"
+            ],
+            "range": [
+              "abstract"
+            ],
+            "superclass": [
+              "abstract"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/collective concept subclassOf abstract.yaml",
           "wiki": "meta_ontology"
         },
         "comparison subclassOf abstract": {
@@ -21016,6 +21383,25 @@
             "is_correct": true
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/conditional definition subclassOf entity definition method.yaml",
+          "wiki": "meta_ontology"
+        },
+        "conditional proposition subclassOf proposition": {
+          "data": {
+            "name": "conditional proposition subclassOf proposition",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "conditional proposition"
+            ],
+            "range": [
+              "proposition"
+            ],
+            "superclass": [
+              "proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/conditional proposition subclassOf proposition.yaml",
           "wiki": "meta_ontology"
         },
         "context subclassOf abstract": {
@@ -21395,6 +21781,25 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/differentia subclassOf attribute.yaml",
+          "wiki": "meta_ontology"
+        },
+        "disjunctive proposition subclassOf proposition": {
+          "data": {
+            "name": "disjunctive proposition subclassOf proposition",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "disjunctive proposition"
+            ],
+            "range": [
+              "proposition"
+            ],
+            "superclass": [
+              "proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/disjunctive proposition subclassOf proposition.yaml",
           "wiki": "meta_ontology"
         },
         "effect subclassOf concrete": {
@@ -23126,6 +23531,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/problem subclassOf abstract.yaml",
           "wiki": "meta_ontology"
         },
+        "problematic proposition subclassOf proposition": {
+          "data": {
+            "name": "problematic proposition subclassOf proposition",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "problematic proposition"
+            ],
+            "range": [
+              "proposition"
+            ],
+            "superclass": [
+              "proposition"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/problematic proposition subclassOf proposition.yaml",
+          "wiki": "meta_ontology"
+        },
         "process subclassOf occurrence": {
           "data": {
             "name": "process subclassOf occurrence",
@@ -24346,7 +24770,7 @@
           "name": "entity_schema",
           "extends": "item_schema",
           "kind": "entity",
-          "description": "1. A root item schema for entity.\n2. Hard rules:\n   1. Entity creation necessity requirement:\n      1. The necessity of an entity must be justified: before creating an entity, establish why it is needed rather than assuming its name or mere existence calls for it.\n      2. The existence of the entity is not by itself enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition).\n      3. An entity that only restates its name, definition or relation, adding nothing specific, is not justified.\n   2. Entity parent relation requirement:\n      1. Every entity, except the root `entity`, must be the domain of an explicit `subclassOf` or `instanceOf` relation item (or the range of a `superclassOf` item); no parent edge is synthesized and a derived edge (e.g. the `disjointUnionOf` member subsumption) does not satisfy the requirement.\n      2. A translated entity is covered by the relation items of its origin wiki, so its parent is declared there.\n   3. Entity identification by essential attributes:\n      1. An entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it. A name does not identify an entity: the same concept may carry different names (`sameIdentityAs` synonyms, translations).\n      2. An entity opts in to the strict form of the rule via `essentialAttributes.isIdentifiedByEssentialAttributes: true`. The commitment is in effect on an entity when the flag is explicitly `true` on it or is inherited from a committed ancestor: it propagates down the class hierarchy, so every subclass of a committed class, and every instance of the class or of any subclass, is committed like an explicitly opted-in entity.\n      3. Uniqueness within one `schema` grouping: no two entities whose commitment is in effect and that are declared with the same `schema` may share the same values of all essential attributes.\n      4. Uniqueness within one taxonomic class, beyond the same-`schema` grouping: for every class, no two of its members whose commitment is in effect — its direct subclass entities and direct instance entities — may share the same combination of essential attribute values, whatever item schemas declare them.\n      5. Both comparisons use the declared essential attribute values; the flag itself is normalised away (it is effective on every compared entity); a `sameIdentityAs` identity group counts as one entity, so a synonym is never a duplicate of its origin; translated entities are excluded.\n      6. An explicit `true` below a committed class is an idempotent restatement; an explicit `false` there contradicts the inherited defined value and is a violation; when no ancestor is committed, `false` or an absent flag exempts the entity.\n      7. Changing the value of a defined essential attribute changes the entity's identity (the item becomes a different entity); this grounds the idempotence rule (no overwrites of defined attribute values).\n      8. An ID essential attribute (e.g. `essentialAttributes.IDContent`) is the special case where a single essential attribute value identifies the entity and models its persistence (see the `identity and persistence via ID essential attribute axiom` entity).\n      9. The identification rules apply equally to entity synonyms: a synonym (`sameIdentityAs` domain) is the same concept as its origin (range) and must carry completely equal `essentialAttributes`, the flag included, so the commitment is shared identity-wide.\n",
+          "description": "1. A root item schema for entity.\n2. Hard rules:\n   1. Entity creation necessity requirement:\n      1. The necessity of an entity must be justified: before creating an entity, establish why it is needed rather than assuming its name or mere existence calls for it.\n      2. The existence of the entity is not by itself enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition).\n      3. An entity that only restates its name, definition or relation, adding nothing specific, is not justified.\n   2. Entity parent relation requirement:\n      1. Every entity, except the root `entity`, must be the domain of an explicit `subclassOf` or `instanceOf` relation item (or the range of a `superclassOf` item); no parent edge is synthesized and a derived edge (e.g. the `disjointUnionOf` member subsumption) does not satisfy the requirement.\n      2. A translated entity is covered by the relation items of its origin wiki, so its parent is declared there.\n   3. Entity identification by essential attributes:\n      1. An entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it. A name does not identify an entity: the same concept may carry different names (`sameIdentityAs` synonyms, translations).\n      2. An entity opts in to the strict form of the rule via `essentialAttributes.isIdentifiedByEssentialAttributes: true`. The commitment is in effect on an entity when the flag is explicitly `true` on it or is inherited from a committed ancestor: it propagates down the class hierarchy, so every subclass of a committed class, and every instance of the class or of any subclass, is committed like an explicitly opted-in entity.\n      3. Uniqueness within one `schema` grouping: no two entities whose commitment is in effect and that are declared with the same `schema` may share the same values of all essential attributes.\n      4. Uniqueness within one taxonomic class, beyond the same-`schema` grouping: for every class, no two of its members whose commitment is in effect — its direct subclass entities and direct instance entities — may share the same combination of essential attribute values, whatever item schemas declare them.\n      5. Both comparisons use the declared essential attribute values; the flag itself is normalised away (it is effective on every compared entity); a `sameIdentityAs` identity group counts as one entity, so a synonym is never a duplicate of its origin; translated entities are excluded.\n      6. An explicit `true` below a committed class is an idempotent restatement; an explicit `false` there contradicts the inherited defined value and is a violation; when no ancestor is committed, `false` or an absent flag exempts the entity.\n      7. Changing the value of a defined essential attribute changes the entity's identity (the item becomes a different entity); this grounds the idempotence rule (no overwrites of defined attribute values).\n      8. An ID essential attribute (e.g. `essentialAttributes.IDContent`) is the special case where a single essential attribute value identifies the entity and models its persistence (see the `identity and persistence via ID essential attribute axiom` entity).\n       9. The identification rules apply equally to entity synonyms: a synonym (`sameIdentityAs` domain) is the same concept as its origin (range) and must carry completely equal `essentialAttributes`, the flag included, so the commitment is shared identity-wide.\n   4. Entity definition requirement:\n      1. A definition must be precise and clear.\n      2. A definition must be as brief as possible: the brevity of the definition must not hinder its necessary completeness.\n",
           "extraItemSchemaRules": [
             {
               "ruleType": "hasAttribute",
@@ -24375,7 +24799,7 @@
               "definition": {
                 "type": "string",
                 "minLength": 1,
-                "description": "The `definition` field of an entity item expresses a concept's intension. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content (authoring guidance).\n"
+                "description": "The `definition` field of an entity item expresses a concept's intension, and the entity definition requirement under the hard rules applies to its wording. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content (authoring guidance).\n"
               },
               "description": {
                 "type": "string",
@@ -27177,7 +27601,7 @@
           "name": "entity_schema",
           "extends": "item_schema",
           "kind": "entity",
-          "description": "1. A root item schema for entity.\n2. Hard rules:\n   1. Entity creation necessity requirement:\n      1. The necessity of an entity must be justified: before creating an entity, establish why it is needed rather than assuming its name or mere existence calls for it.\n      2. The existence of the entity is not by itself enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition).\n      3. An entity that only restates its name, definition or relation, adding nothing specific, is not justified.\n   2. Entity parent relation requirement:\n      1. Every entity, except the root `entity`, must be the domain of an explicit `subclassOf` or `instanceOf` relation item (or the range of a `superclassOf` item); no parent edge is synthesized and a derived edge (e.g. the `disjointUnionOf` member subsumption) does not satisfy the requirement.\n      2. A translated entity is covered by the relation items of its origin wiki, so its parent is declared there.\n   3. Entity identification by essential attributes:\n      1. An entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it. A name does not identify an entity: the same concept may carry different names (`sameIdentityAs` synonyms, translations).\n      2. An entity opts in to the strict form of the rule via `essentialAttributes.isIdentifiedByEssentialAttributes: true`. The commitment is in effect on an entity when the flag is explicitly `true` on it or is inherited from a committed ancestor: it propagates down the class hierarchy, so every subclass of a committed class, and every instance of the class or of any subclass, is committed like an explicitly opted-in entity.\n      3. Uniqueness within one `schema` grouping: no two entities whose commitment is in effect and that are declared with the same `schema` may share the same values of all essential attributes.\n      4. Uniqueness within one taxonomic class, beyond the same-`schema` grouping: for every class, no two of its members whose commitment is in effect — its direct subclass entities and direct instance entities — may share the same combination of essential attribute values, whatever item schemas declare them.\n      5. Both comparisons use the declared essential attribute values; the flag itself is normalised away (it is effective on every compared entity); a `sameIdentityAs` identity group counts as one entity, so a synonym is never a duplicate of its origin; translated entities are excluded.\n      6. An explicit `true` below a committed class is an idempotent restatement; an explicit `false` there contradicts the inherited defined value and is a violation; when no ancestor is committed, `false` or an absent flag exempts the entity.\n      7. Changing the value of a defined essential attribute changes the entity's identity (the item becomes a different entity); this grounds the idempotence rule (no overwrites of defined attribute values).\n      8. An ID essential attribute (e.g. `essentialAttributes.IDContent`) is the special case where a single essential attribute value identifies the entity and models its persistence (see the `identity and persistence via ID essential attribute axiom` entity).\n      9. The identification rules apply equally to entity synonyms: a synonym (`sameIdentityAs` domain) is the same concept as its origin (range) and must carry completely equal `essentialAttributes`, the flag included, so the commitment is shared identity-wide.\n",
+          "description": "1. A root item schema for entity.\n2. Hard rules:\n   1. Entity creation necessity requirement:\n      1. The necessity of an entity must be justified: before creating an entity, establish why it is needed rather than assuming its name or mere existence calls for it.\n      2. The existence of the entity is not by itself enough for its necessity justification: the entity must carry extra specific information beyond its name and definition, either via `essentialAttributes` (a non-empty object) or via the `description` (content that supplements the definition).\n      3. An entity that only restates its name, definition or relation, adding nothing specific, is not justified.\n   2. Entity parent relation requirement:\n      1. Every entity, except the root `entity`, must be the domain of an explicit `subclassOf` or `instanceOf` relation item (or the range of a `superclassOf` item); no parent edge is synthesized and a derived edge (e.g. the `disjointUnionOf` member subsumption) does not satisfy the requirement.\n      2. A translated entity is covered by the relation items of its origin wiki, so its parent is declared there.\n   3. Entity identification by essential attributes:\n      1. An entity is identified by the values of its essential attributes: those values constitute the entity's identity, while accidental attribute values do not affect it. A name does not identify an entity: the same concept may carry different names (`sameIdentityAs` synonyms, translations).\n      2. An entity opts in to the strict form of the rule via `essentialAttributes.isIdentifiedByEssentialAttributes: true`. The commitment is in effect on an entity when the flag is explicitly `true` on it or is inherited from a committed ancestor: it propagates down the class hierarchy, so every subclass of a committed class, and every instance of the class or of any subclass, is committed like an explicitly opted-in entity.\n      3. Uniqueness within one `schema` grouping: no two entities whose commitment is in effect and that are declared with the same `schema` may share the same values of all essential attributes.\n      4. Uniqueness within one taxonomic class, beyond the same-`schema` grouping: for every class, no two of its members whose commitment is in effect — its direct subclass entities and direct instance entities — may share the same combination of essential attribute values, whatever item schemas declare them.\n      5. Both comparisons use the declared essential attribute values; the flag itself is normalised away (it is effective on every compared entity); a `sameIdentityAs` identity group counts as one entity, so a synonym is never a duplicate of its origin; translated entities are excluded.\n      6. An explicit `true` below a committed class is an idempotent restatement; an explicit `false` there contradicts the inherited defined value and is a violation; when no ancestor is committed, `false` or an absent flag exempts the entity.\n      7. Changing the value of a defined essential attribute changes the entity's identity (the item becomes a different entity); this grounds the idempotence rule (no overwrites of defined attribute values).\n      8. An ID essential attribute (e.g. `essentialAttributes.IDContent`) is the special case where a single essential attribute value identifies the entity and models its persistence (see the `identity and persistence via ID essential attribute axiom` entity).\n       9. The identification rules apply equally to entity synonyms: a synonym (`sameIdentityAs` domain) is the same concept as its origin (range) and must carry completely equal `essentialAttributes`, the flag included, so the commitment is shared identity-wide.\n   4. Entity definition requirement:\n      1. A definition must be precise and clear.\n      2. A definition must be as brief as possible: the brevity of the definition must not hinder its necessary completeness.\n",
           "extraItemSchemaRules": [
             {
               "ruleType": "hasAttribute",
@@ -27206,7 +27630,7 @@
               "definition": {
                 "type": "string",
                 "minLength": 1,
-                "description": "The `definition` field of an entity item expresses a concept's intension. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content (authoring guidance).\n"
+                "description": "The `definition` field of an entity item expresses a concept's intension, and the entity definition requirement under the hard rules applies to its wording. The `description` field supplements the definition with context, examples, and relational detail, but the intension itself is carried by the definition, not by the description's ancillary content (authoring guidance).\n"
               },
               "description": {
                 "type": "string",
