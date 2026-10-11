@@ -2,7 +2,7 @@
 
 ## 1. Core principles (hard rules)
 
-1. all schemas are strict to follow: the item rules — value inheritance and idempotence, the guards, the entity requirements (the parent relation, the necessity justification, the identification by essential attributes, the definition method declaration, the description format), the `sameIdentityAs` synonym/origin convention — are stated by the schema items themselves, so read the schema descriptions in `wikis/meta_ontology/schemas/primary_schema.yaml` before creating any item
+1. all schemas are strict to follow: the item rules — value inheritance and idempotence, the guards, the entity requirements (the parent relation, the necessity justification, the identification by essential attributes, the definition quality, the definition method declaration, the description format), the `sameIdentityAs` synonym/origin convention — are stated by the schema items themselves, so read the schema descriptions in `wikis/meta_ontology/schemas/primary_schema.yaml` before creating any item
 2. any relation schema does not create any relation by itself: a relation item file `wikis/{wiki}/relations/{a_class} {relation} {b_class}.yaml` should not be created for `{a_class}` and `{b_class}` classes which are specified in the relation schema item
 3. all `{wiki}` items and extra entity and relation schemas should be considered strictly through the `{wiki}` perspective of consideration instance (also specified in the `wiki_config.yaml` file)
 
