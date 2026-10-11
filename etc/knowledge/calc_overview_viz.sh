@@ -8,6 +8,6 @@ for wiki in "$REPO_ROOT"/wikis/*/; do
     generator="$wiki/generated/overview-viz/generate-graph.mjs"
     if [[ -f "$generator" ]]; then
         echo "==> $(basename "$wiki")"
-        node "$generator" --slim
+        node "$generator" && node "$generator" --slim
     fi
 done
