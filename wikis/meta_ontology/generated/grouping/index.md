@@ -24,6 +24,8 @@ Concept semantics:
 
 - concept intension
 - concept extension
+- category
+- collective concept
 
 Axiological value concepts.
 
@@ -70,6 +72,12 @@ Statement vocabulary:
 - thesis
 - general statement
 - quantified statement
+- categorical proposition
+- conditional proposition
+- disjunctive proposition
+- problematic proposition
+- assertoric proposition
+- apodictic proposition
 - formula
 - consistency
 - axiom
