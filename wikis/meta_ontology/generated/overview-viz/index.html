@@ -104,7 +104,7 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasObservation"> <span style="color:#AAAAAA" data-rel-label="hasObservation">hasObservation</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasPremise"> <span style="color:#AAAAAA" data-rel-label="hasPremise">hasPremise</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasQuantifiedStatement"> <span style="color:#AAAAAA" data-rel-label="hasQuantifiedStatement">hasQuantifiedStatement</span></label>
-<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasResult"> <span style="color:#AAAAAA" data-rel-label="hasResult">hasResult</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasResearchResult"> <span style="color:#AAAAAA" data-rel-label="hasResearchResult">hasResearchResult</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisHasFalsifyingObservation"> <span style="color:#AAAAAA" data-rel-label="hypothesisHasFalsifyingObservation">hypothesisHasFalsifyingObservation</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisHasObservation"> <span style="color:#AAAAAA" data-rel-label="hypothesisHasObservation">hypothesisHasObservation</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisSupportsLaw"> <span style="color:#AAAAAA" data-rel-label="hypothesisSupportsLaw">hypothesisSupportsLaw</span></label>
@@ -139,7 +139,7 @@
     <script>
         const UI_TEXT = {"en": {"title": "Meta-Ontology Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "meta": "Meta", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф мета-онтологии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные признаки", "accidentalAttributes": "Случайные признаки", "meta": "Мета", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
         const REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "compositionallyPartOf": "compositionallyPartOf", "conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "subclassOf": "subclassOf", "disjointWith": "disjointWith", "generalizes": "generalizes", "hypothesisHasObservation": "hypothesisHasObservation", "oppositeTo": "oppositeTo", "sameIdentityAs": "sameIdentityAs"};
-        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "concernHasHypothesis": "concernHasHypothesis", "concernIsExpressedAs": "concernIsExpressedAs", "correspondsTo": "correspondsTo", "escalates": "escalates", "establishedAsLaw": "establishedAsLaw", "explains": "explains", "generalizes": "generalizes", "hasConclusion": "hasConclusion", "hasCurrentState": "hasCurrentState", "hasDesiredState": "hasDesiredState", "hasFinalState": "hasFinalState", "hasInitialState": "hasInitialState", "hasObservation": "hasObservation", "hasPremise": "hasPremise", "hasQuantifiedStatement": "hasQuantifiedStatement", "hasResult": "hasResult", "hypothesisHasFalsifyingObservation": "hypothesisHasFalsifyingObservation", "hypothesisHasObservation": "hypothesisHasObservation", "hypothesisSupportsLaw": "hypothesisSupportsLaw", "implements": "implements", "isFormulaOf": "isFormulaOf", "isPreservedUnder": "isPreservedUnder", "isPropositionalFormulationOf": "isPropositionalFormulationOf", "isSelfMappingUnder": "isSelfMappingUnder", "notEscalates": "notEscalates", "observes": "observes", "prescribes": "prescribes", "proves": "proves", "realizes": "realizes", "transforms": "transforms"};
+        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "concernHasHypothesis": "concernHasHypothesis", "concernIsExpressedAs": "concernIsExpressedAs", "correspondsTo": "correspondsTo", "escalates": "escalates", "establishedAsLaw": "establishedAsLaw", "explains": "explains", "generalizes": "generalizes", "hasConclusion": "hasConclusion", "hasCurrentState": "hasCurrentState", "hasDesiredState": "hasDesiredState", "hasFinalState": "hasFinalState", "hasInitialState": "hasInitialState", "hasObservation": "hasObservation", "hasPremise": "hasPremise", "hasQuantifiedStatement": "hasQuantifiedStatement", "hasResearchResult": "hasResearchResult", "hypothesisHasFalsifyingObservation": "hypothesisHasFalsifyingObservation", "hypothesisHasObservation": "hypothesisHasObservation", "hypothesisSupportsLaw": "hypothesisSupportsLaw", "implements": "implements", "isFormulaOf": "isFormulaOf", "isPreservedUnder": "isPreservedUnder", "isPropositionalFormulationOf": "isPropositionalFormulationOf", "isSelfMappingUnder": "isSelfMappingUnder", "notEscalates": "notEscalates", "observes": "observes", "prescribes": "prescribes", "proves": "proves", "realizes": "realizes", "transforms": "transforms"};
         const REL_TYPE_LABELS = {"appliesInferencePrinciple": {"en": "appliesInferencePrinciple", "ru": "appliesInferencePrinciple"}, "compositionallyPartOf": {"en": "compositionallyPartOf", "ru": "compositionallyPartOf"}, "conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "generalizesOver": {"en": "generalizesOver", "ru": "generalizesOver"}, "hypothesisHasObservation": {"en": "hypothesisHasObservation", "ru": "hypothesisHasObservation"}, "oppositeTo": {"en": "oppositeTo", "ru": "oppositeTo"}, "sameIdentityAs": {"en": "sameIdentityAs", "ru": "sameIdentityAs"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
         const NODE_COUNT = 152;
         const EDGE_COUNT = 389;
@@ -3615,7 +3615,7 @@
       "bearer -> subclassOf",
       "concrete -> subclassOf",
       "entity -> causes",
-      "research -> hasResult",
+      "research -> hasResearchResult",
       "entity -> oppositeTo",
       "transformation -> transforms"
     ],
@@ -8624,7 +8624,7 @@
       "hasConceptualPart -> perspective of consideration",
       "subclassOf -> abstract",
       "subclassOf -> system",
-      "hasResult -> entity"
+      "hasResearchResult -> entity"
     ],
     "relationsIn": [
       "conceptual framework -> conceptuallyContainedIn",
@@ -19488,10 +19488,10 @@
     "id": 373,
     "from": "research",
     "to": "entity",
-    "label": "hasResult",
+    "label": "hasResearchResult",
     "labels": {
-      "en": "hasResult",
-      "ru": "hasResult"
+      "en": "hasResearchResult",
+      "ru": "hasResearchResult"
     },
     "domain": "research",
     "range": "entity",
@@ -32650,8 +32650,8 @@
           "isInverseFunctional": false,
           "aggregationType": "union"
         },
-        "hasResult_schema": {
-          "name": "hasResult_schema",
+        "hasResearchResult_schema": {
+          "name": "hasResearchResult_schema",
           "extends": "relation_schema",
           "description": "A relation where the domain entity has the\nrange entity as one of its atomic outputs\n",
           "domain": [
