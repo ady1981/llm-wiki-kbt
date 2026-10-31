@@ -204,7 +204,7 @@
 - name: hasTruth_schema
   extends: relation_schema
   description: |
-    - Assigns the truth value (`truth` or `falsity`) to a proposition instance
+    - Assigns a truth value to a proposition
   domain:
   - proposition
   range:
@@ -218,7 +218,7 @@
 - name: hasTruthGround_schema
   extends: relation_schema
   description: |
-    - Links a true proposition to its epistemic ground type
+    - Links a proposition to its epistemic ground type
   domain:
   - proposition
   range:
@@ -231,6 +231,8 @@
   isInverseFunctional: false
 - name: hasEpistemicSupport_schema
   extends: relation_schema
+  description: |
+    - Links a proposition to an epistemic support type that does not constitute its truth
   domain:
   - proposition
   range:

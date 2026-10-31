@@ -752,6 +752,7 @@ function main(argv) {
     const part = new Map();
     const haspart = new Map();
     const disjoint = [];
+    const declaredDisjoint = [];
     const sameid = [];
     for (const r of w.relations) {
       const f = r.__file;
@@ -830,6 +831,7 @@ function main(argv) {
         for (const a of d) {
           for (const b of g) {
             disjoint.push([a, b, f]);
+            declaredDisjoint.push([a, b, f]);
           }
         }
       }
@@ -858,6 +860,7 @@ function main(argv) {
     w.part = part;
     w.haspart = haspart;
     w.disjoint = disjoint;
+    w.declaredDisjoint = declaredDisjoint;
     w.sameid = sameid;
   }
 
@@ -884,6 +887,7 @@ function main(argv) {
       }
     }
     const disjoint = [...b.disjoint, ...(wname !== BASE ? w.disjoint : [])];
+    const declaredDisjoint = [...b.declaredDisjoint, ...(wname !== BASE ? w.declaredDisjoint : [])];
 
     function ancestors(x, graph = sub) {
       const out = new Set();
@@ -1188,9 +1192,19 @@ function main(argv) {
           add(`sem.${codePrefix}_third`, `${r.__file}: instance '${inst}' outside ${pyRepr(members)}`);
         }
       }
-      if (members.length < 2
-          || !disjoint.some(([a, b]) => pairKey(a, b) === pairKey(members[0], members[1]))) {
+      // Every member pair must be declared disjoint by an explicit
+      // `disjointWith` relation item, not only by the partition itself.
+      if (members.length < 2) {
         add(`sem.${codePrefix}_partition_not_disjoint`, `${r.__file}: ${pyRepr(members)}`);
+      } else {
+        for (let i = 0; i < members.length; i++) {
+          for (let j = i + 1; j < members.length; j++) {
+            if (!declaredDisjoint.some(([a, b]) => pairKey(a, b) === pairKey(members[i], members[j]))) {
+              add(`sem.${codePrefix}_partition_not_disjoint`,
+                `${r.__file}: ${pyRepr(members)} (missing disjoint: ${members[i]}, ${members[j]})`);
+            }
+          }
+        }
       }
     }
 

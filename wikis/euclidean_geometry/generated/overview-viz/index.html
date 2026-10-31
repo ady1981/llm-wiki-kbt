@@ -12081,7 +12081,7 @@
             {
               "ruleType": "hasAttribute",
               "ruleParameters": "oppositeRelation",
-              "description": "The name of the relation item that is logically mutually exclusive with this one; the pair is to be declared mutually"
+              "description": "The name of the relation schema item that is logically mutually exclusive with this one; the pair is to be declared mutually"
             }
           ],
           "relationJSONSchema": {
@@ -14048,7 +14048,7 @@
         "hasTruth_schema": {
           "name": "hasTruth_schema",
           "extends": "relation_schema",
-          "description": "- Assigns the truth value (`truth` or `falsity`) to a proposition instance\n",
+          "description": "- Assigns a truth value to a proposition\n",
           "domain": [
             "proposition"
           ],
@@ -14065,7 +14065,7 @@
         "hasTruthGround_schema": {
           "name": "hasTruthGround_schema",
           "extends": "relation_schema",
-          "description": "- Links a true proposition to its epistemic ground type\n- The range is a ground class (`direct ground`, `inferential ground`, ...), not an instance\n- A proposition may have several ground types; the relation is not functional\n",
+          "description": "- Links a proposition to its epistemic ground type\n",
           "domain": [
             "proposition"
           ],
@@ -14082,6 +14082,7 @@
         "hasEpistemicSupport_schema": {
           "name": "hasEpistemicSupport_schema",
           "extends": "relation_schema",
+          "description": "- Links a proposition to an epistemic support type that does not constitute its truth\n",
           "domain": [
             "proposition"
           ],
@@ -14748,7 +14749,7 @@
         "version": {
           "major": 0,
           "minor": 10,
-          "patch": 0
+          "patch": 1
         }
       },
       "entities": {
@@ -16731,7 +16732,7 @@
             "schema": "NSEntity_schema",
             "kind": "entity",
             "definition": "A basis on which something is established or supported.\n",
-            "description": "- The root of the ground taxonomy: a truth-constituting truth ground or a non-truth-constituting epistemic support\n- Distinct from `fact`: a fact is an obtaining state of affairs, while a ground is the epistemic basis on which truth or support is established\n",
+            "description": "- Distinct from `fact`: a fact is an obtaining state of affairs, while a ground is the epistemic basis on which truth or support is established\n",
             "essentialAttributes": {},
             "meta": {
               "entityNamespace": "logic",
@@ -18876,7 +18877,7 @@
             "schema": "truth_ground_schema",
             "kind": "entity",
             "definition": "An epistemic basis that constitutes the truth of a true proposition.\n",
-            "description": "- A truth ground answers how a proposition's truth is established: directly, inferentially, definitionally, or axiomatically\n- Distinct from `fact`: the fact is the truthmaker, while the truth ground is the epistemic mode of establishing truth\n- A proposition may have several truth grounds\n",
+            "description": "- Distinct from `fact`: the fact is the truthmaker, while the truth ground is the epistemic mode of establishing truth\n",
             "essentialAttributes": {
               "isTruthConstituting": true
             },
@@ -18899,7 +18900,7 @@
             "schema": "truth_status_schema",
             "kind": "entity",
             "definition": "The attribute kind of a proposition's truth status: truth or falsity.\n",
-            "description": "- A proposition's truth status is either `truth` or `falsity`\n- Truth and falsity are the two value classes; no separate truth-value instances are introduced\n- Distinct from `truth` and `falsity`: the parent kind groups the two statuses\n- Truth value is the value indicating the relation of a proposition to truth ([Wikidata: \"truth value\"](https://www.wikidata.org/wiki/Q185521))\n",
+            "description": "- No separate truth-value instances are introduced\n- Distinct from `truth` and `falsity`: the parent kind groups the two statuses\n- Truth value is the value indicating the relation of a proposition to truth ([Wikidata: \"truth value\"](https://www.wikidata.org/wiki/Q185521))\n",
             "essentialAttributes": {
               "isSpatiotemporal": false,
               "wikidataItemIDStack": {
@@ -26399,7 +26400,7 @@
             {
               "ruleType": "hasAttribute",
               "ruleParameters": "oppositeRelation",
-              "description": "The name of the relation item that is logically mutually exclusive with this one; the pair is to be declared mutually"
+              "description": "The name of the relation schema item that is logically mutually exclusive with this one; the pair is to be declared mutually"
             }
           ],
           "relationJSONSchema": {
@@ -28366,7 +28367,7 @@
         "hasTruth_schema": {
           "name": "hasTruth_schema",
           "extends": "relation_schema",
-          "description": "- Assigns the truth value (`truth` or `falsity`) to a proposition instance\n",
+          "description": "- Assigns a truth value to a proposition\n",
           "domain": [
             "proposition"
           ],
@@ -28383,7 +28384,7 @@
         "hasTruthGround_schema": {
           "name": "hasTruthGround_schema",
           "extends": "relation_schema",
-          "description": "- Links a true proposition to its epistemic ground type\n- The range is a ground class (`direct ground`, `inferential ground`, ...), not an instance\n- A proposition may have several ground types; the relation is not functional\n",
+          "description": "- Links a proposition to its epistemic ground type\n",
           "domain": [
             "proposition"
           ],
@@ -28400,6 +28401,7 @@
         "hasEpistemicSupport_schema": {
           "name": "hasEpistemicSupport_schema",
           "extends": "relation_schema",
+          "description": "- Links a proposition to an epistemic support type that does not constitute its truth\n",
           "domain": [
             "proposition"
           ],
@@ -29379,7 +29381,7 @@
             {
               "ruleType": "hasAttribute",
               "ruleParameters": "oppositeRelation",
-              "description": "The name of the relation item that is logically mutually exclusive with this one; the pair is to be declared mutually"
+              "description": "The name of the relation schema item that is logically mutually exclusive with this one; the pair is to be declared mutually"
             }
           ],
           "relationJSONSchema": {
@@ -31346,7 +31348,7 @@
         "hasTruth_schema": {
           "name": "hasTruth_schema",
           "extends": "relation_schema",
-          "description": "- Assigns the truth value (`truth` or `falsity`) to a proposition instance\n",
+          "description": "- Assigns a truth value to a proposition\n",
           "domain": [
             "proposition"
           ],
@@ -31363,7 +31365,7 @@
         "hasTruthGround_schema": {
           "name": "hasTruthGround_schema",
           "extends": "relation_schema",
-          "description": "- Links a true proposition to its epistemic ground type\n- The range is a ground class (`direct ground`, `inferential ground`, ...), not an instance\n- A proposition may have several ground types; the relation is not functional\n",
+          "description": "- Links a proposition to its epistemic ground type\n",
           "domain": [
             "proposition"
           ],
@@ -31380,6 +31382,7 @@
         "hasEpistemicSupport_schema": {
           "name": "hasEpistemicSupport_schema",
           "extends": "relation_schema",
+          "description": "- Links a proposition to an epistemic support type that does not constitute its truth\n",
           "domain": [
             "proposition"
           ],
