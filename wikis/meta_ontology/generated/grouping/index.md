@@ -89,6 +89,22 @@ Statement vocabulary:
 - concrete fact
 - grounded proposition
 
+Truth status and grounds:
+
+- truth status
+- falsity
+- ground
+- truth ground
+- epistemic support
+- direct ground
+- observational ground
+- self-evident ground
+- inferential ground
+- deductive ground
+- definitional ground
+- axiomatic ground
+- inductive support
+
 Design axioms:
 
 - disjointUnionOf member subsumption axiom

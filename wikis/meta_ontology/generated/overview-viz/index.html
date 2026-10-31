@@ -99,12 +99,15 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasConclusion"> <span style="color:#AAAAAA" data-rel-label="hasConclusion">hasConclusion</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasCurrentState"> <span style="color:#AAAAAA" data-rel-label="hasCurrentState">hasCurrentState</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasDesiredState"> <span style="color:#AAAAAA" data-rel-label="hasDesiredState">hasDesiredState</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasEpistemicSupport"> <span style="color:#AAAAAA" data-rel-label="hasEpistemicSupport">hasEpistemicSupport</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasFinalState"> <span style="color:#AAAAAA" data-rel-label="hasFinalState">hasFinalState</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasInitialState"> <span style="color:#AAAAAA" data-rel-label="hasInitialState">hasInitialState</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasObservation"> <span style="color:#AAAAAA" data-rel-label="hasObservation">hasObservation</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasPremise"> <span style="color:#AAAAAA" data-rel-label="hasPremise">hasPremise</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasQuantifiedStatement"> <span style="color:#AAAAAA" data-rel-label="hasQuantifiedStatement">hasQuantifiedStatement</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasResearchResult"> <span style="color:#AAAAAA" data-rel-label="hasResearchResult">hasResearchResult</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasTruth"> <span style="color:#AAAAAA" data-rel-label="hasTruth">hasTruth</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hasTruthGround"> <span style="color:#AAAAAA" data-rel-label="hasTruthGround">hasTruthGround</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisHasFalsifyingObservation"> <span style="color:#AAAAAA" data-rel-label="hypothesisHasFalsifyingObservation">hypothesisHasFalsifyingObservation</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisHasObservation"> <span style="color:#AAAAAA" data-rel-label="hypothesisHasObservation">hypothesisHasObservation</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="hypothesisSupportsLaw"> <span style="color:#AAAAAA" data-rel-label="hypothesisSupportsLaw">hypothesisSupportsLaw</span></label>
@@ -139,10 +142,10 @@
     <script>
         const UI_TEXT = {"en": {"title": "Meta-Ontology Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "meta": "Meta", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф мета-онтологии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные признаки", "accidentalAttributes": "Случайные признаки", "meta": "Мета", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
         const REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "compositionallyPartOf": "compositionallyPartOf", "conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "subclassOf": "subclassOf", "disjointWith": "disjointWith", "generalizes": "generalizes", "hypothesisHasObservation": "hypothesisHasObservation", "oppositeTo": "oppositeTo", "sameIdentityAs": "sameIdentityAs"};
-        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "concernHasHypothesis": "concernHasHypothesis", "concernIsExpressedAs": "concernIsExpressedAs", "correspondsTo": "correspondsTo", "escalates": "escalates", "establishedAsLaw": "establishedAsLaw", "explains": "explains", "generalizes": "generalizes", "hasConclusion": "hasConclusion", "hasCurrentState": "hasCurrentState", "hasDesiredState": "hasDesiredState", "hasFinalState": "hasFinalState", "hasInitialState": "hasInitialState", "hasObservation": "hasObservation", "hasPremise": "hasPremise", "hasQuantifiedStatement": "hasQuantifiedStatement", "hasResearchResult": "hasResearchResult", "hypothesisHasFalsifyingObservation": "hypothesisHasFalsifyingObservation", "hypothesisHasObservation": "hypothesisHasObservation", "hypothesisSupportsLaw": "hypothesisSupportsLaw", "implements": "implements", "isFormulaOf": "isFormulaOf", "isPreservedUnder": "isPreservedUnder", "isPropositionalFormulationOf": "isPropositionalFormulationOf", "isSelfMappingUnder": "isSelfMappingUnder", "notEscalates": "notEscalates", "observes": "observes", "prescribes": "prescribes", "proves": "proves", "realizes": "realizes", "transforms": "transforms"};
+        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "concernHasHypothesis": "concernHasHypothesis", "concernIsExpressedAs": "concernIsExpressedAs", "correspondsTo": "correspondsTo", "escalates": "escalates", "establishedAsLaw": "establishedAsLaw", "explains": "explains", "generalizes": "generalizes", "hasConclusion": "hasConclusion", "hasCurrentState": "hasCurrentState", "hasDesiredState": "hasDesiredState", "hasEpistemicSupport": "hasEpistemicSupport", "hasFinalState": "hasFinalState", "hasInitialState": "hasInitialState", "hasObservation": "hasObservation", "hasPremise": "hasPremise", "hasQuantifiedStatement": "hasQuantifiedStatement", "hasResearchResult": "hasResearchResult", "hasTruthGround": "hasTruthGround", "hasTruth": "hasTruth", "hypothesisHasFalsifyingObservation": "hypothesisHasFalsifyingObservation", "hypothesisHasObservation": "hypothesisHasObservation", "hypothesisSupportsLaw": "hypothesisSupportsLaw", "implements": "implements", "isFormulaOf": "isFormulaOf", "isPreservedUnder": "isPreservedUnder", "isPropositionalFormulationOf": "isPropositionalFormulationOf", "isSelfMappingUnder": "isSelfMappingUnder", "notEscalates": "notEscalates", "observes": "observes", "prescribes": "prescribes", "proves": "proves", "realizes": "realizes", "transforms": "transforms"};
         const REL_TYPE_LABELS = {"appliesInferencePrinciple": {"en": "appliesInferencePrinciple", "ru": "appliesInferencePrinciple"}, "compositionallyPartOf": {"en": "compositionallyPartOf", "ru": "compositionallyPartOf"}, "conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "generalizesOver": {"en": "generalizesOver", "ru": "generalizesOver"}, "hypothesisHasObservation": {"en": "hypothesisHasObservation", "ru": "hypothesisHasObservation"}, "oppositeTo": {"en": "oppositeTo", "ru": "oppositeTo"}, "sameIdentityAs": {"en": "sameIdentityAs", "ru": "sameIdentityAs"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
-        const NODE_COUNT = 152;
-        const EDGE_COUNT = 389;
+        const NODE_COUNT = 165;
+        const EDGE_COUNT = 408;
         const allNodes = [
   {
     "id": "ID attribute",
@@ -208,10 +211,10 @@
   },
   {
     "id": "abstract",
-    "label": "abstract(138)",
+    "label": "abstract(151)",
     "labels": {
-      "en": "abstract(138)",
-      "ru": "абстрактны(138)"
+      "en": "abstract(151)",
+      "ru": "абстрактны(151)"
     },
     "x": 0,
     "y": 150,
@@ -314,6 +317,7 @@
       "general statement -> subclassOf",
       "generalization -> subclassOf",
       "genus -> subclassOf",
+      "ground -> subclassOf",
       "hypothesis -> subclassOf",
       "induction law -> subclassOf",
       "induction principle -> subclassOf",
@@ -366,7 +370,7 @@
       "abstract -> conceptuallyContainedIn",
       "formula -> isFormulaOf"
     ],
-    "subclassCount": 138,
+    "subclassCount": 151,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -444,7 +448,7 @@
       "en": "accid attr(0)",
       "ru": "случ. призна(0)"
     },
-    "x": 2200,
+    "x": 2800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -584,7 +588,7 @@
       "en": "analogy erro(0)",
       "ru": "ошибка анало(0)"
     },
-    "x": 2400,
+    "x": 3000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -712,7 +716,7 @@
       "en": "apodictic pr(0)",
       "ru": "аподиктическ(0)"
     },
-    "x": 2600,
+    "x": 3200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -776,7 +780,7 @@
       "en": "argument(3)",
       "ru": "аргумент(3)"
     },
-    "x": 800,
+    "x": 1000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -910,7 +914,7 @@
       "en": "aspect attr(0)",
       "ru": "аспект. приз(0)"
     },
-    "x": 2800,
+    "x": 3400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -972,7 +976,7 @@
       "en": "assertoric p(0)",
       "ru": "ассерторичес(0)"
     },
-    "x": 3000,
+    "x": 3600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1036,7 +1040,7 @@
       "en": "atomic(0)",
       "ru": "атомарный(0)"
     },
-    "x": 1600,
+    "x": 1800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1092,12 +1096,12 @@
   },
   {
     "id": "attribute",
-    "label": "attribute(10)",
+    "label": "attribute(12)",
     "labels": {
-      "en": "attribute(10)",
-      "ru": "признак(10)"
+      "en": "attribute(12)",
+      "ru": "признак(12)"
     },
-    "x": 400,
+    "x": 200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1162,9 +1166,10 @@
       "soundness -> subclassOf",
       "specific difference -> subclassOf",
       "symmetry attribute -> subclassOf",
+      "truth status -> subclassOf",
       "truth -> subclassOf"
     ],
-    "subclassCount": 10,
+    "subclassCount": 12,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -1223,7 +1228,8 @@
       }
     },
     "meta": {
-      "entityNamespace": "logic"
+      "entityNamespace": "logic",
+      "requiresTruthStatus": true
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1240,6 +1246,67 @@
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 7
+  },
+  {
+    "id": "axiomatic ground",
+    "label": "axiomatic gr(0)",
+    "labels": {
+      "en": "axiomatic gr(0)",
+      "ru": "axiomatic gr(0)"
+    },
+    "x": 1800,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "truth_ground_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "axiomatic ground",
+      "ru": "axiomatic ground"
+    },
+    "definitions": {
+      "en": "A truth ground on which a proposition is accepted as an axiom or starting point.",
+      "ru": "A truth ground on which a proposition is accepted as an axiom or starting point."
+    },
+    "descriptions": {
+      "en": "- The proposition is taken as true without proof and serves as a foundation for further reasoning\n- Distinct from `self-evident ground`: an axiom is accepted by stipulation or system-relative starting point, not necessarily by immediate evidence\n- Typically accompanied by an `axiom` link",
+      "ru": "- The proposition is taken as true without proof and serves as a foundation for further reasoning\n- Distinct from `self-evident ground`: an axiom is accepted by stipulation or system-relative starting point, not necessarily by immediate evidence\n- Typically accompanied by an `axiom` link"
+    },
+    "essentialAttributes": {
+      "isTruthConstituting": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "axiomatic ground": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> truth ground"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
   },
   {
     "id": "bearer",
@@ -1309,7 +1376,7 @@
       "en": "categorical (0)",
       "ru": "категорическ(0)"
     },
-    "x": 3200,
+    "x": 3800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1372,7 +1439,7 @@
       "en": "category(0)",
       "ru": "категория(0)"
     },
-    "x": 1800,
+    "x": 2000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1505,7 +1572,7 @@
       "en": "circulus in (0)",
       "ru": "ошибка circu(0)"
     },
-    "x": 1400,
+    "x": 2000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1567,7 +1634,7 @@
       "en": "claim(0)",
       "ru": "утверждение(0)"
     },
-    "x": 2000,
+    "x": 2200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1636,7 +1703,7 @@
       "en": "collective c(0)",
       "ru": "собирательно(0)"
     },
-    "x": 2200,
+    "x": 2400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1759,7 +1826,7 @@
       "en": "concept ext(0)",
       "ru": "объём понят(0)"
     },
-    "x": 2400,
+    "x": 2600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1820,7 +1887,7 @@
       "en": "concept int(0)",
       "ru": "содерж. пон(0)"
     },
-    "x": 2600,
+    "x": 2800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1953,7 +2020,7 @@
       "en": "concept sys(1)",
       "ru": "концепт. сис(1)"
     },
-    "x": 1800,
+    "x": 2200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -2022,7 +2089,7 @@
       "en": "concern(0)",
       "ru": "соображение(0)"
     },
-    "x": 2800,
+    "x": 3000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2088,7 +2155,7 @@
       "en": "conclusion(4)",
       "ru": "заключение(4)"
     },
-    "x": 600,
+    "x": 800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -2140,8 +2207,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> proposition",
-      "isConsistentWith -> conclusion"
+      "subclassOf -> proposition"
     ],
     "relationsIn": [
       "axiom -> disjointWith",
@@ -2149,8 +2215,7 @@
       "general statement -> subclassOf",
       "induction law -> subclassOf",
       "law -> subclassOf",
-      "argument -> hasConclusion",
-      "conclusion -> isConsistentWith"
+      "argument -> hasConclusion"
     ],
     "subclassCount": 4,
     "partCount": 0,
@@ -2163,7 +2228,7 @@
       "en": "concrete fac(0)",
       "ru": "конкретный ф(0)"
     },
-    "x": 3000,
+    "x": 3200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2368,7 +2433,7 @@
       "en": "conditional2(0)",
       "ru": "условное суж(0)"
     },
-    "x": 3400,
+    "x": 4000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -2432,7 +2497,7 @@
       "en": "context(1)",
       "ru": "контекст(1)"
     },
-    "x": 1400,
+    "x": 1600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2684,7 +2749,7 @@
       "en": "deduction er(3)",
       "ru": "ошибка дедук(3)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -2750,7 +2815,7 @@
       "en": "deduct princ(0)",
       "ru": "принцип дед(0)"
     },
-    "x": 1600,
+    "x": 2200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -2872,6 +2937,67 @@
       "unification of laws -> subclassOf"
     ],
     "subclassCount": 3,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "deductive ground",
+    "label": "deductive gr(0)",
+    "labels": {
+      "en": "deductive gr(0)",
+      "ru": "deductive gr(0)"
+    },
+    "x": 800,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "truth_ground_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "deductive ground",
+      "ru": "deductive ground"
+    },
+    "definitions": {
+      "en": "An inferential truth ground in which the proposition is demonstrated by deductive proof.",
+      "ru": "An inferential truth ground in which the proposition is demonstrated by deductive proof."
+    },
+    "descriptions": {
+      "en": "- The proposition is a conclusion that follows necessarily from premises by valid inference\n- Typically accompanied by a `proof proves proposition` or `instanceDependsOn` link\n- Distinct from `inductive support`: deduction transmits truth rather than merely supporting assertion",
+      "ru": "- The proposition is a conclusion that follows necessarily from premises by valid inference\n- Typically accompanied by a `proof proves proposition` or `instanceDependsOn` link\n- Distinct from `inductive support`: deduction transmits truth rather than merely supporting assertion"
+    },
+    "essentialAttributes": {
+      "isTruthConstituting": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "deductive ground": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> inferential ground"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -3075,6 +3201,67 @@
     "instanceCount": 0
   },
   {
+    "id": "definitional ground",
+    "label": "definitional(0)",
+    "labels": {
+      "en": "definitional(0)",
+      "ru": "definitional(0)"
+    },
+    "x": 2400,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "truth_ground_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "definitional ground",
+      "ru": "definitional ground"
+    },
+    "definitions": {
+      "en": "A truth ground on which a proposition's truth follows from meaning or definition.",
+      "ru": "A truth ground on which a proposition's truth follows from meaning or definition."
+    },
+    "descriptions": {
+      "en": "- The proposition is true in virtue of the concepts and definitions it employs\n- Typically accompanied by a `concept intension` or definition link\n- Distinct from empirical and inferential grounds: truth is semantic rather than observational or derived",
+      "ru": "- The proposition is true in virtue of the concepts and definitions it employs\n- Typically accompanied by a `concept intension` or definition link\n- Distinct from empirical and inferential grounds: truth is semantic rather than observational or derived"
+    },
+    "essentialAttributes": {
+      "isTruthConstituting": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "definitional ground": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> truth ground"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "derived law",
     "label": "derived law(0)",
     "labels": {
@@ -3214,7 +3401,7 @@
       "en": "differentia(0)",
       "ru": "видовое отли(0)"
     },
-    "x": 3600,
+    "x": 4200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3273,13 +3460,77 @@
     "instanceCount": 0
   },
   {
+    "id": "direct ground",
+    "label": "direct groun(2)",
+    "labels": {
+      "en": "direct groun(2)",
+      "ru": "direct groun(2)"
+    },
+    "x": 800,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "truth_ground_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "direct ground",
+      "ru": "direct ground"
+    },
+    "definitions": {
+      "en": "A truth ground on which a proposition's truth is established without inference.",
+      "ru": "A truth ground on which a proposition's truth is established without inference."
+    },
+    "descriptions": {
+      "en": "- Direct verification: the proposition is checked against what is directly given rather than derived from other propositions\n- Subtypes distinguish empirical observation from non-empirical self-evidence\n- Distinct from `inferential ground`: no inferential passage from other propositions is required",
+      "ru": "- Direct verification: the proposition is checked against what is directly given rather than derived from other propositions\n- Subtypes distinguish empirical observation from non-empirical self-evidence\n- Distinct from `inferential ground`: no inferential passage from other propositions is required"
+    },
+    "essentialAttributes": {
+      "isTruthConstituting": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "direct ground": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> truth ground"
+    ],
+    "relationsIn": [
+      "observational ground -> subclassOf",
+      "self-evident ground -> subclassOf"
+    ],
+    "subclassCount": 2,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "disjunctive proposition",
     "label": "disjunctive (0)",
     "labels": {
       "en": "disjunctive (0)",
       "ru": "разделительн(0)"
     },
-    "x": 3800,
+    "x": 4400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3548,10 +3799,10 @@
   },
   {
     "id": "entity",
-    "label": "entity(151)",
+    "label": "entity(164)",
     "labels": {
-      "en": "entity(151)",
-      "ru": "сущность(151)"
+      "en": "entity(164)",
+      "ru": "сущность(164)"
     },
     "x": 0,
     "y": 0,
@@ -3619,7 +3870,7 @@
       "entity -> oppositeTo",
       "transformation -> transforms"
     ],
-    "subclassCount": 151,
+    "subclassCount": 164,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -3691,13 +3942,80 @@
     "instanceCount": 0
   },
   {
+    "id": "epistemic support",
+    "label": "epistemic su(1)",
+    "labels": {
+      "en": "epistemic su(1)",
+      "ru": "epistemic su(1)"
+    },
+    "x": 2400,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "epistemic_support_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "epistemic support",
+      "ru": "epistemic support"
+    },
+    "definitions": {
+      "en": "An epistemic basis that supports an assertion without constituting its truth.",
+      "ru": "An epistemic basis that supports an assertion without constituting its truth."
+    },
+    "descriptions": {
+      "en": "- Epistemic support is defeasible: it can warrant assertion while the proposition remains false\n- Distinct from `truth ground`: truth grounds constitute truth, while epistemic support only supports assertion\n- Inductive support is the primary kind of epistemic support",
+      "ru": "- Epistemic support is defeasible: it can warrant assertion while the proposition remains false\n- Distinct from `truth ground`: truth grounds constitute truth, while epistemic support only supports assertion\n- Inductive support is the primary kind of epistemic support"
+    },
+    "essentialAttributes": {
+      "isTruthConstituting": false
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "epistemic support": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic",
+      "admitsDirectInstances": false
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> ground"
+    ],
+    "relationsIn": [
+      "ground -> disjointUnionOf",
+      "truth ground -> disjointWith",
+      "inductive support -> subclassOf",
+      "proposition -> hasEpistemicSupport"
+    ],
+    "subclassCount": 1,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "essential attribute",
     "label": "ess attrib(1)",
     "labels": {
       "en": "ess attrib(1)",
       "ru": "сущ. призн(1)"
     },
-    "x": 2000,
+    "x": 2600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3979,7 +4297,7 @@
       "en": "exper res(2)",
       "ru": "экспер. иссл(2)"
     },
-    "x": 800,
+    "x": 1000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -4181,7 +4499,7 @@
       "en": "ext value(0)",
       "ru": "внеш. ценн(0)"
     },
-    "x": 3200,
+    "x": 3400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -4442,7 +4760,7 @@
       "en": "fact(0)",
       "ru": "факт(0)"
     },
-    "x": 3400,
+    "x": 3600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -4516,7 +4834,7 @@
       "en": "fallacia fic(0)",
       "ru": "fallacia fic(0)"
     },
-    "x": 1800,
+    "x": 2600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -4572,13 +4890,84 @@
     "instanceCount": 0
   },
   {
+    "id": "falsity",
+    "label": "falsity(0)",
+    "labels": {
+      "en": "falsity(0)",
+      "ru": "falsity(0)"
+    },
+    "x": 2800,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "falsity_schema",
+    "namespace": "meta",
+    "names": {
+      "en": "falsity",
+      "ru": "falsity"
+    },
+    "definitions": {
+      "en": "The property of being in discord with fact or reality.",
+      "ru": "The property of being in discord with fact or reality."
+    },
+    "descriptions": {
+      "en": "- A truth value: a proposition is false when it does not correspond to reality\n- The complement of `truth`; a false proposition has no truthmaker and is ungrounded\n- Distinct from a `proposition`: a proposition is truth-apt, while falsity is the attribute it may bear\n- Falsity is the truth value of a false proposition ([Wikidata: \"false\"](https://www.wikidata.org/wiki/Q5432619))",
+      "ru": "- A truth value: a proposition is false when it does not correspond to reality\n- The complement of `truth`; a false proposition has no truthmaker and is ungrounded\n- Distinct from a `proposition`: a proposition is truth-apt, while falsity is the attribute it may bear\n- Falsity is the truth value of a false proposition ([Wikidata: \"false\"](https://www.wikidata.org/wiki/Q5432619))"
+    },
+    "essentialAttributes": {
+      "isSpatiotemporal": false,
+      "correspondsToReality": false,
+      "wikidataItemIDStack": {
+        "falsity": {
+          "ID": "Q5432619"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "falsity": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "meta",
+      "admitsDirectInstances": false
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> truth status"
+    ],
+    "relationsIn": [
+      "truth status -> disjointUnionOf",
+      "truth -> disjointWith"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "formula",
     "label": "formula(0)",
     "labels": {
       "en": "formula(0)",
       "ru": "формула(0)"
     },
-    "x": 3600,
+    "x": 3800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -4704,7 +5093,7 @@
       "en": "frame(0)",
       "ru": "фрейм(0)"
     },
-    "x": 800,
+    "x": 1000,
     "y": 750,
     "fixed": {
       "x": true,
@@ -4766,7 +5155,7 @@
       "en": "fundamentali(0)",
       "ru": "ошибка funda(0)"
     },
-    "x": 2000,
+    "x": 3000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -5026,7 +5415,7 @@
       "en": "genus(0)",
       "ru": "род(0)"
     },
-    "x": 3800,
+    "x": 4000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -5081,13 +5470,78 @@
     "instanceCount": 0
   },
   {
+    "id": "ground",
+    "label": "ground(10)",
+    "labels": {
+      "en": "ground(10)",
+      "ru": "ground(10)"
+    },
+    "x": 600,
+    "y": 300,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "ground",
+      "ru": "ground"
+    },
+    "definitions": {
+      "en": "A basis on which something is established or supported.",
+      "ru": "A basis on which something is established or supported."
+    },
+    "descriptions": {
+      "en": "- The root of the ground taxonomy: a truth-constituting truth ground or a non-truth-constituting epistemic support\n- Distinct from `fact`: a fact is an obtaining state of affairs, while a ground is the epistemic basis on which truth or support is established",
+      "ru": "- The root of the ground taxonomy: a truth-constituting truth ground or a non-truth-constituting epistemic support\n- Distinct from `fact`: a fact is an obtaining state of affairs, while a ground is the epistemic basis on which truth or support is established"
+    },
+    "essentialAttributes": {},
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "ground": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic",
+      "admitsDirectInstances": false
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "disjointUnionOf -> truth ground",
+      "disjointUnionOf -> epistemic support",
+      "subclassOf -> abstract"
+    ],
+    "relationsIn": [
+      "epistemic support -> subclassOf",
+      "truth ground -> subclassOf"
+    ],
+    "subclassCount": 10,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "grounded proposition",
     "label": "grounded pro(0)",
     "labels": {
       "en": "grounded pro(0)",
       "ru": "обоснованное(0)"
     },
-    "x": 4000,
+    "x": 4600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5148,7 +5602,7 @@
       "en": "homonymia er(0)",
       "ru": "ошибка омони(0)"
     },
-    "x": 4200,
+    "x": 4800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5351,7 +5805,7 @@
       "en": "induction er(2)",
       "ru": "ошибка индук(2)"
     },
-    "x": 1600,
+    "x": 1800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5491,7 +5945,7 @@
       "en": "induct princ(0)",
       "ru": "принцип инд(0)"
     },
-    "x": 2200,
+    "x": 3200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -5553,13 +6007,74 @@
     "instanceCount": 0
   },
   {
+    "id": "inductive support",
+    "label": "inductive su(0)",
+    "labels": {
+      "en": "inductive su(0)",
+      "ru": "inductive su(0)"
+    },
+    "x": 3400,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "epistemic_support_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "inductive support",
+      "ru": "inductive support"
+    },
+    "definitions": {
+      "en": "Epistemic support in which observations make an assertion probable without guaranteeing its truth.",
+      "ru": "Epistemic support in which observations make an assertion probable without guaranteeing its truth."
+    },
+    "descriptions": {
+      "en": "- Inductive support is defeasible: further observations can defeat it\n- It warrants assertion or hypothesis acceptance but is not a truth ground\n- Typically expressed through `hasObservation` and `hypothesisSupportsLaw` links",
+      "ru": "- Inductive support is defeasible: further observations can defeat it\n- It warrants assertion or hypothesis acceptance but is not a truth ground\n- Typically expressed through `hasObservation` and `hypothesisSupportsLaw` links"
+    },
+    "essentialAttributes": {
+      "isTruthConstituting": false
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "inductive support": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> epistemic support"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "inference principle",
     "label": "infer princ(3)",
     "labels": {
       "en": "infer princ(3)",
       "ru": "принцип выв(3)"
     },
-    "x": 1200,
+    "x": 1400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5630,7 +6145,7 @@
       "en": "inference(0)",
       "ru": "вывод(0)"
     },
-    "x": 4400,
+    "x": 5000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5688,6 +6203,69 @@
       "theorem -> disjointWith"
     ],
     "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "inferential ground",
+    "label": "inferential (1)",
+    "labels": {
+      "en": "inferential (1)",
+      "ru": "inferential (1)"
+    },
+    "x": 1400,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "truth_ground_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "inferential ground",
+      "ru": "inferential ground"
+    },
+    "definitions": {
+      "en": "A truth ground on which a proposition's truth is established by inference from other propositions.",
+      "ru": "A truth ground on which a proposition's truth is established by inference from other propositions."
+    },
+    "descriptions": {
+      "en": "- The proposition is derived from premises by an inferential passage\n- Deductive proof is the primary subtype\n- Distinct from `direct ground`: truth is mediated by other propositions",
+      "ru": "- The proposition is derived from premises by an inferential passage\n- Deductive proof is the primary subtype\n- Distinct from `direct ground`: truth is mediated by other propositions"
+    },
+    "essentialAttributes": {
+      "isTruthConstituting": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "inferential ground": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> truth ground"
+    ],
+    "relationsIn": [
+      "deductive ground -> subclassOf"
+    ],
+    "subclassCount": 1,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -5903,7 +6481,7 @@
       "en": "int value(0)",
       "ru": "внутр. ценн(0)"
     },
-    "x": 4000,
+    "x": 4200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -5970,7 +6548,7 @@
       "en": "invariant at(0)",
       "ru": "инвар. призн(0)"
     },
-    "x": 4600,
+    "x": 5200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -6083,7 +6661,8 @@
       }
     },
     "meta": {
-      "entityNamespace": "logic"
+      "entityNamespace": "logic",
+      "requiresTruthStatus": true
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -6256,7 +6835,7 @@
       "en": "logical err(11)",
       "ru": "логическая (11)"
     },
-    "x": 200,
+    "x": 400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -6672,13 +7251,74 @@
     "instanceCount": 0
   },
   {
+    "id": "observational ground",
+    "label": "observationa(0)",
+    "labels": {
+      "en": "observationa(0)",
+      "ru": "observationa(0)"
+    },
+    "x": 1200,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "truth_ground_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "observational ground",
+      "ru": "observational ground"
+    },
+    "definitions": {
+      "en": "A direct truth ground based on observation or experience.",
+      "ru": "A direct truth ground based on observation or experience."
+    },
+    "descriptions": {
+      "en": "- The proposition is checked against what is observed or otherwise given in experience\n- Typically accompanied by an `observation` or `correspondsTo` link to a fact\n- Distinct from `self-evident ground`: empirical rather than non-empirical directness",
+      "ru": "- The proposition is checked against what is observed or otherwise given in experience\n- Typically accompanied by an `observation` or `correspondsTo` link to a fact\n- Distinct from `self-evident ground`: empirical rather than non-empirical directness"
+    },
+    "essentialAttributes": {
+      "isTruthConstituting": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "observational ground": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> direct ground"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "observational research",
     "label": "observ res(0)",
     "labels": {
       "en": "observ res(0)",
       "ru": "набл. иссл(0)"
     },
-    "x": 2400,
+    "x": 3600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -6815,7 +7455,7 @@
       "en": "occurrence(5)",
       "ru": "происшествие(5)"
     },
-    "x": 200,
+    "x": 400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -7018,7 +7658,7 @@
       "en": "paralogism(0)",
       "ru": "паралогизм(0)"
     },
-    "x": 4800,
+    "x": 5400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -7229,7 +7869,7 @@
       "en": "petitio prin(0)",
       "ru": "ошибка petit(0)"
     },
-    "x": 2600,
+    "x": 3800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -7291,7 +7931,7 @@
       "en": "phenomenon(8)",
       "ru": "явление(8)"
     },
-    "x": 800,
+    "x": 1000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -7435,7 +8075,7 @@
       "en": "premise(3)",
       "ru": "предпосылка(3)"
     },
-    "x": 1400,
+    "x": 1600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -7505,7 +8145,7 @@
       "en": "principle(5)",
       "ru": "принцип(5)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -7570,7 +8210,7 @@
       "en": "problem(0)",
       "ru": "проблема(0)"
     },
-    "x": 4200,
+    "x": 4400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -7636,7 +8276,7 @@
       "en": "problematic (0)",
       "ru": "проблематиче(0)"
     },
-    "x": 5000,
+    "x": 5600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -7699,7 +8339,7 @@
       "en": "process(1)",
       "ru": "процесс(1)"
     },
-    "x": 1200,
+    "x": 1600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -7834,7 +8474,7 @@
       "en": "proof(0)",
       "ru": "док-во(0)"
     },
-    "x": 2800,
+    "x": 4000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -7958,7 +8598,11 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "correspondsTo -> fact"
+      "consistentWith -> proposition",
+      "correspondsTo -> fact",
+      "hasEpistemicSupport -> epistemic support",
+      "hasTruthGround -> truth ground",
+      "hasTruth -> truth status"
     ],
     "relationsIn": [
       "fact checking act -> dependsOn",
@@ -7978,6 +8622,7 @@
       "quantified statement -> subclassOf",
       "theorem -> subclassOf",
       "thesis -> subclassOf",
+      "proposition -> consistentWith",
       "fact -> grounds",
       "proof -> proves"
     ],
@@ -7992,7 +8637,7 @@
       "en": "prop arg(0)",
       "ru": "проп. расс(0)"
     },
-    "x": 3000,
+    "x": 4200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -8118,7 +8763,7 @@
       "en": "quant arg(0)",
       "ru": "квант. расс(0)"
     },
-    "x": 3200,
+    "x": 4400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -8182,7 +8827,7 @@
       "en": "quant stmt(0)",
       "ru": "квант. выск(0)"
     },
-    "x": 5200,
+    "x": 5800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -8567,7 +9212,7 @@
       "en": "research(5)",
       "ru": "исследование(5)"
     },
-    "x": 400,
+    "x": 600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -8645,7 +9290,7 @@
       "en": "role(0)",
       "ru": "роль(0)"
     },
-    "x": 4400,
+    "x": 4600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -8779,7 +9424,7 @@
       "en": "rule(2)",
       "ru": "правило(2)"
     },
-    "x": 1200,
+    "x": 1400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -9041,13 +9686,74 @@
     "instanceCount": 0
   },
   {
+    "id": "self-evident ground",
+    "label": "self-evident(0)",
+    "labels": {
+      "en": "self-evident(0)",
+      "ru": "self-evident(0)"
+    },
+    "x": 1400,
+    "y": 750,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "truth_ground_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "self-evident ground",
+      "ru": "self-evident ground"
+    },
+    "definitions": {
+      "en": "A direct truth ground on which a proposition is evident without empirical observation or inference.",
+      "ru": "A direct truth ground on which a proposition is evident without empirical observation or inference."
+    },
+    "descriptions": {
+      "en": "- The proposition is immediately evident rather than established by observation or proof\n- Distinct from `observational ground`: non-empirical directness\n- Distinct from `axiomatic ground`: an axiom is accepted as a starting point, while a self-evident ground is directly evident",
+      "ru": "- The proposition is immediately evident rather than established by observation or proof\n- Distinct from `observational ground`: non-empirical directness\n- Distinct from `axiomatic ground`: an axiom is accepted as a starting point, while a self-evident ground is directly evident"
+    },
+    "essentialAttributes": {
+      "isTruthConstituting": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "self-evident ground": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> direct ground"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "simple enumeration induction error",
     "label": "simple enume(0)",
     "labels": {
       "en": "simple enume(0)",
       "ru": "ошибка инду2(0)"
     },
-    "x": 3400,
+    "x": 4600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -9109,7 +9815,7 @@
       "en": "solution(0)",
       "ru": "решение(0)"
     },
-    "x": 4600,
+    "x": 4800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -9170,7 +9876,7 @@
       "en": "sophism(0)",
       "ru": "софизм(0)"
     },
-    "x": 5400,
+    "x": 6000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -9234,7 +9940,7 @@
       "en": "soundness(0)",
       "ru": "корректность(0)"
     },
-    "x": 5600,
+    "x": 6200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -9302,7 +10008,7 @@
       "en": "species(0)",
       "ru": "вид(0)"
     },
-    "x": 4800,
+    "x": 5000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -9363,7 +10069,7 @@
       "en": "specific dif(0)",
       "ru": "специфическо(0)"
     },
-    "x": 5800,
+    "x": 6400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -9427,7 +10133,7 @@
       "en": "state(0)",
       "ru": "состояние(0)"
     },
-    "x": 5000,
+    "x": 5200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -9567,7 +10273,7 @@
       "en": "symmetry att(0)",
       "ru": "симм. призн(0)"
     },
-    "x": 6000,
+    "x": 6600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -9764,7 +10470,7 @@
       "en": "system(9)",
       "ru": "система(9)"
     },
-    "x": 600,
+    "x": 800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -9944,7 +10650,8 @@
       }
     },
     "meta": {
-      "entityNamespace": "logic"
+      "entityNamespace": "logic",
+      "requiresTruthStatus": true
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -10039,7 +10746,7 @@
       "en": "theory(2)",
       "ru": "теория(2)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -10118,7 +10825,7 @@
       "en": "thesis(0)",
       "ru": "тезис(0)"
     },
-    "x": 6200,
+    "x": 6800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -10182,7 +10889,7 @@
       "en": "transformati(0)",
       "ru": "преобраз.(0)"
     },
-    "x": 5200,
+    "x": 5400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -10250,14 +10957,157 @@
     "instanceCount": 0
   },
   {
+    "id": "truth ground",
+    "label": "truth ground(7)",
+    "labels": {
+      "en": "truth ground(7)",
+      "ru": "truth ground(7)"
+    },
+    "x": 200,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "truth_ground_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "truth ground",
+      "ru": "truth ground"
+    },
+    "definitions": {
+      "en": "An epistemic basis that constitutes the truth of a true proposition.",
+      "ru": "An epistemic basis that constitutes the truth of a true proposition."
+    },
+    "descriptions": {
+      "en": "- A truth ground answers how a proposition's truth is established: directly, inferentially, definitionally, or axiomatically\n- Distinct from `fact`: the fact is the truthmaker, while the truth ground is the epistemic mode of establishing truth\n- A proposition may have several truth grounds",
+      "ru": "- A truth ground answers how a proposition's truth is established: directly, inferentially, definitionally, or axiomatically\n- Distinct from `fact`: the fact is the truthmaker, while the truth ground is the epistemic mode of establishing truth\n- A proposition may have several truth grounds"
+    },
+    "essentialAttributes": {
+      "isTruthConstituting": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "truth ground": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic",
+      "admitsDirectInstances": false
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "disjointWith -> epistemic support",
+      "subclassOf -> ground"
+    ],
+    "relationsIn": [
+      "ground -> disjointUnionOf",
+      "axiomatic ground -> subclassOf",
+      "definitional ground -> subclassOf",
+      "direct ground -> subclassOf",
+      "inferential ground -> subclassOf",
+      "proposition -> hasTruthGround"
+    ],
+    "subclassCount": 7,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "truth status",
+    "label": "truth status(2)",
+    "labels": {
+      "en": "truth status(2)",
+      "ru": "truth status(2)"
+    },
+    "x": 2000,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#4A90D9",
+      "border": "#4A90D9",
+      "highlight": {
+        "background": "#4A90D9",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "truth_status_schema",
+    "namespace": "meta",
+    "names": {
+      "en": "truth status",
+      "ru": "truth status"
+    },
+    "definitions": {
+      "en": "The attribute kind of a proposition's truth status: truth or falsity.",
+      "ru": "The attribute kind of a proposition's truth status: truth or falsity."
+    },
+    "descriptions": {
+      "en": "- A proposition's truth status is either `truth` or `falsity`\n- Truth and falsity are the two value classes; no separate truth-value instances are introduced\n- Distinct from `truth` and `falsity`: the parent kind groups the two statuses\n- Truth value is the value indicating the relation of a proposition to truth ([Wikidata: \"truth value\"](https://www.wikidata.org/wiki/Q185521))",
+      "ru": "- A proposition's truth status is either `truth` or `falsity`\n- Truth and falsity are the two value classes; no separate truth-value instances are introduced\n- Distinct from `truth` and `falsity`: the parent kind groups the two statuses\n- Truth value is the value indicating the relation of a proposition to truth ([Wikidata: \"truth value\"](https://www.wikidata.org/wiki/Q185521))"
+    },
+    "essentialAttributes": {
+      "isSpatiotemporal": false,
+      "wikidataItemIDStack": {
+        "truth status": {
+          "ID": "Q185521"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "truth status": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "meta",
+      "admitsDirectInstances": false
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "disjointUnionOf -> truth",
+      "disjointUnionOf -> falsity",
+      "subclassOf -> attribute"
+    ],
+    "relationsIn": [
+      "falsity -> subclassOf",
+      "truth -> subclassOf",
+      "proposition -> hasTruth"
+    ],
+    "subclassCount": 2,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "truth",
     "label": "truth(0)",
     "labels": {
       "en": "truth(0)",
       "ru": "истина(0)"
     },
-    "x": 6400,
-    "y": 450,
+    "x": 4800,
+    "y": 600,
     "fixed": {
       "x": true,
       "y": true
@@ -10287,7 +11137,7 @@
       "ru": "Свойство соответствия факту или реальности."
     },
     "descriptions": {
-      "en": "- A subclass of `attribute`: truth characterizes a `proposition`, which is true when it corresponds to reality\n- Related to `soundness`: soundness preserves truth from premises (or provability) to a conclusion (or validity)\n- Distinct from a `proposition`: a proposition is truth-apt, while truth is the attribute it may bear\n- Truth is what is in accord with fact or reality ([Wikidata: \"truth\"](https://www.wikidata.org/wiki/Q7949))",
+      "en": "- A truth value: a proposition is true when it corresponds to reality\n- Related to `soundness`: soundness preserves truth from premises (or provability) to a conclusion (or validity)\n- Distinct from a `proposition`: a proposition is truth-apt, while truth is the attribute it may bear\n- Truth is what is in accord with fact or reality ([Wikidata: \"truth\"](https://www.wikidata.org/wiki/Q7949))",
       "ru": "- Подкласс `attribute`: истина характеризует `proposition`, который истинен, когда соответствует реальности\n- Связана с `soundness`: корректность сохраняет истину от предпосылок (или доказуемости) к заключению (или валидности)\n- Отличается от `proposition`: суждение истинностно-способно, тогда как истина — это признак, который оно может нести\n- Истина — это то, что соответствует факту или реальности ([Wikidata: \"truth\"](https://www.wikidata.org/wiki/Q7949))"
     },
     "essentialAttributes": {
@@ -10305,13 +11155,18 @@
       }
     },
     "meta": {
-      "entityNamespace": "meta"
+      "entityNamespace": "meta",
+      "admitsDirectInstances": false
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> attribute"
+      "disjointWith -> falsity",
+      "subclassOf -> attribute",
+      "subclassOf -> truth status"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "truth status -> disjointUnionOf"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -11931,6 +12786,102 @@
     "id": 61
   },
   {
+    "from": "ground",
+    "to": "truth ground",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "truth ground",
+    "range": "ground",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 62
+  },
+  {
+    "from": "ground",
+    "to": "epistemic support",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "epistemic support",
+    "range": "ground",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 63
+  },
+  {
+    "from": "truth status",
+    "to": "truth",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "truth",
+    "range": "truth status",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 64
+  },
+  {
+    "from": "truth status",
+    "to": "falsity",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "falsity",
+    "range": "truth status",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 65
+  },
+  {
     "from": "assertoric proposition",
     "to": "apodictic proposition",
     "label": "disjointWith",
@@ -11952,7 +12903,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 62
+    "id": 66
   },
   {
     "from": "axiom",
@@ -11976,7 +12927,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 63
+    "id": 67
   },
   {
     "from": "axiom",
@@ -12000,7 +12951,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 64
+    "id": 68
   },
   {
     "from": "axiom",
@@ -12024,7 +12975,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 65
+    "id": 69
   },
   {
     "from": "axiom",
@@ -12048,7 +12999,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 66
+    "id": 70
   },
   {
     "from": "categorical proposition",
@@ -12072,7 +13023,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 67
+    "id": 71
   },
   {
     "from": "categorical proposition",
@@ -12096,7 +13047,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 68
+    "id": 72
   },
   {
     "from": "concrete",
@@ -12120,7 +13071,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 69
+    "id": 73
   },
   {
     "from": "conditional proposition",
@@ -12144,7 +13095,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 70
+    "id": 74
   },
   {
     "from": "deduction principle",
@@ -12168,115 +13119,19 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 71
-  },
-  {
-    "from": "deductive law",
-    "to": "induction law",
-    "label": "disjointWith",
-    "labels": {
-      "en": "disjointWith",
-      "ru": "disjointWith"
-    },
-    "relType": "disjointWith",
-    "domain": "deductive law",
-    "range": "induction law",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false,
-    "id": 72
-  },
-  {
-    "from": "deductive law",
-    "to": "inference principle",
-    "label": "disjointWith",
-    "labels": {
-      "en": "disjointWith",
-      "ru": "disjointWith"
-    },
-    "relType": "disjointWith",
-    "domain": "deductive law",
-    "range": "inference principle",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false,
-    "id": 73
-  },
-  {
-    "from": "deductive law",
-    "to": "inference",
-    "label": "disjointWith",
-    "labels": {
-      "en": "disjointWith",
-      "ru": "disjointWith"
-    },
-    "relType": "disjointWith",
-    "domain": "deductive law",
-    "range": "inference",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false,
-    "id": 74
-  },
-  {
-    "from": "derived law",
-    "to": "induction law",
-    "label": "disjointWith",
-    "labels": {
-      "en": "disjointWith",
-      "ru": "disjointWith"
-    },
-    "relType": "disjointWith",
-    "domain": "derived law",
-    "range": "induction law",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false,
     "id": 75
   },
   {
-    "from": "derived law",
-    "to": "inference principle",
+    "from": "deductive law",
+    "to": "induction law",
     "label": "disjointWith",
     "labels": {
       "en": "disjointWith",
       "ru": "disjointWith"
     },
     "relType": "disjointWith",
-    "domain": "derived law",
-    "range": "inference principle",
+    "domain": "deductive law",
+    "range": "induction law",
     "color": {
       "color": "#DC143C"
     },
@@ -12291,6 +13146,102 @@
     "id": 76
   },
   {
+    "from": "deductive law",
+    "to": "inference principle",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "deductive law",
+    "range": "inference principle",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 77
+  },
+  {
+    "from": "deductive law",
+    "to": "inference",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "deductive law",
+    "range": "inference",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 78
+  },
+  {
+    "from": "derived law",
+    "to": "induction law",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "derived law",
+    "range": "induction law",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 79
+  },
+  {
+    "from": "derived law",
+    "to": "inference principle",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "derived law",
+    "range": "inference principle",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 80
+  },
+  {
     "from": "derived law",
     "to": "inference",
     "label": "disjointWith",
@@ -12312,7 +13263,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 77
+    "id": 81
   },
   {
     "from": "empirical law",
@@ -12336,7 +13287,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 78
+    "id": 82
   },
   {
     "from": "empirical law",
@@ -12360,7 +13311,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 79
+    "id": 83
   },
   {
     "from": "empirical law",
@@ -12384,7 +13335,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 80
+    "id": 84
   },
   {
     "from": "essential attribute",
@@ -12408,7 +13359,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 81
+    "id": 85
   },
   {
     "from": "event",
@@ -12432,7 +13383,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 82
+    "id": 86
   },
   {
     "from": "experiment",
@@ -12456,7 +13407,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 83
+    "id": 87
   },
   {
     "from": "fact",
@@ -12480,7 +13431,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 84
+    "id": 88
   },
   {
     "from": "fact",
@@ -12504,7 +13455,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 85
+    "id": 89
   },
   {
     "from": "induction law",
@@ -12528,7 +13479,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 86
+    "id": 90
   },
   {
     "from": "induction law",
@@ -12552,7 +13503,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 87
+    "id": 91
   },
   {
     "from": "intensional definition",
@@ -12576,7 +13527,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 88
+    "id": 92
   },
   {
     "from": "intrinsic value",
@@ -12600,7 +13551,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 89
+    "id": 93
   },
   {
     "from": "nominal definition",
@@ -12624,7 +13575,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 90
+    "id": 94
   },
   {
     "from": "observational research",
@@ -12648,7 +13599,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 91
+    "id": 95
   },
   {
     "from": "paralogism",
@@ -12672,7 +13623,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 92
+    "id": 96
   },
   {
     "from": "phenomenon",
@@ -12696,7 +13647,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 93
+    "id": 97
   },
   {
     "from": "problematic proposition",
@@ -12720,7 +13671,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 94
+    "id": 98
   },
   {
     "from": "problematic proposition",
@@ -12744,7 +13695,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 95
+    "id": 99
   },
   {
     "from": "rule",
@@ -12768,7 +13719,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 96
+    "id": 100
   },
   {
     "from": "scientific hypothesis",
@@ -12792,7 +13743,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 97
+    "id": 101
   },
   {
     "from": "theorem",
@@ -12816,7 +13767,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 98
+    "id": 102
   },
   {
     "from": "theorem",
@@ -12840,7 +13791,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 99
+    "id": 103
   },
   {
     "from": "theorem",
@@ -12864,7 +13815,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 100
+    "id": 104
   },
   {
     "from": "theory",
@@ -12888,7 +13839,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 101
+    "id": 105
   },
   {
     "from": "theory",
@@ -12912,7 +13863,55 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 102
+    "id": 106
+  },
+  {
+    "from": "truth",
+    "to": "falsity",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "truth",
+    "range": "falsity",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 107
+  },
+  {
+    "from": "truth ground",
+    "to": "epistemic support",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "truth ground",
+    "range": "epistemic support",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 108
   },
   {
     "from": "empirical law",
@@ -12936,7 +13935,7 @@
       "color": "#8B4513"
     },
     "possible": false,
-    "id": 103
+    "id": 109
   },
   {
     "from": "induction law",
@@ -12960,7 +13959,7 @@
       "color": "#8B4513"
     },
     "possible": false,
-    "id": 104
+    "id": 110
   },
   {
     "from": "experiment",
@@ -12984,7 +13983,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 105
+    "id": 111
   },
   {
     "from": "experiment",
@@ -13008,7 +14007,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 106
+    "id": 112
   },
   {
     "from": "experiment",
@@ -13032,7 +14031,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 107
+    "id": 113
   },
   {
     "from": "experimental research",
@@ -13056,7 +14055,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 108
+    "id": 114
   },
   {
     "from": "experimental research",
@@ -13080,7 +14079,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 109
+    "id": 115
   },
   {
     "from": "methodological approach",
@@ -13104,7 +14103,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 110
+    "id": 116
   },
   {
     "from": "observational study",
@@ -13128,7 +14127,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 111
+    "id": 117
   },
   {
     "from": "process",
@@ -13152,7 +14151,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 112
+    "id": 118
   },
   {
     "from": "aspect",
@@ -13176,7 +14175,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 113
+    "id": 119
   },
   {
     "from": "perspective of consideration",
@@ -13200,7 +14199,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 114
+    "id": 120
   },
   {
     "from": "perspective of consideration",
@@ -13224,7 +14223,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 115
+    "id": 121
   },
   {
     "from": "perspective of consideration",
@@ -13248,7 +14247,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 116
+    "id": 122
   },
   {
     "from": "perspective of consideration",
@@ -13272,7 +14271,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 117
+    "id": 123
   },
   {
     "from": "perspective of consideration",
@@ -13296,7 +14295,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 118
+    "id": 124
   },
   {
     "from": "perspective of consideration",
@@ -13320,7 +14319,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 119
+    "id": 125
   },
   {
     "from": "perspective of consideration",
@@ -13344,7 +14343,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 120
+    "id": 126
   },
   {
     "from": "perspective of consideration",
@@ -13368,7 +14367,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 121
+    "id": 127
   },
   {
     "from": "perspective of consideration",
@@ -13392,7 +14391,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 122
+    "id": 128
   },
   {
     "from": "research",
@@ -13416,7 +14415,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 123
+    "id": 129
   },
   {
     "from": "research",
@@ -13440,7 +14439,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 124
+    "id": 130
   },
   {
     "from": "research",
@@ -13464,7 +14463,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 125
+    "id": 131
   },
   {
     "from": "scientific hypothesis",
@@ -13488,7 +14487,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 126
+    "id": 132
   },
   {
     "from": "progressive method",
@@ -13512,7 +14511,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 127
+    "id": 133
   },
   {
     "from": "synthetic method",
@@ -13536,7 +14535,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 128
+    "id": 134
   },
   {
     "from": "claim",
@@ -13563,7 +14562,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 129
+    "id": 135
   },
   {
     "from": "derived law",
@@ -13590,7 +14589,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 130
+    "id": 136
   },
   {
     "from": "empirical law",
@@ -13617,7 +14616,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 131
+    "id": 137
   },
   {
     "from": "inference",
@@ -13644,7 +14643,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 132
+    "id": 138
   },
   {
     "from": "progressive method",
@@ -13671,7 +14670,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 133
+    "id": 139
   },
   {
     "from": "regressive method",
@@ -13698,7 +14697,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 134
+    "id": 140
   },
   {
     "from": "specific difference",
@@ -13725,7 +14724,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 135
+    "id": 141
   },
   {
     "from": "theorem",
@@ -13752,7 +14751,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 136
+    "id": 142
   },
   {
     "from": "abstract",
@@ -13776,7 +14775,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 137
+    "id": 143
   },
   {
     "from": "essential attribute",
@@ -13800,7 +14799,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 138
+    "id": 144
   },
   {
     "from": "abstract",
@@ -13824,7 +14823,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 139
+    "id": 145
   },
   {
     "from": "methodological approach",
@@ -13848,7 +14847,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 140
+    "id": 146
   },
   {
     "from": "abstract",
@@ -13872,7 +14871,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 141
+    "id": 147
   },
   {
     "from": "hypothesis",
@@ -13896,7 +14895,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 142
+    "id": 148
   },
   {
     "from": "logical error",
@@ -13920,7 +14919,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 143
+    "id": 149
   },
   {
     "from": "abstract",
@@ -13944,7 +14943,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 144
+    "id": 150
   },
   {
     "from": "methodological approach",
@@ -13968,7 +14967,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 145
+    "id": 151
   },
   {
     "from": "proposition",
@@ -13992,7 +14991,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 146
+    "id": 152
   },
   {
     "from": "abstract",
@@ -14016,7 +15015,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 147
+    "id": 153
   },
   {
     "from": "system",
@@ -14040,7 +15039,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 148
+    "id": 154
   },
   {
     "from": "abstract",
@@ -14064,7 +15063,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 149
+    "id": 155
   },
   {
     "from": "abstract",
@@ -14088,7 +15087,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 150
+    "id": 156
   },
   {
     "from": "attribute",
@@ -14112,7 +15111,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 151
+    "id": 157
   },
   {
     "from": "proposition",
@@ -14136,7 +15135,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 152
+    "id": 158
   },
   {
     "from": "abstract",
@@ -14160,7 +15159,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 153
+    "id": 159
   },
   {
     "from": "abstract",
@@ -14184,7 +15183,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 154
+    "id": 160
   },
   {
     "from": "abstract",
@@ -14208,7 +15207,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 155
+    "id": 161
   },
   {
     "from": "proposition",
@@ -14232,7 +15231,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 156
+    "id": 162
+  },
+  {
+    "from": "truth ground",
+    "to": "axiomatic ground",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "axiomatic ground",
+    "range": "truth ground",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 163
   },
   {
     "from": "entity",
@@ -14256,7 +15279,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 157
+    "id": 164
   },
   {
     "from": "proposition",
@@ -14280,7 +15303,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 158
+    "id": 165
   },
   {
     "from": "abstract",
@@ -14304,7 +15327,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 159
+    "id": 166
   },
   {
     "from": "concrete",
@@ -14328,7 +15351,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 160
+    "id": 167
   },
   {
     "from": "phenomenon",
@@ -14352,7 +15375,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 161
+    "id": 168
   },
   {
     "from": "deduction error",
@@ -14376,7 +15399,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 162
+    "id": 169
   },
   {
     "from": "abstract",
@@ -14400,7 +15423,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 163
+    "id": 170
   },
   {
     "from": "abstract",
@@ -14424,7 +15447,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 164
+    "id": 171
   },
   {
     "from": "abstract",
@@ -14448,7 +15471,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 165
+    "id": 172
   },
   {
     "from": "methodological approach",
@@ -14472,7 +15495,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 166
+    "id": 173
   },
   {
     "from": "abstract",
@@ -14496,7 +15519,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 167
+    "id": 174
   },
   {
     "from": "abstract",
@@ -14520,7 +15543,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 168
+    "id": 175
   },
   {
     "from": "abstract",
@@ -14544,7 +15567,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 169
+    "id": 176
   },
   {
     "from": "abstract",
@@ -14568,7 +15591,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 170
+    "id": 177
   },
   {
     "from": "system",
@@ -14592,7 +15615,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 171
+    "id": 178
   },
   {
     "from": "abstract",
@@ -14616,7 +15639,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 172
+    "id": 179
   },
   {
     "from": "abstract",
@@ -14640,7 +15663,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 173
+    "id": 180
   },
   {
     "from": "proposition",
@@ -14664,7 +15687,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 174
+    "id": 181
   },
   {
     "from": "concrete",
@@ -14688,7 +15711,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 175
+    "id": 182
   },
   {
     "from": "entity definition method",
@@ -14712,7 +15735,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 176
+    "id": 183
   },
   {
     "from": "proposition",
@@ -14736,7 +15759,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 177
+    "id": 184
   },
   {
     "from": "abstract",
@@ -14760,7 +15783,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 178
+    "id": 185
   },
   {
     "from": "entity definition method",
@@ -14784,7 +15807,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 179
+    "id": 186
   },
   {
     "from": "entity definition method",
@@ -14808,7 +15831,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 180
+    "id": 187
   },
   {
     "from": "abstract",
@@ -14832,7 +15855,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 181
+    "id": 188
   },
   {
     "from": "methodological approach",
@@ -14856,7 +15879,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 182
+    "id": 189
   },
   {
     "from": "logical error",
@@ -14880,7 +15903,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 183
+    "id": 190
   },
   {
     "from": "abstract",
@@ -14904,7 +15927,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 184
+    "id": 191
   },
   {
     "from": "inference principle",
@@ -14928,7 +15951,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 185
+    "id": 192
   },
   {
     "from": "abstract",
@@ -14952,7 +15975,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 186
+    "id": 193
   },
   {
     "from": "methodological approach",
@@ -14976,7 +15999,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 187
+    "id": 194
+  },
+  {
+    "from": "inferential ground",
+    "to": "deductive ground",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "deductive ground",
+    "range": "inferential ground",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 195
   },
   {
     "from": "abstract",
@@ -15000,7 +16047,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 188
+    "id": 196
   },
   {
     "from": "conclusion",
@@ -15024,7 +16071,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 189
+    "id": 197
   },
   {
     "from": "general statement",
@@ -15048,7 +16095,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 190
+    "id": 198
   },
   {
     "from": "law",
@@ -15072,7 +16119,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 191
+    "id": 199
   },
   {
     "from": "intensional definition",
@@ -15096,7 +16143,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 192
+    "id": 200
   },
   {
     "from": "entity definition method",
@@ -15120,7 +16167,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 193
+    "id": 201
+  },
+  {
+    "from": "truth ground",
+    "to": "definitional ground",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "definitional ground",
+    "range": "truth ground",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 202
   },
   {
     "from": "abstract",
@@ -15144,7 +16215,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 194
+    "id": 203
   },
   {
     "from": "nominal definition",
@@ -15168,7 +16239,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 195
+    "id": 204
   },
   {
     "from": "abstract",
@@ -15192,7 +16263,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 196
+    "id": 205
   },
   {
     "from": "attribute",
@@ -15216,7 +16287,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 197
+    "id": 206
+  },
+  {
+    "from": "truth ground",
+    "to": "direct ground",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "direct ground",
+    "range": "truth ground",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 207
   },
   {
     "from": "proposition",
@@ -15240,7 +16335,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 198
+    "id": 208
   },
   {
     "from": "concrete",
@@ -15264,7 +16359,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 199
+    "id": 209
   },
   {
     "from": "phenomenon",
@@ -15288,7 +16383,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 200
+    "id": 210
   },
   {
     "from": "abstract",
@@ -15312,7 +16407,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 201
+    "id": 211
   },
   {
     "from": "methodological approach",
@@ -15336,7 +16431,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 202
+    "id": 212
   },
   {
     "from": "extensional definition",
@@ -15360,7 +16455,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 203
+    "id": 213
   },
   {
     "from": "abstract",
@@ -15384,7 +16479,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 204
+    "id": 214
   },
   {
     "from": "abstract",
@@ -15408,7 +16503,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 205
+    "id": 215
   },
   {
     "from": "concrete",
@@ -15432,7 +16527,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 206
+    "id": 216
   },
   {
     "from": "occurrence",
@@ -15456,7 +16551,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 207
+    "id": 217
   },
   {
     "from": "phenomenon",
@@ -15480,7 +16575,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 208
+    "id": 218
   },
   {
     "from": "concrete",
@@ -15504,7 +16599,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 209
+    "id": 219
   },
   {
     "from": "event",
@@ -15528,7 +16623,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 210
+    "id": 220
   },
   {
     "from": "abstract",
@@ -15552,7 +16647,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 211
+    "id": 221
   },
   {
     "from": "research",
@@ -15576,7 +16671,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 212
+    "id": 222
   },
   {
     "from": "nominal definition",
@@ -15600,7 +16695,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 213
+    "id": 223
   },
   {
     "from": "entity definition method",
@@ -15624,7 +16719,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 214
+    "id": 224
   },
   {
     "from": "abstract",
@@ -15648,7 +16743,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 215
+    "id": 225
   },
   {
     "from": "abstract",
@@ -15672,7 +16767,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 216
+    "id": 226
   },
   {
     "from": "event",
@@ -15696,7 +16791,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 217
+    "id": 227
   },
   {
     "from": "methodological approach",
@@ -15720,7 +16815,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 218
+    "id": 228
   },
   {
     "from": "abstract",
@@ -15744,7 +16839,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 219
+    "id": 229
   },
   {
     "from": "induction error",
@@ -15768,7 +16863,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 220
+    "id": 230
   },
   {
     "from": "abstract",
@@ -15792,7 +16887,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 221
+    "id": 231
   },
   {
     "from": "abstract",
@@ -15816,7 +16911,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 222
+    "id": 232
   },
   {
     "from": "conceptual framework",
@@ -15840,7 +16935,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 223
+    "id": 233
   },
   {
     "from": "abstract",
@@ -15864,7 +16959,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 224
+    "id": 234
   },
   {
     "from": "conceptual framework",
@@ -15888,7 +16983,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 225
+    "id": 235
   },
   {
     "from": "deduction error",
@@ -15912,7 +17007,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 226
+    "id": 236
   },
   {
     "from": "abstract",
@@ -15936,7 +17031,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 227
+    "id": 237
   },
   {
     "from": "conclusion",
@@ -15960,7 +17055,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 228
+    "id": 238
   },
   {
     "from": "proposition",
@@ -15984,7 +17079,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 229
+    "id": 239
   },
   {
     "from": "abstract",
@@ -16008,7 +17103,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 230
+    "id": 240
   },
   {
     "from": "methodological approach",
@@ -16032,7 +17127,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 231
+    "id": 241
   },
   {
     "from": "intensional definition",
@@ -16056,7 +17151,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 232
+    "id": 242
   },
   {
     "from": "abstract",
@@ -16080,7 +17175,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 233
+    "id": 243
+  },
+  {
+    "from": "abstract",
+    "to": "ground",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "ground",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 244
   },
   {
     "from": "proposition",
@@ -16104,7 +17223,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 234
+    "id": 245
   },
   {
     "from": "logical error",
@@ -16128,7 +17247,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 235
+    "id": 246
   },
   {
     "from": "abstract",
@@ -16152,7 +17271,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 236
+    "id": 247
   },
   {
     "from": "premise",
@@ -16176,7 +17295,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 237
+    "id": 248
   },
   {
     "from": "entity definition method",
@@ -16200,7 +17319,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 238
+    "id": 249
   },
   {
     "from": "logical error",
@@ -16224,7 +17343,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 239
+    "id": 250
   },
   {
     "from": "abstract",
@@ -16248,7 +17367,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 240
+    "id": 251
   },
   {
     "from": "conclusion",
@@ -16272,7 +17391,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 241
+    "id": 252
   },
   {
     "from": "general statement",
@@ -16296,7 +17415,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 242
+    "id": 253
   },
   {
     "from": "law",
@@ -16320,7 +17439,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 243
+    "id": 254
   },
   {
     "from": "abstract",
@@ -16344,7 +17463,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 244
+    "id": 255
   },
   {
     "from": "inference principle",
@@ -16368,7 +17487,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 245
+    "id": 256
+  },
+  {
+    "from": "epistemic support",
+    "to": "inductive support",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "inductive support",
+    "range": "epistemic support",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 257
   },
   {
     "from": "abstract",
@@ -16392,7 +17535,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 246
+    "id": 258
   },
   {
     "from": "principle",
@@ -16416,7 +17559,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 247
+    "id": 259
   },
   {
     "from": "abstract",
@@ -16440,7 +17583,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 248
+    "id": 260
   },
   {
     "from": "principle",
@@ -16464,7 +17607,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 249
+    "id": 261
+  },
+  {
+    "from": "truth ground",
+    "to": "inferential ground",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "inferential ground",
+    "range": "truth ground",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 262
   },
   {
     "from": "rule",
@@ -16488,7 +17655,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 250
+    "id": 263
   },
   {
     "from": "entity definition method",
@@ -16512,7 +17679,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 251
+    "id": 264
   },
   {
     "from": "abstract",
@@ -16536,7 +17703,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 252
+    "id": 265
   },
   {
     "from": "deductive explanation of law",
@@ -16560,7 +17727,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 253
+    "id": 266
   },
   {
     "from": "abstract",
@@ -16584,7 +17751,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 254
+    "id": 267
   },
   {
     "from": "abstract",
@@ -16608,7 +17775,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 255
+    "id": 268
   },
   {
     "from": "attribute",
@@ -16632,7 +17799,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 256
+    "id": 269
   },
   {
     "from": "abstract",
@@ -16656,7 +17823,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 257
+    "id": 270
   },
   {
     "from": "conclusion",
@@ -16680,7 +17847,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 258
+    "id": 271
   },
   {
     "from": "general statement",
@@ -16704,7 +17871,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 259
+    "id": 272
   },
   {
     "from": "nominal definition",
@@ -16728,7 +17895,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 260
+    "id": 273
   },
   {
     "from": "abstract",
@@ -16752,7 +17919,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 261
+    "id": 274
   },
   {
     "from": "abstract",
@@ -16776,7 +17943,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 262
+    "id": 275
   },
   {
     "from": "abstract",
@@ -16800,7 +17967,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 263
+    "id": 276
   },
   {
     "from": "generalization",
@@ -16824,7 +17991,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 264
+    "id": 277
   },
   {
     "from": "methodological approach",
@@ -16848,7 +18015,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 265
+    "id": 278
   },
   {
     "from": "abstract",
@@ -16872,7 +18039,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 266
+    "id": 279
   },
   {
     "from": "methodological approach",
@@ -16896,7 +18063,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 267
+    "id": 280
   },
   {
     "from": "entity definition method",
@@ -16920,7 +18087,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 268
+    "id": 281
   },
   {
     "from": "abstract",
@@ -16944,7 +18111,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 269
+    "id": 282
+  },
+  {
+    "from": "direct ground",
+    "to": "observational ground",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "observational ground",
+    "range": "direct ground",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 283
   },
   {
     "from": "abstract",
@@ -16968,7 +18159,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 270
+    "id": 284
   },
   {
     "from": "research",
@@ -16992,7 +18183,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 271
+    "id": 285
   },
   {
     "from": "concrete",
@@ -17016,7 +18207,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 272
+    "id": 286
   },
   {
     "from": "event",
@@ -17040,7 +18231,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 273
+    "id": 287
   },
   {
     "from": "phenomenon",
@@ -17064,7 +18255,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 274
+    "id": 288
   },
   {
     "from": "entity definition method",
@@ -17088,7 +18279,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 275
+    "id": 289
   },
   {
     "from": "extensional definition",
@@ -17112,7 +18303,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 276
+    "id": 290
   },
   {
     "from": "logical error",
@@ -17136,7 +18327,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 277
+    "id": 291
   },
   {
     "from": "abstract",
@@ -17160,7 +18351,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 278
+    "id": 292
   },
   {
     "from": "conceptual framework",
@@ -17184,7 +18375,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 279
+    "id": 293
   },
   {
     "from": "stipulative definition",
@@ -17208,7 +18399,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 280
+    "id": 294
   },
   {
     "from": "deduction error",
@@ -17232,7 +18423,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 281
+    "id": 295
   },
   {
     "from": "concrete",
@@ -17256,7 +18447,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 282
+    "id": 296
   },
   {
     "from": "descriptive definition",
@@ -17280,7 +18471,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 283
+    "id": 297
   },
   {
     "from": "abstract",
@@ -17304,7 +18495,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 284
+    "id": 298
   },
   {
     "from": "proposition",
@@ -17328,7 +18519,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 285
+    "id": 299
   },
   {
     "from": "abstract",
@@ -17352,7 +18543,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 286
+    "id": 300
   },
   {
     "from": "abstract",
@@ -17376,7 +18567,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 287
+    "id": 301
   },
   {
     "from": "proposition",
@@ -17400,7 +18591,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 288
+    "id": 302
   },
   {
     "from": "occurrence",
@@ -17424,7 +18615,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 289
+    "id": 303
   },
   {
     "from": "abstract",
@@ -17448,7 +18639,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 290
+    "id": 304
   },
   {
     "from": "methodological approach",
@@ -17472,7 +18663,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 291
+    "id": 305
   },
   {
     "from": "abstract",
@@ -17496,7 +18687,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 292
+    "id": 306
   },
   {
     "from": "argument",
@@ -17520,7 +18711,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 293
+    "id": 307
   },
   {
     "from": "abstract",
@@ -17544,7 +18735,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 294
+    "id": 308
   },
   {
     "from": "abstract",
@@ -17568,7 +18759,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 295
+    "id": 309
   },
   {
     "from": "argument",
@@ -17592,7 +18783,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 296
+    "id": 310
   },
   {
     "from": "system",
@@ -17616,7 +18807,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 297
+    "id": 311
   },
   {
     "from": "abstract",
@@ -17640,7 +18831,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 298
+    "id": 312
   },
   {
     "from": "abstract",
@@ -17664,7 +18855,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 299
+    "id": 313
   },
   {
     "from": "argument",
@@ -17688,7 +18879,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 300
+    "id": 314
   },
   {
     "from": "system",
@@ -17712,7 +18903,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 301
+    "id": 315
   },
   {
     "from": "abstract",
@@ -17736,7 +18927,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 302
+    "id": 316
   },
   {
     "from": "proposition",
@@ -17760,7 +18951,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 303
+    "id": 317
   },
   {
     "from": "entity definition method",
@@ -17784,7 +18975,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 304
+    "id": 318
   },
   {
     "from": "intensional definition",
@@ -17808,7 +18999,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 305
+    "id": 319
   },
   {
     "from": "abstract",
@@ -17832,7 +19023,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 306
+    "id": 320
   },
   {
     "from": "deductive explanation of law",
@@ -17856,7 +19047,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 307
+    "id": 321
   },
   {
     "from": "abstract",
@@ -17880,7 +19071,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 308
+    "id": 322
   },
   {
     "from": "methodological approach",
@@ -17904,7 +19095,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 309
+    "id": 323
   },
   {
     "from": "abstract",
@@ -17928,7 +19119,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 310
+    "id": 324
   },
   {
     "from": "context",
@@ -17952,7 +19143,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 311
+    "id": 325
   },
   {
     "from": "abstract",
@@ -17976,7 +19167,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 312
+    "id": 326
   },
   {
     "from": "system",
@@ -18000,7 +19191,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 313
+    "id": 327
   },
   {
     "from": "abstract",
@@ -18024,7 +19215,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 314
+    "id": 328
   },
   {
     "from": "abstract",
@@ -18048,7 +19239,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 315
+    "id": 329
   },
   {
     "from": "inference principle",
@@ -18072,7 +19263,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 316
+    "id": 330
   },
   {
     "from": "rule",
@@ -18096,7 +19287,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 317
+    "id": 331
   },
   {
     "from": "abstract",
@@ -18120,7 +19311,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 318
+    "id": 332
   },
   {
     "from": "hypothesis",
@@ -18144,7 +19335,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 319
+    "id": 333
   },
   {
     "from": "methodological approach",
@@ -18168,7 +19359,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 320
+    "id": 334
   },
   {
     "from": "abstract",
@@ -18192,7 +19383,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 321
+    "id": 335
+  },
+  {
+    "from": "direct ground",
+    "to": "self-evident ground",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "self-evident ground",
+    "range": "direct ground",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 336
   },
   {
     "from": "induction error",
@@ -18216,7 +19431,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 322
+    "id": 337
   },
   {
     "from": "abstract",
@@ -18240,7 +19455,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 323
+    "id": 338
   },
   {
     "from": "logical error",
@@ -18264,7 +19479,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 324
+    "id": 339
   },
   {
     "from": "abstract",
@@ -18288,7 +19503,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 325
+    "id": 340
   },
   {
     "from": "attribute",
@@ -18312,7 +19527,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 326
+    "id": 341
   },
   {
     "from": "abstract",
@@ -18336,7 +19551,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 327
+    "id": 342
   },
   {
     "from": "abstract",
@@ -18360,7 +19575,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 328
+    "id": 343
   },
   {
     "from": "attribute",
@@ -18384,7 +19599,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 329
+    "id": 344
   },
   {
     "from": "abstract",
@@ -18408,7 +19623,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 330
+    "id": 345
   },
   {
     "from": "nominal definition",
@@ -18432,7 +19647,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 331
+    "id": 346
   },
   {
     "from": "abstract",
@@ -18456,7 +19671,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 332
+    "id": 347
   },
   {
     "from": "attribute",
@@ -18480,7 +19695,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 333
+    "id": 348
   },
   {
     "from": "nominal definition",
@@ -18504,7 +19719,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 334
+    "id": 349
   },
   {
     "from": "abstract",
@@ -18528,7 +19743,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 335
+    "id": 350
   },
   {
     "from": "methodological approach",
@@ -18552,7 +19767,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 336
+    "id": 351
   },
   {
     "from": "abstract",
@@ -18576,7 +19791,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 337
+    "id": 352
   },
   {
     "from": "abstract",
@@ -18600,7 +19815,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 338
+    "id": 353
   },
   {
     "from": "abstract",
@@ -18624,7 +19839,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 339
+    "id": 354
   },
   {
     "from": "proposition",
@@ -18648,7 +19863,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 340
+    "id": 355
   },
   {
     "from": "entity definition method",
@@ -18672,7 +19887,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 341
+    "id": 356
   },
   {
     "from": "abstract",
@@ -18696,7 +19911,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 342
+    "id": 357
   },
   {
     "from": "conceptual system",
@@ -18720,7 +19935,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 343
+    "id": 358
   },
   {
     "from": "abstract",
@@ -18744,7 +19959,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 344
+    "id": 359
   },
   {
     "from": "proposition",
@@ -18768,7 +19983,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 345
+    "id": 360
   },
   {
     "from": "abstract",
@@ -18792,7 +20007,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 346
+    "id": 361
+  },
+  {
+    "from": "attribute",
+    "to": "truth status",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "truth status",
+    "range": "attribute",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 362
   },
   {
     "from": "attribute",
@@ -18816,7 +20055,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 347
+    "id": 363
   },
   {
     "from": "abstract",
@@ -18840,7 +20079,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 348
+    "id": 364
   },
   {
     "from": "deductive explanation of law",
@@ -18864,7 +20103,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 349
+    "id": 365
   },
   {
     "from": "abstract",
@@ -18888,10 +20127,10 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 350
+    "id": 366
   },
   {
-    "id": 351,
+    "id": 367,
     "from": "law",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -18918,7 +20157,7 @@
     "hidden": true
   },
   {
-    "id": 352,
+    "id": 368,
     "from": "proof",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -18945,7 +20184,7 @@
     "hidden": true
   },
   {
-    "id": 353,
+    "id": 369,
     "from": "methodological approach",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -18972,7 +20211,7 @@
     "hidden": true
   },
   {
-    "id": 354,
+    "id": 370,
     "from": "concern",
     "to": "hypothesis",
     "label": "concernHasHypothesis",
@@ -18999,7 +20238,7 @@
     "hidden": true
   },
   {
-    "id": 355,
+    "id": 371,
     "from": "concern",
     "to": "argument",
     "label": "concernIsExpressedAs",
@@ -19026,7 +20265,7 @@
     "hidden": true
   },
   {
-    "id": 356,
+    "id": 372,
     "from": "proposition",
     "to": "fact",
     "label": "correspondsTo",
@@ -19053,7 +20292,7 @@
     "hidden": true
   },
   {
-    "id": 357,
+    "id": 373,
     "from": "concern",
     "to": "problem",
     "label": "escalates",
@@ -19080,7 +20319,7 @@
     "hidden": true
   },
   {
-    "id": 358,
+    "id": 374,
     "from": "general statement",
     "to": "law",
     "label": "establishedAsLaw",
@@ -19107,7 +20346,7 @@
     "hidden": true
   },
   {
-    "id": 359,
+    "id": 375,
     "from": "theory",
     "to": "phenomenon",
     "label": "explains",
@@ -19134,7 +20373,7 @@
     "hidden": true
   },
   {
-    "id": 360,
+    "id": 376,
     "from": "theory",
     "to": "law",
     "label": "explains",
@@ -19161,7 +20400,7 @@
     "hidden": true
   },
   {
-    "id": 361,
+    "id": 377,
     "from": "hypothesis",
     "to": "phenomenon",
     "label": "explains",
@@ -19188,7 +20427,7 @@
     "hidden": true
   },
   {
-    "id": 362,
+    "id": 378,
     "from": "hypothesis",
     "to": "law",
     "label": "explains",
@@ -19215,7 +20454,7 @@
     "hidden": true
   },
   {
-    "id": 363,
+    "id": 379,
     "from": "induction law",
     "to": "law",
     "label": "generalizes",
@@ -19242,7 +20481,7 @@
     "hidden": true
   },
   {
-    "id": 364,
+    "id": 380,
     "from": "fact",
     "to": "proposition",
     "label": "correspondsTo",
@@ -19269,7 +20508,7 @@
     "hidden": true
   },
   {
-    "id": 365,
+    "id": 381,
     "from": "argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -19296,7 +20535,7 @@
     "hidden": true
   },
   {
-    "id": 366,
+    "id": 382,
     "from": "problem",
     "to": "state",
     "label": "hasCurrentState",
@@ -19323,7 +20562,7 @@
     "hidden": true
   },
   {
-    "id": 367,
+    "id": 383,
     "from": "problem",
     "to": "state",
     "label": "hasDesiredState",
@@ -19350,7 +20589,34 @@
     "hidden": true
   },
   {
-    "id": 368,
+    "id": 384,
+    "from": "proposition",
+    "to": "epistemic support",
+    "label": "hasEpistemicSupport",
+    "labels": {
+      "en": "hasEpistemicSupport",
+      "ru": "hasEpistemicSupport"
+    },
+    "domain": "proposition",
+    "range": "epistemic support",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 385,
     "from": "transformation",
     "to": "state",
     "label": "hasFinalState",
@@ -19377,7 +20643,7 @@
     "hidden": true
   },
   {
-    "id": 369,
+    "id": 386,
     "from": "transformation",
     "to": "state",
     "label": "hasInitialState",
@@ -19404,7 +20670,7 @@
     "hidden": true
   },
   {
-    "id": 370,
+    "id": 387,
     "from": "induction law",
     "to": "observation",
     "label": "hasObservation",
@@ -19431,7 +20697,7 @@
     "hidden": true
   },
   {
-    "id": 371,
+    "id": 388,
     "from": "argument",
     "to": "premise",
     "label": "hasPremise",
@@ -19458,7 +20724,7 @@
     "hidden": true
   },
   {
-    "id": 372,
+    "id": 389,
     "from": "quantified argument",
     "to": "quantified statement",
     "label": "hasQuantifiedStatement",
@@ -19485,7 +20751,7 @@
     "hidden": true
   },
   {
-    "id": 373,
+    "id": 390,
     "from": "research",
     "to": "entity",
     "label": "hasResearchResult",
@@ -19512,7 +20778,61 @@
     "hidden": true
   },
   {
-    "id": 374,
+    "id": 391,
+    "from": "proposition",
+    "to": "truth ground",
+    "label": "hasTruthGround",
+    "labels": {
+      "en": "hasTruthGround",
+      "ru": "hasTruthGround"
+    },
+    "domain": "proposition",
+    "range": "truth ground",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 392,
+    "from": "proposition",
+    "to": "truth status",
+    "label": "hasTruth",
+    "labels": {
+      "en": "hasTruth",
+      "ru": "hasTruth"
+    },
+    "domain": "proposition",
+    "range": "truth status",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 393,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasFalsifyingObservation",
@@ -19539,7 +20859,7 @@
     "hidden": true
   },
   {
-    "id": 375,
+    "id": 394,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasObservation",
@@ -19566,7 +20886,7 @@
     "hidden": true
   },
   {
-    "id": 376,
+    "id": 395,
     "from": "hypothesis",
     "to": "law",
     "label": "hypothesisSupportsLaw",
@@ -19593,7 +20913,7 @@
     "hidden": true
   },
   {
-    "id": 377,
+    "id": 396,
     "from": "event",
     "to": "research",
     "label": "implements",
@@ -19620,7 +20940,7 @@
     "hidden": true
   },
   {
-    "id": 378,
+    "id": 397,
     "from": "formula",
     "to": "rule",
     "label": "isFormulaOf",
@@ -19647,7 +20967,7 @@
     "hidden": true
   },
   {
-    "id": 379,
+    "id": 398,
     "from": "formula",
     "to": "abstract",
     "label": "isFormulaOf",
@@ -19674,7 +20994,7 @@
     "hidden": true
   },
   {
-    "id": 380,
+    "id": 399,
     "from": "invariant attribute",
     "to": "transformation",
     "label": "isPreservedUnder",
@@ -19701,7 +21021,7 @@
     "hidden": true
   },
   {
-    "id": 381,
+    "id": 400,
     "from": "premise",
     "to": "observation",
     "label": "isPropositionalFormulationOf",
@@ -19728,7 +21048,7 @@
     "hidden": true
   },
   {
-    "id": 382,
+    "id": 401,
     "from": "symmetry attribute",
     "to": "transformation",
     "label": "isSelfMappingUnder",
@@ -19755,7 +21075,7 @@
     "hidden": true
   },
   {
-    "id": 383,
+    "id": 402,
     "from": "concern",
     "to": "problem",
     "label": "notEscalates",
@@ -19782,7 +21102,7 @@
     "hidden": true
   },
   {
-    "id": 384,
+    "id": 403,
     "from": "observation",
     "to": "phenomenon",
     "label": "observes",
@@ -19809,7 +21129,7 @@
     "hidden": true
   },
   {
-    "id": 385,
+    "id": 404,
     "from": "instruction",
     "to": "process",
     "label": "prescribes",
@@ -19836,7 +21156,7 @@
     "hidden": true
   },
   {
-    "id": 386,
+    "id": 405,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
@@ -19863,7 +21183,7 @@
     "hidden": true
   },
   {
-    "id": 387,
+    "id": 406,
     "from": "concrete fact",
     "to": "fact",
     "label": "realizes",
@@ -19890,7 +21210,7 @@
     "hidden": true
   },
   {
-    "id": 388,
+    "id": 407,
     "from": "transformation",
     "to": "entity",
     "label": "transforms",
@@ -19931,7 +21251,7 @@
         "perspective_of_consideration": "classical logic perspective of consideration.yaml",
         "version": {
           "major": 0,
-          "minor": 9,
+          "minor": 10,
           "patch": 0
         }
       },
@@ -20286,7 +21606,8 @@
               }
             },
             "meta": {
-              "entityNamespace": "logic"
+              "entityNamespace": "logic",
+              "requiresTruthStatus": true
             },
             "accidentalAttributes": {
               "definitionMethodStack": {
@@ -20295,6 +21616,28 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/axiom.yaml",
+          "wiki": "meta_ontology"
+        },
+        "axiomatic ground": {
+          "data": {
+            "name": "axiomatic ground",
+            "schema": "truth_ground_schema",
+            "kind": "entity",
+            "definition": "A truth ground on which a proposition is accepted as an axiom or starting point.\n",
+            "description": "- The proposition is taken as true without proof and serves as a foundation for further reasoning\n- Distinct from `self-evident ground`: an axiom is accepted by stipulation or system-relative starting point, not necessarily by immediate evidence\n- Typically accompanied by an `axiom` link\n",
+            "essentialAttributes": {
+              "isTruthConstituting": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "axiomatic ground": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/axiomatic ground.yaml",
           "wiki": "meta_ontology"
         },
         "bearer": {
@@ -20945,6 +22288,28 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/deductive explanation of law.yaml",
           "wiki": "meta_ontology"
         },
+        "deductive ground": {
+          "data": {
+            "name": "deductive ground",
+            "schema": "truth_ground_schema",
+            "kind": "entity",
+            "definition": "An inferential truth ground in which the proposition is demonstrated by deductive proof.\n",
+            "description": "- The proposition is a conclusion that follows necessarily from premises by valid inference\n- Typically accompanied by a `proof proves proposition` or `instanceDependsOn` link\n- Distinct from `inductive support`: deduction transmits truth rather than merely supporting assertion\n",
+            "essentialAttributes": {
+              "isTruthConstituting": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "deductive ground": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/deductive ground.yaml",
+          "wiki": "meta_ontology"
+        },
         "deductive law": {
           "data": {
             "name": "deductive law",
@@ -21014,6 +22379,28 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/definition by division.yaml",
           "wiki": "meta_ontology"
         },
+        "definitional ground": {
+          "data": {
+            "name": "definitional ground",
+            "schema": "truth_ground_schema",
+            "kind": "entity",
+            "definition": "A truth ground on which a proposition's truth follows from meaning or definition.\n",
+            "description": "- The proposition is true in virtue of the concepts and definitions it employs\n- Typically accompanied by a `concept intension` or definition link\n- Distinct from empirical and inferential grounds: truth is semantic rather than observational or derived\n",
+            "essentialAttributes": {
+              "isTruthConstituting": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "definitional ground": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/definitional ground.yaml",
+          "wiki": "meta_ontology"
+        },
         "derived law": {
           "data": {
             "name": "derived law",
@@ -21081,6 +22468,28 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/differentia.yaml",
+          "wiki": "meta_ontology"
+        },
+        "direct ground": {
+          "data": {
+            "name": "direct ground",
+            "schema": "truth_ground_schema",
+            "kind": "entity",
+            "definition": "A truth ground on which a proposition's truth is established without inference.\n",
+            "description": "- Direct verification: the proposition is checked against what is directly given rather than derived from other propositions\n- Subtypes distinguish empirical observation from non-empirical self-evidence\n- Distinct from `inferential ground`: no inferential passage from other propositions is required\n",
+            "essentialAttributes": {
+              "isTruthConstituting": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "direct ground": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/direct ground.yaml",
           "wiki": "meta_ontology"
         },
         "disjointUnionOf member subsumption axiom": {
@@ -21271,6 +22680,29 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/enumerative definition.yaml",
+          "wiki": "meta_ontology"
+        },
+        "epistemic support": {
+          "data": {
+            "name": "epistemic support",
+            "schema": "epistemic_support_schema",
+            "kind": "entity",
+            "definition": "An epistemic basis that supports an assertion without constituting its truth.\n",
+            "description": "- Epistemic support is defeasible: it can warrant assertion while the proposition remains false\n- Distinct from `truth ground`: truth grounds constitute truth, while epistemic support only supports assertion\n- Inductive support is the primary kind of epistemic support\n",
+            "essentialAttributes": {
+              "isTruthConstituting": false
+            },
+            "meta": {
+              "entityNamespace": "logic",
+              "admitsDirectInstances": false
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "epistemic support": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/epistemic support.yaml",
           "wiki": "meta_ontology"
         },
         "essential attribute": {
@@ -21589,6 +23021,35 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/fallacia fictae universalitatis.yaml",
           "wiki": "meta_ontology"
         },
+        "falsity": {
+          "data": {
+            "name": "falsity",
+            "schema": "falsity_schema",
+            "kind": "entity",
+            "definition": "The property of being in discord with fact or reality.\n",
+            "description": "- A truth value: a proposition is false when it does not correspond to reality\n- The complement of `truth`; a false proposition has no truthmaker and is ungrounded\n- Distinct from a `proposition`: a proposition is truth-apt, while falsity is the attribute it may bear\n- Falsity is the truth value of a false proposition ([Wikidata: \"false\"](https://www.wikidata.org/wiki/Q5432619))\n",
+            "essentialAttributes": {
+              "isSpatiotemporal": false,
+              "correspondsToReality": false,
+              "wikidataItemIDStack": {
+                "falsity": {
+                  "ID": "Q5432619"
+                }
+              }
+            },
+            "meta": {
+              "entityNamespace": "meta",
+              "admitsDirectInstances": false
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "falsity": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/falsity.yaml",
+          "wiki": "meta_ontology"
+        },
         "formula": {
           "data": {
             "name": "formula",
@@ -21766,6 +23227,27 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/genus.yaml",
+          "wiki": "meta_ontology"
+        },
+        "ground": {
+          "data": {
+            "name": "ground",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A basis on which something is established or supported.\n",
+            "description": "- The root of the ground taxonomy: a truth-constituting truth ground or a non-truth-constituting epistemic support\n- Distinct from `fact`: a fact is an obtaining state of affairs, while a ground is the epistemic basis on which truth or support is established\n",
+            "essentialAttributes": {},
+            "meta": {
+              "entityNamespace": "logic",
+              "admitsDirectInstances": false
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "ground": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/ground.yaml",
           "wiki": "meta_ontology"
         },
         "grounded proposition": {
@@ -21949,6 +23431,28 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/induction principle.yaml",
           "wiki": "meta_ontology"
         },
+        "inductive support": {
+          "data": {
+            "name": "inductive support",
+            "schema": "epistemic_support_schema",
+            "kind": "entity",
+            "definition": "Epistemic support in which observations make an assertion probable without guaranteeing its truth.\n",
+            "description": "- Inductive support is defeasible: further observations can defeat it\n- It warrants assertion or hypothesis acceptance but is not a truth ground\n- Typically expressed through `hasObservation` and `hypothesisSupportsLaw` links\n",
+            "essentialAttributes": {
+              "isTruthConstituting": false
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "inductive support": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/inductive support.yaml",
+          "wiki": "meta_ontology"
+        },
         "inference principle": {
           "data": {
             "name": "inference principle",
@@ -21987,6 +23491,28 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/inference.yaml",
+          "wiki": "meta_ontology"
+        },
+        "inferential ground": {
+          "data": {
+            "name": "inferential ground",
+            "schema": "truth_ground_schema",
+            "kind": "entity",
+            "definition": "A truth ground on which a proposition's truth is established by inference from other propositions.\n",
+            "description": "- The proposition is derived from premises by an inferential passage\n- Deductive proof is the primary subtype\n- Distinct from `direct ground`: truth is mediated by other propositions\n",
+            "essentialAttributes": {
+              "isTruthConstituting": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "inferential ground": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/inferential ground.yaml",
           "wiki": "meta_ontology"
         },
         "instance kind distinction axiom": {
@@ -22156,7 +23682,8 @@
               "isUnconditional": true
             },
             "meta": {
-              "entityNamespace": "logic"
+              "entityNamespace": "logic",
+              "requiresTruthStatus": true
             },
             "accidentalAttributes": {
               "definitionMethodStack": {
@@ -22378,6 +23905,28 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/observation.yaml",
+          "wiki": "meta_ontology"
+        },
+        "observational ground": {
+          "data": {
+            "name": "observational ground",
+            "schema": "truth_ground_schema",
+            "kind": "entity",
+            "definition": "A direct truth ground based on observation or experience.\n",
+            "description": "- The proposition is checked against what is observed or otherwise given in experience\n- Typically accompanied by an `observation` or `correspondsTo` link to a fact\n- Distinct from `self-evident ground`: empirical rather than non-empirical directness\n",
+            "essentialAttributes": {
+              "isTruthConstituting": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "observational ground": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/observational ground.yaml",
           "wiki": "meta_ontology"
         },
         "observational research": {
@@ -23266,6 +24815,28 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/second order instantiation axiom.yaml",
           "wiki": "meta_ontology"
         },
+        "self-evident ground": {
+          "data": {
+            "name": "self-evident ground",
+            "schema": "truth_ground_schema",
+            "kind": "entity",
+            "definition": "A direct truth ground on which a proposition is evident without empirical observation or inference.\n",
+            "description": "- The proposition is immediately evident rather than established by observation or proof\n- Distinct from `observational ground`: non-empirical directness\n- Distinct from `axiomatic ground`: an axiom is accepted as a starting point, while a self-evident ground is directly evident\n",
+            "essentialAttributes": {
+              "isTruthConstituting": true
+            },
+            "meta": {
+              "entityNamespace": "logic"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "self-evident ground": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/self-evident ground.yaml",
+          "wiki": "meta_ontology"
+        },
         "simple enumeration induction error": {
           "data": {
             "name": "simple enumeration induction error",
@@ -23684,7 +25255,8 @@
               "isLogicallyEntailed": true
             },
             "meta": {
-              "entityNamespace": "logic"
+              "entityNamespace": "logic",
+              "requiresTruthStatus": true
             },
             "accidentalAttributes": {
               "definitionMethodStack": {
@@ -23802,13 +25374,64 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/transformation.yaml",
           "wiki": "meta_ontology"
         },
+        "truth ground": {
+          "data": {
+            "name": "truth ground",
+            "schema": "truth_ground_schema",
+            "kind": "entity",
+            "definition": "An epistemic basis that constitutes the truth of a true proposition.\n",
+            "description": "- A truth ground answers how a proposition's truth is established: directly, inferentially, definitionally, or axiomatically\n- Distinct from `fact`: the fact is the truthmaker, while the truth ground is the epistemic mode of establishing truth\n- A proposition may have several truth grounds\n",
+            "essentialAttributes": {
+              "isTruthConstituting": true
+            },
+            "meta": {
+              "entityNamespace": "logic",
+              "admitsDirectInstances": false
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "truth ground": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/truth ground.yaml",
+          "wiki": "meta_ontology"
+        },
+        "truth status": {
+          "data": {
+            "name": "truth status",
+            "schema": "truth_status_schema",
+            "kind": "entity",
+            "definition": "The attribute kind of a proposition's truth status: truth or falsity.\n",
+            "description": "- A proposition's truth status is either `truth` or `falsity`\n- Truth and falsity are the two value classes; no separate truth-value instances are introduced\n- Distinct from `truth` and `falsity`: the parent kind groups the two statuses\n- Truth value is the value indicating the relation of a proposition to truth ([Wikidata: \"truth value\"](https://www.wikidata.org/wiki/Q185521))\n",
+            "essentialAttributes": {
+              "isSpatiotemporal": false,
+              "wikidataItemIDStack": {
+                "truth status": {
+                  "ID": "Q185521"
+                }
+              }
+            },
+            "meta": {
+              "entityNamespace": "meta",
+              "admitsDirectInstances": false
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "truth status": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/truth status.yaml",
+          "wiki": "meta_ontology"
+        },
         "truth": {
           "data": {
             "name": "truth",
             "schema": "truth_schema",
             "kind": "entity",
             "definition": "The property of being in accord with fact or reality.\n",
-            "description": "- A subclass of `attribute`: truth characterizes a `proposition`, which is true when it corresponds to reality\n- Related to `soundness`: soundness preserves truth from premises (or provability) to a conclusion (or validity)\n- Distinct from a `proposition`: a proposition is truth-apt, while truth is the attribute it may bear\n- Truth is what is in accord with fact or reality ([Wikidata: \"truth\"](https://www.wikidata.org/wiki/Q7949))\n",
+            "description": "- A truth value: a proposition is true when it corresponds to reality\n- Related to `soundness`: soundness preserves truth from premises (or provability) to a conclusion (or validity)\n- Distinct from a `proposition`: a proposition is truth-apt, while truth is the attribute it may bear\n- Truth is what is in accord with fact or reality ([Wikidata: \"truth\"](https://www.wikidata.org/wiki/Q7949))\n",
             "essentialAttributes": {
               "isSpatiotemporal": false,
               "correspondsToReality": true,
@@ -23819,7 +25442,8 @@
               }
             },
             "meta": {
-              "entityNamespace": "meta"
+              "entityNamespace": "meta",
+              "admitsDirectInstances": false
             },
             "accidentalAttributes": {
               "definitionMethodStack": {
@@ -24894,6 +26518,40 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointUnionOf/entity disjointUnionOf concrete, abstract.yaml",
           "wiki": "meta_ontology"
         },
+        "ground disjointUnionOf truth ground, epistemic support": {
+          "data": {
+            "name": "ground disjointUnionOf truth ground, epistemic support",
+            "kind": "relation",
+            "schema": "disjointUnionOf_schema",
+            "isDisjointUnionExhaustive": true,
+            "domain": [
+              "ground"
+            ],
+            "range": [
+              "truth ground",
+              "epistemic support"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointUnionOf/ground disjointUnionOf truth ground, epistemic support.yaml",
+          "wiki": "meta_ontology"
+        },
+        "truth status disjointUnionOf truth, falsity": {
+          "data": {
+            "name": "truth status disjointUnionOf truth, falsity",
+            "kind": "relation",
+            "schema": "disjointUnionOf_schema",
+            "isDisjointUnionExhaustive": true,
+            "domain": [
+              "truth status"
+            ],
+            "range": [
+              "truth",
+              "falsity"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointUnionOf/truth status disjointUnionOf truth, falsity.yaml",
+          "wiki": "meta_ontology"
+        },
         "assertoric proposition disjointWith apodictic proposition": {
           "data": {
             "name": "assertoric proposition disjointWith apodictic proposition",
@@ -25554,6 +27212,38 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/theory disjointWith law.yaml",
           "wiki": "meta_ontology"
         },
+        "truth disjointWith falsity": {
+          "data": {
+            "name": "truth disjointWith falsity",
+            "kind": "relation",
+            "schema": "disjointWith_schema",
+            "domain": [
+              "truth"
+            ],
+            "range": [
+              "falsity"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/truth disjointWith falsity.yaml",
+          "wiki": "meta_ontology"
+        },
+        "truth ground disjointWith epistemic support": {
+          "data": {
+            "name": "truth ground disjointWith epistemic support",
+            "kind": "relation",
+            "schema": "disjointWith_schema",
+            "domain": [
+              "truth ground"
+            ],
+            "range": [
+              "epistemic support"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/truth ground disjointWith epistemic support.yaml",
+          "wiki": "meta_ontology"
+        },
         "empirical law generalizesOver phenomenon": {
           "data": {
             "name": "empirical law generalizesOver phenomenon",
@@ -25959,6 +27649,230 @@
             "description": "A theory encompasses a family of laws as its conceptual constituents — the laws are the lawlike statements the theory systematizes and explains.\n"
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasConceptualPart/theory hasConceptualPart law.yaml",
+          "wiki": "meta_ontology"
+        },
+        "disjointUnionOf member subsumption axiom hasTruth truth": {
+          "data": {
+            "name": "disjointUnionOf member subsumption axiom hasTruth truth",
+            "kind": "relation",
+            "schema": "hasTruth_schema",
+            "domain": [
+              "disjointUnionOf member subsumption axiom"
+            ],
+            "range": [
+              "truth"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruth/disjointUnionOf member subsumption axiom hasTruth truth.yaml",
+          "wiki": "meta_ontology"
+        },
+        "dual relation consistency axiom hasTruth truth": {
+          "data": {
+            "name": "dual relation consistency axiom hasTruth truth",
+            "kind": "relation",
+            "schema": "hasTruth_schema",
+            "domain": [
+              "dual relation consistency axiom"
+            ],
+            "range": [
+              "truth"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruth/dual relation consistency axiom hasTruth truth.yaml",
+          "wiki": "meta_ontology"
+        },
+        "identity and persistence via ID essential attribute axiom hasTruth truth": {
+          "data": {
+            "name": "identity and persistence via ID essential attribute axiom hasTruth truth",
+            "kind": "relation",
+            "schema": "hasTruth_schema",
+            "domain": [
+              "identity and persistence via ID essential attribute axiom"
+            ],
+            "range": [
+              "truth"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruth/identity and persistence via ID essential attribute axiom hasTruth truth.yaml",
+          "wiki": "meta_ontology"
+        },
+        "instance kind distinction axiom hasTruth truth": {
+          "data": {
+            "name": "instance kind distinction axiom hasTruth truth",
+            "kind": "relation",
+            "schema": "hasTruth_schema",
+            "domain": [
+              "instance kind distinction axiom"
+            ],
+            "range": [
+              "truth"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruth/instance kind distinction axiom hasTruth truth.yaml",
+          "wiki": "meta_ontology"
+        },
+        "second order instantiation axiom hasTruth truth": {
+          "data": {
+            "name": "second order instantiation axiom hasTruth truth",
+            "kind": "relation",
+            "schema": "hasTruth_schema",
+            "domain": [
+              "second order instantiation axiom"
+            ],
+            "range": [
+              "truth"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruth/second order instantiation axiom hasTruth truth.yaml",
+          "wiki": "meta_ontology"
+        },
+        "subclass essential attribute inheritance axiom hasTruth truth": {
+          "data": {
+            "name": "subclass essential attribute inheritance axiom hasTruth truth",
+            "kind": "relation",
+            "schema": "hasTruth_schema",
+            "domain": [
+              "subclass essential attribute inheritance axiom"
+            ],
+            "range": [
+              "truth"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruth/subclass essential attribute inheritance axiom hasTruth truth.yaml",
+          "wiki": "meta_ontology"
+        },
+        "subclassOf inheritance transitivity axiom hasTruth truth": {
+          "data": {
+            "name": "subclassOf inheritance transitivity axiom hasTruth truth",
+            "kind": "relation",
+            "schema": "hasTruth_schema",
+            "domain": [
+              "subclassOf inheritance transitivity axiom"
+            ],
+            "range": [
+              "truth"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruth/subclassOf inheritance transitivity axiom hasTruth truth.yaml",
+          "wiki": "meta_ontology"
+        },
+        "disjointUnionOf member subsumption axiom hasTruthGround axiomatic ground": {
+          "data": {
+            "name": "disjointUnionOf member subsumption axiom hasTruthGround axiomatic ground",
+            "kind": "relation",
+            "schema": "hasTruthGround_schema",
+            "domain": [
+              "disjointUnionOf member subsumption axiom"
+            ],
+            "range": [
+              "axiomatic ground"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruthGround/disjointUnionOf member subsumption axiom hasTruthGround axiomatic ground.yaml",
+          "wiki": "meta_ontology"
+        },
+        "dual relation consistency axiom hasTruthGround axiomatic ground": {
+          "data": {
+            "name": "dual relation consistency axiom hasTruthGround axiomatic ground",
+            "kind": "relation",
+            "schema": "hasTruthGround_schema",
+            "domain": [
+              "dual relation consistency axiom"
+            ],
+            "range": [
+              "axiomatic ground"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruthGround/dual relation consistency axiom hasTruthGround axiomatic ground.yaml",
+          "wiki": "meta_ontology"
+        },
+        "identity and persistence via ID essential attribute axiom hasTruthGround axiomatic ground": {
+          "data": {
+            "name": "identity and persistence via ID essential attribute axiom hasTruthGround axiomatic ground",
+            "kind": "relation",
+            "schema": "hasTruthGround_schema",
+            "domain": [
+              "identity and persistence via ID essential attribute axiom"
+            ],
+            "range": [
+              "axiomatic ground"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruthGround/identity and persistence via ID essential attribute axiom hasTruthGround axiomatic ground.yaml",
+          "wiki": "meta_ontology"
+        },
+        "instance kind distinction axiom hasTruthGround axiomatic ground": {
+          "data": {
+            "name": "instance kind distinction axiom hasTruthGround axiomatic ground",
+            "kind": "relation",
+            "schema": "hasTruthGround_schema",
+            "domain": [
+              "instance kind distinction axiom"
+            ],
+            "range": [
+              "axiomatic ground"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruthGround/instance kind distinction axiom hasTruthGround axiomatic ground.yaml",
+          "wiki": "meta_ontology"
+        },
+        "second order instantiation axiom hasTruthGround axiomatic ground": {
+          "data": {
+            "name": "second order instantiation axiom hasTruthGround axiomatic ground",
+            "kind": "relation",
+            "schema": "hasTruthGround_schema",
+            "domain": [
+              "second order instantiation axiom"
+            ],
+            "range": [
+              "axiomatic ground"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruthGround/second order instantiation axiom hasTruthGround axiomatic ground.yaml",
+          "wiki": "meta_ontology"
+        },
+        "subclass essential attribute inheritance axiom hasTruthGround axiomatic ground": {
+          "data": {
+            "name": "subclass essential attribute inheritance axiom hasTruthGround axiomatic ground",
+            "kind": "relation",
+            "schema": "hasTruthGround_schema",
+            "domain": [
+              "subclass essential attribute inheritance axiom"
+            ],
+            "range": [
+              "axiomatic ground"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruthGround/subclass essential attribute inheritance axiom hasTruthGround axiomatic ground.yaml",
+          "wiki": "meta_ontology"
+        },
+        "subclassOf inheritance transitivity axiom hasTruthGround axiomatic ground": {
+          "data": {
+            "name": "subclassOf inheritance transitivity axiom hasTruthGround axiomatic ground",
+            "kind": "relation",
+            "schema": "hasTruthGround_schema",
+            "domain": [
+              "subclassOf inheritance transitivity axiom"
+            ],
+            "range": [
+              "axiomatic ground"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasTruthGround/subclassOf inheritance transitivity axiom hasTruthGround axiomatic ground.yaml",
           "wiki": "meta_ontology"
         },
         "scientific hypothesis hypothesisHasObservation observation": {
@@ -26769,6 +28683,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/axiom subclassOf proposition.yaml",
           "wiki": "meta_ontology"
         },
+        "axiomatic ground subclassOf truth ground": {
+          "data": {
+            "name": "axiomatic ground subclassOf truth ground",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "axiomatic ground"
+            ],
+            "range": [
+              "truth ground"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "truth ground"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/axiomatic ground subclassOf truth ground.yaml",
+          "wiki": "meta_ontology"
+        },
         "bearer subclassOf entity": {
           "data": {
             "name": "bearer subclassOf entity",
@@ -27376,6 +29309,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/deductive explanation of law subclassOf methodological approach.yaml",
           "wiki": "meta_ontology"
         },
+        "deductive ground subclassOf inferential ground": {
+          "data": {
+            "name": "deductive ground subclassOf inferential ground",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "deductive ground"
+            ],
+            "range": [
+              "inferential ground"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "inferential ground"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/deductive ground subclassOf inferential ground.yaml",
+          "wiki": "meta_ontology"
+        },
         "deductive law subclassOf abstract": {
           "data": {
             "name": "deductive law subclassOf abstract",
@@ -27490,6 +29442,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/definition by division subclassOf entity definition method.yaml",
           "wiki": "meta_ontology"
         },
+        "definitional ground subclassOf truth ground": {
+          "data": {
+            "name": "definitional ground subclassOf truth ground",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "definitional ground"
+            ],
+            "range": [
+              "truth ground"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "truth ground"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/definitional ground subclassOf truth ground.yaml",
+          "wiki": "meta_ontology"
+        },
         "derived law subclassOf abstract": {
           "data": {
             "name": "derived law subclassOf abstract",
@@ -27564,6 +29535,25 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/differentia subclassOf attribute.yaml",
+          "wiki": "meta_ontology"
+        },
+        "direct ground subclassOf truth ground": {
+          "data": {
+            "name": "direct ground subclassOf truth ground",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "direct ground"
+            ],
+            "range": [
+              "truth ground"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "truth ground"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/direct ground subclassOf truth ground.yaml",
           "wiki": "meta_ontology"
         },
         "disjunctive proposition subclassOf proposition": {
@@ -27679,6 +29669,25 @@
             "is_correct": true
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/enumerative definition subclassOf extensional definition.yaml",
+          "wiki": "meta_ontology"
+        },
+        "epistemic support subclassOf ground": {
+          "data": {
+            "name": "epistemic support subclassOf ground",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "epistemic support"
+            ],
+            "range": [
+              "ground"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "ground"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/epistemic support subclassOf ground.yaml",
           "wiki": "meta_ontology"
         },
         "essential attribute subclassOf abstract": {
@@ -28024,6 +30033,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/fallacia fictae universalitatis subclassOf induction error.yaml",
           "wiki": "meta_ontology"
         },
+        "falsity subclassOf truth status": {
+          "data": {
+            "name": "falsity subclassOf truth status",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "falsity"
+            ],
+            "range": [
+              "truth status"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "truth status"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/falsity subclassOf truth status.yaml",
+          "wiki": "meta_ontology"
+        },
         "formula subclassOf abstract": {
           "data": {
             "name": "formula subclassOf abstract",
@@ -28269,6 +30297,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/genus subclassOf abstract.yaml",
           "wiki": "meta_ontology"
         },
+        "ground subclassOf abstract": {
+          "data": {
+            "name": "ground subclassOf abstract",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "ground"
+            ],
+            "range": [
+              "abstract"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "abstract"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/ground subclassOf abstract.yaml",
+          "wiki": "meta_ontology"
+        },
         "grounded proposition subclassOf proposition": {
           "data": {
             "name": "grounded proposition subclassOf proposition",
@@ -28497,6 +30544,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/induction principle subclassOf inference principle.yaml",
           "wiki": "meta_ontology"
         },
+        "inductive support subclassOf epistemic support": {
+          "data": {
+            "name": "inductive support subclassOf epistemic support",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "inductive support"
+            ],
+            "range": [
+              "epistemic support"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "epistemic support"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/inductive support subclassOf epistemic support.yaml",
+          "wiki": "meta_ontology"
+        },
         "inference principle subclassOf abstract": {
           "data": {
             "name": "inference principle subclassOf abstract",
@@ -28571,6 +30637,25 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/inference subclassOf principle.yaml",
+          "wiki": "meta_ontology"
+        },
+        "inferential ground subclassOf truth ground": {
+          "data": {
+            "name": "inferential ground subclassOf truth ground",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "inferential ground"
+            ],
+            "range": [
+              "truth ground"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "truth ground"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/inferential ground subclassOf truth ground.yaml",
           "wiki": "meta_ontology"
         },
         "instruction subclassOf rule": {
@@ -28970,6 +31055,25 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/observation subclassOf abstract.yaml",
+          "wiki": "meta_ontology"
+        },
+        "observational ground subclassOf direct ground": {
+          "data": {
+            "name": "observational ground subclassOf direct ground",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "observational ground"
+            ],
+            "range": [
+              "direct ground"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "direct ground"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/observational ground subclassOf direct ground.yaml",
           "wiki": "meta_ontology"
         },
         "observational research subclassOf abstract": {
@@ -29954,6 +32058,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/scope of consideration subclassOf abstract.yaml",
           "wiki": "meta_ontology"
         },
+        "self-evident ground subclassOf direct ground": {
+          "data": {
+            "name": "self-evident ground subclassOf direct ground",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "self-evident ground"
+            ],
+            "range": [
+              "direct ground"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "direct ground"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/self-evident ground subclassOf direct ground.yaml",
+          "wiki": "meta_ontology"
+        },
         "simple enumeration induction error subclassOf induction error": {
           "data": {
             "name": "simple enumeration induction error subclassOf induction error",
@@ -30428,6 +32551,44 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/transformation subclassOf abstract.yaml",
           "wiki": "meta_ontology"
         },
+        "truth ground subclassOf ground": {
+          "data": {
+            "name": "truth ground subclassOf ground",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "truth ground"
+            ],
+            "range": [
+              "ground"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "ground"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/truth ground subclassOf ground.yaml",
+          "wiki": "meta_ontology"
+        },
+        "truth status subclassOf attribute": {
+          "data": {
+            "name": "truth status subclassOf attribute",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "truth status"
+            ],
+            "range": [
+              "attribute"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "attribute"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/truth status subclassOf attribute.yaml",
+          "wiki": "meta_ontology"
+        },
         "truth subclassOf attribute": {
           "data": {
             "name": "truth subclassOf attribute",
@@ -30445,6 +32606,25 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/truth subclassOf attribute.yaml",
+          "wiki": "meta_ontology"
+        },
+        "truth subclassOf truth status": {
+          "data": {
+            "name": "truth subclassOf truth status",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "truth"
+            ],
+            "range": [
+              "truth status"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "truth status"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/truth subclassOf truth status.yaml",
           "wiki": "meta_ontology"
         },
         "unification of laws subclassOf abstract": {
@@ -30714,6 +32894,10 @@
             },
             {
               "ruleType": "hasAttribute",
+              "ruleParameters": "isDisjointUnionExhaustive"
+            },
+            {
+              "ruleType": "hasAttribute",
               "ruleParameters": "aggregationType"
             },
             {
@@ -30791,6 +32975,10 @@
               },
               "isInverseFunctional": {
                 "type": "boolean"
+              },
+              "isDisjointUnionExhaustive": {
+                "type": "boolean",
+                "description": "Whether the partition is exhaustive over the domain class."
               },
               "aggregationType": {
                 "type": "string",
@@ -31025,6 +33213,14 @@
                 "properties": {
                   "isPropositionalAtomic": {
                     "type": "boolean"
+                  }
+                }
+              },
+              "meta": {
+                "properties": {
+                  "requiresTruthStatus": {
+                    "type": "boolean",
+                    "description": "Whether instances under this class must carry exactly one truth status."
                   }
                 }
               }
@@ -32077,9 +34273,25 @@
             }
           }
         },
+        "truth_status_schema": {
+          "name": "truth_status_schema",
+          "extends": "attribute_schema",
+          "JSONSchema": {
+            "properties": {
+              "essentialAttributes": {
+                "properties": {
+                  "correspondsToReality": {
+                    "type": "boolean",
+                    "description": "Whether the truth status is in accord with fact or reality."
+                  }
+                }
+              }
+            }
+          }
+        },
         "truth_schema": {
           "name": "truth_schema",
-          "extends": "attribute_schema",
+          "extends": "truth_status_schema",
           "JSONSchema": {
             "properties": {
               "essentialAttributes": {
@@ -32090,6 +34302,63 @@
                   "correspondsToReality": {
                     "type": "boolean",
                     "description": "Whether the item is in accord with fact or reality."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "falsity_schema": {
+          "name": "falsity_schema",
+          "extends": "truth_status_schema",
+          "JSONSchema": {
+            "properties": {
+              "essentialAttributes": {
+                "required": [
+                  "correspondsToReality"
+                ],
+                "properties": {
+                  "correspondsToReality": {
+                    "type": "boolean",
+                    "description": "Whether the item is in discord with fact or reality."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "truth_ground_schema": {
+          "name": "truth_ground_schema",
+          "extends": "NSEntity_schema",
+          "JSONSchema": {
+            "properties": {
+              "essentialAttributes": {
+                "required": [
+                  "isTruthConstituting"
+                ],
+                "properties": {
+                  "isTruthConstituting": {
+                    "type": "boolean",
+                    "description": "Whether the ground type constitutes truth rather than merely supporting assertion."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "epistemic_support_schema": {
+          "name": "epistemic_support_schema",
+          "extends": "NSEntity_schema",
+          "JSONSchema": {
+            "properties": {
+              "essentialAttributes": {
+                "required": [
+                  "isTruthConstituting"
+                ],
+                "properties": {
+                  "isTruthConstituting": {
+                    "type": "boolean",
+                    "description": "Whether the ground type constitutes truth rather than merely supporting assertion."
                   }
                 }
               }
@@ -32581,20 +34850,70 @@
           "isFunctional": false,
           "isInverseFunctional": false
         },
-        "isConsistentWith_schema": {
-          "name": "isConsistentWith_schema",
+        "consistentWith_schema": {
+          "name": "consistentWith_schema",
           "extends": "relation_schema",
-          "description": "Describes a relation of consistency (logical compatibility) between\ntwo instances. The instances are logically compatible and can be\nsimultaneously true without contradiction.\n",
+          "description": "Describes logical compatibility (consistency): the related items can be\nsimultaneously true without contradiction.\n",
           "domain": [
-            "conclusion"
+            "proposition"
           ],
           "range": [
-            "conclusion"
+            "proposition"
           ],
           "domainGuard": "instance",
           "rangeGuard": "instance",
           "isTransitive": false,
           "isSymmetric": true,
+          "isFunctional": false,
+          "isInverseFunctional": false
+        },
+        "hasTruth_schema": {
+          "name": "hasTruth_schema",
+          "extends": "relation_schema",
+          "description": "- Assigns the truth value (`truth` or `falsity`) to a proposition instance\n",
+          "domain": [
+            "proposition"
+          ],
+          "range": [
+            "truth status"
+          ],
+          "domainGuard": "instance",
+          "rangeGuard": "class",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": true,
+          "isInverseFunctional": false
+        },
+        "hasTruthGround_schema": {
+          "name": "hasTruthGround_schema",
+          "extends": "relation_schema",
+          "description": "- Links a true proposition to its epistemic ground type\n- The range is a ground class (`direct ground`, `inferential ground`, ...), not an instance\n- A proposition may have several ground types; the relation is not functional\n",
+          "domain": [
+            "proposition"
+          ],
+          "range": [
+            "truth ground"
+          ],
+          "domainGuard": "instance",
+          "rangeGuard": "class",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false
+        },
+        "hasEpistemicSupport_schema": {
+          "name": "hasEpistemicSupport_schema",
+          "extends": "relation_schema",
+          "domain": [
+            "proposition"
+          ],
+          "range": [
+            "epistemic support"
+          ],
+          "domainGuard": "instance",
+          "rangeGuard": "class",
+          "isTransitive": false,
+          "isSymmetric": false,
           "isFunctional": false,
           "isInverseFunctional": false
         },
@@ -33067,6 +35386,7 @@ const INHERITABLE_KEYS = [
   'isSymmetric',
   'isFunctional',
   'isInverseFunctional',
+  'isDisjointUnionExhaustive',
   'aggregationType',
   'oppositeRelation',
 ];

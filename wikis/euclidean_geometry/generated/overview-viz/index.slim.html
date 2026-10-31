@@ -328,7 +328,8 @@
       }
     },
     "meta": {
-      "entityNamespace": "logic"
+      "entityNamespace": "logic",
+      "requiresTruthStatus": true
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -550,8 +551,7 @@
     "essentialFeatures": {},
     "relationsOut": [
       "subclassOf -> abstract",
-      "subclassOf -> proposition",
-      "isConsistentWith -> conclusion"
+      "subclassOf -> proposition"
     ],
     "relationsIn": [
       "axiom -> disjointWith",
@@ -559,8 +559,7 @@
       "Euclid proposition I.15 -> instanceOf",
       "Euclid proposition I.32 -> instanceOf",
       "Euclid proposition I.47 -> instanceOf",
-      "argument -> hasConclusion",
-      "conclusion -> isConsistentWith"
+      "argument -> hasConclusion"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -1320,7 +1319,8 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract"
+      "subclassOf -> abstract",
+      "consistentWith -> proposition"
     ],
     "relationsIn": [
       "axiom -> subclassOf",
@@ -1328,6 +1328,7 @@
       "premise -> subclassOf",
       "theorem -> subclassOf",
       "thesis -> subclassOf",
+      "proposition -> consistentWith",
       "proof -> proves"
     ],
     "subclassCount": 6,
@@ -1721,7 +1722,8 @@
       }
     },
     "meta": {
-      "entityNamespace": "logic"
+      "entityNamespace": "logic",
+      "requiresTruthStatus": true
     },
     "essentialFeatures": {},
     "relationsOut": [

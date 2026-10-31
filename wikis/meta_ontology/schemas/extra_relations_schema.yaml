@@ -186,20 +186,59 @@
   isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
-- name: isConsistentWith_schema
+- name: consistentWith_schema
   extends: relation_schema
   description: |
-    Describes a relation of consistency (logical compatibility) between
-    two instances. The instances are logically compatible and can be
+    Describes logical compatibility (consistency): the related items can be
     simultaneously true without contradiction.
   domain:
-  - conclusion
+  - proposition
   range:
-  - conclusion
+  - proposition
   domainGuard: instance
   rangeGuard: instance
   isTransitive: false
   isSymmetric: true
+  isFunctional: false
+  isInverseFunctional: false
+- name: hasTruth_schema
+  extends: relation_schema
+  description: |
+    - Assigns the truth value (`truth` or `falsity`) to a proposition instance
+  domain:
+  - proposition
+  range:
+  - truth status
+  domainGuard: instance
+  rangeGuard: class
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: true
+  isInverseFunctional: false
+- name: hasTruthGround_schema
+  extends: relation_schema
+  description: |
+    - Links a true proposition to its epistemic ground type
+  domain:
+  - proposition
+  range:
+  - truth ground
+  domainGuard: instance
+  rangeGuard: class
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+- name: hasEpistemicSupport_schema
+  extends: relation_schema
+  domain:
+  - proposition
+  range:
+  - epistemic support
+  domainGuard: instance
+  rangeGuard: class
+  isTransitive: false
+  isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
 - name: implements_schema

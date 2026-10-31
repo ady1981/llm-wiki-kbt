@@ -1139,6 +1139,205 @@ function main(argv) {
       }
     }
 
+    // ---------- truth status / truth ground / partition checks ----------
+    function classClosure(x) {
+      const full = new Set([x]);
+      for (const y of anc.get(x) || []) full.add(y);
+      for (const y of groups.get(repOf(reps, x)) || []) {
+        full.add(y);
+        for (const above of anc.get(y) || []) full.add(above);
+      }
+      for (const c of instOf.get(x) || []) {
+        full.add(c);
+        for (const above of anc.get(c) || []) full.add(above);
+      }
+      return full;
+    }
+
+    function requireTruthStatus(x) {
+      for (const c of classClosure(x)) {
+        const e = Object.hasOwn(w.universe, c) ? w.universe[c] : null;
+        if (isPlainMap(e) && isPlainMap(e.meta) && e.meta.requiresTruthStatus === true) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    const relationIsExhaustive = (r) => r.isDisjointUnionExhaustive === true
+      || resolved(schemas, r.schema, 'isDisjointUnionExhaustive') === true;
+    const partitions = combined.filter((r) => r.schema === 'disjointUnionOf_schema');
+    const truthPartition = partitions.find((r) => asList(r.domain).includes('truth status'));
+    const groundPartition = partitions.find((r) => asList(r.domain).includes('ground'));
+
+    function checkPartition(r, label, codePrefix) {
+      const members = asList(r.range);
+      if (!relationIsExhaustive(r)) {
+        add(`sem.${codePrefix}_partition_not_exhaustive`, `${r.__file}: ${label}`);
+      }
+      for (const [child, parents] of sub) {
+        if (child === label || !parents.has(label)) continue;
+        if (!members.includes(child)) {
+          add(`sem.${codePrefix}_third`, `${r.__file}: subclass '${child}' outside ${pyRepr(members)}`);
+        }
+      }
+      for (const [inst] of instOf) {
+        const full = classClosure(inst);
+        if (!full.has(label)) continue;
+        if (!members.some((m) => full.has(m))) {
+          add(`sem.${codePrefix}_third`, `${r.__file}: instance '${inst}' outside ${pyRepr(members)}`);
+        }
+      }
+      if (members.length < 2
+          || !disjoint.some(([a, b]) => pairKey(a, b) === pairKey(members[0], members[1]))) {
+        add(`sem.${codePrefix}_partition_not_disjoint`, `${r.__file}: ${pyRepr(members)}`);
+      }
+    }
+
+    if (!truthPartition) {
+      add('sem.truth_status_partition_missing', `${wname}: truth status disjointUnionOf partition`);
+    } else {
+      checkPartition(truthPartition, 'truth status', 'truth_status');
+    }
+    if (!groundPartition) {
+      add('sem.ground_partition_missing', `${wname}: ground disjointUnionOf partition`);
+    } else {
+      checkPartition(groundPartition, 'ground', 'ground');
+    }
+
+    // exhaustive partitions other than truth status / ground
+    for (const r of partitions) {
+      const domain = asList(r.domain);
+      if (domain.includes('truth status') || domain.includes('ground')) continue;
+      if (!relationIsExhaustive(r)) continue;
+      const members = asList(r.range);
+      for (const [child, parents] of sub) {
+        if (!domain.some((d) => parents.has(d))) continue;
+        if (!members.includes(child)) {
+          add('sem.disjointUnionOf_uncovered_subclass',
+            `${r.__file}: '${child}' outside ${pyRepr(members)}`);
+        }
+      }
+      for (const [inst] of instOf) {
+        const full = classClosure(inst);
+        if (!domain.some((d) => full.has(d))) continue;
+        if (!members.some((m) => full.has(m))) {
+          add('sem.disjointUnionOf_uncovered_instance',
+            `${r.__file}: '${inst}' outside ${pyRepr(members)}`);
+        }
+      }
+    }
+
+    // disjointWith self and identity-group closure
+    const disjointWithRelations = combined.filter((r) => r.schema === 'disjointWith_schema');
+    for (const r of disjointWithRelations) {
+      for (const a of asList(r.domain)) {
+        for (const b of asList(r.range)) {
+          if (a === b) add('sem.disjointWith_self', `${r.__file}: '${a}'`);
+        }
+      }
+    }
+    const identityDisjointSeen = new Set();
+    for (const [a, b, f] of disjoint) {
+      for (const [x, y] of [[a, b], [b, a]]) {
+        for (const s of groups.get(repOf(reps, x)) || []) {
+          if (s === x) continue;
+          if (classClosure(s).has(y)) {
+            const msg = `${f}: synonym '${s}' of '${x}' is under '${y}'`;
+            if (!identityDisjointSeen.has(msg)) {
+              identityDisjointSeen.add(msg);
+              add('sem.disjointWith_identity_group', msg);
+            }
+          }
+        }
+      }
+    }
+
+    // hasTruth cardinality and partition membership
+    const hasTruth = new Map();
+    for (const r of combined) {
+      if (r.schema !== 'hasTruth_schema') continue;
+      for (const d of asList(r.domain)) {
+        if (!hasTruth.has(d)) hasTruth.set(d, []);
+        for (const g of asList(r.range)) hasTruth.get(d).push(g);
+      }
+    }
+    const truthStatusByDomain = new Map();
+    for (const [d, raw] of hasTruth) {
+      const values = [...new Set(raw)];
+      if (values.length !== 1) {
+        add('sem.truth_status_multiple', `${wname}: '${d}' has ${values.length} truth statuses ${pyRepr(values)}`);
+      }
+      let anyTruth = false;
+      let anyFalsity = false;
+      for (const v of values) {
+        const full = classClosure(v);
+        const isTruth = full.has('truth');
+        const isFalsity = full.has('falsity');
+        anyTruth = anyTruth || isTruth;
+        anyFalsity = anyFalsity || isFalsity;
+        if (!isTruth && !isFalsity) {
+          add('sem.truth_status_outside_partition', `${wname}: '${d}' has status '${v}'`);
+        } else if (isTruth && isFalsity) {
+          add('sem.truth_status_both', `${wname}: '${d}' has status '${v}'`);
+        }
+      }
+      if (anyTruth && anyFalsity && values.length > 1) {
+        add('sem.truth_status_both', `${wname}: '${d}' has both truth and falsity`);
+      }
+      if (values.length === 1) {
+        const full = classClosure(values[0]);
+        if (full.has('truth') && !full.has('falsity')) truthStatusByDomain.set(d, 'truth');
+        if (full.has('falsity') && !full.has('truth')) truthStatusByDomain.set(d, 'falsity');
+      }
+    }
+    for (const inst of instances) {
+      if (!requireTruthStatus(inst)) continue;
+      const values = hasTruth.get(inst) || [];
+      if (values.length === 0) {
+        add('sem.truth_status_missing', `${wname}: flagged judgment '${inst}' has no truth status`);
+      }
+    }
+
+    // hasTruthGround / hasEpistemicSupport
+    const truthGrounds = new Map();
+    for (const r of combined) {
+      if (r.schema !== 'hasTruthGround_schema') continue;
+      for (const d of asList(r.domain)) {
+        if (!truthGrounds.has(d)) truthGrounds.set(d, []);
+        for (const g of asList(r.range)) truthGrounds.get(d).push(g);
+      }
+    }
+    for (const [d, raw] of truthGrounds) {
+      const domainStatuses = new Set(hasTruth.get(d) || []);
+      for (const g of new Set(raw)) {
+        if (!classClosure(g).has('truth ground')) {
+          add('sem.truth_ground_outside_taxonomy', `${wname}: '${d}' has ground '${g}'`);
+        }
+        if (domainStatuses.size <= 1 && truthStatusByDomain.get(d) !== 'truth') {
+          add('sem.truth_ground_without_truth', `${wname}: '${d}' has ground '${g}' without truth status`);
+        }
+      }
+    }
+    for (const [d, status] of truthStatusByDomain) {
+      if (status === 'truth' && !(truthGrounds.get(d) || []).length) {
+        add('sem.truth_ground_missing', `${wname}: true proposition '${d}' has no truth ground`);
+      }
+      if (status === 'falsity' && (truthGrounds.get(d) || []).length) {
+        add('sem.truth_ground_on_false', `${wname}: false proposition '${d}' has truth ground`);
+      }
+    }
+    for (const r of combined) {
+      if (r.schema !== 'hasEpistemicSupport_schema') continue;
+      for (const d of asList(r.domain)) {
+        for (const g of asList(r.range)) {
+          if (!classClosure(g).has('epistemic support')) {
+            add('sem.epistemic_support_outside_taxonomy', `${wname}: '${d}' has support '${g}'`);
+          }
+        }
+      }
+    }
+
     // sameIdentityAs synonym/origin convention: the domain (synonym) and the range (origin)
     // must share definition, description and every relation except subclassOf
     if (w.sameid.length > 0) {

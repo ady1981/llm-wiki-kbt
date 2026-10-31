@@ -79,6 +79,8 @@
 | occurrence | An event or happening considered as something that takes place, including its participating agents and the activities that transpire. | Q1190554 | occurrence | expression and recorded history of an event or events including participating agents and transpired activities |
 | process | A series of events that occur over an extended period of time, developing through successive stages. | Q3249551 | process | series of events which occur over an extended period of time |
 | truth | The property of being in accord with fact or reality. | Q7949 | truth | what is in accord with fact or reality |
+| truth status | The attribute kind of a proposition's truth status: truth or falsity. | Q185521 | truth value | value indicating the relation of a proposition to truth |
+| falsity | The property of being in discord with fact or reality. | Q5432619 | false | truth value |
 | fact | An abstract obtaining state of affairs in reality to which a true proposition corresponds; the truthmaker that makes the proposition true. | Q188572 | fact | datum or structured component of reality |
 | scientific method | The systematic body of techniques used in the construction and testing of scientific hypotheses. | Q46857 | scientific method | techniques used in the construction and testing of scientific hypotheses; in particular mathematical and experimental techniques employed in the natural sciences |
 | fact checking method | A methodological approach that verifies whether a claim or proposition corresponds to a fact — that is, whether the proposition is grounded. | Q59555084 | fact-checking | process of verifying information in non-fictional text in order to determine its veracity and factual correctness |

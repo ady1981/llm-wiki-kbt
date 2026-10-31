@@ -101,6 +101,11 @@
         properties:
           isPropositionalAtomic:
             type: boolean
+      meta:
+        properties:
+          requiresTruthStatus:
+            type: boolean
+            description: Whether instances under this class must carry exactly one truth status.
 - name: abstract_schema
   extends: NSEntity_schema
   JSONSchema:
@@ -727,8 +732,17 @@
           unfoldsOverTime:
             type: boolean
             description: Whether the entity consists of a series of events occurring over an extended period of time.
-- name: truth_schema
+- name: truth_status_schema
   extends: attribute_schema
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        properties:
+          correspondsToReality:
+            type: boolean
+            description: Whether the truth status is in accord with fact or reality.
+- name: truth_schema
+  extends: truth_status_schema
   JSONSchema:
     properties:
       essentialAttributes:
@@ -738,6 +752,39 @@
           correspondsToReality:
             type: boolean
             description: Whether the item is in accord with fact or reality.
+- name: falsity_schema
+  extends: truth_status_schema
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - correspondsToReality
+        properties:
+          correspondsToReality:
+            type: boolean
+            description: Whether the item is in discord with fact or reality.
+- name: truth_ground_schema
+  extends: NSEntity_schema
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isTruthConstituting
+        properties:
+          isTruthConstituting:
+            type: boolean
+            description: Whether the ground type constitutes truth rather than merely supporting assertion.
+- name: epistemic_support_schema
+  extends: NSEntity_schema
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isTruthConstituting
+        properties:
+          isTruthConstituting:
+            type: boolean
+            description: Whether the ground type constitutes truth rather than merely supporting assertion.
 - name: scientific_method_schema
   extends: NSEntity_schema
   JSONSchema:

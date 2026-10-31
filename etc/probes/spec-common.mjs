@@ -52,7 +52,7 @@ export const SCHEMA_ITEM_KEYS = new Set([
 // schema-item keys)
 export const RELATION_VALUE_KEYS = new Set([
   'domain', 'range', 'domainGuard', 'rangeGuard', 'isTransitive',
-  'isSymmetric', 'isFunctional', 'isInverseFunctional', 'aggregationType',
+  'isSymmetric', 'isFunctional', 'isInverseFunctional', 'isDisjointUnionExhaustive', 'aggregationType',
   'oppositeRelation',
 ]);
 // the only names an *extending* entity schema item may refine in its JSONSchema.

@@ -1,0 +1,114 @@
+- name: the sky is blue proposition
+  kind: entity
+  schema: proposition_schema
+  definition: The proposition that the sky is blue.
+  description: |
+    - An atomic proposition used to demonstrate a directly verifiable truth status
+  essentialAttributes:
+    isPropositionalAtomic: true
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      the sky is blue proposition: genus differentia definition
+
+- name: the sky is green proposition
+  kind: entity
+  schema: proposition_schema
+  definition: The proposition that the sky is green.
+  description: |
+    - An atomic proposition used to demonstrate a false truth status without a truth ground
+  essentialAttributes:
+    isPropositionalAtomic: true
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      the sky is green proposition: genus differentia definition
+
+- name: the sky is blue fact
+  kind: entity
+  schema: fact_schema
+  definition: The fact that the sky is blue.
+  description: |
+    - The abstract truthmaker corresponding to the proposition that the sky is blue
+  essentialAttributes:
+    isSpatiotemporal: false
+    isObtaining: true
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      the sky is blue fact: genus differentia definition
+
+- name: the sky is blue proposition instanceOf proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the sky is blue proposition
+  range:
+    - proposition
+  is_correct: true
+
+- name: the sky is green proposition instanceOf proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the sky is green proposition
+  range:
+    - proposition
+  is_correct: true
+
+- name: the sky is blue fact instanceOf fact
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the sky is blue fact
+  range:
+    - fact
+  is_correct: true
+
+- name: the sky is blue proposition hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - the sky is blue proposition
+  range:
+    - truth
+  is_correct: true
+
+- name: the sky is green proposition hasTruth falsity
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - the sky is green proposition
+  range:
+    - falsity
+  is_correct: true
+
+- name: the sky is blue proposition hasTruthGround direct ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - the sky is blue proposition
+  range:
+    - direct ground
+  is_correct: true
+
+- name: the sky is blue proposition correspondsTo the sky is blue fact
+  kind: relation
+  schema: correspondsTo_schema
+  domain:
+    - the sky is blue proposition
+  range:
+    - the sky is blue fact
+  is_correct: true
+
+- name: the sky is blue fact grounds the sky is blue proposition
+  kind: relation
+  schema: grounds_schema
+  domain:
+    - the sky is blue fact
+  range:
+    - the sky is blue proposition
+  is_correct: true
