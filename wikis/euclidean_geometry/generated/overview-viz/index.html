@@ -11623,6 +11623,11 @@
             {
               "ruleType": "hasAttribute",
               "ruleParameters": "aggregationType"
+            },
+            {
+              "ruleType": "hasAttribute",
+              "ruleParameters": "oppositeRelation",
+              "description": "The name of the relation item that is logically mutually exclusive with this one; the pair is to be declared mutually"
             }
           ],
           "relationJSONSchema": {
@@ -11659,6 +11664,9 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "oppositeRelation": {
+                "type": "string"
               },
               "domainGuard": {
                 "type": "string",
@@ -13674,6 +13682,7 @@
           "range": [
             "problem"
           ],
+          "oppositeRelation": "notEscalates_schema",
           "domainGuard": "instance",
           "isTransitive": false,
           "isSymmetric": false,
@@ -13690,6 +13699,7 @@
           "range": [
             "problem"
           ],
+          "oppositeRelation": "escalates_schema",
           "domainGuard": "instance",
           "isTransitive": false,
           "isSymmetric": false,
@@ -14148,7 +14158,7 @@
         "perspective_of_consideration": "classical logic perspective of consideration.yaml",
         "version": {
           "major": 0,
-          "minor": 8,
+          "minor": 9,
           "patch": 0
         }
       },
@@ -24932,6 +24942,11 @@
             {
               "ruleType": "hasAttribute",
               "ruleParameters": "aggregationType"
+            },
+            {
+              "ruleType": "hasAttribute",
+              "ruleParameters": "oppositeRelation",
+              "description": "The name of the relation item that is logically mutually exclusive with this one; the pair is to be declared mutually"
             }
           ],
           "relationJSONSchema": {
@@ -24968,6 +24983,9 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "oppositeRelation": {
+                "type": "string"
               },
               "domainGuard": {
                 "type": "string",
@@ -26983,6 +27001,7 @@
           "range": [
             "problem"
           ],
+          "oppositeRelation": "notEscalates_schema",
           "domainGuard": "instance",
           "isTransitive": false,
           "isSymmetric": false,
@@ -26999,6 +27018,7 @@
           "range": [
             "problem"
           ],
+          "oppositeRelation": "escalates_schema",
           "domainGuard": "instance",
           "isTransitive": false,
           "isSymmetric": false,
@@ -27763,6 +27783,11 @@
             {
               "ruleType": "hasAttribute",
               "ruleParameters": "aggregationType"
+            },
+            {
+              "ruleType": "hasAttribute",
+              "ruleParameters": "oppositeRelation",
+              "description": "The name of the relation item that is logically mutually exclusive with this one; the pair is to be declared mutually"
             }
           ],
           "relationJSONSchema": {
@@ -27799,6 +27824,9 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "oppositeRelation": {
+                "type": "string"
               },
               "domainGuard": {
                 "type": "string",
@@ -29814,6 +29842,7 @@
           "range": [
             "problem"
           ],
+          "oppositeRelation": "notEscalates_schema",
           "domainGuard": "instance",
           "isTransitive": false,
           "isSymmetric": false,
@@ -29830,6 +29859,7 @@
           "range": [
             "problem"
           ],
+          "oppositeRelation": "escalates_schema",
           "domainGuard": "instance",
           "isTransitive": false,
           "isSymmetric": false,
@@ -30163,6 +30193,7 @@ const INHERITABLE_KEYS = [
   'isFunctional',
   'isInverseFunctional',
   'aggregationType',
+  'oppositeRelation',
 ];
 
 const ITEM_SCHEMA_CONTAINER = { entity: 'JSONSchema', relation: 'relationJSONSchema' };

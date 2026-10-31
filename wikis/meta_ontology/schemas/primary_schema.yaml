@@ -173,6 +173,9 @@
       ruleParameters: isInverseFunctional
     - ruleType: hasAttribute
       ruleParameters: aggregationType
+    - ruleType: hasAttribute
+      ruleParameters: oppositeRelation
+      description: The name of the relation item that is logically mutually exclusive with this one; the pair is to be declared mutually
   relationJSONSchema:
     type: object
     properties:
@@ -199,6 +202,8 @@
         description: The range entities for this relation. The aggregation meaning of the entities in the `range` should be described (authoring guidance).
         items:
           type: string
+      oppositeRelation:
+        type: string
       domainGuard:
         type: string
         description: The domain endpoint guard level.

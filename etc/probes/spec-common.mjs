@@ -53,6 +53,7 @@ export const SCHEMA_ITEM_KEYS = new Set([
 export const RELATION_VALUE_KEYS = new Set([
   'domain', 'range', 'domainGuard', 'rangeGuard', 'isTransitive',
   'isSymmetric', 'isFunctional', 'isInverseFunctional', 'aggregationType',
+  'oppositeRelation',
 ]);
 // the only names an *extending* entity schema item may refine in its JSONSchema.
 // Policy constant, hard-coded deliberately: the restriction is stated in prose
@@ -614,6 +615,24 @@ export function validateSchemaItem(item, registry, add, fileLabel) {
   const kind = resolvedValue(registry, chainOf(registry, name), 'kind');
   if (ext && kind !== 'entity' && kind !== 'relation') {
     add('schema.kind_unresolved', `${fileLabel}: ${pyStr(name)}`);
+  }
+  // oppositeRelation: resolve to an existing relation schema item and require
+  // the pair to be declared mutually
+  if (kind === 'relation' && Object.hasOwn(item, 'oppositeRelation')) {
+    const opposite = item.oppositeRelation;
+    if (typeof opposite !== 'string' || opposite === '') {
+      add('schema.opposite_relation_unresolved',
+        `${fileLabel}: ${pyStr(name)}.oppositeRelation=${pyRepr(opposite)}`);
+    } else if (!isPlainMap(registry[opposite])) {
+      add('schema.opposite_relation_unresolved',
+        `${fileLabel}: ${pyStr(name)}.oppositeRelation=${pyRepr(opposite)}`);
+    } else if (resolvedValue(registry, chainOf(registry, opposite), 'kind') !== 'relation') {
+      add('schema.opposite_relation_not_relation',
+        `${fileLabel}: ${pyStr(name)}.oppositeRelation=${pyRepr(opposite)}`);
+    } else if (resolvedValue(registry, chainOf(registry, opposite), 'oppositeRelation') !== name) {
+      add('schema.opposite_relation_not_mutual',
+        `${fileLabel}: ${pyStr(name)}.oppositeRelation=${pyRepr(opposite)}`);
+    }
   }
   // root keys: only the schema-item attributes declared along the chain
   const allowed = new Set([...sets.schemaItemKeys, ...declaredAttrs(registry, name)]);
