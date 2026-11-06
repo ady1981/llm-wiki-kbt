@@ -1,0 +1,24 @@
+name: state gap
+schema: problem_schema
+kind: entity
+definition: |
+  A problem that does not request missing information: its desired state is a change, artifact or action in the world, not knowledge, and it may not yet be fully specified.
+description: |
+  - The desired state may be only vaguely apprehended — an ill-defined problem whose resolution is nonetheless a worldly change, so the discrepancy need not be fully stated
+  - The name's `state` is read as the worldly state of affairs — what is changed, produced or done — rather than the epistemic state of the solver
+  - The dichotomous division of `problem` into this class and `information lack` follows the classical method of dichotomous division, which divides a concept completely into two contradictory concepts; the indeterminacy of the negated member is the method's documented drawback, here mitigated by the determinate subclass `defect`
+  - Examples: practical exercises, overcoming an obstacle, decision problems such as the trolley problem
+essentialAttributes:
+  hasStateDiscrepancy: true
+  requestsInformation: false
+meta:
+  entityNamespace: research
+  sources:
+    - passage: "**Дихотомическое, т. е. двучленное, деление состоит в том, что делимое понятие полностью делится на два противоречащих понятия.**"
+      reference:
+        linkType: file
+        link: wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md
+        lineNumber: 896
+accidentalAttributes:
+  definitionMethodStack:
+    state gap: genus differentia definition

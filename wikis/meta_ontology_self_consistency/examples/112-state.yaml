@@ -6,6 +6,12 @@
     - The current state of the problem
   essentialAttributes:
     hasStableVariableValues: true
+    canonicalInstanceName: room at fifteen degrees state
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      room at fifteen degrees state: genus differentia definition
 
 - name: room at fifteen degrees state instanceOf state
   kind: relation
@@ -23,6 +29,12 @@
     - The desired state of the problem
   essentialAttributes:
     hasStableVariableValues: true
+    canonicalInstanceName: room at twentyone degrees state
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      room at twentyone degrees state: genus differentia definition
 
 - name: room at twentyone degrees state instanceOf state
   kind: relation
@@ -38,14 +50,19 @@
   definition: The problem that the room is at fifteen degrees while it is desired to be at twenty-one degrees
   description: |
     - The gap is the discrepancy between the room's current state and its desired state
+  essentialAttributes:
+    canonicalInstanceName: cold room problem
+  accidentalAttributes:
+    definitionMethodStack:
+      cold room problem: genus differentia definition
 
-- name: cold room problem instanceOf problem
+- name: cold room problem instanceOf state gap
   kind: relation
   schema: instanceOf_schema
   domain:
     - cold room problem
   range:
-    - problem
+    - state gap
 
 - name: cold room problem hasCurrentState room at fifteen degrees state
   kind: relation

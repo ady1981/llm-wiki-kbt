@@ -6,6 +6,11 @@
     - An abstract reasoning structure composed of premises, an inference principle, and a conclusion
     - Propositions are treated as atomic units (each carries the isPropositionalAtomic essential attribute)
     - Validity depends solely on logical form — if premises are true, the conclusion must be true
+  essentialAttributes:
+    canonicalInstanceName: modus ponens argument
+  accidentalAttributes:
+    definitionMethodStack:
+      modus ponens argument: genus differentia definition
 
 - name: modus ponens argument instanceOf propositional argument
   kind: relation
@@ -23,6 +28,12 @@
     - An atomic propositional premise of the modus ponens argument
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: it rains
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      it rains: genus differentia definition
 
 - name: it rains instanceOf premise
   kind: relation
@@ -40,6 +51,12 @@
     - An atomic propositional premise of the modus ponens argument
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: if it rains then the ground is wet
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      if it rains then the ground is wet: genus differentia definition
 
 - name: if it rains then the ground is wet instanceOf premise
   kind: relation
@@ -57,6 +74,12 @@
     - Derived from the premises by applying the modus ponens inference rule
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: the ground is wet
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      the ground is wet: genus differentia definition
 
 - name: the ground is wet instanceOf conclusion
   kind: relation
@@ -89,27 +112,3 @@
     - modus ponens argument
   range:
     - the ground is wet
-
-- name: modus ponens inference principle
-  kind: entity
-  schema: entity_schema
-  definition: The modus ponens inference principle — from a conditional and its antecedent, infer the consequent — applied by the modus ponens argument
-  description: |
-    - Specifically the modus ponens deduction principle
-    - Justifies the passage from premises to conclusion by entailment
-
-- name: modus ponens inference principle instanceOf deduction principle
-  kind: relation
-  schema: instanceOf_schema
-  domain:
-    - modus ponens inference principle
-  range:
-    - deduction principle
-
-- name: modus ponens argument appliesInferencePrinciple modus ponens inference principle
-  kind: relation
-  schema: appliesInferencePrinciple_schema
-  domain:
-    - modus ponens argument
-  range:
-    - modus ponens inference principle

@@ -1,6 +1,6 @@
 # Review question of Chapter VII of Chelpanov's 1915 textbook: «Какие
 # существуют суждения в зависимости от изменения предиката и какое между ними
-# различие?» — modeled as a `problem` instance; its answer, grounded in the
+# различие?» — modeled as an `information lack` instance; its answer, grounded in the
 # chapter text, as a `solution` instance.
 
 - name: chapter 7 judgments by predicate question
@@ -11,6 +11,7 @@
     - A repetition question of Chapter VII «О суждении», section «Форма суждений»
   essentialAttributes:
     hasStateDiscrepancy: true
+    requestsInformation: true
     canonicalInstanceName: chapter 7 judgments by predicate question
   meta:
     entityNamespace: logic
@@ -24,13 +25,13 @@
     definitionMethodStack:
       chapter 7 judgments by predicate question: descriptive definition
 
-- name: chapter 7 judgments by predicate question instanceOf problem
+- name: chapter 7 judgments by predicate question instanceOf information lack
   kind: relation
   schema: instanceOf_schema
   domain:
     - chapter 7 judgments by predicate question
   range:
-    - problem
+    - information lack
 
 - name: chapter 7 judgments by predicate answer
   kind: entity

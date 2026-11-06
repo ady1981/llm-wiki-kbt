@@ -4,6 +4,11 @@
   definition: The explanation of combustion and the rusting of iron by subsuming both under the higher unifying concept oxidation
   description: |
     - Both processes are processes of combination with oxygen, subsumed under one more general concept
+  essentialAttributes:
+    canonicalInstanceName: oxidation unification of laws
+  accidentalAttributes:
+    definitionMethodStack:
+      oxidation unification of laws: genus differentia definition
 
 - name: oxidation unification of laws instanceOf unification of laws
   kind: relation
@@ -19,6 +24,11 @@
   definition: The lawlike statement describing combustion as a process of combination with oxygen
   description: |
     - One of the laws united by the higher concept oxidation
+  essentialAttributes:
+    canonicalInstanceName: combustion law
+  accidentalAttributes:
+    definitionMethodStack:
+      combustion law: genus differentia definition
 
 - name: combustion law instanceOf law
   kind: relation
@@ -34,6 +44,11 @@
   definition: The lawlike statement describing the rusting of iron as a process of combination with oxygen
   description: |
     - One of the laws united by the higher concept oxidation
+  essentialAttributes:
+    canonicalInstanceName: rusting law
+  accidentalAttributes:
+    definitionMethodStack:
+      rusting law: genus differentia definition
 
 - name: rusting law instanceOf law
   kind: relation
@@ -58,3 +73,35 @@
     - oxidation unification of laws
   range:
     - rusting law
+
+- name: combustion law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - combustion law
+  range:
+    - truth
+
+- name: combustion law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - combustion law
+  range:
+    - observational ground
+
+- name: rusting law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - rusting law
+  range:
+    - truth
+
+- name: rusting law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - rusting law
+  range:
+    - observational ground

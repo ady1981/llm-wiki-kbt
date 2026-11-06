@@ -2,16 +2,34 @@
   kind: entity
   schema: entity_schema
   definition: A small domesticated carnivorous mammal with soft fur, whiskers, and a tail
+  description: "- A small domesticated carnivorous mammal with soft fur, whiskers, and a tail"
+  essentialAttributes:
+    canonicalInstanceName: cat
+  accidentalAttributes:
+    definitionMethodStack:
+      cat: genus differentia definition
 
 - name: mammal
   kind: entity
   schema: entity_schema
   definition: A warm-blooded vertebrate animal distinguished by the possession of hair or fur and the secretion of milk by females
+  description: "- A warm-blooded vertebrate animal distinguished by the possession of hair or fur and the secretion of milk by females"
+  essentialAttributes:
+    canonicalInstanceName: mammal
+  accidentalAttributes:
+    definitionMethodStack:
+      mammal: genus differentia definition
 
 - name: animal
   kind: entity
   schema: entity_schema
   definition: A living organism that feeds on organic matter, typically having specialized sense organs and nervous system
+  description: "- A living organism that feeds on organic matter, typically having specialized sense organs and nervous system"
+  essentialAttributes:
+    canonicalInstanceName: animal
+  accidentalAttributes:
+    definitionMethodStack:
+      animal: genus differentia definition
 
 - name: cat subclassOf mammal
   kind: relation
@@ -37,6 +55,12 @@
   kind: entity
   schema: entity_schema
   definition: A specific cat named Alice
+  description: "- A specific cat named Alice"
+  essentialAttributes:
+    canonicalInstanceName: Alice
+  accidentalAttributes:
+    definitionMethodStack:
+      Alice: genus differentia definition
 
 - name: Alice instanceOf cat
   kind: relation
@@ -45,3 +69,13 @@
     - Alice
   range:
     - cat
+
+- name: animal subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - animal
+  range:
+    - concrete
+  superclass:
+    - concrete

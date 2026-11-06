@@ -4,6 +4,11 @@
   definition: The procedure of inferring from the physiological similarities between laboratory rats and humans that a drug observed safe in rats is probably safe for humans
   description: |
     - P and Q are similar in given respects; P has a further property; therefore Q probably has it too
+  essentialAttributes:
+    canonicalInstanceName: rodent to human drug safety analogy
+  accidentalAttributes:
+    definitionMethodStack:
+      rodent to human drug safety analogy: genus differentia definition
 
 - name: rodent to human drug safety analogy instanceOf methodology of reasoning by analogy
   kind: relation
@@ -19,6 +24,11 @@
   definition: The hypothesis that the drug is probably safe for humans, inferred by analogy from its observed safety in rats
   description: |
     - The probable conclusion of the argument from analogy
+  essentialAttributes:
+    canonicalInstanceName: the drug is probably safe for humans
+  accidentalAttributes:
+    definitionMethodStack:
+      the drug is probably safe for humans: genus differentia definition
 
 - name: the drug is probably safe for humans instanceOf hypothesis
   kind: relation
@@ -34,6 +44,11 @@
   definition: The observation that the drug was tolerated without adverse effects in laboratory rats
   description: |
     - The base similarity evidence from which the analogical conclusion is drawn
+  essentialAttributes:
+    canonicalInstanceName: drug safety in rats observation
+  accidentalAttributes:
+    definitionMethodStack:
+      drug safety in rats observation: genus differentia definition
 
 - name: drug safety in rats observation instanceOf observation
   kind: relation
@@ -65,8 +80,14 @@
   definition: The phenomenon of administering the drug to laboratory rats under controlled conditions and recording their reactions.
   essentialAttributes:
     isObservable: true
+    canonicalInstanceName: drug trial on rats
   meta:
     entityNamespace: logic
+  description: |-
+    - The phenomenon of administering the drug to laboratory rats under controlled conditions and recording their reactions.
+  accidentalAttributes:
+    definitionMethodStack:
+      drug trial on rats: genus differentia definition
 
 - name: drug trial on rats instanceOf phenomenon
   kind: relation

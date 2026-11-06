@@ -1,0 +1,74 @@
+- name: meta namespace example
+  kind: entity
+  schema: NSEntity_schema
+  definition: An example entity placed in the meta namespace, the namespace for entities that describe the ontology itself
+  description: |
+    - Demonstrates the `meta.entityNamespace` marker on an ontology-level entity
+  essentialAttributes:
+    canonicalInstanceName: meta namespace example
+  meta:
+    entityNamespace: meta
+    admitsDirectInstances: false
+  accidentalAttributes:
+    definitionMethodStack:
+      meta namespace example: genus differentia definition
+
+- name: logic namespace example
+  kind: entity
+  schema: NSEntity_schema
+  definition: An example entity placed in the logic namespace, the namespace for logical and propositional entities
+  description: |
+    - Demonstrates the `meta.entityNamespace` marker on a logic-level entity
+  essentialAttributes:
+    canonicalInstanceName: logic namespace example
+  meta:
+    entityNamespace: logic
+    admitsDirectInstances: false
+  accidentalAttributes:
+    definitionMethodStack:
+      logic namespace example: genus differentia definition
+
+- name: research namespace example
+  kind: entity
+  schema: NSEntity_schema
+  definition: An example entity placed in the research namespace, the namespace for research processes and methodological entities
+  description: |
+    - Demonstrates the `meta.entityNamespace` marker on a research-level entity
+  essentialAttributes:
+    canonicalInstanceName: research namespace example
+  meta:
+    entityNamespace: research
+    admitsDirectInstances: false
+  accidentalAttributes:
+    definitionMethodStack:
+      research namespace example: genus differentia definition
+
+- name: meta namespace example subclassOf entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - meta namespace example
+  range:
+    - entity
+  superclass:
+    - entity
+
+- name: logic namespace example subclassOf entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - logic namespace example
+  range:
+    - entity
+  superclass:
+    - entity
+
+- name: research namespace example subclassOf entity
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - research namespace example
+  range:
+    - entity
+  superclass:
+    - entity

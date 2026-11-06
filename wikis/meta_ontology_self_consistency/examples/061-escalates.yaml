@@ -4,6 +4,11 @@
   definition: A concern that rising sea levels threaten coastal infrastructure, under the classical logic perspective of consideration
   description: |
     - Its hypothesis content holds (the concern is true), so it escalates into an actionable problem
+  essentialAttributes:
+    canonicalInstanceName: rising sea levels concern
+  accidentalAttributes:
+    definitionMethodStack:
+      rising sea levels concern: genus differentia definition
 
 - name: rising sea levels concern instanceOf concern
   kind: relation
@@ -19,14 +24,19 @@
   definition: The problem of adapting coastal infrastructure to rising sea levels, into which the rising sea levels concern escalates
   description: |
     - An actionable problem arising from a true concern
+  essentialAttributes:
+    canonicalInstanceName: coastal infrastructure adaptation problem
+  accidentalAttributes:
+    definitionMethodStack:
+      coastal infrastructure adaptation problem: genus differentia definition
 
-- name: coastal infrastructure adaptation problem instanceOf problem
+- name: coastal infrastructure adaptation problem instanceOf state gap
   kind: relation
   schema: instanceOf_schema
   domain:
     - coastal infrastructure adaptation problem
   range:
-    - problem
+    - state gap
 
 - name: rising sea levels concern escalates coastal infrastructure adaptation problem
   kind: relation
@@ -42,6 +52,11 @@
   definition: A concern that an asteroid collides with Earth, whose hypothesis content does not hold under the classical logic perspective of consideration
   description: |
     - Its hypothesis content does not hold (the concern is false), so it does not escalate into a problem
+  essentialAttributes:
+    canonicalInstanceName: asteroid collision concern
+  accidentalAttributes:
+    definitionMethodStack:
+      asteroid collision concern: genus differentia definition
 
 - name: asteroid collision concern instanceOf concern
   kind: relation
@@ -57,14 +72,19 @@
   definition: The problem of preparing for a hypothetical asteroid impact, into which the asteroid collision concern does not escalate
   description: |
     - A non-actionable problem corresponding to a false concern
+  essentialAttributes:
+    canonicalInstanceName: asteroid impact preparedness problem
+  accidentalAttributes:
+    definitionMethodStack:
+      asteroid impact preparedness problem: genus differentia definition
 
-- name: asteroid impact preparedness problem instanceOf problem
+- name: asteroid impact preparedness problem instanceOf state gap
   kind: relation
   schema: instanceOf_schema
   domain:
     - asteroid impact preparedness problem
   range:
-    - problem
+    - state gap
 
 - name: asteroid collision concern notEscalates asteroid impact preparedness problem
   kind: relation

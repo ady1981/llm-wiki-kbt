@@ -6,6 +6,10 @@
     - Motivates reasoning and problem-solving about climate change
   essentialAttributes:
     hasHypothesisContent: true
+    canonicalInstanceName: environmental concern
+  accidentalAttributes:
+    definitionMethodStack:
+      environmental concern: genus differentia definition
 
 - name: environmental concern instanceOf concern
   kind: relation
@@ -21,6 +25,11 @@
   definition: The hypothesis that climate change is occurring, carried as hypothesis content of the environmental concern
   description: |
     - Treated as an atomic hypothesis content
+  essentialAttributes:
+    canonicalInstanceName: climate change is occurring
+  accidentalAttributes:
+    definitionMethodStack:
+      climate change is occurring: genus differentia definition
 
 - name: climate change is occurring instanceOf hypothesis
   kind: relation
@@ -36,6 +45,11 @@
   definition: The hypothesis that human activity causes climate change, carried as hypothesis content of the environmental concern
   description: |
     - Treated as an atomic hypothesis content
+  essentialAttributes:
+    canonicalInstanceName: human activity causes climate change
+  accidentalAttributes:
+    definitionMethodStack:
+      human activity causes climate change: genus differentia definition
 
 - name: human activity causes climate change instanceOf hypothesis
   kind: relation
@@ -67,14 +81,19 @@
   definition: The problem of reducing greenhouse gas emissions to mitigate climate change, arising from the environmental concern
   description: |
     - A concrete actionable problem motivated by the environmental concern
+  essentialAttributes:
+    canonicalInstanceName: climate change mitigation problem
+  accidentalAttributes:
+    definitionMethodStack:
+      climate change mitigation problem: genus differentia definition
 
-- name: climate change mitigation problem instanceOf problem
+- name: climate change mitigation problem instanceOf state gap
   kind: relation
   schema: instanceOf_schema
   domain:
     - climate change mitigation problem
   range:
-    - problem
+    - state gap
 
 - name: environmental concern causes climate change mitigation problem
   kind: relation
@@ -90,6 +109,11 @@
   definition: The purpose of consideration focused on mitigating climate change by reducing greenhouse gas emissions — the aim that shapes the inquiry motivated by the environmental concern
   description: |
     - The specific aim guiding inquiry and problem-solving about climate change
+  essentialAttributes:
+    canonicalInstanceName: climate change mitigation purpose
+  accidentalAttributes:
+    definitionMethodStack:
+      climate change mitigation purpose: genus differentia definition
 
 - name: climate change mitigation purpose instanceOf purpose of consideration
   kind: relation
@@ -99,7 +123,7 @@
   range:
     - purpose of consideration
 
-- name: environmental concern dependsOn climate change mitigation purpose
+- name: environmental concern instanceDependsOn climate change mitigation purpose
   kind: relation
   schema: instanceDependsOn_schema
   domain:

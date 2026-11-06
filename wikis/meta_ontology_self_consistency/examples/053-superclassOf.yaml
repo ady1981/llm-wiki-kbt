@@ -2,11 +2,23 @@
   kind: entity
   schema: entity_schema
   definition: A warm-blooded vertebrate animal that has hair or fur, secretes milk, and typically gives live birth
+  description: "- A warm-blooded vertebrate animal that has hair or fur, secretes milk, and typically gives live birth"
+  essentialAttributes:
+    canonicalInstanceName: mammal
+  accidentalAttributes:
+    definitionMethodStack:
+      mammal: genus differentia definition
 
 - name: cat
   kind: entity
   schema: entity_schema
   definition: A small domesticated carnivorous mammal with soft fur, a short snout, and retractile claws
+  description: "- A small domesticated carnivorous mammal with soft fur, a short snout, and retractile claws"
+  essentialAttributes:
+    canonicalInstanceName: cat
+  accidentalAttributes:
+    definitionMethodStack:
+      cat: genus differentia definition
 
 - name: mammal superclassOf cat
   kind: relation
@@ -17,3 +29,13 @@
     - cat
   superclass:
     - mammal
+
+- name: mammal subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - mammal
+  range:
+    - concrete
+  superclass:
+    - concrete

@@ -2,6 +2,15 @@
   kind: entity
   schema: observation_schema
   definition: An observation reporting an individual observed instance or case that serves as evidence for inductive generalization
+  description: "- An observation reporting an individual observed instance or case that serves as evidence for inductive generalization"
+  essentialAttributes:
+    canonicalInstanceName: a_particular_observation
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      a_particular_observation: genus differentia definition
 
 - name: a_particular_observation instanceOf observation
   kind: relation
@@ -17,9 +26,14 @@
   definition: The observation of a spectral line reading obtained by noticing the hydrogen emission spectrum
   description: |
     - Information obtained by noticing or perceiving a phenomenon
-  essentialAttributes: {}
+  essentialAttributes:
+    canonicalInstanceName: spectral line reading
+    bearsOnTruth: true
   meta:
     entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      spectral line reading: genus differentia definition
 
 - name: spectral line reading instanceOf observation
   kind: relation
@@ -35,9 +49,14 @@
   definition: The phenomenon of the hydrogen emission spectrum — the concrete observable pattern of lines emitted by hydrogen
   description: |
     - A concrete, observable appearance
-  essentialAttributes: {}
+  essentialAttributes:
+    canonicalInstanceName: hydrogen emission spectrum
+    isObservable: true
   meta:
     entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      hydrogen emission spectrum: genus differentia definition
 
 - name: hydrogen emission spectrum instanceOf phenomenon
   kind: relation

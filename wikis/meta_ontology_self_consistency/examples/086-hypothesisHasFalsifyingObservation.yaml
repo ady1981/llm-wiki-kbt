@@ -5,6 +5,11 @@
   description: |
     - A testable candidate awaiting evidential support
     - Supported by one line of evidence and falsified by another
+  essentialAttributes:
+    canonicalInstanceName: aspirin_prevents_heart_attack_hypothesis
+  accidentalAttributes:
+    definitionMethodStack:
+      aspirin_prevents_heart_attack_hypothesis: genus differentia definition
 
 - name: aspirin_prevents_heart_attack_hypothesis instanceOf hypothesis
   kind: relation
@@ -20,6 +25,14 @@
   definition: Observation that participants in a controlled trial who took low-dose aspirin had fewer heart attacks than those in the placebo group
   description: |
     - Evidence supporting the aspirin hypothesis
+  essentialAttributes:
+    canonicalInstanceName: aspirin_trial_supporting_observation
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      aspirin_trial_supporting_observation: genus differentia definition
 
 - name: aspirin_trial_supporting_observation instanceOf observation
   kind: relation
@@ -35,6 +48,14 @@
   definition: Observation that regular low-dose aspirin users experienced increased gastrointestinal bleeding, counting against the overall benefit of the aspirin hypothesis
   description: |
     - Falsifying evidence for the aspirin hypothesis
+  essentialAttributes:
+    canonicalInstanceName: aspirin_bleeding_risk_observation
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      aspirin_bleeding_risk_observation: genus differentia definition
 
 - name: aspirin_bleeding_risk_observation instanceOf observation
   kind: relation
@@ -44,7 +65,7 @@
   range:
     - observation
 
-- name: aspirin_prevents_heart_attack_hypothesis hasObservation aspirin_trial_supporting_observation
+- name: aspirin_prevents_heart_attack_hypothesis hypothesisHasObservation observation
   kind: relation
   schema: hypothesisHasObservation_schema
   domain:
@@ -58,4 +79,4 @@
   domain:
     - aspirin_prevents_heart_attack_hypothesis
   range:
-    - observation
+    - aspirin_bleeding_risk_observation

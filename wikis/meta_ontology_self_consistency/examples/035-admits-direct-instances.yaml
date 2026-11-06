@@ -1,0 +1,69 @@
+- name: non-instantiable kind
+  kind: entity
+  schema: NSEntity_schema
+  definition: A meta/helper class explicitly marked as not admitting direct instances
+  description: |
+    - Demonstrates the `meta.admitsDirectInstances: false` marker
+  essentialAttributes:
+    canonicalInstanceName: non-instantiable kind
+  meta:
+    entityNamespace: meta
+    admitsDirectInstances: false
+  accidentalAttributes:
+    definitionMethodStack:
+      non-instantiable kind: genus differentia definition
+
+- name: cat
+  kind: entity
+  schema: NSEntity_schema
+  definition: A small domesticated carnivorous mammal with soft fur
+  description: |
+    - An ordinary concrete class to which direct instances may attach
+  essentialAttributes:
+    isSpatiotemporal: true
+    canonicalInstanceName: cat
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      cat: genus differentia definition
+
+- name: Alice
+  kind: entity
+  schema: entity_schema
+  definition: A specific cat named Alice
+  description: |
+    - The individual instance whose type is the ordinary class `cat`
+  essentialAttributes:
+    canonicalInstanceName: Alice
+  accidentalAttributes:
+    definitionMethodStack:
+      Alice: ostensive definition
+
+- name: non-instantiable kind subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - non-instantiable kind
+  range:
+    - abstract
+  superclass:
+    - abstract
+
+- name: cat subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - cat
+  range:
+    - concrete
+  superclass:
+    - concrete
+
+- name: Alice instanceOf cat
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Alice
+  range:
+    - cat

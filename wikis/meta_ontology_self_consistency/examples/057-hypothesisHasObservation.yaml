@@ -5,6 +5,11 @@
   description: |
     - A proposed explanation awaiting evidential support
     - Unlike an induction law, it does not require an observation to exist — the hasObservation relation is optional
+  essentialAttributes:
+    canonicalInstanceName: continental_drift_hypothesis
+  accidentalAttributes:
+    definitionMethodStack:
+      continental_drift_hypothesis: genus differentia definition
 
 - name: continental_drift_hypothesis instanceOf hypothesis
   kind: relation
@@ -20,6 +25,14 @@
   definition: Observation of identical Glossopteris fossils on the separated coastlines of South America and Africa
   description: |
     - Evidence supporting the continental drift hypothesis
+  essentialAttributes:
+    canonicalInstanceName: matching_fossil_observation
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      matching_fossil_observation: genus differentia definition
 
 - name: matching_fossil_observation instanceOf observation
   kind: relation
@@ -29,7 +42,7 @@
   range:
     - observation
 
-- name: continental_drift_hypothesis hasObservation matching_fossil_observation
+- name: continental_drift_hypothesis hypothesisHasObservation observation
   kind: relation
   schema: hypothesisHasObservation_schema
   domain:

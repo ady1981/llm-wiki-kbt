@@ -4,6 +4,11 @@
   definition: A machine that converts energy into mechanical motion, using pistons moving within cylinders
   description: |
     - Compositionally has pistons as constituent elements
+  essentialAttributes:
+    canonicalInstanceName: engine
+  accidentalAttributes:
+    definitionMethodStack:
+      engine: genus differentia definition
 
 - name: piston
   kind: entity
@@ -11,6 +16,11 @@
   definition: A cylindrical component that moves within a cylinder, transferring force in an engine
   description: |
     - Compositionally part of the engine that contains it
+  essentialAttributes:
+    canonicalInstanceName: piston
+  accidentalAttributes:
+    definitionMethodStack:
+      piston: genus differentia definition
 
 - name: engine hasCompositionalPart piston
   kind: relation
@@ -31,3 +41,23 @@
     - engine
   whole:
     - engine
+
+- name: engine subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - engine
+  range:
+    - concrete
+  superclass:
+    - concrete
+
+- name: piston subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - piston
+  range:
+    - concrete
+  superclass:
+    - concrete

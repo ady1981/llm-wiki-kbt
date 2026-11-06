@@ -1,21 +1,51 @@
-- name: directionOppositeTo_schema
-  extends: oppositeTo_schema
-  description: A relation for oppositely directed entities
-
 - name: north
   kind: entity
   schema: entity_schema
   definition: The cardinal direction pointing toward the Earth's geographic North Pole
+  description: |-
+    - The cardinal direction pointing toward the Earth's geographic North Pole
+  essentialAttributes:
+    canonicalInstanceName: north
+  accidentalAttributes:
+    definitionMethodStack:
+      north: genus differentia definition
 
 - name: south
   kind: entity
   schema: entity_schema
   definition: The cardinal direction pointing toward the Earth's geographic South Pole
+  description: |-
+    - The cardinal direction pointing toward the Earth's geographic South Pole
+  essentialAttributes:
+    canonicalInstanceName: south
+  accidentalAttributes:
+    definitionMethodStack:
+      south: genus differentia definition
 
-- name: north directionOppositeTo south
+- name: north oppositeTo south
   kind: relation
-  schema: directionOppositeTo_schema
+  schema: oppositeTo_schema
   domain:
     - north
   range:
     - south
+
+- name: north subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - north
+  range:
+    - abstract
+  superclass:
+    - abstract
+
+- name: south subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - south
+  range:
+    - abstract
+  superclass:
+    - abstract

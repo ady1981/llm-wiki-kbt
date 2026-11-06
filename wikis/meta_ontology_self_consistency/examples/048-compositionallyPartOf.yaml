@@ -2,11 +2,23 @@
   kind: entity
   schema: entity_schema
   definition: A cylindrical component that moves within a cylinder, transferring force in an engine
+  description: "- A cylindrical component that moves within a cylinder, transferring force in an engine"
+  essentialAttributes:
+    canonicalInstanceName: piston
+  accidentalAttributes:
+    definitionMethodStack:
+      piston: genus differentia definition
 
 - name: engine
   kind: entity
   schema: entity_schema
   definition: A machine that converts energy into mechanical motion, using pistons moving within cylinders
+  description: "- A machine that converts energy into mechanical motion, using pistons moving within cylinders"
+  essentialAttributes:
+    canonicalInstanceName: engine
+  accidentalAttributes:
+    definitionMethodStack:
+      engine: genus differentia definition
 
 - name: piston compositionallyPartOf engine
   kind: relation
@@ -27,3 +39,23 @@
     - piston
   whole:
     - engine
+
+- name: engine subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - engine
+  range:
+    - concrete
+  superclass:
+    - concrete
+
+- name: piston subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - piston
+  range:
+    - concrete
+  superclass:
+    - concrete

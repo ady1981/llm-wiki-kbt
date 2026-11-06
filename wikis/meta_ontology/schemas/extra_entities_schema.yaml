@@ -474,6 +474,21 @@
           hasStateDiscrepancy:
             type: boolean
             description: Whether there is a discrepancy between a current and a desired state.
+          requestsInformation:
+            type: boolean
+            description: |
+              Whether the problem's desired state is epistemic — the missing information that an answer supplies — rather than worldly — a change, artifact or action that may not yet be fully specified. The classification is by the nature of the desired state, not by the verbal form of the problem statement or by the means of resolution.
+- name: defect_schema
+  extends: problem_schema
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - hasDefectiveState
+        properties:
+          hasDefectiveState:
+            type: boolean
+            description: Whether the problem consists in a defect of the current state — a flaw, malfunction or undesirable property — that its resolution removes or corrects.
 - name: solution_schema
   extends: NSEntity_schema
   JSONSchema:

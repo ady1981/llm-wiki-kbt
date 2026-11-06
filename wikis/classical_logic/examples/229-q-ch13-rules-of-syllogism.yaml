@@ -1,6 +1,6 @@
 # Review task of Chapter XIII of Chelpanov's 1915 textbook: «Перечислите
 # правила силлогизма и объясните при помощи примеров их применение.» — modeled
-# as a `problem` instance; its answer, grounded in the chapter text, as a
+# as an `information lack` instance; its answer, grounded in the chapter text, as a
 # `solution` instance.
 
 - name: chapter 13 rules of syllogism task
@@ -11,6 +11,7 @@
     - A repetition task of Chapter XIII «Дедуктивные умозаключения. Силлогизм», section «Правила силлогизма»
   essentialAttributes:
     hasStateDiscrepancy: true
+    requestsInformation: true
     canonicalInstanceName: chapter 13 rules of syllogism task
   meta:
     entityNamespace: logic
@@ -24,13 +25,13 @@
     definitionMethodStack:
       chapter 13 rules of syllogism task: descriptive definition
 
-- name: chapter 13 rules of syllogism task instanceOf problem
+- name: chapter 13 rules of syllogism task instanceOf information lack
   kind: relation
   schema: instanceOf_schema
   domain:
     - chapter 13 rules of syllogism task
   range:
-    - problem
+    - information lack
 
 - name: chapter 13 rules of syllogism answer
   kind: entity

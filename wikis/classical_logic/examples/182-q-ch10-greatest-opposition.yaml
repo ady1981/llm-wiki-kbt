@@ -1,6 +1,6 @@
 # Review question of Chapter X of Chelpanov's 1915 textbook: «Между какими
 # суждениями существует наибольшая противоположность?» — modeled as a
-# `problem` instance; its answer, grounded in the chapter text, as a
+# `information lack` instance; its answer, grounded in the chapter text, as a
 # `solution` instance.
 
 - name: chapter 10 greatest opposition question
@@ -11,6 +11,7 @@
     - A repetition question of Chapter X «О противоположении суждений», section «Наибольшая противоположность»
   essentialAttributes:
     hasStateDiscrepancy: true
+    requestsInformation: true
     canonicalInstanceName: chapter 10 greatest opposition question
   meta:
     entityNamespace: logic
@@ -24,13 +25,13 @@
     definitionMethodStack:
       chapter 10 greatest opposition question: descriptive definition
 
-- name: chapter 10 greatest opposition question instanceOf problem
+- name: chapter 10 greatest opposition question instanceOf information lack
   kind: relation
   schema: instanceOf_schema
   domain:
     - chapter 10 greatest opposition question
   range:
-    - problem
+    - information lack
 
 - name: chapter 10 greatest opposition answer
   kind: entity

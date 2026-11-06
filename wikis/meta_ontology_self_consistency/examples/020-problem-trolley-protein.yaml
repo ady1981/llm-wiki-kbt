@@ -4,14 +4,19 @@
   definition: The trolley problem — a thought experiment in ethics where a runaway trolley threatens five people, and one can divert it to kill one person instead, raising questions about utilitarian vs deontological moral reasoning
   description: |
     - An ethical thought experiment
+  essentialAttributes:
+    canonicalInstanceName: trolley_problem
+  accidentalAttributes:
+    definitionMethodStack:
+      trolley_problem: genus differentia definition
 
-- name: trolley_problem instanceOf problem
+- name: trolley_problem instanceOf state gap
   kind: relation
   schema: instanceOf_schema
   domain:
     - trolley_problem
   range:
-    - problem
+    - state gap
 
 - name: protein_folding_problem
   kind: entity
@@ -19,14 +24,19 @@
   definition: The protein folding problem — determining the three-dimensional structure of a protein from its amino acid sequence, a fundamental challenge in computational biology and structural biochemistry
   description: |
     - A scientific problem in computational biology
+  essentialAttributes:
+    canonicalInstanceName: protein_folding_problem
+  accidentalAttributes:
+    definitionMethodStack:
+      protein_folding_problem: genus differentia definition
 
-- name: protein_folding_problem instanceOf problem
+- name: protein_folding_problem instanceOf information lack
   kind: relation
   schema: instanceOf_schema
   domain:
     - protein_folding_problem
   range:
-    - problem
+    - information lack
 
 - name: trolley_problem_utilitarian_subproblem
   kind: entity
@@ -34,14 +44,19 @@
   definition: The subproblem of evaluating the trolley problem through utilitarian calculus — maximizing overall well-being by minimizing total harm
   description: |
     - Focuses on utilitarian evaluation
+  essentialAttributes:
+    canonicalInstanceName: trolley_problem_utilitarian_subproblem
+  accidentalAttributes:
+    definitionMethodStack:
+      trolley_problem_utilitarian_subproblem: genus differentia definition
 
-- name: trolley_problem_utilitarian_subproblem instanceOf problem
+- name: trolley_problem_utilitarian_subproblem instanceOf state gap
   kind: relation
   schema: instanceOf_schema
   domain:
     - trolley_problem_utilitarian_subproblem
   range:
-    - problem
+    - state gap
 
 - name: trolley_problem_deontological_subproblem
   kind: entity
@@ -49,14 +64,19 @@
   definition: The subproblem of evaluating the trolley problem through deontological ethics — whether diverting the trolley violates a duty not to intend harm
   description: |
     - Focuses on deontological evaluation
+  essentialAttributes:
+    canonicalInstanceName: trolley_problem_deontological_subproblem
+  accidentalAttributes:
+    definitionMethodStack:
+      trolley_problem_deontological_subproblem: genus differentia definition
 
-- name: trolley_problem_deontological_subproblem instanceOf problem
+- name: trolley_problem_deontological_subproblem instanceOf state gap
   kind: relation
   schema: instanceOf_schema
   domain:
     - trolley_problem_deontological_subproblem
   range:
-    - problem
+    - state gap
 
 - name: protein_folding_energy_minimization_subproblem
   kind: entity
@@ -64,14 +84,19 @@
   definition: The subproblem of finding the minimum-energy three-dimensional conformation of a protein from its amino acid sequence
   description: |
     - Focuses on energy minimization
+  essentialAttributes:
+    canonicalInstanceName: protein_folding_energy_minimization_subproblem
+  accidentalAttributes:
+    definitionMethodStack:
+      protein_folding_energy_minimization_subproblem: genus differentia definition
 
-- name: protein_folding_energy_minimization_subproblem instanceOf problem
+- name: protein_folding_energy_minimization_subproblem instanceOf information lack
   kind: relation
   schema: instanceOf_schema
   domain:
     - protein_folding_energy_minimization_subproblem
   range:
-    - problem
+    - information lack
 
 - name: trolley_problem_solution_switch_pulling
   kind: entity
@@ -79,6 +104,11 @@
   definition: The solution advocating pulling the switch to divert the trolley — a utilitarian resolution accepting one death to save five
   description: |
     - A utilitarian solution to the trolley problem
+  essentialAttributes:
+    canonicalInstanceName: trolley_problem_solution_switch_pulling
+  accidentalAttributes:
+    definitionMethodStack:
+      trolley_problem_solution_switch_pulling: genus differentia definition
 
 - name: trolley_problem_solution_switch_pulling instanceOf solution
   kind: relation
@@ -94,6 +124,11 @@
   definition: AlphaFold as a solution — a deep learning system that predicts protein structures with atomic accuracy, effectively solving the protein folding problem
   description: |
     - An AI-based solution to protein folding
+  essentialAttributes:
+    canonicalInstanceName: protein_folding_solution_alphafold
+  accidentalAttributes:
+    definitionMethodStack:
+      protein_folding_solution_alphafold: genus differentia definition
 
 - name: protein_folding_solution_alphafold instanceOf solution
   kind: relation
@@ -103,7 +138,7 @@
   range:
     - solution
 
-- name: utilitarian_subproblem partOf trolley_problem
+- name: trolley_problem_utilitarian_subproblem partOf trolley_problem
   kind: relation
   schema: partOf_schema
   domain:
@@ -113,7 +148,7 @@
   whole:
     - trolley_problem
 
-- name: deontological_subproblem partOf trolley_problem
+- name: trolley_problem_deontological_subproblem partOf trolley_problem
   kind: relation
   schema: partOf_schema
   domain:
@@ -123,7 +158,7 @@
   whole:
     - trolley_problem
 
-- name: energy_minimization_subproblem partOf protein_folding_problem
+- name: protein_folding_energy_minimization_subproblem partOf protein_folding_problem
   kind: relation
   schema: partOf_schema
   domain:

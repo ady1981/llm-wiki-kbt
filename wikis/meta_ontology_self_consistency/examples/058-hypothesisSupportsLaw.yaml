@@ -5,6 +5,11 @@
   description: |
     - A testable candidate that, when confirmed through inductive reasoning from evidence, supports the establishment of a law
     - The evidential support is one-way: the hypothesis supports the law, not the reverse
+  essentialAttributes:
+    canonicalInstanceName: atomic_theory_hypothesis
+  accidentalAttributes:
+    definitionMethodStack:
+      atomic_theory_hypothesis: genus differentia definition
 
 - name: atomic_theory_hypothesis instanceOf hypothesis
   kind: relation
@@ -20,6 +25,14 @@
   definition: The law that a chemical compound always contains its component elements in fixed proportion by mass, induced from the supporting evidence of atomic theory
   description: |
     - Established through inductive reasoning supported by the atomic theory hypothesis
+  essentialAttributes:
+    canonicalInstanceName: law_of_definite_proportions
+    isEvidentiallySupported: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      law_of_definite_proportions: genus differentia definition
 
 - name: law_of_definite_proportions instanceOf induction law
   kind: relation
@@ -35,4 +48,20 @@
   domain:
     - atomic_theory_hypothesis
   range:
-    - induction law
+    - law_of_definite_proportions
+
+- name: law_of_definite_proportions hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - law_of_definite_proportions
+  range:
+    - truth
+
+- name: law_of_definite_proportions hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - law_of_definite_proportions
+  range:
+    - observational ground

@@ -197,6 +197,10 @@ Truth status / truth ground checks читают партиции `truth status d
 | `example_item_stats`, `example_issue_*` | файлы примеров обеих вики: разбор, повтор имён, ссылки на несуществующие схемы, концы отношений, не объявленные ни в примере, ни в базе |
 | `wikidata_*`, `grouping_index_entities_not_mentioned` | расхождение `generated/wikidata/wikidata_table.md` и `generated/grouping/index.md` с файлами сущностей |
 
+Классы инстансов собираются по замыканию `subclassOf`: экземпляр, записанный самым специфичным классом (например,
+`instanceOf state gap`), считается экземпляром и всех его предков (например, `problem`); рёбра `subclassOf` берутся
+из проверяемой вики и из базовой. `instances_by_class` при этом остаётся на прямых классах.
+
 Сверка QID с самой Wikidata в скрипт не входит: она требует сети. В ревью она сделана одним запросом
 `wbgetentities` по всем 23 идентификаторам.
 

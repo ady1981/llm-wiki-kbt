@@ -5,6 +5,11 @@
   description: |
     - It accepts facts as the standard and issues a verdict on the claim
     - Executes a fact checking method instance
+  essentialAttributes:
+    canonicalInstanceName: climate claim fact check
+  accidentalAttributes:
+    definitionMethodStack:
+      climate claim fact check: genus differentia definition
 
 - name: climate claim fact check instanceOf fact checking act
   kind: relation
@@ -20,6 +25,11 @@
   definition: The procedure of verifying climate claims by comparing them with recorded climate facts taken as the standard
   description: |
     - Executed by the climate claim fact check
+  essentialAttributes:
+    canonicalInstanceName: climate claim verification procedure
+  accidentalAttributes:
+    definitionMethodStack:
+      climate claim verification procedure: genus differentia definition
 
 - name: climate claim verification procedure instanceOf fact checking method
   kind: relation
@@ -35,14 +45,19 @@
   definition: The claim that global average temperature has risen, submitted to the fact check
   description: |
     - The proposition whose grounding the check tests
+  essentialAttributes:
+    canonicalInstanceName: global temperature rise claim
+  accidentalAttributes:
+    definitionMethodStack:
+      global temperature rise claim: genus differentia definition
 
-- name: global temperature rise claim instanceOf claim
+- name: global temperature rise claim instanceOf proposition
   kind: relation
   schema: instanceOf_schema
   domain:
     - global temperature rise claim
   range:
-    - claim
+    - proposition
 
 - name: global temperature rise fact
   kind: entity
@@ -50,6 +65,11 @@
   definition: The fact that global average temperature has risen, already taken as given and used as the standard of the check
   description: |
     - The truthmaker against which the claim is checked
+  essentialAttributes:
+    canonicalInstanceName: global temperature rise fact
+  accidentalAttributes:
+    definitionMethodStack:
+      global temperature rise fact: genus differentia definition
 
 - name: global temperature rise fact instanceOf fact
   kind: relation

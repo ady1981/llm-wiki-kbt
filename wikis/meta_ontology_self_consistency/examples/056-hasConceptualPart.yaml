@@ -5,6 +5,11 @@
   description: |
     - An induction law establishing the elliptical orbital structure
     - Conceptually contains its orbital conclusions
+  essentialAttributes:
+    canonicalInstanceName: kepler_first_law
+  accidentalAttributes:
+    definitionMethodStack:
+      kepler_first_law: genus differentia definition
 
 - name: kepler_first_law instanceOf induction law
   kind: relation
@@ -20,6 +25,11 @@
   definition: The conclusion "Mars moves in an elliptical orbit with the Sun at one focus" derived from applying the induction principle to Mars observations
   description: |
     - The orbital conclusion conceptually contained within Kepler's first law
+  essentialAttributes:
+    canonicalInstanceName: mars_orbit_is_elliptical_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      mars_orbit_is_elliptical_conclusion: genus differentia definition
 
 - name: mars_orbit_is_elliptical_conclusion instanceOf conclusion
   kind: relation
@@ -46,3 +56,19 @@
     - kepler_first_law
   whole:
     - kepler_first_law
+
+- name: kepler_first_law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - kepler_first_law
+  range:
+    - truth
+
+- name: kepler_first_law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - kepler_first_law
+  range:
+    - observational ground

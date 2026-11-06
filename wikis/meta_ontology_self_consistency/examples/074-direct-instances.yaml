@@ -1,0 +1,41 @@
+- name: cat
+  kind: entity
+  schema: entity_schema
+  definition: A small domesticated carnivorous mammal with soft fur
+  description: |
+    - An entity capable of having instances through the instanceOf relation
+  essentialAttributes:
+    canonicalInstanceName: cat
+  accidentalAttributes:
+    definitionMethodStack:
+      cat: genus differentia definition
+
+- name: cat subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - cat
+  range:
+    - concrete
+  superclass:
+    - concrete
+
+- name: Alice
+  kind: entity
+  schema: entity_schema
+  definition: A specific cat named Alice
+  description: |-
+    - A specific cat named Alice
+  essentialAttributes:
+    canonicalInstanceName: Alice
+  accidentalAttributes:
+    definitionMethodStack:
+      Alice: genus differentia definition
+
+- name: Alice instanceOf cat
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Alice
+  range:
+    - cat

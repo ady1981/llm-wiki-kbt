@@ -1,5 +1,5 @@
 # Review task of Chapter V of Chelpanov's 1915 textbook: «Перечислите условия
-# правильности определения.» — modeled as a `problem` instance; its answer,
+# правильности определения.» — modeled as an `information lack` instance; its answer,
 # grounded in the chapter text, as a `solution` instance.
 
 - name: chapter 5 conditions of correct definition task
@@ -10,6 +10,7 @@
     - A repetition task of Chapter V «Об определении»
   essentialAttributes:
     hasStateDiscrepancy: true
+    requestsInformation: true
     canonicalInstanceName: chapter 5 conditions of correct definition task
   meta:
     entityNamespace: logic
@@ -23,13 +24,13 @@
     definitionMethodStack:
       chapter 5 conditions of correct definition task: descriptive definition
 
-- name: chapter 5 conditions of correct definition task instanceOf problem
+- name: chapter 5 conditions of correct definition task instanceOf information lack
   kind: relation
   schema: instanceOf_schema
   domain:
     - chapter 5 conditions of correct definition task
   range:
-    - problem
+    - information lack
 
 - name: chapter 5 conditions of correct definition answer
   kind: entity

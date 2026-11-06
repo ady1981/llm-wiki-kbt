@@ -4,6 +4,11 @@
   definition: A specific instance of the deduction principle — modus ponens as a rule of inference
   description: |
     - Specifically the modus ponens deduction principle
+  essentialAttributes:
+    canonicalInstanceName: deduction_principle_instance
+  accidentalAttributes:
+    definitionMethodStack:
+      deduction_principle_instance: genus differentia definition
 
 - name: deduction_principle_instance instanceOf deduction principle
   kind: relation
@@ -16,23 +21,38 @@
 - name: euclidean_geometry_axiom_1
   kind: entity
   schema: entity_schema
-  definition: 'Euclid''s first axiom: "A straight line segment can be drawn joining any two points"'
+  definition: "Euclid's first axiom: \"A straight line segment can be drawn joining any two points\""
   description: |
     - A foundational axiom in Euclidean geometry
+  essentialAttributes:
+    canonicalInstanceName: euclidean_geometry_axiom_1
+  accidentalAttributes:
+    definitionMethodStack:
+      euclidean_geometry_axiom_1: genus differentia definition
 
 - name: euclidean_geometry_axiom_2
   kind: entity
   schema: entity_schema
-  definition: 'Euclid''s second axiom: "Any straight line segment can be extended indefinitely in a straight line"'
+  definition: "Euclid's second axiom: \"Any straight line segment can be extended indefinitely in a straight line\""
   description: |
     - A foundational axiom in Euclidean geometry
+  essentialAttributes:
+    canonicalInstanceName: euclidean_geometry_axiom_2
+  accidentalAttributes:
+    definitionMethodStack:
+      euclidean_geometry_axiom_2: genus differentia definition
 
 - name: euclidean_geometry_axiom_3
   kind: entity
   schema: entity_schema
-  definition: 'Euclid''s third axiom: "Given any straight line segment, a circle can be drawn having the segment as radius and one endpoint as center"'
+  definition: "Euclid's third axiom: \"Given any straight line segment, a circle can be drawn having the segment as radius and one endpoint as center\""
   description: |
     - A foundational axiom in Euclidean geometry
+  essentialAttributes:
+    canonicalInstanceName: euclidean_geometry_axiom_3
+  accidentalAttributes:
+    definitionMethodStack:
+      euclidean_geometry_axiom_3: genus differentia definition
 
 - name: pythagorean_theorem_deductive_law
   kind: entity
@@ -41,6 +61,14 @@
   description: |
     - Established through deductive reasoning from Euclidean axioms
     - Must have appliesInferencePrinciple link to deduction principle (Guard 2)
+  essentialAttributes:
+    canonicalInstanceName: pythagorean_theorem_deductive_law
+    isLogicallyEntailed: true
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      pythagorean_theorem_deductive_law: genus differentia definition
 
 - name: pythagorean_theorem_deductive_law instanceOf deductive law
   kind: relation
@@ -64,6 +92,14 @@
   definition: Fermat's Last Theorem — no three positive integers a, b, c satisfy aⁿ + bⁿ = cⁿ for any integer n > 2, proven deductively from modular forms and elliptic curves
   description: |
     - Proven through deductive reasoning from advanced mathematical principles
+  essentialAttributes:
+    canonicalInstanceName: fermats_last_theorem_deductive_law
+    isLogicallyEntailed: true
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      fermats_last_theorem_deductive_law: genus differentia definition
 
 - name: fermats_last_theorem_deductive_law instanceOf deductive law
   kind: relation
@@ -87,6 +123,14 @@
   definition: Modus ponens as a deductive law — if P implies Q and P is true, then Q is true; the fundamental rule of deductive inference
   description: |
     - The fundamental rule of deductive inference
+  essentialAttributes:
+    canonicalInstanceName: modus_ponens_deductive_law
+    isLogicallyEntailed: true
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      modus_ponens_deductive_law: genus differentia definition
 
 - name: modus_ponens_deductive_law instanceOf deductive law
   kind: relation
@@ -110,6 +154,14 @@
   definition: De Morgan's laws — ¬(P ∧ Q) ≡ ¬P ∨ ¬Q and ¬(P ∨ Q) ≡ ¬P ∧ ¬Q; transformation rules for logical connectives derived deductively
   description: |
     - Transformation rules for logical connectives
+  essentialAttributes:
+    canonicalInstanceName: de_morgans_laws_deductive_law
+    isLogicallyEntailed: true
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      de_morgans_laws_deductive_law: genus differentia definition
 
 - name: de_morgans_laws_deductive_law instanceOf deductive law
   kind: relation
@@ -126,3 +178,139 @@
     - de_morgans_laws_deductive_law
   range:
     - deduction principle
+
+- name: euclidean_geometry_axiom_1 instanceOf axiom
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - euclidean_geometry_axiom_1
+  range:
+    - axiom
+
+- name: euclidean_geometry_axiom_2 instanceOf axiom
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - euclidean_geometry_axiom_2
+  range:
+    - axiom
+
+- name: euclidean_geometry_axiom_3 instanceOf axiom
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - euclidean_geometry_axiom_3
+  range:
+    - axiom
+
+- name: pythagorean_theorem_deductive_law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - pythagorean_theorem_deductive_law
+  range:
+    - truth
+
+- name: pythagorean_theorem_deductive_law hasTruthGround deductive ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - pythagorean_theorem_deductive_law
+  range:
+    - deductive ground
+
+- name: fermats_last_theorem_deductive_law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - fermats_last_theorem_deductive_law
+  range:
+    - truth
+
+- name: fermats_last_theorem_deductive_law hasTruthGround deductive ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - fermats_last_theorem_deductive_law
+  range:
+    - deductive ground
+
+- name: modus_ponens_deductive_law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - modus_ponens_deductive_law
+  range:
+    - truth
+
+- name: modus_ponens_deductive_law hasTruthGround deductive ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - modus_ponens_deductive_law
+  range:
+    - deductive ground
+
+- name: de_morgans_laws_deductive_law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - de_morgans_laws_deductive_law
+  range:
+    - truth
+
+- name: de_morgans_laws_deductive_law hasTruthGround deductive ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - de_morgans_laws_deductive_law
+  range:
+    - deductive ground
+
+- name: euclidean_geometry_axiom_1 hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - euclidean_geometry_axiom_1
+  range:
+    - truth
+
+- name: euclidean_geometry_axiom_1 hasTruthGround axiomatic ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - euclidean_geometry_axiom_1
+  range:
+    - axiomatic ground
+
+- name: euclidean_geometry_axiom_2 hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - euclidean_geometry_axiom_2
+  range:
+    - truth
+
+- name: euclidean_geometry_axiom_2 hasTruthGround axiomatic ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - euclidean_geometry_axiom_2
+  range:
+    - axiomatic ground
+
+- name: euclidean_geometry_axiom_3 hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - euclidean_geometry_axiom_3
+  range:
+    - truth
+
+- name: euclidean_geometry_axiom_3 hasTruthGround axiomatic ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - euclidean_geometry_axiom_3
+  range:
+    - axiomatic ground

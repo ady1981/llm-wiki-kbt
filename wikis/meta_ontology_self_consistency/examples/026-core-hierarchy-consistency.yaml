@@ -4,8 +4,13 @@
   definition: The conclusion "Socrates is mortal" derived from the Socratic syllogism
   description: |
     - Derived by applying the deduction principle to premises
+  essentialAttributes:
+    canonicalInstanceName: socrates_mortal_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      socrates_mortal_conclusion: genus differentia definition
 
-- name: socrates_mortal instanceOf conclusion
+- name: socrates_mortal_conclusion instanceOf conclusion
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -19,8 +24,13 @@
   definition: The conclusion "All humans are mortal" as a general statement
   description: |
     - A universal generalization derived through deductive reasoning
+  essentialAttributes:
+    canonicalInstanceName: all_humans_mortal_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      all_humans_mortal_conclusion: genus differentia definition
 
-- name: all_humans_mortal instanceOf conclusion
+- name: all_humans_mortal_conclusion instanceOf conclusion
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -34,8 +44,13 @@
   definition: The conclusion "Socrates is human" as a premise-conclusion in a larger argument
   description: |
     - Functions as both a conclusion and a premise in extended reasoning
+  essentialAttributes:
+    canonicalInstanceName: socrates_is_human_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      socrates_is_human_conclusion: genus differentia definition
 
-- name: socrates_is_human instanceOf conclusion
+- name: socrates_is_human_conclusion instanceOf conclusion
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -43,7 +58,7 @@
   range:
     - conclusion
 
-- name: socrates_mortal consistentWith all_humans_mortal
+- name: socrates_mortal_conclusion consistentWith all_humans_mortal_conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -55,7 +70,7 @@
   isFunctional: false
   isInverseFunctional: false
 
-- name: all_humans_mortal consistentWith socrates_mortal
+- name: all_humans_mortal_conclusion consistentWith socrates_mortal_conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -73,6 +88,11 @@
   definition: 'The conclusion of the Pythagorean theorem proof: "a² + b² = c² for right triangles"'
   description: |
     - A deductive law established through geometric proof
+  essentialAttributes:
+    canonicalInstanceName: pythagorean_theorem_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      pythagorean_theorem_conclusion: genus differentia definition
 
 - name: euclidean_geometry_consistency_conclusion
   kind: entity
@@ -80,8 +100,13 @@
   definition: The conclusion that Euclidean geometry is internally consistent
   description: |
     - A meta-logical conclusion about a formal system
+  essentialAttributes:
+    canonicalInstanceName: euclidean_geometry_consistency_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      euclidean_geometry_consistency_conclusion: genus differentia definition
 
-- name: pythagorean_theorem instanceOf conclusion
+- name: pythagorean_theorem_conclusion instanceOf conclusion
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -89,7 +114,7 @@
   range:
     - conclusion
 
-- name: euclidean_geometry_consistency instanceOf conclusion
+- name: euclidean_geometry_consistency_conclusion instanceOf conclusion
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -97,7 +122,7 @@
   range:
     - conclusion
 
-- name: pythagorean_theorem consistentWith euclidean_consistency
+- name: pythagorean_theorem_conclusion consistentWith euclidean_geometry_consistency_conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -109,7 +134,7 @@
   isFunctional: false
   isInverseFunctional: false
 
-- name: euclidean_consistency consistentWith pythagorean
+- name: euclidean_geometry_consistency_conclusion consistentWith pythagorean_theorem_conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -127,6 +152,11 @@
   definition: The conclusion "Planets orbit in ellipses with the Sun at one focus" as an induction law
   description: |
     - An induction law established through inductive reasoning from observations
+  essentialAttributes:
+    canonicalInstanceName: kepler_first_law_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      kepler_first_law_conclusion: genus differentia definition
 
 - name: kepler_second_law_conclusion
   kind: entity
@@ -134,6 +164,11 @@
   definition: The conclusion "A line segment joining a planet and the Sun sweeps out equal areas in equal times" as an induction law
   description: |
     - An induction law established through inductive reasoning from observations
+  essentialAttributes:
+    canonicalInstanceName: kepler_second_law_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      kepler_second_law_conclusion: genus differentia definition
 
 - name: kepler_first_law_conclusion instanceOf conclusion
   kind: relation
@@ -143,7 +178,7 @@
   range:
     - conclusion
 
-- name: kepler_second_law instanceOf conclusion
+- name: kepler_second_law_conclusion instanceOf conclusion
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -151,7 +186,7 @@
   range:
     - conclusion
 
-- name: kepler_first consistentWith kepler_second
+- name: kepler_first_law_conclusion consistentWith kepler_second_law_conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -163,7 +198,7 @@
   isFunctional: false
   isInverseFunctional: false
 
-- name: kepler_second consistentWith kepler_first
+- name: kepler_second_law_conclusion consistentWith kepler_first_law_conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -181,8 +216,13 @@
   definition: The conclusion "Every mass attracts every other mass with force proportional to the product of their masses and inversely proportional to the square of the distance between them" as a deductive law
   description: |
     - A deductive law established through deductive reasoning from principles
+  essentialAttributes:
+    canonicalInstanceName: newton_gravitation_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      newton_gravitation_conclusion: genus differentia definition
 
-- name: newton_gravitation instanceOf conclusion
+- name: newton_gravitation_conclusion instanceOf conclusion
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -190,7 +230,7 @@
   range:
     - conclusion
 
-- name: kepler_laws consistentWith newton_gravitation
+- name: kepler_first_law_conclusion consistentWith newton_gravitation_conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -202,7 +242,7 @@
   isFunctional: false
   isInverseFunctional: false
 
-- name: newton_gravitation consistentWith kepler_laws
+- name: newton_gravitation_conclusion consistentWith kepler_first_law_conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -220,6 +260,11 @@
   definition: The conclusion "V = IR" as an induction law from experimental data
   description: |
     - An induction law established through experimental induction
+  essentialAttributes:
+    canonicalInstanceName: ohm_law_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      ohm_law_conclusion: genus differentia definition
 
 - name: kirchhoff_laws_conclusion
   kind: entity
@@ -227,8 +272,13 @@
   definition: The conclusions of Kirchhoff's circuit laws (current law and voltage law) as deductive laws from charge/energy conservation
   description: |
     - Deductive laws established from conservation principles
+  essentialAttributes:
+    canonicalInstanceName: kirchhoff_laws_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      kirchhoff_laws_conclusion: genus differentia definition
 
-- name: ohm_law instanceOf conclusion
+- name: ohm_law_conclusion instanceOf conclusion
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -236,7 +286,7 @@
   range:
     - conclusion
 
-- name: kirchhoff_laws instanceOf conclusion
+- name: kirchhoff_laws_conclusion instanceOf conclusion
   kind: relation
   schema: instanceOf_schema
   domain:
@@ -244,7 +294,7 @@
   range:
     - conclusion
 
-- name: ohm_law consistentWith kirchhoff_laws
+- name: ohm_law_conclusion consistentWith kirchhoff_laws_conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -256,7 +306,7 @@
   isFunctional: false
   isInverseFunctional: false
 
-- name: kirchhoff_laws consistentWith ohm_law
+- name: kirchhoff_laws_conclusion consistentWith ohm_law_conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -272,16 +322,36 @@
   kind: entity
   schema: entity_schema
   definition: The deduction principle as a meta-entity — an abstract entity that governs valid deductive inference
+  description: "- The deduction principle as a meta-entity — an abstract entity that governs valid deductive inference"
+  essentialAttributes:
+    canonicalInstanceName: deduction_principle_meta_entity
+  accidentalAttributes:
+    definitionMethodStack:
+      deduction_principle_meta_entity: genus differentia definition
 
 - name: induction_principle_meta_entity
   kind: entity
   schema: entity_schema
   definition: The induction principle as a meta-entity — an abstract entity that governs valid inductive inference
+  description: "- The induction principle as a meta-entity — an abstract entity that governs valid inductive inference"
+  essentialAttributes:
+    canonicalInstanceName: induction_principle_meta_entity
+  accidentalAttributes:
+    definitionMethodStack:
+      induction_principle_meta_entity: genus differentia definition
 
-- name: induction_principle instanceOf inference_principle
+- name: induction_principle_meta_entity instanceOf inference principle
   kind: relation
   schema: instanceOf_schema
   domain:
     - induction_principle_meta_entity
+  range:
+    - inference principle
+
+- name: deduction_principle_meta_entity instanceOf inference principle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - deduction_principle_meta_entity
   range:
     - inference principle

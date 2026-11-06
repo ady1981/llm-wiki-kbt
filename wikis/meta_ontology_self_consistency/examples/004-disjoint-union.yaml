@@ -2,16 +2,34 @@
   kind: entity
   schema: entity_schema
   definition: A female parent
+  description: "- A female parent"
+  essentialAttributes:
+    canonicalInstanceName: mother
+  accidentalAttributes:
+    definitionMethodStack:
+      mother: genus differentia definition
 
 - name: father
   kind: entity
   schema: entity_schema
   definition: A male parent
+  description: "- A male parent"
+  essentialAttributes:
+    canonicalInstanceName: father
+  accidentalAttributes:
+    definitionMethodStack:
+      father: genus differentia definition
 
 - name: parent
   kind: entity
   schema: entity_schema
   definition: A mother or a father
+  description: "- A mother or a father"
+  essentialAttributes:
+    canonicalInstanceName: parent
+  accidentalAttributes:
+    definitionMethodStack:
+      parent: genus differentia definition
 
 - name: parent disjointUnionOf mother, father
   kind: relation
@@ -41,3 +59,13 @@
     - parent
   superclass:
     - parent
+
+- name: parent subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - parent
+  range:
+    - concrete
+  superclass:
+    - concrete

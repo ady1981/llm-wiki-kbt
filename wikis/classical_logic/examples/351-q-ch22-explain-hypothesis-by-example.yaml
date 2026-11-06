@@ -1,5 +1,5 @@
 # Review task of Chapter XXII of Chelpanov's 1915 textbook: «Объясните на
-# примере сущность гипотезы.» — modeled as a `problem` instance; its answer,
+# примере сущность гипотезы.» — modeled as an `information lack` instance; its answer,
 # grounded in the chapter text, as a `solution` instance.
 
 - name: chapter 22 explain hypothesis by example task
@@ -10,6 +10,7 @@
     - A repetition task of Chapter XXII «О гипотезе», section «Определение гипотезы»
   essentialAttributes:
     hasStateDiscrepancy: true
+    requestsInformation: true
     canonicalInstanceName: chapter 22 explain hypothesis by example task
   meta:
     entityNamespace: logic
@@ -23,13 +24,13 @@
     definitionMethodStack:
       chapter 22 explain hypothesis by example task: descriptive definition
 
-- name: chapter 22 explain hypothesis by example task instanceOf problem
+- name: chapter 22 explain hypothesis by example task instanceOf information lack
   kind: relation
   schema: instanceOf_schema
   domain:
     - chapter 22 explain hypothesis by example task
   range:
-    - problem
+    - information lack
 
 - name: chapter 22 explain hypothesis by example answer
   kind: entity

@@ -2,6 +2,12 @@
   kind: entity
   schema: entity_schema
   definition: The conclusion "Socrates is mortal" derived from the Socratic syllogism
+  description: '- The conclusion "Socrates is mortal" derived from the Socratic syllogism'
+  essentialAttributes:
+    canonicalInstanceName: socrates is mortal conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      socrates is mortal conclusion: genus differentia definition
 
 - name: socrates is mortal conclusion instanceOf conclusion
   kind: relation
@@ -15,6 +21,12 @@
   kind: entity
   schema: entity_schema
   definition: The conclusion "Plato is mortal" derived by the same deduction principle from the premise that Plato is a human
+  description: '- The conclusion "Plato is mortal" derived by the same deduction principle from the premise that Plato is a human'
+  essentialAttributes:
+    canonicalInstanceName: plato is mortal conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      plato is mortal conclusion: genus differentia definition
 
 - name: plato is mortal conclusion instanceOf conclusion
   kind: relation
@@ -24,7 +36,7 @@
   range:
     - conclusion
 
-- name: socrates is mortal consistentWith plato is mortal
+- name: socrates is mortal conclusion consistentWith plato is mortal conclusion
   kind: relation
   schema: consistentWith_schema
   domain:

@@ -4,6 +4,11 @@
   definition: The length of the pendulum as the cause of its period in a simple pendulum experiment
   description: |
     - The independent variable in a pendulum experiment
+  essentialAttributes:
+    canonicalInstanceName: pendulum_length_cause
+  accidentalAttributes:
+    definitionMethodStack:
+      pendulum_length_cause: genus differentia definition
 
 - name: pendulum_length_cause instanceOf cause
   kind: relation
@@ -19,6 +24,11 @@
   definition: The period of oscillation as the effect of pendulum length in a simple pendulum experiment
   description: |
     - The dependent variable in a pendulum experiment
+  essentialAttributes:
+    canonicalInstanceName: pendulum_period_effect
+  accidentalAttributes:
+    definitionMethodStack:
+      pendulum_period_effect: genus differentia definition
 
 - name: pendulum_period_effect instanceOf effect
   kind: relation
@@ -42,6 +52,11 @@
   definition: An experiment measuring the period of a simple pendulum at different lengths to verify T = 2π√(L/g)
   description: |
     - Contains causal structure (length causes period)
+  essentialAttributes:
+    canonicalInstanceName: pendulum_experiment
+  accidentalAttributes:
+    definitionMethodStack:
+      pendulum_experiment: genus differentia definition
 
 - name: pendulum_experiment instanceOf experiment
   kind: relation
@@ -93,6 +108,11 @@
   definition: The gravitational force between Earth and Moon as the cause of tidal effects
   description: |
     - The gravitational cause of tides
+  essentialAttributes:
+    canonicalInstanceName: gravitational_force_cause
+  accidentalAttributes:
+    definitionMethodStack:
+      gravitational_force_cause: genus differentia definition
 
 - name: gravitational_force_cause instanceOf cause
   kind: relation
@@ -108,6 +128,11 @@
   definition: The rising and falling of sea levels as the effect of gravitational forces
   description: |
     - The tidal effect caused by gravity
+  essentialAttributes:
+    canonicalInstanceName: tidal_effect
+  accidentalAttributes:
+    definitionMethodStack:
+      tidal_effect: genus differentia definition
 
 - name: tidal_effect instanceOf effect
   kind: relation
@@ -117,7 +142,7 @@
   range:
     - effect
 
-- name: gravity causes tides
+- name: gravitational_force_cause causes tidal_effect
   kind: relation
   schema: causes_schema
   domain:
@@ -131,6 +156,11 @@
   definition: Smoking tobacco as a cause of lung cancer
   description: |
     - A causal risk factor for lung cancer
+  essentialAttributes:
+    canonicalInstanceName: smoking_cause
+  accidentalAttributes:
+    definitionMethodStack:
+      smoking_cause: genus differentia definition
 
 - name: smoking_cause instanceOf cause
   kind: relation
@@ -146,6 +176,11 @@
   definition: Lung cancer as an effect of smoking
   description: |
     - A disease caused by smoking
+  essentialAttributes:
+    canonicalInstanceName: lung_cancer_effect
+  accidentalAttributes:
+    definitionMethodStack:
+      lung_cancer_effect: genus differentia definition
 
 - name: lung_cancer_effect instanceOf effect
   kind: relation
@@ -169,6 +204,11 @@
   definition: Increased temperature as the cause of thermal expansion in metals
   description: |
     - A physical cause of thermal expansion
+  essentialAttributes:
+    canonicalInstanceName: temperature_cause
+  accidentalAttributes:
+    definitionMethodStack:
+      temperature_cause: genus differentia definition
 
 - name: temperature_cause instanceOf cause
   kind: relation
@@ -184,6 +224,11 @@
   definition: Thermal expansion of metal as the effect of increased temperature
   description: |
     - A physical effect of temperature increase
+  essentialAttributes:
+    canonicalInstanceName: thermal_expansion_effect
+  accidentalAttributes:
+    definitionMethodStack:
+      thermal_expansion_effect: genus differentia definition
 
 - name: thermal_expansion_effect instanceOf effect
   kind: relation
@@ -193,7 +238,7 @@
   range:
     - effect
 
-- name: temperature causes expansion
+- name: temperature_cause causes thermal_expansion_effect
   kind: relation
   schema: causes_schema
   domain:
@@ -207,6 +252,11 @@
   definition: Vitamin C deficiency as the cause of scurvy
   description: |
     - A nutritional cause of disease
+  essentialAttributes:
+    canonicalInstanceName: vitamin_c_deficiency_cause
+  accidentalAttributes:
+    definitionMethodStack:
+      vitamin_c_deficiency_cause: genus differentia definition
 
 - name: vitamin_c_deficiency_cause instanceOf cause
   kind: relation
@@ -222,6 +272,11 @@
   definition: Scurvy as the effect of vitamin C deficiency
   description: |
     - A disease caused by nutritional deficiency
+  essentialAttributes:
+    canonicalInstanceName: scurvy_effect
+  accidentalAttributes:
+    definitionMethodStack:
+      scurvy_effect: genus differentia definition
 
 - name: scurvy_effect instanceOf effect
   kind: relation

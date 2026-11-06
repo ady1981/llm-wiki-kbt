@@ -4,6 +4,14 @@
   definition: The observation of a white swan at Lake Zurich on 2024-01-15
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
+  essentialAttributes:
+    canonicalInstanceName: swan_observation_1
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      swan_observation_1: genus differentia definition
 
 - name: swan_observation_2
   kind: entity
@@ -11,6 +19,14 @@
   definition: The observation of a white swan at Lake Geneva on 2024-02-20
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
+  essentialAttributes:
+    canonicalInstanceName: swan_observation_2
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      swan_observation_2: genus differentia definition
 
 - name: swan_observation_3
   kind: entity
@@ -18,6 +34,14 @@
   definition: The observation of a white swan at Lake Constance on 2024-03-10
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
+  essentialAttributes:
+    canonicalInstanceName: swan_observation_3
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      swan_observation_3: genus differentia definition
 
 - name: all_observed_swans_are_white_premise_1
   kind: entity
@@ -25,6 +49,11 @@
   definition: 'The propositional formulation of swan_observation_1 as a premise: "The swan observed at Lake Zurich on 2024-01-15 is white"'
   description: |
     - The propositional formulation of swan_observation_1
+  essentialAttributes:
+    canonicalInstanceName: all_observed_swans_are_white_premise_1
+  accidentalAttributes:
+    definitionMethodStack:
+      all_observed_swans_are_white_premise_1: genus differentia definition
 
 - name: all_observed_swans_are_white_premise_1 instanceOf premise
   kind: relation
@@ -40,7 +69,7 @@
   domain:
     - all_observed_swans_are_white_premise_1
   range:
-    - observation
+    - swan_observation_1
   isSymmetric: false
   isTransitive: false
 
@@ -50,6 +79,11 @@
   definition: 'The propositional formulation of swan_observation_2 as a premise: "The swan observed at Lake Geneva on 2024-02-20 is white"'
   description: |
     - The propositional formulation of swan_observation_2
+  essentialAttributes:
+    canonicalInstanceName: all_observed_swans_are_white_premise_2
+  accidentalAttributes:
+    definitionMethodStack:
+      all_observed_swans_are_white_premise_2: genus differentia definition
 
 - name: all_observed_swans_are_white_premise_2 instanceOf premise
   kind: relation
@@ -65,7 +99,7 @@
   domain:
     - all_observed_swans_are_white_premise_2
   range:
-    - observation
+    - swan_observation_2
   isSymmetric: false
   isTransitive: false
 
@@ -75,6 +109,11 @@
   definition: 'The propositional formulation of swan_observation_3 as a premise: "The swan observed at Lake Constance on 2024-03-10 is white"'
   description: |
     - The propositional formulation of swan_observation_3
+  essentialAttributes:
+    canonicalInstanceName: all_observed_swans_are_white_premise_3
+  accidentalAttributes:
+    definitionMethodStack:
+      all_observed_swans_are_white_premise_3: genus differentia definition
 
 - name: all_observed_swans_are_white_premise_3 instanceOf premise
   kind: relation
@@ -90,7 +129,7 @@
   domain:
     - all_observed_swans_are_white_premise_3
   range:
-    - observation
+    - swan_observation_3
   isSymmetric: false
   isTransitive: false
 
@@ -100,6 +139,11 @@
   definition: A specific instance of the induction principle — enumerative induction that justifies generalizing from observed instances to a universal generalization
   description: |
     - Specifically the enumerative induction principle
+  essentialAttributes:
+    canonicalInstanceName: induction_principle_instance
+  accidentalAttributes:
+    definitionMethodStack:
+      induction_principle_instance: genus differentia definition
 
 - name: induction_principle_instance instanceOf induction principle
   kind: relation
@@ -117,6 +161,14 @@
     - Established through enumerative induction from observations
     - Must have hasObservation links to supporting observations (Guard 2)
     - Must have appliesInferencePrinciple link to induction principle (Guard 3)
+  essentialAttributes:
+    canonicalInstanceName: all_swans_are_white_induction_law
+    isEvidentiallySupported: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      all_swans_are_white_induction_law: genus differentia definition
 
 - name: all_swans_are_white_induction_law instanceOf induction law
   kind: relation
@@ -126,53 +178,13 @@
   range:
     - induction law
 
-- name: all_swans_are_white_induction_law subclassOf law
-  kind: relation
-  schema: subclassOf_schema
-  domain:
-    - all_swans_are_white_induction_law
-  range:
-    - law
-  superclass:
-    - law
-
-- name: all_swans_are_white_induction_law subclassOf general statement
-  kind: relation
-  schema: subclassOf_schema
-  domain:
-    - all_swans_are_white_induction_law
-  range:
-    - general statement
-  superclass:
-    - general statement
-
-- name: all_swans_are_white_induction_law subclassOf conclusion
-  kind: relation
-  schema: subclassOf_schema
-  domain:
-    - all_swans_are_white_induction_law
-  range:
-    - conclusion
-  superclass:
-    - conclusion
-
-- name: all_swans_are_white_induction_law subclassOf abstract
-  kind: relation
-  schema: subclassOf_schema
-  domain:
-    - all_swans_are_white_induction_law
-  range:
-    - abstract
-  superclass:
-    - abstract
-
 - name: all_swans_are_white_induction_law hasObservation swan_observation_1
   kind: relation
   schema: hasObservation_schema
   domain:
     - all_swans_are_white_induction_law
   range:
-    - observation
+    - swan_observation_1
 
 - name: all_swans_are_white_induction_law hasObservation swan_observation_2
   kind: relation
@@ -180,7 +192,7 @@
   domain:
     - all_swans_are_white_induction_law
   range:
-    - observation
+    - swan_observation_2
 
 - name: all_swans_are_white_induction_law hasObservation swan_observation_3
   kind: relation
@@ -188,7 +200,7 @@
   domain:
     - all_swans_are_white_induction_law
   range:
-    - observation
+    - swan_observation_3
 
 - name: all_swans_are_white_induction_law appliesInferencePrinciple induction principle
   kind: relation
@@ -212,6 +224,14 @@
   definition: Kepler's first law of planetary motion — planets orbit the Sun in ellipses with the Sun at one focus, historically induced from Tycho Brahe's observational data
   description: |
     - Historically established through eliminative induction from observational data
+  essentialAttributes:
+    canonicalInstanceName: kepler_first_law_induction_law
+    isEvidentiallySupported: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      kepler_first_law_induction_law: genus differentia definition
 
 - name: kepler_first_law_induction_law instanceOf induction law
   kind: relation
@@ -243,6 +263,14 @@
   definition: Ohm's law — the current through a conductor between two points is directly proportional to the voltage across the two points, induced from experimental measurements
   description: |
     - Established through experimental induction from controlled measurements
+  essentialAttributes:
+    canonicalInstanceName: ohm_law_induction_law
+    isEvidentiallySupported: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      ohm_law_induction_law: genus differentia definition
 
 - name: ohm_law_induction_law instanceOf induction law
   kind: relation
@@ -267,3 +295,75 @@
     - ohm_law_induction_law
   range:
     - induction principle
+
+- name: swan_observation_1 instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - swan_observation_1
+  range:
+    - observation
+
+- name: swan_observation_2 instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - swan_observation_2
+  range:
+    - observation
+
+- name: swan_observation_3 instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - swan_observation_3
+  range:
+    - observation
+
+- name: all_swans_are_white_induction_law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - all_swans_are_white_induction_law
+  range:
+    - truth
+
+- name: all_swans_are_white_induction_law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - all_swans_are_white_induction_law
+  range:
+    - observational ground
+
+- name: kepler_first_law_induction_law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - kepler_first_law_induction_law
+  range:
+    - truth
+
+- name: kepler_first_law_induction_law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - kepler_first_law_induction_law
+  range:
+    - observational ground
+
+- name: ohm_law_induction_law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - ohm_law_induction_law
+  range:
+    - truth
+
+- name: ohm_law_induction_law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - ohm_law_induction_law
+  range:
+    - observational ground

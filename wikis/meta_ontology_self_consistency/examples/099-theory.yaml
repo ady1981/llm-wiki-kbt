@@ -8,6 +8,10 @@
     isTestable: true
     explainsPhenomena: true
     isEvidentiallySupported: true
+    canonicalInstanceName: atomic theory
+  accidentalAttributes:
+    definitionMethodStack:
+      atomic theory: genus differentia definition
 
 - name: atomic theory instanceOf theory
   kind: relation
@@ -23,6 +27,11 @@
   definition: The phenomenon of substances combining in fixed proportions by mass during chemical reactions
   description: |
     - The observed regularity the theory explains
+  essentialAttributes:
+    canonicalInstanceName: chemical combination phenomenon
+  accidentalAttributes:
+    definitionMethodStack:
+      chemical combination phenomenon: genus differentia definition
 
 - name: chemical combination phenomenon instanceOf phenomenon
   kind: relation
@@ -41,6 +50,10 @@
   essentialAttributes:
     isUniversal: true
     isUnconditional: true
+    canonicalInstanceName: law of definite proportions
+  accidentalAttributes:
+    definitionMethodStack:
+      law of definite proportions: genus differentia definition
 
 - name: law of definite proportions instanceOf law
   kind: relation
@@ -82,6 +95,13 @@
   definition: The phenomenon of atoms as the basic units of chemical elements.
   essentialAttributes:
     isObservable: true
+    canonicalInstanceName: atom
+  description: "- The phenomenon of atoms as the basic units of chemical elements."
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      atom: genus differentia definition
 
 - name: atom instanceOf phenomenon
   kind: relation
@@ -97,6 +117,13 @@
   definition: The phenomenon of chemical reactions as rearrangements of atoms.
   essentialAttributes:
     isObservable: true
+    canonicalInstanceName: chemical reaction
+  description: "- The phenomenon of chemical reactions as rearrangements of atoms."
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      chemical reaction: genus differentia definition
 
 - name: chemical reaction instanceOf phenomenon
   kind: relation
@@ -129,3 +156,19 @@
     - atomic theory
   range:
     - law of definite proportions
+
+- name: law of definite proportions hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - law of definite proportions
+  range:
+    - truth
+
+- name: law of definite proportions hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - law of definite proportions
+  range:
+    - observational ground

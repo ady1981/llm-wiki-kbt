@@ -4,14 +4,19 @@
   definition: The general statement that the pressure of a fixed amount of gas is inversely proportional to its volume at constant temperature, established by induction from observations
   description: |
     - Justified by evidential support rather than logical entailment, hence revisable
+  essentialAttributes:
+    canonicalInstanceName: Boyle law
+  accidentalAttributes:
+    definitionMethodStack:
+      Boyle law: genus differentia definition
 
-- name: Boyle law instanceOf empirical law
+- name: Boyle law instanceOf induction law
   kind: relation
   schema: instanceOf_schema
   domain:
     - Boyle law
   range:
-    - empirical law
+    - induction law
 
 - name: gas pressure volume observation
   kind: entity
@@ -19,6 +24,11 @@
   definition: The observation that doubling the pressure on a fixed amount of gas at constant temperature halves its volume
   description: |
     - Evidence supporting the empirical law
+  essentialAttributes:
+    canonicalInstanceName: gas pressure volume observation
+  accidentalAttributes:
+    definitionMethodStack:
+      gas pressure volume observation: genus differentia definition
 
 - name: gas pressure volume observation instanceOf observation
   kind: relation
@@ -43,3 +53,19 @@
     - Boyle law
   range:
     - induction principle
+
+- name: Boyle law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - Boyle law
+  range:
+    - truth
+
+- name: Boyle law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - Boyle law
+  range:
+    - observational ground

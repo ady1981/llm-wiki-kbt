@@ -6,6 +6,10 @@
     - Its premises are previously established propositions and its conclusion is the proved proposition
   essentialAttributes:
     isDeductivelyValid: true
+    canonicalInstanceName: Euclid infinitude of primes proof
+  accidentalAttributes:
+    definitionMethodStack:
+      Euclid infinitude of primes proof: genus differentia definition
 
 - name: Euclid infinitude of primes proof instanceOf proof
   kind: relation
@@ -21,6 +25,11 @@
   definition: The previously established proposition that every integer greater than one is divisible by some prime, used as a premise of the proof
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: every integer greater than one has a prime divisor
+  description: "- The previously established proposition that every integer greater than one is divisible by some prime, used as a premise of the proof"
+  accidentalAttributes:
+    definitionMethodStack:
+      every integer greater than one has a prime divisor: genus differentia definition
 
 - name: every integer greater than one has a prime divisor instanceOf premise
   kind: relation
@@ -38,6 +47,10 @@
     - Also the conclusion of the proof
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: there are infinitely many primes
+  accidentalAttributes:
+    definitionMethodStack:
+      there are infinitely many primes: genus differentia definition
 
 - name: there are infinitely many primes instanceOf thesis
   kind: relation
@@ -63,6 +76,10 @@
     - Sound: what holds for all individuals holds for each of them
   essentialAttributes:
     isSound: true
+    canonicalInstanceName: universal instantiation
+  accidentalAttributes:
+    definitionMethodStack:
+      universal instantiation: genus differentia definition
 
 - name: universal instantiation instanceOf rule of inference
   kind: relation
@@ -136,6 +153,12 @@
     - The temporary supposition of the reductio argument, used as a premise
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: there are finitely many primes
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      there are finitely many primes: genus differentia definition
 
 - name: there are finitely many primes instanceOf premise
   kind: relation
@@ -169,6 +192,12 @@
     - Sound: if a contradiction follows from a proposition, the proposition is false
   essentialAttributes:
     isSound: true
+    canonicalInstanceName: reductio ad absurdum
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      reductio ad absurdum: genus differentia definition
 
 - name: reductio ad absurdum instanceOf rule of inference
   kind: relation
@@ -202,6 +231,12 @@
     - A propositional argument: its reasoning is carried out under the temporary assumption p
   essentialAttributes:
     isDeductivelyValid: true
+    canonicalInstanceName: conditional proof
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      conditional proof: genus differentia definition
 
 - name: conditional proof instanceOf proof
   kind: relation
@@ -227,6 +262,12 @@
     - Also the conclusion of the conditional proof
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: p implies r
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      p implies r: genus differentia definition
 
 - name: p implies r instanceOf thesis
   kind: relation
@@ -250,6 +291,13 @@
   definition: The premise "p implies q" of the conditional proof.
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: p implies q
+  description: '- The premise "p implies q" of the conditional proof.'
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      p implies q: genus differentia definition
 
 - name: p implies q instanceOf premise
   kind: relation
@@ -265,6 +313,13 @@
   definition: The premise "q implies r" of the conditional proof.
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: q implies r
+  description: '- The premise "q implies r" of the conditional proof.'
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      q implies r: genus differentia definition
 
 - name: q implies r instanceOf premise
   kind: relation
@@ -282,6 +337,12 @@
     - Assumed for the sake of argument and later discharged by implication introduction
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: p assumed
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      p assumed: genus differentia definition
 
 - name: p assumed instanceOf premise
   kind: relation
@@ -299,6 +360,12 @@
     - An intermediate proposition derived within the conditional proof
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: q derived
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      q derived: genus differentia definition
 
 - name: r derived
   kind: entity
@@ -308,6 +375,12 @@
     - An intermediate proposition derived within the conditional proof
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: r derived
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      r derived: genus differentia definition
 
 - name: modus ponens rule
   kind: entity
@@ -317,6 +390,12 @@
     - Sound: if "p implies q" and p are true, q is true
   essentialAttributes:
     isSound: true
+    canonicalInstanceName: modus ponens rule
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      modus ponens rule: genus differentia definition
 
 - name: modus ponens rule instanceOf rule of inference
   kind: relation
@@ -334,6 +413,12 @@
     - Sound: a derivation of r under the assumption p establishes "p implies r"
   essentialAttributes:
     isSound: true
+    canonicalInstanceName: implication introduction rule
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      implication introduction rule: genus differentia definition
 
 - name: implication introduction rule instanceOf rule of inference
   kind: relation
@@ -375,7 +460,7 @@
   range:
     - p implies r
 
-- name: conditional proof dependsOn p implies r
+- name: conditional proof instanceDependsOn p implies r
   kind: relation
   schema: instanceDependsOn_schema
   domain:
@@ -391,7 +476,7 @@
   range:
     - p implies r
 
-- name: conditional proof dependsOn modus ponens rule
+- name: conditional proof instanceDependsOn modus ponens rule
   kind: relation
   schema: instanceDependsOn_schema
   domain:
@@ -399,10 +484,58 @@
   range:
     - modus ponens rule
 
-- name: conditional proof dependsOn implication introduction rule
+- name: conditional proof instanceDependsOn implication introduction rule
   kind: relation
   schema: instanceDependsOn_schema
   domain:
     - conditional proof
   range:
     - implication introduction rule
+
+- name: q derived instanceOf proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - q derived
+  range:
+    - proposition
+
+- name: r derived instanceOf proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - r derived
+  range:
+    - proposition
+
+- name: every integer greater than one has a prime divisor hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - every integer greater than one has a prime divisor
+  range:
+    - truth
+
+- name: every integer greater than one has a prime divisor hasTruthGround deductive ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - every integer greater than one has a prime divisor
+  range:
+    - deductive ground
+
+- name: there are infinitely many primes hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - there are infinitely many primes
+  range:
+    - truth
+
+- name: there are infinitely many primes hasTruthGround deductive ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - there are infinitely many primes
+  range:
+    - deductive ground

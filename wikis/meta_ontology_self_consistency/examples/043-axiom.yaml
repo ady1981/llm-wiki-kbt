@@ -8,6 +8,12 @@
     - Not testable or falsifiable — a bedrock assumption, not a candidate awaiting evidential support
   essentialAttributes:
     isPropositionalAtomic: true
+    canonicalInstanceName: euclid parallel postulate
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      euclid parallel postulate: implicit definition
 
 - name: euclid parallel postulate instanceOf axiom
   kind: relation
@@ -32,3 +38,19 @@
     - axiom
   range:
     - hypothesis
+
+- name: euclid parallel postulate hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - euclid parallel postulate
+  range:
+    - truth
+
+- name: euclid parallel postulate hasTruthGround axiomatic ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - euclid parallel postulate
+  range:
+    - axiomatic ground

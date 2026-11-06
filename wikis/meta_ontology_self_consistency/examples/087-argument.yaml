@@ -4,6 +4,11 @@
   definition: The categorical syllogism "all men are mortal; Socrates is a man; therefore Socrates is mortal" — a reasoning structure whose premises support its conclusion
   description: |
     - A premise-conclusion structure whose inference is licensed by modus ponens
+  essentialAttributes:
+    canonicalInstanceName: Socrates syllogism
+  accidentalAttributes:
+    definitionMethodStack:
+      Socrates syllogism: genus differentia definition
 
 - name: Socrates syllogism instanceOf argument
   kind: relation
@@ -17,6 +22,12 @@
   kind: entity
   schema: entity_schema
   definition: The major premise of the Socrates syllogism, stating that every man is mortal
+  description: "- The major premise of the Socrates syllogism, stating that every man is mortal"
+  essentialAttributes:
+    canonicalInstanceName: all men are mortal
+  accidentalAttributes:
+    definitionMethodStack:
+      all men are mortal: genus differentia definition
 
 - name: all men are mortal instanceOf premise
   kind: relation
@@ -30,6 +41,12 @@
   kind: entity
   schema: entity_schema
   definition: The minor premise of the Socrates syllogism, stating that Socrates is a man
+  description: "- The minor premise of the Socrates syllogism, stating that Socrates is a man"
+  essentialAttributes:
+    canonicalInstanceName: Socrates is a man
+  accidentalAttributes:
+    definitionMethodStack:
+      Socrates is a man: genus differentia definition
 
 - name: Socrates is a man instanceOf premise
   kind: relation
@@ -43,6 +60,12 @@
   kind: entity
   schema: entity_schema
   definition: The conclusion of the Socrates syllogism, stating that Socrates is mortal
+  description: "- The conclusion of the Socrates syllogism, stating that Socrates is mortal"
+  essentialAttributes:
+    canonicalInstanceName: Socrates is mortal
+  accidentalAttributes:
+    definitionMethodStack:
+      Socrates is mortal: genus differentia definition
 
 - name: Socrates is mortal instanceOf conclusion
   kind: relation
@@ -51,13 +74,6 @@
     - Socrates is mortal
   range:
     - conclusion
-
-- name: modus ponens
-  kind: entity
-  schema: entity_schema
-  definition: The rule of inference from a conditional and its antecedent to its consequent, licensing the inferential passage of the Socrates syllogism
-  description: |
-    - The rule on which the argument existentially depends
 
 - name: modus ponens instanceOf rule of inference
   kind: relation

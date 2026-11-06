@@ -2,11 +2,23 @@
   kind: entity
   schema: entity_schema
   definition: A manipulator at the end of an arm or a forelimb, used for grasping and holding
+  description: "- A manipulator at the end of an arm or a forelimb, used for grasping and holding"
+  essentialAttributes:
+    canonicalInstanceName: hand
+  accidentalAttributes:
+    definitionMethodStack:
+      hand: genus differentia definition
 
 - name: arm
   kind: entity
   schema: entity_schema
   definition: The upper limb of the human body, extending from the shoulder to the wrist
+  description: "- The upper limb of the human body, extending from the shoulder to the wrist"
+  essentialAttributes:
+    canonicalInstanceName: arm
+  accidentalAttributes:
+    definitionMethodStack:
+      arm: genus differentia definition
 
 - name: hand partOf arm
   kind: relation
@@ -25,3 +37,23 @@
     - arm
   range:
     - hand
+
+- name: arm subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - arm
+  range:
+    - concrete
+  superclass:
+    - concrete
+
+- name: hand subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - hand
+  range:
+    - concrete
+  superclass:
+    - concrete

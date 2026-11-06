@@ -1,14 +1,23 @@
 - name: fact wikidata item ID
   kind: entity
-  schema: entity_schema
+  schema: ID_attribute_schema
   definition: The Wikidata item ID carried by the entity `fact`, the unique identifier datum that pins the concept to the Wikidata item Q188572
   description: |
     - An ID attribute whose value uniquely identifies the item within Wikidata
+  essentialAttributes:
+    isIdentityConstitutive: true
+    IDContent: Q188572
+    canonicalInstanceName: fact wikidata item ID
+  meta:
+    entityNamespace: meta
+  accidentalAttributes:
+    definitionMethodStack:
+      fact wikidata item ID: genus differentia definition
 
-- name: fact wikidata item ID instanceOf wikidataItemID
+- name: fact wikidata item ID instanceOf ID attribute
   kind: relation
   schema: instanceOf_schema
   domain:
     - fact wikidata item ID
   range:
-    - wikidataItemID
+    - ID attribute

@@ -4,6 +4,11 @@
   definition: An experiment measuring the period of a simple pendulum at different lengths to verify T = 2π√(L/g)
   description: |
     - Implements experimental research methodology
+  essentialAttributes:
+    canonicalInstanceName: pendulum_experiment
+  accidentalAttributes:
+    definitionMethodStack:
+      pendulum_experiment: genus differentia definition
 
 - name: pendulum_experiment instanceOf experiment
   kind: relation
@@ -105,6 +110,11 @@
   definition: The length of the pendulum as the particular cause operating in the pendulum experiment
   description: |
     - The independent variable whose variation the experiment manipulates
+  essentialAttributes:
+    canonicalInstanceName: pendulum_length_cause
+  accidentalAttributes:
+    definitionMethodStack:
+      pendulum_length_cause: genus differentia definition
 
 - name: pendulum_period_effect
   kind: entity
@@ -112,6 +122,11 @@
   definition: The period of oscillation as the particular effect produced in the pendulum experiment
   description: |
     - The dependent variable measured by the experiment
+  essentialAttributes:
+    canonicalInstanceName: pendulum_period_effect
+  accidentalAttributes:
+    definitionMethodStack:
+      pendulum_period_effect: genus differentia definition
 
 - name: pendulum_observation
   kind: entity
@@ -119,6 +134,11 @@
   definition: A particular timed observation of the pendulum period recorded during the pendulum experiment
   description: |
     - Carries the measured periods gathered across the tested lengths
+  essentialAttributes:
+    canonicalInstanceName: pendulum_observation
+  accidentalAttributes:
+    definitionMethodStack:
+      pendulum_observation: genus differentia definition
 
 - name: bird_migration_observation
   kind: entity
@@ -126,6 +146,11 @@
   definition: A particular GPS-logger observation of an Arctic tern's migration route recorded during the migration study
   description: |
     - Carries the tracked positions and distances gathered for the tracked tern
+  essentialAttributes:
+    canonicalInstanceName: bird_migration_observation
+  accidentalAttributes:
+    definitionMethodStack:
+      bird_migration_observation: genus differentia definition
 
 - name: pendulum_research_result
   kind: entity
@@ -134,12 +159,17 @@
   description: |
     - Contains measured values from the pendulum experiment
     - Values: T² = (4π²/g) × L; g = 9.81 ± 0.02 m/s²; linear fit R² = 0.999
+  essentialAttributes:
+    canonicalInstanceName: pendulum_research_result
+  accidentalAttributes:
+    definitionMethodStack:
+      pendulum_research_result: genus differentia definition
 
-- name: pendulum_experiment hasResearchResult pendulum_research_result
+- name: pendulum_study hasResearchResult pendulum_research_result
   kind: relation
   schema: hasResearchResult_schema
   domain:
-    - pendulum_experiment
+    - pendulum_study
   range:
     - pendulum_research_result
 
@@ -149,6 +179,11 @@
   definition: An observational study tracking the migration patterns of Arctic terns using GPS loggers
   description: |
     - Implements observational research methodology
+  essentialAttributes:
+    canonicalInstanceName: bird_migration_observational_study
+  accidentalAttributes:
+    definitionMethodStack:
+      bird_migration_observational_study: genus differentia definition
 
 - name: bird_migration_observational_study instanceOf observational study
   kind: relation
@@ -199,11 +234,90 @@
   description: |
     - Contains measured values from the migration study
     - Values: mean annual distance 70,900 km; migration duration 3-4 months each way; route fidelity 85% repeat same path
+  essentialAttributes:
+    canonicalInstanceName: bird_migration_research_result
+  accidentalAttributes:
+    definitionMethodStack:
+      bird_migration_research_result: genus differentia definition
 
-- name: bird_migration_observational_study hasResearchResult bird_migration_research_result
+- name: bird_migration_study hasResearchResult bird_migration_research_result
   kind: relation
   schema: hasResearchResult_schema
   domain:
-    - bird_migration_observational_study
+    - bird_migration_study
   range:
     - bird_migration_research_result
+
+- name: pendulum_research_result subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - pendulum_research_result
+  range:
+    - abstract
+  superclass:
+    - abstract
+
+- name: bird_migration_research_result subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - bird_migration_research_result
+  range:
+    - abstract
+  superclass:
+    - abstract
+
+- name: pendulum_study
+  kind: entity
+  schema: entity_schema
+  definition: The experimental study that applies the experimental research methodology to the pendulum investigation
+  description: "- The research activity whose result is the pendulum measurement report"
+  essentialAttributes:
+    canonicalInstanceName: pendulum_study
+  accidentalAttributes:
+    definitionMethodStack:
+      pendulum_study: genus differentia definition
+
+- name: bird_migration_study
+  kind: entity
+  schema: entity_schema
+  definition: The observational research activity that applies the observational research methodology to Arctic tern migration
+  description: "- The research activity whose result is the migration measurement report"
+  essentialAttributes:
+    canonicalInstanceName: bird_migration_study
+  accidentalAttributes:
+    definitionMethodStack:
+      bird_migration_study: genus differentia definition
+
+- name: pendulum_study instanceOf experimental research
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pendulum_study
+  range:
+    - experimental research
+
+- name: bird_migration_study instanceOf observational research
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - bird_migration_study
+  range:
+    - observational research
+
+- name: pendulum_experiment instanceDependsOn pendulum_study
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - pendulum_experiment
+  range:
+    - pendulum_study
+
+- name: bird_migration_observational_study instanceDependsOn bird_migration_study
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - bird_migration_observational_study
+  range:
+    - bird_migration_study

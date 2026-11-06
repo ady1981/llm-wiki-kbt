@@ -2,16 +2,34 @@
   kind: entity
   schema: entity_schema
   definition: A living organism of the kingdom Animalia, equivalently the union of all its subkingdoms
+  description: "- A living organism of the kingdom Animalia, equivalently the union of all its subkingdoms"
+  essentialAttributes:
+    canonicalInstanceName: animal
+  accidentalAttributes:
+    definitionMethodStack:
+      animal: genus differentia definition
 
 - name: vertebrate
   kind: entity
   schema: entity_schema
   definition: An animal that possesses a backbone or vertebral column
+  description: "- An animal that possesses a backbone or vertebral column"
+  essentialAttributes:
+    canonicalInstanceName: vertebrate
+  accidentalAttributes:
+    definitionMethodStack:
+      vertebrate: genus differentia definition
 
 - name: invertebrate
   kind: entity
   schema: entity_schema
   definition: An animal that lacks a backbone or vertebral column
+  description: "- An animal that lacks a backbone or vertebral column"
+  essentialAttributes:
+    canonicalInstanceName: invertebrate
+  accidentalAttributes:
+    definitionMethodStack:
+      invertebrate: genus differentia definition
 
 - name: animal unionOf vertebrate, invertebrate
   kind: relation
@@ -21,3 +39,33 @@
   range:
     - vertebrate
     - invertebrate
+
+- name: animal subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - animal
+  range:
+    - concrete
+  superclass:
+    - concrete
+
+- name: vertebrate subclassOf animal
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - vertebrate
+  range:
+    - animal
+  superclass:
+    - animal
+
+- name: invertebrate subclassOf animal
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - invertebrate
+  range:
+    - animal
+  superclass:
+    - animal

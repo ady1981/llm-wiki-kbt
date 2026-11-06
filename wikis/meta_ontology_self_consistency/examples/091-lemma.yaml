@@ -4,6 +4,11 @@
   definition: The subsidiary proposition that if a prime divides a product of two integers then it divides at least one of them, proved in order to establish the fundamental theorem of arithmetic
   description: |
     - Instrumental: it supports a larger theorem rather than being an end in itself
+  essentialAttributes:
+    canonicalInstanceName: Euclid lemma
+  accidentalAttributes:
+    definitionMethodStack:
+      Euclid lemma: genus differentia definition
 
 - name: Euclid lemma instanceOf lemma
   kind: relation
@@ -25,6 +30,12 @@
   kind: entity
   schema: entity_schema
   definition: The proof establishing Euclid's lemma from the definition of a prime and the division algorithm
+  description: "- The proof establishing Euclid's lemma from the definition of a prime and the division algorithm"
+  essentialAttributes:
+    canonicalInstanceName: Euclid lemma proof
+  accidentalAttributes:
+    definitionMethodStack:
+      Euclid lemma proof: genus differentia definition
 
 - name: Euclid lemma proof instanceOf proof
   kind: relation
@@ -41,3 +52,19 @@
     - Euclid lemma
   range:
     - Euclid lemma proof
+
+- name: Euclid lemma hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - Euclid lemma
+  range:
+    - truth
+
+- name: Euclid lemma hasTruthGround deductive ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - Euclid lemma
+  range:
+    - deductive ground

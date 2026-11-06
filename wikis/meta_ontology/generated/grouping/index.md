@@ -37,7 +37,8 @@ Axiological value concepts.
 
 Everything concerned with reasoning structure: the perspective framework, the
 truth-bearing statement vocabulary, the design axioms governing the reasoning
-engine, concept semantics, systems, and the principles/arguments/laws of reasoning.
+engine, concept semantics, systems, the principles/arguments/laws of reasoning,
+and the methods of defining an entity.
 
 Perspective framework:
 
@@ -178,33 +179,7 @@ Logical errors:
 - paralogism
 - sophism
 
-## `research`
-
-Inquiry problem-solving.
-
-- research
-- experimental research
-- observational research
-- experiment
-- observational study
-- observation
-- phenomenon
-- event
-- cause
-- effect
-- scientific method
-- fact checking method
-- fact checking act
-- scientific hypothesis
-- ad hoc hypothesis
-- decompositional method
-- conceptual framework
-- instruction
-- concern
-- problem
-- solution
-
-## `entity_definition`
+Definition methods:
 
 Methods of fixing the meaning of an entity, rooted at `entity definition method`.
 
@@ -236,3 +211,33 @@ Methods of fixing the meaning of an entity, rooted at `entity definition method`
 - contextual definition
 - coordinative definition
 - definition by division
+
+## `research`
+
+Inquiry problem-solving.
+
+- research
+- experimental research
+- observational research
+- experiment
+- observational study
+- observation
+- phenomenon
+- event
+- cause
+- effect
+- scientific method
+- fact checking method
+- fact checking act
+- scientific hypothesis
+- ad hoc hypothesis
+- decompositional method
+- conceptual framework
+- instruction
+- concern
+- problem
+- information lack
+- state gap
+- defect
+- solution
+

@@ -4,6 +4,11 @@
   definition: The commercial transaction frame — a structured schema organizing the stereotyped situation of buying and selling, with slots for buyer, seller, goods, price, payment, transfer of ownership, and warranty
   description: |
     - Organizes the stereotyped commercial transaction situation
+  essentialAttributes:
+    canonicalInstanceName: commercial_transaction_frame
+  accidentalAttributes:
+    definitionMethodStack:
+      commercial_transaction_frame: genus differentia definition
 
 - name: commercial_transaction_frame instanceOf frame
   kind: relation
@@ -19,6 +24,11 @@
   definition: The medical diagnosis frame — a structured schema organizing the stereotyped situation of clinical diagnosis, with slots for patient, physician, symptoms, medical history, diagnostic tests, diagnosis, treatment plan, and prognosis
   description: |
     - Organizes the stereotyped medical diagnosis situation
+  essentialAttributes:
+    canonicalInstanceName: medical_diagnosis_frame
+  accidentalAttributes:
+    definitionMethodStack:
+      medical_diagnosis_frame: genus differentia definition
 
 - name: medical_diagnosis_frame instanceOf frame
   kind: relation
@@ -34,6 +44,11 @@
   definition: The buyer aspect of the commercial transaction frame — the perspective profiling the buyer's role, interests, and actions (selecting goods, negotiating price, paying, receiving goods)
   description: |
     - Profiles the buyer's role in the commercial transaction frame
+  essentialAttributes:
+    canonicalInstanceName: buyer_aspect
+  accidentalAttributes:
+    definitionMethodStack:
+      buyer_aspect: genus differentia definition
 
 - name: buyer_aspect instanceOf aspect
   kind: relation
@@ -49,6 +64,11 @@
   definition: The seller aspect of the commercial transaction frame — the perspective profiling the seller's role, interests, and actions (offering goods, setting price, receiving payment, transferring ownership)
   description: |
     - Profiles the seller's role in the commercial transaction frame
+  essentialAttributes:
+    canonicalInstanceName: seller_aspect
+  accidentalAttributes:
+    definitionMethodStack:
+      seller_aspect: genus differentia definition
 
 - name: seller_aspect instanceOf aspect
   kind: relation
@@ -64,6 +84,11 @@
   definition: The doctor aspect of the medical diagnosis frame — the perspective profiling the physician's role (eliciting history, examining, ordering tests, formulating diagnosis, prescribing treatment)
   description: |
     - Profiles the physician's role in the medical diagnosis frame
+  essentialAttributes:
+    canonicalInstanceName: doctor_aspect
+  accidentalAttributes:
+    definitionMethodStack:
+      doctor_aspect: genus differentia definition
 
 - name: doctor_aspect instanceOf aspect
   kind: relation
@@ -79,6 +104,11 @@
   definition: The patient aspect of the medical diagnosis frame — the perspective profiling the patient's role (reporting symptoms, providing history, undergoing examination, receiving diagnosis, following treatment)
   description: |
     - Profiles the patient's role in the medical diagnosis frame
+  essentialAttributes:
+    canonicalInstanceName: patient_aspect
+  accidentalAttributes:
+    definitionMethodStack:
+      patient_aspect: genus differentia definition
 
 - name: patient_aspect instanceOf aspect
   kind: relation
@@ -159,23 +189,3 @@
     - medical_diagnosis_frame
   whole:
     - medical_diagnosis_frame
-
-- name: commercial_transaction_frame subclassOf conceptual framework
-  kind: relation
-  schema: subclassOf_schema
-  domain:
-    - commercial_transaction_frame
-  range:
-    - conceptual framework
-  superclass:
-    - conceptual framework
-
-- name: medical_diagnosis_frame subclassOf conceptual framework
-  kind: relation
-  schema: subclassOf_schema
-  domain:
-    - medical_diagnosis_frame
-  range:
-    - conceptual framework
-  superclass:
-    - conceptual framework

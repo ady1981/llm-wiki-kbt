@@ -7,6 +7,12 @@
   essentialAttributes:
     isRuleGoverned: true
     isMapping: true
+    canonicalInstanceName: rotation by ninety degrees about the origin
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      rotation by ninety degrees about the origin: genus differentia definition
 
 - name: rotation by ninety degrees about the origin instanceOf transformation
   kind: relation
@@ -23,6 +29,11 @@
   description: |
     - The entity acted on by the transformation
     - Its position changes under the rotation, from the x-axis to the y-axis
+  essentialAttributes:
+    canonicalInstanceName: point on the x-axis
+  accidentalAttributes:
+    definitionMethodStack:
+      point on the x-axis: genus differentia definition
 
 - name: rotation by ninety degrees about the origin transforms point on the x-axis
   kind: relation
@@ -40,6 +51,10 @@
     - The initial state of the transformation
   essentialAttributes:
     hasStableVariableValues: true
+    canonicalInstanceName: initial position state of a point
+  accidentalAttributes:
+    definitionMethodStack:
+      initial position state of a point: genus differentia definition
 
 - name: initial position state of a point instanceOf state
   kind: relation
@@ -57,6 +72,10 @@
     - The final state of the transformation
   essentialAttributes:
     hasStableVariableValues: true
+    canonicalInstanceName: final position state of a point
+  accidentalAttributes:
+    definitionMethodStack:
+      final position state of a point: genus differentia definition
 
 - name: final position state of a point instanceOf state
   kind: relation
@@ -89,6 +108,11 @@
   description: |
     - The entity acted on by the transformation
     - It is mapped onto itself by the rotation, so it has a rotational symmetry
+  essentialAttributes:
+    canonicalInstanceName: unit square centered at the origin
+  accidentalAttributes:
+    definitionMethodStack:
+      unit square centered at the origin: genus differentia definition
 
 - name: rotation by ninety degrees about the origin transforms unit square centered at the origin
   kind: relation
@@ -108,6 +132,12 @@
   essentialAttributes:
     isSpatiotemporal: false
     isPreservedUnderModification: true
+    canonicalInstanceName: distance from the origin
+  meta:
+    entityNamespace: meta
+  accidentalAttributes:
+    definitionMethodStack:
+      distance from the origin: genus differentia definition
 
 - name: distance from the origin instanceOf invariant attribute
   kind: relation
@@ -135,6 +165,12 @@
   essentialAttributes:
     isSpatiotemporal: false
     isSelfMappingUnderTransformation: true
+    canonicalInstanceName: rotational symmetry of a unit square
+  meta:
+    entityNamespace: meta
+  accidentalAttributes:
+    definitionMethodStack:
+      rotational symmetry of a unit square: genus differentia definition
 
 - name: rotational symmetry of a unit square instanceOf symmetry attribute
   kind: relation
@@ -151,3 +187,23 @@
     - rotational symmetry of a unit square
   range:
     - rotation by ninety degrees about the origin
+
+- name: point on the x-axis subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - point on the x-axis
+  range:
+    - abstract
+  superclass:
+    - abstract
+
+- name: unit square centered at the origin subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - unit square centered at the origin
+  range:
+    - abstract
+  superclass:
+    - abstract

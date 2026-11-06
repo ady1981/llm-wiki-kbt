@@ -4,6 +4,11 @@
   definition: The conclusion "Socrates is mortal" derived from the Socratic syllogism
   description: |
     - Derived by applying the deduction principle to premises
+  essentialAttributes:
+    canonicalInstanceName: socrates is mortal conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      socrates is mortal conclusion: genus differentia definition
 
 - name: socrates is mortal conclusion instanceOf conclusion
   kind: relation
@@ -19,6 +24,11 @@
   definition: The conclusion "Plato is mortal" derived by the same deduction principle from the premise that Plato is a human
   description: |
     - Derived by applying the deduction principle to premises
+  essentialAttributes:
+    canonicalInstanceName: plato is mortal conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      plato is mortal conclusion: genus differentia definition
 
 - name: plato is mortal conclusion instanceOf conclusion
   kind: relation
@@ -28,7 +38,7 @@
   range:
     - conclusion
 
-- name: socrates is mortal consistentWith plato is mortal
+- name: socrates is mortal conclusion consistentWith plato is mortal conclusion
   kind: relation
   schema: consistentWith_schema
   domain:
@@ -40,7 +50,7 @@
   isFunctional: false
   isInverseFunctional: false
 
-- name: plato is mortal consistentWith socrates is mortal
+- name: plato is mortal conclusion consistentWith socrates is mortal conclusion
   kind: relation
   schema: consistentWith_schema
   domain:

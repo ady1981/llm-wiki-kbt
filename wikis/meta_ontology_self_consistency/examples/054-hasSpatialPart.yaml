@@ -4,6 +4,11 @@
   definition: A building or room equipped for scientific experiments, measurements, and research activities
   description: |
     - Spatially contains the research equipment and experiments conducted within it
+  essentialAttributes:
+    canonicalInstanceName: laboratory
+  accidentalAttributes:
+    definitionMethodStack:
+      laboratory: genus differentia definition
 
 - name: pendulum_experiment
   kind: entity
@@ -11,6 +16,11 @@
   definition: An experiment measuring the period of a simple pendulum at different lengths to verify T = 2π√(L/g)
   description: |
     - Physically located within the laboratory that hosts it
+  essentialAttributes:
+    canonicalInstanceName: pendulum_experiment
+  accidentalAttributes:
+    definitionMethodStack:
+      pendulum_experiment: genus differentia definition
 
 - name: laboratory hasSpatialPart pendulum_experiment
   kind: relation
@@ -29,3 +39,21 @@
     - laboratory
   whole:
     - laboratory
+
+- name: laboratory subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - laboratory
+  range:
+    - concrete
+  superclass:
+    - concrete
+
+- name: pendulum_experiment instanceOf experiment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pendulum_experiment
+  range:
+    - experiment

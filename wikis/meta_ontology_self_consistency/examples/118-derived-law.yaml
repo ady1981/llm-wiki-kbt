@@ -4,14 +4,19 @@
   definition: The general statement of universal gravitation, established through deductive reasoning from the laws of motion and the observed facts of planetary motion
   description: |
     - Justified by logical entailment rather than evidential support, hence necessary within its framework
+  essentialAttributes:
+    canonicalInstanceName: Newton law of gravitation derived
+  accidentalAttributes:
+    definitionMethodStack:
+      Newton law of gravitation derived: genus differentia definition
 
-- name: Newton law of gravitation derived instanceOf derived law
+- name: Newton law of gravitation derived instanceOf deductive law
   kind: relation
   schema: instanceOf_schema
   domain:
     - Newton law of gravitation derived
   range:
-    - derived law
+    - deductive law
 
 - name: Newton law of gravitation derived appliesInferencePrinciple deduction principle
   kind: relation
@@ -20,3 +25,19 @@
     - Newton law of gravitation derived
   range:
     - deduction principle
+
+- name: Newton law of gravitation derived hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - Newton law of gravitation derived
+  range:
+    - truth
+
+- name: Newton law of gravitation derived hasTruthGround deductive ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - Newton law of gravitation derived
+  range:
+    - deductive ground

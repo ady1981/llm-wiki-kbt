@@ -4,6 +4,11 @@
   definition: The proposition that the sky is blue, which has a fact as its truthmaker and is therefore grounded
   description: |
     - Its truth is grounded in the corresponding fact
+  essentialAttributes:
+    canonicalInstanceName: the sky is blue proposition
+  accidentalAttributes:
+    definitionMethodStack:
+      the sky is blue proposition: genus differentia definition
 
 - name: the sky is blue proposition instanceOf grounded proposition
   kind: relation
@@ -19,6 +24,11 @@
   definition: The abstract obtaining state of affairs in reality to which the proposition that the sky is blue corresponds
   description: |
     - The truthmaker that grounds the proposition
+  essentialAttributes:
+    canonicalInstanceName: the sky is blue fact
+  accidentalAttributes:
+    definitionMethodStack:
+      the sky is blue fact: genus differentia definition
 
 - name: the sky is blue fact instanceOf fact
   kind: relation
@@ -27,6 +37,22 @@
     - the sky is blue fact
   range:
     - fact
+
+- name: the sky is blue proposition hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - the sky is blue proposition
+  range:
+    - truth
+
+- name: the sky is blue proposition hasTruthGround direct ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - the sky is blue proposition
+  range:
+    - direct ground
 
 - name: the sky is blue proposition correspondsTo the sky is blue fact
   kind: relation

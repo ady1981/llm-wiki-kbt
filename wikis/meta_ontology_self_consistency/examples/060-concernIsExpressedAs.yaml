@@ -4,6 +4,11 @@
   definition: A concern that increased road speed limits raise accident rates, motivating an inquiry into whether speed regulation should be tightened
   description: |
     - Has structured hypothesis content expressed as a propositional argument
+  essentialAttributes:
+    canonicalInstanceName: public safety concern
+  accidentalAttributes:
+    definitionMethodStack:
+      public safety concern: genus differentia definition
 
 - name: public safety concern instanceOf concern
   kind: relation
@@ -20,6 +25,11 @@
   description: |
     - The structured expression of the public safety concern
     - Composed of premises, an inference principle, and a conclusion
+  essentialAttributes:
+    canonicalInstanceName: road safety argument
+  accidentalAttributes:
+    definitionMethodStack:
+      road safety argument: genus differentia definition
 
 - name: road safety argument instanceOf propositional argument
   kind: relation
@@ -45,6 +55,12 @@
     - Expressed as a structured propositional argument
   essentialAttributes:
     hasHypothesisContent: true
+    canonicalInstanceName: environmental concern
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      environmental concern: genus differentia definition
 
 - name: environmental concern instanceOf concern
   kind: relation
@@ -58,7 +74,15 @@
   kind: entity
   schema: NSEntity_schema
   definition: The hypothesis that climate change is currently occurring, also serving as a premise of the climate argument
-  essentialAttributes: {}
+  essentialAttributes:
+    canonicalInstanceName: climate change is occurring
+  description: |-
+    - The hypothesis that climate change is currently occurring, also serving as a premise of the climate argument
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      climate change is occurring: genus differentia definition
 
 - name: climate change is occurring instanceOf hypothesis
   kind: relation
@@ -80,7 +104,15 @@
   kind: entity
   schema: NSEntity_schema
   definition: The hypothesis that human activity is a cause of climate change, also serving as a premise of the climate argument
-  essentialAttributes: {}
+  essentialAttributes:
+    canonicalInstanceName: human activity causes climate change
+  description: |-
+    - The hypothesis that human activity is a cause of climate change, also serving as a premise of the climate argument
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      human activity causes climate change: genus differentia definition
 
 - name: human activity causes climate change instanceOf hypothesis
   kind: relation
@@ -102,7 +134,13 @@
   kind: entity
   schema: entity_schema
   definition: The propositional argument whose premises are the two climate hypotheses and whose conclusion is that emissions should be reduced
-  essentialAttributes: {}
+  essentialAttributes:
+    canonicalInstanceName: climate argument
+  description: |-
+    - The propositional argument whose premises are the two climate hypotheses and whose conclusion is that emissions should be reduced
+  accidentalAttributes:
+    definitionMethodStack:
+      climate argument: genus differentia definition
 
 - name: climate argument instanceOf propositional argument
   kind: relation
@@ -116,7 +154,13 @@
   kind: entity
   schema: entity_schema
   definition: The conclusion of the climate argument, that emissions should be reduced
-  essentialAttributes: {}
+  essentialAttributes:
+    canonicalInstanceName: we should reduce emissions
+  description: |-
+    - The conclusion of the climate argument, that emissions should be reduced
+  accidentalAttributes:
+    definitionMethodStack:
+      we should reduce emissions: genus differentia definition
 
 - name: we should reduce emissions instanceOf conclusion
   kind: relation
@@ -182,6 +226,12 @@
     - Expressed as a structured propositional argument whose hypotheses are its premises
   essentialAttributes:
     hasHypothesisContent: true
+    canonicalInstanceName: security concern
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      security concern: genus differentia definition
 
 - name: security concern instanceOf concern
   kind: relation
@@ -195,7 +245,15 @@
   kind: entity
   schema: NSEntity_schema
   definition: The hypothesis that the system has vulnerability V, also serving as a premise of the security risk argument
-  essentialAttributes: {}
+  essentialAttributes:
+    canonicalInstanceName: system has vulnerability V
+  description: |-
+    - The hypothesis that the system has vulnerability V, also serving as a premise of the security risk argument
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      system has vulnerability V: genus differentia definition
 
 - name: system has vulnerability V instanceOf hypothesis
   kind: relation
@@ -217,7 +275,15 @@
   kind: entity
   schema: NSEntity_schema
   definition: The hypothesis that vulnerability V is exploitable, also serving as a premise of the security risk argument
-  essentialAttributes: {}
+  essentialAttributes:
+    canonicalInstanceName: vulnerability V is exploitable
+  description: |-
+    - The hypothesis that vulnerability V is exploitable, also serving as a premise of the security risk argument
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      vulnerability V is exploitable: genus differentia definition
 
 - name: vulnerability V is exploitable instanceOf hypothesis
   kind: relation
@@ -239,7 +305,13 @@
   kind: entity
   schema: entity_schema
   definition: The propositional argument whose premises are the two security hypotheses and whose conclusion is that the system is at risk
-  essentialAttributes: {}
+  essentialAttributes:
+    canonicalInstanceName: security risk argument
+  description: |-
+    - The propositional argument whose premises are the two security hypotheses and whose conclusion is that the system is at risk
+  accidentalAttributes:
+    definitionMethodStack:
+      security risk argument: genus differentia definition
 
 - name: security risk argument instanceOf propositional argument
   kind: relation
@@ -253,7 +325,13 @@
   kind: entity
   schema: entity_schema
   definition: The conclusion of the security risk argument, that the system is at risk
-  essentialAttributes: {}
+  essentialAttributes:
+    canonicalInstanceName: system is at risk
+  description: |-
+    - The conclusion of the security risk argument, that the system is at risk
+  accidentalAttributes:
+    definitionMethodStack:
+      system is at risk: genus differentia definition
 
 - name: system is at risk instanceOf conclusion
   kind: relation

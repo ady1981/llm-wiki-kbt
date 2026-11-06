@@ -171,6 +171,42 @@ function main(argv) {
     ents[e.name !== undefined ? e.name : baseStem(fname)] = e;
   }
 
+  // class ancestry: subclassOf edges of the pipeline wiki and the base wiki; an instance
+  // typed with a subclass counts as an instance of every superclass (most-specific typing)
+  const parents = new Map();
+  for (const dir of [`${SC}/relations`, `${MO}/relations`]) {
+    const sub = `${dir}/subclassOf`;
+    if (!isDir(sub)) {
+      continue;
+    }
+    for (const fname of readChildNames(sub).filter((n) => n.endsWith('.yaml'))) {
+      const r = y(`${sub}/${fname}`);
+      for (const a of lst(r.domain)) {
+        if (!parents.has(a)) {
+          parents.set(a, new Set());
+        }
+        for (const p of lst(r.range)) {
+          parents.get(a).add(p);
+        }
+      }
+    }
+  }
+  const withAncestors = (classes) => {
+    const out = new Set();
+    const stack = [...classes];
+    while (stack.length > 0) {
+      const c = stack.pop();
+      if (out.has(c)) {
+        continue;
+      }
+      out.add(c);
+      for (const p of parents.get(c) || []) {
+        stack.push(p);
+      }
+    }
+    return out;
+  };
+
   // entity files visible through the base wiki (`wikis/meta_ontology`); a derived wiki
   // may reference the base wiki's perspective entity without keeping a local copy,
   // so such names are not dangling
@@ -198,9 +234,9 @@ function main(argv) {
   out.instanceOf_domain_without_entity_file = [...inst.keys()]
     .filter((n) => !Object.hasOwn(ents, n) && !baseEntities.has(n)).sort();
 
-  const concerns = new Set([...inst.entries()].filter(([, cs]) => cs.has('concern')).map(([n]) => n));
-  const hyps = new Set([...inst.entries()].filter(([, cs]) => cs.has('hypothesis')).map(([n]) => n));
-  const probs = new Set([...inst.entries()].filter(([, cs]) => cs.has('problem')).map(([n]) => n));
+  const concerns = new Set([...inst.entries()].filter(([, cs]) => withAncestors(cs).has('concern')).map(([n]) => n));
+  const hyps = new Set([...inst.entries()].filter(([, cs]) => withAncestors(cs).has('hypothesis')).map(([n]) => n));
+  const probs = new Set([...inst.entries()].filter(([, cs]) => withAncestors(cs).has('problem')).map(([n]) => n));
 
   const hasH = new Map();
   for (const r of rels.get('concernHasHypothesis') || []) {

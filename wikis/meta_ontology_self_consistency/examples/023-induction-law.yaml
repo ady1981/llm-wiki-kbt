@@ -4,6 +4,14 @@
   definition: Observation of Mars at opposition on September 13, 2003, recording its apparent elliptical orbital position
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
+  essentialAttributes:
+    canonicalInstanceName: mars_observation_1
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      mars_observation_1: genus differentia definition
 
 - name: mars_observation_2
   kind: entity
@@ -11,6 +19,14 @@
   definition: Observation of Mars at quadrature on January 29, 2010, recording its apparent elliptical orbital position
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
+  essentialAttributes:
+    canonicalInstanceName: mars_observation_2
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      mars_observation_2: genus differentia definition
 
 - name: mars_observation_3
   kind: entity
@@ -18,6 +34,14 @@
   definition: Observation of Mars at conjunction on March 14, 2012, recording its apparent elliptical orbital position
   description: |
     - Serves as evidence; becomes a premise only when propositionally formulated
+  essentialAttributes:
+    canonicalInstanceName: mars_observation_3
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      mars_observation_3: genus differentia definition
 
 - name: mars_observation_1 instanceOf observation
   kind: relation
@@ -50,6 +74,14 @@
   description: |
     - Must have hasObservation links to supporting observations (Guard 2)
     - Must have appliesInferencePrinciple link to induction principle (Guard 3)
+  essentialAttributes:
+    canonicalInstanceName: kepler_first_law
+    isEvidentiallySupported: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      kepler_first_law: genus differentia definition
 
 - name: kepler_first_law instanceOf induction law
   kind: relation
@@ -65,7 +97,7 @@
   domain:
     - kepler_first_law
   range:
-    - observation
+    - mars_observation_1
 
 - name: kepler_first_law hasObservation mars_observation_2
   kind: relation
@@ -73,7 +105,7 @@
   domain:
     - kepler_first_law
   range:
-    - observation
+    - mars_observation_2
 
 - name: kepler_first_law hasObservation mars_observation_3
   kind: relation
@@ -81,7 +113,7 @@
   domain:
     - kepler_first_law
   range:
-    - observation
+    - mars_observation_3
 
 - name: kepler_first_law appliesInferencePrinciple induction principle
   kind: relation
@@ -97,6 +129,11 @@
   definition: A specific deductive inference principle — from a conditional and its antecedent, infer the consequent (modus ponens) — an instance of an inference principle that justifies the passage from premises to a conclusion by entailment rather than evidential support
   description: |
     - Specifically the modus ponens deduction principle
+  essentialAttributes:
+    canonicalInstanceName: deductive_modus_ponens_principle
+  accidentalAttributes:
+    definitionMethodStack:
+      deductive_modus_ponens_principle: genus differentia definition
 
 - name: deductive_modus_ponens_principle instanceOf inference principle
   kind: relation
@@ -112,6 +149,11 @@
   definition: The observation of Mars at opposition on September 13, 2003, reformulated as a propositional statement — "Mars was observed moving along an elliptical trajectory segment on 2003-09-13" — positioned as a premise of the inductive inference behind Kepler's first law
   description: |
     - The propositional formulation of mars_observation_1
+  essentialAttributes:
+    canonicalInstanceName: mars_observation_statement_1
+  accidentalAttributes:
+    definitionMethodStack:
+      mars_observation_statement_1: genus differentia definition
 
 - name: mars_observation_statement_1 instanceOf premise
   kind: relation
@@ -127,7 +169,7 @@
   domain:
     - mars_observation_statement_1
   range:
-    - observation
+    - mars_observation_1
   isSymmetric: false
   isTransitive: false
 
@@ -137,6 +179,11 @@
   definition: A conclusion derived by applying the induction principle to the Mars observational premises — "Mars moves in an elliptical orbit with the Sun at one focus"
   description: |
     - Derived by applying induction principle to observations
+  essentialAttributes:
+    canonicalInstanceName: mars_orbit_is_elliptical_conclusion
+  accidentalAttributes:
+    definitionMethodStack:
+      mars_orbit_is_elliptical_conclusion: genus differentia definition
 
 - name: mars_orbit_is_elliptical_conclusion instanceOf conclusion
   kind: relation
@@ -152,6 +199,11 @@
   definition: A general statement — "all observed planets exhibit an elliptical motion pattern" — inferred by enumerative induction from the particular planetary observations, prior to being established as a lawlike induction law
   description: |
     - The pre-law form before establishment as an induction law
+  essentialAttributes:
+    canonicalInstanceName: all_observed_planets_exhibit_elliptical_motion
+  accidentalAttributes:
+    definitionMethodStack:
+      all_observed_planets_exhibit_elliptical_motion: genus differentia definition
 
 - name: all_observed_planets_exhibit_elliptical_motion instanceOf general statement
   kind: relation
@@ -167,6 +219,11 @@
   definition: A specific instance of the induction principle — enumerative induction that justifies the passage from a list of particular positive observations to a general statement by simple enumeration of confirming cases, exemplified by Kepler's generalization from individual planetary positions to his first law
   description: |
     - Specifically the enumerative induction principle
+  essentialAttributes:
+    canonicalInstanceName: enumerative_induction_principle
+  accidentalAttributes:
+    definitionMethodStack:
+      enumerative_induction_principle: genus differentia definition
 
 - name: enumerative_induction_principle instanceOf induction principle
   kind: relation
@@ -198,22 +255,49 @@
   domain:
     - all_observed_planets_exhibit_elliptical_motion
   range:
-    - induction law
+    - kepler_first_law
 
 - name: inertia_observation_1
   kind: entity
   schema: observation_schema
   definition: Observation of a body at rest on a level, near-frictionless surface with zero net force, recording that it remains at rest
+  description: "- Observation of a body at rest on a level, near-frictionless surface with zero net force, recording that it remains at rest"
+  essentialAttributes:
+    canonicalInstanceName: inertia_observation_1
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      inertia_observation_1: genus differentia definition
 
 - name: inertia_observation_2
   kind: entity
   schema: observation_schema
   definition: Observation of a body sliding on a near-frictionless horizontal surface with zero net force, recording its uniform straight-line motion at constant speed
+  description: "- Observation of a body sliding on a near-frictionless horizontal surface with zero net force, recording its uniform straight-line motion at constant speed"
+  essentialAttributes:
+    canonicalInstanceName: inertia_observation_2
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      inertia_observation_2: genus differentia definition
 
 - name: inertia_observation_3
   kind: entity
   schema: observation_schema
   definition: Observation of a ball rolling down successively shallower inclined planes, extrapolating that as the slope tends to zero the acceleration tends to zero and the motion approaches uniform straight-line motion
+  description: "- Observation of a ball rolling down successively shallower inclined planes, extrapolating that as the slope tends to zero the acceleration tends to zero and the motion approaches uniform straight-line motion"
+  essentialAttributes:
+    canonicalInstanceName: inertia_observation_3
+    bearsOnTruth: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      inertia_observation_3: genus differentia definition
 
 - name: inertia_observation_1 instanceOf observation
   kind: relation
@@ -245,6 +329,14 @@
   definition: Newton's first law of motion — the principle of inertia — every body perseveres in its state of rest, or of uniform motion in a straight line, unless it is compelled to change that state by forces impressed upon it, as induced from Galileo's inclined-plane observations and codified by Isaac Newton in the Principia (1687)
   description: |
     - Established through enumerative induction from observations of force-free motion
+  essentialAttributes:
+    canonicalInstanceName: the Law of Inertia
+    isEvidentiallySupported: true
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      the Law of Inertia: genus differentia definition
 
 - name: the Law of Inertia instanceOf induction law
   kind: relation
@@ -260,7 +352,7 @@
   domain:
     - the Law of Inertia
   range:
-    - observation
+    - inertia_observation_1
 
 - name: the Law of Inertia hasObservation inertia_observation_2
   kind: relation
@@ -268,7 +360,7 @@
   domain:
     - the Law of Inertia
   range:
-    - observation
+    - inertia_observation_2
 
 - name: the Law of Inertia hasObservation inertia_observation_3
   kind: relation
@@ -276,7 +368,7 @@
   domain:
     - the Law of Inertia
   range:
-    - observation
+    - inertia_observation_3
 
 - name: the Law of Inertia appliesInferencePrinciple induction principle
   kind: relation
@@ -290,6 +382,12 @@
   kind: entity
   schema: entity_schema
   definition: A general statement — "all bodies preserve their state of rest or of uniform straight-line motion unless acted upon by a net force" — inferred by enumerative induction from the particular inertial observations, prior to being established as the Law of Inertia
+  description: '- A general statement — "all bodies preserve their state of rest or of uniform straight-line motion unless acted upon by a net force" — inferred by enumerative induction from the particular inertial observations, prior to being established as the Law of Inertia'
+  essentialAttributes:
+    canonicalInstanceName: all_bodies_preserve_their_state_of_motion
+  accidentalAttributes:
+    definitionMethodStack:
+      all_bodies_preserve_their_state_of_motion: genus differentia definition
 
 - name: all_bodies_preserve_their_state_of_motion instanceOf general statement
   kind: relation
@@ -305,4 +403,36 @@
   domain:
     - all_bodies_preserve_their_state_of_motion
   range:
-    - induction law
+    - the Law of Inertia
+
+- name: kepler_first_law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - kepler_first_law
+  range:
+    - truth
+
+- name: kepler_first_law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - kepler_first_law
+  range:
+    - observational ground
+
+- name: the Law of Inertia hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - the Law of Inertia
+  range:
+    - truth
+
+- name: the Law of Inertia hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - the Law of Inertia
+  range:
+    - observational ground

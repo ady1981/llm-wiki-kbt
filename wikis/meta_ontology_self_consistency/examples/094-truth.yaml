@@ -1,17 +1,38 @@
-- name: truth of the sky proposition
+- name: the sky is blue proposition
   kind: entity
-  schema: truth_schema
-  definition: The truth of the proposition that the sky is blue — its being in accord with fact or reality
+  schema: proposition_schema
+  definition: The proposition that the sky is blue
   description: |
-    - A property borne by a proposition when it corresponds to reality
+    - An atomic proposition whose truth status is directly verifiable
   essentialAttributes:
-    isSpatiotemporal: false
-    correspondsToReality: true
+    isPropositionalAtomic: true
+    canonicalInstanceName: the sky is blue proposition
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      the sky is blue proposition: genus differentia definition
 
-- name: truth of the sky proposition instanceOf truth
+- name: the sky is blue proposition instanceOf proposition
   kind: relation
   schema: instanceOf_schema
   domain:
-    - truth of the sky proposition
+    - the sky is blue proposition
+  range:
+    - proposition
+
+- name: the sky is blue proposition hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - the sky is blue proposition
   range:
     - truth
+
+- name: the sky is blue proposition hasTruthGround direct ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - the sky is blue proposition
+  range:
+    - direct ground

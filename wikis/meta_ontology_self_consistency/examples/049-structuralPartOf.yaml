@@ -4,6 +4,11 @@
   definition: The rigid main structure of a bicycle connecting the wheels, handlebars, saddle, and pedals
   description: |
     - An essential constituent: a bicycle cannot function as a bicycle without its frame
+  essentialAttributes:
+    canonicalInstanceName: bicycle frame
+  accidentalAttributes:
+    definitionMethodStack:
+      bicycle frame: genus differentia definition
 
 - name: bicycle
   kind: entity
@@ -11,6 +16,11 @@
   definition: A two-wheeled vehicle propelled by pedals, structured around its frame
   description: |
     - The whole cannot function or exist as a bicycle without its structural parts
+  essentialAttributes:
+    canonicalInstanceName: bicycle
+  accidentalAttributes:
+    definitionMethodStack:
+      bicycle: genus differentia definition
 
 - name: bicycle frame structuralPartOf bicycle
   kind: relation
@@ -31,3 +41,23 @@
     - bicycle frame
   whole:
     - bicycle
+
+- name: bicycle subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - bicycle
+  range:
+    - concrete
+  superclass:
+    - concrete
+
+- name: bicycle frame subclassOf concrete
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - bicycle frame
+  range:
+    - concrete
+  superclass:
+    - concrete
