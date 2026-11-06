@@ -1,0 +1,63 @@
+# Example from Chapter XXII of Chelpanov's 1915 textbook (hypotheses in the
+# sciences of society): the hypothesis about the origin of a people (the
+# Varangians) and the hypotheses of a judicial investigation constructed from
+# fragmentary testimony; instances of `hypothesis`.
+
+- name: Varangians origin hypothesis
+  kind: entity
+  schema: NSEntity_schema
+  definition: The hypothesis about the origin of a people — the textbook's example of the hypothetical method applied in the sciences of society and history.
+  description: |
+    - The hypothetical method is used in the natural sciences and in the sciences of society — in history, the history of culture, linguistics and the history of literature
+    - Related wiki entities: `hypothesis`, `scientific hypothesis`
+  essentialAttributes:
+    canonicalInstanceName: Varangians origin hypothesis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например гипотеза о происхождении того или другого народа (о происхождении варягов), гипотеза о принадлежности сочинения тому или другому автору."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2259
+  accidentalAttributes:
+    definitionMethodStack:
+      Varangians origin hypothesis: descriptive definition
+
+- name: Varangians origin hypothesis instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Varangians origin hypothesis
+  range:
+    - hypothesis
+
+- name: judicial investigation hypothesis
+  kind: entity
+  schema: NSEntity_schema
+  definition: The hypothesis of a judicial investigation — from fragmentary testimony we construct a certain picture of the event by various additions and then see whether our supposition is justified by this or that data — the textbook's example of hypothesis in judicial proceedings.
+  description: |
+    - The same procedure is used for the hypothesis about the authorship of a work
+    - A hypothesis has always only a greater or lesser degree of probability; the probability can turn into certainty when it is proved that the hypothesis is the only explanation of a phenomenon, or when its conclusions agree with other recognized propositions — a proven hypothesis is called a theory
+    - Related wiki entities: `hypothesis`, `hypothesis verification`, `theory`
+  essentialAttributes:
+    canonicalInstanceName: judicial investigation hypothesis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Гипотеза употребляется также в судебных разбирательствах. На основании свидетельских показаний, которые имеют отрывочный характер, мы при помощи различных дополнений строим известную картину происшествия. Затем смотрим, оправдывается ли наше предположение теми или другими данными."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2259
+  accidentalAttributes:
+    definitionMethodStack:
+      judicial investigation hypothesis: descriptive definition
+
+- name: judicial investigation hypothesis instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - judicial investigation hypothesis
+  range:
+    - hypothesis

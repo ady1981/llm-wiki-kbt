@@ -1,0 +1,34 @@
+# Example from Chapter XX of Chelpanov's 1915 textbook (method of agreement,
+# letter scheme): antecedents ABCDE and consequents abcde — A with B and C
+# gives a b c, A with D and E gives a d e, so B, C, D, E drop out and A alone
+# remains as the cause of a; instance of `method of similarity`.
+
+- name: method of agreement ABCDE letter scheme
+  kind: entity
+  schema: NSEntity_schema
+  definition: The letter scheme of the method of agreement — antecedents ABCDE and consequents abcde, where A combined with B and C produces a b c and A combined with D and E produces a d e — the textbook's symbolic illustration of the method's rule.
+  description: |
+    - Neither B, C, D nor E can be the cause of a, since a arises in the first case without D and E and in the second without B and C; only A remains
+    - The rule: if two or more cases of the phenomenon under investigation have only one circumstance in common, that circumstance — in which all the cases agree — is the cause of the given phenomenon
+    - Related wiki entities: `method of similarity`, `cause`, `effect`
+  essentialAttributes:
+    canonicalInstanceName: method of agreement ABCDE letter scheme
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Обозначим предшествующие буквами ABCDE, а последующие буквами abcde, и пусть a будет тем действием, причину которого нам нужно определить... Поэтому причиной а может быть только A."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2115
+  accidentalAttributes:
+    definitionMethodStack:
+      method of agreement ABCDE letter scheme: descriptive definition
+
+- name: method of agreement ABCDE letter scheme instanceOf method of similarity
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - method of agreement ABCDE letter scheme
+  range:
+    - method of similarity

@@ -1,0 +1,62 @@
+# Example from Chapter X of Chelpanov's 1915 textbook (subcontrariety I—O):
+# «некоторые люди мудры» and «некоторые (другие) люди не суть мудры» can both
+# be true; the falsity of one makes the other true; instances of the subcontrary
+# pair.
+
+- name: some men are wise judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «некоторые люди мудры» (I) — the textbook''s example of a subcontrary judgment: its truth leaves the truth of «некоторые (другие) люди не суть мудры» (O) possible, since some people are wise and others are not.'
+  description: |
+    - If I is false — «некоторые люди всеведущи» cannot be said — then O is true, because the contradictory E «ни один человек не есть всеведущ» is true and its subaltern O follows
+    - Two subcontraries can both be true but cannot both be false
+    - Related wiki entities: `opposition inference`, `logical square`
+  essentialAttributes:
+    canonicalInstanceName: some men are wise judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если истинно суждение «некоторые люди мудры», то что сказать о суждении «некоторые (другие) люди не суть мудры»? Это суждение может быть истинным, потому что одни люди могут быть мудрыми, а другие — немудрыми."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 793
+  accidentalAttributes:
+    definitionMethodStack:
+      some men are wise judgment: descriptive definition
+
+- name: some men are wise judgment instanceOf particular affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some men are wise judgment
+  range:
+    - particular affirmative judgment
+
+- name: some men are not wise judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «некоторые (другие) люди не суть мудры» (O) — the subcontrary of «некоторые люди мудры»: the two can be true at the same time, one does not exclude the other.'
+  description: |
+    - If O is false — «некоторые люди не суть смертны» cannot be said — then I «некие люди смертны» is true, following from the true contradictory «все люди смертны»
+  essentialAttributes:
+    canonicalInstanceName: some men are not wise judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы скажем, что «некоторые люди не суть искренни», то мы в то же время можем предполагать, что «некоторые люди суть искренни»; одно суждение не исключает другого. Таким образом, суждения I и O могут быть в одно и то же время истинными."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 793
+  accidentalAttributes:
+    definitionMethodStack:
+      some men are not wise judgment: descriptive definition
+
+- name: some men are not wise judgment instanceOf particular negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some men are not wise judgment
+  range:
+    - particular negative judgment

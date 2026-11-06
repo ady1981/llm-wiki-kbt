@@ -1,0 +1,63 @@
+# Review question of Chapter XXV of Chelpanov's 1915 textbook: «В каких двух
+# случаях употребляется метод в научном мышлении?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text and the classical
+# tradition, as a `solution` instance.
+
+- name: chapter 25 two cases of method in science question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXV review question of the 1915 textbook: «В каких двух случаях употребляется метод в научном мышлении?»'
+  description: |
+    - A repetition question of Chapter XXV «О доказательстве, методе и системе»; the excerpt used here breaks off before the sections on method and system, so the answer draws on the classical logical tradition the chapter belongs to
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 25 two cases of method in science question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В каких двух случаях употребляется метод в научном мышлении?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2389
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 two cases of method in science question: descriptive definition
+
+- name: chapter 25 two cases of method in science question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 two cases of method in science question
+  range:
+    - problem
+
+- name: chapter 25 two cases of method in science answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXV review question «В каких двух случаях употребляется метод в научном мышлении?»: in the discovery of truths and in their exposition — the same method (analytic, synthetic, inductive or deductive) is used when the investigator seeks new knowledge, and again when the knowledge obtained is expounded as a system; in the classical tradition these two applications are correlative, the method of discovery becoming the method of exposition.'
+  description: |
+    - The excerpt used here ends with the questions of Chapter XXV before the sections on method and system, so the fuller treatment lies beyond the fragment; the answer rests on the distinction between investigation and exposition with which the chapter operates — harking back to the definition of proof and to the analytic and synthetic methods: the judge and the moralist seek causes (analysis), the legislator and the pedagogue foresee consequences (synthesis)
+    - Related wiki entities: `scientific method`, `analysis`, `synthesis`, `system`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 25 two cases of method in science answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Аналитический метод исследования мы употребляем тогда, когда мы ищем причины данных действий. Судья, моралист и др., которые ищут причины известных действий, употребляют метод аналитический; законодатель, политик, педагог, которые стараются предусмотреть действия известных причин, должны идти путём синтетическим."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2373
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 two cases of method in science answer: descriptive definition
+
+- name: chapter 25 two cases of method in science answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 two cases of method in science answer
+  range:
+    - solution

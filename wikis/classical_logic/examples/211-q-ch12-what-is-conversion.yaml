@@ -1,0 +1,63 @@
+# Review question of Chapter XII of Chelpanov's 1915 textbook: «Что такое
+# обращение?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 12 what is conversion question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XII review question of the 1915 textbook: «Что такое обращение?»'
+  description: |
+    - A repetition question of Chapter XII «О непосредственных умозаключениях», section «III. Обращение (conversio)»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 12 what is conversion question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое обращение?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 981
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 what is conversion question: descriptive definition
+
+- name: chapter 12 what is conversion question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 what is conversion question
+  range:
+    - problem
+
+- name: chapter 12 what is conversion answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XII review question «Что такое обращение?»: conversion (обращение, conversio) is the process in which the subject takes the place of the predicate and the predicate the place of the subject.'
+  description: |
+    - Conversion by limitation (conversio per limitationem, per accidens) changes the quantity of the judgment; simple or pure conversion (conversio simplex) preserves it
+    - The theory of conversions has practical significance: it exposes the standing tendency to convert universal affirmative judgments without limitation, as from «все великие люди имеют большие черепа» to «все, имеющие большой череп, суть великие люди»
+    - Related wiki entities: `conversion`, `simple conversion`, `conversion by limitation`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 12 what is conversion answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "III. Обращение (conversio). В этом процессе происходит перемещение подлежащего на место сказуемого, и наоборот."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 941
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 what is conversion answer: descriptive definition
+
+- name: chapter 12 what is conversion answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 what is conversion answer
+  range:
+    - solution

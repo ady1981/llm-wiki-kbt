@@ -1,0 +1,63 @@
+# Review question of Chapter XI of Chelpanov's 1915 textbook: «Что называется
+# законами мышления?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 11 what are laws of thought question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XI review question of the 1915 textbook: «Что называется законами мышления?»'
+  description: |
+    - A repetition question of Chapter XI «О законах мышления», section «Понятие закона мышления»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 11 what are laws of thought question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что называется законами мышления?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 875
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 what are laws of thought question: descriptive definition
+
+- name: chapter 11 what are laws of thought question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 what are laws of thought question
+  range:
+    - problem
+
+- name: chapter 11 what are laws of thought answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XI review question «Что называется законами мышления?»: laws of thought are the laws thinking must obey in order to be logical, i.e. true — not descriptions of how thinking actually proceeds but requirements that thought must follow.'
+  description: |
+    - Psychology, like natural science, formulates general propositions describing how thinking actually proceeds — laws of thought in the sense of laws of nature; the logical laws of thought instead express how the thinking that attains truth ought to proceed
+    - The laws are used unconsciously rather than applied deliberately, but this does not deprive them of their normative character
+    - Related wiki entities: `logical law`, `law of identity`, `law of contradiction`, `law of excluded middle`, `law of sufficient reason`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 11 what are laws of thought answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Под законами мышления понимаются такие законы, которым наше мышление должно подчиняться для того, чтобы оно было логическим, т.е. истинным.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 835
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 what are laws of thought answer: descriptive definition
+
+- name: chapter 11 what are laws of thought answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 what are laws of thought answer
+  range:
+    - solution

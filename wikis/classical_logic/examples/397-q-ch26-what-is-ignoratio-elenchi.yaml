@@ -1,0 +1,63 @@
+# Review question of Chapter XXVI of Chelpanov's 1915 textbook: «Что такое
+# ignoratio elenchi?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 26 what is ignoratio elenchi question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXVI review question of the 1915 textbook: «Что такое ignoratio elenchi?»'
+  description: |
+    - A repetition question of Chapter XXVI «О логических ошибках», section «Ошибки дедукции»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 26 what is ignoratio elenchi question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое ignoratio elenchi?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2437
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 what is ignoratio elenchi question: descriptive definition
+
+- name: chapter 26 what is ignoratio elenchi question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 what is ignoratio elenchi question
+  range:
+    - problem
+
+- name: chapter 26 what is ignoratio elenchi answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXVI review question «Что такое ignoratio elenchi?»: the error of proving not what was required to be proved — a substitution of the thesis; the elenchus means the refutation of an argument, and ignoratio elenchi means not knowing the syllogism by which the opponent can be refuted.'
+  description: |
+    - Example: instead of proving that something is unjust in the moral sense, one proves that it is unjust in the juridical sense — something different, though similar
+    - A related error is proving what is different in kind from the required thesis (μετάβασις εἰς ἄλλο γένος, переход в другой род)
+    - Related wiki entities: `substitution of thesis`, `metabasis eis allo genos error`, `thesis`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 26 what is ignoratio elenchi answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если доказывается не то, что требовалось доказать, то такая подмена тезиса называется ignoratio elenchi (elenchus означает опровержение какого-либо аргумента, а ignoratio elenchi означает незнание того силлогизма, которым можно опровергнуть противника)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2403
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 what is ignoratio elenchi answer: descriptive definition
+
+- name: chapter 26 what is ignoratio elenchi answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 what is ignoratio elenchi answer
+  range:
+    - solution

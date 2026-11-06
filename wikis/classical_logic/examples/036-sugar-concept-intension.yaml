@@ -1,0 +1,34 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (content of a
+# concept): the content of «сахар» is the totality of its features (sweet,
+# white, rough, heavy), and it varies with the point of view — a chemist
+# thinks one content, a non-chemist another; instance of `concept intension`.
+
+- name: intension of the sugar concept
+  kind: entity
+  schema: concept_intension_schema
+  definition: The content of the concept «сахар» — the sum of the features thought in it (sweet, white, rough, having weight) — the textbook's example of the intension of a concept.
+  description: |
+    - The content of a concept is the sum of its features, so every concept can be decomposed into the features belonging to it
+    - The content can vary with the adopted point of view and the extent of knowledge: in «сахар» a chemist thinks one content and a non-chemist another
+  essentialAttributes:
+    determinesConceptExtension: true
+    canonicalInstanceName: intension of the sugar concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, в понятии «сахар» мыслятся признаки: сладкий, белый, шероховатый, имеющий тяжесть и т.д.; эти признаки в совокупности и составляют содержание понятия «сахар»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 142
+  accidentalAttributes:
+    definitionMethodStack:
+      intension of the sugar concept: descriptive definition
+
+- name: intension of the sugar concept instanceOf concept intension
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - intension of the sugar concept
+  range:
+    - concept intension

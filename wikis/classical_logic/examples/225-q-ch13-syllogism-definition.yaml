@@ -1,0 +1,63 @@
+# Review question of Chapter XIII of Chelpanov's 1915 textbook: «Как
+# определяется силлогизм?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 13 syllogism definition question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIII review question of the 1915 textbook: «Как определяется силлогизм?»'
+  description: |
+    - A repetition question of Chapter XIII «Дедуктивные умозаключения. Силлогизм», section «Определение силлогизма»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 13 syllogism definition question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как определяется силлогизм?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1162
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 13 syllogism definition question: descriptive definition
+
+- name: chapter 13 syllogism definition question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 13 syllogism definition question
+  range:
+    - problem
+
+- name: chapter 13 syllogism definition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIII review question «Как определяется силлогизм?»: a syllogism is a form of inference in which a third judgment necessarily follows from two judgments, one of the two given judgments being universal affirmative or universal negative; the syllogism is an inference from the general.'
+  description: |
+    - The resulting judgment will in no case be more general than the judgments from which it is derived; e.g. from «Все растения суть организмы» and «Сосны суть растения» follows «сосны суть организмы»
+    - Deductive inferences take the form of the syllogism
+    - Related wiki entities: `syllogism`, `categorical syllogism`, `deductive argument`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 13 syllogism definition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Силлогизм есть такая форма умозаключения, в которой из двух суждений необходимо вытекает третье, причём одно из двух данных суждений является обще-утвердительным или обще-отрицательным.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 987
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 13 syllogism definition answer: descriptive definition
+
+- name: chapter 13 syllogism definition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 13 syllogism definition answer
+  range:
+    - solution

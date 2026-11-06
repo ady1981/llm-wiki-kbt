@@ -1,0 +1,63 @@
+# Review task of Chapter XXII of Chelpanov's 1915 textbook: «Объясните на
+# примере сущность гипотезы.» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 22 explain hypothesis by example task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXII review task of the 1915 textbook: «Объясните на примере сущность гипотезы.»'
+  description: |
+    - A repetition task of Chapter XXII «О гипотезе», section «Определение гипотезы»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 22 explain hypothesis by example task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Объясните на примере сущность гипотезы.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2263
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 22 explain hypothesis by example task: descriptive definition
+
+- name: chapter 22 explain hypothesis by example task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 22 explain hypothesis by example task
+  range:
+    - problem
+
+- name: chapter 22 explain hypothesis by example answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXII review task «Объясните на примере сущность гипотезы»: the hypothesis of universal gravitation — «все тела притягиваются друг к другу с силой, зависящею от их масс и от расстояния между ними» — from which two consequences are derived: all bodies must fall to the earth, and the Moon, being a body, must strive to fall to the Earth while centrifugal force makes it fly along the tangent to its orbit.'
+  description: |
+    - The first consequence is checked against the facts: the half-pound weight rising on the scales and the cork rising in water are pushed up by a body striving downward more strongly; steam and smoke rise only being lighter than the surrounding air — so all bodies do strive to fall to the earth, contrary to Aristotle's view of light and heavy things
+    - The second consequence is checked by computation: Newton showed that if gravitation is as he supposed, the Moon must traverse exactly the path it actually traverses, and the planets must revolve about the Sun as they do; both consequences correspond to reality, so the hypothesis agrees with the facts, explains them and is proved by them
+    - Related wiki entities: `scientific hypothesis`, `hypothesis verification`, `law of nature`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 22 explain hypothesis by example answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Мы вывели два следствия из гипотезы всеобщего тяготения (падение тел, движение тел), и оказалось, что оба эти следствия соответствуют действительности. Эта гипотеза, следовательно, совершенно согласна с фактами; она объясняет эти последние, а следовательно, доказывается этими последними."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2247
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 22 explain hypothesis by example answer: descriptive definition
+
+- name: chapter 22 explain hypothesis by example answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 22 explain hypothesis by example answer
+  range:
+    - solution

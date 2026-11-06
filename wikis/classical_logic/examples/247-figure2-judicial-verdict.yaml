@@ -1,0 +1,42 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (cognitive value of
+# figure 2): judicial verdicts are built on figure 2 — «Этот смертельный удар
+# нанесён человеком, обладающим огромной силой. Обвиняемый не есть человек,
+# обладающий огромной силой. Обвиняемый не нанёс смертельного удара»; instance
+# of `categorical syllogism` and `second figure`.
+
+- name: judicial verdict figure 2 syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The syllogism «Этот смертельный удар нанесён человеком, обладающим огромной силой (A). Обвиняемый не есть человек, обладающий огромной силой (E). Обвиняемый не нанёс смертельного удара (E)» — the textbook's example that judicial verdicts are constructed on figure 2.
+  description: |
+    - Figure 2 rejects false subsumptions, which is exactly the task of a verdict that acquits the accused of the charged act
+    - Related wiki entities: `second figure`, `syllogism mood`
+  essentialAttributes:
+    canonicalInstanceName: judicial verdict figure 2 syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Юридические приговоры строятся по этой фигуре. Например: A: Этот смертельный удар нанесён человеком, обладающим огромной силой. E: Обвиняемый не есть человек, обладающий огромной силой. E: Обвиняемый не нанёс смертельного удара."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1430
+  accidentalAttributes:
+    definitionMethodStack:
+      judicial verdict figure 2 syllogism: descriptive definition
+
+- name: judicial verdict figure 2 syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - judicial verdict figure 2 syllogism
+  range:
+    - categorical syllogism
+
+- name: judicial verdict figure 2 syllogism instanceOf second figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - judicial verdict figure 2 syllogism
+  range:
+    - second figure

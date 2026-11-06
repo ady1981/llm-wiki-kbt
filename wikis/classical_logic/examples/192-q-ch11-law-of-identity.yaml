@@ -1,0 +1,63 @@
+# Review question of Chapter XI of Chelpanov's 1915 textbook: «Как
+# формулируется закон тождества?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 11 formulation of the law of identity question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XI review question of the 1915 textbook: «Как формулируется закон тождества?»'
+  description: |
+    - A repetition question of Chapter XI «О законах мышления», section «Закон тождества»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 11 formulation of the law of identity question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как формулируется закон тождества?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 875
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 formulation of the law of identity question: descriptive definition
+
+- name: chapter 11 formulation of the law of identity question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 formulation of the law of identity question
+  range:
+    - problem
+
+- name: chapter 11 formulation of the law of identity answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XI review question «Как формулируется закон тождества?»: «A есть A» — every object is what it is; the law demands that in the process of thinking every thought thing or representation of it, symbolically A, keep its identity and be thought with the same content as at first.'
+  description: |
+    - What we think about a thing at a given moment we must also think later — with the same content; logical thought could not be realized if, having said that A is B, I thought of something other than A on repeating the judgment
+    - The textbook's illustration is the judgment «поваренная соль состоит из хлора и натрия», which must be repeated thinking of the very same salt
+    - Related wiki entities: `law of identity`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 11 formulation of the law of identity answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Закон тождества можно формулировать: «A есть A», т.е. всякий предмет есть то, что он есть."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 841
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 formulation of the law of identity answer: descriptive definition
+
+- name: chapter 11 formulation of the law of identity answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 formulation of the law of identity answer
+  range:
+    - solution

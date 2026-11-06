@@ -1,0 +1,63 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Какие понятия
+# называются противоречащими? Приведите примеры.» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 4 contradictory concepts question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Какие понятия называются противоречащими? Приведите примеры.»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями», section on contradictory concepts (contradictoriae)
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 contradictory concepts question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие понятия называются противоречащими? Приведите примеры.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 contradictory concepts question: descriptive definition
+
+- name: chapter 4 contradictory concepts question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 contradictory concepts question
+  range:
+    - problem
+
+- name: chapter 4 contradictory concepts answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Какие понятия называются противоречащими?»: contradictory concepts (contradictoriae) are a concept A and a concept B of which nothing is known except that it is not A; the second term is obtained by adding the negative particle «не» to the first.'
+  description: |
+    - Example: «белый» and «небелый»; unlike the contrary «чёрный», which has a fully definite content, the content of «небелый» is indefinite — it may stand for red, green, blue and even big, beautiful, kind
+    - Symbolically A is a circle and the contradictory B is placed anywhere outside the circle; B is a negative or indefinite concept
+    - Related wiki entities: `negative concept`, `positive concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 contradictory concepts answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Если мы имеем какое-нибудь понятие A и другое понятие B, относительно которого известно только то, что оно не есть A, то такие понятия называются противоречащими (contradictoriae).
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 242
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 contradictory concepts answer: descriptive definition
+
+- name: chapter 4 contradictory concepts answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 contradictory concepts answer
+  range:
+    - solution

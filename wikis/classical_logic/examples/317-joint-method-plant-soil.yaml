@@ -1,0 +1,33 @@
+# Example from Chapter XX of Chelpanov's 1915 textbook (joint method of
+# similarity and difference): a plant grows in abundance constantly on one
+# soil and on no other, so the soil (its chemical components) is concluded to
+# be the cause; instance of `joint method of similarity and difference`.
+
+- name: plant and soil joint method case
+  kind: entity
+  schema: NSEntity_schema
+  definition: The reasoning by which, noticing that a certain plant constantly grows in abundance on one soil and on no other, we conclude that the soil — i.e. some chemical components of it — is the cause of the plant's growth; the textbook's example of the joint method, the combination of the method of similarity with the method of difference.
+  description: |
+    - The joint method compares the cases where the phenomenon occurs (agreeing in one circumstance) with the cases where it does not (differing in that same circumstance)
+    - Related wiki entities: `joint method of similarity and difference`, `method of similarity`, `method of difference`
+  essentialAttributes:
+    canonicalInstanceName: plant and soil joint method case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Соединение метода сходства с методом разницы называется соединённым методом. Его можно пояснить при помощи следующего примера. Я заметил, что какое-нибудь растение находится постоянно в изобилии на какой-нибудь почве, но в то же время я нахожу, что оно не растёт ни на какой другой почве. Отсюда я делаю заключение, что причиной произрастания данного растения является именно почва."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2131
+  accidentalAttributes:
+    definitionMethodStack:
+      plant and soil joint method case: descriptive definition
+
+- name: plant and soil joint method case instanceOf joint method of similarity and difference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - plant and soil joint method case
+  range:
+    - joint method of similarity and difference

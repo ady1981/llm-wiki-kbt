@@ -1,0 +1,62 @@
+# Review question of Chapter XI of Chelpanov's 1915 textbook: «Какие
+# существуют законы мышления?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 11 which laws of thought exist question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XI review question of the 1915 textbook: «Какие существуют законы мышления?»'
+  description: |
+    - A repetition question of Chapter XI «О законах мышления», section «Понятие закона мышления»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 11 which laws of thought exist question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие существуют законы мышления?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 875
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 which laws of thought exist question: descriptive definition
+
+- name: chapter 11 which laws of thought exist question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 which laws of thought exist question
+  range:
+    - problem
+
+- name: chapter 11 which laws of thought exist answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XI review question «Какие существуют законы мышления?»: ordinarily four laws of thought are recognized — the law of identity, the law of contradiction, the law of excluded middle and the law of sufficient reason.'
+  description: |
+    - The law of identity applies chiefly to concepts and representations; when we begin to combine representations into judgments, the other three laws become necessary
+    - Related wiki entities: `law of identity`, `law of contradiction`, `law of excluded middle`, `law of sufficient reason`, `logical law`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 11 which laws of thought exist answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Обыкновенно признают четыре закона мышления, именно: «закон тождества», «закон противоречия», «закон исключённого третьего» и «закон достаточного основания»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 837
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 which laws of thought exist answer: descriptive definition
+
+- name: chapter 11 which laws of thought exist answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 which laws of thought exist answer
+  range:
+    - solution

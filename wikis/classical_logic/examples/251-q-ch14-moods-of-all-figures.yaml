@@ -1,0 +1,64 @@
+# Review task of Chapter XIV of Chelpanov's 1915 textbook: «Перечислите
+# модусы всех четырёх фигур.» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 14 moods of all figures task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIV review task of the 1915 textbook: «Перечислите модусы всех четырёх фигур.»'
+  description: |
+    - A repetition task of Chapter XIV «Силлогизм. Фигуры и модусы силлогизма», section «Фигуры и модусы силлогизма»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 14 moods of all figures task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Перечислите модусы всех четырёх фигур.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1454
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 14 moods of all figures task: descriptive definition
+
+- name: chapter 14 moods of all figures task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 14 moods of all figures task
+  range:
+    - problem
+
+- name: chapter 14 moods of all figures answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIV review task «Перечислите модусы всех четырёх фигур»: the 19 valid moods — figure 1 Barbara, Celarent, Darii, Ferio; figure 2 Cesare, Camestres, Festino, Baroko; figure 3 Darapti, Disamis, Datisi, Felapton, Bokardo, Ferison; figure 4 Bramantip, Camenes, Dimaris, Fesapo, Fresison.'
+  description: |
+    - The mnemonic hexameter: Barbara, Celarent, Darii, Ferioque prioris; Cesare, Camestres, Festino, Baroko, sekundae; Tertia Darapti, Disamis, Datisi, Felapton, Bokardo, Ferison habet; Quarta insuper addit Bramantip, Camenes, Dimaris, Fesapo, Fresison
+    - The vowels of each name give the quality and quantity of the major premise, the minor premise and the conclusion (Barbara = AAA, Celarent = EAE); the initial consonant shows the mood of figure 1 to which the mood reduces, and s, p, m, k encode the reduction operations
+    - The moods are obtained from the 11 valid combinations (AAA, AAI, AEE, AEO, AII, AOO, EAE, EAO, EIO, IAI, OAO) run through the four figures, minus the 5 combinations giving weakened conclusions
+    - Related wiki entities: `syllogism mood`, `first figure`, `second figure`, `third figure`, `fourth figure`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 14 moods of all figures answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Barbara, Celarent, Darii, Ferioque prioris; Cesare, Camestres, Festino, Baroko, sekundae; Tertia Darapti, Disamis, Datisi, Felapton, Bokardo, Ferison habet; Quarta insuper addit Bramantip, Camenes, Dimaris, Fesapo, Fresison."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1232
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 14 moods of all figures answer: enumerative definition
+
+- name: chapter 14 moods of all figures answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 14 moods of all figures answer
+  range:
+    - solution

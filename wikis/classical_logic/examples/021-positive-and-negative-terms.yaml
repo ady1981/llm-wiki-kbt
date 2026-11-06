@@ -1,0 +1,59 @@
+# Example from Chapter II of Chelpanov's 1915 textbook (positive and negative
+# terms): «делимый» indicates the presence of a quality, «неделимый» its
+# absence; instances of `positive concept` and `negative concept`.
+
+- name: divisible concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «делимый» — the textbook's example of a positive term indicating that a quality is present in objects.
+  description: |
+    - Positive terms such as «красивый», «делимый», «конечный» indicate the presence of the designated qualities
+  essentialAttributes:
+    canonicalInstanceName: divisible concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, употребляя термины «красивый», «делимый», «конечный», мы хотим указать, что в предметах имеются налицо качества, обозначаемые этими словами."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 114
+  accidentalAttributes:
+    definitionMethodStack:
+      divisible concept: descriptive definition
+
+- name: divisible concept instanceOf positive concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - divisible concept
+  range:
+    - positive concept
+
+- name: indivisible concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «неделимый» — the textbook's example of a negative term indicating that the designated quality is absent in objects.
+  description: |
+    - Negative terms corresponding to the positive ones are «некрасивый», «неделимый», «бесконечный»; other examples are «вневременный», «сверхчувственный», «ненормальный», «беспечный», «бессмысленный»
+  essentialAttributes:
+    canonicalInstanceName: indivisible concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "соответствующие же им отрицательные термины «некрасивый», «неделимый», «бесконечный» будут означать, что указанные качества отсутствуют в предметах."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 114
+  accidentalAttributes:
+    definitionMethodStack:
+      indivisible concept: descriptive definition
+
+- name: indivisible concept instanceOf negative concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - indivisible concept
+  range:
+    - negative concept

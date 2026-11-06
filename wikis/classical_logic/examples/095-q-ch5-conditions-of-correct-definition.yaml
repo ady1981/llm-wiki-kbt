@@ -1,0 +1,62 @@
+# Review task of Chapter V of Chelpanov's 1915 textbook: «Перечислите условия
+# правильности определения.» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 5 conditions of correct definition task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter V review task of the 1915 textbook: «Перечислите условия правильности определения.»'
+  description: |
+    - A repetition task of Chapter V «Об определении»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 5 conditions of correct definition task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Перечислите условия правильности определения.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 328
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 conditions of correct definition task: descriptive definition
+
+- name: chapter 5 conditions of correct definition task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 conditions of correct definition task
+  range:
+    - problem
+
+- name: chapter 5 conditions of correct definition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter V review task «Перечислите условия правильности определения.»: four rules — 1. the definition must be commensurate (the volumes of the definiendum and the definiens identical); 2. the definition must not make a circle; 3. the definition must not be negative; 4. the definition must be clear.'
+  description: |
+    - Violations: too broad («лошадь есть домашнее животное») or too narrow («треугольник есть плоская прямолинейная фигура, имеющая три равные стороны») definitions break rule 1; «вращение есть движение вокруг оси» and idem per idem («свет есть то, чему присущ свет») break rule 2; «театр есть здание, не служащее для жилья» breaks rule 3; «архитектура есть застывшая музыка» and «эксцентричность есть своеобразная идиосинкразия» break rule 4
+    - Related wiki entities: `rule of commensurability`, `rule against circularity`, `rule against negative definition`, `rule of clarity`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 5 conditions of correct definition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Эти термины важны потому, что благодаря им мы можем указать те правила, при соблюдении которых получается правильное определение. Таких правил четыре.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 284
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 conditions of correct definition answer: descriptive definition
+
+- name: chapter 5 conditions of correct definition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 conditions of correct definition answer
+  range:
+    - solution

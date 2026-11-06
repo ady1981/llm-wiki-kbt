@@ -1,0 +1,63 @@
+# Review question of Chapter XVII of Chelpanov's 1915 textbook: «Что такое
+# сорит?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 17 what is a sorites question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVII review question of the 1915 textbook: «Что такое сорит?»'
+  description: |
+    - A repetition question of Chapter XVII «Сокращённые и сложные силлогизмы», section «Сориты»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 17 what is a sorites question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое сорит?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1985
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 17 what is a sorites question: descriptive definition
+
+- name: chapter 17 what is a sorites question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 17 what is a sorites question
+  range:
+    - problem
+
+- name: chapter 17 what is a sorites answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVII review question «Что такое сорит?»: a sorites (from the Greek σωρός — heap) is what results when, in joining several syllogisms for the smoothness of thought, some premises are omitted.'
+  description: |
+    - There are two kinds of sorites: the Aristotelian, in which the minor premise of each separate syllogism is dropped, and the Goclenian, in which the major premise is dropped
+    - Example: «Буцефал есть лошадь. Лошадь есть четвероногое. Четвероногое есть животное. Животное есть субстанция. Буцефал есть субстанция»
+    - Related wiki entities: `sorites`, `Aristotelian sorites`, `Goclenian sorites`, `polysyllogism`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 17 what is a sorites answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Иногда при соединении нескольких силлогизмов для плавности мысли мы можем пропускать некоторые посылки. В таком случае получается то, что называется соритом (от греч. σωρός — куча)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1946
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 17 what is a sorites answer: descriptive definition
+
+- name: chapter 17 what is a sorites answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 17 what is a sorites answer
+  range:
+    - solution

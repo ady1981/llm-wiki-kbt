@@ -1,0 +1,89 @@
+# Example from Chapter X of Chelpanov's 1915 textbook (contrariety A—E):
+# «все металлы суть элементы» vs «ни один металл не есть элемент»; the falsity
+# of «все бедняки порочны» does not license «ни один бедняк не порочен» — a
+# middle is always possible; instances of contrary judgments.
+
+- name: all metals are elements judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «все металлы суть элементы» (A) — the textbook''s example whose truth excludes its contrary «ни один металл не есть элемент»: if A is true, E is false.'
+  description: |
+    - Likewise, admitting E «ни один человек не всеведущ» as true leaves no right to assert A «все люди всеведущи»; from the truth of one contrary follows the falsity of the other
+  essentialAttributes:
+    canonicalInstanceName: all metals are elements judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если признать суждение A — «все металлы суть элементы» истинным, то никак нельзя допустить, что «ни один металл не есть элемент». Следовательно, если A истинно, то E ложно."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 773
+  accidentalAttributes:
+    definitionMethodStack:
+      all metals are elements judgment: descriptive definition
+
+- name: all metals are elements judgment instanceOf universal affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all metals are elements judgment
+  range:
+    - universal affirmative judgment
+
+- name: no metal is an element judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «ни один металл не есть элемент» (E) — the contrary of «все металлы суть элементы», which cannot be admitted when that A judgment is true.
+  description: |
+    - The converse does not hold: from the falsity of one contrary the truth of the other does not follow, because between them there can always be something middle
+  essentialAttributes:
+    canonicalInstanceName: no metal is an element judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если признать суждение A — «все металлы суть элементы» истинным, то никак нельзя допустить, что «ни один металл не есть элемент»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 773
+  accidentalAttributes:
+    definitionMethodStack:
+      no metal is an element judgment: descriptive definition
+
+- name: no metal is an element judgment instanceOf universal negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - no metal is an element judgment
+  range:
+    - universal negative judgment
+
+- name: all poor people are vicious judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «все бедняки порочны» (A) taken as false — the textbook's example that its falsity does not license the contrary E «ни один бедняк не порочен», since in reality some poor people may be vicious and some not.
+  description: |
+    - Similarly, denying «ни один алмаз не драгоценен» one may only assert «некоторые алмазы драгоценны», admitting at the same time that some diamonds are not precious
+    - Two contraries cannot both be true, but they can both be false
+  essentialAttributes:
+    canonicalInstanceName: all poor people are vicious judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём суждение A — «все бедняки порочны» — и признаем, что это суждение ложно. Можно ли в таком случае утверждать суждение E — «ни один бедняк не порочен»? Конечно, нельзя, потому что в действительности может оказаться, что только некоторые бедняки не порочны, а некоторые — порочны."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 775
+  accidentalAttributes:
+    definitionMethodStack:
+      all poor people are vicious judgment: descriptive definition
+
+- name: all poor people are vicious judgment instanceOf universal affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all poor people are vicious judgment
+  range:
+    - universal affirmative judgment

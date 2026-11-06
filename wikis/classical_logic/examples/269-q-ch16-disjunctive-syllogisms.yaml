@@ -1,0 +1,64 @@
+# Review question of Chapter XVI of Chelpanov's 1915 textbook: «Какие
+# силлогизмы мы называем разделительными и какие типы их мы различаем?» —
+# modeled as a `problem` instance; its answer, grounded in the chapter text,
+# as a `solution` instance.
+
+- name: chapter 16 disjunctive syllogisms question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVI review question of the 1915 textbook: «Какие силлогизмы мы называем разделительными и какие типы их мы различаем?»'
+  description: |
+    - A repetition question of Chapter XVI «Условные, разделительные и условно разделительные силлогизмы», sections «Modus ponendo tollens» and «Modus tollendo ponens»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 16 disjunctive syllogisms question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие силлогизмы мы называем разделительными и какие типы их мы различаем?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1824
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 16 disjunctive syllogisms question: descriptive definition
+
+- name: chapter 16 disjunctive syllogisms question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 16 disjunctive syllogisms question
+  range:
+    - problem
+
+- name: chapter 16 disjunctive syllogisms answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVI review question «Какие силлогизмы мы называем разделительными?»: disjunctive syllogisms are those whose major premise is a disjunctive judgment («A есть или B, или C, или D, или E»); there are two types — modus ponendo tollens and modus tollendo ponens.'
+  description: |
+    - In modus ponendo tollens the minor premise affirms one alternative and the conclusion denies the rest — the acute triangle is neither right-angled nor obtuse; in modus tollendo ponens the minor premise denies all the members except one, which the conclusion affirms — the triangle that is neither acute nor obtuse is right-angled
+    - The tollendo ponens type is used in geometry under the name of indirect proof
+    - Related wiki entities: `disjunctive syllogism`, `disjunctive-categorical syllogism`, `modus ponendo tollens`, `modus tollendo ponens`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 16 disjunctive syllogisms answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Разделительные силлогизмы называются так потому, что в одну из посылок их (именно в большую) входит разделительное суждение... Существуют следующие два типа разделительного силлогизма."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1666
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 16 disjunctive syllogisms answer: descriptive definition
+
+- name: chapter 16 disjunctive syllogisms answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 16 disjunctive syllogisms answer
+  range:
+    - solution

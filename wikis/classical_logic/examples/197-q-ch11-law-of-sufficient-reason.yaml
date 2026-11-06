@@ -1,0 +1,63 @@
+# Review question of Chapter XI of Chelpanov's 1915 textbook: «Как
+# формулируется закон достаточного основания?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 11 formulation of the law of sufficient reason question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XI review question of the 1915 textbook: «Как формулируется закон достаточного основания?»'
+  description: |
+    - A repetition question of Chapter XI «О законах мышления», section «Закон достаточного основания»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 11 formulation of the law of sufficient reason question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как формулируется закон достаточного основания?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 875
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 formulation of the law of sufficient reason question: descriptive definition
+
+- name: chapter 11 formulation of the law of sufficient reason question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 formulation of the law of sufficient reason question
+  range:
+    - problem
+
+- name: chapter 11 formulation of the law of sufficient reason answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XI review question «Как формулируется закон достаточного основания?»: «мы все должны мыслить на достаточном основании» (lex rationis sufficientis) — every thought, every judgment must have a definite logical justification.'
+  description: |
+    - If a judgment's truth is not immediately evident to us, we must find a ground (ratio) for it; some judgments rest on and are justified by others, as «погода изменится» rests on «барометрическое давление падает»
+    - Related wiki entities: `law of sufficient reason`, `truth ground`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 11 formulation of the law of sufficient reason answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Этот закон обыкновенно определяется так: «мы все должны мыслить на достаточном основании», т.е. всякая мысль, всякое суждение должно иметь определённое логическое обоснование."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 861
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 formulation of the law of sufficient reason answer: descriptive definition
+
+- name: chapter 11 formulation of the law of sufficient reason answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 formulation of the law of sufficient reason answer
+  range:
+    - solution

@@ -1,0 +1,64 @@
+# Review task of Chapter IX of Chelpanov's 1915 textbook: «Изобразите
+# символически отношение между подлежащим и сказуемым в суждениях A, E, I,
+# O.» — modeled as a `problem` instance; its answer, grounded in the chapter
+# text, as a `solution` instance.
+
+- name: chapter 9 symbolic representation of AEIO task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IX review task of the 1915 textbook: «Изобразите символически отношение между подлежащим и сказуемым в суждениях A, E, I, O.»'
+  description: |
+    - A repetition task of Chapter IX «Отношение между подлежащим и сказуемым. Их объемы»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 9 symbolic representation of AEIO task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Изобразите символически отношение между подлежащим и сказуемым в суждениях A, E, I, O.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 733
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 9 symbolic representation of AEIO task: descriptive definition
+
+- name: chapter 9 symbolic representation of AEIO task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 9 symbolic representation of AEIO task
+  range:
+    - problem
+
+- name: chapter 9 symbolic representation of AEIO answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IX review task «Изобразите символически отношение между подлежащим и сказуемым в суждениях A, E, I, O»: A — the circle S inside the circle P (or two coinciding circles for equipollent terms); E — two separate circles, one wholly outside the other; I — two intersecting circles with the common part shaded (or P as a part inside S); O — two intersecting circles with the part of S outside P shaded (or P inside S with the outer part of S shaded).'
+  description: |
+    - In A («все рыбы суть позвоночные») every fish enters the class of vertebrates, so S lies inside P; in E («ни одно насекомое не есть позвоночное») the classes are wholly separated
+    - In I («некоторые книги полезны») a part of S coincides with P; in O («некоторые книги не суть полезны») a part of S lies outside P; the shaded part always marks the portion of the subject the judgment speaks about
+    - Related wiki entities: `logical symbolism`, `universal affirmative judgment`, `universal negative judgment`, `particular affirmative judgment`, `particular negative judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 9 symbolic representation of AEIO answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если понятие S содержится в объёме понятия P, то символически мы можем это представить при помощи круга S, который находится внутри круга P."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 659
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 9 symbolic representation of AEIO answer: descriptive definition
+
+- name: chapter 9 symbolic representation of AEIO answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 9 symbolic representation of AEIO answer
+  range:
+    - solution

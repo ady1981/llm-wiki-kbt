@@ -1,0 +1,64 @@
+# Review question of Chapter VII of Chelpanov's 1915 textbook: «Какое
+# существует отношение между познанием и суждением?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 7 cognition and judgment question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VII review question of the 1915 textbook: «Какое существует отношение между познанием и суждением?»'
+  description: |
+    - A repetition question of Chapter VII «О суждении», section «Познание и суждение»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 7 cognition and judgment question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое существует отношение между познанием и суждением?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 550
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 cognition and judgment question: descriptive definition
+
+- name: chapter 7 cognition and judgment question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 cognition and judgment question
+  range:
+    - problem
+
+- name: chapter 7 cognition and judgment answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VII review question «Какое существует отношение между познанием и суждением?»: cognition is possible only where truth and falsity arise, and the question of truth and falsity arises only when a connection is established between concepts — that is, only in judgment.'
+  description: |
+    - With mere representations and concepts, without their connection, there is no cognition: the single word «дом» carries nothing true or false, while «дракон существует» asserts something true or false
+    - Judgment always deals with some objective reality
+    - Related wiki entities: `judgment`, `concept`, `representation`, `truth`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 7 cognition and judgment answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Познание может быть только в том случае, если мы имеем дело с истинностью или ложностью; а вопрос об истинности или ложности возникает только тогда, когда между понятиями устанавливается известная связь; это бывает именно тогда, когда мы судим о чём-нибудь.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 492
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 cognition and judgment answer: descriptive definition
+
+- name: chapter 7 cognition and judgment answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 cognition and judgment answer
+  range:
+    - solution

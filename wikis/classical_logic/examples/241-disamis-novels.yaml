@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Disamis, figure 3):
+# «Некоторые романы поучительны. Все романы суть вымышленные рассказы.
+# Некоторые вымышленные рассказы поучительны» — IAI; instance of
+# `categorical syllogism` and `third figure`.
+
+- name: novels instructive Disamis syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Disamis syllogism «Некоторые романы поучительны (I). Все романы суть вымышленные рассказы (A). Некоторые вымышленные рассказы поучительны (I)» — the textbook's illustration of the mood Disamis of the third figure.
+  description: |
+    - Disamis reduces to Darii of figure 1, as the initial D shows
+    - Related wiki entities: `syllogism mood`, `third figure`, `reduction of syllogism figures`
+  essentialAttributes:
+    canonicalInstanceName: novels instructive Disamis syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Disamis. I: Некоторые романы поучительны. A: Все романы суть вымышленные рассказы. I: Некоторые вымышленные рассказы поучительны."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1366
+  accidentalAttributes:
+    definitionMethodStack:
+      novels instructive Disamis syllogism: descriptive definition
+
+- name: novels instructive Disamis syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - novels instructive Disamis syllogism
+  range:
+    - categorical syllogism
+
+- name: novels instructive Disamis syllogism instanceOf third figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - novels instructive Disamis syllogism
+  range:
+    - third figure

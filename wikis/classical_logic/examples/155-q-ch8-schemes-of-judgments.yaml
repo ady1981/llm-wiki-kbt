@@ -1,0 +1,64 @@
+# Review question of Chapter VIII of Chelpanov's 1915 textbook: «Какова схема
+# суждений категорических, условных, разделительных?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 8 schemes of judgments question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VIII review question of the 1915 textbook: «Какова схема суждений категорических, условных, разделительных?»'
+  description: |
+    - A repetition question of Chapter VIII «Деление суждений», sections «Категорические суждения», «Условные, или гипотетические, суждения», «Разделительные суждения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 8 schemes of judgments question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какова схема суждений категорических, условных, разделительных?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 649
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 schemes of judgments question: descriptive definition
+
+- name: chapter 8 schemes of judgments question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 schemes of judgments question
+  range:
+    - problem
+
+- name: chapter 8 schemes of judgments answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VIII review question «Какова схема суждений категорических, условных, разделительных?»: categorical — «S есть P»; conditional — «Если A есть B, то C есть D»; disjunctive — «S есть или A, или B, или C» and «Или A, или B, или C есть P».'
+  description: |
+    - In the conditional judgment the first member is the ground (antecedens) and the second the consequence (consequens)
+    - In the first kind of disjunctive judgment there are several predicates for one subject, in the second several subjects for one predicate; conditional-disjunctive judgments combine the two: «Если A есть B, то C есть или D, или E, или F»
+    - Related wiki entities: `categorical judgment`, `conditional judgment`, `disjunctive judgment`, `antecedent`, `consequent`, `alternative`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 8 schemes of judgments answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Схема категорического суждения: S есть P... Схема условных суждений: Если A есть B, то C есть D... Разделительные суждения имеют двоякий вид: 1) S есть или A, или B, или C. 2) Или A, или B, или C есть P"
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 601
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 schemes of judgments answer: descriptive definition
+
+- name: chapter 8 schemes of judgments answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 schemes of judgments answer
+  range:
+    - solution

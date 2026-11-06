@@ -1,0 +1,64 @@
+# Review question of Chapter XIX of Chelpanov's 1915 textbook: «Что такое
+# законы природы и каковы их характерные особенности?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 19 laws of nature question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIX review question of the 1915 textbook: «Что такое законы природы и каковы их характерные особенности?»'
+  description: |
+    - A repetition question of Chapter XIX «Об индукции», section «Понятия законов природы»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 19 laws of nature question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое законы природы и каковы их характерные особенности?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2081
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 laws of nature question: descriptive definition
+
+- name: chapter 19 laws of nature question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 laws of nature question
+  range:
+    - problem
+
+- name: chapter 19 laws of nature answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIX review question «Что такое законы природы?»: laws of nature are propositions expressing a constant property or constant connection of phenomena; their essential features are universality and necessity.'
+  description: |
+    - Examples: «жидкость в сообщающихся сосудах находится на одном и том же уровне», «животные вдыхают кислород»; universality distinguishes a law from the description of a single fact, however correct — a law expresses properties common to a series or class of phenomena
+    - Necessity: «тело, лишённое опоры, будет падать» and «железо теплопроводно» are laws because the connection holds necessarily; a scientific generalization counted as a law ceases to be one as soon as a single case is found in which it does not apply
+    - Related wiki entities: `law of nature`, `law`, `uniformity of nature`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 19 laws of nature answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Это — предложения, которые выражают постоянное свойство или постоянную связь каких-нибудь явлений... Первой существенной чертой закона природы следует признать его всеобщность... Другая существенная черта в понятии закона — это необходимость.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2069
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 laws of nature answer: descriptive definition
+
+- name: chapter 19 laws of nature answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 laws of nature answer
+  range:
+    - solution

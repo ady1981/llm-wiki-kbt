@@ -1,0 +1,64 @@
+# Review question of Chapter XIV of Chelpanov's 1915 textbook: «Какое
+# различие, между фигурами в отношения познания?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 14 cognitive value of figures question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIV review question of the 1915 textbook: «Какое различие, между фигурами в отношения познания?»'
+  description: |
+    - A repetition question of Chapter XIV «Силлогизм. Фигуры и модусы силлогизма», section «Характеристика фигур»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 14 cognitive value of figures question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое различие, между фигурами в отношения познания?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1454
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 14 cognitive value of figures question: descriptive definition
+
+- name: chapter 14 cognitive value of figures question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 14 cognitive value of figures question
+  range:
+    - problem
+
+- name: chapter 14 cognitive value of figures answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIV review question «Какое различие между фигурами в отношении познания?»: figure 1 is the figure of subordination — it applies general positions (axioms, laws of nature, legal norms) to particular cases; figure 2 rejects false subsumptions; figure 3 rejects the imagined universality of judgments and proves exceptions to a general position; figure 4 is artificial and ordinarily not used.'
+  description: |
+    - Figure 1 examples subsume tigers under carnivorous animals; figure 2 examples refute the claims that a gas is oxygen, that a patient has fever, and support judicial verdicts; figure 3 proves by mercury that «все металлы твёрды» admits an exception
+    - The special rules: figure 1 — sit minor affirmans, nec major sit specialis; figure 2 — una negans esto, nec major sit specialis; figure 3 — sit minor affirmans, conclusio sit specialis
+    - Related wiki entities: `first figure`, `second figure`, `third figure`, `fourth figure`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 14 cognitive value of figures answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Эта фигура употребляется в тех случаях, когда нужно показать применение общих положений (аксиом, основоположений, законов природы, правовых норм и т.п.) к частным случаям; это есть фигура подчинения... посредством этой фигуры отвергаются ложные дедукции, или ложные подчинения... в фигуре 3 обыкновенно отвергается мнимая общность утвердительных и отрицательных суждений или доказывается исключение из общего положения... Фигура 4 имеет искусственный характер и обыкновенно не употребляется."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1410
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 14 cognitive value of figures answer: descriptive definition
+
+- name: chapter 14 cognitive value of figures answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 14 cognitive value of figures answer
+  range:
+    - solution

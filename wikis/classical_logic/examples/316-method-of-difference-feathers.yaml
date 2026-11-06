@@ -1,0 +1,35 @@
+# Example from Chapter XX of Chelpanov's 1915 textbook (method of difference):
+# light bodies — feathers, down, cotton wool — fall slower than other bodies;
+# removing the air in an exhausted glass vessel removes the inequality of
+# falling speed, so air resistance is its cause; instance of
+# `method of difference`.
+
+- name: falling bodies in vacuum method of difference case
+  kind: entity
+  schema: NSEntity_schema
+  definition: The determination of the cause of the unequal speed of falling bodies — feathers, down and cotton wool fall slower than other bodies, but in a glass vessel with the air pumped out they fall at the same speed as the others — the textbook's example of the method of difference.
+  description: |
+    - Since removing the air removed the inequality of falling speed, the air — more precisely the resistance of the air — is the cause of the inequality
+    - The method compares a case in which the phenomenon occurs with a case in which it does not: if the two cases share all circumstances except one, present only in the first, that circumstance is the cause or a necessary part of the cause
+    - Related wiki entities: `method of difference`, `joint method of similarity and difference`, `causality`
+  essentialAttributes:
+    canonicalInstanceName: falling bodies in vacuum method of difference case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если устранение воздуха повлекло за собой устранение неравенства скорости падения, то это значит, что воздух, точнее сопротивление воздуха, есть причина неравенства скорости падения."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2127
+  accidentalAttributes:
+    definitionMethodStack:
+      falling bodies in vacuum method of difference case: descriptive definition
+
+- name: falling bodies in vacuum method of difference case instanceOf method of difference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - falling bodies in vacuum method of difference case
+  range:
+    - method of difference

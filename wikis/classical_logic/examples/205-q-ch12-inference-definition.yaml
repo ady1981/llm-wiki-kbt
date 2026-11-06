@@ -1,0 +1,62 @@
+# Review question of Chapter XII of Chelpanov's 1915 textbook: «Как
+# определяется умозаключение?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 12 inference definition question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XII review question of the 1915 textbook: «Как определяется умозаключение?»'
+  description: |
+    - A repetition question of Chapter XII «О непосредственных умозаключениях», section «Определение умозаключения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 12 inference definition question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как определяется умозаключение?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 979
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 inference definition question: descriptive definition
+
+- name: chapter 12 inference definition question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 inference definition question
+  range:
+    - problem
+
+- name: chapter 12 inference definition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XII review question «Как определяется умозаключение?»: inference (умозаключение, рассуждение) is the derivation of a judgment from other judgments, which are then called premises (praemissae); the derivation of a new judgment is especially characteristic of it.'
+  description: |
+    - Inference is the most perfect logical construction; it arises from judgments in such a way that from two or more judgments a new judgment follows with necessity
+    - Related wiki entities: `immediate inference`, `premise`, `conclusion`, `judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 12 inference definition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Умозаключение получается из суждений, и именно таким образом, что и в двух или больше суждений с необходимостью выводится новое суждение.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 881
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 inference definition answer: descriptive definition
+
+- name: chapter 12 inference definition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 inference definition answer
+  range:
+    - solution

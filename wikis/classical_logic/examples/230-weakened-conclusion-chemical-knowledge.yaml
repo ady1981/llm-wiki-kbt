@@ -1,0 +1,43 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (weakened
+# conclusions): the AAI combination in figure 1 — «Все научные сведения
+# полезны. Химические сведения научны. → Некоторые химические сведения
+# полезны» — is correct but practically useless, since a universal conclusion
+# is possible; instance of `categorical syllogism` and `first figure`.
+
+- name: chemical knowledge useful weakened syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The syllogism «Все научные сведения полезны. Химические сведения научны. Следовательно, некоторые химические сведения полезны» — the textbook''s example of a weakened (subaltern) conclusion: the AAI combination in the first figure yields a particular conclusion when the premises allow the universal «все химические сведения полезны».'
+  description: |
+    - The five combinations giving weakened conclusions — AAI and EAO in figure 1, EAO and AEO in figure 2, AEO in figure 4 — are dropped from the list of practically useful moods, leaving the 19 classic moods
+    - The mood is encoded by the vowels: AAI; the first figure places the middle term as subject of the major premise and predicate of the minor
+    - Related wiki entities: `syllogism mood`, `first figure`
+  essentialAttributes:
+    canonicalInstanceName: chemical knowledge useful weakened syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Все научные сведения полезны. Химические сведения научны. Некоторые химические сведения полезны. Хотя это заключение правильно, но при данных посылках можно получить я общее заключение: «все химические сведения полезны». Поэтому данное сочетание следует считать практически бесполезным."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1248
+  accidentalAttributes:
+    definitionMethodStack:
+      chemical knowledge useful weakened syllogism: descriptive definition
+
+- name: chemical knowledge useful weakened syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chemical knowledge useful weakened syllogism
+  range:
+    - categorical syllogism
+
+- name: chemical knowledge useful weakened syllogism instanceOf first figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chemical knowledge useful weakened syllogism
+  range:
+    - first figure

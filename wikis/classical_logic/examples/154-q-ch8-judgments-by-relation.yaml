@@ -1,0 +1,64 @@
+# Review question of Chapter VIII of Chelpanov's 1915 textbook: «Как
+# различаются суждения по отношению между подлежащим и сказуемым?» — modeled
+# as a `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 8 judgments by relation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VIII review question of the 1915 textbook: «Как различаются суждения по отношению между подлежащим и сказуемым?»'
+  description: |
+    - A repetition question of Chapter VIII «Деление суждений», section «Отношение между подлежащим и сказуемым»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 8 judgments by relation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как различаются суждения по отношению между подлежащим и сказуемым?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 649
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 judgments by relation question: descriptive definition
+
+- name: chapter 8 judgments by relation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 judgments by relation question
+  range:
+    - problem
+
+- name: chapter 8 judgments by relation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VIII review question «Как различаются суждения по отношению между подлежащим и сказуемым?»: by the relation established between subject and predicate, judgments divide into categorical (the relation is taken unconditionally), conditional (the relation is limited by a condition) and disjunctive (a place of indeterminacy is left).'
+  description: |
+    - In «все люди смертны» the relation is unconditional — a categorical judgment; «если дождь пойдёт, то почва будет мокрая» is conditional; «треугольник есть или остроугольный, или тупоуголенный, или прямоугольный» is disjunctive
+    - From the union of conditional and disjunctive judgments arise conditional-disjunctive (lemmatic) judgments
+    - Related wiki entities: `categorical judgment`, `conditional judgment`, `disjunctive judgment`, `conditional-disjunctive proposition`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 8 judgments by relation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: С этой точки зрения суждения разделяются на категорические, условные и разделительные.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 597
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 judgments by relation answer: descriptive definition
+
+- name: chapter 8 judgments by relation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 judgments by relation answer
+  range:
+    - solution

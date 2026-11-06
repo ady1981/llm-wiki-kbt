@@ -1,0 +1,60 @@
+# Example from Chapter VII of Chelpanov's 1915 textbook (descriptive
+# judgments): «снег бел», «кит дышит лёгкими», «небо голубое» ascribe more or
+# less permanent properties to definite objects; instances of `descriptive
+# proposition`.
+
+- name: snow is white judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «снег бел» — the textbook's example of a descriptive judgment, in which a property or a set of properties, mostly permanent ones, is ascribed to a definite object.
+  description: |
+    - Other descriptive examples are «огонь горяч», «движения паровоза быстры», «роза красива», «кит дышит лёгкими», «небо голубое»; such judgments are called descriptive because they are used predominantly in descriptions
+  essentialAttributes:
+    canonicalInstanceName: snow is white judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«снег бел», «движения паровоза быстры», «роза красива», «кит дышит лёгкими», «небо голубое». Обозначение суждений этого рода описательными происходит вследствие того, что они применяются по преимуществу в описаниях."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 518
+  accidentalAttributes:
+    definitionMethodStack:
+      snow is white judgment: descriptive definition
+
+- name: snow is white judgment instanceOf descriptive proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - snow is white judgment
+  range:
+    - descriptive proposition
+
+- name: the whale breathes with lungs judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «кит дышит лёгкими» — the textbook's example of a descriptive judgment ascribing a permanent property to a definite subject.
+  description: |
+    - In descriptive judgments the subject is always a definite object or thing and the predicate expresses a concept of a property or feature of the subject
+  essentialAttributes:
+    canonicalInstanceName: the whale breathes with lungs judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«снег бел», «движения паровоза быстры», «роза красива», «кит дышит лёгкими», «небо голубое»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 518
+  accidentalAttributes:
+    definitionMethodStack:
+      the whale breathes with lungs judgment: descriptive definition
+
+- name: the whale breathes with lungs judgment instanceOf descriptive proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the whale breathes with lungs judgment
+  range:
+    - descriptive proposition

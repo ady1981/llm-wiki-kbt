@@ -1,0 +1,60 @@
+# Example from Chapter IV of Chelpanov's 1915 textbook (equipollent
+# concepts): «английский народ» and «первые мореплаватели в мире» have one and
+# the same volume but different content; instances of `singular concept`.
+
+- name: the English nation concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The concept «английский народ» — the textbook''s example of an equipollent concept (notiones aequipollentes): together with «первые мореплаватели в мире» it has one and the same volume but a different content.'
+  description: |
+    - In «английский народ» we think a certain political order, a certain territory, a certain culture and so on; other examples of equipollent pairs are «христианин»–«крещёный», «органический»–«смертный», «величайший писатель»–«автор „Войны и мира"»
+    - Equipollent concepts are symbolized by two circles merging into one, with two different letters inside marking the difference of content
+  essentialAttributes:
+    canonicalInstanceName: the English nation concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Для разъяснения этого отношения возьмём два понятия: «английский народ» и «первые мореплаватели в мире»... объём этих двух понятий один и тот же... содержание этих понятий различно."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 224
+  accidentalAttributes:
+    definitionMethodStack:
+      the English nation concept: descriptive definition
+
+- name: the English nation concept instanceOf singular concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the English nation concept
+  range:
+    - singular concept
+
+- name: the first navigators in the world concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The concept «первые мореплаватели в мире» — the textbook''s example of a concept equipollent with «английский народ»: pronouncing it we think of the same English people, but its content is shipbuilding and navigation art, sea trade, a numerous fleet.'
+  description: |
+    - Two concepts with different content but equal volume are called equipollent
+  essentialAttributes:
+    canonicalInstanceName: the first navigators in the world concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если у нас есть два понятия с различным содержанием, но одинаковым объёмом, то такие понятия называются равнозначащими."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 224
+  accidentalAttributes:
+    definitionMethodStack:
+      the first navigators in the world concept: descriptive definition
+
+- name: the first navigators in the world concept instanceOf singular concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the first navigators in the world concept
+  range:
+    - singular concept

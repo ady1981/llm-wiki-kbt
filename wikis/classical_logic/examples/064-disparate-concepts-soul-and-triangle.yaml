@@ -1,0 +1,61 @@
+# Example from Chapter IV of Chelpanov's 1915 textbook (non-comparable
+# concepts): «душа» and «треугольник» have no nearest common genus into which
+# they could both enter as coordinated — they are notiones disparatae;
+# instances of `general concept`.
+
+- name: soul concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The concept «душа» — one member of the textbook''s example of non-comparable concepts (notiones disparatae): between it and «треугольник» there is nothing common that could serve as a connecting element.'
+  description: |
+    - To compare two concepts something third is needed that unites them — the nearest common concept into whose volume they would both enter, the tertium comparationis
+    - Concepts obtained by a negative route («бесконечный», «бесспорный») also belong here when they can be symbolized only as an indefinite remainder outside a circle
+  essentialAttributes:
+    canonicalInstanceName: soul concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём два понятия: «душа» и «треугольник». Для этих двух понятий нет общего ближайшего родового понятия, в объём которого они могли бы оба войти как координированные."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 260
+  accidentalAttributes:
+    definitionMethodStack:
+      soul concept: descriptive definition
+
+- name: soul concept instanceOf general concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - soul concept
+  range:
+    - general concept
+
+- name: triangle concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «треугольник» — the other member of the textbook's example of non-comparable concepts; even «корабль» and «чернильница», both being things, have no nearest common genus.
+  description: |
+    - Non-comparability concerns the absence of the nearest generic concept: the things may share something general (a ship and an inkstand are both things) yet have no proximum genus into which they would both enter
+  essentialAttributes:
+    canonicalInstanceName: triangle concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы возьмём, например, два таких понятия, как «корабль» и «чернильница», то при всём различии их они имеют нечто общее (и то и другое есть вещь), но нет ближайшего родового понятия, в объём которого они входили бы."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 264
+  accidentalAttributes:
+    definitionMethodStack:
+      triangle concept: descriptive definition
+
+- name: triangle concept instanceOf general concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - triangle concept
+  range:
+    - general concept

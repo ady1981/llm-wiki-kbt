@@ -1,0 +1,34 @@
+# Example from Chapter XX of Chelpanov's 1915 textbook (advantages of
+# experiment): studying a phenomenon by observation alone, we must wait for
+# nature to produce it — snow, electrical phenomena; experiment reproduces it
+# artificially; instance of `observation`.
+
+- name: waiting for snow and electrical phenomena in observation
+  kind: entity
+  schema: observation_schema
+  definition: Studying a phenomenon by observation alone, waiting until nature produces it — snow, electrical phenomena and the like — the textbook's example of the limits of observation that experiment overcomes.
+  description: |
+    - Experiment multiplies the number of studied phenomena by artificially reproducing and repeating them, isolates the phenomenon from what is irrelevant to the purpose, and allows singling out the antecedents from the consequents to determine their causal connection
+    - Related wiki entities: `observation`, `experiment`
+  essentialAttributes:
+    bearsOnTruth: true
+    canonicalInstanceName: waiting for snow and electrical phenomena in observation
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы изучаем какое-либо явление только при помощи наблюдения, то мы должны выжидать, когда в природе произойдёт интересующее нас явление, например снег, электрические явления и т.п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2101
+  accidentalAttributes:
+    definitionMethodStack:
+      waiting for snow and electrical phenomena in observation: descriptive definition
+
+- name: waiting for snow and electrical phenomena in observation instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - waiting for snow and electrical phenomena in observation
+  range:
+    - observation

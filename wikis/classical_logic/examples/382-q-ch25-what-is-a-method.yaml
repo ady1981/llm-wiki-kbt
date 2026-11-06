@@ -1,0 +1,64 @@
+# Review question of Chapter XXV of Chelpanov's 1915 textbook: «Что называется
+# методом?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text and the classical tradition it belongs to, as a `solution`
+# instance.
+
+- name: chapter 25 what is a method question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXV review question of the 1915 textbook: «Что называется методом?»'
+  description: |
+    - A repetition question of Chapter XXV «О доказательстве, методе и системе»; the excerpt of the textbook used here breaks off before the sections on method and system, so the answer draws on the classical logical tradition the chapter belongs to
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 25 what is a method question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что называется методом?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2389
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 what is a method question: descriptive definition
+
+- name: chapter 25 what is a method question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 what is a method question
+  range:
+    - problem
+
+- name: chapter 25 what is a method answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXV review question «Что называется методом?»: a method is a definite way or order of cognitive activity — a system of techniques and rules by which a task of cognition or exposition is solved; the classical logic of the textbook distinguishes the analytic, the synthetic, the inductive and the deductive methods.'
+  description: |
+    - The excerpt used here ends with the questions of Chapter XXV before the sections on method and system, so the fuller treatment of the notion of method in the textbook lies beyond the fragment; in the classical tradition a method is the way the subject matter is treated, in contrast to the system, which is the ordered connection of the results obtained
+    - Methods are distinguished here by the direction of movement of thought: the analytic and inductive methods move from particular positions to general principles, the synthetic and deductive ones from general principles to consequences — analysis corresponds to induction, synthesis to deduction
+    - Related wiki entities: `scientific method`, `methodological approach`, `analysis`, `synthesis`, `deductive argument`, `inductive argument`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 25 what is a method answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Аналитический метод исследования мы употребляем тогда, когда мы ищем причины данных действий... законодатель, политик, педагог, которые стараются предусмотреть действия известных причин, должны идти путём синтетическим."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2373
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 what is a method answer: descriptive definition
+
+- name: chapter 25 what is a method answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 what is a method answer
+  range:
+    - solution

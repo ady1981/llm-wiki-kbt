@@ -1,0 +1,64 @@
+# Review question of Chapter XXIV of Chelpanov's 1915 textbook: «Что такое
+# умозаключение по аналогии и чем оно отличается от индукции?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 24 analogy vs induction question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXIV review question of the 1915 textbook: «Что такое умозаключение по аналогии и чем оно отличается от индукции?»'
+  description: |
+    - A repetition question of Chapter XXIV «О приблизительных обобщениях и об аналогии», section «Аналогия»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 24 analogy vs induction question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое умозаключение по аналогии и чем оно отличается от индукции?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2345
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 24 analogy vs induction question: descriptive definition
+
+- name: chapter 24 analogy vs induction question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 24 analogy vs induction question
+  range:
+    - problem
+
+- name: chapter 24 analogy vs induction answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXIV review question «Что такое умозаключение по аналогии и чем оно отличается от индукции?»: analogy is an inference in which from the similarity of two things in a certain number of properties we conclude to their similarity in other properties; both induction and analogy reason from particulars, but induction arrives at the general while analogy again arrives at particulars, not turning to a definite general law and proceeding not from cases but from a number of points of similarity.'
+  description: |
+    - Example: Mars resembles the Earth in having an atmosphere with clouds and mists, seas and polar snows, so it is concluded to be inhabited
+    - An analogical conclusion can yield nothing but probability, but it can be scientifically valuable as a preliminary construction pointing where the researcher's attention should be directed
+    - Related wiki entities: `analogical argument`, `inductive argument`, `analogy error`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 24 analogy vs induction answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Аналогией мы называем умозаключение, в котором от сходства двух вещей в известном числе свойств мы заключаем к сходству в других свойствах... И в индукции и в аналогии мы умозаключаем от частностей, но разница между ними та, что индукция приходит к общему, а умозаключение по аналогии приходит опять к частностям."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2333
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 24 analogy vs induction answer: descriptive definition
+
+- name: chapter 24 analogy vs induction answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 24 analogy vs induction answer
+  range:
+    - solution

@@ -1,0 +1,62 @@
+# Review question of Chapter XX of Chelpanov's 1915 textbook: «Какое различие
+# между экспериментом и наблюдением?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 20 experiment vs observation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XX review question of the 1915 textbook: «Какое различие между экспериментом и наблюдением?»'
+  description: |
+    - A repetition question of Chapter XX «Методы индуктивного исследования», section «Опыт и наблюдение»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 20 experiment vs observation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое различие между экспериментом и наблюдением?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2153
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 experiment vs observation question: descriptive definition
+
+- name: chapter 20 experiment vs observation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 experiment vs observation question
+  range:
+    - problem
+
+- name: chapter 20 experiment vs observation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XX review question «Какое различие между экспериментом и наблюдением?»: in observation we study phenomena in the form in which they are given in nature, producing no arbitrary changes; in experiment we change at will the combinations of things and the circumstances under which the phenomena occur and then observe the result.'
+  description: |
+    - Observation example: studying the properties of cholera, which cannot be produced artificially; experiment example: the chemist separating oxygen and hydrogen from water by an electric current
+    - Related wiki entities: `observation`, `experiment`, `observational study`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 20 experiment vs observation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В процессе наблюдения мы изучаем явления в том виде, в каком они нам даны в природе... В эксперименте же мы изменяем те обстоятельства, при которых совершаются изучаемые нами явления."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2097
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 experiment vs observation answer: descriptive definition
+
+- name: chapter 20 experiment vs observation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 experiment vs observation answer
+  range:
+    - solution

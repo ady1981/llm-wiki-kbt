@@ -1,0 +1,63 @@
+# Review question of Chapter XXVI of Chelpanov's 1915 textbook: «Что
+# называется доказательством ad hominem?» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 26 what is argumentum ad hominem question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXVI review question of the 1915 textbook: «Что называется доказательством ad hominem?»'
+  description: |
+    - A repetition question of Chapter XXVI «О логических ошибках», section «Ошибки дедукции»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 26 what is argumentum ad hominem question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что называется доказательством ad hominem?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2437
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 what is argumentum ad hominem question: descriptive definition
+
+- name: chapter 26 what is argumentum ad hominem question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 what is argumentum ad hominem question
+  range:
+    - problem
+
+- name: chapter 26 what is argumentum ad hominem answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXVI review question «Что называется доказательством ad hominem?»: the argumentum ad hominem («аргумент к человеку», a personal rather than objective argument) is used when, instead of proving the falsity of an opinion, one examines the personality of the one who expressed it.'
+  description: |
+    - Example: instead of critically examining a writer's scientific theory, one exposes his adherence to a political tendency unsympathetic to the readers
+    - This proof is logically the weakest, yet in practice it enjoys great success; it belongs to the errors concerning the thesis
+    - Related wiki entities: `argumentum ad hominem`, `substitution of thesis`, `logical error`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 26 what is argumentum ad hominem answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "К этой же группе ошибок следует отнести ошибку, происходящую вследствие пользования приёмом, который называется argumentum ad hominem («аргумент к человеку», т.е. личный, а не объективный аргумент) и который употребляется в том случае, когда, вместо того чтобы доказывать ложность какого-либо мнения, подвергают рассмотрению личность того, кто высказал это мнение."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2407
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 what is argumentum ad hominem answer: descriptive definition
+
+- name: chapter 26 what is argumentum ad hominem answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 what is argumentum ad hominem answer
+  range:
+    - solution

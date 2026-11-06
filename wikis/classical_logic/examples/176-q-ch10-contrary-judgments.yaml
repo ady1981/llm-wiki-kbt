@@ -1,0 +1,62 @@
+# Review question of Chapter X of Chelpanov's 1915 textbook: «Какие суждения
+# называют противными?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 10 contrary judgments question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter X review question of the 1915 textbook: «Какие суждения называют противными?»'
+  description: |
+    - A repetition question of Chapter X «О противоположении суждений», section «Противность (A—E)»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 10 contrary judgments question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие суждения называют противными?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 829
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 contrary judgments question: descriptive definition
+
+- name: chapter 10 contrary judgments question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 contrary judgments question
+  range:
+    - problem
+
+- name: chapter 10 contrary judgments answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter X review question «Какие суждения называют противными?»: contrary judgments are the pair A—E — the two universal judgments that differ from each other in quality.'
+  description: |
+    - Example: «все металлы суть элементы» (A) and «ни один металл не есть элемент» (E)
+    - Related wiki entities: `logical square`, `universal affirmative judgment`, `universal negative judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 10 contrary judgments answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Отношение между A и E называется противностью. Эти общие суждения отличаются друг от друга по качеству.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 753
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 contrary judgments answer: descriptive definition
+
+- name: chapter 10 contrary judgments answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 contrary judgments answer
+  range:
+    - solution

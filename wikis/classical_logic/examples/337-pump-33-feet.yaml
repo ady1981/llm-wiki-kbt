@@ -1,0 +1,73 @@
+# Example from Chapter XXI of Chelpanov's 1915 textbook (turning an empirical
+# law into a derived one): it was found empirically that water in a pump cannot
+# rise above 33 feet; the fact remained unexplained, until it was found that
+# the rise is due to the pressure of the atmosphere — the law became derived
+# and its exact limits of applicability became known; instance of
+# `empirical law`.
+
+- name: water in a pump rises no higher than 33 feet law
+  kind: entity
+  schema: induction_law_schema
+  definition: The law found empirically that water in a pump cannot rise higher than 33 feet — the textbook's example, for showing how important the conversion of empirical laws into derived ones is.
+  description: |
+    - As long as the fact was unexplained one could not say whether the law holds on other planets or on high mountains; once the rise of water was explained by the pressure of the atmosphere, the exact boundaries of the law's applicability became determinable — on mountain tops the rise must be lower than 33 feet, and mercury, sulfuric acid and other liquids will not rise to that height
+    - Explaining an empirical law makes it derived and precisely fixes its sphere of application, so science advances each time an empirical law becomes derived
+    - Related wiki entities: `empirical law`, `derived law`, `law of nature`
+  essentialAttributes:
+    isEvidentiallySupported: true
+    canonicalInstanceName: water in a pump rises no higher than 33 feet law
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Эмпирическим путём было найдено, что вода в насосе не может подняться выше 33 футов. Это был факт, но факт необъяснённый... Но вот закон из эмпирического сделался производным, потому что было найдено, что поднятие воды в насосе обусловливается давлением атмосферы."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2191
+  accidentalAttributes:
+    definitionMethodStack:
+      water in a pump rises no higher than 33 feet law: descriptive definition
+
+- name: water in a pump rises no higher than 33 feet law instanceOf empirical law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - water in a pump rises no higher than 33 feet law
+  range:
+    - empirical law
+
+- name: water in a pump rises no higher than 33 feet law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - water in a pump rises no higher than 33 feet law
+  range:
+    - truth
+  is_correct: true
+
+- name: water in a pump rises no higher than 33 feet law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - water in a pump rises no higher than 33 feet law
+  range:
+    - observational ground
+  is_correct: true
+
+- name: water in a pump rises no higher than 33 feet law hasObservation observation
+  kind: relation
+  schema: hasObservation_schema
+  domain:
+    - water in a pump rises no higher than 33 feet law
+  range:
+    - observation
+  is_correct: true
+
+- name: water in a pump rises no higher than 33 feet law appliesInferencePrinciple induction principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+    - water in a pump rises no higher than 33 feet law
+  range:
+    - induction principle
+  is_correct: true

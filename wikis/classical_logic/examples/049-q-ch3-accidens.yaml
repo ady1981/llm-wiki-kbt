@@ -1,0 +1,63 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# несобственный признак?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 3 what is an accidens question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое несобственный признак?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Признаки понятий»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what is an accidens question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое несобственный признак?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is an accidens question: descriptive definition
+
+- name: chapter 3 what is an accidens question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is an accidens question
+  range:
+    - problem
+
+- name: chapter 3 what is an accidens answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое несобственный признак?»: an accidens is a feature that cannot be derived from the essential features, although it may belong to all things of the given class.'
+  description: |
+    - The black color of the raven is an accidens: were it derivable from the raven's basic properties it would be a proprium, but we do not know why ravens have black feathers
+    - Non-proper features divide into inseparable (accidens inseparabile, belonging to all things of the class — the raven's black color) and separable (accidens separabile, belonging only to some — black hair color in humans); relative to single individuals an accident can also be separable (Balfour being first minister) or inseparable (Tolstoy being born in Yasnaya Polyana)
+    - Related wiki entities: `accidens`, `accidental attribute`, `proprium`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what is an accidens answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Несобственный признак — это такой признак, который не может быть выведен из существенного признака, хотя и может быть присущ всем вещам данного класса.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 134
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is an accidens answer: descriptive definition
+
+- name: chapter 3 what is an accidens answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is an accidens answer
+  range:
+    - solution

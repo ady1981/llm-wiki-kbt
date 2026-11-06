@@ -1,0 +1,63 @@
+# Review question of Chapter XXVI of Chelpanov's 1915 textbook: «Что такое
+# homonymia?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 26 what is homonymia question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXVI review question of the 1915 textbook: «Что такое homonymia?»'
+  description: |
+    - A repetition question of Chapter XXVI «О логических ошибках»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 26 what is homonymia question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое homonymia?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2437
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 what is homonymia question: descriptive definition
+
+- name: chapter 26 what is homonymia question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 what is homonymia question
+  range:
+    - problem
+
+- name: chapter 26 what is homonymia answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXVI review question «Что такое homonymia?»: homonymia is the error arising because one and the same word serves to designate different concepts, i.e. is used in different meanings — the confusion of concepts through the confusion of words.'
+  description: |
+    - Example: the confusion of philosophical materialism with practical, everyday materialism
+    - Other errors arising from incorrectness of the verbal expression of thought are indicated in grammar
+    - Related wiki entities: `homonymia error`, `term`, `logical error`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 26 what is homonymia answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Homonymia – ошибка, которая происходит вследствие того, что одно и то же слово служит для обозначения различных понятий, т.е. употребляется в различных значениях."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2395
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 what is homonymia answer: descriptive definition
+
+- name: chapter 26 what is homonymia answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 what is homonymia answer
+  range:
+    - solution

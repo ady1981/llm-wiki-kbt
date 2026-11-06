@@ -1,0 +1,63 @@
+# Review question of Chapter II of Chelpanov's 1915 textbook: «Какие термины
+# относительные и абсолютные?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 2 relative and absolute terms question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter II review question of the 1915 textbook: «Какие термины относительные и абсолютные?»'
+  description: |
+    - A repetition question of Chapter II «О различных классах понятий», section «Относительные и абсолютные термины»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 2 relative and absolute terms question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие термины относительные и абсолютные?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 122
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 2 relative and absolute terms question: descriptive definition
+
+- name: chapter 2 relative and absolute terms question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 2 relative and absolute terms question
+  range:
+    - problem
+
+- name: chapter 2 relative and absolute terms answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter II review question «Какие термины относительные и абсолютные?»: an absolute term contains no relation to anything else in its meaning and does not force us to think of other things; a relative term, besides the object it designates, necessarily supposes the existence of another object.'
+  description: |
+    - «дом» is absolute: thinking of a house we can think of nothing else; «родители» is relative: one cannot think of parents without thinking of children, and calling a man «друг» directs attention to another person in the relation of friendship
+    - Other relative examples: «компаньон», «партнёр», «сходный», «равный», «близкий», «король»–«подданные», «причина»–«действие», «северный»–«южный»; each term of such a pair is correlative to the other
+    - Related wiki entities: `absolute concept`, `relative concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 2 relative and absolute terms answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Абсолютный термин — это такой термин, который в своём значении не содержит никакого отношения к чему-либо другому, он не принуждает нас мыслить о каких-либо других вещах, кроме тех, которые он обозначает.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 118
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 2 relative and absolute terms answer: descriptive definition
+
+- name: chapter 2 relative and absolute terms answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 2 relative and absolute terms answer
+  range:
+    - solution

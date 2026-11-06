@@ -1,0 +1,64 @@
+# Review question of Chapter VIII of Chelpanov's 1915 textbook: «Как делятся
+# суждения по модальности и какое между ними различие?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 8 judgments by modality question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VIII review question of the 1915 textbook: «Как делятся суждения по модальности и какое между ними различие?»'
+  description: |
+    - A repetition question of Chapter VIII «Деление суждений», section «Модальность суждений»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 8 judgments by modality question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как делятся суждения по модальности и какое между ними различие?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 649
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 judgments by modality question: descriptive definition
+
+- name: chapter 8 judgments by modality question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 judgments by modality question
+  range:
+    - problem
+
+- name: chapter 8 judgments by modality answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VIII review question «Как делятся суждения по модальности?»: by the qualification (cum modo) with which the predicate is ascribed to the subject, judgments divide into problematic («S, вероятно, есть P» — possibility), assertoric («S есть P» — actuality) and apodictic («S необходимо должно быть P» — necessity).'
+  description: |
+    - Examples: problematic — «Илиада есть, вероятно, продукт коллективного творчества»; assertoric — «Киев стоит на Днепре», «вода состоит из водорода и кислорода»; apodictic — «две прямые линии не могут замыкать пространства»
+    - In the problematic judgment the connection is a mere supposition; in the assertoric it is affirmed decisively, without hesitation; in the apodictic the assertion has the character of necessity
+    - Related wiki entities: `problematic judgment`, `assertoric judgment`, `apodictic judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 8 judgments by modality answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "С этой точки зрения рассматривается, с какой квалификацией, т.е. каким образом (cummodo), в суждении сказуемое приписывается подлежащему. Таких квалификаций можно признать три, и отсюда получается деление суждений по модальности на три разряда."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 637
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 judgments by modality answer: descriptive definition
+
+- name: chapter 8 judgments by modality answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 judgments by modality answer
+  range:
+    - solution

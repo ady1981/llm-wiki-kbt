@@ -1,0 +1,42 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Barbara, figure 1):
+# «Все хищные животные питаются мясом. Тигры суть хищные животные. Тигры
+# питаются мясом» — AAA; instance of `categorical syllogism` and
+# `first figure`.
+
+- name: tigers are carnivorous Barbara syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Barbara syllogism «Все хищные животные питаются мясом (A). Тигры суть хищные животные (A). Тигры питаются мясом (A)» — the textbook's illustration of the mood Barbara of the first figure.
+  description: |
+    - The middle term «хищные животные» (M) is the subject of the major premise and the predicate of the minor; «питающиеся мясом» is the major term (P), «тигры» the minor term (S)
+    - Barbara is the first word of the mnemonic hexameter Barbara, Celarent, Darii, Ferioque prioris; the initial B also marks the moods of the other figures to which a mood reduces
+    - Related wiki entities: `syllogism mood`, `first figure`
+  essentialAttributes:
+    canonicalInstanceName: tigers are carnivorous Barbara syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Barbara. A: Все хищные животные питаются мясом. A: Тигры суть хищные животные. A: Тигры питаются мясом."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1262
+  accidentalAttributes:
+    definitionMethodStack:
+      tigers are carnivorous Barbara syllogism: descriptive definition
+
+- name: tigers are carnivorous Barbara syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - tigers are carnivorous Barbara syllogism
+  range:
+    - categorical syllogism
+
+- name: tigers are carnivorous Barbara syllogism instanceOf first figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - tigers are carnivorous Barbara syllogism
+  range:
+    - first figure

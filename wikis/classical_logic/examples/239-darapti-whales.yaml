@@ -1,0 +1,42 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Darapti, figure 3):
+# «Все киты суть млекопитающие. Все киты живут в воде. Некоторые живущие в
+# воде животные суть млекопитающие» — AAI; instance of `categorical syllogism`
+# and `third figure`.
+
+- name: whales aquatic mammals Darapti syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Darapti syllogism «Все киты суть млекопитающие (A). Все киты живут в воде (A). Некоторые живущие в воде животные суть млекопитающие (I)» — the textbook's illustration of the mood Darapti of the third figure.
+  description: |
+    - In figure 3 the middle term is the subject of both premises; the minor term «живущие в воде существа» is undistributed in the minor premise and must therefore remain undistributed in the conclusion
+    - The third figure serves to reject the imagined universality of judgments and to prove exceptions to a general position
+    - Related wiki entities: `syllogism mood`, `third figure`
+  essentialAttributes:
+    canonicalInstanceName: whales aquatic mammals Darapti syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Darapti. A: Все киты суть млекопитающие. A: Все киты живут в воде. I: Некоторые живущие в воде животные суть млекопитающие."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1344
+  accidentalAttributes:
+    definitionMethodStack:
+      whales aquatic mammals Darapti syllogism: descriptive definition
+
+- name: whales aquatic mammals Darapti syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - whales aquatic mammals Darapti syllogism
+  range:
+    - categorical syllogism
+
+- name: whales aquatic mammals Darapti syllogism instanceOf third figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - whales aquatic mammals Darapti syllogism
+  range:
+    - third figure

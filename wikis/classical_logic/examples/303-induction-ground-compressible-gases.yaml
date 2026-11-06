@@ -1,0 +1,35 @@
+# Example from Chapter XIX of Chelpanov's 1915 textbook (ground of
+# induction): having investigated the compressibility of one or two gases we
+# generalize «все газы сжимаемы» — the right to pass from the observed to the
+# unobserved presupposes that things possess constant properties and act
+# uniformly; instance of `incomplete induction`.
+
+- name: all gases are compressible induction
+  kind: entity
+  schema: NSEntity_schema
+  definition: The generalization «все газы сжимаемы» from investigating the compressibility of one or two gases — the textbook's example of the question what gives us the right to conclude from observed cases to unobserved ones.
+  description: |
+    - To have that right we must start from the supposition that things possess constant properties: today certain causes produce the same effects as yesterday, tomorrow the same causes will produce the same effects as today — if the contact of iron with oxygen produces rust today, it will always do so
+    - This is the conviction that things in given conditions act uniformly, that there is a definite order in nature; only thanks to it can we reason from observed things to unobserved ones
+    - Related wiki entities: `uniformity of nature`, `incomplete induction`, `law of nature`
+  essentialAttributes:
+    canonicalInstanceName: all gases are compressible induction
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, исследовав сжимаемость одного или двух газов, мы, обобщая, утверждаем, что «все газы сжимаемы»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2077
+  accidentalAttributes:
+    definitionMethodStack:
+      all gases are compressible induction: descriptive definition
+
+- name: all gases are compressible induction instanceOf incomplete induction
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all gases are compressible induction
+  range:
+    - incomplete induction

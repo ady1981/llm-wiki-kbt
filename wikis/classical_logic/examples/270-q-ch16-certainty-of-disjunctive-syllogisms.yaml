@@ -1,0 +1,63 @@
+# Review question of Chapter XVI of Chelpanov's 1915 textbook: «От чего
+# зависит достоверность разделительных силлогизмов?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 16 certainty of disjunctive syllogisms question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVI review question of the 1915 textbook: «От чего зависит достоверность разделительных силлогизмов?»'
+  description: |
+    - A repetition question of Chapter XVI «Условные, разделительные и условно разделительные силлогизмы», sections «Modus ponendo tollens» and «Modus tollendo ponens»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 16 certainty of disjunctive syllogisms question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: От чего зависит достоверность разделительных силлогизмов?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1824
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 16 certainty of disjunctive syllogisms question: descriptive definition
+
+- name: chapter 16 certainty of disjunctive syllogisms question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 16 certainty of disjunctive syllogisms question
+  range:
+    - problem
+
+- name: chapter 16 certainty of disjunctive syllogisms answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVI review question «От чего зависит достоверность разделительных силлогизмов?»: it reduces to the correctness of the disjunctive judgment entering as the major premise — the members of the division must be enumerated completely and must exclude one another.'
+  description: |
+    - For modus ponendo tollens the correctness of the major premise is necessary; the conditions of correctness of disjunctive judgments are the same as the conditions of correctness of division
+    - Related wiki entities: `disjunctive judgment`, `rule of proportional division`, `rule of mutual exclusion`, `alternative`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 16 certainty of disjunctive syllogisms answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Условие правильности разделительного силлогизма, как это легко видеть, сводится к правильности разделительных суждений, входящих в качестве посылки в состав разделительного силлогизма.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1720
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 16 certainty of disjunctive syllogisms answer: descriptive definition
+
+- name: chapter 16 certainty of disjunctive syllogisms answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 16 certainty of disjunctive syllogisms answer
+  range:
+    - solution

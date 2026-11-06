@@ -1,0 +1,63 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Что такое вещь,
+# свойство, отношение?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 4 thing property relation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Что такое вещь, свойство, отношение?»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 thing property relation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое вещь, свойство, отношение?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 thing property relation question: descriptive definition
+
+- name: chapter 4 thing property relation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 thing property relation question
+  range:
+    - problem
+
+- name: chapter 4 thing property relation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Что такое вещь, свойство, отношение?»: a thing is that which possesses a greater or lesser permanence of form; properties are the qualities, actions and states thought as belonging to a thing as their bearer; a relation is one thing thought in some connection with another.'
+  description: |
+    - Examples of things: a stone that keeps its form, wood, a liquid in a vessel; examples of properties: the weight of a piece of iron (quality), its being red-hot (state), its melting or moving (process)
+    - Examples of relations: one thing is bigger than another (spatial relation), one thing is the cause of another (causal relation), one thing arose earlier than another (temporal relation)
+    - Related wiki entities: `substance`, `attribute`, `accident`, `causality`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 thing property relation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Под вещами мы понимаем то, что обладает большим или меньшим постоянством формы... Качество, действие, состояние мы будем называть одним общим именем — свойства вещи. Одна вещь может мыслиться нами находящейся в различных отношениях к другой вещи.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 202
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 thing property relation answer: descriptive definition
+
+- name: chapter 4 thing property relation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 thing property relation answer
+  range:
+    - solution

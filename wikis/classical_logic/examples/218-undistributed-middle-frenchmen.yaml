@@ -1,0 +1,63 @@
+# Example from Chapter XIII of Chelpanov's 1915 textbook (rule of the
+# distributed middle): «Все французы суть европейцы. Все парижане суть
+# европейцы» yield no conclusion because the middle term is undistributed in
+# both premises; the corrected syllogism «Все европейцы суть грамотны → все
+# французы суть грамотны»; instances of `undistributed middle` and
+# `categorical syllogism`.
+
+- name: frenchmen and parisians undistributed middle case
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The premises «Все французы суть европейцы» and «Все парижане суть европейцы», from which no conclusion can be drawn — the textbook''s example of the undistributed middle: «европейцы» is taken in neither premise in its whole volume.'
+  description: |
+    - The third rule of the syllogism requires the middle term to be taken at least once in the whole of its volume; if it were, a conclusion would become possible
+    - Related wiki entities: `rule of distributed middle term`, `undistributed middle`, `middle term`
+  essentialAttributes:
+    canonicalInstanceName: frenchmen and parisians undistributed middle case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Все французы суть европейцы. Все парижане суть европейцы. Из этих двух посылок нельзя сделать никакого заключения."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1052
+  accidentalAttributes:
+    definitionMethodStack:
+      frenchmen and parisians undistributed middle case: descriptive definition
+
+- name: frenchmen and parisians undistributed middle case instanceOf undistributed middle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - frenchmen and parisians undistributed middle case
+  range:
+    - undistributed middle
+
+- name: all frenchmen are literate syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The syllogism «Все французы суть европейцы. Все европейцы суть грамотны. Следовательно, все французы суть грамотны» — the textbook's corrected version in which the middle term «европейцы» is distributed in the major premise, making the conclusion possible.
+  description: |
+    - If the middle term is taken even once in its whole volume, the major and the minor premise deal with one and the same, and the middle term can perform its office of connecting link
+  essentialAttributes:
+    canonicalInstanceName: all frenchmen are literate syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Но если бы средний термин мы взяли хоть в одной посылке во всём объёме, то заключение было бы возможно сделать. Например: Все французы суть европейцы. Все европейцы суть грамотны. Следовательно, все французы суть грамотны."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1055
+  accidentalAttributes:
+    definitionMethodStack:
+      all frenchmen are literate syllogism: descriptive definition
+
+- name: all frenchmen are literate syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all frenchmen are literate syllogism
+  range:
+    - categorical syllogism

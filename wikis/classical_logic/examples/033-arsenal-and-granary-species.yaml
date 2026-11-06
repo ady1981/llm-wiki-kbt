@@ -1,0 +1,92 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (species as genus +
+# specific difference): «здание» + «для склада оружия» gives the species
+# «арсенал», «здание» + «для хранения хлеба» gives «амбар»; instances of
+# `species` and `genus`.
+
+- name: arsenal
+  kind: entity
+  schema: abstract_schema
+  definition: The concept «арсенал» («здание для склада оружия») — the textbook's example of a species obtained by adding a specific difference to a genus.
+  description: |
+    - «здание» is the genus, «для хранения оружия» the specific difference; their combination gives the species «арсенал»
+    - A species can itself be a feature: it can be ascribed to a concept, as in «эта наука есть химия»
+  essentialAttributes:
+    isSpatiotemporal: false
+    canonicalInstanceName: arsenal
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«здание для склада оружия» — арсенал; «здание для склада хлеба» — амбар. В этом случае «здание» есть род, «для хранения оружия» есть видовое различие; присоединение к роду видового различия даёт вид «арсенал»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 132
+  accidentalAttributes:
+    definitionMethodStack:
+      arsenal: genus differentia definition
+
+- name: arsenal instanceOf species
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - arsenal
+  range:
+    - species
+
+- name: granary
+  kind: entity
+  schema: abstract_schema
+  definition: The concept «амбар» («здание для склада хлеба») — the textbook's example of a species obtained by adding the specific difference «служащее для хранения хлеба» to the genus «здание».
+  description: |
+    - The same genus «здание» with a different specific difference yields a different species
+  essentialAttributes:
+    isSpatiotemporal: false
+    canonicalInstanceName: granary
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Присоединение к понятию «здание» видового признака «служащее для хранения хлеба» даёт вид «амбар»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 134
+  accidentalAttributes:
+    definitionMethodStack:
+      granary: genus differentia definition
+
+- name: granary instanceOf species
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - granary
+  range:
+    - species
+
+- name: building as genus of arsenal and granary
+  kind: entity
+  schema: abstract_schema
+  definition: The concept «здание» taken as the genus of the species «арсенал» and «амбар» in the textbook's illustration of the formula definitio fit per genus et differentiam specificam.
+  description: |
+    - The genus supplies the part of the species' content common to the fellow species produced from the same genus
+  essentialAttributes:
+    isSpatiotemporal: false
+    canonicalInstanceName: building as genus of arsenal and granary
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В этом случае «здание» есть род, «для хранения оружия» есть видовое различие; присоединение к роду видового различия даёт вид «арсенал»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 132
+  accidentalAttributes:
+    definitionMethodStack:
+      building as genus of arsenal and granary: descriptive definition
+
+- name: building as genus of arsenal and granary instanceOf genus
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - building as genus of arsenal and granary
+  range:
+    - genus

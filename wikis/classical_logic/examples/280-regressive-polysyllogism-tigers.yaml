@@ -1,0 +1,34 @@
+# Example from Chapter XVII of Chelpanov's 1915 textbook (regressive
+# polysyllogism): «Позвоночные суть животные. Тигры суть позвоночные. → Тигры
+# суть животные. Животные суть организмы... Организмы разрушаются. → Тигры
+# разрушаются» — the reasoning goes from the less general to the more general;
+# instance of `regressive polysyllogism`.
+
+- name: tigers destructible regressive polysyllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The chain «Позвоночные суть животные. Тигры суть позвоночные. → Тигры суть животные. Животные суть организмы. Тигры суть животные. → Тигры суть организмы. Организмы разрушаются. Тигры суть организмы. → Тигры разрушаются» — the textbook's example of a regressive polysyllogism.
+  description: |
+    - In the regressive type the reasoning goes from the less general to the more general (vertebrate, animal, organism, destructible), the opposite direction of the progressive polysyllogism
+    - Related wiki entities: `polysyllogism`, `prosyllogism`, `episyllogism`
+  essentialAttributes:
+    canonicalInstanceName: tigers destructible regressive polysyllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Позвоночные суть животные. Тигры суть позвоночные. Тигры суть животные. Животные суть организмы. Тигры суть животные. Тигры суть организмы. Организмы разрушаются. Тигры суть организмы. Тигры разрушаются."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1932
+  accidentalAttributes:
+    definitionMethodStack:
+      tigers destructible regressive polysyllogism: descriptive definition
+
+- name: tigers destructible regressive polysyllogism instanceOf regressive polysyllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - tigers destructible regressive polysyllogism
+  range:
+    - regressive polysyllogism

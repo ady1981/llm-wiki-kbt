@@ -1,0 +1,580 @@
+## 2026-10-31 19:06 — ingest 'uchebnik_logiki_1954.md'
+
+- content file: `wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md`
+- created entity items:
+  - `entities/logic.yaml`
+  - `entities/thinking.yaml`
+  - `entities/correct thinking.yaml`
+  - `entities/logical law.yaml`
+  - `entities/logical form.yaml`
+  - `entities/sensation.yaml`
+  - `entities/perception.yaml`
+  - `entities/representation.yaml`
+  - `entities/analysis.yaml`
+  - `entities/synthesis.yaml`
+  - `entities/concept.yaml`
+  - `entities/singular concept.yaml`
+  - `entities/general concept.yaml`
+  - `entities/limitation of concept.yaml`
+  - `entities/generalization of concept.yaml`
+  - `entities/definition.yaml`
+  - `entities/definiendum.yaml`
+  - `entities/definiens.yaml`
+  - `entities/genetic definition.yaml`
+  - `entities/characterization.yaml`
+  - `entities/discrimination.yaml`
+  - `entities/division of concept.yaml`
+  - `entities/dichotomous division.yaml`
+  - `entities/classification.yaml`
+  - `entities/rule of commensurability.yaml`
+  - `entities/rule against circularity.yaml`
+  - `entities/rule against negative definition.yaml`
+  - `entities/rule of clarity.yaml`
+  - `entities/rule of proportional division.yaml`
+  - `entities/rule of single basis.yaml`
+  - `entities/rule of mutual exclusion.yaml`
+  - `entities/rule of continuous division.yaml`
+  - `entities/judgment.yaml`
+  - `entities/judgment term.yaml`
+  - `entities/subject.yaml`
+  - `entities/predicate.yaml`
+  - `entities/copula.yaml`
+  - `entities/affirmative judgment.yaml`
+  - `entities/negative judgment.yaml`
+  - `entities/singular judgment.yaml`
+  - `entities/particular judgment.yaml`
+  - `entities/universal judgment.yaml`
+  - `entities/categorical judgment.yaml`
+  - `entities/conditional judgment.yaml`
+  - `entities/disjunctive judgment.yaml`
+  - `entities/problematic judgment.yaml`
+  - `entities/assertoric judgment.yaml`
+  - `entities/apodictic judgment.yaml`
+  - `entities/universal affirmative judgment.yaml`
+  - `entities/universal negative judgment.yaml`
+  - `entities/particular affirmative judgment.yaml`
+  - `entities/particular negative judgment.yaml`
+  - `entities/logical square.yaml`
+  - `entities/exclusive judgment.yaml`
+  - `entities/clarification of logical sense.yaml`
+  - `entities/obversion.yaml`
+  - `entities/conversion.yaml`
+  - `entities/simple conversion.yaml`
+  - `entities/conversion by limitation.yaml`
+  - `entities/law of identity.yaml`
+  - `entities/law of contradiction.yaml`
+  - `entities/law of excluded middle.yaml`
+  - `entities/law of sufficient reason.yaml`
+  - `entities/deductive argument.yaml`
+  - `entities/categorical syllogism.yaml`
+  - `entities/major term.yaml`
+  - `entities/minor term.yaml`
+  - `entities/middle term.yaml`
+  - `entities/syllogism axiom.yaml`
+  - `entities/rule of three terms.yaml`
+  - `entities/rule of distributed middle term.yaml`
+  - `entities/rule of term extension.yaml`
+  - `entities/rule of negative premises.yaml`
+  - `entities/rule of particular premises.yaml`
+  - `entities/syllogism figure.yaml`
+  - `entities/first figure.yaml`
+  - `entities/second figure.yaml`
+  - `entities/third figure.yaml`
+  - `entities/syllogism mood.yaml`
+  - `entities/conditional syllogism.yaml`
+  - `entities/conditional-categorical syllogism.yaml`
+  - `entities/disjunctive syllogism.yaml`
+  - `entities/disjunctive-categorical syllogism.yaml`
+  - `entities/enthymeme.yaml`
+  - `entities/four terms error.yaml`
+  - `entities/undistributed middle.yaml`
+  - `entities/illicit process.yaml`
+  - `entities/inductive argument.yaml`
+  - `entities/complete induction.yaml`
+  - `entities/incomplete induction.yaml`
+  - `entities/scientific induction.yaml`
+  - `entities/induction by simple enumeration.yaml`
+  - `entities/method of similarity.yaml`
+  - `entities/method of difference.yaml`
+  - `entities/joint method of similarity and difference.yaml`
+  - `entities/method of residues.yaml`
+  - `entities/method of concomitant variations.yaml`
+  - `entities/post hoc ergo propter hoc.yaml`
+  - `entities/analogical argument.yaml`
+  - `entities/hypothesis verification.yaml`
+  - `entities/direct proof.yaml`
+  - `entities/indirect proof.yaml`
+  - `entities/apagogic proof.yaml`
+  - `entities/divisive indirect proof.yaml`
+  - `entities/refutation.yaml`
+  - `entities/rule of clarity of thesis.yaml`
+  - `entities/rule of identity of thesis.yaml`
+  - `entities/rule of truth of grounds.yaml`
+  - `entities/rule of sufficiency of grounds.yaml`
+  - `entities/rule of independence of grounds.yaml`
+  - `entities/rule of logical consequence.yaml`
+  - `entities/substitution of thesis.yaml`
+  - `entities/non sequitur.yaml`
+  - `entities/argumentum ad hominem.yaml`
+  - `entities/a dicto secundum quid ad dictum simpliciter.yaml`
+- created relation items:
+  - `relations/appliesInferencePrinciple/joint method of similarity and difference appliesInferencePrinciple induction principle.yaml`
+  - `relations/appliesInferencePrinciple/method of concomitant variations appliesInferencePrinciple induction principle.yaml`
+  - `relations/appliesInferencePrinciple/method of difference appliesInferencePrinciple induction principle.yaml`
+  - `relations/appliesInferencePrinciple/method of residues appliesInferencePrinciple induction principle.yaml`
+  - `relations/appliesInferencePrinciple/method of similarity appliesInferencePrinciple induction principle.yaml`
+  - `relations/conceptuallyContainedIn/concept extension conceptuallyContainedIn concept.yaml`
+  - `relations/conceptuallyContainedIn/concept intension conceptuallyContainedIn concept.yaml`
+  - `relations/conceptuallyContainedIn/logical form conceptuallyContainedIn logic.yaml`
+  - `relations/conceptuallyContainedIn/logical law conceptuallyContainedIn logic.yaml`
+  - `relations/dependsOn/analogical argument dependsOn induction principle.yaml`
+  - `relations/dependsOn/categorical syllogism dependsOn rule of inference.yaml`
+  - `relations/dependsOn/deductive argument dependsOn deduction principle.yaml`
+  - `relations/dependsOn/inductive argument dependsOn induction principle.yaml`
+  - `relations/hasConceptualPart/concept hasConceptualPart concept extension.yaml`
+  - `relations/hasConceptualPart/concept hasConceptualPart concept intension.yaml`
+  - `relations/hasConceptualPart/logic hasConceptualPart logical form.yaml`
+  - `relations/hasConceptualPart/logic hasConceptualPart logical law.yaml`
+  - `relations/hasStructuralPart/categorical syllogism hasStructuralPart major term.yaml`
+  - `relations/hasStructuralPart/categorical syllogism hasStructuralPart middle term.yaml`
+  - `relations/hasStructuralPart/categorical syllogism hasStructuralPart minor term.yaml`
+  - `relations/hasStructuralPart/definition hasStructuralPart definiendum.yaml`
+  - `relations/hasStructuralPart/definition hasStructuralPart definiens.yaml`
+  - `relations/hasStructuralPart/judgment hasStructuralPart copula.yaml`
+  - `relations/hasStructuralPart/judgment hasStructuralPart logical form.yaml`
+  - `relations/hasStructuralPart/judgment hasStructuralPart predicate.yaml`
+  - `relations/hasStructuralPart/judgment hasStructuralPart subject.yaml`
+  - `relations/hasTruth/syllogism axiom hasTruth truth.yaml`
+  - `relations/hasTruthGround/syllogism axiom hasTruthGround axiomatic ground.yaml`
+  - `relations/instanceOf/law of contradiction instanceOf logical law.yaml`
+  - `relations/instanceOf/law of excluded middle instanceOf logical law.yaml`
+  - `relations/instanceOf/law of identity instanceOf logical law.yaml`
+  - `relations/instanceOf/law of sufficient reason instanceOf logical law.yaml`
+  - `relations/instanceOf/rule against circularity instanceOf rule.yaml`
+  - `relations/instanceOf/rule against negative definition instanceOf rule.yaml`
+  - `relations/instanceOf/rule of clarity instanceOf rule.yaml`
+  - `relations/instanceOf/rule of clarity of thesis instanceOf rule.yaml`
+  - `relations/instanceOf/rule of commensurability instanceOf rule.yaml`
+  - `relations/instanceOf/rule of continuous division instanceOf rule.yaml`
+  - `relations/instanceOf/rule of distributed middle term instanceOf rule.yaml`
+  - `relations/instanceOf/rule of identity of thesis instanceOf rule.yaml`
+  - `relations/instanceOf/rule of independence of grounds instanceOf rule.yaml`
+  - `relations/instanceOf/rule of logical consequence instanceOf rule.yaml`
+  - `relations/instanceOf/rule of mutual exclusion instanceOf rule.yaml`
+  - `relations/instanceOf/rule of negative premises instanceOf rule.yaml`
+  - `relations/instanceOf/rule of particular premises instanceOf rule.yaml`
+  - `relations/instanceOf/rule of proportional division instanceOf rule.yaml`
+  - `relations/instanceOf/rule of single basis instanceOf rule.yaml`
+  - `relations/instanceOf/rule of sufficiency of grounds instanceOf rule.yaml`
+  - `relations/instanceOf/rule of term extension instanceOf rule.yaml`
+  - `relations/instanceOf/rule of three terms instanceOf rule.yaml`
+  - `relations/instanceOf/rule of truth of grounds instanceOf rule.yaml`
+  - `relations/instanceOf/syllogism axiom instanceOf axiom.yaml`
+  - `relations/structuralPartOf/copula structuralPartOf judgment.yaml`
+  - `relations/structuralPartOf/definiendum structuralPartOf definition.yaml`
+  - `relations/structuralPartOf/definiens structuralPartOf definition.yaml`
+  - `relations/structuralPartOf/logical form structuralPartOf judgment.yaml`
+  - `relations/structuralPartOf/major term structuralPartOf categorical syllogism.yaml`
+  - `relations/structuralPartOf/middle term structuralPartOf categorical syllogism.yaml`
+  - `relations/structuralPartOf/minor term structuralPartOf categorical syllogism.yaml`
+  - `relations/structuralPartOf/predicate structuralPartOf judgment.yaml`
+  - `relations/structuralPartOf/subject structuralPartOf judgment.yaml`
+  - `relations/subclassOf/a dicto secundum quid ad dictum simpliciter subclassOf deduction error.yaml`
+  - `relations/subclassOf/affirmative judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/analogical argument subclassOf argument.yaml`
+  - `relations/subclassOf/analysis subclassOf methodological approach.yaml`
+  - `relations/subclassOf/apagogic proof subclassOf indirect proof.yaml`
+  - `relations/subclassOf/apodictic judgment subclassOf apodictic proposition.yaml`
+  - `relations/subclassOf/apodictic judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/argumentum ad hominem subclassOf deduction error.yaml`
+  - `relations/subclassOf/argumentum ad hominem subclassOf substitution of thesis.yaml`
+  - `relations/subclassOf/assertoric judgment subclassOf assertoric proposition.yaml`
+  - `relations/subclassOf/assertoric judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/categorical judgment subclassOf categorical proposition.yaml`
+  - `relations/subclassOf/categorical judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/categorical syllogism subclassOf deductive argument.yaml`
+  - `relations/subclassOf/characterization subclassOf methodological approach.yaml`
+  - `relations/subclassOf/clarification of logical sense subclassOf methodological approach.yaml`
+  - `relations/subclassOf/classification subclassOf division of concept.yaml`
+  - `relations/subclassOf/collective concept subclassOf concept.yaml`
+  - `relations/subclassOf/complete induction subclassOf inductive argument.yaml`
+  - `relations/subclassOf/concept subclassOf abstract.yaml`
+  - `relations/subclassOf/conditional judgment subclassOf conditional proposition.yaml`
+  - `relations/subclassOf/conditional judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/conditional syllogism subclassOf deductive argument.yaml`
+  - `relations/subclassOf/conditional-categorical syllogism subclassOf conditional syllogism.yaml`
+  - `relations/subclassOf/conversion by limitation subclassOf conversion.yaml`
+  - `relations/subclassOf/conversion subclassOf methodological approach.yaml`
+  - `relations/subclassOf/copula subclassOf abstract.yaml`
+  - `relations/subclassOf/correct thinking subclassOf thinking.yaml`
+  - `relations/subclassOf/deductive argument subclassOf argument.yaml`
+  - `relations/subclassOf/definiendum subclassOf abstract.yaml`
+  - `relations/subclassOf/definiens subclassOf abstract.yaml`
+  - `relations/subclassOf/definition subclassOf methodological approach.yaml`
+  - `relations/subclassOf/dichotomous division subclassOf division of concept.yaml`
+  - `relations/subclassOf/direct proof subclassOf proof.yaml`
+  - `relations/subclassOf/discrimination subclassOf methodological approach.yaml`
+  - `relations/subclassOf/disjunctive judgment subclassOf disjunctive proposition.yaml`
+  - `relations/subclassOf/disjunctive judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/disjunctive syllogism subclassOf deductive argument.yaml`
+  - `relations/subclassOf/disjunctive-categorical syllogism subclassOf disjunctive syllogism.yaml`
+  - `relations/subclassOf/division of concept subclassOf methodological approach.yaml`
+  - `relations/subclassOf/divisive indirect proof subclassOf indirect proof.yaml`
+  - `relations/subclassOf/enthymeme subclassOf categorical syllogism.yaml`
+  - `relations/subclassOf/exclusive judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/first figure subclassOf syllogism figure.yaml`
+  - `relations/subclassOf/four terms error subclassOf deduction error.yaml`
+  - `relations/subclassOf/general concept subclassOf concept.yaml`
+  - `relations/subclassOf/generalization of concept subclassOf generalization.yaml`
+  - `relations/subclassOf/genetic definition subclassOf entity definition method.yaml`
+  - `relations/subclassOf/hypothesis verification subclassOf methodological approach.yaml`
+  - `relations/subclassOf/illicit process subclassOf deduction error.yaml`
+  - `relations/subclassOf/incomplete induction subclassOf inductive argument.yaml`
+  - `relations/subclassOf/indirect proof subclassOf proof.yaml`
+  - `relations/subclassOf/induction by simple enumeration subclassOf inductive argument.yaml`
+  - `relations/subclassOf/inductive argument subclassOf argument.yaml`
+  - `relations/subclassOf/joint method of similarity and difference subclassOf methodological approach.yaml`
+  - `relations/subclassOf/judgment subclassOf proposition.yaml`
+  - `relations/subclassOf/judgment term subclassOf abstract.yaml`
+  - `relations/subclassOf/limitation of concept subclassOf methodological approach.yaml`
+  - `relations/subclassOf/logic subclassOf conceptual system.yaml`
+  - `relations/subclassOf/logical form subclassOf abstract.yaml`
+  - `relations/subclassOf/logical law subclassOf principle.yaml`
+  - `relations/subclassOf/logical square subclassOf abstract.yaml`
+  - `relations/subclassOf/major term subclassOf judgment term.yaml`
+  - `relations/subclassOf/method of concomitant variations subclassOf methodological approach.yaml`
+  - `relations/subclassOf/method of difference subclassOf methodological approach.yaml`
+  - `relations/subclassOf/method of residues subclassOf methodological approach.yaml`
+  - `relations/subclassOf/method of similarity subclassOf methodological approach.yaml`
+  - `relations/subclassOf/middle term subclassOf judgment term.yaml`
+  - `relations/subclassOf/minor term subclassOf judgment term.yaml`
+  - `relations/subclassOf/negative judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/non sequitur subclassOf deduction error.yaml`
+  - `relations/subclassOf/obversion subclassOf methodological approach.yaml`
+  - `relations/subclassOf/particular affirmative judgment subclassOf affirmative judgment.yaml`
+  - `relations/subclassOf/particular affirmative judgment subclassOf categorical judgment.yaml`
+  - `relations/subclassOf/particular affirmative judgment subclassOf particular judgment.yaml`
+  - `relations/subclassOf/particular judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/particular negative judgment subclassOf categorical judgment.yaml`
+  - `relations/subclassOf/particular negative judgment subclassOf negative judgment.yaml`
+  - `relations/subclassOf/particular negative judgment subclassOf particular judgment.yaml`
+  - `relations/subclassOf/perception subclassOf process.yaml`
+  - `relations/subclassOf/post hoc ergo propter hoc subclassOf induction error.yaml`
+  - `relations/subclassOf/predicate subclassOf judgment term.yaml`
+  - `relations/subclassOf/problematic judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/problematic judgment subclassOf problematic proposition.yaml`
+  - `relations/subclassOf/refutation subclassOf proof.yaml`
+  - `relations/subclassOf/representation subclassOf process.yaml`
+  - `relations/subclassOf/scientific induction subclassOf inductive argument.yaml`
+  - `relations/subclassOf/second figure subclassOf syllogism figure.yaml`
+  - `relations/subclassOf/sensation subclassOf process.yaml`
+  - `relations/subclassOf/simple conversion subclassOf conversion.yaml`
+  - `relations/subclassOf/singular concept subclassOf concept.yaml`
+  - `relations/subclassOf/singular judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/subject subclassOf judgment term.yaml`
+  - `relations/subclassOf/substitution of thesis subclassOf deduction error.yaml`
+  - `relations/subclassOf/syllogism figure subclassOf logical form.yaml`
+  - `relations/subclassOf/syllogism mood subclassOf logical form.yaml`
+  - `relations/subclassOf/synthesis subclassOf methodological approach.yaml`
+  - `relations/subclassOf/thinking subclassOf process.yaml`
+  - `relations/subclassOf/third figure subclassOf syllogism figure.yaml`
+  - `relations/subclassOf/undistributed middle subclassOf deduction error.yaml`
+  - `relations/subclassOf/universal affirmative judgment subclassOf affirmative judgment.yaml`
+  - `relations/subclassOf/universal affirmative judgment subclassOf categorical judgment.yaml`
+  - `relations/subclassOf/universal affirmative judgment subclassOf universal judgment.yaml`
+  - `relations/subclassOf/universal judgment subclassOf judgment.yaml`
+  - `relations/subclassOf/universal negative judgment subclassOf categorical judgment.yaml`
+  - `relations/subclassOf/universal negative judgment subclassOf negative judgment.yaml`
+  - `relations/subclassOf/universal negative judgment subclassOf universal judgment.yaml`
+  - `relations/violatesRule/a dicto secundum quid ad dictum simpliciter violatesRule rule of sufficiency of grounds.yaml`
+  - `relations/violatesRule/argumentum ad hominem violatesRule rule of identity of thesis.yaml`
+  - `relations/violatesRule/four terms error violatesRule rule of three terms.yaml`
+  - `relations/violatesRule/illicit process violatesRule rule of term extension.yaml`
+  - `relations/violatesRule/non sequitur violatesRule rule of sufficiency of grounds.yaml`
+  - `relations/violatesRule/substitution of thesis violatesRule rule of identity of thesis.yaml`
+  - `relations/violatesRule/undistributed middle violatesRule rule of distributed middle term.yaml`
+- created schema items:
+  - `schemas/extra_relations_schema.yaml`
+- reasoning log: `temp/wiki_ingest_classical_logic_20261031-190343.json`
+## 2026-10-31 19:53 — ingest 'Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md'
+
+- content file: `wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md`
+- created entity items:
+  - `entities/term.yaml`
+  - `entities/abstract concept.yaml`
+  - `entities/concrete concept.yaml`
+  - `entities/positive concept.yaml`
+  - `entities/negative concept.yaml`
+  - `entities/relative concept.yaml`
+  - `entities/absolute concept.yaml`
+  - `entities/concept feature.yaml`
+  - `entities/essential feature.yaml`
+  - `entities/secondary feature.yaml`
+  - `entities/proprium.yaml`
+  - `entities/accidens.yaml`
+  - `entities/summum genus.yaml`
+  - `entities/infima species.yaml`
+  - `entities/proximum genus.yaml`
+  - `entities/Porphyry's tree.yaml`
+  - `entities/logical symbolism.yaml`
+  - `entities/law of inverse relation between concept content and volume.yaml`
+  - `entities/indication.yaml`
+  - `entities/description.yaml`
+  - `entities/basis of division.yaml`
+  - `entities/member of division.yaml`
+  - `entities/impersonal proposition.yaml`
+  - `entities/narrative proposition.yaml`
+  - `entities/descriptive proposition.yaml`
+  - `entities/explanatory proposition.yaml`
+  - `entities/identity proposition.yaml`
+  - `entities/relational proposition.yaml`
+  - `entities/existential proposition.yaml`
+  - `entities/analytic proposition.yaml`
+  - `entities/synthetic proposition.yaml`
+  - `entities/conditional-disjunctive proposition.yaml`
+  - `entities/antecedent.yaml`
+  - `entities/consequent.yaml`
+  - `entities/alternative.yaml`
+  - `entities/verbal proposition.yaml`
+  - `entities/real proposition.yaml`
+  - `entities/antithesis.yaml`
+  - `entities/distribution of terms.yaml`
+  - `entities/immediate inference.yaml`
+  - `entities/opposition inference.yaml`
+  - `entities/contraposition.yaml`
+  - `entities/fourth figure.yaml`
+  - `entities/reduction of syllogism figures.yaml`
+  - `entities/epicheirema.yaml`
+  - `entities/polysyllogism.yaml`
+  - `entities/prosyllogism.yaml`
+  - `entities/episyllogism.yaml`
+  - `entities/progressive polysyllogism.yaml`
+  - `entities/regressive polysyllogism.yaml`
+  - `entities/sorites.yaml`
+  - `entities/Aristotelian sorites.yaml`
+  - `entities/Goclenian sorites.yaml`
+  - `entities/conditional-disjunctive syllogism.yaml`
+  - `entities/dilemma.yaml`
+  - `entities/trilemma.yaml`
+  - `entities/modus tollens.yaml`
+  - `entities/modus ponendo tollens.yaml`
+  - `entities/modus tollendo ponens.yaml`
+  - `entities/law of nature.yaml`
+  - `entities/uniformity of nature.yaml`
+  - `entities/probability.yaml`
+  - `entities/probability calculation.yaml`
+  - `entities/experimentum crucis.yaml`
+  - `entities/natural classification.yaml`
+  - `entities/artificial classification.yaml`
+  - `entities/nomenclature.yaml`
+  - `entities/terminology.yaml`
+  - `entities/form of proof.yaml`
+  - `entities/basic principle.yaml`
+  - `entities/substance.yaml`
+  - `entities/accident.yaml`
+  - `entities/idem per idem error.yaml`
+  - `entities/metabasis eis allo genos error.yaml`
+  - `entities/causality.yaml`
+  - `entities/tertium comparationis.yaml`
+  - `entities/Aristotelian category.yaml`
+- created relation items:
+  - `relations/subclassOf/term subclassOf abstract.yaml`
+  - `relations/subclassOf/abstract concept subclassOf concept.yaml`
+  - `relations/subclassOf/concrete concept subclassOf concept.yaml`
+  - `relations/subclassOf/positive concept subclassOf concept.yaml`
+  - `relations/subclassOf/negative concept subclassOf concept.yaml`
+  - `relations/subclassOf/relative concept subclassOf concept.yaml`
+  - `relations/subclassOf/absolute concept subclassOf concept.yaml`
+  - `relations/subclassOf/concept feature subclassOf abstract.yaml`
+  - `relations/subclassOf/essential feature subclassOf concept feature.yaml`
+  - `relations/subclassOf/secondary feature subclassOf concept feature.yaml`
+  - `relations/subclassOf/proprium subclassOf concept feature.yaml`
+  - `relations/subclassOf/accidens subclassOf concept feature.yaml`
+  - `relations/subclassOf/summum genus subclassOf genus.yaml`
+  - `relations/subclassOf/infima species subclassOf species.yaml`
+  - `relations/subclassOf/proximum genus subclassOf genus.yaml`
+  - `relations/subclassOf/Porphyry's tree subclassOf abstract.yaml`
+  - `relations/subclassOf/logical symbolism subclassOf abstract.yaml`
+  - `relations/instanceOf/law of inverse relation between concept content and volume instanceOf logical law.yaml`
+  - `relations/subclassOf/indication subclassOf methodological approach.yaml`
+  - `relations/subclassOf/description subclassOf methodological approach.yaml`
+  - `relations/subclassOf/basis of division subclassOf abstract.yaml`
+  - `relations/subclassOf/member of division subclassOf abstract.yaml`
+  - `relations/subclassOf/impersonal proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/narrative proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/descriptive proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/explanatory proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/identity proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/relational proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/existential proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/analytic proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/synthetic proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/conditional-disjunctive proposition subclassOf conditional proposition.yaml`
+  - `relations/subclassOf/antecedent subclassOf proposition.yaml`
+  - `relations/subclassOf/consequent subclassOf proposition.yaml`
+  - `relations/subclassOf/alternative subclassOf proposition.yaml`
+  - `relations/subclassOf/verbal proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/real proposition subclassOf proposition.yaml`
+  - `relations/subclassOf/antithesis subclassOf proposition.yaml`
+  - `relations/subclassOf/distribution of terms subclassOf abstract.yaml`
+  - `relations/subclassOf/immediate inference subclassOf inference.yaml`
+  - `relations/subclassOf/opposition inference subclassOf immediate inference.yaml`
+  - `relations/subclassOf/contraposition subclassOf immediate inference.yaml`
+  - `relations/subclassOf/fourth figure subclassOf syllogism figure.yaml`
+  - `relations/subclassOf/reduction of syllogism figures subclassOf methodological approach.yaml`
+  - `relations/subclassOf/epicheirema subclassOf categorical syllogism.yaml`
+  - `relations/subclassOf/polysyllogism subclassOf deductive argument.yaml`
+  - `relations/subclassOf/prosyllogism subclassOf categorical syllogism.yaml`
+  - `relations/subclassOf/episyllogism subclassOf categorical syllogism.yaml`
+  - `relations/subclassOf/progressive polysyllogism subclassOf polysyllogism.yaml`
+  - `relations/subclassOf/regressive polysyllogism subclassOf polysyllogism.yaml`
+  - `relations/subclassOf/sorites subclassOf polysyllogism.yaml`
+  - `relations/subclassOf/Aristotelian sorites subclassOf sorites.yaml`
+  - `relations/subclassOf/Goclenian sorites subclassOf sorites.yaml`
+  - `relations/subclassOf/conditional-disjunctive syllogism subclassOf deductive argument.yaml`
+  - `relations/subclassOf/dilemma subclassOf conditional-disjunctive syllogism.yaml`
+  - `relations/subclassOf/trilemma subclassOf dilemma.yaml`
+  - `relations/instanceOf/modus tollens instanceOf rule of inference.yaml`
+  - `relations/instanceOf/modus ponendo tollens instanceOf rule of inference.yaml`
+  - `relations/instanceOf/modus tollendo ponens instanceOf rule of inference.yaml`
+  - `relations/subclassOf/law of nature subclassOf law.yaml`
+  - `relations/subclassOf/uniformity of nature subclassOf principle.yaml`
+  - `relations/subclassOf/probability subclassOf attribute.yaml`
+  - `relations/subclassOf/probability calculation subclassOf methodological approach.yaml`
+  - `relations/subclassOf/experimentum crucis subclassOf methodological approach.yaml`
+  - `relations/subclassOf/natural classification subclassOf classification.yaml`
+  - `relations/subclassOf/artificial classification subclassOf classification.yaml`
+  - `relations/subclassOf/nomenclature subclassOf abstract.yaml`
+  - `relations/subclassOf/terminology subclassOf abstract.yaml`
+  - `relations/subclassOf/form of proof subclassOf logical form.yaml`
+  - `relations/subclassOf/basic principle subclassOf principle.yaml`
+  - `relations/subclassOf/substance subclassOf concrete.yaml`
+  - `relations/subclassOf/accident subclassOf attribute.yaml`
+  - `relations/subclassOf/idem per idem error subclassOf logical error.yaml`
+  - `relations/subclassOf/metabasis eis allo genos error subclassOf substitution of thesis.yaml`
+  - `relations/subclassOf/causality subclassOf abstract.yaml`
+  - `relations/subclassOf/tertium comparationis subclassOf concept.yaml`
+  - `relations/subclassOf/Aristotelian category subclassOf category.yaml`
+  - `relations/sameIdentityAs/term sameIdentityAs concept.yaml`
+  - `relations/hasConceptualPart/term hasConceptualPart concept extension.yaml`
+  - `relations/hasConceptualPart/term hasConceptualPart concept intension.yaml`
+  - `relations/conceptuallyContainedIn/concept extension conceptuallyContainedIn term.yaml`
+  - `relations/conceptuallyContainedIn/concept intension conceptuallyContainedIn term.yaml`
+  - `relations/subclassOf/conversion subclassOf immediate inference.yaml`
+  - `relations/subclassOf/obversion subclassOf immediate inference.yaml`
+  - `relations/subclassOf/discrimination subclassOf comparison.yaml`
+  - `relations/disjointWith/singular concept disjointWith general concept.yaml`
+  - `relations/disjointWith/abstract concept disjointWith concrete concept.yaml`
+  - `relations/disjointWith/positive concept disjointWith negative concept.yaml`
+  - `relations/disjointWith/relative concept disjointWith absolute concept.yaml`
+  - `relations/violatesRule/idem per idem error violatesRule rule against circularity.yaml`
+  - `relations/violatesRule/metabasis eis allo genos error violatesRule rule of identity of thesis.yaml`
+  - `relations/hasStructuralPart/conditional proposition hasStructuralPart antecedent.yaml`
+  - `relations/hasStructuralPart/conditional proposition hasStructuralPart consequent.yaml`
+  - `relations/hasStructuralPart/disjunctive proposition hasStructuralPart alternative.yaml`
+  - `relations/hasStructuralPart/proof hasStructuralPart thesis.yaml`
+  - `relations/hasStructuralPart/proof hasStructuralPart ground.yaml`
+  - `relations/hasStructuralPart/proof hasStructuralPart form of proof.yaml`
+  - `relations/structuralPartOf/antecedent structuralPartOf conditional proposition.yaml`
+  - `relations/structuralPartOf/consequent structuralPartOf conditional proposition.yaml`
+  - `relations/structuralPartOf/alternative structuralPartOf disjunctive proposition.yaml`
+  - `relations/structuralPartOf/thesis structuralPartOf proof.yaml`
+  - `relations/structuralPartOf/ground structuralPartOf proof.yaml`
+  - `relations/structuralPartOf/form of proof structuralPartOf proof.yaml`
+- updated entity items:
+  - `entities/concept.yaml`
+  - `entities/logical square.yaml`
+  - `entities/analysis.yaml`
+  - `entities/synthesis.yaml`
+  - `entities/logical law.yaml`
+  - `entities/analogical argument.yaml`
+- reasoning log: `temp/wiki_ingest_classical_logic_20261031-195350.json`
+
+## 2026-10-31 20:24 — refactor 'merge classical logic entities into the base ontology'
+
+- created relation items:
+  - `relations/sameIdentityAs/abstract concept sameIdentityAs abstract.yaml`
+  - `relations/sameIdentityAs/accidens sameIdentityAs accidental attribute.yaml`
+  - `relations/sameIdentityAs/concept feature sameIdentityAs attribute.yaml`
+  - `relations/sameIdentityAs/causality sameIdentityAs cause.yaml`
+  - `relations/subclassOf/abstract concept subclassOf entity.yaml`
+  - `relations/subclassOf/causality subclassOf phenomenon.yaml`
+  - `relations/disjointUnionOf/entity disjointUnionOf concrete, abstract concept.yaml`
+  - `relations/disjointUnionOf/attribute disjointUnionOf essential attribute, accidens.yaml`
+  - `relations/disjointUnionOf/concept feature disjointUnionOf essential attribute, accidental attribute.yaml`
+  - `relations/disjointWith/concrete disjointWith abstract concept.yaml`
+  - `relations/disjointWith/event disjointWith abstract concept.yaml`
+  - `relations/disjointWith/phenomenon disjointWith abstract concept.yaml`
+  - `relations/disjointWith/essential attribute disjointWith accidens.yaml`
+  - `relations/compositionallyPartOf/causality compositionallyPartOf experiment.yaml`
+  - `relations/compositionallyPartOf/causality compositionallyPartOf experimental research.yaml`
+  - `relations/hasCompositionalPart/experiment hasCompositionalPart causality.yaml`
+  - `relations/hasCompositionalPart/experimental research hasCompositionalPart causality.yaml`
+- updated entity items:
+  - `entities/abstract concept.yaml`
+  - `entities/accidens.yaml`
+  - `entities/concept feature.yaml`
+  - `entities/causality.yaml`
+  - `wikis/meta_ontology/entities/abstract.yaml`
+  - `wikis/meta_ontology/entities/accidental attribute.yaml`
+  - `wikis/meta_ontology/entities/attribute.yaml`
+  - `wikis/meta_ontology/entities/cause.yaml`
+  - `wikis/meta_ontology/entities/concrete.yaml`
+- deleted entity items:
+  - `entities/concrete concept.yaml`
+- deleted relation items:
+  - `relations/subclassOf/abstract concept subclassOf concept.yaml`
+  - `relations/subclassOf/causality subclassOf abstract.yaml`
+  - `relations/subclassOf/concrete concept subclassOf concept.yaml`
+  - `relations/disjointWith/abstract concept disjointWith concrete concept.yaml`
+- notes: `feature` was not merged because no entity named `feature` exists; `concrete concept` was folded into the base `concrete` entity.
+
+## 2026-11-01 09:09 — ingest 'Бритва Оккама (ru.wikipedia.org)'
+
+- content file: `https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B8%D1%82%D0%B2%D0%B0_%D0%9E%D0%BA%D0%BA%D0%B0%D0%BC%D0%B0` (fetched copy: `temp/wiki_ingest_classical_logic_occams_razor.md`)
+- created entity items:
+  - `entities/razor.yaml`
+  - `entities/Occam's razor.yaml`
+  - `entities/law of economy.yaml`
+- created relation items:
+  - `relations/subclassOf/razor subclassOf principle.yaml`
+  - `relations/instanceOf/Occam's razor instanceOf razor.yaml`
+  - `relations/instanceOf/law of economy instanceOf razor.yaml`
+  - `relations/instanceDependsOn/Occam's razor instanceDependsOn law of sufficient reason.yaml`
+  - `relations/instanceDependsOn/law of economy instanceDependsOn law of sufficient reason.yaml`
+  - `relations/sameIdentityAs/law of economy sameIdentityAs Occam's razor.yaml`
+- updated entity items:
+  - `entities/law of sufficient reason.yaml`
+- reasoning log: `temp/wiki_ingest_classical_logic_20261101-0909.json`
+
+## 2026-11-01 10:36 — refactor 'identify ingested entities by essential attributes; merge accident into accidental attribute'
+
+- updated entity items:
+  - set `essentialAttributes.isIdentifiedByEssentialAttributes: true` on all 190 ingested entity items that carried no flag yet (the 8 wiki-config entities stay uncommitted; `causality` and `substance` are already committed by inheritance from the flagged base `concrete`; `accidens` was already flagged)
+  - added `essentialAttributes.canonicalInstanceName` to the 30 content instances: the 5 logical laws, the 19 rules, the 3 rules of inference, `syllogism axiom` and the razor pair (the synonym `law of economy` carries the origin's canonical value `Occam's razor`)
+  - `entities/logical law.yaml`: modeled the differentia `prescribesCorrectThinking: true` (was empty `essentialAttributes`)
+  - `entities/logical form.yaml`: modeled the differentia `abstractsFromThoughtContent: true` (was empty `essentialAttributes`)
+  - `entities/conditional-categorical syllogism.yaml`: added `hasConditionalPremise: true` and `entities/disjunctive-categorical syllogism.yaml`: added `hasDisjunctivePremise: true` (the only essential-values collision the commitment produced)
+  - `entities/concept feature.yaml` together with its origin `wikis/meta_ontology/entities/attribute.yaml`: flagged as a pair (a synonym must carry equal essential attributes, the flag included)
+  - `wikis/meta_ontology/entities/accidental attribute.yaml`: the definition absorbed the categorial accident sense (a changing property or state of a substance that persists through the change); added the `Synonym (accident)` description bullet and the Chelpanov source passage (line 508)
+  - `entities/accidens.yaml` and `entities/accident.yaml`: synced as synonym restatements of the updated origin; `accident` re-declared under `accidental_attribute_schema` with the origin's definition, description and essential attributes (its former `changesInSubstance` differentia is absorbed by the origin's definition)
+  - `entities/classification.yaml`: the first description bullet no longer restates its own `subclassOf division of concept` relation (no calculable text)
+  - `wikis/meta_ontology_russian_translation/entities/accidental attribute.yaml`: synced `definition_translation`/`description_translation` with the updated origin, including the previously missing `Synonym (accidens)` bullet
+- created relation items:
+  - `relations/sameIdentityAs/accident sameIdentityAs accidental attribute.yaml`
+  - `relations/disjointWith/essential attribute disjointWith accident.yaml` (the synonym mirror of the origin's relation)
+  - `relations/disjointUnionOf/attribute disjointUnionOf essential attribute, accident.yaml` (the synonym mirror of the origin's relation)
+- created example items:
+  - `examples/001-abstract-concept.yaml`: confirms the creation necessity of `abstract concept` with the textbook's own abstract terms («тяжесть», «белизна») as instances of `attribute`; verified by `probe-corpus --file` with 0 findings
+- notes: `abstract concept` stays uncommitted to strict identification — its origin, the base root `abstract`, would commit its ~90-entity hierarchy (several base members carry empty essential attributes), a base-wide modeling task beyond this review; its creation necessity was re-checked instead (non-empty essential attributes with QID Q7048977, supplementary description, and the partition role in `entity disjointUnionOf concrete, abstract concept`) and is confirmed by the example. Lint after the refactor: `classical_logic`, `meta_ontology`, `meta_ontology_russian_translation` — 0 findings each.
+
+## 2026-11-02 06:19 — examples and review questions 'Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md'
+
+- content file: `wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md`
+- created entity items:
+  - `entities/approximate generalization.yaml`: the approximate generalization of chapter XXIV («Приблизительные обобщения суть умозаключения или утверждения, справедливые относительно большинства вещей данного класса»; formula «Большинство S суть P») was defined in the text but missing from the corpus; subclass of `judgment`
+- created relation items:
+  - `relations/subclassOf/approximate generalization subclassOf judgment.yaml`
+- created example items:
+  - `examples/002-immediately-evident-judgments.yaml` … `examples/402-q-ch26-sophism-vs-paralogism.yaml`: 401 files in document order — 212 illustrative-example files and 189 review-question/assignment files (each question or task modeled as a `problem` instance and its answer as a `solution` instance); every file carries its grounding passage with the 1-based line number in `meta.sources` and was verified by `probe-corpus --file` with 0 findings
+- notes: items illustrating syllogism moods are instances of `categorical syllogism` and of the respective `first`–`fourth figure` class; instances of `law` (laws of nature, empirical laws) carry exactly one truth status and a truth ground; the review questions whose material lies beyond the excerpt (chapters XXV and XXVI: method, system, fallacia a sensu diviso, the errors of induction, sophism/paralogism) are answered from the classical tradition and the ingested 1954 textbook, with the beyond-the-fragment note in the answer's description. Lint after the run: `classical_logic` — 0 findings (`probe-corpus` 0, `probe-schema-spec` 0, `probe-item-spec` 0 on 526 item files, `probe-sat` 0 unsatisfiable of 165 classes and 824 instances).

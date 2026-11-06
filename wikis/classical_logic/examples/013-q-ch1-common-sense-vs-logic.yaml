@@ -1,0 +1,63 @@
+# Review question of Chapter I of Chelpanov's 1915 textbook: «Почему „здравый
+# смысл" не может заменить логики?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 1 why common sense cannot replace logic question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter I review question of the 1915 textbook: «Почему «здравый смысл» не может заменить логики?»'
+  description: |
+    - A repetition question of Chapter I «Определение и задачи логики», section «Значение и польза логики»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 1 why common sense cannot replace logic question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Почему «здравый смысл» не может заменить логики?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 70
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 why common sense cannot replace logic question: descriptive definition
+
+- name: chapter 1 why common sense cannot replace logic question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 why common sense cannot replace logic question
+  range:
+    - problem
+
+- name: chapter 1 why common sense cannot replace logic answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter I review question «Почему „здравый смысл" не может заменить логики?»: common sense can find an error but often cannot explain it, characterize it precisely and name it — that requires knowledge of the rules of logic.'
+  description: |
+    - It is fair that errors can be found without logic, by common sense alone; but one who senses that an inference is erroneous is often unable to say why it must be considered erroneous, and this is possible only thanks to knowledge of the rules of logic
+    - Logic is the great persecutor of dark and confused thinking (Mill): it dissipates the fog that hides our ignorance from us
+    - Related wiki entities: `common sense`, `logical error`, `rule`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 1 why common sense cannot replace logic answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Иной знает, что в том или другом умозаключении есть ошибка, но он не в состоянии сказать, почему это умозаключение нужно считать ошибочным. Это часто возможно сделать только благодаря знанию правил логики.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 41
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 why common sense cannot replace logic answer: descriptive definition
+
+- name: chapter 1 why common sense cannot replace logic answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 why common sense cannot replace logic answer
+  range:
+    - solution

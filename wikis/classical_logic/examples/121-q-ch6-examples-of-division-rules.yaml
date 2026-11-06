@@ -1,0 +1,64 @@
+# Review task of Chapter VI of Chelpanov's 1915 textbook: «Приведите примеры
+# на каждое правило и укажите применение каждого правила.» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 6 examples of division rules task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VI review task of the 1915 textbook: «Приведите примеры на каждое правило и укажите применение каждого правила.»'
+  description: |
+    - A repetition task of Chapter VI «О делении», section «Правила деления»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 6 examples of division rules task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Приведите примеры ни каждое правило и укажите применение каждого правила.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 486
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 6 examples of division rules task: descriptive definition
+
+- name: chapter 6 examples of division rules task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 6 examples of division rules task
+  range:
+    - problem
+
+- name: chapter 6 examples of division rules answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VI review task «Приведите примеры на каждое правило деления.»: adequacy — dividing a triangle by angles into acute, right and obtuse (the incomplete division into only acute and obtuse violates it); mutual exclusion — books into French, German and dictionaries (a book can be both French and a dictionary, violating it); single basis — the peoples of Europe into Mohammedans, Christians, French, Germans (the basis shifts from religion to nationality, a cross division); continuity — nature into animals, plants, minerals (a leap, corrected by inserting the organic and inorganic worlds).'
+  description: |
+    - The too extensive division of «дерево» into «дуб», «ель», «фиалка» also violates adequacy, since «фиалка» belongs to another concept's volume
+    - The application of each rule consists in checking that the members sum exactly to the divided genus, do not overlap, follow one basis, and pass to the nearest lower genus
+    - Related wiki entities: `rule of proportional division`, `rule of mutual exclusion`, `rule of single basis`, `rule of continuous division`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 6 examples of division rules answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Ясно, что это деление неполное, ибо здесь не хватает одного члена деления, потому что в объёме понятия «треугольник» находится ещё один вид, который при делении нами пропущен, именно прямоугольный треугольник.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 402
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 6 examples of division rules answer: descriptive definition
+
+- name: chapter 6 examples of division rules answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 6 examples of division rules answer
+  range:
+    - solution

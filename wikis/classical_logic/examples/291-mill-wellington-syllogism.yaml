@@ -1,0 +1,34 @@
+# Example from Chapter XVIII of Chelpanov's 1915 textbook (Mill's
+# concession): asked why we know that the Duke of Wellington is mortal, we
+# answer «потому что все люди таковы» — here the syllogism yields a truth not
+# accessible to observation; instance of `categorical syllogism`.
+
+- name: Duke of Wellington is mortal syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The syllogism «Все люди смертны. Герцог Веллингтон человек. Следовательно, герцог Веллингтон смертен» — the textbook's example of a case in which, by Mill's own admission, syllogization yields a new truth not yet accessible to observation.
+  description: |
+    - Mill reconciles this with his objection by distinguishing deriving a conclusion from a general proposition and deriving it according to that proposition: the general proposition is a brief, summary record of many observed facts, and forming it we acquire the right to apply it to particular cases
+    - The syllogism then interprets our general proposition: we ask ourselves what conclusions we authorized ourselves to draw when we generalized «все люди смертны» from the observed mortality of Ivan, Pyotr, Foma
+    - Related wiki entities: `categorical syllogism`, `deductive argument`, `general statement`
+  essentialAttributes:
+    canonicalInstanceName: Duke of Wellington is mortal syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, если бы кто-нибудь спросил нас, почему мы знаем, что герцог Веллингтон смертен, то мы, вероятно, ответили бы: потому что все люди таковы... Все люди смертны. Герцог Веллингтон человек. След., герцог Веллингтон смертен."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2005
+  accidentalAttributes:
+    definitionMethodStack:
+      Duke of Wellington is mortal syllogism: descriptive definition
+
+- name: Duke of Wellington is mortal syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Duke of Wellington is mortal syllogism
+  range:
+    - categorical syllogism

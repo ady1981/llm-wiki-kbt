@@ -1,0 +1,63 @@
+# Review question of Chapter XXI of Chelpanov's 1915 textbook: «В каких двух
+# случаях употребляется дедуктивный метод?» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 21 two cases of deductive method question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXI review question of the 1915 textbook: «В каких двух случаях употребляется дедуктивный метод?»'
+  description: |
+    - A repetition question of Chapter XXI «Роль дедукций»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 21 two cases of deductive method question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В каких двух случаях употребляется дедуктивный метод?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2221
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 two cases of deductive method question: descriptive definition
+
+- name: chapter 21 two cases of deductive method question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 two cases of deductive method question
+  range:
+    - problem
+
+- name: chapter 21 two cases of deductive method answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXI review question «В каких двух случаях употребляется дедуктивный метод?»: first, as a means of explaining a law already discovered inductively, when the found law can be reduced to one or several laws of a more general character (higher laws); second, as a means of discovering laws that cannot be discovered inductively but can be deduced from laws already known.'
+  description: |
+    - The first case is the deductive explanation of laws (e.g. Kepler's law derived from Newton's laws); the second is the deductive discovery of laws for complex phenomena where the action of one cause is mixed with the action of another (e.g. the trajectory of a cannonball)
+    - Inductive methods of investigation are needed to discover laws, but deduction equally contributes to their discovery
+    - Related wiki entities: `deductive argument`, `inductive argument`, `derived law`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 21 two cases of deductive method answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Дедуктивный метод исследования может употребляться в науках в двух случаях. Во-первых, он употребляется как средство объяснения закона, уже открытого индуктивно... Во-вторых, дедуктивный метод употребляется как средство открытия законов, которые невозможно открыть индуктивно, но которые возможно дедуктивно вывести из законов, уже известных."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2159
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 two cases of deductive method answer: descriptive definition
+
+- name: chapter 21 two cases of deductive method answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 two cases of deductive method answer
+  range:
+    - solution

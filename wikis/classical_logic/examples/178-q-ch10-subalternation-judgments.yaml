@@ -1,0 +1,62 @@
+# Review question of Chapter X of Chelpanov's 1915 textbook: «Какие суждения
+# называют суждениями подчинения?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 10 subalternation judgments question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter X review question of the 1915 textbook: «Какие суждения называют суждениями подчинения?»'
+  description: |
+    - A repetition question of Chapter X «О противоположении суждений», section «Подчинение (A—I, E—O)»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 10 subalternation judgments question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие суждения называют суждениями подчинения?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 829
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 subalternation judgments question: descriptive definition
+
+- name: chapter 10 subalternation judgments question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 subalternation judgments question
+  range:
+    - problem
+
+- name: chapter 10 subalternation judgments answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter X review question «Какие суждения называют суждениями подчинения?»: the pairs A—I and E—O — judgments that differ in quantity, the universal standing over the subaltern particular.'
+  description: |
+    - Example: «все алмазы драгоценны» (A) and «некоторые алмазы драгоценны» (I); «ни один человек не всеведущ» (E) and «некоторые люди не всеведущи» (O)
+    - Related wiki entities: `logical square`, `universal judgment`, `particular judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 10 subalternation judgments answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Между A и I, E и O есть отношения подчинения. Здесь zсуждения отличаются по количеству.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 755
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 subalternation judgments answer: descriptive definition
+
+- name: chapter 10 subalternation judgments answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 subalternation judgments answer
+  range:
+    - solution

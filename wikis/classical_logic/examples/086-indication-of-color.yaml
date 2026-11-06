@@ -1,0 +1,33 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (techniques replacing
+# definitions, 1. indication): to acquaint someone with a color or a sound one
+# can only bring him into contact with it, i.e. make him perceive it; instance
+# of `indication`.
+
+- name: acquaintance with a color by indication
+  kind: entity
+  schema: NSEntity_schema
+  definition: Acquainting someone with what a given color or sound is by bringing him into contact with it, making him perceive it — the textbook's example of indication (указание) as a technique replacing definition.
+  description: |
+    - Indication is used in all cases where one has to acquaint someone with objects of immediate perception
+    - Related wiki entities: `perception`, `crimson color concept` (the indefinable simple concept of Chapter V)
+  essentialAttributes:
+    canonicalInstanceName: acquaintance with a color by indication
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Если, например, мы кого-нибудь желаем познакомить с тем, что такое тот или другой цвет, звук и т.п., то это мы будем в состоянии сделать только в том случае, если приведём его в соприкосновение с данным цветом, звуком и т.п., т.е. вставим его воспринимать то, с чем мы желаем его ознакомить.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 318
+  accidentalAttributes:
+    definitionMethodStack:
+      acquaintance with a color by indication: descriptive definition
+
+- name: acquaintance with a color by indication instanceOf indication
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - acquaintance with a color by indication
+  range:
+    - indication

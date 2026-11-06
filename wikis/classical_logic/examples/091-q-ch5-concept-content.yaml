@@ -1,0 +1,63 @@
+# Review question of Chapter V of Chelpanov's 1915 textbook: «Что такое
+# содержание понятия?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 5 what is concept content question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter V review question of the 1915 textbook: «Что такое содержание понятия?»'
+  description: |
+    - A repetition question of Chapter V «Об определении», section «Цель определения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 5 what is concept content question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое содержание понятия?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 328
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 what is concept content question: descriptive definition
+
+- name: chapter 5 what is concept content question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 what is concept content question
+  range:
+    - problem
+
+- name: chapter 5 what is concept content answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter V review question «Что такое содержание понятия?»: the content of a concept is the totality of the features inherent in it — a concept A contains the features a, b, c, d, and to disclose its content is to enumerate these features.'
+  description: |
+    - Disclosing the content of the concept corresponding to a word is exactly what it means to define the concept and to make the word intelligible to everyone
+    - Contents differ in size: some concepts have a complex content with many features, others a simple content
+    - Related wiki entities: `concept intension`, `concept feature`, `definition`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 5 what is concept content answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое-либо понятие A содержит признаки a, b, c, d; если мы перечислим эти признаки, то тем самым точно обозначим, раскроем содержание понятия A; это значит, другими словами, что мы определим его.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 274
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 what is concept content answer: descriptive definition
+
+- name: chapter 5 what is concept content answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 what is concept content answer
+  range:
+    - solution

@@ -1,0 +1,81 @@
+# Example confirming the creation necessity of `abstract concept` (the
+# sameIdentityAs synonym of the base `abstract` recorded for the classical logic
+# wiki): the 1915 textbook's abstract terms («тяжесть», «белизна») denote
+# qualities considered apart from the things that have them — non-spatiotemporal
+# objects, instances of `attribute`, a subclass of `abstract`. The category
+# itself does not admit direct instances (the non-instantiability representation
+# convention axiom), so the example instantiates its subclass.
+
+- name: heaviness
+  kind: entity
+  schema: attribute_schema
+  definition: The quality of heavy bodies considered apart from the bodies that have it; the 1915 textbook's example of an abstract term («тяжесть»).
+  description: |
+    - The textbook lists «тяжесть», «объём», «форма», «цвет», «твёрдость», «гуманность» as abstract terms: they denote qualities that are thought without things and therefore without a definite space and time
+  essentialAttributes:
+    isSpatiotemporal: false
+    canonicalInstanceName: heaviness
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Примером абстрактных терминов могут служить такие термины, как «тяжесть», «объём», «форма», «цвет», «интенсивность», «твёрдость», «приятность», «вес», «гуманность». В самом деле, «тяжесть» не есть что-нибудь такое, что имеет существование в данный момент времени."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 102
+  accidentalAttributes:
+    definitionMethodStack:
+      heaviness: genus differentia definition
+
+- name: heaviness instanceOf attribute
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - heaviness
+  range:
+    - attribute
+
+- name: heaviness instanceOf concept feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - heaviness
+  range:
+    - concept feature
+
+- name: whiteness
+  kind: entity
+  schema: attribute_schema
+  definition: The quality of white things considered apart from them; the textbook obtains it by analysis from the concrete concept of chalk («белизна из мела»).
+  description: |
+    - The textbook's analysis example: an abstract concept is obtained from a concrete one by singling out a quality of the thing, e.g. whiteness from chalk; a concrete concept can be viewed as a synthesis of abstractly thought qualities
+  essentialAttributes:
+    isSpatiotemporal: false
+    canonicalInstanceName: whiteness
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Абстрактное понятие получается из конкретного; мы путём анализа выделяем какое-нибудь качество, или свойство, вещи, например белизну из мела.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 106
+  accidentalAttributes:
+    definitionMethodStack:
+      whiteness: genus differentia definition
+
+- name: whiteness instanceOf attribute
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - whiteness
+  range:
+    - attribute
+
+- name: whiteness instanceOf concept feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - whiteness
+  range:
+    - concept feature

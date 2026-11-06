@@ -1,0 +1,63 @@
+# Review question of Chapter I of Chelpanov's 1915 textbook: «В чём
+# заключается задача логики?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 1 task of logic question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter I review question of the 1915 textbook: «В чём заключается задача логики?»'
+  description: |
+    - A repetition question of Chapter I «Определение и задачи логики», section «Задача логики»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 1 task of logic question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В чём заключается задача логики?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 70
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 task of logic question: descriptive definition
+
+- name: chapter 1 task of logic question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 task of logic question
+  range:
+    - problem
+
+- name: chapter 1 task of logic answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter I review question «В чём заключается задача логики?»: to show what rules an inference must follow in order to be correct, so that, knowing the rules, one can determine whether they are observed in a given reasoning.'
+  description: |
+    - In reducing non-evident propositions to evident ones we can make a mistake, so there must be rules distinguishing correct inferences from erroneous ones; logic points out these rules
+    - Logic does not aim at discovering truths but at proving truths already discovered and at pointing out the rules by which errors can be found, so its benefit is chiefly negative (J. S. Mill): to warn against possible errors
+    - Related wiki entities: `logic`, `correct thinking`, `rule`, `inference`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 1 task of logic answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Задача логики поэтому заключается в том, чтобы показать, каким правилам должно следовать умозаключение, чтобы быть верным.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 31
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 task of logic answer: descriptive definition
+
+- name: chapter 1 task of logic answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 task of logic answer
+  range:
+    - solution

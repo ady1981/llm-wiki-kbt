@@ -1,0 +1,35 @@
+# Example from Chapter XXIII of Chelpanov's 1915 textbook (nomenclature):
+# the names of minerals — hematite, topaz, amphibole — and of chemical
+# compounds — ethyl, acetyl, benzene — and the Linnaean binomial names such as
+# Betula alba; instance of `nomenclature`.
+
+- name: Linnaean botanical nomenclature
+  kind: entity
+  schema: NSEntity_schema
+  definition: The collection of names of all real genera and classes — in mineralogy (hematite, topaz, amphibole), in chemistry (ethyl, acetyl, benzene) and in botany, where each plant is designated by a double name, a generic and a specific one, as Betula alba — the textbook's example of nomenclature.
+  description: |
+    - Natural or artificial groups cannot be remembered or communicated unless they are fixed by definite names; the number of natural groups is so great — the known species of plants considerably exceed 60 thousand — that only by means of names is it possible to operate with such a number of objects
+    - The Linnaean nomenclature could designate about 10 thousand species of plants with 1700 generic names, to which specific features were attached; in Betula alba, Betula is the name of the whole genus of birches and alba the name of the species
+    - A good nomenclature presupposes a good system of classification; only the sciences with a complete classification, such as botany and chemistry, have a developed nomenclature
+    - Related wiki entities: `nomenclature`, `classification`, `terminology`
+  essentialAttributes:
+    canonicalInstanceName: Linnaean botanical nomenclature
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В пример можно привести номенклатуру, введённую Линнеем в ботанику... Так, например, в ботанике каждое растение обозначается двойным названием: одно из них есть родовое... другое видовое. Например, в названии Betula alba, — Betula есть название всего рода берёз, alba есть название вида."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2293
+  accidentalAttributes:
+    definitionMethodStack:
+      Linnaean botanical nomenclature: descriptive definition
+
+- name: Linnaean botanical nomenclature instanceOf nomenclature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Linnaean botanical nomenclature
+  range:
+    - nomenclature

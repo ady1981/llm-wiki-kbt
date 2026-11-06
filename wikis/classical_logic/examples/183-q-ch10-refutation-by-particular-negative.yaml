@@ -1,0 +1,64 @@
+# Review question of Chapter X of Chelpanov's 1915 textbook: «Почему
+# обще-утвердительное суждение лучше опровергать частно-отрицательным, чем
+# обще-отрицательным?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 10 refutation by particular negative question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter X review question of the 1915 textbook: «Почему обще-утвердительное суждение лучше опровергать частно-отрицательным, чем обще-отрицательным?»'
+  description: |
+    - A repetition question of Chapter X «О противоположении суждений», section «Наибольшая противоположность»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 10 refutation by particular negative question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Почему обще-утвердительное суждение лучше опровергать частно-отрицательным, чем обще-отрицательным?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 829
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 refutation by particular negative question: descriptive definition
+
+- name: chapter 10 refutation by particular negative question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 refutation by particular negative question
+  range:
+    - problem
+
+- name: chapter 10 refutation by particular negative answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter X review question «Почему обще-утвердительное суждение лучше опровергать частно-отрицательным, чем обще-отрицательным?»: because there is far less risk in asserting I or O than in asserting A or E — showing «некоторые книги не полезны» suffices to reject «все книги полезны» and is much easier than showing that no book at all is useful.'
+  description: |
+    - Although the greatest opposition is between the contraries, refuting universal affirmative and universal negative judgments is more conveniently done by the contradictories
+    - We rarely refute a universal affirmative judgment by a universal negative one, but much more often by the contradicting particular negative; the same holds for the other pair of contradictories
+    - Related wiki entities: `refutation`, `logical square`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 10 refutation by particular negative answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Но хотя наибольшая противоположность существует между суждениями противными, однако при опровержении суждений обще-утвердительных и обще-отрицательных гораздо удобней пользоваться суждениями противоречащими, а не противными, потому что гораздо меньше риска в утверждении I или O, чем в утверждении A или E."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 805
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 refutation by particular negative answer: descriptive definition
+
+- name: chapter 10 refutation by particular negative answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 refutation by particular negative answer
+  range:
+    - solution

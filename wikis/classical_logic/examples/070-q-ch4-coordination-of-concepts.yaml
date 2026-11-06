@@ -1,0 +1,62 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Что такое
+# соподчинение понятий? Приведите примеры.» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 4 coordination of concepts question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Что такое соподчинение понятий? Приведите примеры.»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями», section «Соподчинение понятий»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 coordination of concepts question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое соподчинение понятий? Приведите примеры.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 coordination of concepts question: descriptive definition
+
+- name: chapter 4 coordination of concepts question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 coordination of concepts question
+  range:
+    - problem
+
+- name: chapter 4 coordination of concepts answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Что такое соподчинение понятий?»: coordination (coordinatio notionum) holds when two or several lower concepts equally subordinate to one wider concept enter its volume; the lower concepts are called coordinated.'
+  description: |
+    - Example: «мужество» and «умеренность» both enter the volume of «добродетель»
+    - Related wiki entities: `concept`, `genus`, `species`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 coordination of concepts answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Соподчинение понятий (coordinatio notionum) мы имеем в том случае, если а объём одного и того же более широкого понятия входят два или несколько одинаково подчинённых ему низших понятий."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 222
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 coordination of concepts answer: descriptive definition
+
+- name: chapter 4 coordination of concepts answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 coordination of concepts answer
+  range:
+    - solution

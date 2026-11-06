@@ -1,0 +1,89 @@
+# Example from Chapter IX of Chelpanov's 1915 textbook (judgments A and their
+# volumes): «все рыбы суть позвоночные» — S inside P, the predicate not
+# distributed; «все квадраты суть параллелограммы с равными сторонами и равными
+# углами» and «все амальгамы суть ртутные сплавы» — equipollent terms, both
+# distributed; instances of `universal affirmative judgment`.
+
+- name: all fishes are vertebrates judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The universal affirmative judgment «все рыбы суть позвоночные» — the textbook's example of a judgment A in which the whole class of the subject enters the class of the predicate, but the predicate's volume is wider.
+  description: |
+    - Symbolically S is a circle inside the circle P; the judgment distributes its subject but not its predicate, since we learn something only about a part of the vertebrates
+  essentialAttributes:
+    canonicalInstanceName: all fishes are vertebrates judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём обще-утвердительное суждение «все рыбы суть позвоночные» (все S суть P). В этом суждении мы утверждаем, что всякая рыба входит в объём класса позвоночных."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 659
+  accidentalAttributes:
+    definitionMethodStack:
+      all fishes are vertebrates judgment: descriptive definition
+
+- name: all fishes are vertebrates judgment instanceOf universal affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all fishes are vertebrates judgment
+  range:
+    - universal affirmative judgment
+
+- name: all squares are equilateral and equiangular parallelograms judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «все квадраты суть параллелограммы с равными сторонами и равными углами» — the textbook's example of a judgment A with equipollent subject and predicate, symbolized by two coinciding circles.
+  description: |
+    - When the subject and the predicate of an A judgment are equipollent concepts, their volumes coincide and the predicate too is taken in its whole volume
+  essentialAttributes:
+    canonicalInstanceName: all squares are equilateral and equiangular parallelograms judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём пример: «все квадраты суть параллелограммы с равными сторонами и равными углами». В целом суждении S и P суть понятия равнозначащие и, как таковые, совпадают друг с другом своими объёмами."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 663
+  accidentalAttributes:
+    definitionMethodStack:
+      all squares are equilateral and equiangular parallelograms judgment: descriptive definition
+
+- name: all squares are equilateral and equiangular parallelograms judgment instanceOf universal affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all squares are equilateral and equiangular parallelograms judgment
+  range:
+    - universal affirmative judgment
+
+- name: all amalgams are mercury alloys judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «все амальгамы суть ртутные сплавы» — the textbook's example of an A judgment in which the predicate, subject and predicate being equipollent, is taken in its whole volume and is therefore distributed.
+  description: |
+    - In judgments A the subject is distributed because the predicate is affirmed of all representatives of the class, while the predicate as such is not distributed — except in the equipollent case
+  essentialAttributes:
+    canonicalInstanceName: all amalgams are mercury alloys judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Но в тех суждениях A, в которых подлежащее и сказуемое суть понятия равнозначащие, сказуемое взято во всём объёме. Например в суждении «все амальгамы суть ртутные сплавы»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 707
+  accidentalAttributes:
+    definitionMethodStack:
+      all amalgams are mercury alloys judgment: descriptive definition
+
+- name: all amalgams are mercury alloys judgment instanceOf universal affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all amalgams are mercury alloys judgment
+  range:
+    - universal affirmative judgment

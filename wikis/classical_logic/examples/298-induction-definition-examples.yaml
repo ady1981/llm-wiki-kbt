@@ -1,0 +1,62 @@
+# Example from Chapter XIX of Chelpanov's 1915 textbook (definition of
+# induction): from plants growing better with an inflow of moisture in
+# several cases to all cases of a class of plants, and from heavy bodies
+# losing part of their weight in water to all bodies and liquids; instances of
+# `incomplete induction`.
+
+- name: plants grow better from moisture inflow induction
+  kind: entity
+  schema: NSEntity_schema
+  definition: The induction from having noticed in several cases that plants grew better from an inflow of moisture to the conclusion that this holds for all cases of a certain class of plants — the textbook's example of its definition of induction.
+  description: |
+    - Induction is the process of thought by which we infer that what is true in a particular case or particular cases will be true in all cases similar to the preceding ones
+    - Related wiki entities: `incomplete induction`, `inductive argument`
+  essentialAttributes:
+    canonicalInstanceName: plants grow better from moisture inflow induction
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, я заметил, что в нескольких случаях растения произрастали лучше от притока влаги; из этих наблюдений я делаю заключение, что это будет справедливо по отношению ко всем случаям произрастания известного класса растений."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2041
+  accidentalAttributes:
+    definitionMethodStack:
+      plants grow better from moisture inflow induction: descriptive definition
+
+- name: plants grow better from moisture inflow induction instanceOf incomplete induction
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - plants grow better from moisture inflow induction
+  range:
+    - incomplete induction
+
+- name: bodies lose weight in water induction
+  kind: entity
+  schema: NSEntity_schema
+  definition: The induction from observing heavy bodies immersed in water losing part of their weight equal to the weight of the displaced liquid to the conclusion that this holds for all bodies and all liquids — the textbook's second example of induction.
+  description: |
+    - In inductive inference we conclude from cases observed and examined to cases not observed and not examined — from part of a class to the whole class, from the less general to the more general
+  essentialAttributes:
+    canonicalInstanceName: bodies lose weight in water induction
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если я наблюдаю, что какие-либо тяжёлые тела при погружении в воду теряют часть своего веса, равную весу вытесненной ими жидкости, то я делаю заключение, что это будет справедливо относительно всех тел и относительно всех жидкостей."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2041
+  accidentalAttributes:
+    definitionMethodStack:
+      bodies lose weight in water induction: descriptive definition
+
+- name: bodies lose weight in water induction instanceOf incomplete induction
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - bodies lose weight in water induction
+  range:
+    - incomplete induction

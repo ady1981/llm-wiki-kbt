@@ -1,0 +1,34 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (dichotomy): «человек»
+# is divided into «славянин» and «не-славянин», the latter into «германец» and
+# «не-германец», and so on until the division is exhausted; instance of
+# `dichotomous division`.
+
+- name: dichotomous division of man
+  kind: entity
+  schema: NSEntity_schema
+  definition: The dichotomous division of «человек» into «славянин» and «не-славянин», then «не-славянин» into «германец» and «не-германец», continued in the same way until the division is exhausted — the textbook's example of dichotomy.
+  description: |
+    - Dichotomy divides a concept A into the contradictory concepts B and non-B; its disadvantage is that the part designated by the particle «не» remains extremely indefinite at each step
+    - Its advantage is that it greatly facilitates the process of division by giving it an exhaustive character, for which reason it is sometimes called exhaustive division
+    - Related wiki entities: `dichotomous division`, `division of concept`
+  essentialAttributes:
+    canonicalInstanceName: dichotomous division of man
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Берём какое-нибудь понятие, которое нам надо разделить, например понятие «человек»; выделяем в одну группу какой-нибудь из видов, заключающихся в этом понятии, например вид «славянин», а в другую группу — «не-славянин» — относим все прочие виды."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 360
+  accidentalAttributes:
+    definitionMethodStack:
+      dichotomous division of man: definition by division
+
+- name: dichotomous division of man instanceOf dichotomous division
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - dichotomous division of man
+  range:
+    - dichotomous division

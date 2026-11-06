@@ -1,0 +1,72 @@
+# Example from Chapter XVI of Chelpanov's 1915 textbook (disjunctive
+# syllogism, modus tollendo ponens): «Данный треугольник не есть ни
+# остроугольный, ни тупоугольный. Следовательно, он — прямоугольный»; the
+# geometry form of indirect proof: «Известная сумма... ни больше, ни меньше.
+# Следовательно, она равна»; instances of `disjunctive-categorical syllogism`
+# and `divisive indirect proof`.
+
+- name: right triangle modus tollendo ponens syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The disjunctive syllogism «Треугольники бывают или остроугольные, или тупоугольные, или прямоугольные. Данный треугольник не есть ни остроугольный, ни тупоугольный. Следовательно, он — прямоугольный» — the textbook's example of modus tollendo ponens.
+  description: |
+    - In this form the minor premise denies all the members of the division except one, which is then affirmed in the conclusion
+    - Related wiki entities: `modus tollendo ponens`, `disjunctive judgment`, `alternative`
+  essentialAttributes:
+    canonicalInstanceName: right triangle modus tollendo ponens syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Треугольники бывают или остроугольные, — или тупоугольные, или прямоугольные. Данный треугольник не есть ни остроугольный, ни тупоугольный. Следовательно, он — прямоугольный."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1708
+  accidentalAttributes:
+    definitionMethodStack:
+      right triangle modus tollendo ponens syllogism: descriptive definition
+
+- name: right triangle modus tollendo ponens syllogism instanceOf disjunctive-categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - right triangle modus tollendo ponens syllogism
+  range:
+    - disjunctive-categorical syllogism
+
+- name: magnitude equality indirect disjunctive proof
+  kind: entity
+  schema: NSEntity_schema
+  definition: The inference «Известная сумма должна быть или больше, или меньше, или равна тому-то. Но она ни больше, ни меньше. Следовательно, она равна» — the textbook's example of modus tollendo ponens used in geometry under the name of indirect proof.
+  description: |
+    - The disjunctive type of inference is employed in geometry as непрямое доказательство
+    - Related wiki entities: `divisive indirect proof`, `indirect proof`, `modus tollendo ponens`
+  essentialAttributes:
+    canonicalInstanceName: magnitude equality indirect disjunctive proof
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Этот вид разделительных умозаключений употребляется в геометрии под именем непрямого доказательства. Например: Известная сумма должна быть или больше, или меньше, или равна тому-то. Но она ни больше, ни меньше. Следовательно, она равна."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1712
+  accidentalAttributes:
+    definitionMethodStack:
+      magnitude equality indirect disjunctive proof: descriptive definition
+
+- name: magnitude equality indirect disjunctive proof instanceOf disjunctive-categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - magnitude equality indirect disjunctive proof
+  range:
+    - disjunctive-categorical syllogism
+
+- name: magnitude equality indirect disjunctive proof instanceOf divisive indirect proof
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - magnitude equality indirect disjunctive proof
+  range:
+    - divisive indirect proof

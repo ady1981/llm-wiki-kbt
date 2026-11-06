@@ -1,0 +1,32 @@
+# Example from Chapter XXIII of Chelpanov's 1915 textbook (classification):
+# sunset glow, blood and cherries are referred to one class because, for all
+# their difference, they are red; instance of `classification`.
+
+- name: red things classification
+  kind: entity
+  schema: NSEntity_schema
+  definition: The classification that puts the sunset glow, blood and cherries into one class because they all are of red color — the textbook's example of classification as the distribution of things into classes according to their similarity.
+  description: |
+    - The task of classification is to distribute things into groups in an order most useful for remembering things and for determining their properties
+    - Related wiki entities: `classification`, `natural classification`, `artificial classification`
+  essentialAttributes:
+    canonicalInstanceName: red things classification
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Так, например, мы можем отнести зарево, кровь, вишни в один класс, потому что все они при всём различии имеют то общее, что они суть красного цвета."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2269
+  accidentalAttributes:
+    definitionMethodStack:
+      red things classification: descriptive definition
+
+- name: red things classification instanceOf classification
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - red things classification
+  range:
+    - classification

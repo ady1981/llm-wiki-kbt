@@ -1,0 +1,63 @@
+# Review question of Chapter XI of Chelpanov's 1915 textbook: «Как
+# формулируется закон исключённого третьего?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 11 formulation of the law of excluded middle question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XI review question of the 1915 textbook: «Как формулируется закон исключённого третьего?»'
+  description: |
+    - A repetition question of Chapter XI «О законах мышления», section «Закон исключённого третьего»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 11 formulation of the law of excluded middle question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как формулируется закон исключённого третьего?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 875
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 formulation of the law of excluded middle question: descriptive definition
+
+- name: chapter 11 formulation of the law of excluded middle question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 formulation of the law of excluded middle question
+  range:
+    - problem
+
+- name: chapter 11 formulation of the law of excluded middle answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XI review question «Как формулируется закон исключённого третьего?»: «при двух суждениях, из которых одно утверждает то, что другое отрицает („A есть B" и „A есть не-B"), не может быть третьего, среднего суждения».'
+  description: |
+    - The law is best explained by saying that of any quality of a thing we can only affirm that it either belongs to the thing or does not belong — nothing third or middle is possible, a third is excluded (tertium non datur)
+    - Related wiki entities: `law of excluded middle`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 11 formulation of the law of excluded middle answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: 'Закон исключённого третьего формулируется следующим образом: «при двух суждениях, из которых одно утверждает то, что другое отрицает („A есть B" и „A есть не-B"), не может быть третьего, среднего суждения».'
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 855
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 formulation of the law of excluded middle answer: descriptive definition
+
+- name: chapter 11 formulation of the law of excluded middle answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 formulation of the law of excluded middle answer
+  range:
+    - solution

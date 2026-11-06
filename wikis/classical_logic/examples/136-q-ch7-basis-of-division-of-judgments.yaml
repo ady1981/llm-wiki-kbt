@@ -1,0 +1,62 @@
+# Review question of Chapter VII of Chelpanov's 1915 textbook: «Что кладётся в
+# основу деления суждения?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 7 basis of the division of judgments question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VII review question of the 1915 textbook: «Что кладётся в основу деления суждения?»'
+  description: |
+    - A repetition question of Chapter VII «О суждении», section «Форма суждений»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 7 basis of the division of judgments question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что кладётся в основу деления суждения?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 550
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 basis of the division of judgments question: descriptive definition
+
+- name: chapter 7 basis of the division of judgments question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 basis of the division of judgments question
+  range:
+    - problem
+
+- name: chapter 7 basis of the division of judgments answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VII review question «Что кладётся в основу деления суждения?»: the possible variations of the subject, of the predicate and of the connection between them — judgments are always a union of subject with predicate but are modified depending on these three components.'
+  description: |
+    - Depending on the subject: impersonal (indeterminate subject), singular, particular and universal; depending on the form of the predicate: narrative, descriptive and explanatory; depending on the relation between subject and predicate: identity, subordination and relations of space, time and causality
+    - Related wiki entities: `judgment`, `subject`, `predicate`, `copula`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 7 basis of the division of judgments answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Суждения, каковы бы они ни были, всегда представляют собой соединение субъекта с предикатом, но они видоизменяются в зависимости от изменения субъекта, предиката и связи между ними.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 504
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 basis of the division of judgments answer: descriptive definition
+
+- name: chapter 7 basis of the division of judgments answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 basis of the division of judgments answer
+  range:
+    - solution

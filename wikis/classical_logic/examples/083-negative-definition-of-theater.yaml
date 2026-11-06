@@ -1,0 +1,33 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (rule against negative
+# definition): «театр есть здание, не служащее для жилья» — if A is a
+# dwelling, non-A contains a countless multitude of buildings, so the
+# definition is unusable; instance of `definition`.
+
+- name: theater is a building not serving as a dwelling definition
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The definition «театр есть здание, не служащее для жилья» — the textbook''s example of an unfit negative definition: the class of non-dwelling buildings is countless, so the definition does not single out the theater.'
+  description: |
+    - Other unfit negative definitions: «жидкость есть то, что не твёрдо и не газообразно», «точка есть то, что не имеет частей и не имеет никакой величины»; a definition must indicate the features inherent in the concept, not the ones foreign to it
+    - Related wiki entities: `rule against negative definition`
+  essentialAttributes:
+    canonicalInstanceName: theater is a building not serving as a dwelling definition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, возьмём определение «театр есть здание, не служащее для жилья». Если A будет здание, служащее для жилья, то не-A, или зданий, не служащих для жилья, будет бесчисленное множество. Таким образом, это определение делается для нас непригодным."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 304
+  accidentalAttributes:
+    definitionMethodStack:
+      theater is a building not serving as a dwelling definition: genus differentia definition
+
+- name: theater is a building not serving as a dwelling definition instanceOf definition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - theater is a building not serving as a dwelling definition
+  range:
+    - definition

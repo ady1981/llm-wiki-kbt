@@ -1,0 +1,33 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (task of division):
+# «треугольник» (A) is divided into прямоугольный (B), остроугольный (C),
+# тупоугольный (D) — the species whose totality constitutes the volume of the
+# divided concept; instance of `division of concept`.
+
+- name: division of triangle by angles
+  kind: entity
+  schema: NSEntity_schema
+  definition: The division of the concept «треугольник» into «прямоугольный», «остроугольный» and «тупоугольный» — the textbook's opening example of division (divisio), which discloses the volume of a concept by indicating all the species whose totality constitutes it.
+  description: |
+    - The concept whose volume is disclosed is the divided concept (totum dividendum); the species obtained are the members of division (membra divisionis); the basis (fundamentum divisionis) of this division is the magnitude of the angles
+    - Related wiki entities: `division of concept`, `basis of division`, `member of division`
+  essentialAttributes:
+    canonicalInstanceName: division of triangle by angles
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Так, например, понятие «треугольник» мы могли делить следующим образом: Треугольник (A): Прямоугольный (B) Остроугольный (C) Тупоугольный (D)"
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 334
+  accidentalAttributes:
+    definitionMethodStack:
+      division of triangle by angles: definition by division
+
+- name: division of triangle by angles instanceOf division of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - division of triangle by angles
+  range:
+    - division of concept

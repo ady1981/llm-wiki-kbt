@@ -1,0 +1,34 @@
+# Example from Chapter XVI of Chelpanov's 1915 textbook (complex destructive
+# dilemma): «Если бы я был богат, то я автомобиль купил бы. Если бы я был
+# бесчестен, то я украл бы таковой. Но я не куплю и не украду. Следовательно,
+# я не богат и не бесчестен»; instance of `dilemma`.
+
+- name: automobile complex destructive dilemma
+  kind: entity
+  schema: NSEntity_schema
+  definition: The complex destructive dilemma of the person wishing to have an automobile — «Если бы я был богат, то я автомобиль купил бы. Если бы я был бесчестен, то я украл бы таковой. Но я не куплю и не украду. Следовательно, я не богат и не бесчестен» — the textbook's example of the fourth form of lemmatic inference.
+  description: |
+    - In the complex destructive form both conditional consequences are denied and the conclusion denies both grounds
+    - Lemmatic inferences are called dilemma, trilemma and so on according to the number of consequences
+    - Related wiki entities: `conditional-disjunctive syllogism`, `dilemma`, `trilemma`
+  essentialAttributes:
+    canonicalInstanceName: automobile complex destructive dilemma
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если бы я был богат, то я автомобиль купил бы. Если бы я был бесчестен, то я украл бы таковой. Но я не куплю и не украду. Следовательно, я не богат и не бесчестен."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1801
+  accidentalAttributes:
+    definitionMethodStack:
+      automobile complex destructive dilemma: descriptive definition
+
+- name: automobile complex destructive dilemma instanceOf dilemma
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - automobile complex destructive dilemma
+  range:
+    - dilemma

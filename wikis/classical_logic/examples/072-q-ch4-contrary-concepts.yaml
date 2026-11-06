@@ -1,0 +1,64 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Какие понятия
+# называются противными или противоположными? Приведите примеры.» — modeled as
+# a `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 4 contrary concepts question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Какие понятия называются противными или противоположными? Приведите примеры.»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями», section on contrary concepts (contrariae)
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 contrary concepts question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие понятия называются противными или противоположными? Приведите примеры.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 contrary concepts question: descriptive definition
+
+- name: chapter 4 contrary concepts question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 contrary concepts question
+  range:
+    - problem
+
+- name: chapter 4 contrary concepts answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Какие понятия называются противными или противоположными?»: contrary concepts (contrariae) are concepts entering one and the same volume but differing very strongly from each other — the extreme members of a series of species arranged by degree of similarity.'
+  description: |
+    - Arranging the shades of color by similarity gives белый, беловатый, светло-серый, серый, тёмно-серый, черноватый, чёрный; the greatest difference is between «белый» and «чёрный», which are therefore contrary
+    - Other examples: «добрый»–«злой», «высокий»–«низкий», «красивый»–«уродливый», «громкий»–«тихий», «глубокий»–«мелкий»; not every concept has a contrary — «голубой» has none
+    - Related wiki entities: `concept`, `positive concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 contrary concepts answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Итак, понятия, входящие в один и тот же объём, но очень отличающиеся друг от друга, называются противными (contrariae).
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 240
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 contrary concepts answer: descriptive definition
+
+- name: chapter 4 contrary concepts answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 contrary concepts answer
+  range:
+    - solution

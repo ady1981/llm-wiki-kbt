@@ -1,0 +1,62 @@
+# Review question of Chapter XXV of Chelpanov's 1915 textbook: «Какое
+# доказательство называется косвенным?» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 25 indirect proof question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXV review question of the 1915 textbook: «Какое доказательство называется косвенным?»'
+  description: |
+    - A repetition question of Chapter XXV «О доказательстве, методе и системе», section «Прямое и косвенное доказательство»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 25 indirect proof question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое доказательство называется косвенным?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2389
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 indirect proof question: descriptive definition
+
+- name: chapter 25 indirect proof question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 indirect proof question
+  range:
+    - problem
+
+- name: chapter 25 indirect proof answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXV review question «Какое доказательство называется косвенным?»: an indirect (apagogic) proof derives the truth of the thesis from the impossibility of admitting or recognizing the truth of the position contradicting the thesis.'
+  description: |
+    - In the indirect proof we take the position contradicting the thesis and suppose it true — such a position is called the antithesis — then derive consequences and show that they lead to a contradiction with given or recognized positions
+    - Related wiki entities: `indirect proof`, `apagogic proof`, `antithesis`, `rule of identity of thesis`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 25 indirect proof answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "непрямое, или апагогическое, доказательство выводит истинность тезиса из невозможности допустить или признать истинность положения, противоречащего тезису."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2369
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 indirect proof answer: descriptive definition
+
+- name: chapter 25 indirect proof answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 indirect proof answer
+  range:
+    - solution

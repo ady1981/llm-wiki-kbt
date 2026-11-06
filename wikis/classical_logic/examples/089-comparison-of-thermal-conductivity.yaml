@@ -1,0 +1,33 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (techniques replacing
+# definitions, 4. comparison): thermal conductivity is explained by comparison
+# with light transparency, and abstract notions by figurative comparisons
+# («жизнь есть школа опыта», «совесть есть внутренний суд»); instance of
+# `comparison`.
+
+- name: comparison of thermal conductivity with light transparency
+  kind: entity
+  schema: NSEntity_schema
+  definition: Explaining the thermal conductivity of a body by saying that thermal conductivity is to heat rays what transparency is to light rays — the textbook's example of comparison (сравнение) as a technique replacing definition.
+  description: |
+    - Comparison acquaints with a concept by likening it to other, similar concepts, chiefly when a less clear concept — often an abstract one — is clarified by a clearer, more concrete one: «жизнь есть школа опыта», «право есть воплощение нравственной идеи», «совесть есть внутренний суд»
+  essentialAttributes:
+    canonicalInstanceName: comparison of thermal conductivity with light transparency
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Мы можем дать понятие о теплопроводности какого-либо тела при помощи сравнения её со светопрозрачностью, например, если скажем, что теплопроводность по отношению к тепловым лучам есть то же самое, что прозрачность по отношению к световым лучам.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 324
+  accidentalAttributes:
+    definitionMethodStack:
+      comparison of thermal conductivity with light transparency: descriptive definition
+
+- name: comparison of thermal conductivity with light transparency instanceOf comparison
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - comparison of thermal conductivity with light transparency
+  range:
+    - comparison

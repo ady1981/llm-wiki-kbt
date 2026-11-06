@@ -1,0 +1,33 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (cross division):
+# «прямолинейные фигуры» divided into «треугольники», «параллелограммы»,
+# «прямоугольники», «многоугольники» crosses the bases — number of sides,
+# direction of sides, magnitude of angles; instance of `division of concept`.
+
+- name: cross division of rectilinear figures
+  kind: entity
+  schema: NSEntity_schema
+  definition: The division «прямолинейные фигуры» into «треугольники», «параллелограммы», «прямоугольники», «многоугольники» — the textbook's example of a cross division (перекрёстное деление) in which different bases intersect.
+  description: |
+    - The bases crossed here are the number of sides, the direction of the sides and the magnitude of the angles; a division is cross when several bases are mixed in the enumeration of the members
+    - Related wiki entities: `rule of single basis`, `basis of division`
+  essentialAttributes:
+    canonicalInstanceName: cross division of rectilinear figures
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Это деление также неправильно, так как у нас здесь скрещиваются такие различные основания деления, как число сторон, направление сторон, величина углов. Такое деление называется перекрёстным.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 462
+  accidentalAttributes:
+    definitionMethodStack:
+      cross division of rectilinear figures: definition by division
+
+- name: cross division of rectilinear figures instanceOf division of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - cross division of rectilinear figures
+  range:
+    - division of concept

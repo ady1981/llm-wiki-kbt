@@ -1,0 +1,90 @@
+# Example from Chapter X of Chelpanov's 1915 textbook (greatest opposition and
+# refutation): against «все книги содержат правду» the opposition of «ни одна
+# книга не содержит правды» (A—E) is greater than that of «некоторые книги не
+# содержат правды» (A—O); refuting A by O is preferable — less risk; instances
+# of the A, E and O forms.
+
+- name: all books contain truth judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «все книги содержат правду» (A) — the textbook''s example for comparing the degrees of opposition: its contrary E and its contradictory O oppose it unequally.'
+  description: |
+    - The opposition between A and E is greater than between A and O — the greatest, diametrical opposition is contained in contrary judgments
+    - Related wiki entities: `logical square`, `refutation`
+  essentialAttributes:
+    canonicalInstanceName: all books contain truth judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если кто-нибудь скажет, что «все книги содержат правду», и мы на это замечаем, что «ни одна книга не содержит правды», то противоположность между первым суждением и вторым чрезвычайно велика."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 803
+  accidentalAttributes:
+    definitionMethodStack:
+      all books contain truth judgment: descriptive definition
+
+- name: all books contain truth judgment instanceOf universal affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all books contain truth judgment
+  range:
+    - universal affirmative judgment
+
+- name: no book contains truth judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «ни одна книга не содержит правды» (E) — the textbook's example of the contrary giving the greatest, diametrical opposition to the A judgment.
+  description: |
+    - Although the greatest opposition is between contraries, refuting universal judgments is more convenient by the contradictory than by the contrary
+  essentialAttributes:
+    canonicalInstanceName: no book contains truth judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Не так велика будет противоположность в том случае, если на утверждение «все книги содержат правду» мы скажем, что «некоторые книги не содержат правды». Из этих примеров видно, что противоположность между A и E больше, чем между A и O."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 803
+  accidentalAttributes:
+    definitionMethodStack:
+      no book contains truth judgment: descriptive definition
+
+- name: no book contains truth judgment instanceOf universal negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - no book contains truth judgment
+  range:
+    - universal negative judgment
+
+- name: some books do not contain truth judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «некоторые книги не содержат правды» (O) — the textbook's example of the contradictory whose assertion carries far less risk and suffices to reject the universal affirmative.
+  description: |
+    - Against «все книги полезны» it is preferable to show «некоторые книги не полезны»: showing the uselessness of some books is much easier than showing that no book is useful, and there is much less risk in asserting O than E
+  essentialAttributes:
+    canonicalInstanceName: some books do not contain truth judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Предположим, кто-нибудь утверждает — «все книги полезны». Это утверждение можно отвергнуть, показав, что «ни одна книга не полезна», но можно отвергнуть, показав, что «некоторые книги не полезны»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 805
+  accidentalAttributes:
+    definitionMethodStack:
+      some books do not contain truth judgment: descriptive definition
+
+- name: some books do not contain truth judgment instanceOf particular negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some books do not contain truth judgment
+  range:
+    - particular negative judgment

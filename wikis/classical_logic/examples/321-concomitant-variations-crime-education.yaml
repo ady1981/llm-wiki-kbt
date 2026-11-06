@@ -1,0 +1,33 @@
+# Example from Chapter XX of Chelpanov's 1915 textbook (method of concomitant
+# variations in social life): the number of crimes decreases together with the
+# spread of public education, so the two phenomena are supposed to be
+# causally connected; instance of `method of concomitant variations`.
+
+- name: crime and education concomitant variations case
+  kind: entity
+  schema: NSEntity_schema
+  definition: The supposition of a causal connection between the amount of crime and the spread of public education, based on finding that the number of crimes decreases as education spreads — the textbook's example of applying the method of concomitant variations to the phenomena of social life.
+  description: |
+    - The same method that determines physical causality by co-varying phenomena is applied to social phenomena
+    - Related wiki entities: `method of concomitant variations`, `causality`
+  essentialAttributes:
+    canonicalInstanceName: crime and education concomitant variations case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Когда мы, например, находим, что количество преступлений уменьшается вместе с распространением народного образования, то мы предполагаем, что эти явления находятся в причинной связи друг с другом."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2149
+  accidentalAttributes:
+    definitionMethodStack:
+      crime and education concomitant variations case: descriptive definition
+
+- name: crime and education concomitant variations case instanceOf method of concomitant variations
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - crime and education concomitant variations case
+  range:
+    - method of concomitant variations

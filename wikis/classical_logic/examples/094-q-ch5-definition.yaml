@@ -1,0 +1,63 @@
+# Review question of Chapter V of Chelpanov's 1915 textbook: «Что такое
+# определение?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 5 what is definition question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter V review question of the 1915 textbook: «Что такое определение?»'
+  description: |
+    - A repetition question of Chapter V «Об определении», sections «Цель определения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 5 what is definition question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое определение?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 328
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 what is definition question: descriptive definition
+
+- name: chapter 5 what is definition question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 what is definition question
+  range:
+    - problem
+
+- name: chapter 5 what is definition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter V review question «Что такое определение?»: to define a concept is to enumerate its features, i.e. to disclose its content; in practice the definition indicates the genus of the concept and adds its specific difference — definitio fit per genus (proximum) et differentiam specificam.'
+  description: |
+    - Since a full enumeration of features is often impossible, the accepted way avoids it: «прямоугольник есть параллелограмм, в котором все углы прямые»
+    - The definition is expressed by a judgment: the subject is the definiendum (определяемое), the predicate the definiens (определяющее); four rules govern correctness
+    - Related wiki entities: `definition`, `definiendum`, `definiens`, `genus differentia definition`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 5 what is definition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Итак, определить то или иное понятие значит перечислить его признаки... Итак, определение заключается в указании рода данного понятия с присоединением видового различия его.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 278
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 what is definition answer: descriptive definition
+
+- name: chapter 5 what is definition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 what is definition answer
+  range:
+    - solution

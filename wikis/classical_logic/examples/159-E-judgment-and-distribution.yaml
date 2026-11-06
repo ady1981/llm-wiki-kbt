@@ -1,0 +1,33 @@
+# Example from Chapter IX of Chelpanov's 1915 textbook (judgments E and their
+# distribution): «ни одно насекомое не есть позвоночное» — the two classes are
+# wholly separated, both terms distributed; instance of
+# `universal negative judgment`.
+
+- name: no insect is a vertebrate judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The universal negative judgment «ни одно насекомое не есть позвоночное» — the textbook's example of a judgment E, in which every coincidence between subject and predicate is denied and one class is placed wholly outside the other.
+  description: |
+    - Symbolically the relation is two separate circles unconnected with each other; in E judgments both the subject and the predicate are distributed, for we learn that no insect is a vertebrate and no vertebrate is an insect
+    - The same judgment illustrates the negative premise rules of the syllogism in the later chapters
+  essentialAttributes:
+    canonicalInstanceName: no insect is a vertebrate judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём обще-отрицательное суждение «ни одно насекомое не есть позвоночное». В этом суждении мы отрицаем всякое совпадение между подлежащим и сказуемым; один класс находится вне другого класса."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 667
+  accidentalAttributes:
+    definitionMethodStack:
+      no insect is a vertebrate judgment: descriptive definition
+
+- name: no insect is a vertebrate judgment instanceOf universal negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - no insect is a vertebrate judgment
+  range:
+    - universal negative judgment

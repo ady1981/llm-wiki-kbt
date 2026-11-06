@@ -1,0 +1,35 @@
+# Example from Chapter XXVI of Chelpanov's 1915 textbook (petitio principii):
+# «Все частички материи имеют один и тот же вес» is supported by the claim
+# that in equal-volume bodies the heavier one has more particles — a claim that
+# itself can be proved only by assuming the thesis true; instance of
+# `petitio principii error`.
+
+- name: all particles of matter have the same weight petitio principii
+  kind: entity
+  schema: NSEntity_schema
+  definition: The proof of the thesis «Все частички материи имеют один и тот же вес» through the argument that in two bodies of equal volume the heavier one contains a greater number of particles — an argument that can itself be justified only by presupposing the thesis — the textbook's example of petitio principii (предвосхищение основания).
+  description: |
+    - Petitio principii occurs when, to prove a position, we lay at the foundation of the proof a position that presupposes the truth of what is being proved; thus we take as true what ought to be proved
+    - Related errors are idem per idem and circulus in demonstrando
+    - Related wiki entities: `petitio principii error`, `circulus in demonstrando error`, `thesis`, `logical error`
+  essentialAttributes:
+    canonicalInstanceName: all particles of matter have the same weight petitio principii
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Ошибка petitio principii («предрешение; предвосхищение основания») бывает тогда, когда для доказательства какого-либо положения мы кладём в основу доказательства такое положение, которое предполагает истинным доказываемое положение... В этом примере тезис доказывается при помощи положения, которое само может быть доказано при допущении истинности тезиса."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2413
+  accidentalAttributes:
+    definitionMethodStack:
+      all particles of matter have the same weight petitio principii: descriptive definition
+
+- name: all particles of matter have the same weight petitio principii instanceOf petitio principii error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all particles of matter have the same weight petitio principii
+  range:
+    - petitio principii error

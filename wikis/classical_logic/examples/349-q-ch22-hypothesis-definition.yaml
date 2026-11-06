@@ -1,0 +1,63 @@
+# Review question of Chapter XXII of Chelpanov's 1915 textbook: «Как
+# определяется гипотеза?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 22 hypothesis definition question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXII review question of the 1915 textbook: «Как определяется гипотеза?»'
+  description: |
+    - A repetition question of Chapter XXII «О гипотезе», section «Определение гипотезы»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 22 hypothesis definition question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как определяется гипотеза?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2263
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 22 hypothesis definition question: descriptive definition
+
+- name: chapter 22 hypothesis definition question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 22 hypothesis definition question
+  range:
+    - problem
+
+- name: chapter 22 hypothesis definition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXII review question «Как определяется гипотеза?»: a hypothesis is a supposition that we consider true in order to derive from it consequences agreeing with actual facts or with other verified propositions; this agreement with facts or verified propositions serves as the proof of the hypothesis.'
+  description: |
+    - We resort to a hypothesis when a series of facts remains unexplained and direct experience lacks sufficient data; the gap is filled by a supposition
+    - The three stages: 1) we make the supposition; 2) we derive one or several consequences from it; 3) we see whether these consequences correspond to reality or to other proved propositions
+    - Related wiki entities: `hypothesis`, `scientific hypothesis`, `hypothesis verification`, `theory`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 22 hypothesis definition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Гипотезой называется предположение, которое мы считаем истинным, для того чтобы вывести из него следствия, согласные с действительными фактами или с другими проверенными положениями. Это согласие с фактами или с проверенными положениями служит доказательством гипотезы.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2233
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 22 hypothesis definition answer: descriptive definition
+
+- name: chapter 22 hypothesis definition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 22 hypothesis definition answer
+  range:
+    - solution

@@ -1,0 +1,63 @@
+# Review question of Chapter XVII of Chelpanov's 1915 textbook: «Какое
+# различие между просиллогизмом прогрессивным и регрессивным?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 17 progressive vs regressive question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVII review question of the 1915 textbook: «Какое различие между просиллогизмом прогрессивным и регрессивным?»'
+  description: |
+    - A repetition question of Chapter XVII «Сокращённые и сложные силлогизмы», section «Полисиллогизмы»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 17 progressive vs regressive question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое различие между просиллогизмом прогрессивным и регрессивным?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1985
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 17 progressive vs regressive question: descriptive definition
+
+- name: chapter 17 progressive vs regressive question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 17 progressive vs regressive question
+  range:
+    - problem
+
+- name: chapter 17 progressive vs regressive answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVII review question «Какое различие между полисиллогизмом прогрессивным и регрессивным?»: in the progressive type the reasoning goes from the more general to the less general, while in the regressive type it goes from the less general to the more general.'
+  description: |
+    - Progressive example: vertebrates → mammals → carnivores → tigers, all having red blood — the chain moves forward with respect to content, since particular concepts have greater content; regressive example: tigers → animals → organisms → destructible things
+    - Related wiki entities: `progressive polysyllogism`, `regressive polysyllogism`, `polysyllogism`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 17 progressive vs regressive answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Есть два типа полисиллогизмов. В первом умозаключение идёт от более общего к менее общему, во втором, наоборот, умозаключение идёт от менее общего к более общему. Первый тип называется прогрессивным, второй — регрессивным.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1916
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 17 progressive vs regressive answer: descriptive definition
+
+- name: chapter 17 progressive vs regressive answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 17 progressive vs regressive answer
+  range:
+    - solution

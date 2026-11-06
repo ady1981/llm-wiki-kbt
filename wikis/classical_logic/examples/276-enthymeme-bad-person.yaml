@@ -1,0 +1,34 @@
+# Example from Chapter XVII of Chelpanov's 1915 textbook (enthymeme): «нужно
+# быть дурным человеком, чтобы делать подобные вещи» in full form is «Все
+# люди, которые делают подобные вещи, дурны. Этот человек делает подобные
+# вещи. Следовательно, он дурной человек»; instance of `enthymeme`.
+
+- name: bad person enthymeme
+  kind: entity
+  schema: NSEntity_schema
+  definition: The expression «нужно быть дурным человеком, чтобы делать подобные вещи» — the textbook's example of an enthymeme, a shortened syllogism part of which is kept in the mind (εν θυμος) and part expressed.
+  description: |
+    - In full form the enthymeme becomes: «Все люди, которые делают подобные вещи, дурны. Этот человек делает подобные вещи. Следовательно, он дурной человек»
+    - In everyday life the syllogism is very often used but not always fully expressed, some of its parts being omitted; we can drop part of a syllogism and still think syllogistically
+    - Related wiki entities: `enthymeme`, `categorical syllogism`
+  essentialAttributes:
+    canonicalInstanceName: bad person enthymeme
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, если мы относительно кого-нибудь употребим выражение: «нужно быть дурным человеком, чтобы делать подобные вещи», то это выражение представляет собой силлогизм, который, если мы ему придадим полную форму, приобретёт следующий вид: Все люди, которые делают подобные вещи, дурны. Этот человек делает подобные вещи. Следовательно, он дурной человек."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1830
+  accidentalAttributes:
+    definitionMethodStack:
+      bad person enthymeme: descriptive definition
+
+- name: bad person enthymeme instanceOf enthymeme
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - bad person enthymeme
+  range:
+    - enthymeme

@@ -1,0 +1,64 @@
+# Review task of Chapter IX of Chelpanov's 1915 textbook: «Рассмотрите
+# суждения A, E, I, O с точки зрения распределённости их подлежащих и
+# сказуемых.» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 9 distribution in AEIO task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IX review task of the 1915 textbook: «Рассмотрите суждения A, E, I, O с точки зрения распределённости их подлежащих и сказуемых.»'
+  description: |
+    - A repetition task of Chapter IX «Отношение между подлежащим и сказуемым. Их объемы», section «Объёмы подлежащего и сказуемого»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 9 distribution in AEIO task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Рассмотрите суждения A, E, I, O с точки зрения распределённости их подлежащих и сказуемых.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 733
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 9 distribution in AEIO task: descriptive definition
+
+- name: chapter 9 distribution in AEIO task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 9 distribution in AEIO task
+  range:
+    - problem
+
+- name: chapter 9 distribution in AEIO answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IX review task on the distribution in A, E, I, O: A — the subject is distributed, the predicate is not (except when subject and predicate are equipollent, as in «все амальгамы суть ртутные сплавы», where the predicate too is distributed); E — both distributed; I — neither distributed; O — the subject is not distributed, the predicate is distributed.'
+  description: |
+    - In A the predicate is affirmed of all representatives of the subject class, but we learn only about a part of the predicate class («все рыбы суть позвоночные»); in E we learn something about the whole of both classes («ни одно насекомое не есть позвоночное»)
+    - In I we learn only that some books are useful, nothing about the whole of either class; in O the subject is taken partly («некоторые животные»), while the predicate is distributed because S is excluded from the whole volume of P
+    - Related wiki entities: `distribution of terms`, `universal affirmative judgment`, `universal negative judgment`, `particular affirmative judgment`, `particular negative judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 9 distribution in AEIO answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "A: S распределено, P не распределено. E: S распределено, P распределено. I: S не распределено, P не распределено. O: S не распределено, P распределено."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 721
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 9 distribution in AEIO answer: descriptive definition
+
+- name: chapter 9 distribution in AEIO answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 9 distribution in AEIO answer
+  range:
+    - solution

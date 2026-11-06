@@ -1,0 +1,64 @@
+# Review question of Chapter XXV of Chelpanov's 1915 textbook: «Что такое
+# доказательство и чем оно отличается от силлогизма?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 25 proof vs syllogism question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXV review question of the 1915 textbook: «Что такое доказательство и чем оно отличается от силлогизма?»'
+  description: |
+    - A repetition question of Chapter XXV «О доказательстве, методе и системе», section «Определение доказательства»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 25 proof vs syllogism question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое доказательство и чем оно отличается от силлогизма?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2389
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 proof vs syllogism question: descriptive definition
+
+- name: chapter 25 proof vs syllogism question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 proof vs syllogism question
+  range:
+    - problem
+
+- name: chapter 25 proof vs syllogism answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXV review question «Что такое доказательство и чем оно отличается от силлогизма?»: a proof is the derivation of a judgment from other judgments recognized as true and evident, by which non-evident judgments are made evident; unlike inference, it attends to the truth of the premises, and the proposition proved is known in advance.'
+  description: |
+    - Judgments can be immediately evident or made evident by being reduced to positions of an immediately evident character; this reduction to evidence is clothed in a syllogistic form, so a proof has the formula of a syllogistic inference
+    - The difference: in a syllogism we do not always attend to whether the premises are true, while in a proof the truth of the premises is the chief requirement; moreover, in a proof the proposition to be proved (corresponding to the conclusion of a syllogism) is known beforehand
+    - Related wiki entities: `proof`, `categorical syllogism`, `truth`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 25 proof vs syllogism answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Это приведение к очевидности облекается в силлогистическую форму, так что доказательство может быть определено как выведение какого-либо суждения из других суждений, признанных истинными и очевидными... Кроме того, доказательство отличается от силлогизма ещё и тем, что в нём доказываемое суждение, соответствующее заключению силлогизма, известно заранее."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2353
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 proof vs syllogism answer: descriptive definition
+
+- name: chapter 25 proof vs syllogism answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 proof vs syllogism answer
+  range:
+    - solution

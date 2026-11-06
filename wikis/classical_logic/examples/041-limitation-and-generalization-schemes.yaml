@@ -1,0 +1,60 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (limitation and
+# generalization): «дерево» → «пальма» by adding palm features, and the scheme
+# A (наука) → Aa (математика) → Aab (геометрия) → Aabc (планиметрия); instances
+# of `limitation of concept`.
+
+- name: tree-to-palm limitation
+  kind: entity
+  schema: NSEntity_schema
+  definition: The determination (limitatio) producing the less general concept «пальма» from the more general concept «дерево» by adding special features — the shape of its leaves, the straightness of its trunk and the like; the textbook's example of limitation of a concept.
+  description: |
+    - The reverse process, producing a more general concept from a less general one by removing features, is generalization (generalisatio); genera are formed from species by generalization and species from genera by limitation
+  essentialAttributes:
+    canonicalInstanceName: tree-to-palm limitation
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, чтобы из понятия «дерево» получить менее общее понятие «пальма», надо к признакам дерева прибавить специальные признаки пальмы: вид её листьев, прямизну ствола и т.д."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 170
+  accidentalAttributes:
+    definitionMethodStack:
+      tree-to-palm limitation: descriptive definition
+
+- name: tree-to-palm limitation instanceOf limitation of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - tree-to-palm limitation
+  range:
+    - limitation of concept
+
+- name: science-to-planimetry limitation chain
+  kind: entity
+  schema: NSEntity_schema
+  definition: The scheme A (наука) → Aa (математика, by the differentia a) → Aab (геометрия, by the differentia b, the determination of spatial relations) → Aabc (планиметрия, by the feature c) — the textbook's illustration of successive limitation.
+  description: |
+    - The scheme's arrows show either the descent from more general concepts to less general ones (limitation) or the ascent from less general to more general ones (generalization)
+  essentialAttributes:
+    canonicalInstanceName: science-to-planimetry limitation chain
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Предположим, что у нас есть понятие A (наука). Из него при помощи видового различия a мы можем образовать вид Aa (математика); прибавив к понятию Aa видовое различие b (определение пространственных отношений), получим геометрию Aab. Прибавив к этому виду признак c получим планиметрию Aabc.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 178
+  accidentalAttributes:
+    definitionMethodStack:
+      science-to-planimetry limitation chain: descriptive definition
+
+- name: science-to-planimetry limitation chain instanceOf limitation of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - science-to-planimetry limitation chain
+  range:
+    - limitation of concept

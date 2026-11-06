@@ -1,0 +1,34 @@
+# Example from Chapter XVII of Chelpanov's 1915 textbook (epicheirema): «Ложь
+# заслуживает презрения, так как она безнравственна. Лесть есть ложь, так как
+# она есть умышленное извращение истины. Следовательно, лесть должна быть
+# презираема» — both premises are enthymemes; instance of `epicheirema`.
+
+- name: flattery epicheirema
+  kind: entity
+  schema: NSEntity_schema
+  definition: The epicheirema «Ложь заслуживает презрения, так как она безнравственна. Лесть есть ложь, так как она есть умышленное извращение истины. Следовательно, лесть должна быть презираема» — the textbook's example of a syllogism in which both premises are enthymemes.
+  description: |
+    - Each premise is a judgment representing a conclusion together with the middle term; giving the conclusion with the middle term is quite sufficient to restore the whole syllogism
+    - The scheme of the epicheirema: M есть P, так как оно есть N. S есть M, так как оно есть O. Следовательно, S есть P
+    - Related wiki entities: `epicheirema`, `enthymeme`
+  essentialAttributes:
+    canonicalInstanceName: flattery epicheirema
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Ложь заслуживает презрения, так как она безнравственна. Лесть есть ложь, так как она есть умышленное извращение истины. Следовательно, лесть должна быть презираема."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1884
+  accidentalAttributes:
+    definitionMethodStack:
+      flattery epicheirema: descriptive definition
+
+- name: flattery epicheirema instanceOf epicheirema
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - flattery epicheirema
+  range:
+    - epicheirema

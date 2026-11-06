@@ -1,0 +1,61 @@
+# Example from Chapter VII of Chelpanov's 1915 textbook (verbal and real
+# propositions, Mill): «человек есть животное» is purely verbal — «животное»
+# enters the content of «человек»; «три угла треугольника, вместе взятые,
+# равны двум прямым» is real — the predicate forms no part of the subject's
+# content; instances of `verbal proposition` and `real proposition`.
+
+- name: man is an animal proposition
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The proposition «человек есть животное» — the textbook''s example of a purely verbal proposition: the content of the predicate is wholly contained in the content of the subject, so the proposition tells us only about the meaning of names.'
+  description: |
+    - Verbal propositions only disclose the concept of the subject and assert nothing about things; the distinction corresponds to some extent to the division of judgments into analytic and synthetic
+  essentialAttributes:
+    canonicalInstanceName: man is an animal proposition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, предложение «человек есть животное» есть предложение исключительно словесное, потому что понятие «животное» входит своей частью в содержание такого понятия как «человек»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 544
+  accidentalAttributes:
+    definitionMethodStack:
+      man is an animal proposition: descriptive definition
+
+- name: man is an animal proposition instanceOf verbal proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - man is an animal proposition
+  range:
+    - verbal proposition
+
+- name: the three angles of a triangle equal two right angles proposition
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The proposition «три угла треугольника, вместе взятые, равны двум прямым» — the textbook''s example of a real proposition: the concept of the subject does not contain the concept of the predicate.'
+  description: |
+    - Real propositions are those in which the content of the predicate constitutes no part of the content of the subject
+  essentialAttributes:
+    canonicalInstanceName: the three angles of a triangle equal two right angles proposition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Предложение «три угла треугольника, вместе взятые, равны двум прямым» есть предложение реальное, потому что понятие субъекта (три угла треугольника) не содержит в себе понятия предиката (равенство двум прямым)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 544
+  accidentalAttributes:
+    definitionMethodStack:
+      the three angles of a triangle equal two right angles proposition: descriptive definition
+
+- name: the three angles of a triangle equal two right angles proposition instanceOf real proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the three angles of a triangle equal two right angles proposition
+  range:
+    - real proposition

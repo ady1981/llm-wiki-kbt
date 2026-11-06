@@ -1,0 +1,94 @@
+# Example from Chapter VIII of Chelpanov's 1915 textbook (modality of
+# judgments): problematic «Илиада есть, вероятно, продукт коллективного
+# творчества», assertoric «Киев стоит на Днепре», apodictic «две прямые линии
+# не могут замыкать пространства»; the alternative view adds «Юпитер имеет
+# девять спутников» (assertoric) and «скорость полёта ружейной пули должна
+# постепенно уменьшаться» (apodictic); instances of the three modality
+# classes.
+
+- name: the Iliad is probably a product of collective creativity judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The problematic judgment «Илиада есть, вероятно, продукт коллективного творчества» — the textbook's example of a judgment in which the union of subject and predicate is put forward merely as a supposition (possibility).
+  description: |
+    - The formula of the problematic judgment is «S, вероятно, есть P»
+  essentialAttributes:
+    canonicalInstanceName: the Iliad is probably a product of collective creativity judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "1. Проблематические: «S, вероятно, есть P». «Илиада есть, вероятно, продукт коллективного творчества». В проблематическом суждении соединение подлежащего со сказуемым и разъединение подлежащего от сказуемого выставляется просто как известное предположение."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 637
+  accidentalAttributes:
+    definitionMethodStack:
+      the Iliad is probably a product of collective creativity judgment: descriptive definition
+
+- name: the Iliad is probably a product of collective creativity judgment instanceOf problematic judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the Iliad is probably a product of collective creativity judgment
+  range:
+    - problematic judgment
+
+- name: Kiev stands on the Dnieper judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The assertoric judgment «Киев стоит на Днепре» — the textbook's example of a judgment in which the union of subject and predicate is asserted decisively, as an actual fact; the opposite can still be thought (Kiev on the Neva).
+  description: |
+    - The formula of the assertoric judgment is «S есть P»; «вода состоит из водорода и кислорода» is another example
+    - Some logicians understand assertoric judgments as those whose truth we are convinced of but without knowing the cause — on that view «Юпитер имеет девять спутников» is assertoric
+  essentialAttributes:
+    canonicalInstanceName: Kiev stands on the Dnieper judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "2. Ассерторические: «S есть P». «Киев стоит на Днепре», «вода состоит из водорода и кислорода»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 637
+  accidentalAttributes:
+    definitionMethodStack:
+      Kiev stands on the Dnieper judgment: descriptive definition
+
+- name: Kiev stands on the Dnieper judgment instanceOf assertoric judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Kiev stands on the Dnieper judgment
+  range:
+    - assertoric judgment
+
+- name: two straight lines cannot enclose space judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The apodictic judgment «две прямые линии не могут замыкать пространства» — the textbook''s example of a judgment whose assertion has the character of necessity: no contradicting judgment can be thought.'
+  description: |
+    - The formula of the apodictic judgment is «S необходимо должно быть P»; another example is «если две величины равняются одной и той же третьей, то они равны между собой»
+    - On the alternative view of some logicians an apodictic judgment is one whose cause we know — «скорость полёта ружейной пули должна постепенно уменьшаться» (because of the resistance of the air)
+    - The three marks — possibility, actuality, necessity — characterize the three kinds of modal judgments
+  essentialAttributes:
+    canonicalInstanceName: two straight lines cannot enclose space judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "3. Аподиктические: «S необходимо должно быть P». Например, «две прямые линии не могут замыкать пространства»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 637
+  accidentalAttributes:
+    definitionMethodStack:
+      two straight lines cannot enclose space judgment: descriptive definition
+
+- name: two straight lines cannot enclose space judgment instanceOf apodictic judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - two straight lines cannot enclose space judgment
+  range:
+    - apodictic judgment

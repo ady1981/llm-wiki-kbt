@@ -1,0 +1,63 @@
+# Review question of Chapter XX of Chelpanov's 1915 textbook: «Как
+# формулируется метод разницы? Его правило и схема.» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 20 method of difference formulation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XX review question of the 1915 textbook: «Как формулируется метод разницы? Его правило и схема.»'
+  description: |
+    - A repetition question of Chapter XX «Методы индуктивного исследования», section «Метод разницы»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 20 method of difference formulation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как формулируется метод разницы? Его правило и схема.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2153
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 method of difference formulation question: descriptive definition
+
+- name: chapter 20 method of difference formulation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 method of difference formulation question
+  range:
+    - problem
+
+- name: chapter 20 method of difference formulation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XX review question «Как формулируется метод разницы?»: the rule — if the case in which the phenomenon occurs and the case in which it does not occur have all circumstances in common except one, and that one is present only in the first case, then the circumstance in which the two cases differ is the cause, or a necessary part of the cause, of the phenomenon; the scheme — antecedents A B C with consequents a b c: removing A from the antecedents removes a from the consequents, which shows A is the cause of a.'
+  description: |
+    - The method compares a case where the phenomenon is present with a case where it is absent; the concrete illustration is the falling of feathers, down and cotton wool in an exhausted vessel, where removing the air removes the inequality of speed
+    - Related wiki entities: `method of difference`, `cause`, `effect`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 20 method of difference formulation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«Если случай, в котором известное явление природы наступает, и случай, в котором оно не наступает, имеют общими аса обстоятельства, за исключением лишь одного, и это одно обстоятельство встречается только в первом случае, то обстоятельство, в котором оба случая разнятся между собою, есть причина или необходимая часть причины изучаемого явления природы»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2125
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 method of difference formulation answer: descriptive definition
+
+- name: chapter 20 method of difference formulation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 method of difference formulation answer
+  range:
+    - solution

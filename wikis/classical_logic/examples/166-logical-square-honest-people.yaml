@@ -1,0 +1,118 @@
+# Example from Chapter X of Chelpanov's 1915 textbook (the logical square):
+# one and the same judgment presented in all four classes — A «все люди
+# честны», E «ни один человек не честен», I «некоторые люди честны», O
+# «некоторые люди не суть честны»; instances of the four quantity-quality
+# classes.
+
+- name: all men are honest judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «все люди честны» — the textbook's A-form of the single content used to illustrate the logical square (рис. 18), the scheme showing the mutual relation of judgments of all four classes.
+  description: |
+    - The square with its diagonals places A, E, I, O at its four corners: A—O and E—I are contradictories, A—E contraries, A—I and E—O subalterns, I—O subcontraries
+    - Related wiki entities: `logical square`, `opposition inference`
+  essentialAttributes:
+    canonicalInstanceName: all men are honest judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём какое-нибудь суждение и представим его в формах суждений всех четырёх классов: A — «все люди честны», E — «ни один человек не честен», I — «некоторые люди честны», O — «некоторые люди не суть честны»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 747
+  accidentalAttributes:
+    definitionMethodStack:
+      all men are honest judgment: descriptive definition
+
+- name: all men are honest judgment instanceOf universal affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all men are honest judgment
+  range:
+    - universal affirmative judgment
+
+- name: no man is honest judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «ни один человек не честен» — the textbook's E-form of the logical square illustration, the contrary of «все люди честны».
+  description: |
+    - A and E are contrary judgments: they differ in quality and cannot both be true, though both can be false
+  essentialAttributes:
+    canonicalInstanceName: no man is honest judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём какое-нибудь суждение и представим его в формах суждений всех четырёх классов: A — «все люди честны», E — «ни один человек не честен»..."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 747
+  accidentalAttributes:
+    definitionMethodStack:
+      no man is honest judgment: descriptive definition
+
+- name: no man is honest judgment instanceOf universal negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - no man is honest judgment
+  range:
+    - universal negative judgment
+
+- name: some men are honest judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «некоторые люди честны» — the textbook's I-form of the logical square illustration, the subaltern of «все люди честны».
+  description: |
+    - A—I and E—O are relations of subalternation: the judgments differ in quantity
+  essentialAttributes:
+    canonicalInstanceName: some men are honest judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "...I — «некоторые люди честны», O — «некоторые люди не суть честны»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 749
+  accidentalAttributes:
+    definitionMethodStack:
+      some men are honest judgment: descriptive definition
+
+- name: some men are honest judgment instanceOf particular affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some men are honest judgment
+  range:
+    - particular affirmative judgment
+
+- name: some men are not honest judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «некоторые люди не суть честны» — the textbook's O-form of the logical square illustration, the contradictory of «все люди честны».
+  description: |
+    - Between A and O, and between E and I, there is the relation of contradiction: these judgments differ both in quantity and in quality
+  essentialAttributes:
+    canonicalInstanceName: some men are not honest judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "...O — «некоторые люди не суть честны». Между суждениями A и O, E и I существует отношение, которое называется противоречием."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 749
+  accidentalAttributes:
+    definitionMethodStack:
+      some men are not honest judgment: descriptive definition
+
+- name: some men are not honest judgment instanceOf particular negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some men are not honest judgment
+  range:
+    - particular negative judgment

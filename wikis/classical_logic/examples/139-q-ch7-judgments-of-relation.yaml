@@ -1,0 +1,63 @@
+# Review question of Chapter VII of Chelpanov's 1915 textbook: «Какие
+# существуют суждения отношения?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 7 judgments of relation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VII review question of the 1915 textbook: «Какие существуют суждения отношения?»'
+  description: |
+    - A repetition question of Chapter VII «О суждении», section «Форма суждений»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 7 judgments of relation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие существуют суждения отношения?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 550
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 judgments of relation question: descriptive definition
+
+- name: chapter 7 judgments of relation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 judgments of relation question
+  range:
+    - problem
+
+- name: chapter 7 judgments of relation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VII review question «Какие существуют суждения отношения?»: the third class of judgments expresses a definite relation between subject and predicate, and within it the textbook distinguishes identity judgments, subordination judgments and judgments of spatial, temporal and causal relation.'
+  description: |
+    - Identity: subject and predicate are equipollent concepts («всякий равносторонний треугольник есть равноугольный треугольник»; equations like (a + b)(a + b) = aa + 2ab + bb); subordination coincides with explanatory judgments («солнце есть неподвижная звезда», «собака есть домашнее животное»)
+    - Relations: «дом находится на улице» (spatial), «Александр Македонский жил до нашей эры» (temporal), «Солнце производит теплоту» (causal)
+    - Related wiki entities: `identity proposition`, `relational proposition`, `explanatory proposition`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 7 judgments of relation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "III. Наконец, третий класс суждений — это те суждения, в которых выражается определённое отношение между подлежащим и сказуемым."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 520
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 judgments of relation answer: descriptive definition
+
+- name: chapter 7 judgments of relation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 judgments of relation answer
+  range:
+    - solution

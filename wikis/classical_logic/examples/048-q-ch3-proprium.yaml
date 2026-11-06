@@ -1,0 +1,62 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# собственный признак?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 3 what is a proprium question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое собственный признак?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Признаки понятий»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what is a proprium question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое собственный признак?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is a proprium question: descriptive definition
+
+- name: chapter 3 what is a proprium question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is a proprium question
+  range:
+    - problem
+
+- name: chapter 3 what is a proprium answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое собственный признак?»: a proprium is a feature that belongs to all things of the given class, is not contained among the essential features, but can be derived from them.'
+  description: |
+    - The capacity for speech is a proprium of man because it flows from his essential rationality; the equality of the angle sum to two right angles is a proprium of the triangle because it is derived from its basic features and is not thought when we think of the triangle
+    - Related wiki entities: `proprium`, `essential feature`, `accidens`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what is a proprium answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Собственный признак — это такой признак, который присущ всем вещам данного класса, который не содержится в числе существенных признаков, но который может быть выведен из них.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 134
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is a proprium answer: descriptive definition
+
+- name: chapter 3 what is a proprium answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is a proprium answer
+  range:
+    - solution

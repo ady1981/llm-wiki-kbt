@@ -1,0 +1,63 @@
+# Review question of Chapter XXIII of Chelpanov's 1915 textbook: «Что такое
+# номенклатура и каково значение её?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 23 nomenclature and its significance question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXIII review question of the 1915 textbook: «Что такое номенклатура и каково значение её?»'
+  description: |
+    - A repetition question of Chapter XXIII «Классификация», section «Номенклатура»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 23 nomenclature and its significance question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое номенклатура и каково значение её?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2303
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 23 nomenclature and its significance question: descriptive definition
+
+- name: chapter 23 nomenclature and its significance question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 23 nomenclature and its significance question
+  range:
+    - problem
+
+- name: chapter 23 nomenclature and its significance answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXIII review question «Что такое номенклатура и каково значение её?»: nomenclature is the collection of names of all real genera and classes (in botany, zoology, chemistry and so on) and it is most closely connected with classification — groups cannot be remembered or communicated unless they are fixed by definite names.'
+  description: |
+    - The number of natural groups is so great — the known species of plants considerably exceed 60 thousand — that only names make it possible to operate with such a number of objects; the Linnaean nomenclature designated about 10 thousand species with 1700 generic names, attaching specific features (Betula alba)
+    - A good nomenclature presupposes a good system of classification; only sciences with a complete classification, such as botany and chemistry, have a developed nomenclature
+    - Related wiki entities: `nomenclature`, `classification`, `terminology`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 23 nomenclature and its significance answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Номенклатура может быть определена как собрание названий всех реальных родов, классов, например в ботанике, зоологии, химии и т.п. ... Всякая хорошая номенклатура предполагает хорошую систему классификации."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2293
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 23 nomenclature and its significance answer: descriptive definition
+
+- name: chapter 23 nomenclature and its significance answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 23 nomenclature and its significance answer
+  range:
+    - solution

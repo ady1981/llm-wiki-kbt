@@ -1,0 +1,34 @@
+# Example from Chapter XXVI of Chelpanov's 1915 textbook (circulus in
+# demonstrando): we assert that a writer's work deserves trust because he is
+# truthful, and to the question how we know that he is truthful we answer that
+# it is proved by the content of his works; instance of
+# `circulus in demonstrando error`.
+
+- name: truthful writer circulus in demonstrando
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The proof that a writer''s work deserves trust because he is truthful, the truthfulness itself being proved by the content of his works — the textbook''s example of circulus in demonstrando («круг в доказательстве»): thesis A is proved by argument B, which in turn is proved by argument A.'
+  description: |
+    - Circulus in demonstrando is related to petitio principii and idem per idem
+    - Related wiki entities: `circulus in demonstrando error`, `petitio principii error`, `thesis`, `argument`
+  essentialAttributes:
+    canonicalInstanceName: truthful writer circulus in demonstrando
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, мы утверждаем, что сочинение того или иного писателя заслуживает доверия, потому что он правдив. Нас спрашивают: «Откуда вам известно, что этот писатель правдив?», и мы отвечаем: «Это доказывается содержанием его сочинений». В этом случае мы делаем круг в доказательстве."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2429
+  accidentalAttributes:
+    definitionMethodStack:
+      truthful writer circulus in demonstrando: descriptive definition
+
+- name: truthful writer circulus in demonstrando instanceOf circulus in demonstrando error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - truthful writer circulus in demonstrando
+  range:
+    - circulus in demonstrando error

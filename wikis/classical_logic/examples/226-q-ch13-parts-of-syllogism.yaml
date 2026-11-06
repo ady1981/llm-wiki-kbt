@@ -1,0 +1,63 @@
+# Review question of Chapter XIII of Chelpanov's 1915 textbook: «Какие части
+# мы различаем в силлогизме?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 13 parts of syllogism question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIII review question of the 1915 textbook: «Какие части мы различаем в силлогизме?»'
+  description: |
+    - A repetition question of Chapter XIII «Дедуктивные умозаключения. Силлогизм», section «Части силлогизма»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 13 parts of syllogism question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие части мы различаем в силлогизме?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1162
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 13 parts of syllogism question: descriptive definition
+
+- name: chapter 13 parts of syllogism question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 13 parts of syllogism question
+  range:
+    - problem
+
+- name: chapter 13 parts of syllogism answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIII review question «Какие части мы различаем в силлогизме?»: the premises (praemissae) and the conclusion (conclusio), and within them three terms (termini) — the minor term (the subject of the conclusion, S), the major term (the predicate of the conclusion, P) and the middle term (M), which does not enter the conclusion.'
+  description: |
+    - In «Сосны суть организмы» the minor term is «сосны» and the major term «организмы»; «растения» is the middle term, the mediating link by which the extremes are compared, since by themselves they cannot be compared
+    - The judgment containing the major term is the major premise; the judgment containing the minor term is the minor premise; the names major/minor reflect the typical volumes of the terms
+    - Related wiki entities: `minor term`, `major term`, `middle term`, `premise`, `conclusion`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 13 parts of syllogism answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Данные суждения называются предпосылками или посылками (praemissae), а новое суждение, которое получается из некоторого сопоставления посылок, называется заключением (conclusio). Те понятия, которые входят в заключение и предпосылки, называются терминами (termini)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 999
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 13 parts of syllogism answer: descriptive definition
+
+- name: chapter 13 parts of syllogism answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 13 parts of syllogism answer
+  range:
+    - solution

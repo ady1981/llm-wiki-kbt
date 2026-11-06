@@ -1,0 +1,62 @@
+# Review question of Chapter XII of Chelpanov's 1915 textbook: «Какие виды
+# умозаключений мы различаем?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 12 kinds of inference question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XII review question of the 1915 textbook: «Какие виды умозаключений мы различаем?»'
+  description: |
+    - A repetition question of Chapter XII «О непосредственных умозаключениях», section «Определение умозаключения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 12 kinds of inference question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие виды умозаключений мы различаем?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 979
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 kinds of inference question: descriptive definition
+
+- name: chapter 12 kinds of inference question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 kinds of inference question
+  range:
+    - problem
+
+- name: chapter 12 kinds of inference answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XII review question «Какие виды умозаключений мы различаем?»: depending on the number of premises, inferences divide into 1) immediate inferences (умозаключения в несобственном смысле), based on a single premise, and 2) inferences in the proper sense — induction, deduction, analogy and the like.'
+  description: |
+    - Immediate inferences in turn divide into inferences of opposition (five groups), obversion (превращение), conversion (обращение) and contraposition (противопоставление)
+    - Related wiki entities: `immediate inference`, `inductive argument`, `deductive argument`, `analogical argument`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 12 kinds of inference answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В зависимости от числа посылок умозаключения делятся на две группы: 1) умозаключения в несобственном смысле, или непосредственные умозаключения; 2) умозаключения в собственном смысле. К этой последней группе относятся следующие виды умозаключений: 1) индукция, 2) дедукция, 3) аналогия и т.п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 885
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 kinds of inference answer: descriptive definition
+
+- name: chapter 12 kinds of inference answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 kinds of inference answer
+  range:
+    - solution

@@ -1,0 +1,71 @@
+# Example from Chapter XXI of Chelpanov's 1915 textbook (empirical law):
+# «хинин излечивает лихорадку» was established inductively from many
+# observations and is not explained — why quinine cures fever remains unknown;
+# instance of `empirical law`.
+
+- name: quinine cures fever law
+  kind: entity
+  schema: induction_law_schema
+  definition: The inductive law «хинин излечивает лихорадку», established from numerous observations of quinine's influence on the organism — the textbook's example of an empirical law, because it is not explained why quinine cures fever.
+  description: |
+    - An empirical law is a law found inductively that cannot be deduced from another, more general or higher law; giving an answer to why quinine cures fever would explain the empirical law, and it would cease to be empirical and become a derived law
+    - The explanation of an empirical law consists in reducing it to a more general law
+    - Related wiki entities: `empirical law`, `derived law`, `inductive argument`, `law of nature`
+  essentialAttributes:
+    isEvidentiallySupported: true
+    canonicalInstanceName: quinine cures fever law
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, из многочисленных наблюдений над влиянием хинина на организм был сделан индуктивный вывод, что «хинин излечивает лихорадку»; это есть индуктивный закон, но в то же время это есть эмпирический закон, потому что не объясняется, почему хинин излечивает лихорадку."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2167
+  accidentalAttributes:
+    definitionMethodStack:
+      quinine cures fever law: descriptive definition
+
+- name: quinine cures fever law instanceOf empirical law
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - quinine cures fever law
+  range:
+    - empirical law
+
+- name: quinine cures fever law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - quinine cures fever law
+  range:
+    - truth
+  is_correct: true
+
+- name: quinine cures fever law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - quinine cures fever law
+  range:
+    - observational ground
+  is_correct: true
+
+- name: quinine cures fever law hasObservation observation
+  kind: relation
+  schema: hasObservation_schema
+  domain:
+    - quinine cures fever law
+  range:
+    - observation
+  is_correct: true
+
+- name: quinine cures fever law appliesInferencePrinciple induction principle
+  kind: relation
+  schema: appliesInferencePrinciple_schema
+  domain:
+    - quinine cures fever law
+  range:
+    - induction principle
+  is_correct: true

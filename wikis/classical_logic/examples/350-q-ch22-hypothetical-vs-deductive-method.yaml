@@ -1,0 +1,64 @@
+# Review question of Chapter XXII of Chelpanov's 1915 textbook: «Какое сходство
+# и различие между методом дедуктивного открытия законов и гипотетическим
+# методом?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 22 hypothetical vs deductive method question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXII review question of the 1915 textbook: «Какое сходство и различие между методом дедуктивного открытия законов и гипотетическим методом?»'
+  description: |
+    - A repetition question of Chapter XXII «О гипотезе», section «Определение гипотезы»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 22 hypothetical vs deductive method question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое сходство и различие между методом дедуктивного открытия законов и гипотетическим методом?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2263
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 22 hypothetical vs deductive method question: descriptive definition
+
+- name: chapter 22 hypothetical vs deductive method question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 22 hypothetical vs deductive method question
+  range:
+    - problem
+
+- name: chapter 22 hypothetical vs deductive method answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXII review question «Какое сходство и различие между методом дедуктивного открытия законов и гипотетическим методом?»: the hypothetical method differs from the deductive method of discovering laws in that it lacks its first part — the induction by which the law is established; instead the law from which the inference is made is simply taken as true rather than proved, while syllogization and verification are the same in both.'
+  description: |
+    - The similarity: the hypothetical method is fully identical with the deductive one in using the techniques of syllogization and verification
+    - The difference: in the deductive method the law is established inductively and then applied; in the hypothetical method the law-like supposition is adopted without proof and is justified only if it leads to true results
+    - Related wiki entities: `hypothesis`, `deductive argument`, `inductive argument`, `hypothesis verification`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 22 hypothetical vs deductive method answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Разница между ними следующая. В процессе построения гипотезы отсутствует первая часть дедуктивного метода, именно отсутствует индукция, при помощи которой устанавливается закон, но гипотетический метод вполне тождествен с дедуктивным в том отношении, что пользуется приёмом силлогизации и проверки. Закон же, из которого делается вывод, вместо того чтобы доказываться, как это мы имеем в дедуктивном методе, просто принимается за истинное."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2237
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 22 hypothetical vs deductive method answer: descriptive definition
+
+- name: chapter 22 hypothetical vs deductive method answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 22 hypothetical vs deductive method answer
+  range:
+    - solution

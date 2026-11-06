@@ -1,0 +1,62 @@
+# Review question of Chapter XI of Chelpanov's 1915 textbook: «Какое различие
+# между основанием и причиной?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 11 ground vs cause question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XI review question of the 1915 textbook: «Какое различие между основанием и причиной?»'
+  description: |
+    - A repetition question of Chapter XI «О законах мышления», section «Закон достаточного основания»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 11 ground vs cause question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое различие между основанием и причиной?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 875
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 ground vs cause question: descriptive definition
+
+- name: chapter 11 ground vs cause question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 ground vs cause question
+  range:
+    - problem
+
+- name: chapter 11 ground vs cause answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XI review question «Какое различие между основанием и причиной?»: in logic both are designated by the term ratio, but the ground is the ratio cognoscendi (the ground of knowing) while the cause is the ratio fiendi (the ground of becoming).'
+  description: |
+    - For «в комнате сделалось теплее» the logical justification «ртуть термометра расширилась» is the ratio cognoscendi, whereas «затопили печку, и оттого в комнате сделалось теплее» gives the ratio fiendi
+    - Related wiki entities: `law of sufficient reason`, `causality`, `cause`, `truth ground`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 11 ground vs cause answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Обыкновенно в логике основание и причина обозначаются одним и тем же термином ratio, но только основание называют ratio cognoscendi («основание познания»), а причину называют ratio fiendi («основание становления»)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 865
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 ground vs cause answer: descriptive definition
+
+- name: chapter 11 ground vs cause answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 ground vs cause answer
+  range:
+    - solution

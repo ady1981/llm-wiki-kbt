@@ -1,0 +1,33 @@
+# Example from Chapter VIII of Chelpanov's 1915 textbook
+# (conditional-disjunctive judgment): «если кто желает получить высшее
+# образование, то он должен учиться или в университете, или в институте, или в
+# академии»; instance of `conditional-disjunctive proposition`.
+
+- name: higher education at university institute or academy judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The conditional-disjunctive judgment «если кто желает получить высшее образование, то он должен учиться или в университете, или в институте, или в академии» — the textbook's example of a judgment formed by joining conditional and disjunctive judgments.
+  description: |
+    - The general scheme is «Если A есть B, то C есть или D, или E, или F», or more generally «Если есть A, то есть или a, или b, или c»
+    - Related wiki entities: `conditional-disjunctive syllogism`, `dilemma`
+  essentialAttributes:
+    canonicalInstanceName: higher education at university institute or academy judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«если кто желает получить высшее образование, то он должен учиться или в университете, или в институте, или в академии»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 633
+  accidentalAttributes:
+    definitionMethodStack:
+      higher education at university institute or academy judgment: descriptive definition
+
+- name: higher education at university institute or academy judgment instanceOf conditional-disjunctive proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - higher education at university institute or academy judgment
+  range:
+    - conditional-disjunctive proposition

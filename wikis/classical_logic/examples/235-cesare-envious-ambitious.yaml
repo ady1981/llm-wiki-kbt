@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Cesare, figure 2):
+# «Ни один справедливый человек не завистлив. Всякий честолюбивый завистлив.
+# Ни один честолюбивый человек не есть справедлив» — EAE; instance of
+# `categorical syllogism` and `second figure`.
+
+- name: ambitious unjust Cesare syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Cesare syllogism «Ни один справедливый человек не завистлив (E). Всякий честолюбивый завистлив (A). Ни один честолюбивый человек не есть справедлив (E)» — the textbook's illustration of the mood Cesare of the second figure.
+  description: |
+    - In figure 2 the middle term is the predicate of both premises; one premise must be negative and the major premise universal (una negans esto, nec major sit specialis)
+    - Related wiki entities: `syllogism mood`, `second figure`
+  essentialAttributes:
+    canonicalInstanceName: ambitious unjust Cesare syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Cesare. E: Ни один справедливый человек не завистлив. A: Всякий честолюбивый завистлив. E: Ни один честолюбивый человек не есть справедлив."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1308
+  accidentalAttributes:
+    definitionMethodStack:
+      ambitious unjust Cesare syllogism: descriptive definition
+
+- name: ambitious unjust Cesare syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - ambitious unjust Cesare syllogism
+  range:
+    - categorical syllogism
+
+- name: ambitious unjust Cesare syllogism instanceOf second figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - ambitious unjust Cesare syllogism
+  range:
+    - second figure

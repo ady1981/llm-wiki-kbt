@@ -1,0 +1,62 @@
+# Review task of Chapter XI of Chelpanov's 1915 textbook: «Объясните
+# применение закона противоречия.» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 11 application of the law of contradiction task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XI review task of the 1915 textbook: «Объясните применение закона противоречия.»'
+  description: |
+    - A repetition task of Chapter XI «О законах мышления», section «Закон противоречия»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 11 application of the law of contradiction task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Объясните применение закона противоречия.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 875
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 application of the law of contradiction task: descriptive definition
+
+- name: chapter 11 application of the law of contradiction task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 application of the law of contradiction task
+  range:
+    - problem
+
+- name: chapter 11 application of the law of contradiction answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XI review task «Объясните применение закона противоречия»: the law requires that we do not ascribe contradictory predicates B and not-B to one and the same thing, at one and the same time, in one and the same respect.'
+  description: |
+    - We cannot conceive paper as at the same time white and not-white (e.g. red), nor a house as at the same time big and not big; no quality can at the same time both be present and be absent
+    - Related wiki entities: `law of contradiction`, `law of excluded middle`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 11 application of the law of contradiction answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Таким образом, закон противоречия требует, чтобы мы одной и той же вещи, в одно и то же время, в одном и том же отношении не приписывали противоречащих предикатов B и не-B.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 851
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 application of the law of contradiction answer: descriptive definition
+
+- name: chapter 11 application of the law of contradiction answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 application of the law of contradiction answer
+  range:
+    - solution

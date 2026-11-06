@@ -1,0 +1,64 @@
+# Review question of Chapter XXIII of Chelpanov's 1915 textbook: «Что такое
+# классификация и какие она преследует цели?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 23 classification and its goals question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXIII review question of the 1915 textbook: «Что такое классификация и какие она преследует цели?»'
+  description: |
+    - A repetition question of Chapter XXIII «Классификация», section «Определение классификации»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 23 classification and its goals question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое классификация и какие она преследует цели?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2303
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 23 classification and its goals question: descriptive definition
+
+- name: chapter 23 classification and its goals question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 23 classification and its goals question
+  range:
+    - problem
+
+- name: chapter 23 classification and its goals answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXIII review question «Что такое классификация и какие она преследует цели?»: classification is the distribution of things into classes according to their similarity, and its task is to distribute things into groups in an order most useful for remembering things and for determining their properties.'
+  description: |
+    - Example: the sunset glow, blood and cherries are put in one class because they are red
+    - Classification serves as an auxiliary means for induction and is itself possible only thanks to induction, which determines the common features enabling things to be referred to a common class
+    - Related wiki entities: `classification`, `natural classification`, `artificial classification`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 23 classification and its goals answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Классификацией мы называем распределение вещей по классам согласно сходству между ними... задача классификации заключается в том, чтобы распределить вещи по группам в таком порядке, который наиболее полезен для припоминания вещей и для определения свойств их."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2269
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 23 classification and its goals answer: descriptive definition
+
+- name: chapter 23 classification and its goals answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 23 classification and its goals answer
+  range:
+    - solution

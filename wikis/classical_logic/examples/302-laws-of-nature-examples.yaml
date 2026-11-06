@@ -1,0 +1,103 @@
+# Example from Chapter XIX of Chelpanov's 1915 textbook (laws of nature):
+# «жидкость в сообщающихся сосудах находится на одном и том же уровне» and
+# «животные вдыхают кислород» express constant connections of phenomena;
+# instances of `law of nature` with truth status and observational ground.
+
+- name: liquid in communicating vessels stays at one level law
+  kind: entity
+  schema: law_schema
+  definition: The proposition «жидкость в сообщающихся сосудах находится на одном и том же уровне» — the textbook's example of a law of nature as a statement expressing a constant property or constant connection of phenomena.
+  description: |
+    - The first essential feature of a law is universality: the description of a single fact, however correct, cannot be called a law; a law always expresses properties common to a series or class of phenomena
+    - Using inductive inference we can discover laws of nature
+    - Related wiki entities: `law of nature`, `inductive argument`
+  essentialAttributes:
+    isUniversal: true
+    isUnconditional: true
+    canonicalInstanceName: liquid in communicating vessels stays at one level law
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Это — предложения, которые выражают постоянное свойство или постоянную связь каких-нибудь явлений. Например, положение, что «жидкость в сообщающихся сосудах находится на одном и том же уровне», есть закон природы."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2069
+  accidentalAttributes:
+    definitionMethodStack:
+      liquid in communicating vessels stays at one level law: descriptive definition
+
+- name: liquid in communicating vessels stays at one level law instanceOf law of nature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - liquid in communicating vessels stays at one level law
+  range:
+    - law of nature
+
+- name: liquid in communicating vessels stays at one level law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - liquid in communicating vessels stays at one level law
+  range:
+    - truth
+  is_correct: true
+
+- name: liquid in communicating vessels stays at one level law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - liquid in communicating vessels stays at one level law
+  range:
+    - observational ground
+  is_correct: true
+
+- name: animals inhale oxygen law
+  kind: entity
+  schema: law_schema
+  definition: The proposition «животные вдыхают кислород» — the textbook's second example of a law of nature.
+  description: |
+    - The other essential feature of a law is necessity: «тело, лишённое опоры, будет падать» is a law because such a body necessarily falls, and «железо теплопроводно» because heat necessarily spreads in iron; a scientific generalization ceases to be a law as soon as a single case is found in which it does not apply
+    - Related wiki entities: `law of nature`, `uniformity of nature`
+  essentialAttributes:
+    isUniversal: true
+    isUnconditional: true
+    canonicalInstanceName: animals inhale oxygen law
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«Животные вдыхают кислород» — закон природы."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2069
+  accidentalAttributes:
+    definitionMethodStack:
+      animals inhale oxygen law: descriptive definition
+
+- name: animals inhale oxygen law instanceOf law of nature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - animals inhale oxygen law
+  range:
+    - law of nature
+
+- name: animals inhale oxygen law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - animals inhale oxygen law
+  range:
+    - truth
+  is_correct: true
+
+- name: animals inhale oxygen law hasTruthGround observational ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - animals inhale oxygen law
+  range:
+    - observational ground
+  is_correct: true

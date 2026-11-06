@@ -1,0 +1,63 @@
+# Review question of Chapter XX of Chelpanov's 1915 textbook: «Какие
+# существуют четыре метода исследования причинности?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 20 four methods of causal investigation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XX review question of the 1915 textbook: «Какие существуют четыре метода исследования причинности?»'
+  description: |
+    - A repetition question of Chapter XX «Методы индуктивного исследования», section «Опыт и наблюдение»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 20 four methods of causal investigation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие существуют четыре метода исследования причинности?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2153
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 four methods of causal investigation question: descriptive definition
+
+- name: chapter 20 four methods of causal investigation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 four methods of causal investigation question
+  range:
+    - problem
+
+- name: chapter 20 four methods of causal investigation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XX review question «Какие существуют четыре метода исследования причинности?»: Mill''s four methods — 1) the method of agreement (согласия), 2) the method of difference (разницы), 3) the method of residues (остатков), 4) the method of concomitant variations (сопутствующих изменений); the combination of the first two is the joint method.'
+  description: |
+    - By these methods we determine how the antecedents and consequents are connected; illustrations: fire common to all cases of steam formation (agreement), air removed in the exhausted vessel (difference), the residue of Uranus' disturbances giving Neptune (residues), the Moon's position co-varying with the ocean height (concomitant variations)
+    - Related wiki entities: `method of similarity`, `method of difference`, `method of residues`, `method of concomitant variations`, `joint method of similarity and difference`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 20 four methods of causal investigation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Для определения причинной связи существуют четыре способа, или метода, исследования, которые у Дж. С. Милля носят следующие названия: 1) метод согласия, 2) метод разницы, 3) метод остатков и 4) метод сопутствующих изменений."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2107
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 four methods of causal investigation answer: descriptive definition
+
+- name: chapter 20 four methods of causal investigation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 four methods of causal investigation answer
+  range:
+    - solution

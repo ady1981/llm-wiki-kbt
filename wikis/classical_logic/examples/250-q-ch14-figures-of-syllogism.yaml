@@ -1,0 +1,64 @@
+# Review question of Chapter XIV of Chelpanov's 1915 textbook: «Какие
+# существуют фигуры силлогизма и какое различие между ними?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 14 figures of syllogism question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIV review question of the 1915 textbook: «Какие существуют фигуры силлогизма и какое различие между ними?»'
+  description: |
+    - A repetition question of Chapter XIV «Силлогизм. Фигуры и модусы силлогизма», section «Фигуры и модусы силлогизма»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 14 figures of syllogism question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие существуют фигуры силлогизма и какое различие между ними?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1454
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 14 figures of syllogism question: descriptive definition
+
+- name: chapter 14 figures of syllogism question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 14 figures of syllogism question
+  range:
+    - problem
+
+- name: chapter 14 figures of syllogism answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIV review question «Какие существуют фигуры силлогизма?»: four figures — in figure 1 the middle term is the subject of the major premise and the predicate of the minor; in figure 2 it is the predicate of both premises; in figure 3 it is the subject of both premises; in figure 4 it is the predicate of the major premise and the subject of the minor.'
+  description: |
+    - The scheme joining the premises by horizontal lines and the middle term by symmetric slanted and vertical lines helps remember the position of the middle term
+    - Each figure has its own special rules and cognitive role: figure 1 requires a universal major and an affirmative minor premise; figure 2 a negative premise and a universal major; figure 3 an affirmative minor and a particular conclusion; figure 4 is artificial and ordinarily not used
+    - Related wiki entities: `first figure`, `second figure`, `third figure`, `fourth figure`, `syllogism figure`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 14 figures of syllogism answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В фигуре 1 средний термин является подлежащим в большей посылке, сказуемым — в меньшей. В фигуре 2 он является сказуемым в большей посылке, сказуемым же и в меньшей посылке. В фигуре 3 он является подлежащим и в большей и в меньшей посылке, и, наконец, в фигуре 4 он является сказуемым в большей посылке и подлежащим — в меньшей."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1198
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 14 figures of syllogism answer: descriptive definition
+
+- name: chapter 14 figures of syllogism answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 14 figures of syllogism answer
+  range:
+    - solution

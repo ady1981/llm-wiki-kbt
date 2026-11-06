@@ -1,0 +1,60 @@
+# Example from Chapter VII of Chelpanov's 1915 textbook (analytic judgments):
+# in «всякое тело протяжённо» the feature of extension is already contained in
+# the subject, while «лев есть животное плотоядное» shows the relativity of the
+# analytic/synthetic distinction; instances of `analytic proposition`.
+
+- name: every body is extended judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «всякое тело протяжённо» — the textbook''s example of an analytic judgment: the feature asserted of the subject is already contained in the concept of the subject.'
+  description: |
+    - We cannot think the concept «тело» without thinking it extended, so the judgment only discloses, analyzes what is already contained in the subject; analytic judgments are called judgments explaining cognition, while synthetic ones extend it
+  essentialAttributes:
+    canonicalInstanceName: every body is extended judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Суждение, в котором мы относительно субъекта высказываем нечто такое, что в нём уже содержится, называется аналитическим. Например, в подлежащем суждения «всякое тело протяжённо» признак протяжённости уже содержится."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 536
+  accidentalAttributes:
+    definitionMethodStack:
+      every body is extended judgment: descriptive definition
+
+- name: every body is extended judgment instanceOf analytic proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - every body is extended judgment
+  range:
+    - analytic proposition
+
+- name: the lion is a carnivorous animal judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «лев есть животное плотоядное» — the textbook''s example that the distinction between analytic and synthetic judgments is relative: it is analytic now, but was synthetic before the content of «лев» became familiar.'
+  description: |
+    - The feature of carnivorousness is now contained in the concept «лев», but when we were not acquainted with that content the feature was only being joined to the concept, so the judgment then had a synthetic character; from the constant joint use of the concept with the feature the judgment became analytic
+  essentialAttributes:
+    canonicalInstanceName: the lion is a carnivorous animal judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, если мы произносим суждение «лев есть животное плотоядное», то это суждение должно быть признано, конечно, аналитическим, потому что признак плотоядности уже содержится в понятии «лев»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 542
+  accidentalAttributes:
+    definitionMethodStack:
+      the lion is a carnivorous animal judgment: descriptive definition
+
+- name: the lion is a carnivorous animal judgment instanceOf analytic proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the lion is a carnivorous animal judgment
+  range:
+    - analytic proposition

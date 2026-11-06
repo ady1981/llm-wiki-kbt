@@ -1,0 +1,33 @@
+# Example from Chapter XVI of Chelpanov's 1915 textbook (complex constructive
+# dilemma): «Если я брошусь из окна, то я получу ушибы. Если я пойду по
+# лестнице, то я сгорю. Но я должен или броситься из окна, или пойти по
+# лестнице. Следовательно, я или ушибусь, или сгорю»; instance of `dilemma`.
+
+- name: fire escape complex constructive dilemma
+  kind: entity
+  schema: NSEntity_schema
+  definition: The complex constructive dilemma «Если я брошусь из окна, то я получу ушибы. Если я пойду по лестнице, то я сгорю. Но я должен или броситься из окна, или пойти по лестнице. Следовательно, я или ушибусь, или сгорю» — the textbook's example of the second form of lemmatic inference.
+  description: |
+    - In the complex mode the conditional judgments have no common ground or common consequence, and the conclusion is itself a disjunctive judgment; in this form the minor premise also affirms the grounds
+    - Related wiki entities: `conditional-disjunctive syllogism`, `dilemma`
+  essentialAttributes:
+    canonicalInstanceName: fire escape complex constructive dilemma
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если я брошусь из окна, то я получу ушибы. Если я пойду по лестнице, то я сгорю. Но я должен или броситься из окна, или пойти по лестнице. Следовательно, я или ушибусь, или сгорю."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1764
+  accidentalAttributes:
+    definitionMethodStack:
+      fire escape complex constructive dilemma: descriptive definition
+
+- name: fire escape complex constructive dilemma instanceOf dilemma
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - fire escape complex constructive dilemma
+  range:
+    - dilemma

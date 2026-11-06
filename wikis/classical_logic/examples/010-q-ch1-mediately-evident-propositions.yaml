@@ -1,0 +1,63 @@
+# Review question of Chapter I of Chelpanov's 1915 textbook: «Какие положения
+# нужно считать посредственно очевидными?» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 1 mediately evident propositions question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter I review question of the 1915 textbook: «Какие положения нужно считать посредственно очевидными?»'
+  description: |
+    - A repetition question of Chapter I «Определение и задачи логики», section «Задача логики»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 1 mediately evident propositions question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие положения нужно считать посредственно очевидными?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 70
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 mediately evident propositions question: descriptive definition
+
+- name: chapter 1 mediately evident propositions question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 mediately evident propositions question
+  range:
+    - problem
+
+- name: chapter 1 mediately evident propositions answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter I review question «Какие положения нужно считать посредственно очевидными?»: propositions whose truth is seen through other propositions — facts that happened in our absence, known only by inference from present traces.'
+  description: |
+    - Past and future facts are knowable only mediately: that it rained at night is known from the wet soil; that a city stood here — from the ruins; that a rider passed — from the tracks
+    - Mediate knowledge is the result of inference and is proved by being reduced to immediately evident knowledge
+    - Related wiki entities: `argument`, `judgment`, `truth`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 1 mediately evident propositions answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Все те факты, которые совершаются в нашем отсутствии (например, прошедшие явления, а также и будущие), могут быть познаваемы только посредственно.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 21
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 mediately evident propositions answer: descriptive definition
+
+- name: chapter 1 mediately evident propositions answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 mediately evident propositions answer
+  range:
+    - solution

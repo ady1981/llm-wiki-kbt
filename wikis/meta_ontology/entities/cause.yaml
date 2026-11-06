@@ -1,12 +1,13 @@
 name: cause
 schema: cause_schema
 kind: entity
-definition: |
-  A phenomenon so linked to another phenomenon (the effect) that its event inevitably leads to the effect's event, and its elimination inevitably eliminates the effect.
+definition: |-
+  A phenomenon so linked to another phenomenon (the effect) that its event inevitably leads to the effect's event, and its elimination inevitably eliminates the effect; the necessary connection between a cause and its effect in which the effect follows the cause invariably.
 description: |
   - Counterfactually grounds `effect`: removing the cause removes the effect
   - The cause-effect relation is asymmetric and irreflexive; effects may serve as causes of further effects
   - Causality is the influence by which one event or state contributes to the production of another, where the effect is at least partly dependent on the cause ([Wikipedia: "Causality"](https://en.wikipedia.org/wiki/Causality))
+  - Synonym (causality): the 1915 classical logic textbook calls the necessary connection between a cause and its effect, in which the effect follows the cause invariably, causality; it is the object of the four inductive methods and is distinguished from a mere succession in time.
 essentialAttributes:
   necessitatesEffect: true
   wikidataItemIDStack:
@@ -14,6 +15,12 @@ essentialAttributes:
       ID: Q2574811
 meta:
   entityNamespace: research
+  sources:
+    - passage: Под причиной следует понимать явление, которое так связано с другим явлением, называющимся действием, что его возникновение неизбежно влечёт за собой возникновение действия
+      reference:
+        linkType: file
+        link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+        lineNumber: 2087
 accidentalAttributes:
   definitionMethodStack:
     cause: genus differentia definition

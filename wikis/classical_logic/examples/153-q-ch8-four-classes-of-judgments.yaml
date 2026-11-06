@@ -1,0 +1,64 @@
+# Review question of Chapter VIII of Chelpanov's 1915 textbook: «На какие
+# четыре класса делятся суждения и как они обозначаются?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 8 four classes of judgments question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VIII review question of the 1915 textbook: «На какие четыре класса делятся суждения и как они обозначаются?»'
+  description: |
+    - A repetition question of Chapter VIII «Деление суждений», section «Качество суждения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 8 four classes of judgments question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: На какие четыре класса делятся суждения и как они обозначаются?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 649
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 four classes of judgments question: descriptive definition
+
+- name: chapter 8 four classes of judgments question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 four classes of judgments question
+  range:
+    - problem
+
+- name: chapter 8 four classes of judgments answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VIII review question «На какие четыре класса делятся суждения и как они обозначаются?»: universal affirmative A («все S суть P»), particular affirmative I («некоторые S суть P»), universal negative E («ни одно S не есть P»), particular negative O («некоторые S не суть P»); the symbols are the vowels of the Latin affirmo and nego.'
+  description: |
+    - A and I are the first and second vowels of affirmo (I affirm), E and O the first and second vowels of nego (I deny)
+    - Examples: A — «все люди боятся смерти»; I — «некоторые люди имеют чёрный цвет кожи»; E — «ни один человек не всеведущ»; O — «некоторые люди не имеют чёрного цвета кожи»
+    - Related wiki entities: `universal affirmative judgment`, `particular affirmative judgment`, `universal negative judgment`, `particular negative judgment`, `logical symbolism`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 8 four classes of judgments answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Для обще-утвердительного суждения берут символ A, первую гласную глагола affirmo — утверждаю; для частно-утвердительного — I, вторую гласную того же глагола; для обще-отрицательного — E, первую гласную глагола nego — отрицаю; для частно-отрицательного — O, вторую гласную того же глагола."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 583
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 four classes of judgments answer: descriptive definition
+
+- name: chapter 8 four classes of judgments answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 four classes of judgments answer
+  range:
+    - solution

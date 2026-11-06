@@ -1,0 +1,62 @@
+# Review question of Chapter VII of Chelpanov's 1915 textbook: «Какое различие
+# между суждением и предложением?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 7 judgment vs proposition question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VII review question of the 1915 textbook: «Какое различие между суждением и предложением?»'
+  description: |
+    - A repetition question of Chapter VII «О суждении», section «Грамматический анализ предложения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 7 judgment vs proposition question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое различие между суждением и предложением?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 550
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 judgment vs proposition question: descriptive definition
+
+- name: chapter 7 judgment vs proposition question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 judgment vs proposition question
+  range:
+    - problem
+
+- name: chapter 7 judgment vs proposition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VII review question «Какое различие между суждением и предложением?»: a judgment is a mental construction, and being expressed in words it is called a proposition — speaking of a judgment we take the logical point of view, speaking of a proposition the grammatical one.'
+  description: |
+    - In a proposition we assert something about something: the subject (S) is what we assert about, the predicate (P) is what we assert of it, and «есть»/«не есть» is the copula connecting them; the type of a simple proposition is «A есть B», «A не есть B»
+    - Related wiki entities: `judgment`, `subject`, `predicate`, `copula`, `proposition`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 7 judgment vs proposition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Суждение есть известное умственное построение; будучи выражено в словах, оно называется предложением... когда мы говорим о суждении, то мы имеем в виду логическую точку зрения, когда же мы говорим о предложении, то мы имеем в виду грамматическую точку зрения.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 494
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 judgment vs proposition answer: descriptive definition
+
+- name: chapter 7 judgment vs proposition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 judgment vs proposition answer
+  range:
+    - solution

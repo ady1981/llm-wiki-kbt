@@ -1,0 +1,33 @@
+# Example from Chapter XXVI of Chelpanov's 1915 textbook (error fundamentalis):
+# before Copernicus the argument that the Sun and the stars revolve around the
+# Earth served as a false basic position from which various conclusions were
+# drawn; instance of `fundamentalis error`.
+
+- name: sun and stars revolve around the earth error
+  kind: entity
+  schema: NSEntity_schema
+  definition: The pre-Copernican basic position that the Sun and the stars revolve around the Earth — the textbook's example of error fundamentalis, a false basic position on which a proof is built and from which various conclusions can be drawn.
+  description: |
+    - The error concerns the grounds of the proof, i.e. the arguments: the main error is a false basic position serving as the foundation of the reasoning
+    - Related wiki entities: `fundamentalis error`, `argument`, `logical error`
+  essentialAttributes:
+    canonicalInstanceName: sun and stars revolve around the earth error
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, основной ошибкой в астрономических рассуждениях до Коперника был аргумент, что Солнце и звёзды вращаются вокруг Земли."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2411
+  accidentalAttributes:
+    definitionMethodStack:
+      sun and stars revolve around the earth error: descriptive definition
+
+- name: sun and stars revolve around the earth error instanceOf fundamentalis error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - sun and stars revolve around the earth error
+  range:
+    - fundamentalis error

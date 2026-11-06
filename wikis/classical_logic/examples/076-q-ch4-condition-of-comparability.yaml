@@ -1,0 +1,63 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Что необходимо
+# для того, чтобы понятия можно было сравнивать?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 4 condition of comparability question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Что необходимо для того, чтобы понятая можно было сравнивать?»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями», section «Понятия несравнимые (notiones disparatae)»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 condition of comparability question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что необходимо для того, чтобы понятая можно было сравнивать?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 condition of comparability question: descriptive definition
+
+- name: chapter 4 condition of comparability question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 condition of comparability question
+  range:
+    - problem
+
+- name: chapter 4 condition of comparability answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Что необходимо для того, чтобы понятия можно было сравнивать?»: something third is needed that unites the concepts — the nearest common concept (genus) into whose volume they would both enter; this third concept is called the tertium comparationis.'
+  description: |
+    - Without a nearest common genus concepts are non-comparable (notiones disparatae), like «душа» and «треугольник»
+    - Related wiki entities: `tertium comparationis`, `proximum genus`, `comparison`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 condition of comparability answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Для того чтобы сравнить их, необходимо нечто третье, что объединяло бы эти понятия, — это именно ближайшее общее понятие, в объём которого они входили бы. Это третье понятие называется tertium comparationis.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 260
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 condition of comparability answer: descriptive definition
+
+- name: chapter 4 condition of comparability answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 condition of comparability answer
+  range:
+    - solution

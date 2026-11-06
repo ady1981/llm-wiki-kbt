@@ -1,0 +1,63 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Что такое
+# категория?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 4 what is a category question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Что такое категория?»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 what is a category question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое категория?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 what is a category question: descriptive definition
+
+- name: chapter 4 what is a category question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 what is a category question
+  range:
+    - problem
+
+- name: chapter 4 what is a category answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Что такое категория?»: categories are the concepts that designate the most general similarities between things — the most general classes of everything thinkable.'
+  description: |
+    - No object is completely unlike all others: it can always be referred to some common class with other objects, and the concepts expressing the most general similarities Aristotle called categories (from the Greek kategoria — to predicate, to be a predicate)
+    - For Aristotle the categories are the possible predicates of any single object or class of objects; other points of view besides those contained in the categories do not exist
+    - Related wiki entities: `Aristotelian category`, `category`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 what is a category answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Такие понятия, которые служат для обозначения самых общих сходств между предметам и Аристотель назвал категориями... категории представляют собой наиболее общие классы всего мыслимого.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 194
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 what is a category answer: descriptive definition
+
+- name: chapter 4 what is a category answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 what is a category answer
+  range:
+    - solution

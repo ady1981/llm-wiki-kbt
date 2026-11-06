@@ -1,0 +1,42 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Bramantip, figure 4):
+# «Все металлы суть материальные вещи. Все материальные вещи имеют тяжесть.
+# Некоторые тела, имеющие тяжесть, суть металлы» — AAI; instance of
+# `categorical syllogism` and `fourth figure`.
+
+- name: metals heavy Bramantip syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Bramantip syllogism «Все металлы суть материальные вещи (A). Все материальные вещи имеют тяжесть (A). Некоторые тела, имеющие тяжесть, суть металлы (I)» — the textbook's illustration of the mood Bramantip of the fourth (Galenian) figure.
+  description: |
+    - In figure 4 the middle term is the predicate of the major premise and the subject of the minor; since the predicate of the minor premise is undistributed, the conclusion must be particular
+    - The fourth figure is called Galenian after Galen (3rd century AD); Aristotle did not have it, and it has an artificial character and is ordinarily not used
+    - Related wiki entities: `syllogism mood`, `fourth figure`
+  essentialAttributes:
+    canonicalInstanceName: metals heavy Bramantip syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Bramantip. A: Все металлы суть материальные вещи. A: Все материальные вещи имеют тяжесть. I: Некоторые тела, имеющие тяжесть, суть металлы."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1384
+  accidentalAttributes:
+    definitionMethodStack:
+      metals heavy Bramantip syllogism: descriptive definition
+
+- name: metals heavy Bramantip syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - metals heavy Bramantip syllogism
+  range:
+    - categorical syllogism
+
+- name: metals heavy Bramantip syllogism instanceOf fourth figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - metals heavy Bramantip syllogism
+  range:
+    - fourth figure

@@ -1,0 +1,33 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (division must be
+# continuous): dividing «природа» directly into «животные», «растения»,
+# «минералы» is a leap in division, corrected by inserting «мир органический»
+# and «мир неорганический»; instance of `division of concept`.
+
+- name: division of nature with a leap
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The division of «природа» into «животные», «растения», «минералы» — the textbook''s example of a leap in division (скачок в делении): the transition from the divided concept to its members is too sudden.'
+  description: |
+    - Division must be continuous, i.e. must pass to the nearest lower genus; to correct the error one inserts the mediating links «мир неорганический» and «мир органический», the organic world covering animals and plants and the inorganic world covering minerals
+    - Related wiki entities: `rule of continuous division`, `division of concept`
+  essentialAttributes:
+    canonicalInstanceName: division of nature with a leap
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если бы мы понятие «природа» разделили на 1) «животные», 2) «растения», 3) «минералы», то в этом делении был бы слишком внезапный переход от понятия «природа» к понятиям «минералы», «животные»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 470
+  accidentalAttributes:
+    definitionMethodStack:
+      division of nature with a leap: definition by division
+
+- name: division of nature with a leap instanceOf division of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - division of nature with a leap
+  range:
+    - division of concept

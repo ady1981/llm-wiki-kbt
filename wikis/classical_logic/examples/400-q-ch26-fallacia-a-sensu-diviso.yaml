@@ -1,0 +1,65 @@
+# Review question of Chapter XXVI of Chelpanov's 1915 textbook: «Какая ошибка
+# называется fallacia a sensu diviso ad sensum compositum?» — modeled as a
+# `problem` instance; its answer, resting on the classical tradition the
+# chapter belongs to, as a `solution` instance.
+
+- name: chapter 26 fallacia a sensu diviso question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXVI review question of the 1915 textbook: «Какая ошибка называется fallacia a sensu diviso ad sensum compositum?»'
+  description: |
+    - A repetition question of Chapter XXVI «О логических ошибках»; the excerpt of the textbook used here has no section on this error, so the answer rests on the classical logical tradition the chapter belongs to
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 26 fallacia a sensu diviso question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какая ошибка называется fallacia a sensu diviso ad sensum compositum?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2437
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 fallacia a sensu diviso question: descriptive definition
+
+- name: chapter 26 fallacia a sensu diviso question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 fallacia a sensu diviso question
+  range:
+    - problem
+
+- name: chapter 26 fallacia a sensu diviso answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXVI review question «Какая ошибка называется fallacia a sensu diviso ad sensum compositum?»: the classical fallacy of passing from the divided sense to the composite sense — what is true of the members taken separately (distributively) is concluded to be true of them taken together (collectively), or, more generally, an expression taken in a qualified, relative sense is taken in an absolute sense.'
+  description: |
+    - The classical examples of this family: the parts are light, therefore the whole is light; two and three are even and odd, therefore five is even and odd; what can be done «in a certain respect» is concluded to be doable absolutely
+    - It is closely related to a dicto secundum quid ad dictum simpliciter, which is the textbook's own example class in this chapter
+    - Note: the excerpt used here ends before the section expounding this error, so the answer rests on the classical tradition the chapter belongs to
+    - Related wiki entities: `a dicto secundum quid ad dictum simpliciter`, `logical error`, `collective concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 26 fallacia a sensu diviso answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Ошибка a dicto secundum quid ad dictum simpliciter («от сказанного в относительном смысле к сказанному безотносительно») возникает в том случае, когда выражение, взятое в условном, относительном смысле, принимается затем в смысле безусловном."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2433
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 fallacia a sensu diviso answer: descriptive definition
+
+- name: chapter 26 fallacia a sensu diviso answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 fallacia a sensu diviso answer
+  range:
+    - solution

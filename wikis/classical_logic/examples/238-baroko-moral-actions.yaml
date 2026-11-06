@@ -1,0 +1,42 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Baroko, figure 2):
+# «Все истинно моральные действия совершаются из правильных мотивов. Некоторые
+# действия, благодетельные для других, не совершаются из таких мотивов.
+# Некоторые благодетельные для других действия не суть истинно моральные» —
+# AOO; instance of `categorical syllogism` and `second figure`.
+
+- name: beneficent actions not truly moral Baroko syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Baroko syllogism «Все истинно моральные действия совершаются из правильных мотивов (A). Некоторые действия, благодетельные для других, не совершаются из таких мотивов (O). Некоторые благодетельные для других действия не суть истинно моральные (O)» — the textbook's illustration of the mood Baroko of the second figure.
+  description: |
+    - The letter k shows that the mood is proved by reductio ad impossibile (reductio per deductionem ad impossibile) through Barbara: denying the conclusion gives «все S суть P», which as the minor premise of a Barbara with P as middle term yields «все S суть M», contradicting the O premise
+    - Related wiki entities: `syllogism mood`, `second figure`, `reduction of syllogism figures`, `indirect proof`
+  essentialAttributes:
+    canonicalInstanceName: beneficent actions not truly moral Baroko syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Baroko. A: Все истинно моральные действия совершаются из правильных мотивов. O: Некоторые действия, благодетельные для других, не совершаются из таких мотивов. O: Некоторые благодетельные для других действия не суть истинно моральные."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1334
+  accidentalAttributes:
+    definitionMethodStack:
+      beneficent actions not truly moral Baroko syllogism: descriptive definition
+
+- name: beneficent actions not truly moral Baroko syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - beneficent actions not truly moral Baroko syllogism
+  range:
+    - categorical syllogism
+
+- name: beneficent actions not truly moral Baroko syllogism instanceOf second figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - beneficent actions not truly moral Baroko syllogism
+  range:
+    - second figure

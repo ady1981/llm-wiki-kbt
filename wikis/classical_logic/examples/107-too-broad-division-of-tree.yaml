@@ -1,0 +1,33 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (too extensive
+# division): dividing «дерево» into «дуб», «ель», «фиалка» wrongly introduces
+# a species belonging to the volume of another concept; instance of
+# `division of concept`.
+
+- name: division of tree into oak fir and violet
+  kind: entity
+  schema: NSEntity_schema
+  definition: The division of «дерево» into «дуб», «ель» and «фиалка» — the textbook's example of a too extensive division in which the sum of the members is greater than the divided genus.
+  description: |
+    - The species «фиалка» belongs to the volume of a completely different concept and enters the members of this division incorrectly
+    - Related wiki entities: `rule of proportional division`, `division of concept`
+  essentialAttributes:
+    canonicalInstanceName: division of tree into oak fir and violet
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если бы мы, например, разделили понятие «дерево» на «дуб», «ель», «фиалка», то очевидно, что вид «фиалка» относится к объёму совсем другого понятия и что при делении понятия «дерево» он попал в число членов его неправильно."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 406
+  accidentalAttributes:
+    definitionMethodStack:
+      division of tree into oak fir and violet: definition by division
+
+- name: division of tree into oak fir and violet instanceOf division of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - division of tree into oak fir and violet
+  range:
+    - division of concept

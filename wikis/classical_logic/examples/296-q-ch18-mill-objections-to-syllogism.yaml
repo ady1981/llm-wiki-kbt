@@ -1,0 +1,64 @@
+# Review question of Chapter XVIII of Chelpanov's 1915 textbook: «Какие два
+# возражения против силлогизма приводил Милль?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 18 Mill objections to syllogism question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVIII review question of the 1915 textbook: «Какие два возражения против силлогизма приводил Милль?»'
+  description: |
+    - A repetition question of Chapter XVIII «Силлогизм и его значение», section «Дж. С. Милль»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 18 Mill objections to syllogism question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие два возражения против силлогизма приводил Милль?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2031
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 18 Mill objections to syllogism question: descriptive definition
+
+- name: chapter 18 Mill objections to syllogism question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 18 Mill objections to syllogism question
+  range:
+    - problem
+
+- name: chapter 18 Mill objections to syllogism answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVIII review question «Какие два возражения против силлогизма приводил Милль?»: 1) the syllogism contains nothing new — it only unfolds what is already contained in our general propositions, since the certainty of the major premise already presupposes the certainty of the conclusion; 2) the syllogistic process is in reality an inference from particulars to particulars, merely mediated by a general proposition.'
+  description: |
+    - In «Все люди смертны. Сократ человек. → Сократ смертен» the conclusion is already presupposed: we could not assert the major premise without being convinced of each man's mortality, Socrates included; the conclusion is derived not from the general proposition but only according to it
+    - Mill defines deduction as inference from the particular to the particular through the medium of the general: the general proposition is a brief summary record of observed facts (the mortality of Ivan, Pyotr, Foma), and syllogizing we only interpret it, asking what conclusions we authorized when generalizing; he also points out that we constantly reason from particulars to particulars directly, like the child that burned its finger
+    - Related wiki entities: `deductive argument`, `syllogism`, `inductive argument`, `general statement`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 18 Mill objections to syllogism answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Таким образом, Милль приводит два возражения против силлогизма: 1) силлогизм не содержит ничего нового: он сводится только к раскрытию того, что уже содержится в наших общих предложениях; 2) силлогистический процесс есть на самом деле умозаключение от частного к частному."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2019
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 18 Mill objections to syllogism answer: descriptive definition
+
+- name: chapter 18 Mill objections to syllogism answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 18 Mill objections to syllogism answer
+  range:
+    - solution

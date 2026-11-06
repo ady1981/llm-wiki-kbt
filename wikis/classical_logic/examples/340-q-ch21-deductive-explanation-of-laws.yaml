@@ -1,0 +1,63 @@
+# Review question of Chapter XXI of Chelpanov's 1915 textbook: «В чём
+# заключается дедуктивное объяснение законов?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 21 deductive explanation of laws question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXI review question of the 1915 textbook: «В чём заключается дедуктивное объяснение законов?»'
+  description: |
+    - A repetition question of Chapter XXI «Роль дедукций», sections «Дедуктивное объяснение законов» and «Значение объяснения законов»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 21 deductive explanation of laws question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В чём заключается дедуктивное объяснение законов?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2221
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 deductive explanation of laws question: descriptive definition
+
+- name: chapter 21 deductive explanation of laws question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 deductive explanation of laws question
+  range:
+    - problem
+
+- name: chapter 21 deductive explanation of laws answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXI review question «В чём заключается дедуктивное объяснение законов?»: the explanation of a law consists in reducing it to more general laws — an empirical law becomes derived, and the sphere of its application becomes precisely determined.'
+  description: |
+    - To explain a law means to derive it from a general law, just as a fact is explained when it can be deduced from a general law; there are three kinds of such explanation: derivation from higher laws (Kepler/Newton), insertion of intermediate causal links (sugar and the taste), and unification of several laws under one higher law (combustion and rusting as oxidation)
+    - Related wiki entities: `empirical law`, `derived law`, `deductive argument`, `law of nature`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 21 deductive explanation of laws answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Таким образом, рассмотрев три вида объяснения законов, мы видим, что объяснение какого-нибудь закона заключается в сведении его к законам более общим. Это объяснение законов, или превращение эмпирических законов в производные, имеет громадное научное значение."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2187
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 deductive explanation of laws answer: descriptive definition
+
+- name: chapter 21 deductive explanation of laws answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 deductive explanation of laws answer
+  range:
+    - solution

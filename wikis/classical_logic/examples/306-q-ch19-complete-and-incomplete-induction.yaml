@@ -1,0 +1,63 @@
+# Review question of Chapter XIX of Chelpanov's 1915 textbook: «Что такое
+# полная и неполная индукция?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 19 complete and incomplete induction question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIX review question of the 1915 textbook: «Что такое полная и неполная индукция?»'
+  description: |
+    - A repetition question of Chapter XIX «Об индукции», section «Полная и неполная индукция»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 19 complete and incomplete induction question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое полная и неполная индукция?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2081
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 complete and incomplete induction question: descriptive definition
+
+- name: chapter 19 complete and incomplete induction question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 complete and incomplete induction question
+  range:
+    - problem
+
+- name: chapter 19 complete and incomplete induction answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIX review question «Что такое полная и неполная индукция?»: complete induction is the kind of induction whose conclusion speaks only of the cases the premises also speak of, while incomplete induction reasons from the investigation of only some cases to the class of cases, from the examined part to the whole class.'
+  description: |
+    - Examples of complete induction: all the months of the year have at most 31 days; all the pupils of the class are Frenchmen; some take it for the only induction deserving the name because of its unconditional certainty
+    - But complete induction yields nothing new — the conclusion is a brief resumé of the premises; since induction proper is inference from the known to the unknown, inductive inference proper is incomplete induction
+    - Related wiki entities: `complete induction`, `incomplete induction`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 19 complete and incomplete induction answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Полной индукцией называется тот вид индукции, в заключении которого говорится только о тех случаях, о которых говорится также и в посылках... Индуктивным умозаключением является именно неполная индукция, которой мы из исследования только некоторых случаев умозаключаем к классу случаев."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2049
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 complete and incomplete induction answer: descriptive definition
+
+- name: chapter 19 complete and incomplete induction answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 complete and incomplete induction answer
+  range:
+    - solution

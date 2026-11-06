@@ -1,0 +1,42 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (cognitive value of
+# figure 2): to refute the claim that a patient has fever — «Все больные
+# лихорадкой испытывают жажду. Этот больной не испытывает жажды. Этот больной
+# не болен лихорадкой»; instance of `categorical syllogism` and
+# `second figure`.
+
+- name: patient not feverish figure 2 syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The syllogism «Все больные лихорадкой испытывают жажду (A). Этот больной не испытывает жажды (E). Этот больной не болен лихорадкой (E)» — the textbook's example of rejecting a false subsumption by figure 2.
+  description: |
+    - When someone claims a given person has fever, the claim is a subsumption that we refute by denying a necessary feature of fever patients
+    - Related wiki entities: `second figure`, `syllogism mood`
+  essentialAttributes:
+    canonicalInstanceName: patient not feverish figure 2 syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Кто-нибудь утверждает, что данное лицо больно лихорадкой; утверждая это, он производит подчинение. Нам нужно отвергнуть это подчинение. Тогда мы составляем следующий силлогизм: A: Все больные лихорадкой испытывают жажду. E: Этот больной не испытывает жажды. E: Этот больной не болен лихорадкой."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1422
+  accidentalAttributes:
+    definitionMethodStack:
+      patient not feverish figure 2 syllogism: descriptive definition
+
+- name: patient not feverish figure 2 syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - patient not feverish figure 2 syllogism
+  range:
+    - categorical syllogism
+
+- name: patient not feverish figure 2 syllogism instanceOf second figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - patient not feverish figure 2 syllogism
+  range:
+    - second figure

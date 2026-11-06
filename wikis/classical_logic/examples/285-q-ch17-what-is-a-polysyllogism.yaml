@@ -1,0 +1,62 @@
+# Review question of Chapter XVII of Chelpanov's 1915 textbook: «Что такое
+# полисиллогизм?» — modeled as a `problem` instance; its answer, grounded in
+# the chapter text, as a `solution` instance.
+
+- name: chapter 17 what is a polysyllogism question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVII review question of the 1915 textbook: «Что такое полисиллогизм?»'
+  description: |
+    - A repetition question of Chapter XVII «Сокращённые и сложные силлогизмы», section «Полисиллогизмы»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 17 what is a polysyllogism question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое полисиллогизм?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1985
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 17 what is a polysyllogism question: descriptive definition
+
+- name: chapter 17 what is a polysyllogism question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 17 what is a polysyllogism question
+  range:
+    - problem
+
+- name: chapter 17 what is a polysyllogism answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVII review question «Что такое полисиллогизм?»: a polysyllogism is a chain of syllogisms obtained by joining several syllogisms so that the conclusion of one becomes a premise of the next.'
+  description: |
+    - Polysyllogisms are very common in scientific thought; there are two types — progressive (from the more general to the less general) and regressive (from the less general to the more general)
+    - Related wiki entities: `polysyllogism`, `progressive polysyllogism`, `regressive polysyllogism`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 17 what is a polysyllogism answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Может случиться, и собственно в научной мысли весьма часто бывает, что мы несколько силлогизмов соединяем в один, и тогда получается то, что называется цепью силлогизмов — полисиллогизм."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1894
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 17 what is a polysyllogism answer: descriptive definition
+
+- name: chapter 17 what is a polysyllogism answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 17 what is a polysyllogism answer
+  range:
+    - solution

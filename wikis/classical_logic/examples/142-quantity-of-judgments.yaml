@@ -1,0 +1,60 @@
+# Example from Chapter VIII of Chelpanov's 1915 textbook (quantity of
+# judgment): «все растения живут» takes the subject in its whole volume,
+# «некоторые растения суть хвойные» only in part of it; instances of
+# `universal judgment` and `particular judgment`.
+
+- name: all plants live judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «все растения живут» — the textbook''s example of a universal judgment: the predicate «живут» holds of all plants, of the concept «растения» taken in its whole volume.'
+  description: |
+    - In judgments considered from the point of view of quantity, attention is paid to the volume in which the subject is taken — the whole volume or a part of it
+  essentialAttributes:
+    canonicalInstanceName: all plants live judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если я говорю «все растения живут», то в этом суждении предикат «живут» справедлив относительно всех растений, относительно всего класса растений, относительно понятия «растения», взятого во всём объёме."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 560
+  accidentalAttributes:
+    definitionMethodStack:
+      all plants live judgment: descriptive definition
+
+- name: all plants live judgment instanceOf universal judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all plants live judgment
+  range:
+    - universal judgment
+
+- name: some plants are coniferous judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «некоторые растения суть хвойные» — the textbook''s example of a particular judgment: the predicate holds only of a part of the volume of the subject.'
+  description: |
+    - The formula of the universal judgment is «Все S суть P», of the particular judgment «Некоторые S суть P»
+  essentialAttributes:
+    canonicalInstanceName: some plants are coniferous judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если я скажу «некоторые растения суть хвойные», то предикат «хвойные» справедлив только относительно части объёма растения. Первые суждения называются общими, а вторые — частными."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 560
+  accidentalAttributes:
+    definitionMethodStack:
+      some plants are coniferous judgment: descriptive definition
+
+- name: some plants are coniferous judgment instanceOf particular judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some plants are coniferous judgment
+  range:
+    - particular judgment

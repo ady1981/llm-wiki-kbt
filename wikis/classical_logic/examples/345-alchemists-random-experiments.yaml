@@ -1,0 +1,37 @@
+# Example from Chapter XXII of Chelpanov's 1915 textbook (role of hypotheses):
+# the alchemists, for all their industry, made but small increments to
+# knowledge because they collected facts at random, without a guiding thought
+# or plan — a hypothesis is needed to have a plan; instance of
+# `experimental research`.
+
+- name: alchemists random experiments
+  kind: entity
+  schema: experimental_research_schema
+  definition: The centuries-long experiments of the alchemists, carried out at random without a guiding thought or plan, which — as Jevons remarked — explains the very small increments they made to knowledge — the textbook's example of why a plan, and hence a hypothesis, is necessary for science.
+  description: |
+    - Many alchemists were very penetrating and indefatigable people, and their labours lasted several centuries, yet they discovered little, while a correct view of nature lets modern chemists discover in a year more useful facts than the alchemists did in many centuries
+    - Science is not created by collecting facts at random but by collecting them guided by a definite plan; to have a plan one must construct a hypothesis
+    - Related wiki entities: `hypothesis`, `experimental research`, `observation`
+  essentialAttributes:
+    manipulatesCauses: true
+    isSystematicInquiry: false
+    canonicalInstanceName: alchemists random experiments
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Этим, по справедливому замечанию Джевонса, можно объяснить «весьма малые приращения, сделанные к нашему знанию алхимиками...» Следовательно, не из собирания фактов наудачу создаётся наука, а из собирания, руководимого известным планом."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2227
+  accidentalAttributes:
+    definitionMethodStack:
+      alchemists random experiments: descriptive definition
+
+- name: alchemists random experiments instanceOf experimental research
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - alchemists random experiments
+  range:
+    - experimental research

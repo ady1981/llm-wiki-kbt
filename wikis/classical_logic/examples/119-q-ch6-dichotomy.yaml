@@ -1,0 +1,64 @@
+# Review question of Chapter VI of Chelpanov's 1915 textbook: «Что такое
+# дихотомия? Его преимущества и недостатки.» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 6 what is dichotomy question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VI review question of the 1915 textbook: «Что такое дихотомия? Его преимущества и недостатки.»'
+  description: |
+    - A repetition question of Chapter VI «О делении», section «Основание деления»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 6 what is dichotomy question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое дихотомия? Его преимущества и недостатки.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 486
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 6 what is dichotomy question: descriptive definition
+
+- name: chapter 6 what is dichotomy question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 6 what is dichotomy question
+  range:
+    - problem
+
+- name: chapter 6 what is dichotomy answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VI review question «Что такое дихотомия?»: dichotomy is the technique of dividing a concept A into the contradictory concepts B and non-B, repeating the operation on the negative member until the division is exhausted.'
+  description: |
+    - Example: «человек» is divided into «славянин» and «не-славянин», the latter into «германец» and «не-германец», and so on
+    - Advantage: it gives the division an exhaustive character and greatly facilitates the process — every new case must enter the negative group (dividing the inhabitants of the globe into белые/не-белые and then жёлтые/не-жёлтые leaves no tribe unplaced); disadvantage: the part designated by the particle «не» remains extremely indefinite at each step
+    - Related wiki entities: `dichotomous division`, `negative concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 6 what is dichotomy answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В процессе деления иногда употребляется приём, который называется дихотомией и который заключается в деления данного понятия A на противоречащие понятия B и не-B."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 360
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 6 what is dichotomy answer: descriptive definition
+
+- name: chapter 6 what is dichotomy answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 6 what is dichotomy answer
+  range:
+    - solution

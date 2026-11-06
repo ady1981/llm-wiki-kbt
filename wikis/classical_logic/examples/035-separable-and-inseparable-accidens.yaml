@@ -1,0 +1,92 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (accidens, separable
+# and inseparable): the black color of the raven is an inseparable accident,
+# being first minister is separable for Balfour, and being born in Yasnaya
+# Polyana is inseparable for Tolstoy; instances of `accidens`.
+
+- name: black color of the raven
+  kind: entity
+  schema: accidental_attribute_schema
+  definition: The black color of the raven's feathers — the textbook's example of an accidens (a non-proper feature) and, more precisely, of an inseparable accident (accidens inseparabile) belonging to all things of the class.
+  description: |
+    - The black color is not derivable from the basic properties of the raven — we do not know why ravens have black feathers — so it is an accidens and not a proprium
+    - Inseparable accidents belong to all things of the class; separable ones (accidens separabile), like black hair color in humans, belong only to some
+  essentialAttributes:
+    isIdentityConstitutive: false
+    canonicalInstanceName: black color of the raven
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, чёрный цвет ворона есть accidens inseparabile. Чёрный цвет волос для человека есть accidens separabile, потому что есть люди, которые не имеют чёрного цвета волос."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 136
+  accidentalAttributes:
+    definitionMethodStack:
+      black color of the raven: descriptive definition
+
+- name: black color of the raven instanceOf accidens
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - black color of the raven
+  range:
+    - accidens
+
+- name: Balfour being first minister of England
+  kind: entity
+  schema: accidental_attribute_schema
+  definition: 'The feature «Бальфур — первый министр Англии» — the textbook''s example of a separable accident relative to an individual: after some time Balfour may not be the first minister.'
+  description: |
+    - Separable features are present at one time and absent at another
+  essentialAttributes:
+    isIdentityConstitutive: false
+    canonicalInstanceName: Balfour being first minister of England
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Например, Бальфур — первый министр Англии. Через некоторое время он может не быть первым министром. Это есть признак отделимый.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 136
+  accidentalAttributes:
+    definitionMethodStack:
+      Balfour being first minister of England: descriptive definition
+
+- name: Balfour being first minister of England instanceOf accidens
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Balfour being first minister of England
+  range:
+    - accidens
+
+- name: Tolstoy being born in Yasnaya Polyana
+  kind: entity
+  schema: accidental_attribute_schema
+  definition: The feature «родился в Ясной Поляне» in the proposition «Лев Толстой родился в Ясной Поляне» — the textbook's example of an inseparable accident relative to an individual.
+  description: |
+    - Relative to single individuals an accident can also be separable or inseparable; the birthplace of Tolstoy can never cease to belong to him
+  essentialAttributes:
+    isIdentityConstitutive: false
+    canonicalInstanceName: Tolstoy being born in Yasnaya Polyana
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«Лев Толстой родился в Ясной Поляне». В этом предложении признак «родился в Ясной Поляне» есть неотделимый признак."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 136
+  accidentalAttributes:
+    definitionMethodStack:
+      Tolstoy being born in Yasnaya Polyana: descriptive definition
+
+- name: Tolstoy being born in Yasnaya Polyana instanceOf accidens
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Tolstoy being born in Yasnaya Polyana
+  range:
+    - accidens

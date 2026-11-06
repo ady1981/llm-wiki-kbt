@@ -1,0 +1,35 @@
+# Example from Chapter XIII of Chelpanov's 1915 textbook (definition and
+# parts of the syllogism): «Все растения суть организмы. Сосны суть растения.
+# → Сосны суть организмы» — the minor term «сосны», the major term
+# «организмы», the middle term «растения»; instance of `categorical syllogism`.
+
+- name: pines are organisms syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The syllogism «Все растения суть организмы. Сосны суть растения. Следовательно, сосны суть организмы» — the textbook's opening example showing that from two given judgments a new judgment follows necessarily.
+  description: |
+    - The given judgments are the premises (praemissae), the new judgment the conclusion (conclusio); the concepts entering them are the terms (termini)
+    - «Сосны» is the minor term (terminus minor, the subject of the conclusion), «организмы» the major term (terminus major, the predicate of the conclusion), «растения» the middle term (terminus medius), which does not enter the conclusion and serves as the connecting link comparing the extremes
+    - The judgment containing the major term is the major premise, the one containing the minor term the minor premise
+    - Related wiki entities: `minor term`, `major term`, `middle term`, `syllogism`
+  essentialAttributes:
+    canonicalInstanceName: pines are organisms syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, нам даются два суждения: Все растения суть организмы. Сосны суть растения. Из них следует, что «сосны суть организмы»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 989
+  accidentalAttributes:
+    definitionMethodStack:
+      pines are organisms syllogism: descriptive definition
+
+- name: pines are organisms syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pines are organisms syllogism
+  range:
+    - categorical syllogism

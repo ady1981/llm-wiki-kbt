@@ -1,0 +1,66 @@
+# Example from Chapter XX of Chelpanov's 1915 textbook (observation vs
+# experiment): the properties of cholera are studied by observation because it
+# cannot be produced artificially, while a chemist separates oxygen and
+# hydrogen from water with an electric current by experiment; instances of
+# `observation` and `experiment`.
+
+- name: observation of cholera properties
+  kind: entity
+  schema: observation_schema
+  definition: The study of the properties of cholera by observing events and things in the form in which they are given in nature — the textbook's example of observation, used because cholera cannot be produced artificially.
+  description: |
+    - Observation is the study of events and things as they are given in nature, without arbitrarily changing anything
+    - Related wiki entities: `observation`, `observational study`
+  essentialAttributes:
+    bearsOnTruth: true
+    canonicalInstanceName: observation of cholera properties
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "При помощи наблюдения мы изучаем свойства такой болезни, как холера, так как мы не можем произвести её искусственно."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2097
+  accidentalAttributes:
+    definitionMethodStack:
+      observation of cholera properties: descriptive definition
+
+- name: observation of cholera properties instanceOf observation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - observation of cholera properties
+  range:
+    - observation
+
+- name: electrolysis of water experiment
+  kind: entity
+  schema: experiment_schema
+  definition: The chemist's separation of the two components of water — oxygen and hydrogen — by means of an electric current — the textbook's example of an experiment, in which we change at will the combinations of things and circumstances and observe the result.
+  description: |
+    - Thanks to experiment we can produce the modification of phenomena needed to determine their causal connection
+    - Related wiki entities: `experiment`, `experimental research`, `causality`
+  essentialAttributes:
+    isControlled: true
+    manipulatesVariables: true
+    canonicalInstanceName: electrolysis of water experiment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Так, химик, пользуясь электрическим током, разъединяет две составные части воды — кислород и водород."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2097
+  accidentalAttributes:
+    definitionMethodStack:
+      electrolysis of water experiment: descriptive definition
+
+- name: electrolysis of water experiment instanceOf experiment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - electrolysis of water experiment
+  range:
+    - experiment

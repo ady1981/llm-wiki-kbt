@@ -1,0 +1,62 @@
+# Review question of Chapter X of Chelpanov's 1915 textbook: «Какие суждения
+# называются противоречащими?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 10 contradictory judgments question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter X review question of the 1915 textbook: «Какие суждения называются противоречащими?»'
+  description: |
+    - A repetition question of Chapter X «О противоположении суждений», section «Противоречие (A—O, E—I)»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 10 contradictory judgments question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие суждения называются противоречащими?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 829
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 contradictory judgments question: descriptive definition
+
+- name: chapter 10 contradictory judgments question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 contradictory judgments question
+  range:
+    - problem
+
+- name: chapter 10 contradictory judgments answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter X review question «Какие суждения называются противоречащими?»: contradictory judgments are the pairs A—O and E—I — judgments that differ both in quantity and in quality.'
+  description: |
+    - Example: «все люди честны» (A) and «некоторые люди не суть честны» (O); «ни один человек не честен» (E) and «некоторые люди честны» (I)
+    - Related wiki entities: `logical square`, `law of contradiction`, `law of excluded middle`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 10 contradictory judgments answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Между суждениями A и O, E и I существует отношение, которое называется противоречием. Эти суждения отличаются и во количеству и по качеству.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 751
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 contradictory judgments answer: descriptive definition
+
+- name: chapter 10 contradictory judgments answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 contradictory judgments answer
+  range:
+    - solution

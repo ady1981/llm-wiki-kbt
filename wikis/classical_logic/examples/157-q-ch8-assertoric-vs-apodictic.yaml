@@ -1,0 +1,64 @@
+# Review question of Chapter VIII of Chelpanov's 1915 textbook: «Каково
+# отношение между ассерторическими и аподиктическими суждениями?» — modeled
+# as a `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 8 assertoric vs apodictic question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VIII review question of the 1915 textbook: «Каково отношение между ассерторическими и аподиктическими суждениями?»'
+  description: |
+    - A repetition question of Chapter VIII «Деление суждений», section «Модальность суждений»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 8 assertoric vs apodictic question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Каково отношение между ассерторическими и аподиктическими суждениями?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 649
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 assertoric vs apodictic question: descriptive definition
+
+- name: chapter 8 assertoric vs apodictic question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 assertoric vs apodictic question
+  range:
+    - problem
+
+- name: chapter 8 assertoric vs apodictic answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VIII review question «Каково отношение между ассерторическими и аподиктическими суждениями?»: both seem equally certain, but the difference is great — an assertoric judgment affirms something actually existing, and its opposite can still be thought, whereas for an apodictic judgment no contradicting judgment can be thought at all: it has a necessary character.'
+  description: |
+    - Thinking of «Киев стоит на Днепре» one can also think Kiev standing on the Neva; of «две прямые линии не могут замыкать пространства» one cannot think the opposite
+    - Some logicians take the difference epistemically: assertoric judgments are those whose truth we are convinced of without knowing the cause («Юпитер имеет девять спутников»), apodictic those whose cause is known («скорость полёта ружейной пули должна постепенно уменьшаться» — because of air resistance)
+    - Related wiki entities: `assertoric judgment`, `apodictic judgment`, `problematic judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 8 assertoric vs apodictic answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Суждения ассерторические утверждают нечто действительно существующее, в этом смысле нечто вполне достоверное, но всегда можно мыслить и обратное тому, что утверждается в ассерторическом суждении; что же касается аподиктических суждений, то никоим образом нельзя мыслить противоречащих им суждений."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 641
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 assertoric vs apodictic answer: descriptive definition
+
+- name: chapter 8 assertoric vs apodictic answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 assertoric vs apodictic answer
+  range:
+    - solution

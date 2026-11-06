@@ -1,0 +1,34 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (exhaustive character
+# of dichotomy): dividing the inhabitants of Europe and Asia into the white and
+# the yellow race may leave some tribes unplaced, while the dichotomous
+# division белые / не-белые → жёлтые / не-жёлтые places every new tribe in the
+# last group; instance of `dichotomous division`.
+
+- name: dichotomous division of the inhabitants of the globe
+  kind: entity
+  schema: NSEntity_schema
+  definition: The dichotomous division «обитатели земного шара» into «белые» and «не-белые», the latter into «жёлтые» and «не-жёлтые» — the textbook's example showing the exhaustive character of dichotomy.
+  description: |
+    - Were the inhabitants of Europe and Asia divided simply into the white and the yellow race, some tribes might fit neither and could not be placed; in the dichotomous division every new tribe must enter the last group, which is neither white nor yellow
+    - Related wiki entities: `dichotomous division`, `rule of proportional division`
+  essentialAttributes:
+    canonicalInstanceName: dichotomous division of the inhabitants of the globe
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы разделим всех обитателей Европы и Азии на расы — белую и жёлтую, то может оказаться, что некоторые племена не подойдут ни под одну из этих рас и мы не будем в состоянии поместить их в нашем делении, но этого не будет в том случае, если мы будем делить дихотомически."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 372
+  accidentalAttributes:
+    definitionMethodStack:
+      dichotomous division of the inhabitants of the globe: definition by division
+
+- name: dichotomous division of the inhabitants of the globe instanceOf dichotomous division
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - dichotomous division of the inhabitants of the globe
+  range:
+    - dichotomous division

@@ -1,0 +1,62 @@
+# Example from Chapter XXIII of Chelpanov's 1915 textbook (natural vs
+# artificial classification of people): people may be classified by religion,
+# speech or state organization, but dividing them by how they prepare food or
+# how they dress would be artificial classification; instances of
+# `natural classification` and `artificial classification`.
+
+- name: people classified by religion language and polity
+  kind: entity
+  schema: NSEntity_schema
+  definition: The classification of people by religion, by speech or by state organization — the textbook's example of a natural classification of people, in contrast with a division by how they prepare food or how they dress.
+  description: |
+    - Natural classification aims to disclose the true properties of things and is therefore based on important and essential features; artificial classification puts an arbitrary feature at its basis
+    - Related wiki entities: `natural classification`, `artificial classification`, `classification`
+  essentialAttributes:
+    canonicalInstanceName: people classified by religion language and polity
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Так, людей можно классифицировать по религии, речи, государственному устройству и т.п. Если бы мы стали делить людей на классы, смотря по тому, как они изготовляют пищу или как они одеваются, то это было бы искусственной классификацией."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2283
+  accidentalAttributes:
+    definitionMethodStack:
+      people classified by religion language and polity: descriptive definition
+
+- name: people classified by religion language and polity instanceOf natural classification
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - people classified by religion language and polity
+  range:
+    - natural classification
+
+- name: people classified by cooking and clothing
+  kind: entity
+  schema: NSEntity_schema
+  definition: The classification of people according to how they prepare food or how they dress — the textbook's example of an artificial classification.
+  description: |
+    - In an artificial classification, because the basis is a more or less accidental feature, quite dissimilar things may end up in one group while closely related things may end up in remote groups
+  essentialAttributes:
+    canonicalInstanceName: people classified by cooking and clothing
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если бы мы стали делить людей на классы, смотря по тому, как они изготовляют пищу или как они одеваются, то это было бы искусственной классификацией."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2283
+  accidentalAttributes:
+    definitionMethodStack:
+      people classified by cooking and clothing: descriptive definition
+
+- name: people classified by cooking and clothing instanceOf artificial classification
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - people classified by cooking and clothing
+  range:
+    - artificial classification

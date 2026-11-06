@@ -1,0 +1,34 @@
+# Example from Chapter XV of Chelpanov's 1915 textbook (reduction of Cesare
+# to Celarent): the letter s shows that the E judgment undergoes simple
+# conversion — only the major premise changes; instance of
+# `reduction of syllogism figures`.
+
+- name: Cesare to Celarent reduction
+  kind: entity
+  schema: NSEntity_schema
+  definition: The reduction of the mood Cesare of figure 2 to Celarent of figure 1 — the textbook's example of reduction in which the letter s directs a pure conversion (conversio simplex) of the E premise «ни одно P не есть M» into «ни одно M не есть P».
+  description: |
+    - Preference is given to the moods of figure 1 because proofs by this figure have a specially evident character; to verify a syllogistic inference one reduces its mood to a mood of figure 1
+    - The comparison of the schemes shows that only a pure conversion in the major premise has taken place; the initial consonants B, C, D, F name the mood of figure 1 to which the reduction leads
+    - Related wiki entities: `reduction of syllogism figures`, `first figure`, `second figure`, `simple conversion`
+  essentialAttributes:
+    canonicalInstanceName: Cesare to Celarent reduction
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Модус Cesare фигуры 2, как показывает начальная буква, сводится к модусу Celarent фигуры 1. Буква s в обозначении этой фигуры показывает, что в суждении E должно произвести простое обращение.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1474
+  accidentalAttributes:
+    definitionMethodStack:
+      Cesare to Celarent reduction: descriptive definition
+
+- name: Cesare to Celarent reduction instanceOf reduction of syllogism figures
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Cesare to Celarent reduction
+  range:
+    - reduction of syllogism figures

@@ -1,0 +1,63 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# объём понятия?» — modeled as a `problem` instance; its answer, grounded in
+# the chapter text, as a `solution` instance.
+
+- name: chapter 3 what is concept extension question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое объём понятия?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Содержание и объём понятий»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what is concept extension question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое объём понятия?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is concept extension question: descriptive definition
+
+- name: chapter 3 what is concept extension question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is concept extension question
+  range:
+    - problem
+
+- name: chapter 3 what is concept extension answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое объём понятия?»: the volume (extension) of a concept is what is thought through the concept — the sum of the classes, groups, genera and species to which the concept can be applied.'
+  description: |
+    - The volume of «животное» covers bird, fish, insect, man; the volume of «элемент» covers oxygen, hydrogen, carbon, nitrogen; the volume of «четырёхугольник» covers square, rectangle, rhombus, trapezium
+    - A concept with a larger volume is a genus relative to a concept with a smaller volume, which is its species; for representing volumes and their relations the technique of logical symbolism (circle diagrams) is used
+    - Related wiki entities: `concept extension`, `concept`, `logical symbolism`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what is concept extension answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Объём понятия есть то, что мыслится посредством понятия, т.е. объём понятия есть сумма тех классов, групп, родов, видов и т.п., к которым данное понятие может быть приложено.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 144
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is concept extension answer: descriptive definition
+
+- name: chapter 3 what is concept extension answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is concept extension answer
+  range:
+    - solution

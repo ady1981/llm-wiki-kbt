@@ -1,0 +1,33 @@
+# Example from Chapter XIII of Chelpanov's 1915 textbook (quaternio
+# terminorum through equivocation): «Лук есть оружие дикарей. Это растение
+# есть лук. Это растение есть оружие дикарей» — the middle term is used in two
+# senses, so there are really four terms; instance of `four terms error`.
+
+- name: onion quaternio terminorum syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The sophistical syllogism «Лук есть оружие дикарей. Это растение есть лук. Следовательно, это растение есть оружие дикарей» — the textbook's example of quaternio terminorum (учетверение терминов) arising from the ambiguity of the middle term.
+  description: |
+    - The middle term «лук» is used in the major premise not in the same sense as in the minor premise, so instead of three terms the syllogism really has four
+    - Related wiki entities: `four terms error`, `rule of three terms`, `homonymia error`
+  essentialAttributes:
+    canonicalInstanceName: onion quaternio terminorum syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Лук есть оружие дикарей. Это растение есть лук. Это растение есть оружие дикарей. Ошибка в этом случае происходит вследствие того, что средний термин в большей посылке употреблён не в том же смысле, в каком он употреблён в меньшей посылке."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1038
+  accidentalAttributes:
+    definitionMethodStack:
+      onion quaternio terminorum syllogism: descriptive definition
+
+- name: onion quaternio terminorum syllogism instanceOf four terms error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - onion quaternio terminorum syllogism
+  range:
+    - four terms error

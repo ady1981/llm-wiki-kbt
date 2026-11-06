@@ -1,0 +1,62 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# видовое различие?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 3 what is a specific difference question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое видовое различие?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Признаки понятий»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what is a specific difference question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое видовое различие?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is a specific difference question: descriptive definition
+
+- name: chapter 3 what is a specific difference question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is a specific difference question
+  range:
+    - problem
+
+- name: chapter 3 what is a specific difference answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое видовое различие?»: a specific difference (differentia specifica) is the feature that singles out a concept from the series of concepts similar to it, i.e. that distinguishes it from the other species of the same genus.'
+  description: |
+    - In «химия есть наука, занимающаяся изучением строения вещества» the added feature «занимающаяся изучением строения вещества» distinguishes chemistry from the other sciences; in «моряк русский», «моряк французский», «моряк английский» the nationality features single out sailors of one nation from sailors of all other nations
+    - Related wiki entities: `differentia`, `genus`, `genus differentia definition`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what is a specific difference answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Такой признак, который служит для того, чтобы выделять понятие из ряда ему подобных понятий, называется видовым различием (differentia specifica).
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 132
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is a specific difference answer: descriptive definition
+
+- name: chapter 3 what is a specific difference answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is a specific difference answer
+  range:
+    - solution

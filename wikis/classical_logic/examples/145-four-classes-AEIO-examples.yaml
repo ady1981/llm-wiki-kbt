@@ -1,0 +1,116 @@
+# Example from Chapter VIII of Chelpanov's 1915 textbook (the four classes A,
+# E, I, O): «все люди боятся смерти» (A), «некоторые люди имеют чёрный цвет
+# кожи» (I), «ни один человек не всеведущ» (E), «некоторые люди не имеют
+# чёрного цвета кожи» (O); instances of the four quantity-quality classes.
+
+- name: all people fear death judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «все люди боятся смерти» — the textbook's example of a universal affirmative judgment (A), symbolized by the first vowel of affirmo.
+  description: |
+    - The formula of A is «все S суть P»
+  essentialAttributes:
+    canonicalInstanceName: all people fear death judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "1. Обще-утвердительное суждение: «все S суть P». Например, «все люди боятся смерти»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 581
+  accidentalAttributes:
+    definitionMethodStack:
+      all people fear death judgment: descriptive definition
+
+- name: all people fear death judgment instanceOf universal affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all people fear death judgment
+  range:
+    - universal affirmative judgment
+
+- name: some people have black skin judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «некоторые люди имеют чёрный цвет кожи» — the textbook's example of a particular affirmative judgment (I), symbolized by the second vowel of affirmo.
+  description: |
+    - The formula of I is «некоторые S суть P»
+  essentialAttributes:
+    canonicalInstanceName: some people have black skin judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "2. Частно-утвердительное суждение: «некоторые S суть P». Например, «некоторые люди имеют чёрный цвет кожи»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 581
+  accidentalAttributes:
+    definitionMethodStack:
+      some people have black skin judgment: descriptive definition
+
+- name: some people have black skin judgment instanceOf particular affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some people have black skin judgment
+  range:
+    - particular affirmative judgment
+
+- name: no man is omniscient judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «ни один человек не всеведущ» — the textbook's example of a universal negative judgment (E), symbolized by the first vowel of nego.
+  description: |
+    - The formula of E is «ни одно S не есть P»
+  essentialAttributes:
+    canonicalInstanceName: no man is omniscient judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "3. Обще-отрицательное суждение: «ни одно S не есть P». Например, «ни один человек не всеведущ»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 581
+  accidentalAttributes:
+    definitionMethodStack:
+      no man is omniscient judgment: descriptive definition
+
+- name: no man is omniscient judgment instanceOf universal negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - no man is omniscient judgment
+  range:
+    - universal negative judgment
+
+- name: some people do not have black skin judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «некоторые люди не имеют чёрного цвета кожи» — the textbook's example of a particular negative judgment (O), symbolized by the second vowel of nego.
+  description: |
+    - The formula of O is «некоторые S не суть P»
+  essentialAttributes:
+    canonicalInstanceName: some people do not have black skin judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "4. Частно-отрицательное суждение: «некоторые S не суть P». Например, «некоторые люди не имеют чёрного цвета кожи»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 581
+  accidentalAttributes:
+    definitionMethodStack:
+      some people do not have black skin judgment: descriptive definition
+
+- name: some people do not have black skin judgment instanceOf particular negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some people do not have black skin judgment
+  range:
+    - particular negative judgment

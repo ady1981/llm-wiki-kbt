@@ -1,0 +1,34 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (logical symbolism):
+# in the circle diagrams a big circle symbolizes «элемент» with smaller
+# circles inside it for the concepts entering its volume, «дерево» contains
+# «дуб», «ель», and points inside «ель» symbolize single fir trees; instance of
+# `logical symbolism`.
+
+- name: Euler circles diagram of concept volumes
+  kind: entity
+  schema: NSEntity_schema
+  definition: The circle diagrams of the textbook (figs. 1–2) in which a circle drawn inside another circle symbolizes that the volume of one concept enters the volume of the other — an instance of logical symbolism.
+  description: |
+    - A big circle symbolizes the concept «элемент» and the smaller circles inside it symbolize the concepts entering its volume; «дерево» contains «дуб», «ель» and the like, and single points in the circle «ель» symbolize individual fir trees
+    - The technique is used for a clearer representation of concept volumes and of the relations between them
+  essentialAttributes:
+    canonicalInstanceName: Euler circles diagram of concept volumes
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: На рис. 1 большой круг символизирует собой понятие «элемент», а меньшие круги, в нём находящиеся, символизируют понятия, входящие в его объём. Если мы изображаем какой-нибудь круг внутри другого круга, то мы этим символизируем, что объём одного понятия входит в объём другого.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 150
+  accidentalAttributes:
+    definitionMethodStack:
+      Euler circles diagram of concept volumes: descriptive definition
+
+- name: Euler circles diagram of concept volumes instanceOf logical symbolism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Euler circles diagram of concept volumes
+  range:
+    - logical symbolism

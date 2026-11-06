@@ -1,0 +1,65 @@
+# Review task of Chapter XIII of Chelpanov's 1915 textbook: «Перечислите
+# правила силлогизма и объясните при помощи примеров их применение.» — modeled
+# as a `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 13 rules of syllogism task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIII review task of the 1915 textbook: «Перечислите правила силлогизма и объясните при помощи примеров их применение.»'
+  description: |
+    - A repetition task of Chapter XIII «Дедуктивные умозаключения. Силлогизм», section «Правила силлогизма»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 13 rules of syllogism task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Перечислите правила силлогизма и объясните при помощи примеров их применение.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1162
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 13 rules of syllogism task: descriptive definition
+
+- name: chapter 13 rules of syllogism task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 13 rules of syllogism task
+  range:
+    - problem
+
+- name: chapter 13 rules of syllogism answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIII review task «Перечислите правила силлогизма»: eight rules — 1. no fewer and no more than three terms; 2. no fewer and no more than three judgments; 3. the middle term must be distributed at least in one premise; 4. terms undistributed in the premises cannot be distributed in the conclusion; 5. from two negative premises nothing follows; 6. if one premise is negative the conclusion is negative, and a negative conclusion requires a negative premise; 7. from two particular premises nothing follows; 8. if one premise is particular the conclusion is particular.'
+  description: |
+    - Rule 1 illustrations: «Все ораторы тщеславны. Цицерон был государственный человек» has four terms; the equivocal «лук» in «Лук есть оружие дикарей. Это растение есть лук» gives quaternio terminorum
+    - Rule 3: «Все французы суть европейцы. Все парижане суть европейцы» yield nothing, and «Все натуралисты наблюдательны. N наблюдателен» does not entail «N натуралист»; rule 4: «Все преступники заслуживают наказания. Некоторые англичане суть преступники» gives at most «некоторые англичане заслуживают наказания», and «Все историки беспристрастны. Натуралисты не суть историки» commits the illicit major process
+    - Rule 5: «Химия не есть гуманитарная наука. Математика не есть химия» yield nothing; rule 7: I + I and I + O pairs give no necessary conclusion; rule 8: a universal conclusion from a particular premise breaks rule 3 or rule 4
+    - Related wiki entities: `rule of three terms`, `rule of distributed middle term`, `rule of term extension`, `rule of negative premises`, `rule of particular premises`, `four terms error`, `undistributed middle`, `illicit process`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 13 rules of syllogism answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Рассмотрим, какие правила мы должны соблюсти при построении силлогизма, чтобы он был правилен... Во всяком силлогизме должно быть не менее и не более трёх терминов... Во всяком силлогизме должно быть не более и не менее трёх суждений... Средний термин должен быть взят по крайней мере в одной из посылок во всём объёме... Термины, не взятые в посылках во всём объёме, не могут быть и в заключении взяты во всём объёме... Из двух отрицательных суждений нельзя вывести никакого заключения... Если одна из посылок отрицательна, то заключение должно быть также отрицательно... Из двух частных суждений нельзя сделать никакого заключения... Если одна из посылок есть суждение частное, то и заключение также должно быть частным."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1025
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 13 rules of syllogism answer: descriptive definition
+
+- name: chapter 13 rules of syllogism answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 13 rules of syllogism answer
+  range:
+    - solution

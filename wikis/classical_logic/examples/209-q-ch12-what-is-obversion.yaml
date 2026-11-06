@@ -1,0 +1,62 @@
+# Review question of Chapter XII of Chelpanov's 1915 textbook: «Что такое
+# превращение?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 12 what is obversion question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XII review question of the 1915 textbook: «Что такое превращение?»'
+  description: |
+    - A repetition question of Chapter XII «О непосредственных умозаключениях», section «II. Превращение (obversio)»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 12 what is obversion question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое превращение?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 981
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 what is obversion question: descriptive definition
+
+- name: chapter 12 what is obversion question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 what is obversion question
+  range:
+    - problem
+
+- name: chapter 12 what is obversion answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XII review question «Что такое превращение?»: obversion (превращение, obversio) is the process of changing the form of a judgment in which affirmative judgments become negative and negative ones affirmative, while the sense of the judgment does not change.'
+  description: |
+    - An affirmative judgment is obverted by putting a negation before the copula and the predicate: «эти ученики прилежны» → «эти ученики не суть не-прилежны»; a negative one — by transferring the negation from the copula to the predicate: «ученики не суть прилежны» → «ученики суть не-прилежны»
+    - Related wiki entities: `obversion`, `immediate inference`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 12 what is obversion answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Этот процесс состоит в изменении формы суждений: утвердительные суждения превращаются в отрицательные, и наоборот; при этом смысл суждения не изменяется."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 903
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 what is obversion answer: descriptive definition
+
+- name: chapter 12 what is obversion answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 what is obversion answer
+  range:
+    - solution

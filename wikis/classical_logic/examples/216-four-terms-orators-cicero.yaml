@@ -1,0 +1,33 @@
+# Example from Chapter XIII of Chelpanov's 1915 textbook (rule of three
+# terms): «Все ораторы тщеславны. Цицерон был государственный человек» — the
+# two judgments contain four terms, so no conclusion is possible; instance of
+# `four terms error`.
+
+- name: orators and Cicero four terms case
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The pair of premises «Все ораторы тщеславны» and «Цицерон был государственный человек» — the textbook''s example that a syllogistic connection is impossible when more than three terms are given: these two judgments contain four terms and no conclusion can be drawn.'
+  description: |
+    - The first rule of the syllogism: there must be no fewer and no more than three terms; had the second judgment been «Цицерон оратор», a definite conclusion would have been possible because there would then be three terms
+    - Related wiki entities: `rule of three terms`, `middle term`
+  essentialAttributes:
+    canonicalInstanceName: orators and Cicero four terms case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы возьмём такой пример: Все ораторы тщеславны. Цицерон был государственный человек, — то в данных двух суждениях четыре термина, и вывода сделать нельзя."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1029
+  accidentalAttributes:
+    definitionMethodStack:
+      orators and Cicero four terms case: descriptive definition
+
+- name: orators and Cicero four terms case instanceOf four terms error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - orators and Cicero four terms case
+  range:
+    - four terms error

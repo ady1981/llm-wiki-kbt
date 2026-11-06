@@ -1,0 +1,61 @@
+# Example from Chapter XII of Chelpanov's 1915 textbook (obversion,
+# превращение): «эти ученики прилежны» → «эти ученики не суть не-прилежны»;
+# «ученики не суть прилежны» → «ученики суть не-прилежны»; the four classes
+# A→E, E→A, I→O, O→I; instances of `obversion`.
+
+- name: diligent pupils obversion
+  kind: entity
+  schema: NSEntity_schema
+  definition: The obversion of the affirmative judgment «эти ученики прилежны» into the equivalent negative «эти ученики не суть не-прилежны» — the textbook's example of превращение (obversio), which changes the form of a judgment without changing its sense.
+  description: |
+    - An affirmative judgment is obverted by putting a negation before the copula and the predicate; a negative judgment is obverted by transferring the negation from the copula to the predicate — «ученики не суть прилежны» becomes «ученики суть не-прилежны»
+  essentialAttributes:
+    canonicalInstanceName: diligent pupils obversion
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, возьмём суждение, данное нам в утвердительной форме: «эти ученики прилежны». Это суждение можно превратить в равнозначащее ему суждение отрицательное. Для этого должно поставить перед связкой и сказуемым отрицание. Тогда у нас получится суждение: «эти ученики не суть не-прилежны»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 905
+  accidentalAttributes:
+    definitionMethodStack:
+      diligent pupils obversion: descriptive definition
+
+- name: diligent pupils obversion instanceOf obversion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - diligent pupils obversion
+  range:
+    - obversion
+
+- name: obversion of metals are elements
+  kind: entity
+  schema: NSEntity_schema
+  definition: The obversion of the A judgment «все металлы суть элементы» into the E judgment «ни один металл не есть не-элемент» (или «ни один металл не есть сложное тело») — the textbook's illustration of the rule that A always obverts into E.
+  description: |
+    - The general scheme of obversion: A «все S суть P» → E «ни одно S не есть не-P»; E «ни одно S не суть P» → A «все S суть не-P»; I «некоторые S суть P» → O «некоторые S не суть не-P»; O «некоторые S не суть P» → I «некие S суть не-P»
+    - The textbook's E→A example: «ни один человек не бывает совершенен» → «все люди суть несовершенны»; I→O: «некоторые люди надёжны» → «некоторые люди не суть ненадёжны»; O→I: «некоторые люди не суть надёжны» → «некоторые люди суть ненадёжны»
+  essentialAttributes:
+    canonicalInstanceName: obversion of metals are elements
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Суждение A «все металлы суть элементы» превращается в суждение E: «все металлы не суть неэлементы», или «ни один металл не есть не-элемент», или «ни один металл не есть сложное тело»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 913
+  accidentalAttributes:
+    definitionMethodStack:
+      obversion of metals are elements: descriptive definition
+
+- name: obversion of metals are elements instanceOf obversion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - obversion of metals are elements
+  range:
+    - obversion

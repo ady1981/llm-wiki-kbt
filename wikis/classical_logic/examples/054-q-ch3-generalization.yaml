@@ -1,0 +1,62 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# обобщение?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 3 what is generalization question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое обобщение?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Ограничение и обобщение»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what is generalization question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое обобщение?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is generalization question: descriptive definition
+
+- name: chapter 3 what is generalization question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is generalization question
+  range:
+    - problem
+
+- name: chapter 3 what is generalization answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое обобщение?»: generalization (generalisatio) is the process of forming a more general concept from a less general one by removing a number of features from the given concept.'
+  description: |
+    - Genera are formed from species by generalization, just as species are formed from genera by limitation; the process is depicted by schemes whose arrows show the ascent from less general concepts to more general ones
+    - Related wiki entities: `generalization of concept`, `limitation of concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what is generalization answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Обратный процесс образования более общего понятия из менее общего, при котором, наоборот, некоторое количество признаков от данного понятия отнимается, называется обобщением (generalisatio).
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 170
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is generalization answer: descriptive definition
+
+- name: chapter 3 what is generalization answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is generalization answer
+  range:
+    - solution

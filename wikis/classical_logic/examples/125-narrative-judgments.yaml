@@ -1,0 +1,60 @@
+# Example from Chapter VII of Chelpanov's 1915 textbook (narrative judgments):
+# «Цезарь перешёл Рубикон», «роза в нашем саду цветёт», «этот огонь горяч» —
+# predicates expressing mostly transient states, used in narratives; instances
+# of `narrative proposition`.
+
+- name: Caesar crossed the Rubicon judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «Цезарь перешёл Рубикон» — the textbook's example of a narrative judgment, whose predicate expresses an event or a mostly transient state and which is valid for a definite interval of time.
+  description: |
+    - Other narrative examples are «роза в нашем саду цветёт», «этот огонь горяч»; such judgments are called narrative because they are used predominantly in narratives (рассказах)
+  essentialAttributes:
+    canonicalInstanceName: Caesar crossed the Rubicon judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, «Цезарь перешёл Рубикон», «роза в нашем саду цветёт», «этот огонь горяч». Эти суждения можно назвать повествовательными, потому что они употребляются по преимуществу в рассказах."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 510
+  accidentalAttributes:
+    definitionMethodStack:
+      Caesar crossed the Rubicon judgment: descriptive definition
+
+- name: Caesar crossed the Rubicon judgment instanceOf narrative proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Caesar crossed the Rubicon judgment
+  range:
+    - narrative proposition
+
+- name: the rose in our garden is blooming judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «роза в нашем саду цветёт» — the textbook's second example of a narrative judgment about a transient state.
+  description: |
+    - Narrative judgments contain in their predicate a statement about events, states, processes or activity
+  essentialAttributes:
+    canonicalInstanceName: the rose in our garden is blooming judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, «Цезарь перешёл Рубикон», «роза в нашем саду цветёт», «этот огонь горяч»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 510
+  accidentalAttributes:
+    definitionMethodStack:
+      the rose in our garden is blooming judgment: descriptive definition
+
+- name: the rose in our garden is blooming judgment instanceOf narrative proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the rose in our garden is blooming judgment
+  range:
+    - narrative proposition

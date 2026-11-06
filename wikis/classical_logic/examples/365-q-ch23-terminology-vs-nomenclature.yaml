@@ -1,0 +1,64 @@
+# Review question of Chapter XXIII of Chelpanov's 1915 textbook: «Что такое
+# терминология и чем она отличается от номенклатуры?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 23 terminology vs nomenclature question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXIII review question of the 1915 textbook: «Что такое терминология и чем она отличается от номенклатуры?»'
+  description: |
+    - A repetition question of Chapter XXIII «Классификация», section «Терминология»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 23 terminology vs nomenclature question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое терминология и чем она отличается от номенклатуры?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2303
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 23 terminology vs nomenclature question: descriptive definition
+
+- name: chapter 23 terminology vs nomenclature question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 23 terminology vs nomenclature question
+  range:
+    - problem
+
+- name: chapter 23 terminology vs nomenclature answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXIII review question «Что такое терминология и чем она отличается от номенклатуры?»: terminology is the aggregate of names or terms that distinguish the properties or parts of individual objects studied by science, while nomenclature is the collection of names of genera and classes; the terms enable us to describe individual objects, the nomenclature to designate groups.'
+  description: |
+    - Speaking of the genus «роза» we use the nomenclature of botany, speaking of the properties of an individual rose we use terminology; a descriptive terminology must contain all terms needed to describe exactly whatever was observed (a new mineral's crystal form, color, hardness, specific gravity, smell, taste; the terms for leaf shapes)
+    - The progress of sciences was retarded by inexact terms, such as «сила», «притяжение» in physics
+    - Related wiki entities: `terminology`, `nomenclature`, `description`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 23 terminology vs nomenclature answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Терминология есть совокупность названий или терминов, которые отличают те или другие свойства или части индивидуальных предметов, рассматриваемых наукой... Если мы говорим о роде «роза», то мы употребляем номенклатуру ботаники, если же мы говорим о свойствах индивидуума вида «роза», то мы употребляем не номенклатуру, а терминологию."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2297
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 23 terminology vs nomenclature answer: descriptive definition
+
+- name: chapter 23 terminology vs nomenclature answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 23 terminology vs nomenclature answer
+  range:
+    - solution

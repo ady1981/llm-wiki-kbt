@@ -1,0 +1,63 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Что такое
+# подчинение понятий? Приведите примеры.» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 4 subordination of concepts question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Что такое подчинение понятий? Приведите примеры.»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями», section «Подчинение понятий»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 subordination of concepts question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое подчинение понятий? Приведите примеры.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 subordination of concepts question: descriptive definition
+
+- name: chapter 4 subordination of concepts question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 subordination of concepts question
+  range:
+    - problem
+
+- name: chapter 4 subordination of concepts answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Что такое подчинение понятий?»: subordination (subordinatio notionum) holds when one concept stands to another as species to its genus, i.e. enters the volume of the other as a part of its volume.'
+  description: |
+    - Examples: «берёза» enters the volume of «дерево»; other pairs are «духовная деятельность» and «ощущение вкуса», «человек» and «математик»
+    - Symbolically the subordinate concept is a circle inside the circle of the wider one
+    - Related wiki entities: `concept`, `genus`, `species`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 subordination of concepts answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Подчинение понятий (subordinatio notionurn) мы имеем в том случае, когда одно понятие относится к другому, как вид к своему роду, когда одно понятие входит в объём другого как часть его объёма."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 218
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 subordination of concepts answer: descriptive definition
+
+- name: chapter 4 subordination of concepts answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 subordination of concepts answer
+  range:
+    - solution

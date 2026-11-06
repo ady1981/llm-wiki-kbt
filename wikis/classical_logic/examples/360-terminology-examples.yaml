@@ -1,0 +1,34 @@
+# Example from Chapter XXIII of Chelpanov's 1915 textbook (terminology): the
+# terms for describing individual things and their properties — leaf shapes in
+# botany (rounded, ovate, elliptical, lanceolate, linear, cordate and so on)
+# and the exact description of a new mineral; instance of `terminology`.
+
+- name: botanical leaf shape terminology
+  kind: entity
+  schema: NSEntity_schema
+  definition: The set of terms distinguishing properties or parts of individual objects — in botany, the terms for leaf shapes («округлые», «овальные», «эллиптические», «продолговатые», «яйцевидные», «ланцетные», «линейные», «сердцевидные», «почковидные», «стреловидные», «копьевидные») — the textbook's example of terminology.
+  description: |
+    - Terminology is the aggregate of names or terms that distinguish properties or parts of individual objects studied by science; terms enable us to describe individual objects, while nomenclature marks genera and classes: speaking of the genus «роза» we use the nomenclature of botany, speaking of the properties of an individual rose we use terminology
+    - A descriptive terminology must contain all terms needed to describe exactly whatever was observed — for a newly discovered mineral, its crystal form, color, degree of hardness, specific gravity, smell and taste; progress of sciences was retarded by inexact terms, e.g. in physics «сила», «притяжение»
+    - Related wiki entities: `terminology`, `nomenclature`, `description`
+  essentialAttributes:
+    canonicalInstanceName: botanical leaf shape terminology
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В ботанике, когда мы описываем листья того или другого растения, мы употребляем термины: „округлые“, „овальные“, „эллиптические“, „продолговатые“, „яйцевидные“, „ланцетные“, „линейные“, „сердцевидные“, „почковидные“, „стреловидные“, „копьевидные“ листья и т.п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2297
+  accidentalAttributes:
+    definitionMethodStack:
+      botanical leaf shape terminology: descriptive definition
+
+- name: botanical leaf shape terminology instanceOf terminology
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - botanical leaf shape terminology
+  range:
+    - terminology

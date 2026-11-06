@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Felapton, figure 3):
+# «Ни один глухонемой не может говорить. Глухонемые суть духовно нормальные
+# люди. Некоторые духовно нормальные люди не могут говорить» — EAO; instance
+# of `categorical syllogism` and `third figure`.
+
+- name: deaf-mutes speechless Felapton syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Felapton syllogism «Ни один глухонемой не может говорить (E). Глухонемые суть духовно нормальные люди (A). Некоторые духовно нормальные люди не могут говорить (O)» — the textbook's illustration of the mood Felapton of the third figure.
+  description: |
+    - In figure 3 the minor premise must be affirmative and the conclusion particular (sit minor affirmans, conclusio sit specialis)
+    - Related wiki entities: `syllogism mood`, `third figure`
+  essentialAttributes:
+    canonicalInstanceName: deaf-mutes speechless Felapton syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Felapton. E: Ни один глухонемой не может говорить. A: Глухонемые суть духовно нормальные люди. O: Некоторые духовно нормальные люди не могут говорить."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1356
+  accidentalAttributes:
+    definitionMethodStack:
+      deaf-mutes speechless Felapton syllogism: descriptive definition
+
+- name: deaf-mutes speechless Felapton syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - deaf-mutes speechless Felapton syllogism
+  range:
+    - categorical syllogism
+
+- name: deaf-mutes speechless Felapton syllogism instanceOf third figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - deaf-mutes speechless Felapton syllogism
+  range:
+    - third figure

@@ -1,0 +1,64 @@
+# Review task of Chapter V of Chelpanov's 1915 textbook: «Назовите приёмы,
+# заменяющие определение, и укажите особенности каждого приёма.» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 5 substitutes for definition task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter V review task of the 1915 textbook: «Назовите приёмы, заменяющие определение, и укажите особенности каждого приёма.»'
+  description: |
+    - A repetition task of Chapter V «Об определении», section «Приёмы, заменяющие определения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 5 substitutes for definition task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Назовите приёмы, заменяющие определение, и укажите особенности каждого приёма.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 328
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 substitutes for definition task: descriptive definition
+
+- name: chapter 5 substitutes for definition task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 substitutes for definition task
+  range:
+    - problem
+
+- name: chapter 5 substitutes for definition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter V review task «Назовите приёмы, заменяющие определение»: five techniques — 1. indication (указание), 2. description (описание), 3. characterization (характеристика), 4. comparison (сравнение), 5. discrimination (различение).'
+  description: |
+    - Indication brings a person into contact with objects of immediate perception (a color, a sound), making him perceive them; description lists as exactly and fully as possible the features of an individual object or property (Gogol's Dnieper, a flower in botany, a reaction in chemistry)
+    - Characterization adduces the outstanding features of a thing (novelty of combination for constructive imagination; courage for a warrior, humanity for a physician); comparison clarifies a concept by likening it to a clearer one (thermal conductivity and transparency; «жизнь есть школа опыта»); discrimination conveys the content by the difference from other concepts (enthusiasm vs fanaticism)
+    - Related wiki entities: `indication`, `description`, `characterization`, `comparison`, `discrimination`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 5 substitutes for definition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Можно указать следующие способы, заменяющие определение. 1. Указание... 2. Описание... 3. Характеристика... 4. Сравнение... 5. Различение...
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 318
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 substitutes for definition answer: descriptive definition
+
+- name: chapter 5 substitutes for definition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 substitutes for definition answer
+  range:
+    - solution

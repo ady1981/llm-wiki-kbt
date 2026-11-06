@@ -1,0 +1,78 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (idem per idem,
+# tautology): «свет есть то, чему присущ свет» and «величина есть то, что
+# способно уменьшаться и увеличиваться» merely repeat the same meaning;
+# instances of `definition` and of `idem per idem error`.
+
+- name: light is what possesses light definition
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The definition «свет есть то, чему присущ свет» — the textbook''s example of idem per idem (tautology): the defining words have the same meaning as the defined word.'
+  description: |
+    - In the defining concept the defined concept is already contained, so nothing is explained; the error violates the rule against circularity
+    - Related wiki entities: `rule against circularity`
+  essentialAttributes:
+    canonicalInstanceName: light is what possesses light definition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например: «свет есть то, чему присущ свет»; «величина есть то, что способно уменьшаться и увеличиваться»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 304
+  accidentalAttributes:
+    definitionMethodStack:
+      light is what possesses light definition: descriptive definition
+
+- name: light is what possesses light definition instanceOf definition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - light is what possesses light definition
+  range:
+    - definition
+
+- name: light is what possesses light definition instanceOf idem per idem error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - light is what possesses light definition
+  range:
+    - idem per idem error
+
+- name: magnitude is what can decrease and increase definition
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The definition «величина есть то, что способно уменьшаться и увеличиваться» — the textbook''s example of a tautological definition: diminution is the subtraction of magnitude and increase its addition, so the definiens contains the definiendum.'
+  description: |
+    - The definientia and the definiendum must be two different and independent concepts; otherwise the error idem per idem arises
+    - Related wiki entities: `idem per idem error`
+  essentialAttributes:
+    canonicalInstanceName: magnitude is what can decrease and increase definition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Последнее определение представляет собой тавтологию, потому что уменьшение есть убавление величины, увеличение же есть прибавление величины, а потому, если мы определяем величину посредством того, что способно увеличиваться или уменьшаться, то очевидно, что в определяющем понятии содержится определяемое понятие.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 304
+  accidentalAttributes:
+    definitionMethodStack:
+      magnitude is what can decrease and increase definition: descriptive definition
+
+- name: magnitude is what can decrease and increase definition instanceOf definition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - magnitude is what can decrease and increase definition
+  range:
+    - definition
+
+- name: magnitude is what can decrease and increase definition instanceOf idem per idem error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - magnitude is what can decrease and increase definition
+  range:
+    - idem per idem error

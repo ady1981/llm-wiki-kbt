@@ -1,0 +1,62 @@
+# Review question of Chapter XXIV of Chelpanov's 1915 textbook: «Как
+# вычисляется вероятность?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 24 how probability is calculated question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXIV review question of the 1915 textbook: «Как вычисляется вероятность?»'
+  description: |
+    - A repetition question of Chapter XXIV «О приблизительных обобщениях и об аналогии», section «Вычисление вероятности»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 24 how probability is calculated question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как вычисляется вероятность?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2345
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 24 how probability is calculated question: descriptive definition
+
+- name: chapter 24 how probability is calculated question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 24 how probability is calculated question
+  range:
+    - problem
+
+- name: chapter 24 how probability is calculated answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXIV review question «Как вычисляется вероятность?»: by counting the white and the black balls — the number of favorable cases is compared with the whole number of cases, so that 3 white and 1 black ball give 3/4 for white and 1/4 for black, while four white balls give 4/4 = 1, certainty.'
+  description: |
+    - If the relation of favorable and unfavorable cases cannot be determined, one finds the maximum and minimum of the repetition of the case, and the mean value gives the mean probability — the way statistics determines the probability of death for a person of a given age in a given locality, on which life insurance measures rest
+    - Related wiki entities: `probability calculation`, `probability`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 24 how probability is calculated answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Для того чтобы определить это, мы сосчитаем число шаров белых и чёрных. Предположим, что число белых шаров будет 3, а число чёрных 1, тогда вероятность, что мы вынем белый шар, будет равна 3/4."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2327
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 24 how probability is calculated answer: descriptive definition
+
+- name: chapter 24 how probability is calculated answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 24 how probability is calculated answer
+  range:
+    - solution

@@ -1,0 +1,64 @@
+# Review question of Chapter XX of Chelpanov's 1915 textbook: «Как
+# формулируется метод остатков? Его правило.» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 20 method of residues formulation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XX review question of the 1915 textbook: «Как формулируется метод остатков? Его правило.»'
+  description: |
+    - A repetition question of Chapter XX «Методы индуктивного исследования», section «Метод остатков»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 20 method of residues formulation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как формулируется метод остатков? Его правило.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2153
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 method of residues formulation question: descriptive definition
+
+- name: chapter 20 method of residues formulation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 method of residues formulation question
+  range:
+    - problem
+
+- name: chapter 20 method of residues formulation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XX review question «Как формулируется метод остатков?»: the rule — subtract from the given phenomenon of nature that part of it which, thanks to previous inductions, is known as the effect of certain antecedents, and the remaining part (the residue) of the phenomenon will be the effect of the remaining antecedents.'
+  description: |
+    - The scheme: given antecedents ABC and consequents a b c, and knowing from previous experience that A is the cause of a and B is the cause of b, we subtract these known causes and obtain C as the cause of c
+    - The illustration: the discovery of Neptune — after subtracting the known influences of the then-known heavenly bodies from the disturbances of Uranus' motion, the remaining disturbance was ascribed to an as yet unknown planet
+    - Related wiki entities: `method of residues`, `cause`, `effect`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 20 method of residues formulation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«Вычти из данного явления природы ту часть его, которая, благодаря прежним индукциям, известна как действие определённых предшествующих, и остающаяся часть (остаток) явления природы будет действием остальных предшествующих»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2139
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 method of residues formulation answer: descriptive definition
+
+- name: chapter 20 method of residues formulation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 method of residues formulation answer
+  range:
+    - solution

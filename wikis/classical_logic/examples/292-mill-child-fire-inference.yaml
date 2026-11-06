@@ -1,0 +1,34 @@
+# Example from Chapter XVIII of Chelpanov's 1915 textbook (Mill on inference
+# from particulars to particulars): a child that has burned its finger avoids
+# putting it into the fire again — an inference made without any general
+# proposition like «огонь жжёт»; instance of `argument`.
+
+- name: child burned finger inference
+  kind: entity
+  schema: argument_schema
+  definition: The reasoning of a child that, having burned its finger, avoids putting it into the fire again — Mill's example, quoted by the textbook, that we constantly reason from particulars to particulars without framing any general proposition.
+  description: |
+    - Mill is convinced that, concluding from our personal experiences rather than from rules conveyed by books or tradition, we conclude from particulars to particulars more often directly than through a general proposition; even translating into a foreign language we more often proceed by applying a particular example than by a rule
+    - Related wiki entities: `argument`, `inductive argument`, `deductive argument`
+  essentialAttributes:
+    isPremiseConclusionStructure: true
+    canonicalInstanceName: child burned finger inference
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: '«Мы не только, — говорит он, — можем умозаключать от частных к частным, не обращаясь к общему, но и беспрестанно так умозаключаем. Дитя, которое, обжегши палец, избегает совать его снова в огонь, сделало умозаключение, или вывод, хотя оно отнюдь не имело в мысли общего предложения: „огонь жжёт"».'
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2013
+  accidentalAttributes:
+    definitionMethodStack:
+      child burned finger inference: descriptive definition
+
+- name: child burned finger inference instanceOf argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - child burned finger inference
+  range:
+    - argument

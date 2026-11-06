@@ -1,0 +1,63 @@
+# Review question of Chapter VI of Chelpanov's 1915 textbook: «Что такое
+# основание деления?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 6 basis of division question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VI review question of the 1915 textbook: «Что такое основание деления?»'
+  description: |
+    - A repetition question of Chapter VI «О делении», section «Основание деления»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 6 basis of division question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое основание деления?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 486
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 6 basis of division question: descriptive definition
+
+- name: chapter 6 basis of division question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 6 basis of division question
+  range:
+    - problem
+
+- name: chapter 6 basis of division answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VI review question «Что такое основание деления?»: the basis of division (fundamentum divisionis) is the feature that gives the possibility of dividing the genus into species — the feature possessed by some species and not by others.'
+  description: |
+    - The basis of the division of «треугольник» into прямоугольный, остроугольный, тупоугольный is the magnitude of the angles; the same concept can be divided by another basis — the relation of the sides by magnitude
+    - One basis must be kept throughout the first division; in subdivision the basis must change
+    - Related wiki entities: `basis of division`, `rule of single basis`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 6 basis of division answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Тот признак, который даёт нам возможность разделить род на виды, называется основанием деления (fundamentum divisionis).
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 350
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 6 basis of division answer: descriptive definition
+
+- name: chapter 6 basis of division answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 6 basis of division answer
+  range:
+    - solution

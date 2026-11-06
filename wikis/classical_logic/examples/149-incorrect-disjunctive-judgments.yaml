@@ -1,0 +1,62 @@
+# Example from Chapter VIII of Chelpanov's 1915 textbook (incorrect
+# disjunctive judgments): «треугольники бывают или прямоугольные, или
+# тупоугольные» and «человек бывает или образованный, или бедный» sin against
+# the conditions of correctness — the members are not enumerated completely
+# and do not exclude one another; instances of `disjunctive judgment`.
+
+- name: triangles are right or obtuse judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The disjunctive judgment «треугольники бывают или прямоугольные, или тупоуголенные» — the textbook''s example of an incorrect disjunctive judgment: the enumeration of members is incomplete, the acute-angled triangle being omitted.'
+  description: |
+    - The conditions of correctness of disjunctive judgments are the same as those of division: the members must be enumerated completely and must exclude one another
+    - Related wiki entities: `rule of proportional division`, `rule of mutual exclusion`, `alternative`
+  essentialAttributes:
+    canonicalInstanceName: triangles are right or obtuse judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Условия правильности разделительных суждений те же самые, что и условия правильности деления... Против этого правила погрешают, например, такие суждения: «треугольники бывают или прямоугольные, или тупоуголенные»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 623
+  accidentalAttributes:
+    definitionMethodStack:
+      triangles are right or obtuse judgment: descriptive definition
+
+- name: triangles are right or obtuse judgment instanceOf disjunctive judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - triangles are right or obtuse judgment
+  range:
+    - disjunctive judgment
+
+- name: a man is educated or poor judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The disjunctive judgment «человек бывает или образованный, или бедный» — the textbook's example of an incorrect disjunctive judgment whose members neither exclude one another nor exhaust the volume.
+  description: |
+    - The textbook poses the example with the question «какие ошибки?» — a person can be both educated and poor, and can be neither
+  essentialAttributes:
+    canonicalInstanceName: a man is educated or poor judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«человек бывает или образованный, или бедный» (какие ошибки?)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 626
+  accidentalAttributes:
+    definitionMethodStack:
+      a man is educated or poor judgment: descriptive definition
+
+- name: a man is educated or poor judgment instanceOf disjunctive judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - a man is educated or poor judgment
+  range:
+    - disjunctive judgment

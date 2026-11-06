@@ -1,0 +1,63 @@
+# Review question of Chapter XX of Chelpanov's 1915 textbook: «Как
+# формулируется метод согласия? Его правило и схема.» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 20 method of agreement formulation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XX review question of the 1915 textbook: «Как формулируется метод согласия? Его правило и схема.»'
+  description: |
+    - A repetition question of Chapter XX «Методы индуктивного исследования», section «Метод согласия»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 20 method of agreement formulation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как формулируется метод согласия? Его правило и схема.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2153
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 method of agreement formulation question: descriptive definition
+
+- name: chapter 20 method of agreement formulation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 method of agreement formulation question
+  range:
+    - problem
+
+- name: chapter 20 method of agreement formulation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XX review question «Как формулируется метод согласия?»: the rule — if two or more cases of the phenomenon under investigation have only one circumstance in common, that circumstance, in which all the cases agree, is the cause of the given phenomenon; the scheme — antecedents ABCDE and consequents abcde, where A with B and C gives a b c, A with D and E gives a d e, so B, C, D, E drop out and A alone is the cause of a.'
+  description: |
+    - Determining causality by this method compares the various cases in which the phenomenon occurs, separating in them the antecedent and the consequent parts; the concrete illustration is fire as the element common to all cases of steam formation
+    - Related wiki entities: `method of similarity`, `cause`, `effect`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 20 method of agreement formulation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Способ определения причинности по первому методу может быть формулирован следующим образом: «если двум или большему числу случаев исследуемого явления природы обще лишь одно обстоятельство, то именно то обстоятельство, в котором все случаи согласуются, есть причина данного явления»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2117
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 method of agreement formulation answer: descriptive definition
+
+- name: chapter 20 method of agreement formulation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 method of agreement formulation answer
+  range:
+    - solution

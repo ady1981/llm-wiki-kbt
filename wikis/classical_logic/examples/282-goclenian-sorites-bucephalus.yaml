@@ -1,0 +1,35 @@
+# Example from Chapter XVII of Chelpanov's 1915 textbook (Goclenian sorites):
+# «Животное есть субстанция. Четвероногое есть животное. Лошадь есть
+# четвероногое. Буцефал есть лошадь. Буцефал есть субстанция» — the major
+# premises of the separate syllogisms are dropped; instance of
+# `Goclenian sorites`.
+
+- name: Bucephalus substance Goclenian sorites
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Goclenian sorites «Животное есть субстанция. Четвероногое есть животное. Лошадь есть четвероногое. Буцефал есть лошадь. Буцефал есть субстанция» — the textbook's example of a sorites in which the major premises are dropped.
+  description: |
+    - Restoring the omitted premises gives the series: «Животное есть субстанция. Четвероногое есть животное. → Четвероногое есть субстанция»; «[Четвероногое есть субстанция]. Лошадь есть четвероногое. → Лошадь есть субстанция»; «[Лошадь есть субстанция]. Буцефал есть лошадь. → Буцефал есть субстанция»
+    - The two kinds of sorites differ by which premises of the separate syllogisms are dropped: the minor ones in the Aristotelian, the major ones in the Goclenian
+    - Related wiki entities: `sorites`, `polysyllogism`, `Aristotelian sorites`
+  essentialAttributes:
+    canonicalInstanceName: Bucephalus substance Goclenian sorites
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "2. Гоклениевский сорит. Животное есть субстанция. Четвероногое есть животное. Лошадь есть четвероногое. Буцефал есть лошадь. Буцефал есть субстанция. Это есть гоклениевский сорит, потому что выпущены большие посылки."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1971
+  accidentalAttributes:
+    definitionMethodStack:
+      Bucephalus substance Goclenian sorites: descriptive definition
+
+- name: Bucephalus substance Goclenian sorites instanceOf Goclenian sorites
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Bucephalus substance Goclenian sorites
+  range:
+    - Goclenian sorites

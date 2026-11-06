@@ -1,0 +1,34 @@
+# Example from Chapter XIX of Chelpanov's 1915 textbook (complete induction):
+# having examined the months of the year and found that none has more than 31
+# days, the general statement repeats only what the premises contain; instance
+# of `complete induction`.
+
+- name: months of the year have at most 31 days induction
+  kind: entity
+  schema: NSEntity_schema
+  definition: The induction from examining all the months of the year and finding that none of them has more than 31 days to the general statement of this fact — the textbook's example of complete induction.
+  description: |
+    - In complete induction the conclusion speaks only of the cases the premises speak of; some consider it the only induction deserving the name because of its unconditional certainty
+    - On the textbook's definition of induction as inference from the known to the unknown, complete induction is not induction proper: nothing new results, the conclusion is only a brief résumé of the premises — induction proper is incomplete induction
+    - Related wiki entities: `complete induction`, `incomplete induction`
+  essentialAttributes:
+    canonicalInstanceName: months of the year have at most 31 days induction
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если я, рассмотрев месяцы года, нахожу, что ни один из них не имеет больше 31 дня, и высказываю это в виде общего положения, то это будет полной индукцией."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2049
+  accidentalAttributes:
+    definitionMethodStack:
+      months of the year have at most 31 days induction: descriptive definition
+
+- name: months of the year have at most 31 days induction instanceOf complete induction
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - months of the year have at most 31 days induction
+  range:
+    - complete induction

@@ -1,0 +1,61 @@
+# Example from Chapter VII of Chelpanov's 1915 textbook (identity judgments):
+# «всякий равносторонний треугольник есть равноугольный треугольник» and
+# «Ломоносов был крупнейшим теоретиком русского литературного языка» — the
+# subject and the predicate are equipollent concepts of one and the same
+# volume; instances of `identity proposition`.
+
+- name: every equilateral triangle is equiangular judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «всякий равносторонний треугольник есть равноугольный треугольник» — the textbook's example of an identity judgment, in which the concepts of the subject and of the predicate have one and the same volume.
+  description: |
+    - In identity judgments the subject and the predicate are equipollent concepts; in mathematics identity is often expressed by equations, e.g. (a + b)(a + b) = aa + 2ab + bb
+  essentialAttributes:
+    canonicalInstanceName: every equilateral triangle is equiangular judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В суждениях этого рода понятия субъекта и предиката имеют один и тот же объём, т.е. в них подлежащее и сказуемое суть понятия равнозначащие. Например, «всякий равносторонний треугольник есть равноугольный треугольник»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 522
+  accidentalAttributes:
+    definitionMethodStack:
+      every equilateral triangle is equiangular judgment: descriptive definition
+
+- name: every equilateral triangle is equiangular judgment instanceOf identity proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - every equilateral triangle is equiangular judgment
+  range:
+    - identity proposition
+
+- name: Lomonosov was the greatest theoretician of the Russian literary language judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «Ломоносов был крупнейшим теоретиком русского литературного языка» — the textbook's second example of an identity judgment with equipollent subject and predicate.
+  description: |
+    - The two designations have the same volume, though their contents differ
+  essentialAttributes:
+    canonicalInstanceName: Lomonosov was the greatest theoretician of the Russian literary language judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, «всякий равносторонний треугольник есть равноугольный треугольник», «Ломоносов был крупнейшим теоретиком русского литературного языка»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 522
+  accidentalAttributes:
+    definitionMethodStack:
+      Lomonosov was the greatest theoretician of the Russian literary language judgment: descriptive definition
+
+- name: Lomonosov was the greatest theoretician of the Russian literary language judgment instanceOf identity proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Lomonosov was the greatest theoretician of the Russian literary language judgment
+  range:
+    - identity proposition

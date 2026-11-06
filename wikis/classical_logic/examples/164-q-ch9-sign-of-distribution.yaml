@@ -1,0 +1,64 @@
+# Review question of Chapter IX of Chelpanov's 1915 textbook: «Какой признак
+# для различения распределённости или нераспределённости?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 9 sign of distribution question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IX review question of the 1915 textbook: «Какой признак для различения распределённости или нераспределённости?»'
+  description: |
+    - A repetition question of Chapter IX «Отношение между подлежащим и сказуемым. Их объемы», section «Объёмы подлежащего и сказуемого»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 9 sign of distribution question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какой признак для различения распределённости или нераспределённости?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 733
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 9 sign of distribution question: descriptive definition
+
+- name: chapter 9 sign of distribution question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 9 sign of distribution question
+  range:
+    - problem
+
+- name: chapter 9 sign of distribution answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IX review question «Какой признак для различения распределённости или нераспределённости?»: for the subject the sign is the quantity word («все», «некоторые», «ни один»); for the predicate the rule is that negative judgments distribute their predicate while affirmative judgments do not.'
+  description: |
+    - The subject's distribution is not hard to recognize because words like «все», «некоторые», «ни один» indicate it directly
+    - The scheme summarizes the predicate: A — S distributed, P not distributed; E — both distributed; I — neither distributed; O — S not distributed, P distributed
+    - Related wiki entities: `distribution of terms`, `negative judgment`, `affirmative judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 9 sign of distribution answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Случаи, когда субъект распределён или не распределён, нетрудно распознать, потому что на это указывают слова «все», «некоторые», «ни один» и т.п. Что же касается предиката, то вышеприведённая схема показывает, что отрицательные суждения распределяют, а утвердительные не распределяют своего предиката."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 729
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 9 sign of distribution answer: descriptive definition
+
+- name: chapter 9 sign of distribution answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 9 sign of distribution answer
+  range:
+    - solution

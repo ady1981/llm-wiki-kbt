@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Camestres, figure 2):
+# «Преступники действуют из злого намерения. N не действовал из злого
+# намерения. N не есть преступник» — AEE; instance of `categorical syllogism`
+# and `second figure`.
+
+- name: N not criminal Camestres syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Camestres syllogism «Преступники действуют из злого намерения (A). N не действовал из злого намерения (E). N не есть преступник (E)» — the textbook's illustration of the mood Camestres of the second figure.
+  description: |
+    - Camestres reduces to Celarent of figure 1 by transposing the premises and converting the minor premise and the conclusion purely
+    - Related wiki entities: `syllogism mood`, `second figure`, `reduction of syllogism figures`
+  essentialAttributes:
+    canonicalInstanceName: N not criminal Camestres syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Camestres. A: Преступники действуют из злого намерения. E: N. не действовал из злого намерения. E: N не есть преступник."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1318
+  accidentalAttributes:
+    definitionMethodStack:
+      N not criminal Camestres syllogism: descriptive definition
+
+- name: N not criminal Camestres syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - N not criminal Camestres syllogism
+  range:
+    - categorical syllogism
+
+- name: N not criminal Camestres syllogism instanceOf second figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - N not criminal Camestres syllogism
+  range:
+    - second figure

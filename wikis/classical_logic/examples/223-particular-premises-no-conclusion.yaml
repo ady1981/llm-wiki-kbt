@@ -1,0 +1,35 @@
+# Example from Chapter XIII of Chelpanov's 1915 textbook (rule of particular
+# premises): «Некоторые M суть P. Некоторые S суть M» — the middle term is
+# undistributed in both premises; «Некоторые M суть P. Некоторые S не суть M» —
+# the negative premise demands a distributed P which the I premise does not
+# give; instance of `non sequitur`.
+
+- name: two particular premises yield no conclusion case
+  kind: entity
+  schema: NSEntity_schema
+  definition: The pairs of particular premises «Некоторые M суть P. Некоторые S суть M» and «Некоторые M суть P. Некоторые S не суть M», from which no conclusion follows — the textbook's example of the rule that nothing can be concluded from two particular judgments.
+  description: |
+    - In I + I the middle term is undistributed as both the subject and the predicate of particular affirmative judgments, so a conclusion would violate the rule of the distributed middle
+    - In I + O one premise is negative, so the predicate P of the conclusion must be distributed, while in the given premises P as the predicate of a particular affirmative judgment is not distributed — a conclusion would violate the rule of term extension
+    - Related wiki entities: `rule of particular premises`, `rule of distributed middle term`, `rule of term extension`
+  essentialAttributes:
+    canonicalInstanceName: two particular premises yield no conclusion case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Из двух частных суждений нельзя сделать никакого заключения... Некоторые M суть P. Некоторые S суть M. В обоих этих суждениях средний термин не распределён. Следовательно, заключение не следует необходимо."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1124
+  accidentalAttributes:
+    definitionMethodStack:
+      two particular premises yield no conclusion case: descriptive definition
+
+- name: two particular premises yield no conclusion case instanceOf non sequitur
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - two particular premises yield no conclusion case
+  range:
+    - non sequitur

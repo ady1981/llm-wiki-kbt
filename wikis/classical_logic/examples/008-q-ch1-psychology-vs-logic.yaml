@@ -1,0 +1,63 @@
+# Review question of Chapter I of Chelpanov's 1915 textbook: «Какое различие
+# существует между психологией и логикой?» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 1 difference between psychology and logic question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter I review question of the 1915 textbook: «Какое различие существует между психологией и логикой?»'
+  description: |
+    - A repetition question of Chapter I «Определение и задачи логики», section «Психология и логика»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 1 difference between psychology and logic question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое различие существует между психологией и логикой?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 70
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 difference between psychology and logic question: descriptive definition
+
+- name: chapter 1 difference between psychology and logic question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 difference between psychology and logic question
+  range:
+    - problem
+
+- name: chapter 1 difference between psychology and logic answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter I review question «Какое различие существует между психологией и логикой?»: psychology studies thinking as a process, how it actually proceeds, while logic studies thinking as a means of attaining truth, the conditions under which thought can be correct.'
+  description: |
+    - Psychology considers all kinds of mental activity indifferently — the reasoning of a genius, the delirium of a sick person, the thought process of a child or of an animal are of equal interest to it, because it examines only how the process of thinking is carried out
+    - Logic examines the norms thinking must obey to be correct; in this it is akin to grammar, which gives the rules speech must obey to be correct
+    - Related wiki entities: `thinking`, `correct thinking`, `logic`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 1 difference between psychology and logic answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: 'Психология рассматривает безразлично всевозможные роды мыслительной деятельности: рассуждение гения, бред больного, мыслительный процесс ребёнка, животного — для психологии представляют одинаковый интерес, потому что она рассматривает только, как осуществляется процесс мышления; логика же рассматривает условия, при которых мысль может быть правильной.'
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 13
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 difference between psychology and logic answer: descriptive definition
+
+- name: chapter 1 difference between psychology and logic answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 difference between psychology and logic answer
+  range:
+    - solution

@@ -1,0 +1,62 @@
+# Review question of Chapter XXV of Chelpanov's 1915 textbook: «Какое
+# доказательство называется прямым?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 25 direct proof question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXV review question of the 1915 textbook: «Какое доказательство называется прямым?»'
+  description: |
+    - A repetition question of Chapter XXV «О доказательстве, методе и системе», section «Прямое и косвенное доказательство»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 25 direct proof question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое доказательство называется прямым?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2389
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 direct proof question: descriptive definition
+
+- name: chapter 25 direct proof question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 direct proof question
+  range:
+    - problem
+
+- name: chapter 25 direct proof answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXV review question «Какое доказательство называется прямым?»: a direct proof is one in which the truth of the thesis is derived from the truth of the arguments by inference.'
+  description: |
+    - The process of proof can be direct or indirect; in the direct proof we do not need to assume anything contrary to the thesis, deriving the truth of the thesis straight from the truth of the arguments
+    - Related wiki entities: `direct proof`, `proof`, `thesis`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 25 direct proof answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В прямом доказательстве мы выводим истинность тезиса из истинности аргументов при помощи умозаключения.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2369
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 direct proof answer: descriptive definition
+
+- name: chapter 25 direct proof answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 direct proof answer
+  range:
+    - solution

@@ -1,0 +1,63 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Какие признаки
+# понятий мы отличаем?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 3 kinds of concept features question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Какие признаки понятий мы отличаем?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Признаки понятий»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 kinds of concept features question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие признаки понятий мы отличаем?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 kinds of concept features question: descriptive definition
+
+- name: chapter 3 kinds of concept features question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 kinds of concept features question
+  range:
+    - problem
+
+- name: chapter 3 kinds of concept features answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Какие признаки понятий мы отличаем?»: features are divided into essential (main) and secondary, and since Aristotle into five classes — genus, specific difference, species, proprium and accidens.'
+  description: |
+    - Essential features are those without which the concept cannot be thought and which expound the nature of the object; the remaining features are secondary
+    - The five Aristotelian classes: 1. the generic feature; 2. the specific difference (differentia specifica); 3. the species (genus + specific difference); 4. the proprium — belonging to all things of the class, not essential but derivable from the essential features; 5. the accidens — not derivable from the essential features, divided into inseparable and separable
+    - Related wiki entities: `concept feature`, `essential feature`, `secondary feature`, `proprium`, `accidens`, `genus`, `differentia`, `species`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 kinds of concept features answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Признаки понятий со времени Аристотеля принято делить на следующие 5 классов: 1. Родовой признак... 2. Видовое различие... 3. Вид (species)... 4. Собственный признак (proprium)... 5. Несобственный признак (accidens)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 132
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 kinds of concept features answer: descriptive definition
+
+- name: chapter 3 kinds of concept features answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 kinds of concept features answer
+  range:
+    - solution

@@ -1,0 +1,63 @@
+# Review question of Chapter XXI of Chelpanov's 1915 textbook: «Какие
+# существуют три вида дедуктивного объяснения законов?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 21 three kinds of explanation of laws question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXI review question of the 1915 textbook: «Какие существуют три вида дедуктивного объяснения законов?»'
+  description: |
+    - A repetition question of Chapter XXI «Роль дедукций», sections «Первый вид», «Второй вид», «Третий вид»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 21 three kinds of explanation of laws question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие существуют три вида дедуктивного объяснения законов?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2221
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 three kinds of explanation of laws question: descriptive definition
+
+- name: chapter 21 three kinds of explanation of laws question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 three kinds of explanation of laws question
+  range:
+    - problem
+
+- name: chapter 21 three kinds of explanation of laws answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXI review question «Какие существуют три вида дедуктивного объяснения законов?»: 1) a law found by induction is deduced from other, more general laws (Newton explaining Kepler''s law); 2) intermediate links are inserted between two members of a causal connection, so that the laws of the intermediate processes explain the connection (sugar and the sensation of sweet taste); 3) several laws are unified into one more general law (combustion and rusting as oxidation).'
+  description: |
+    - The first kind deduces the law from higher laws; the second explains by intermediate processes whose laws are more general than the original proposition; the third is a simple process of generalization
+    - Related wiki entities: `law of nature`, `interpolation of intermediate causal links`, `unification of laws`, `derived law`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 21 three kinds of explanation of laws answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Милль есть три вида. ... Первый вид: мы иногда открываем законы какого-нибудь явления при помощи индукции и затем приходим к убеждению, что этот закон выводится из других законов... Второй вид: мы часто открываем причинную связь между явлениями A и D... впоследствии мы убеждаемся в том, что между указанными двумя членами есть промежуточный член... Третий вид: третий вид объяснения законов состоит в соединении нескольких законов в один закон, объединяющий их."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2169
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 three kinds of explanation of laws answer: descriptive definition
+
+- name: chapter 21 three kinds of explanation of laws answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 three kinds of explanation of laws answer
+  range:
+    - solution

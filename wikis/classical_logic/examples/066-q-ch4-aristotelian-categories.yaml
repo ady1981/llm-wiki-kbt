@@ -1,0 +1,62 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Какие категории
+# признавал Аристотель?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 4 Aristotelian categories question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Какие категории признавал Аристотель?»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 Aristotelian categories question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие категории признавал Аристотель?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 Aristotelian categories question: descriptive definition
+
+- name: chapter 4 Aristotelian categories question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 Aristotelian categories question
+  range:
+    - problem
+
+- name: chapter 4 Aristotelian categories answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Какие категории признавал Аристотель?»: ten categories — 1. substance (substantia), 2. quantity (quantitas), 3. quality (qualitas), 4. relation (relatio), 5. place (ubi), 6. time (quando), 7. position (situs), 8. possession (habitus), 9. action (actio), 10. passion (passio).'
+  description: |
+    - According to Aristotle everything thinkable falls under these ten categories: the most general statements about things are that they are substances or that they designate quality, relation, place and so on
+    - Related wiki entities: `Aristotelian category`, `substance`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 Aristotelian categories answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Вот эти категории: 1. Субстанция (substantia). 2. Количество (quantitas). 3. Качество (qualitas). 4. Отношение (relatio). 5. Место (ubi). 6. Время (quando). 7. Положение (situs). 8. Обладание (habitus). 9. Действие (actio). 10. Страдание (passio)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 196
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 Aristotelian categories answer: descriptive definition
+
+- name: chapter 4 Aristotelian categories answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 Aristotelian categories answer
+  range:
+    - solution

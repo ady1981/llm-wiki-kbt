@@ -1,0 +1,64 @@
+# Review question of Chapter XIX of Chelpanov's 1915 textbook: «Что такое
+# популярная индукция и чем она отличается от научной?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 19 popular vs scientific induction question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIX review question of the 1915 textbook: «Что такое популярная индукция и чем она отличается от научной?»'
+  description: |
+    - A repetition question of Chapter XIX «Об индукции», section «Популярная индукция»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 19 popular vs scientific induction question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое популярная индукция и чем она отличается от научной?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2081
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 popular vs scientific induction question: descriptive definition
+
+- name: chapter 19 popular vs scientific induction question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 popular vs scientific induction question
+  range:
+    - problem
+
+- name: chapter 19 popular vs scientific induction answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIX review question «Что такое популярная индукция?»: popular induction is the inductive construction of popular consciousness that, from the repeated observation of similar phenomena with no contrary case met, concludes the phenomena will always occur; scientific induction, by contrast, examines each observed case, discards the accidental, seeks the essential features and connects the conclusions with other generalizations.'
+  description: |
+    - Popular induction deals with an accidental connection — «все лебеди белы» rests on feather color, which is not essentially connected with the organization of the swan, so black swans are possible; scientific induction deals with the necessary connection of things — «лебеди дышат кислородом» rests on a property without which birds cannot be conceived
+    - Only the conclusions of scientific induction can have a more or less certain character
+    - Related wiki entities: `induction by simple enumeration`, `scientific induction`, `essential feature`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 19 popular vs scientific induction answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: От популярной индукции отличается индукция научная. В этом процессе исследуют каждый отдельный наблюдаемый случай, анализируют его, всё случайное для данного явления отбрасывают, ищут существенные признаки его и строят заключения, приводя в связь и согласие эти последние с другими обобщениями.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2059
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 popular vs scientific induction answer: descriptive definition
+
+- name: chapter 19 popular vs scientific induction answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 popular vs scientific induction answer
+  range:
+    - solution

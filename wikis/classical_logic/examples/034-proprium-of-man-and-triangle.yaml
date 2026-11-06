@@ -1,0 +1,61 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (proprium): the
+# capacity for speech flows from man's rationality, and the equality of the
+# angle sum to two right angles flows from the basic features of the triangle
+# — derived, non-essential features belonging to all things of the class;
+# instances of `proprium`.
+
+- name: capacity for speech
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The capacity to possess speech — the textbook''s example of a proprium of man: a feature belonging to all things of the class, not contained among the essential features but derivable from them (from rationality).'
+  description: |
+    - The essential feature of man is his rationality; the capacity for speech flows from it, so it is a proprium
+  essentialAttributes:
+    canonicalInstanceName: capacity for speech
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, существенным признаком человека является его «разумность». Из этого свойства вытекает его способность владеть речью. Этот последний признак есть собственный признак."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 134
+  accidentalAttributes:
+    definitionMethodStack:
+      capacity for speech: descriptive definition
+
+- name: capacity for speech instanceOf proprium
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - capacity for speech
+  range:
+    - proprium
+
+- name: equality of the triangle angle sum to two right angles
+  kind: entity
+  schema: NSEntity_schema
+  definition: The feature that the sum of the angles of a triangle equals two right angles — the textbook's example of a proprium derived from the basic features of the triangle (a rectilinear plane figure with three sides).
+  description: |
+    - We do not think this feature when we think of the triangle, therefore it is derived rather than essential
+  essentialAttributes:
+    canonicalInstanceName: equality of the triangle angle sum to two right angles
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что же касается того признака треугольника, что сумма углов его равняется двум прямым, то это есть его собственный признак, потому что вытекает или выводится из основных признаков.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 134
+  accidentalAttributes:
+    definitionMethodStack:
+      equality of the triangle angle sum to two right angles: descriptive definition
+
+- name: equality of the triangle angle sum to two right angles instanceOf proprium
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - equality of the triangle angle sum to two right angles
+  range:
+    - proprium

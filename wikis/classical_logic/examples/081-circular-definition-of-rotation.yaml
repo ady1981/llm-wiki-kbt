@@ -1,0 +1,32 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (rule against
+# circularity): «вращение есть движение вокруг оси» makes a circle, because
+# «ось» is itself defined only through «вращение»; instance of `definition`.
+
+- name: rotation is motion around an axis definition
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The definition «вращение есть движение вокруг оси» — the textbook''s example of a definition making a circle: the concept «ось» becomes intelligible only through «вращение» (an axis is a straight line around which rotation occurs).'
+  description: |
+    - The rule requires that the definiendum not be defined by means of a concept that itself becomes intelligible only through the definiendum; here «вращение» is defined through «ось» and «ось» through «вращение»
+    - Related wiki entities: `rule against circularity`, `definiendum`, `definiens`
+  essentialAttributes:
+    canonicalInstanceName: rotation is motion around an axis definition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«вращение есть движение вокруг оси». Это определение понятия «вращение» посредством понятия «ось» делает круг, ибо само понятие «ось» определяется только через понятие «вращение» (как известно, ось — это прямая, вокруг которой происходит вращение)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 298
+  accidentalAttributes:
+    definitionMethodStack:
+      rotation is motion around an axis definition: genus differentia definition
+
+- name: rotation is motion around an axis definition instanceOf definition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rotation is motion around an axis definition
+  range:
+    - definition

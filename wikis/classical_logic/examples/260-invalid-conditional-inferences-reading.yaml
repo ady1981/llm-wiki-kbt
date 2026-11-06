@@ -1,0 +1,34 @@
+# Example from Chapter XVI of Chelpanov's 1915 textbook (invalid modes of the
+# conditional syllogism): from «Если кто-нибудь читает хорошие книги, то он
+# приобретает познания» one may neither affirm the ground from the affirmed
+# consequence (N приобрёл познания) nor deny the consequence from the denied
+# ground (N не читает хороших книг); instance of `non sequitur`.
+
+- name: reading good books invalid conditional inferences case
+  kind: entity
+  schema: NSEntity_schema
+  definition: The invalid inferences from «Если кто-нибудь читает хорошие книги, то он приобретает познания» — affirming the ground from «N приобрёл познания» or denying the consequence from «N не читает хороших книг» — the textbook's example that one cannot reason from affirming the consequence to affirming the ground, nor from denying the ground to denying the consequence.
+  description: |
+    - N could have acquired knowledge in other ways — through intercourse with learned people, by attending lectures and the like; acquiring knowledge has as its cause not only reading good books but many other causes, so denying one cause does not remove the effect
+    - Related wiki entities: `conditional-categorical syllogism`, `causality`, `cause`
+  essentialAttributes:
+    canonicalInstanceName: reading good books invalid conditional inferences case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Следует ли отсюда, что N читал хорошие книги? Нет, так как он эти познания мог приобрести при помощи различных других способов, например при помощи общения с учёными людьми, слушания лекций и т.п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1656
+  accidentalAttributes:
+    definitionMethodStack:
+      reading good books invalid conditional inferences case: descriptive definition
+
+- name: reading good books invalid conditional inferences case instanceOf non sequitur
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - reading good books invalid conditional inferences case
+  range:
+    - non sequitur

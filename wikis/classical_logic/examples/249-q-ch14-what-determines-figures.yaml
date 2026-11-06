@@ -1,0 +1,63 @@
+# Review question of Chapter XIV of Chelpanov's 1915 textbook: «Чем
+# обусловливается различие между фигурами силлогизма?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 14 what determines the figures question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIV review question of the 1915 textbook: «Чем обусловливается различие между фигурами силлогизма?»'
+  description: |
+    - A repetition question of Chapter XIV «Силлогизм. Фигуры и модусы силлогизма», section «Возможные сочетания суждений в силлогизме»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 14 what determines the figures question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Чем обусловливается различие между фигурами силлогизма?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1454
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 14 what determines the figures question: descriptive definition
+
+- name: chapter 14 what determines the figures question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 14 what determines the figures question
+  range:
+    - problem
+
+- name: chapter 14 what determines the figures answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIV review question «Чем обусловливается различие между фигурами силлогизма?»: by the position of the middle term in the premises — the middle term may be the subject of the major premise and the predicate of the minor, the predicate of both premises, the subject of both premises, or the predicate of the major premise and the subject of the minor.'
+  description: |
+    - The four possible positions of the middle term give the four figures of the syllogism; combining the 11 valid premise-conclusion combinations with the four positions yields 44 combinations, of which 19 remain as valid moods
+    - Related wiki entities: `syllogism figure`, `middle term`, `syllogism mood`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 14 what determines the figures answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Но среднему термину мы можем придавать произвольное положение: мы можем средний термин сделать сказуемым в обеих посылках, или подлежащим в обеих посылках, или, наконец, сказуемым в большей посылке и подлежащим в меньшей. Сообразно с этим мы получаем так называемые четыре фигуры силлогизма."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1192
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 14 what determines the figures answer: descriptive definition
+
+- name: chapter 14 what determines the figures answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 14 what determines the figures answer
+  range:
+    - solution

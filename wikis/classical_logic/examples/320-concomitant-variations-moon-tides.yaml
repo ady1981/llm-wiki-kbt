@@ -1,0 +1,34 @@
+# Example from Chapter XX of Chelpanov's 1915 textbook (method of concomitant
+# variations): the Moon cannot be removed for an experiment, but all changes
+# of its position relative to the Earth are accompanied by corresponding
+# changes in the height of ocean water, so the Moon is wholly or partly the
+# cause of the tides; instance of `method of concomitant variations`.
+
+- name: moon and tides concomitant variations case
+  kind: entity
+  schema: NSEntity_schema
+  definition: The determination of the Moon's influence on the Earth's surface — we cannot eliminate the Moon and observe what disappears, but every change of the Moon's position relative to the Earth is accompanied by a corresponding change in the height of the ocean water, at the point nearest to or farthest from the Moon, so the Moon is concluded to be wholly or partly the cause of the tides; the textbook's illustration of the method of concomitant variations.
+  description: |
+    - The method is used where the phenomenon cannot be eliminated or isolated, so only its variations can be observed
+    - Related wiki entities: `method of concomitant variations`, `causality`
+  essentialAttributes:
+    canonicalInstanceName: moon and tides concomitant variations case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Именно мы находим, что все изменения в положении Луны сопровождаются соответственными изменениями в высоте воды в океане... отсюда мы убеждаемся, что Луна вполне или отчасти есть причина приливов и отливов."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2147
+  accidentalAttributes:
+    definitionMethodStack:
+      moon and tides concomitant variations case: descriptive definition
+
+- name: moon and tides concomitant variations case instanceOf method of concomitant variations
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - moon and tides concomitant variations case
+  range:
+    - method of concomitant variations

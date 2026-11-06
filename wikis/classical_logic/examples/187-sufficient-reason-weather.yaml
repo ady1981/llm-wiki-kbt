@@ -1,0 +1,61 @@
+# Example from Chapter XI of Chelpanov's 1915 textbook (law of sufficient
+# reason): «барометрическое давление падает» is the ground of «погода
+# изменится»; «треугольник имеет две равных стороны» is the ground of «два
+# угла данного треугольника равны»; instances of `judgment`.
+
+- name: the weather will change judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «погода изменится» — the textbook''s example of a judgment whose logical ground is another judgment: «барометрическое давление падает».'
+  description: |
+    - A judgment whose truth is not immediately evident must have a ground (ratio) — a logical justification; judgments rest on other judgments and are justified by them
+    - Related wiki entities: `law of sufficient reason`, `antecedent`, `consequent`
+  essentialAttributes:
+    canonicalInstanceName: the weather will change judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, если мы говорим, что «погода изменится», потому что барометрическое давление падает, то суждение: «барометрическое давление падает» является основанием для суждения: «погода изменится»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 863
+  accidentalAttributes:
+    definitionMethodStack:
+      the weather will change judgment: descriptive definition
+
+- name: the weather will change judgment instanceOf judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the weather will change judgment
+  range:
+    - judgment
+
+- name: the barometric pressure is falling judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «барометрическое давление падает» — the textbook's example of the ground (ratio cognoscendi) of the judgment «погода изменится».
+  description: |
+    - The textbook's second example: «треугольник имеет две равных стороны» is the ground of «два угла данного треугольника равны»
+  essentialAttributes:
+    canonicalInstanceName: the barometric pressure is falling judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы находим, что «треугольник имеет две равных стороны», то это суждение есть основание для суждения «два угла данного треугольника равны»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 863
+  accidentalAttributes:
+    definitionMethodStack:
+      the barometric pressure is falling judgment: descriptive definition
+
+- name: the barometric pressure is falling judgment instanceOf judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the barometric pressure is falling judgment
+  range:
+    - judgment

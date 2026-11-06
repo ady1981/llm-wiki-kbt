@@ -1,0 +1,35 @@
+# Example from Chapter XVII of Chelpanov's 1915 textbook (Aristotelian
+# sorites): «Буцефал есть лошадь. Лошадь есть четвероногое. Четвероногое есть
+# животное. Животное есть субстанция. Буцефал есть субстанция» — the minor
+# premises of the separate syllogisms are dropped; instance of
+# `Aristotelian sorites`.
+
+- name: Bucephalus substance Aristotelian sorites
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Aristotelian sorites «Буцефал есть лошадь. Лошадь есть четвероногое. Четвероногое есть животное. Животное есть субстанция. Буцефал есть субстанция» — the textbook's example of a sorites in which the minor premise of each separate syllogism is dropped.
+  description: |
+    - A sorites (from the Greek σωρός — heap) arises when, in joining several syllogisms for the smoothness of thought, some premises are omitted
+    - Restoring the omitted premises gives three syllogisms: «Лошадь есть четвероногое. Буцефал есть лошадь. → Буцефал есть четвероногое»; «Четвероногое есть животное. (Буцефал есть четвероногое). → Буцефал есть животное»; «Животное есть субстанция. (Буцефал есть животное). → Буцефал есть субстанция»
+    - Related wiki entities: `sorites`, `polysyllogism`
+  essentialAttributes:
+    canonicalInstanceName: Bucephalus substance Aristotelian sorites
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "1. Аристотелевский сорит. Буцефал есть лошадь. Лошадь есть четвероногое. Четвероногое есть животное. Животное есть субстанция. Буцефал есть субстанция."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1948
+  accidentalAttributes:
+    definitionMethodStack:
+      Bucephalus substance Aristotelian sorites: descriptive definition
+
+- name: Bucephalus substance Aristotelian sorites instanceOf Aristotelian sorites
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Bucephalus substance Aristotelian sorites
+  range:
+    - Aristotelian sorites

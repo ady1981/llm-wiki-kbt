@@ -1,0 +1,62 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (concepts that cannot be
+# defined): «пунцовый цвет» is too simple a concept to be defined — the color
+# must be seen; individual concepts like «этот бриллиант» cannot be defined
+# because an infinite multitude of features would have to be enumerated;
+# instances of `concept` and `singular concept`.
+
+- name: crimson color concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The concept «пунцовый цвет» — the textbook''s example of a simple concept that cannot be defined: this color must be seen in order to know what it is, and any attempted definition would be logically false.'
+  description: |
+    - Concepts whose content is so simple that it cannot be disclosed are called simple and cannot be defined; defining a tone of a certain pitch is useless for the same reason — it is grasped by immediate perception
+    - Other indefinable simple concepts: «равенство», «тождество», «тяжесть», «протяжение», «сознание»
+  essentialAttributes:
+    canonicalInstanceName: crimson color concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, понятие «пунцовый цвет» не подлежит определению: цвет этот нужно видеть, чтобы знать, что он такое. Всё же определения, которые мы попытались бы дать в данном случае, были бы ложными в логическом отношении."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 276
+  accidentalAttributes:
+    definitionMethodStack:
+      crimson color concept: descriptive definition
+
+- name: crimson color concept instanceOf concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - crimson color concept
+  range:
+    - concept
+
+- name: this diamond concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The individual concept «этот бриллиант» — the textbook's example that individual concepts cannot be defined, because defining them would require enumerating an infinite multitude of features.
+  description: |
+    - For acquaintance with individual objects and with simple qualities the techniques replacing definitions are used — indication, description, characterization
+  essentialAttributes:
+    canonicalInstanceName: this diamond concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Точно так же не могут быть определяемы индивидуальные понятия, потому что при определении их пришлось бы перечислить бесконечное множество признаков. Например: «этот бриллиант»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 276
+  accidentalAttributes:
+    definitionMethodStack:
+      this diamond concept: descriptive definition
+
+- name: this diamond concept instanceOf singular concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - this diamond concept
+  range:
+    - singular concept

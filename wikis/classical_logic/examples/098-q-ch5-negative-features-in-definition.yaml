@@ -1,0 +1,64 @@
+# Review question of Chapter V of Chelpanov's 1915 textbook: «Почему признаки,
+# входящие в определение, не должны иметь отрицательного характера?» — modeled
+# as a `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 5 negative features in definition question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter V review question of the 1915 textbook: «Почему признаки, входящие в определение, не должны иметь отрицательного характера?»'
+  description: |
+    - A repetition question of Chapter V «Об определении», section on the rule against negative definition
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 5 negative features in definition question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Почему признаки, входящие в определение, не должны иметь отрицательного характера?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 328
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 negative features in definition question: descriptive definition
+
+- name: chapter 5 negative features in definition question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 negative features in definition question
+  range:
+    - problem
+
+- name: chapter 5 negative features in definition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter V review question «Почему признаки, входящие в определение, не должны иметь отрицательного характера?»: a definition must indicate the features inherent in the concept, not the ones foreign to it — the foreign features are unimportant for us and can be pointed out in countless numbers, and a negative definition leaves the content of the concept indefinite.'
+  description: |
+    - In «театр есть здание, не служащее для жилья» the class of non-dwelling buildings (non-A) is countless, so the definition is unfit; likewise «жидкость есть то, что не твёрдо и не газообразно» and «точка есть то, что не имеет частей и не имеет никакой величины»
+    - Negative definitions do not answer the main aim of definition — to disclose the content of the defined concept and make it definite; they are admissible only when the defined concept itself has a negative character, as «чужестранец» — a man not belonging to the given country
+    - Related wiki entities: `rule against negative definition`, `negative concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 5 negative features in definition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Определение не должно быть отрицательным, оно должно указывать признаки, присущие данному понятию, а не чуждые ему, ибо эти последние для нас неважны и, кроме того, их можно указать очень много.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 304
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 negative features in definition answer: descriptive definition
+
+- name: chapter 5 negative features in definition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 negative features in definition answer
+  range:
+    - solution

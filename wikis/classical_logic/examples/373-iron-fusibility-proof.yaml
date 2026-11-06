@@ -1,0 +1,66 @@
+# Example from Chapter XXV of Chelpanov's 1915 textbook (parts of a proof):
+# to prove that iron is fusible — the thesis — one uses the two arguments
+# «все металлы плавки» and «железо есть металл», building a syllogism whose
+# conclusion is the thesis; instances of `thesis` and `proof`.
+
+- name: iron is fusible thesis
+  kind: entity
+  schema: thesis_schema
+  definition: The proposition «железо плавко» — the textbook's example of a thesis, the position that must be proved or made evident.
+  description: |
+    - In every proof we distinguish three parts: the position to be proved, or thesis; the grounds of the proof, or arguments, by which the thesis is proved; and the form of the proof, the way the thesis is derived from the arguments
+    - The thesis of a proof corresponds to the conclusion of a syllogism, and the arguments correspond to the premises
+    - Related wiki entities: `thesis`, `proof`, `categorical syllogism`
+  essentialAttributes:
+    isTargetOfProof: true
+    canonicalInstanceName: iron is fusible thesis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, нужно доказать, что «железо плавко». Это есть тезис."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2359
+  accidentalAttributes:
+    definitionMethodStack:
+      iron is fusible thesis: descriptive definition
+
+- name: iron is fusible thesis instanceOf thesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - iron is fusible thesis
+  range:
+    - thesis
+
+- name: iron is fusible proof
+  kind: entity
+  schema: proof_schema
+  definition: The proof of the thesis «железо плавко» by the two arguments «все металлы плавки» and «железо есть металл» — the textbook's example of a proof, in which the arguments correspond to the premises of a syllogism, the thesis to its conclusion, and the form of the proof to the logical scheme by which the conclusion is drawn.
+  description: |
+    - A proof is the derivation of a judgment from other judgments recognized as true and evident; every proof ultimately leads to positions that are already indisputable and evident — axioms or universally recognized general positions, the basic principles
+    - Proof differs from the syllogism in that in a syllogism we do not always attend to whether the premises are true, while in a proof the truth of the premises is the chief requirement; and the proposition being proved is known in advance
+    - Related wiki entities: `proof`, `thesis`, `argument`, `basic principle`, `axiom`
+  essentialAttributes:
+    isDeductivelyValid: true
+    canonicalInstanceName: iron is fusible proof
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Для доказательства нам необходимо воспользоваться следующими двумя аргументами; «все металлы плавки», «железо есть металл». Построив силлогизм, мы докажем наш тезис."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2359
+  accidentalAttributes:
+    definitionMethodStack:
+      iron is fusible proof: descriptive definition
+
+- name: iron is fusible proof instanceOf proof
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - iron is fusible proof
+  range:
+    - proof

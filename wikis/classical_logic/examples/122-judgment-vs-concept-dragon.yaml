@@ -1,0 +1,61 @@
+# Example from Chapter VII of Chelpanov's 1915 textbook (cognition and
+# judgment): the word «дом» alone carries nothing true or false, while «дракон
+# существует» and «дракон имеет крылья» assert something true or false — truth
+# and falsity arise only in judgment; instances of `judgment`.
+
+- name: the dragon exists judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «дракон существует» — the textbook's example that truth and falsity can be at stake only when concepts are connected in a judgment, not in a single concept like «дом».
+  description: |
+    - Pronouncing the word «дом», we have in the expressed concept nothing either true or false; saying «дракон существует» we assert something true or false, because a connection is established between concepts
+    - Judgment always deals with some objective reality; expressed in words, a judgment is called a proposition
+  essentialAttributes:
+    canonicalInstanceName: the dragon exists judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Когда же я говорю «дракон существует», «дракон имеет крылья», то я утверждаю нечто истинное или ложное. Следовательно, об истинности и ложности может быть речь только в том случае, когда мы имеем дело с суждением."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 492
+  accidentalAttributes:
+    definitionMethodStack:
+      the dragon exists judgment: descriptive definition
+
+- name: the dragon exists judgment instanceOf judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the dragon exists judgment
+  range:
+    - judgment
+
+- name: the dragon has wings judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «дракон имеет крылья» — the textbook's second example of a connection of concepts in which something true or false is asserted.
+  description: |
+    - Together with «дракон существует» it illustrates that cognition is possible only where a link between concepts is established, i.e. where we judge about something
+  essentialAttributes:
+    canonicalInstanceName: the dragon has wings judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Когда же я говорю «дракон существует», «дракон имеет крылья», то я утверждаю нечто истинное или ложное."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 492
+  accidentalAttributes:
+    definitionMethodStack:
+      the dragon has wings judgment: descriptive definition
+
+- name: the dragon has wings judgment instanceOf judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the dragon has wings judgment
+  range:
+    - judgment

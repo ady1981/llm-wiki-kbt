@@ -1,0 +1,63 @@
+# Review question of Chapter I of Chelpanov's 1915 textbook: «В чём
+# заключается задача доказательства?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 1 task of proof question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter I review question of the 1915 textbook: «В чём заключается задача доказательства?»'
+  description: |
+    - A repetition question of Chapter I «Определение и задачи логики», section «Задача логики»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 1 task of proof question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В чём заключается задача доказательства?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 70
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 task of proof question: descriptive definition
+
+- name: chapter 1 task of proof question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 task of proof question
+  range:
+    - problem
+
+- name: chapter 1 task of proof answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter I review question «В чём заключается задача доказательства?»: proof consists in reducing non-evident propositions to propositions or facts that are immediately evident or evident in general.'
+  description: |
+    - Mediate knowledge is proved, made convincing and evident, by means of immediate knowledge
+    - Mathematical proofs show this reduction best: proving the Pythagorean theorem, one passes from proposition to proposition until reaching immediately evident axioms and definitions
+    - Related wiki entities: `proof`, `direct proof`, `theorem`, `axiom`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 1 task of proof answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Доказательство заключается в том, что мы положения неочевидные стараемся свести к положениям или фактам непосредственно очевидным или вообще очевидным.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 27
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 task of proof answer: descriptive definition
+
+- name: chapter 1 task of proof answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 task of proof answer
+  range:
+    - solution

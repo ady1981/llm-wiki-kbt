@@ -1,0 +1,32 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (any species can
+# become a genus): «пальма» is a species relative to «дерево» and at the same
+# time a genus relative to «пальма кокосовая», «пальма фиговая»; instance of
+# `general concept`.
+
+- name: palm concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The concept «пальма» — the textbook''s example that any species can become a genus: it stands to «дерево» as species to genus and to «пальма кокосовая», «пальма фиговая» as genus to species.'
+  description: |
+    - A more general concept is a genus for a less general one, and the less general one itself becomes a genus for a still less general one, until we reach a concept that can contain no further species and subdivides only into single individuals
+  essentialAttributes:
+    canonicalInstanceName: palm concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, понятие «пальма» относится к понятию «дерево», как вид к роду, но в свою очередь оно относится уже как род к своим видам — «пальма кокосовая», «пальма фиговая» и т.д."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 160
+  accidentalAttributes:
+    definitionMethodStack:
+      palm concept: descriptive definition
+
+- name: palm concept instanceOf general concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - palm concept
+  range:
+    - general concept

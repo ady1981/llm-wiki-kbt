@@ -1,0 +1,34 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (definition per genus et
+# differentiam): instead of enumerating all the features of the rectangle, one
+# says «параллелограмм, в котором все углы прямые» — the genus
+# «параллелограмм» plus the specific difference; instance of `definition`.
+
+- name: rectangle definition
+  kind: entity
+  schema: NSEntity_schema
+  definition: The definition «прямоугольник есть параллелограмм, в котором все углы прямые» — the textbook's model case of definition by the nearest genus and the specific difference (definitio fit per genus proximum et differentiam specificam).
+  description: |
+    - Enumerating all the features («геометрическая фигура, плоская, ограниченная прямыми линиями, четырёхугольная, с прямыми углами и т.д.») would be correct but practically inconvenient, so the accepted way indicates the genus and adds the differentia distinguishing the rectangle from the rhombus and the square
+    - By the same rule «ромб есть параллелограмм, в котором все стороны равны» and «квадрат есть параллелограмм, в котором стороны и углы равны»
+    - Related wiki entities: `definiendum`, `definiens`, `genus differentia definition`, `proximum genus`
+  essentialAttributes:
+    canonicalInstanceName: rectangle definition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "не будем говорить «прямоугольник есть геометрическая фигура, плоская, ограниченная прямыми линиями, четырёхугольная» и т.д., а просто скажем, что это есть «параллелограмм, в котором все углы прямые»"
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 280
+  accidentalAttributes:
+    definitionMethodStack:
+      rectangle definition: genus differentia definition
+
+- name: rectangle definition instanceOf definition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rectangle definition
+  range:
+    - definition

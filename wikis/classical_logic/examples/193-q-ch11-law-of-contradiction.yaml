@@ -1,0 +1,62 @@
+# Review question of Chapter XI of Chelpanov's 1915 textbook: «Как
+# формулируется закон противоречия?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 11 formulation of the law of contradiction question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XI review question of the 1915 textbook: «Как формулируется закон противоречия?»'
+  description: |
+    - A repetition question of Chapter XI «О законах мышления», section «Закон противоречия»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 11 formulation of the law of contradiction question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как формулируется закон противоречия?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 875
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 formulation of the law of contradiction question: descriptive definition
+
+- name: chapter 11 formulation of the law of contradiction question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 formulation of the law of contradiction question
+  range:
+    - problem
+
+- name: chapter 11 formulation of the law of contradiction answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XI review question «Как формулируется закон противоречия?»: «A не может в одно и то же время быть B и не-B», or «из двух суждений, из которых одно утверждает то, что другое отрицает, одно должно быть ложным».'
+  description: |
+    - The sense of the law is that nothing can, at one and the same time and in one and the same respect, have contradictory qualities
+    - Related wiki entities: `law of contradiction`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 11 formulation of the law of contradiction answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Закон противоречия формулируется так: «A не может в одно и то же время быть B и не-B», или: «из двух суждений, из которых одно утверждает то, что другое отрицает, одно должно быть ложным»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 849
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 formulation of the law of contradiction answer: descriptive definition
+
+- name: chapter 11 formulation of the law of contradiction answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 formulation of the law of contradiction answer
+  range:
+    - solution

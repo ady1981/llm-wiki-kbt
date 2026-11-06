@@ -1,0 +1,34 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (change of basis in
+# subdivision): «остроугольный треугольник» is subdivided not by angles but by
+# the relation of the sides — равносторонний, равнобедренный, разносторонний;
+# instance of `division of concept`.
+
+- name: subdivision of acute-angled triangle by sides
+  kind: entity
+  schema: NSEntity_schema
+  definition: The subdivision of «остроугольный треугольник» by the relation of its sides by magnitude into равносторонний, равнобедренный and разносторонний — the textbook's example that the basis of division must change in subdivision.
+  description: |
+    - One basis must be kept only in the first division of a concept; in subdivision the basis must change — the first division of the triangle took the magnitude of the angles, the subdivision of its acute-angled member takes the relation of the sides
+    - The combined scheme: Треугольник: 1) тупоугольный 2) прямоугольный 3) остроугольный: а) равносторонний б) равнобедренный в) разносторонний
+    - Related wiki entities: `rule of single basis`, `basis of division`
+  essentialAttributes:
+    canonicalInstanceName: subdivision of acute-angled triangle by sides
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Так, понятие «остроугольный треугольник» мы можем делить ещё далее, если возьмём основанием деления уже не величину углов, а отношение сторон по величине."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 464
+  accidentalAttributes:
+    definitionMethodStack:
+      subdivision of acute-angled triangle by sides: definition by division
+
+- name: subdivision of acute-angled triangle by sides instanceOf division of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - subdivision of acute-angled triangle by sides
+  range:
+    - division of concept

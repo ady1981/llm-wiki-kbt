@@ -1,0 +1,62 @@
+# Review question of Chapter XIX of Chelpanov's 1915 textbook: «Как
+# определяется индукция?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 19 induction definition question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIX review question of the 1915 textbook: «Как определяется индукция?»'
+  description: |
+    - A repetition question of Chapter XIX «Об индукции», section «Определение индукции»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 19 induction definition question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как определяется индукция?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2081
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 induction definition question: descriptive definition
+
+- name: chapter 19 induction definition question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 induction definition question
+  range:
+    - problem
+
+- name: chapter 19 induction definition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIX review question «Как определяется индукция?»: induction (наведение) is a process of thought by which we infer that what is true in a particular case or particular cases will be true in all cases similar to the preceding ones.'
+  description: |
+    - In inductive inference we reason from cases observed and examined to cases not observed, and from part of a class to the whole class — induction is inference from the particular to the general, or from the less general to the more general
+    - Related wiki entities: `inductive argument`, `incomplete induction`, `complete induction`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 19 induction definition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Ближе индукцию можно определить следующим образом: индукция есть процесс мышления, посредством которого мы выводим, что истинное в каком-либо частном случае или частных случаях будет истинным и во всех случаях, сходных с предыдущими."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2041
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 induction definition answer: descriptive definition
+
+- name: chapter 19 induction definition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 induction definition answer
+  range:
+    - solution

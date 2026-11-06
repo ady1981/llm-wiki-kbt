@@ -1,0 +1,50 @@
+# Example from Chapter I of Chelpanov's 1915 textbook (the task of proof):
+# the Pythagorean theorem is not evident at first glance, but a mathematical
+# proof reduces it, step by step, to immediately evident axioms and
+# definitions; instance of `theorem` with its truth status and ground.
+
+- name: Pythagorean theorem
+  kind: entity
+  schema: proposition_schema
+  definition: The Pythagorean theorem — the textbook's example of a proposition not evident at first glance that a mathematical proof makes evident by reducing it to axioms and definitions.
+  description: |
+    - The reduction of non-evident propositions to evident ones is best seen in mathematical proofs: passing from one proposition to another, the proof of the theorem arrives at immediately evident axioms and definitions, and then the theorem itself becomes evident
+  essentialAttributes:
+    canonicalInstanceName: Pythagorean theorem
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Такого рода сведение положений неочевидных к положениям очевидным лучше всего можно видеть на доказательствах математических. Если возьмём, например, теорему Пифагора, то она на первый взгляд совсем не очевидна.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 27
+  accidentalAttributes:
+    definitionMethodStack:
+      Pythagorean theorem: descriptive definition
+
+- name: Pythagorean theorem instanceOf theorem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Pythagorean theorem
+  range:
+    - theorem
+
+- name: Pythagorean theorem hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - Pythagorean theorem
+  range:
+    - truth
+  is_correct: true
+
+- name: Pythagorean theorem hasTruthGround deductive ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - Pythagorean theorem
+  range:
+    - deductive ground
+  is_correct: true

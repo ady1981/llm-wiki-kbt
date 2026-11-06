@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Camenes, figure 4):
+# «Все квадраты суть параллелограмм. Ни один параллелограмм не есть
+# треугольник. Ни один треугольник не есть квадрат» — AEE; instance of
+# `categorical syllogism` and `fourth figure`.
+
+- name: squares triangles Camenes syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Camenes syllogism «Все квадраты суть параллелограмм (A). Ни один параллелограмм не есть треугольник (E). Ни один треугольник не есть квадрат (E)» — the textbook's second illustration of the fourth figure.
+  description: |
+    - Camenes reduces to Celarent of figure 1, as the initial C shows
+    - Related wiki entities: `syllogism mood`, `fourth figure`, `reduction of syllogism figures`
+  essentialAttributes:
+    canonicalInstanceName: squares triangles Camenes syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Camenes. A: Все квадраты суть параллелограмм. E: Ни один параллелограмм не есть треугольник. E: Ни один треугольник не есть квадрат."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1396
+  accidentalAttributes:
+    definitionMethodStack:
+      squares triangles Camenes syllogism: descriptive definition
+
+- name: squares triangles Camenes syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - squares triangles Camenes syllogism
+  range:
+    - categorical syllogism
+
+- name: squares triangles Camenes syllogism instanceOf fourth figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - squares triangles Camenes syllogism
+  range:
+    - fourth figure

@@ -1,0 +1,64 @@
+# Review question of Chapter VII of Chelpanov's 1915 textbook: «Какие
+# существуют суждения в зависимости от изменения субъекта и какое между ними
+# различие?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 7 judgments by subject question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VII review question of the 1915 textbook: «Какие существуют суждения в зависимости от изменения субъекта и какое между ними различие?»'
+  description: |
+    - A repetition question of Chapter VII «О суждении», section «Форма суждений»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 7 judgments by subject question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие существуют суждения в зависимости от изменения субъекта и какое между ними различие?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 550
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 judgments by subject question: descriptive definition
+
+- name: chapter 7 judgments by subject question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 judgments by subject question
+  range:
+    - problem
+
+- name: chapter 7 judgments by subject answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VII review question «Какие существуют суждения в зависимости от изменения субъекта?»: the subject may be indeterminate — impersonal judgments («светает», «мне скучно») — or determinate, and among the latter there are singular (an individual concept as subject), particular (the subject taken in part of its volume) and universal (the subject expressing a class) judgments.'
+  description: |
+    - Examples: singular — «Ньютон открыл закон тяготения»; particular — «некоторые S суть P»; universal — «пауки суть членистоногие»
+    - The difference lies in the volume in which the subject is taken in the judgment
+    - Related wiki entities: `impersonal proposition`, `singular judgment`, `particular judgment`, `universal judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 7 judgments by subject answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Субъект может быть или определённым или неопределённым. Суждения с неопределённым субъектом суть так называемые безличные суждения... Между суждениями с определённым субъектом мы отличаем суждения единичные, частные и общие."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 504
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 judgments by subject answer: descriptive definition
+
+- name: chapter 7 judgments by subject answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 judgments by subject answer
+  range:
+    - solution

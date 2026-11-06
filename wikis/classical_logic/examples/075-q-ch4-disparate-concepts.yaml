@@ -1,0 +1,63 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Какие понятия
+# несравнимые?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 4 disparate concepts question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Какие понятия несравнимые?»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями», section «Понятия несравнимые (notiones disparatae)»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 disparate concepts question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие понятия несравнимые?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 disparate concepts question: descriptive definition
+
+- name: chapter 4 disparate concepts question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 disparate concepts question
+  range:
+    - problem
+
+- name: chapter 4 disparate concepts answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Какие понятия несравнимые?»: non-comparable concepts (notiones disparatae) are concepts that have no nearest common generic concept into whose volume they could both enter as coordinated, and between which there is nothing common that could serve as a mediating, connecting element.'
+  description: |
+    - Examples: «душа» and «треугольник»; even «корабль» and «чернильница», which share something general (both are things), have no nearest genus into which they would both enter — the point concerns the absence of the nearest generic concept
+    - Concepts obtained by a negative route («бесконечный», «бесспорный») also belong here when they can be symbolized only as an indefinite remainder outside a circle
+    - Related wiki entities: `concept`, `proximum genus`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 disparate concepts answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём два понятия: «душа» и «треугольник». Для этих двух понятий нет общего ближайшего родового понятия, в объём которого они могли бы оба войти как координированные. Между ними нет ничего такого общего, что могло бы для них явиться посредствующим, связывающим элементом. Такие два понятия находятся в логическом отношении несравнимости."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 260
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 disparate concepts answer: descriptive definition
+
+- name: chapter 4 disparate concepts answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 disparate concepts answer
+  range:
+    - solution

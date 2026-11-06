@@ -1,0 +1,63 @@
+# Review question of Chapter XVII of Chelpanov's 1915 textbook: «Какое
+# различие между соритом аристотелевским и гоклениевским?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 17 Aristotelian vs Goclenian sorites question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVII review question of the 1915 textbook: «Какое различие между соритом аристотелевским и гоклениевским?»'
+  description: |
+    - A repetition question of Chapter XVII «Сокращённые и сложные силлогизмы», section «Сориты»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 17 Aristotelian vs Goclenian sorites question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое различие между соритом аристотелевским и гоклениевским?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1985
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 17 Aristotelian vs Goclenian sorites question: descriptive definition
+
+- name: chapter 17 Aristotelian vs Goclenian sorites question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 17 Aristotelian vs Goclenian sorites question
+  range:
+    - problem
+
+- name: chapter 17 Aristotelian vs Goclenian sorites answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVII review question «Какое различие между соритом аристотелевским и гоклениевским?»: in the Aristotelian sorites the minor premise of each separate syllogism is dropped, while in the Goclenian sorites the major premise is dropped.'
+  description: |
+    - The Aristotelian form begins with the minor premise «Буцефал есть лошадь» and ascends to «Буцефал есть субстанция»; the Goclenian form begins with the major premise «Животное есть субстанция» and descends through «Четвероногое есть животное», «Лошадь есть четвероногое», «Буцефал есть лошадь» to the same conclusion
+    - Related wiki entities: `Aristotelian sorites`, `Goclenian sorites`, `sorites`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 17 Aristotelian vs Goclenian sorites answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Существует два вида соритов: 1) аристотелевский, когда выбрасывается меньшая посылка каждого отдельного силлогизма, и 2) гоклениевский, когда выбрасывается большая посылка отдельных силлогизмов."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1946
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 17 Aristotelian vs Goclenian sorites answer: descriptive definition
+
+- name: chapter 17 Aristotelian vs Goclenian sorites answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 17 Aristotelian vs Goclenian sorites answer
+  range:
+    - solution

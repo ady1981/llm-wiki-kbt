@@ -1,0 +1,63 @@
+# Review question of Chapter XX of Chelpanov's 1915 textbook: «Как
+# формулируется метод сопутствующих изменений?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 20 method of concomitant variations formulation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XX review question of the 1915 textbook: «Как формулируется метод сопутствующих изменений?»'
+  description: |
+    - A repetition question of Chapter XX «Методы индуктивного исследования», section «Метод сопутствующих изменений»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 20 method of concomitant variations formulation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как формулируется метод сопутствующих изменений?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2153
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 method of concomitant variations formulation question: descriptive definition
+
+- name: chapter 20 method of concomitant variations formulation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 method of concomitant variations formulation question
+  range:
+    - problem
+
+- name: chapter 20 method of concomitant variations formulation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XX review question «Как формулируется метод сопутствующих изменений?»: if some change of the antecedent A is always accompanied by a change in the consequent a while the other consequents b and c remain the same, or if every change of a was preceded by a modification of A not noticed in the other antecedents, then a is wholly or partly the effect of A, or at least connected with it by a cause-effect relation.'
+  description: |
+    - Illustrations: heat and volume (an increase of heat is accompanied by an increase of volume), the Moon's position and the height of the ocean water, the amount of crime and the spread of education
+    - Related wiki entities: `method of concomitant variations`, `cause`, `effect`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 20 method of concomitant variations formulation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«Если некоторое изменение предшествующего A всегда сопровождается переменою в последующем a, а другие последующие b и c остаются теми же, или, наоборот, если каждой перемене a предшествовало видоизменение в A, которое не было замечаемо в других предшествующих, то мы можем заключать, что a вполне или отчасти есть действие A или же, по крайней мере, соединено с ним некоторой связью причины с действием»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2145
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 method of concomitant variations formulation answer: descriptive definition
+
+- name: chapter 20 method of concomitant variations formulation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 method of concomitant variations formulation answer
+  range:
+    - solution

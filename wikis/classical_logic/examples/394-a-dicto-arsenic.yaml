@@ -1,0 +1,35 @@
+# Example from Chapter XXVI of Chelpanov's 1915 textbook (a dicto secundum
+# quid ad dictum simpliciter): arsenic, strychnine and prussic acid are
+# poisonous when introduced into the organism «в значительном количестве»; to
+# say they always cause death drops the condition, although in very small
+# doses they are not lethal and are used as medicines; instance of
+# `a dicto secundum quid ad dictum simpliciter`.
+
+- name: arsenic always causes death a dicto secundum quid
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The inference that arsenic, strychnine and prussic acid always cause death from the fact that they cause death when introduced into the organism in a considerable quantity — the textbook''s example of the error a dicto secundum quid ad dictum simpliciter («от сказанного в относительном смысле к сказанному безотносительно»): an expression taken in a conditional, relative sense is then taken in an unconditional sense.'
+  description: |
+    - In the first case we speak of their poisonous character under the condition «в значительном количестве»; in the second case that condition is dropped, and the assertion becomes false, since in very small doses these substances are not lethal and are used as medicines
+    - Related wiki entities: `a dicto secundum quid ad dictum simpliciter`, `logical error`, `conditional judgment`
+  essentialAttributes:
+    canonicalInstanceName: arsenic always causes death a dicto secundum quid
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, мышьяк, стрихнин, синильная кислота, будучи введены в организм в значительном количестве, причиняют смерть. Мы в данном случае об этих веществах говорим в условном смысле... Но если бы мы сказали, что они всегда причиняют смерть, то мы допустили бы указанную ошибку, потому что в очень малых дозах они не смертельны и, как известно, употребляются в качестве лекарств."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2433
+  accidentalAttributes:
+    definitionMethodStack:
+      arsenic always causes death a dicto secundum quid: descriptive definition
+
+- name: arsenic always causes death a dicto secundum quid instanceOf a dicto secundum quid ad dictum simpliciter
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - arsenic always causes death a dicto secundum quid
+  range:
+    - a dicto secundum quid ad dictum simpliciter

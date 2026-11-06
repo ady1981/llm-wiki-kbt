@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Ferio, figure 1):
+# «Ни один невменяемый не наказуем. Некоторые преступники невменяемы.
+# Некоторые преступники не наказуемы» — EIO; instance of
+# `categorical syllogism` and `first figure`.
+
+- name: insane criminals not punishable Ferio syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Ferio syllogism «Ни один невменяемый не наказуем (E). Некоторые преступники невменяемы (I). Некоторые преступники не наказуемы (O)» — the textbook's illustration of the mood Ferio of the first figure.
+  description: |
+    - The initial F marks the moods reducible to Ferio (Fresison); the letter k in Baroko and Bokardo marks reduction by reductio ad impossibile through Barbara
+    - Related wiki entities: `syllogism mood`, `first figure`
+  essentialAttributes:
+    canonicalInstanceName: insane criminals not punishable Ferio syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Ferio. E: Ни один невменяемый не наказуем. I: Некоторые преступники невменяемы. O: Некоторые преступники не наказуемы."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1298
+  accidentalAttributes:
+    definitionMethodStack:
+      insane criminals not punishable Ferio syllogism: descriptive definition
+
+- name: insane criminals not punishable Ferio syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - insane criminals not punishable Ferio syllogism
+  range:
+    - categorical syllogism
+
+- name: insane criminals not punishable Ferio syllogism instanceOf first figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - insane criminals not punishable Ferio syllogism
+  range:
+    - first figure

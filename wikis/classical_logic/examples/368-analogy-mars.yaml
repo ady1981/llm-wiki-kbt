@@ -1,0 +1,34 @@
+# Example from Chapter XXIV of Chelpanov's 1915 textbook (inference by
+# analogy): Mars resembles the Earth in having an atmosphere with clouds and
+# mists, seas and polar snows, so it is concluded to be inhabited; instance of
+# `analogical argument`.
+
+- name: Mars is inhabited by analogy
+  kind: entity
+  schema: NSEntity_schema
+  definition: The inference from the similarity of Mars to the Earth in a certain number of properties — an atmosphere with clouds and mists like ours, seas distinguished from the dry land by their greenish color, polar countries covered with snow — to its similarity in other properties, namely that it is inhabited — the textbook's example of an analogical inference.
+  description: |
+    - Analogy is an inference in which from the similarity of two things in a known number of properties we conclude to their similarity in other properties; induction goes from particulars to the general, analogy again to particulars — not from cases but from a certain number of points of similarity
+    - The degree of probability of an analogical inference depends on three circumstances: the number of similarities perceived, the number of known dissimilarities, and the extent of our knowledge of the compared things — if B resembles A in 9 of 10 known properties, the probability of similarity in other respects is 9/10
+    - Related wiki entities: `analogical argument`, `analogy error`, `probability`
+  essentialAttributes:
+    canonicalInstanceName: Mars is inhabited by analogy
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, Марс похож на Землю в части своих свойств... Отсюда мы заключаем, что Марс похож на Землю и в других свойствах, а именно, что он, подобно Земле, обитаем. Таким образом, населённость Марса есть умозаключение по аналогии."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2333
+  accidentalAttributes:
+    definitionMethodStack:
+      Mars is inhabited by analogy: descriptive definition
+
+- name: Mars is inhabited by analogy instanceOf analogical argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Mars is inhabited by analogy
+  range:
+    - analogical argument

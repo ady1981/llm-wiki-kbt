@@ -1,0 +1,60 @@
+# Example from Chapter VII of Chelpanov's 1915 textbook (explanatory
+# judgments): «золото есть металл», «горение есть химический процесс» subsume
+# a thing under a generic concept, the predicate expressing a concept of a
+# thing; instances of `explanatory proposition`.
+
+- name: gold is a metal judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «золото есть металл» — the textbook's example of an explanatory judgment, which subsumes a thing under a generic concept.
+  description: |
+    - Other explanatory examples are «кит есть млекопитающее», «это есть железо», «горение есть химический процесс», «парабола есть коническое сечение»; in such judgments the predicate expresses a concept of a thing
+  essentialAttributes:
+    canonicalInstanceName: gold is a metal judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "с) Объяснительное суждение подводит какую-либо вещь под родовое понятие, причём в этом случае предикат выражает понятие вещи. Например, «золото есть металл», «кит есть млекопитающее», «это есть железо», «горение есть химический процесс», «парабола есть коническое сечение»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 520
+  accidentalAttributes:
+    definitionMethodStack:
+      gold is a metal judgment: descriptive definition
+
+- name: gold is a metal judgment instanceOf explanatory proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - gold is a metal judgment
+  range:
+    - explanatory proposition
+
+- name: combustion is a chemical process judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «горение есть химический процесс» — the textbook's second example of an explanatory judgment subsuming a thing under a generic concept.
+  description: |
+    - Explanatory judgments are one of the three forms of judgment distinguished by the form of the predicate, beside narrative and descriptive ones
+  essentialAttributes:
+    canonicalInstanceName: combustion is a chemical process judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, «золото есть металл», «кит есть млекопитающее», «это есть железо», «горение есть химический процесс», «парабола есть коническое сечение»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 520
+  accidentalAttributes:
+    definitionMethodStack:
+      combustion is a chemical process judgment: descriptive definition
+
+- name: combustion is a chemical process judgment instanceOf explanatory proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - combustion is a chemical process judgment
+  range:
+    - explanatory proposition

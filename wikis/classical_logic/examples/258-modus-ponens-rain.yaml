@@ -1,0 +1,34 @@
+# Example from Chapter XVI of Chelpanov's 1915 textbook (conditional
+# syllogism, modus ponens): «Если дождь идёт, то почва мокрая. Дождь идёт.
+# Следовательно, почва мокрая» — the ground is affirmed, so the consequence is
+# affirmed; instance of `conditional-categorical syllogism`.
+
+- name: rain wets soil modus ponens syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The conditional syllogism «Если дождь идёт, то почва мокрая. Дождь идёт. Следовательно, почва мокрая» — the textbook's example of modus ponens, the constructive type of conditional syllogism.
+  description: |
+    - The type is called modus ponens because the ground is posited, affirmed (from ponere): the minor premise contains the affirmation of the ground, and because the ground is affirmed the consequence is affirmed too, the ground being the cause of the consequence
+    - The constructive name comes from the affirmative conclusion (from construe — I build)
+    - Related wiki entities: `modus ponens`, `conditional judgment`, `antecedent`, `consequent`
+  essentialAttributes:
+    canonicalInstanceName: rain wets soil modus ponens syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если дождь идёт, то почва мокрая. Дождь идёт Следовательно, почва мокрая."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1624
+  accidentalAttributes:
+    definitionMethodStack:
+      rain wets soil modus ponens syllogism: descriptive definition
+
+- name: rain wets soil modus ponens syllogism instanceOf conditional-categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rain wets soil modus ponens syllogism
+  range:
+    - conditional-categorical syllogism

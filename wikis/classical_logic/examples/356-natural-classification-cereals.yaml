@@ -1,0 +1,33 @@
+# Example from Chapter XXIII of Chelpanov's 1915 textbook (natural
+# classification): rye, barley, oats and other plants belong to the family of
+# grasses; knowing the class, the traveler can judge that the seeds are not
+# poisonous; instance of `natural classification`.
+
+- name: cereals classification
+  kind: entity
+  schema: NSEntity_schema
+  definition: The classification of rye, barley, oats and other plants under the family of grasses — the textbook's example of a natural classification based on essential features, which permits the greatest number of assertions.
+  description: |
+    - Knowing that a plant belongs to the grasses, one may judge its properties: no plant of this family is poisonous, and the traveler in an uninhabited country can feed on the seeds of any grass he meets; the classification is based on essential features expressing the nature of things
+    - Related wiki entities: `natural classification`, `classification`, `essential feature`
+  essentialAttributes:
+    canonicalInstanceName: cereals classification
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Рожь, ячмень, овёс и другие сорта растений относятся к семейству злаков... Если он увидит какой-либо злак, он станет питаться его семенами, так как ему известно, что злаки не ядовиты."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2281
+  accidentalAttributes:
+    definitionMethodStack:
+      cereals classification: descriptive definition
+
+- name: cereals classification instanceOf natural classification
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - cereals classification
+  range:
+    - natural classification

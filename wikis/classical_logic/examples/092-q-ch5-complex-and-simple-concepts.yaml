@@ -1,0 +1,63 @@
+# Review question of Chapter V of Chelpanov's 1915 textbook: «Что такое
+# сложные и простые понятия?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 5 complex and simple concepts question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter V review question of the 1915 textbook: «Что такое сложные и простые понятия?»'
+  description: |
+    - A repetition question of Chapter V «Об определении», section «Цель определения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 5 complex and simple concepts question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое сложные и простые понятия?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 328
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 complex and simple concepts question: descriptive definition
+
+- name: chapter 5 complex and simple concepts question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 complex and simple concepts question
+  range:
+    - problem
+
+- name: chapter 5 complex and simple concepts answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter V review question «Что такое сложные и простые понятия?»: complex concepts have a complex content, i.e. many features, and can be defined; simple concepts have a content so simple that it cannot be disclosed, and therefore they cannot be defined.'
+  description: |
+    - Examples of simple concepts: «пунцовый цвет» (the color must be seen), a tone of a certain pitch (grasped by immediate perception), «равенство», «тождество», «тяжесть», «протяжение», «сознание»
+    - Definition requires the disclosure of the content of a concept; where the content cannot be disclosed, the concept cannot be defined
+    - Related wiki entities: `concept`, `definition`, `crimson color concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 5 complex and simple concepts answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Такие понятия, которые имеют сложное содержание, т.е. такие, которые имеют много признаков, могут быть определены. Но есть понятия, которые имеют настолько простое содержание, что не могут быть определены... Такие понятия называются простыми.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 276
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 complex and simple concepts answer: descriptive definition
+
+- name: chapter 5 complex and simple concepts answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 complex and simple concepts answer
+  range:
+    - solution

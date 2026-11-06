@@ -1,0 +1,62 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (inverse relation
+# between volume and content): the volume of «человек» is wider than that of
+# «негр», but the content of «негр» is richer (plus black skin, curly hair,
+# flattened nose, thick lips); instances of `general concept` illustrating the
+# `law of inverse relation between concept content and volume`.
+
+- name: man concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The concept «человек» in the textbook''s comparison with «негр»: its volume is wider (all people of all five parts of the world) while its content is poorer.'
+  description: |
+    - The comparison shows that as the content of a concept increases its volume decreases, and vice versa
+    - Related wiki entity: `law of inverse relation between concept content and volume`
+  essentialAttributes:
+    canonicalInstanceName: man concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Объём понятия «человек» обширнее, чем, например, объём понятия «негр». Употребляя понятие «человек», мы думаем обо всех людях, мы думаем о людях, живущих во всех пяти частях света, между прочим и в Африке."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 184
+  accidentalAttributes:
+    definitionMethodStack:
+      man concept: descriptive definition
+
+- name: man concept instanceOf general concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - man concept
+  range:
+    - general concept
+
+- name: negro concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The concept «негр» in the textbook''s comparison with «человек»: its volume is narrower (only people living in Africa) while its content is richer — all the features of «человек» plus black skin color, curly hair, flattened nose, thick lips and the like.'
+  description: |
+    - The term is quoted as the 1915 textbook states it, as a historical illustration of the inverse relation between content and volume
+  essentialAttributes:
+    canonicalInstanceName: negro concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Когда мы говорим о негре, то мы можем найти в нём все признаки понятия «человек» плюс ещё некоторые особенные признаки, как-то: чёрный цвет кожи, курчавые волосы, приплюснутый нос, толстые губы и т.п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 184
+  accidentalAttributes:
+    definitionMethodStack:
+      negro concept: descriptive definition
+
+- name: negro concept instanceOf general concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - negro concept
+  range:
+    - general concept

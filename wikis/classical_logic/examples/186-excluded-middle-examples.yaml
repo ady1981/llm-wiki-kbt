@@ -1,0 +1,34 @@
+# Example from Chapter XI of Chelpanov's 1915 textbook (law of excluded
+# middle): a thing must be black or not-black, plants coniferous or
+# non-coniferous, animals vertebrate or non-vertebrate — no third is possible;
+# instance of `disjunctive judgment`.
+
+- name: a plant is coniferous or non-coniferous judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «растения могут быть или хвойные, или не-хвойные» — the textbook''s example of the law of excluded middle: of any quality of a thing we can only affirm that it either belongs to the thing or does not, and nothing third or middle is possible (tertium non datur).'
+  description: |
+    - The textbook's parallel examples: a thing must be black or not-black; animals can be vertebrate or non-vertebrate
+    - When we ascribe a predicate to a thing we can ascribe only B or not-B
+    - Related wiki entities: `law of excluded middle`
+  essentialAttributes:
+    canonicalInstanceName: a plant is coniferous or non-coniferous judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Вещь должна быть или чёрной, или не-чёрной. Растения могут быть или хвойные, или не-хвойные; животные могут быть или позвоночные, или не-позвоночные; третьего ничего быть не может (tertium non datur)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 857
+  accidentalAttributes:
+    definitionMethodStack:
+      a plant is coniferous or non-coniferous judgment: descriptive definition
+
+- name: a plant is coniferous or non-coniferous judgment instanceOf disjunctive judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - a plant is coniferous or non-coniferous judgment
+  range:
+    - disjunctive judgment

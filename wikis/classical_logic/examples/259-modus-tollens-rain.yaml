@@ -1,0 +1,35 @@
+# Example from Chapter XVI of Chelpanov's 1915 textbook (conditional
+# syllogism, modus tollens): «Если дождь идёт, то почва мокрая. Но почва не
+# мокрая. Следовательно, дождь не идёт» — the consequence is denied, so the
+# ground is denied; instance of `conditional-categorical syllogism`.
+
+- name: rain not falling modus tollens syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The conditional syllogism «Если дождь идёт, то почва мокрая. Но почва не мокрая. Следовательно, дождь не идёт» — the textbook's example of modus tollens, the destructive type of conditional syllogism.
+  description: |
+    - The type is called modus tollens because the minor premise contains a negation, namely of the consequence (tollere — to destroy); in denying the consequence the conclusion denies the ground
+    - The destructive name comes from the negative conclusion (from destruo — I destroy)
+    - In conditional syllogisms one may reason only from affirming the ground to affirming the consequence and from denying the consequence to denying the ground — not conversely, because one and the same effect can be produced by different causes
+    - Related wiki entities: `modus tollens`, `conditional judgment`, `causality`
+  essentialAttributes:
+    canonicalInstanceName: rain not falling modus tollens syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если дождь идёт, то почва мокрая Но почва не мокрая Следовательно, дождь не идёт."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1642
+  accidentalAttributes:
+    definitionMethodStack:
+      rain not falling modus tollens syllogism: descriptive definition
+
+- name: rain not falling modus tollens syllogism instanceOf conditional-categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rain not falling modus tollens syllogism
+  range:
+    - conditional-categorical syllogism

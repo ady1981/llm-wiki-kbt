@@ -1,0 +1,63 @@
+# Example from Chapter XII of Chelpanov's 1915 textbook (conversion,
+# обращение): «все птицы суть животные» converts only per limitationem into
+# «некоторые животные суть птицы»; «все обезьяны суть четверорукие» converts
+# simply; I and E convert purely, O is not convertible; instances of
+# `conversion by limitation` and `simple conversion`.
+
+- name: birds are animals conversion by limitation
+  kind: entity
+  schema: NSEntity_schema
+  definition: The conversion of «все птицы суть животные» into «некоторые животные суть птицы» — the textbook's example of conversion by limitation (conversio per limitationem, per accidens), needed because the predicate of an A judgment is undistributed.
+  description: |
+    - Converting «все птицы суть животные» into «все животные суть птицы» would be an error, since the class of animals also includes fishes and mammals; in an A judgment the predicate is not distributed, so on conversion it must not be taken in its whole volume
+    - There is a standing tendency to convert universal affirmative judgments without limitation — e.g. from «все великие люди имеют большие черепа» to think that «все, имеющие большой череп, суть великие люди»
+  essentialAttributes:
+    canonicalInstanceName: birds are animals conversion by limitation
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Поэтому суждение «все птицы суть животные» обращается в суждение «некоторые животные суть птицы»... Такое обращение, когда суждение изменяет своё количество, называется обращением посредством ограничения (conversio per limitationem или per accidens)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 945
+  accidentalAttributes:
+    definitionMethodStack:
+      birds are animals conversion by limitation: descriptive definition
+
+- name: birds are animals conversion by limitation instanceOf conversion by limitation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - birds are animals conversion by limitation
+  range:
+    - conversion by limitation
+
+- name: monkeys are quadrupeds simple conversion
+  kind: entity
+  schema: NSEntity_schema
+  definition: The conversion of «все обезьяны суть четверорукие» into «все четверорукие суть обезьяны» — the textbook's example of pure or simple conversion (conversio simplex), possible when the subject and predicate of an A judgment are equipollent concepts of equal volume.
+  description: |
+    - I judgments convert purely: «некоторые металлы драгоценны» → «некоторые драгоценные вещества суть металлы»; E judgments also convert purely: «ни один честный свидетель не подкуплен» → «ни один подкупленный человек не есть честный свидетель»
+    - The O judgment «некоторые люди не суть богаты» is not convertible at all: the converted judgment would distribute a predicate that was undistributed in the original
+  essentialAttributes:
+    canonicalInstanceName: monkeys are quadrupeds simple conversion
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, суждение «все обезьяны суть четверорукие» обращается в суждение «все четверорукие суть обезьяны». Такое обращение называется простым, или чистым, обращением (conversio simplex)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 951
+  accidentalAttributes:
+    definitionMethodStack:
+      monkeys are quadrupeds simple conversion: descriptive definition
+
+- name: monkeys are quadrupeds simple conversion instanceOf simple conversion
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - monkeys are quadrupeds simple conversion
+  range:
+    - simple conversion

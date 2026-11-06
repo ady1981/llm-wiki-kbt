@@ -1,0 +1,144 @@
+# Example from Chapter XII of Chelpanov's 1915 textbook (inferences of
+# opposition, five groups): ad subordinatam, ad subordinantem, ad
+# contradictoriam, ad contrariam, ad subcontrariam, each with the textbook's
+# own illustration; instances of `opposition inference`.
+
+- name: all men are liable to errors subordination inference
+  kind: entity
+  schema: NSEntity_schema
+  definition: The inference ad subordinatam from the truth of «все люди подвержены заблуждениям» (A) to the truth of «некоторые люди подвержены заблуждениям» (I) — the textbook's example of inference from the subjugating judgment to the subjugated.
+  description: |
+    - The cases of this group are A→I and E→O
+  essentialAttributes:
+    canonicalInstanceName: all men are liable to errors subordination inference
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Мы знаем, что если дано обще-утвердительное суждение, например «все люди подвержены заблуждениям», то от истинности его мы заключаем к истинности частно-утвердительного: «некоторые люди подвержены заблуждениям»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 891
+  accidentalAttributes:
+    definitionMethodStack:
+      all men are liable to errors subordination inference: descriptive definition
+
+- name: all men are liable to errors subordination inference instanceOf opposition inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all men are liable to errors subordination inference
+  range:
+    - opposition inference
+
+- name: some horses are carnivorous falsity inference
+  kind: entity
+  schema: NSEntity_schema
+  definition: The inference ad subordinantem from the falsity of «некоторые лошади суть животные плотоядные» (I) to the falsity of «все лошади суть животные плотоядные» (A) — the textbook's example of inference from the subjugated judgment to the subjugating.
+  description: |
+    - The falsity of the particular leads to the falsity of the universal
+  essentialAttributes:
+    canonicalInstanceName: some horses are carnivorous falsity inference
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, дано частно-утвердительное суждение «некоторые лошади суть животные плотоядные»; от ложности его заключаем к ложности обще-утвердительного: «все лошади суть животные плотоядные»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 891
+  accidentalAttributes:
+    definitionMethodStack:
+      some horses are carnivorous falsity inference: descriptive definition
+
+- name: some horses are carnivorous falsity inference instanceOf opposition inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some horses are carnivorous falsity inference
+  range:
+    - opposition inference
+
+- name: all men read newspapers falsity inference
+  kind: entity
+  schema: NSEntity_schema
+  definition: The inference ad contradictoriam from the falsity of «все люди читают газеты» (A) to the truth of «некие люди не читают газет» (O) — the textbook's example of inference between contradictories (A—O, E—I).
+  description: |
+    - A similar relation is possible between the judgments E and I
+  essentialAttributes:
+    canonicalInstanceName: all men read newspapers falsity inference
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Adcontradictoriam (A—O, E—I). От ложности обще-утвердительного суждения: «все люди читают газеты», заключаем к истинности частно-отрицательного: «некоторые люди не читают газет»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 893
+  accidentalAttributes:
+    definitionMethodStack:
+      all men read newspapers falsity inference: descriptive definition
+
+- name: all men read newspapers falsity inference instanceOf opposition inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all men read newspapers falsity inference
+  range:
+    - opposition inference
+
+- name: all plants are organisms contrariety inference
+  kind: entity
+  schema: NSEntity_schema
+  definition: The inference ad contrariam from the truth of «все растения суть организмы» (A) to the falsity of the contrary «ни одно растение не есть организм» (E) — the textbook's example of inference between contraries.
+  description: |
+    - There are two cases of inference ad contrariam: from the truth of A to the falsity of E and from the truth of E to the falsity of A
+  essentialAttributes:
+    canonicalInstanceName: all plants are organisms contrariety inference
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Adcontrariam (A—E). От истинности обще-утвердительного суждения «все растения суть организмы» заключаем к ложности противного суждения: «ни одно растение не есть организм»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 897
+  accidentalAttributes:
+    definitionMethodStack:
+      all plants are organisms contrariety inference: descriptive definition
+
+- name: all plants are organisms contrariety inference instanceOf opposition inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all plants are organisms contrariety inference
+  range:
+    - opposition inference
+
+- name: some men are omniscient falsity subcontrary inference
+  kind: entity
+  schema: NSEntity_schema
+  definition: The inference ad subcontrariam from the falsity of «некоторые люди всеведущи» (I) to the truth of «некоторые люди не суть всеведущи» (O) — the textbook's example of inference between subcontraries.
+  description: |
+    - The five groups of opposition inferences exhaust the immediate inferences obtained from the relations of the logical square
+  essentialAttributes:
+    canonicalInstanceName: some men are omniscient falsity subcontrary inference
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Ad subcontrariam (I—O). Дано частно-утвердительное суждение: «некоторые люди всеведущи»; от ложности того суждения заключаем к истинности частно-отрицательного: «некоторые люди не суть всеведущи»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 897
+  accidentalAttributes:
+    definitionMethodStack:
+      some men are omniscient falsity subcontrary inference: descriptive definition
+
+- name: some men are omniscient falsity subcontrary inference instanceOf opposition inference
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some men are omniscient falsity subcontrary inference
+  range:
+    - opposition inference

@@ -1,0 +1,34 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (features of a
+# concept): the features of gold («металл», «драгоценный», «имеющий
+# определённый удельный вес») are what distinguishes gold from other things;
+# instance of `concept feature`.
+
+- name: preciousness
+  kind: entity
+  schema: attribute_schema
+  definition: The quality «драгоценный» considered as a feature of the concept of gold — the textbook's example of a concept feature, i.e. an element by which one concept differs from another.
+  description: |
+    - The features of gold are «металл», «драгоценный», «имеющий определённый удельный вес»: all that by which gold differs from non-metals, from non-precious metals and so on
+    - Not all features are equivalent: the main ones are essential features around which the others group as secondary
+  essentialAttributes:
+    isSpatiotemporal: false
+    canonicalInstanceName: preciousness
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, признаками золота мы считаем «металл», «драгоценный», «имеющий определённый удельный вес» и т.п. Это всё то, чем золото отличается от других вещей, от не-металлов, от недрагоценных металлов и т.п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 128
+  accidentalAttributes:
+    definitionMethodStack:
+      preciousness: descriptive definition
+
+- name: preciousness instanceOf concept feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - preciousness
+  range:
+    - concept feature

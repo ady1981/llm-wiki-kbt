@@ -1,0 +1,64 @@
+# Review question of Chapter XXI of Chelpanov's 1915 textbook: «Какое имеет
+# значение сведение эмпирического закона к производному?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 21 significance of derived law question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXI review question of the 1915 textbook: «Какое имеет значение сведение эмпирического закона к производному?»'
+  description: |
+    - A repetition question of Chapter XXI «Роль дедукций», section «Значение объяснения законов»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 21 significance of derived law question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое имеет значение сведение эмпирического закона к производному?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2221
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 significance of derived law question: descriptive definition
+
+- name: chapter 21 significance of derived law question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 significance of derived law question
+  range:
+    - problem
+
+- name: chapter 21 significance of derived law answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXI review question «Какое имеет значение сведение эмпирического закона к производному?»: it precisely determines the sphere of the law''s application; while an empirical law must not be applied beyond the time, place and circumstances in which it was found, a derived law exactly shows the limits within which it holds.'
+  description: |
+    - Example: the empirical fact that water in a pump cannot rise above 33 feet gave no ground to say whether this holds on other planets or mountains; once it was explained by the pressure of the atmosphere, it became known that on mountain tops the rise is lower, and that mercury or sulfuric acid will not rise to that height
+    - Science advances each time an empirical law becomes derived, because the explanation exactly determines the scope of its applicability
+    - Related wiki entities: `empirical law`, `derived law`, `law of nature`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 21 significance of derived law answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Наука делает каждый раз шаг вперёд, когда эмпирический закон делается производным посредством дедукций, потому что объяснение эмпирического закона точно определяет сферу приложения его."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2189
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 significance of derived law answer: descriptive definition
+
+- name: chapter 21 significance of derived law answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 significance of derived law answer
+  range:
+    - solution

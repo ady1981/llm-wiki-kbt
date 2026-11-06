@@ -1,0 +1,64 @@
+# Review question of Chapter XII of Chelpanov's 1915 textbook: «Какие
+# умозаключения называют непосредственными?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 12 immediate inferences question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XII review question of the 1915 textbook: «Какие умозаключения называют непосредственными?»'
+  description: |
+    - A repetition question of Chapter XII «О непосредственных умозаключениях», section «Определение умозаключения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 12 immediate inferences question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие умозаключения называют непосредственными?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 979
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 immediate inferences question: descriptive definition
+
+- name: chapter 12 immediate inferences question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 immediate inferences question
+  range:
+    - problem
+
+- name: chapter 12 immediate inferences answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XII review question «Какие умозаключения называют непосредственными?»: immediate inferences (умозаключения в несобственном смысле) are inferences based on a single premise — admitting one judgment, we derive another from it.'
+  description: |
+    - Example: from «ни один металл не есть сложное тело» follows «ни одно сложное тело не есть металл»
+    - The groups of immediate inferences: inferences of opposition (ad subordinatam, ad subordinantem, ad contradictoriam, ad contrariam, ad subcontrariam), obversion, conversion and contraposition
+    - Related wiki entities: `immediate inference`, `opposition inference`, `obversion`, `conversion`, `contraposition`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 12 immediate inferences answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Но есть вид умозаключений, основывающихся на одной посылке; это так называемые умозаключения в несобственном смысле, или умозаключения непосредственные.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 883
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 immediate inferences answer: descriptive definition
+
+- name: chapter 12 immediate inferences answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 immediate inferences answer
+  range:
+    - solution

@@ -1,0 +1,62 @@
+# Example from Chapter XI of Chelpanov's 1915 textbook (ratio cognoscendi vs
+# ratio fiendi): «в комнате сделалось теплее» has its logical ground in
+# «ртуть термометра расширилась» and its causal ground in «затопили печку»;
+# instances of `judgment`.
+
+- name: it became warmer in the room judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «в комнате сделалось теплее» — the textbook's example distinguishing the ground of knowing (ratio cognoscendi) from the ground of becoming (ratio fiendi).
+  description: |
+    - Its logical justification lies in the judgment «ртуть термометра расширилась» (the ground of knowing), while its causal justification is «затопили печку, и оттого в комнате сделалось теплее» (the ground of becoming)
+    - In logic the ground and the cause are designated by one and the same term ratio
+    - Related wiki entities: `law of sufficient reason`, `causality`, `cause`
+  essentialAttributes:
+    canonicalInstanceName: it became warmer in the room judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Я произношу суждение: «В комнате сделалось теплее». Логическое обоснование этого суждения может находиться в суждении: «ртуть термометра расширилась». Причинное обоснование теплоты комнаты получится в том случае, если мы скажем: «затопили печку, и оттого в комнате сделалось теплее»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 865
+  accidentalAttributes:
+    definitionMethodStack:
+      it became warmer in the room judgment: descriptive definition
+
+- name: it became warmer in the room judgment instanceOf judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - it became warmer in the room judgment
+  range:
+    - judgment
+
+- name: the mercury of the thermometer expanded judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «ртуть термометра расширилась» — the textbook''s example of a ratio cognoscendi: the logical ground from which «в комнате сделалось теплее» is justified.'
+  description: |
+    - The expansion of the mercury is how the warmth is known, not what produces it
+  essentialAttributes:
+    canonicalInstanceName: the mercury of the thermometer expanded judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Логическое обоснование этого суждения может находиться в суждении: «ртуть термометра расширилась»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 865
+  accidentalAttributes:
+    definitionMethodStack:
+      the mercury of the thermometer expanded judgment: descriptive definition
+
+- name: the mercury of the thermometer expanded judgment instanceOf judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the mercury of the thermometer expanded judgment
+  range:
+    - judgment

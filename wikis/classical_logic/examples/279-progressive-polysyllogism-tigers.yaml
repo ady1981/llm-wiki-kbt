@@ -1,0 +1,35 @@
+# Example from Chapter XVII of Chelpanov's 1915 textbook (progressive
+# polysyllogism): from «Все позвоночные имеют красную кровь» down to «Тигры
+# имеют красную кровь» — vertebrates → mammals → carnivores → tigers, the
+# reasoning goes from the more general to the less general; instance of
+# `progressive polysyllogism`.
+
+- name: tigers red blood progressive polysyllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The chain «Все позвоночные имеют красную кровь. Все млекопитающие суть позвоночные. → Все млекопитающие имеют красную кровь. Все хищные суть млекопитающие. → Все хищные имеют красную кровь. Тигры суть хищные животные. → Тигры имеют красную кровь» — the textbook's example of a progressive polysyllogism.
+  description: |
+    - A polysyllogism is a chain of syllogisms in which the conclusion of one syllogism becomes a premise of the next; the preceding syllogism is the prosyllogism and the following one the episyllogism
+    - In the progressive type the reasoning goes from the more general to the less general (vertebrates, mammals, carnivores, tigers), forward with respect to content, since in particular concepts the content is greater
+    - Related wiki entities: `polysyllogism`, `prosyllogism`, `episyllogism`
+  essentialAttributes:
+    canonicalInstanceName: tigers red blood progressive polysyllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Все позвоночные имеют красную кровь. Все млекопитающие суть позвоночные. Все млекопитающие имеют красную кровь... Тигры суть хищные животные. Тигры имеют красную кровь."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1920
+  accidentalAttributes:
+    definitionMethodStack:
+      tigers red blood progressive polysyllogism: descriptive definition
+
+- name: tigers red blood progressive polysyllogism instanceOf progressive polysyllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - tigers red blood progressive polysyllogism
+  range:
+    - progressive polysyllogism

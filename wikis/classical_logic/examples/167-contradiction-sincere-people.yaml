@@ -1,0 +1,62 @@
+# Example from Chapter X of Chelpanov's 1915 textbook (contradiction A—O):
+# if «все люди искренни» (A) is false, «некие люди не искренни» (O) must be
+# admitted true, and the falsity of «некоторые люди не суть смертны» (O)
+# follows from the truth of «все люди смертны» (A); instances of the
+# contradicting pair A—O.
+
+- name: all men are sincere judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «все люди искренни» (A) — the textbook's example of a judgment whose falsity forces the truth of its contradictory O-judgment «некоторые люди не искренни».
+  description: |
+    - If you find the A judgment false you must recognize the O judgment as true; if you do not admit the truth of O, you cannot hold A false
+    - Related wiki entities: `opposition inference`, `logical square`, `law of excluded middle`
+  essentialAttributes:
+    canonicalInstanceName: all men are sincere judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Я высказываю суждение A — «все люди искренни». Вы находите, что это суждение ложно. В таком случае вы должны признать истинным суждение O — «некоторые люди не искренни»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 763
+  accidentalAttributes:
+    definitionMethodStack:
+      all men are sincere judgment: descriptive definition
+
+- name: all men are sincere judgment instanceOf universal affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all men are sincere judgment
+  range:
+    - universal affirmative judgment
+
+- name: some men are not sincere judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «некоторые люди не искренни» (O) — the contradictory of «все люди искренни», which must be recognized true when that A judgment is found false.
+  description: |
+    - The textbook's mirror example: «некоторые люди не суть смертны» (O) must be recognized false because «все люди смертны» (A) is true — at the falsity of O the judgment A is true
+  essentialAttributes:
+    canonicalInstanceName: some men are not sincere judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём суждение O — «некоторые люди не суть смертны». Это суждение мы должны признать ложным, потому что мы признаём истинным суждение A — «все люди смертны». Следовательно, при ложности O суждение A — истинно."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 765
+  accidentalAttributes:
+    definitionMethodStack:
+      some men are not sincere judgment: descriptive definition
+
+- name: some men are not sincere judgment instanceOf particular negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some men are not sincere judgment
+  range:
+    - particular negative judgment

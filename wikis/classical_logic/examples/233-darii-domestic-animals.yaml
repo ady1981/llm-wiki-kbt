@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Darii, figure 1):
+# «Все хищные животные питаются мясом. Некоторые домашние животные суть
+# хищные животные. Некоторые домашние животные питаются мясом» — AII; instance
+# of `categorical syllogism` and `first figure`.
+
+- name: domestic animals meat-eating Darii syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Darii syllogism «Все хищные животные питаются мясом (A). Некоторые домашние животные суть хищные животные (I). Некоторые домашние животные питаются мясом (I)» — the textbook's illustration of the mood Darii of the first figure.
+  description: |
+    - The initial D marks the moods reducible to Darii (Darapti, Disamis)
+    - Related wiki entities: `syllogism mood`, `first figure`
+  essentialAttributes:
+    canonicalInstanceName: domestic animals meat-eating Darii syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Darii. A: Все хищные животные питаются мясом. I: Некоторые домашние животные суть хищные животные. I: Некоторые домашние животные питаются мясом."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1282
+  accidentalAttributes:
+    definitionMethodStack:
+      domestic animals meat-eating Darii syllogism: descriptive definition
+
+- name: domestic animals meat-eating Darii syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - domestic animals meat-eating Darii syllogism
+  range:
+    - categorical syllogism
+
+- name: domestic animals meat-eating Darii syllogism instanceOf first figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - domestic animals meat-eating Darii syllogism
+  range:
+    - first figure

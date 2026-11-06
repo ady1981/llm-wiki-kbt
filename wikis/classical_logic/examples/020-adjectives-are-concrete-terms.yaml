@@ -1,0 +1,34 @@
+# Example from Chapter II of Chelpanov's 1915 textbook (abstract vs concrete
+# terms): adjectives are always concrete terms — using «белый» we always think
+# of a thing, while the quality is thought through the noun «белизна»; the
+# language pairs abstract and concrete terms (белый/белизна,
+# строгий/строгость, квадрат/квадратность, человек/человечность). Instance of
+# `term`.
+
+- name: white adjective term
+  kind: entity
+  schema: NSEntity_schema
+  definition: The adjective «белый» — the textbook's example that adjectives are always concrete, not abstract, terms, because using an adjective we always think of a thing.
+  description: |
+    - The quality itself is thought when the noun «белизна» is used; the language pairs abstract and concrete terms: «белый»/«белизна», «строгий»/«строгость», «квадрат»/«квадратность», «человек»/«человечность»
+  essentialAttributes:
+    canonicalInstanceName: white adjective term
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Надо заметить, что прилагательные всегда являются терминами конкретными, а не абстрактными; употребляя прилагательное «белый», мы всегда мыслим вещь; свойство же или качество мы мыслим в том случае, когда мы употребляем существительное «белизна»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 108
+  accidentalAttributes:
+    definitionMethodStack:
+      white adjective term: descriptive definition
+
+- name: white adjective term instanceOf term
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - white adjective term
+  range:
+    - term

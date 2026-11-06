@@ -1,0 +1,64 @@
+# Review task of Chapter XXVI of Chelpanov's 1915 textbook: «Перечислите,
+# какие существуют ошибки индукции, и объясните их.» — modeled as a `problem`
+# instance; its answer, resting on the classical tradition and the 1954
+# textbook's material, as a `solution` instance.
+
+- name: chapter 26 errors of induction task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXVI review task of the 1915 textbook: «Перечислите, какие существуют ошибки индукции, и объясните их.»'
+  description: |
+    - A repetition task of Chapter XXVI «О логических ошибках»; the excerpt of the textbook used here ends before the section on the errors of induction (the text is cut off within the review questions of Chapter XXV), so the answer rests on the classical tradition and on the 1954 textbook ingested into the wiki
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 26 errors of induction task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Перечислите, какие существуют ошибки индукции, и объясните их.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2437
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 errors of induction task: descriptive definition
+
+- name: chapter 26 errors of induction task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 errors of induction task
+  range:
+    - problem
+
+- name: chapter 26 errors of induction answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXVI review task on the errors of induction: the main errors of the ampliative passage from particular observations to a general statement are 1) post hoc ergo propter hoc — taking a mere temporal succession for a causal connection; 2) the error of simple enumeration — treating the mere enumeration of confirming cases as sufficient proof of a universal statement (the popular induction in «все лебеди белы»); 3) the error of false analogy — inferring a conclusion from a similarity that is irrelevant or too weak to support it.'
+  description: |
+    - These errors share the feature that the general conclusion outruns the evidential support of the observed cases; the textbook's contrast between popular and scientific induction is the same distinction: the former does not verify the necessity of the observed connection, the latter seeks the essential features
+    - Note: the excerpt used here ends before the section expounding the errors of induction, so the answer rests on the classical tradition and on the 1954 textbook ingested into the wiki
+    - Related wiki entities: `induction error`, `post hoc ergo propter hoc`, `simple enumeration induction error`, `analogy error`, `induction by simple enumeration`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 26 errors of induction answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "От популярной индукции отличается индукция научная... такие выводы только и могут иметь характер более или менее достоверный."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2059
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 errors of induction answer: descriptive definition
+
+- name: chapter 26 errors of induction answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 errors of induction answer
+  range:
+    - solution

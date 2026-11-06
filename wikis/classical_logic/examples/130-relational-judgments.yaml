@@ -1,0 +1,88 @@
+# Example from Chapter VII of Chelpanov's 1915 textbook (judgments of
+# relation): «дом находится на улице» (spatial), «Александр Македонский жил до
+# нашей эры» (temporal), «Солнце производит теплоту» (causal); instances of
+# `relational proposition`.
+
+- name: a house is situated on the street judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «дом находится на улице» — the textbook's example of a judgment expressing a spatial relation between the subject and the predicate; «находящийся на улице» forms the content of the predicate.
+  description: |
+    - Judgments of relation are the third class of judgments distinguished by the relation expressed between subject and predicate, beside identity and subordination judgments
+  essentialAttributes:
+    canonicalInstanceName: a house is situated on the street judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В предложении «дом находится на улице» говорится об известном пространственном отношении между «домом» и «улицей»; «находящийся на улице» образует содержание предиката."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 526
+  accidentalAttributes:
+    definitionMethodStack:
+      a house is situated on the street judgment: descriptive definition
+
+- name: a house is situated on the street judgment instanceOf relational proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - a house is situated on the street judgment
+  range:
+    - relational proposition
+
+- name: Alexander the Great lived before our era judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «Александр Македонский жил до нашей эры» — the textbook's example of a judgment expressing a temporal relation, the predicate being «жил до нашей эры».
+  description: |
+    - The causal counterpart in the textbook is «Солнце производит теплоту» — a judgment of causality
+  essentialAttributes:
+    canonicalInstanceName: Alexander the Great lived before our era judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В суждении «Александр Македонский жил до нашей эры» предикатом является «жил до нашей эры» и выражает собой временное отношение. «Солнце производит теплоту» (суждение причинности)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 526
+  accidentalAttributes:
+    definitionMethodStack:
+      Alexander the Great lived before our era judgment: descriptive definition
+
+- name: Alexander the Great lived before our era judgment instanceOf relational proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Alexander the Great lived before our era judgment
+  range:
+    - relational proposition
+
+- name: the sun produces heat judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «Солнце производит теплоту» — the textbook's example of a judgment expressing a causal relation.
+  description: |
+    - Judgments of space, time and causality form the class of relational judgments
+  essentialAttributes:
+    canonicalInstanceName: the sun produces heat judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "«Солнце производит теплоту» (суждение причинности)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 528
+  accidentalAttributes:
+    definitionMethodStack:
+      the sun produces heat judgment: descriptive definition
+
+- name: the sun produces heat judgment instanceOf relational proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the sun produces heat judgment
+  range:
+    - relational proposition

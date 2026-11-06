@@ -1,0 +1,60 @@
+# Example from Chapter VII of Chelpanov's 1915 textbook (judgments by their
+# subject): «Ньютон открыл закон тяготения» is singular, «пауки суть
+# членистоногие» is universal, «некоторые S суть P» is particular; instances
+# of `singular judgment` and `universal judgment`.
+
+- name: Newton discovered the law of gravitation judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «Ньютон открыл закон тяготения» — the textbook's example of a singular judgment, one whose subject is an individual concept.
+  description: |
+    - The particular judgment, whose subject is a concept taken in part of its volume, has the form «некоторые S суть P»
+  essentialAttributes:
+    canonicalInstanceName: Newton discovered the law of gravitation judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Единичными суждениями называются такие, в которых подлежащим является какое-либо индивидуальное понятие, например «Ньютон открыл закон тяготения»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 506
+  accidentalAttributes:
+    definitionMethodStack:
+      Newton discovered the law of gravitation judgment: descriptive definition
+
+- name: Newton discovered the law of gravitation judgment instanceOf singular judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Newton discovered the law of gravitation judgment
+  range:
+    - singular judgment
+
+- name: spiders are arthropods judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «пауки суть членистоногие» — the textbook's example of a universal judgment, one whose subject expresses a class of things or phenomena.
+  description: |
+    - Universal, particular and singular judgments are the three kinds of judgments with a determinate subject
+  essentialAttributes:
+    canonicalInstanceName: spiders are arthropods judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Общие суждения — это те, в которых подлежащее служит для выражения класса вещей или явлений, например, «пауки суть членистоногие»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 506
+  accidentalAttributes:
+    definitionMethodStack:
+      spiders are arthropods judgment: descriptive definition
+
+- name: spiders are arthropods judgment instanceOf universal judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - spiders are arthropods judgment
+  range:
+    - universal judgment

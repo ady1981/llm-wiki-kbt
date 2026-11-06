@@ -1,0 +1,60 @@
+# Example from Chapter II of Chelpanov's 1915 textbook (individual concepts):
+# descriptive singular concepts («британский посланник во Франции», «автор
+# „Мёртвых душ“») and proper names («Казбек», «Ньютон», «Рим»); instances of
+# `singular concept`.
+
+- name: the British ambassador in France concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «британский посланник во Франции» — the textbook's example of an individual (singular) concept referring to a single object.
+  description: |
+    - The textbook's individual concepts include «британский посланник во Франции», «высочайшая гора в Америке», «автор „Мёртвых душ“», «эта книга»; individual concepts coincide with representations of single things
+  essentialAttributes:
+    canonicalInstanceName: the British ambassador in France concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Индивидуальными понятиями мы будем называть те понятия, которые относятся к предметам единичным, индивидуальным (в данном случае индивидуальные понятия совпадают с представлениями о единичных вещах), например: «британский посланник во Франции», «высочайшая гора в Америке», «автор „Мёртвых душ“», «эта книга»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 84
+  accidentalAttributes:
+    definitionMethodStack:
+      the British ambassador in France concept: descriptive definition
+
+- name: the British ambassador in France concept instanceOf singular concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the British ambassador in France concept
+  range:
+    - singular concept
+
+- name: Newton concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept expressed by the proper name «Ньютон» — the textbook's example that proper names belong to the singular concepts.
+  description: |
+    - Proper names such as «Казбек», «Ньютон», «Рим» are singular concepts
+  essentialAttributes:
+    canonicalInstanceName: Newton concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "К числу единичных понятий относятся также и собственные имена, например: «Казбек», «Ньютон», «Рим»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 84
+  accidentalAttributes:
+    definitionMethodStack:
+      Newton concept: descriptive definition
+
+- name: Newton concept instanceOf singular concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Newton concept
+  range:
+    - singular concept

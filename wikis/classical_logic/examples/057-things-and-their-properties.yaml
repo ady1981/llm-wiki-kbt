@@ -1,0 +1,62 @@
+# Example from Chapter IV of Chelpanov's 1915 textbook (the categories thing,
+# property, relation): a stone keeps the same form today as yesterday
+# (permanence of a thing); a piece of iron has weight as its property, is
+# red-hot as its state, melts or moves as its process; instances of
+# `substance`.
+
+- name: stone as permanent thing
+  kind: entity
+  schema: NSEntity_schema
+  definition: A stone taken as the textbook's example of a thing (substance) — that which possesses a greater or lesser permanence of form.
+  description: |
+    - A piece of stone possesses today the same form it possessed yesterday, and this permanence seems it will belong to it afterwards; wood and a liquid in a vessel possess such permanence too
+  essentialAttributes:
+    canonicalInstanceName: stone as permanent thing
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Под вещами мы понимаем то, что обладает большим или меньшим постоянством формы. Например, таким постоянством обладают камень, дерево, жидкость в сосуде и т.п. Кусок камня сегодня обладает той же формой, какой он обладал вчера."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 202
+  accidentalAttributes:
+    definitionMethodStack:
+      stone as permanent thing: descriptive definition
+
+- name: stone as permanent thing instanceOf substance
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - stone as permanent thing
+  range:
+    - substance
+
+- name: piece of iron with its properties and states
+  kind: entity
+  schema: NSEntity_schema
+  definition: A piece of iron taken as the bearer of its properties, states and processes — the textbook's example illustrating the category of a thing (substance) as the bearer of what changes in it.
+  description: |
+    - That a piece of iron has a certain weight is its property or quality; that it is red-hot is its state; that it melts or moves is a process, a state
+    - Properties, actions and states are thought as belonging to a thing as their bearer and at the same time as the elements of which the thing consists; quality, action and state are called by the common name of the properties of a thing
+  essentialAttributes:
+    canonicalInstanceName: piece of iron with its properties and states
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: 'Например, то, что кусок железа имеет известную тяжесть, есть его свойство, или качество. Если кусок железа накалён, то это есть его состояние: если кусок железа плавится или движется, то это есть известный процесс, состояние.'
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 204
+  accidentalAttributes:
+    definitionMethodStack:
+      piece of iron with its properties and states: descriptive definition
+
+- name: piece of iron with its properties and states instanceOf substance
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - piece of iron with its properties and states
+  range:
+    - substance

@@ -1,0 +1,61 @@
+# Example from Chapter II of Chelpanov's 1915 textbook (relative and absolute
+# terms): «дом» is absolute (thinking of a house we need think of nothing
+# else), «родители» is relative (it necessarily supposes children); instances
+# of `absolute concept` and `relative concept`.
+
+- name: house concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «дом» — the textbook's example of an absolute term, whose meaning contains no relation to anything else.
+  description: |
+    - Thinking of a house, we can think of nothing else; an absolute term does not force us to think of any other things besides those it designates
+  essentialAttributes:
+    canonicalInstanceName: house concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, термин «дом» есть термин абсолютный. Мысля о доме, мы можем не думать ни о чём другом."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 118
+  accidentalAttributes:
+    definitionMethodStack:
+      house concept: descriptive definition
+
+- name: house concept instanceOf absolute concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - house concept
+  range:
+    - absolute concept
+
+- name: parents concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «родители» — the textbook's example of a relative term, which besides its own object necessarily supposes the existence of another (children).
+  description: |
+    - One cannot think of parents without at the same time thinking of children; other relative examples are «друг», «компаньон», «партнёр», «сходный», «равный», «близкий», «король»–«подданные», «причина»–«действие», «северный»–«южный»
+    - Each term of such a pair is called correlative to the other
+  essentialAttributes:
+    canonicalInstanceName: parents concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, термин «родители» необходимо предполагает существование детей: нельзя мыслить о родителях без того, чтобы в то же время не мыслить о детях."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 118
+  accidentalAttributes:
+    definitionMethodStack:
+      parents concept: descriptive definition
+
+- name: parents concept instanceOf relative concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - parents concept
+  range:
+    - relative concept

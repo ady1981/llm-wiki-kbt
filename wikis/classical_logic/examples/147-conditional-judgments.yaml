@@ -1,0 +1,62 @@
+# Example from Chapter VIII of Chelpanov's 1915 textbook (conditional
+# judgments): «если дождь пойдёт, то почва будет мокрая» and «если луна
+# становится между солнцем и землёю, то солнце затмевается» — the condition
+# posited in one judgment makes the subject-predicate relation of the other
+# conditional; instances of `conditional judgment`.
+
+- name: if rain falls the soil will be wet judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The conditional judgment «если дождь пойдёт, то почва будет мокрая» — the textbook's example in which the predicate can be ascribed to the subject only on condition that the first judgment is admitted true.
+  description: |
+    - The scheme of conditional judgments is «Если A есть B, то C есть D»; the first judgment is the ground (antecedens, предыдущее), the second the consequence (consequens, последующее)
+    - Related wiki entities: `antecedent`, `consequent`
+  essentialAttributes:
+    canonicalInstanceName: if rain falls the soil will be wet judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Пример условного суждения: «если дождь пойдёт, то почва будет мокрая». Здесь во втором суждении сказуемое может быть приписано подлежащему при условии допущения истинности первого суждения."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 613
+  accidentalAttributes:
+    definitionMethodStack:
+      if rain falls the soil will be wet judgment: descriptive definition
+
+- name: if rain falls the soil will be wet judgment instanceOf conditional judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - if rain falls the soil will be wet judgment
+  range:
+    - conditional judgment
+
+- name: if the moon comes between the sun and the earth the sun is eclipsed judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The conditional judgment «если луна становится между солнцем и землёю, то солнце затмевается» — the textbook's second example showing that the condition makes the relation between subject and predicate conditional rather than categorical.
+  description: |
+    - In conditional judgments the two component judgments stand to each other in the relation of ground to consequence
+  essentialAttributes:
+    canonicalInstanceName: if the moon comes between the sun and the earth the sun is eclipsed judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Другой пример условного суждения: «если луна становится между солнцем и землёю, то солнце затмевается»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 613
+  accidentalAttributes:
+    definitionMethodStack:
+      if the moon comes between the sun and the earth the sun is eclipsed judgment: descriptive definition
+
+- name: if the moon comes between the sun and the earth the sun is eclipsed judgment instanceOf conditional judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - if the moon comes between the sun and the earth the sun is eclipsed judgment
+  range:
+    - conditional judgment

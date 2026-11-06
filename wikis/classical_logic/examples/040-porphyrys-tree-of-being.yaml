@@ -1,0 +1,63 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (Porphyry's tree):
+# «бытие» contains corporeal and incorporeal being, body contains organisms
+# and inanimate bodies, organisms contain sensitive and non-sensitive
+# (plants), sensitive organisms contain rational and non-rational beings;
+# «бытие» is the summum genus and «человек» the infima species; instances of
+# `Porphyry's tree` and `summum genus`.
+
+- name: Porphyry's tree of being
+  kind: entity
+  schema: NSEntity_schema
+  definition: The scheme of Porphyry (233–304) descending from «бытие» through «телесное бытие»/«бестелесное бытие», body, organism, sensitive organisms to rational and non-rational beings — the textbook's illustration of the relations between concepts embracing one another.
+  description: |
+    - «Бытие» is the highest genus, a summum genus, which cannot be a species of another genus; «человек» is the lowest species, an infima species, whose volume contains no smaller concepts but only single individuals; the nearest higher class of a species is its proximum genus
+    - The same relations can be depicted by placing the circles of narrower concepts inside the circles of wider ones
+  essentialAttributes:
+    canonicalInstanceName: Porphyry's tree of being
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Эта схема называется «деревом Порфирия». В понятие «бытия» (т.е. того, что вообще существует) входит понятие «телесного бытия» и «бестелесного бытия». Тело содержит в своём объёме одушевлённое тело, или организм, и неодушевлённое тело."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 162
+  accidentalAttributes:
+    definitionMethodStack:
+      Porphyry's tree of being: descriptive definition
+
+- name: Porphyry's tree of being instanceOf Porphyry's tree
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Porphyry's tree of being
+  range:
+    - Porphyry's tree
+
+- name: being as summum genus
+  kind: entity
+  schema: NSEntity_schema
+  definition: «Бытие» taken as the highest genus of Porphyry's tree, which cannot be a species of any higher genus — the textbook's instance of a summum genus.
+  description: |
+    - Man stands at the opposite end of the tree as the infima species whose volume contains only individuals
+  essentialAttributes:
+    canonicalInstanceName: being as summum genus
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Бытие есть высший род, который уже не может быть видом для другого рода. Такой род называется summum genus; человек — это низший вид.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 166
+  accidentalAttributes:
+    definitionMethodStack:
+      being as summum genus: descriptive definition
+
+- name: being as summum genus instanceOf summum genus
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - being as summum genus
+  range:
+    - summum genus

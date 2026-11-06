@@ -1,0 +1,64 @@
+# Review question of Chapter XXIV of Chelpanov's 1915 textbook: «Что такое
+# приблизительные обобщения и чем они отличаются от индукции?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 24 approximate generalizations question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXIV review question of the 1915 textbook: «Что такое приблизительные обобщения и чем они отличаются от индукции?»'
+  description: |
+    - A repetition question of Chapter XXIV «О приблизительных обобщениях и об аналогии», section «Приблизительные обобщения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 24 approximate generalizations question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое приблизительные обобщения и чем они отличаются от индукции?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2345
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 24 approximate generalizations question: descriptive definition
+
+- name: chapter 24 approximate generalizations question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 24 approximate generalizations question
+  range:
+    - problem
+
+- name: chapter 24 approximate generalizations answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXIV review question «Что такое приблизительные обобщения и чем они отличаются от индукции?»: approximate generalizations are judgments or assertions true of the majority of things of a given class, expressed by judgments of the form «Большинство S суть P»; unlike induction they are used precisely where the causal connection of phenomena cannot be precisely determined, and they lack the necessity and universality of inductive laws.'
+  description: |
+    - Examples: «бром успокаивает нервы», «люди образованные в большинстве случаев менее склонны к пороку», «англичане предприимчивы, французы легко возбудимы»
+    - A significant part of science consists of approximate generalizations, and in the political and social sciences they can be used as if they were universal; induction proper aims at laws holding of all cases
+    - Related wiki entities: `approximate generalization`, `inductive argument`, `probability`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 24 approximate generalizations answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Приблизительные обобщения суть умозаключения или утверждения, справедливые относительно большинства вещей данного класса... Это происходит потому, что явления жизни слишком сложны для того, чтобы мы могли найти какие-нибудь точные законы, а поэтому нам приходится довольствоваться приблизительными обобщениями."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2311
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 24 approximate generalizations answer: descriptive definition
+
+- name: chapter 24 approximate generalizations answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 24 approximate generalizations answer
+  range:
+    - solution

@@ -1,0 +1,35 @@
+# Example from Chapter XXIII of Chelpanov's 1915 textbook (artificial
+# classification): Linnaeus divided the plant kingdom into 24 classes by the
+# number, attachment and fusion of stamens, so that closely related grasses
+# fell into different classes while the oak and a sedge fell into one;
+# instance of `artificial classification`.
+
+- name: Linnaean classification of plants
+  kind: entity
+  schema: NSEntity_schema
+  definition: Linnaeus' system dividing the whole plant kingdom into 24 classes on the basis of the number of stamens, their attachment and their fusion — the textbook's example of an artificial classification.
+  description: |
+    - Because the basis is a more or less accidental feature, in the Linnaean classification very related groups of plants, such as the grasses, fall into different and very dissimilar classes, while very dissimilar plants, such as the oak and one species of sedge, are united in one class
+    - Another example: the family of the Labiatae is characterized by a four-angled stem, opposite leaves, a two-lipped gaping corolla and four stamens, but the sage has all these features with only two stamens — by an artificial classification it must be placed in another family, though its kinship with the Labiatae is beyond doubt
+    - Related wiki entities: `artificial classification`, `natural classification`, `classification`
+  essentialAttributes:
+    canonicalInstanceName: Linnaean classification of plants
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Так, например, известная Линнеевская система классификации растений может служить примером искусственной классификации. Шведский ботаник Линней разделил всё растительное царство на 24 класса на основании числа тычинок, их прикрепления, срастания между собой и т.п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2287
+  accidentalAttributes:
+    definitionMethodStack:
+      Linnaean classification of plants: descriptive definition
+
+- name: Linnaean classification of plants instanceOf artificial classification
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Linnaean classification of plants
+  range:
+    - artificial classification

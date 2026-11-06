@@ -1,0 +1,60 @@
+# Example from Chapter IX of Chelpanov's 1915 textbook (judgments I and their
+# distribution): «некоторые книги полезны» — intersecting circles with the
+# common part shaded; «некоторые животные суть позвоночные» — P inside S;
+# neither term is distributed; instances of `particular affirmative judgment`.
+
+- name: some books are useful judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The particular affirmative judgment «некоторые книги полезны» — the textbook's example of a judgment I in which a part of the class S coincides with the class P, so the circles of S and P intersect.
+  description: |
+    - The part of S about which P is affirmed is shaded in the diagram; from the judgment we learn nothing about the whole class of books nor about the whole volume of useful things, so in I judgments neither the subject nor the predicate is distributed
+  essentialAttributes:
+    canonicalInstanceName: some books are useful judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём частно-утвердительное суждение «некоторые книги полезны». В этом суждении часть класса S входит в объём класса P, т.е. совпадает с классом P."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 675
+  accidentalAttributes:
+    definitionMethodStack:
+      some books are useful judgment: descriptive definition
+
+- name: some books are useful judgment instanceOf particular affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some books are useful judgment
+  range:
+    - particular affirmative judgment
+
+- name: some animals are vertebrates judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The particular affirmative judgment «некоторые животные суть позвоночные» — the textbook''s example of an I judgment symbolized differently: the concept «позвоночные» is subordinated to «животные», so P is drawn as a part inside the circle of S.'
+  description: |
+    - The diagram shows that from S (animals) a part is singled out which is P (vertebrates); the part under consideration is shaded
+  essentialAttributes:
+    canonicalInstanceName: some animals are vertebrates judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём пример: «некоторые животные суть позвоночные». Если мы станем рассматривать объёмы понятий «животные» и «позвоночные», то увидим, что последнее понятие подчинено первому, т.е. в объём понятия «животные» входит как часть понятие «позвоночные»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 681
+  accidentalAttributes:
+    definitionMethodStack:
+      some animals are vertebrates judgment: descriptive definition
+
+- name: some animals are vertebrates judgment instanceOf particular affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some animals are vertebrates judgment
+  range:
+    - particular affirmative judgment

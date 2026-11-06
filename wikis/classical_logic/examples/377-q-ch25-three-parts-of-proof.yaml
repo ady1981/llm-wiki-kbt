@@ -1,0 +1,63 @@
+# Review question of Chapter XXV of Chelpanov's 1915 textbook: «Какие три
+# части отличаем мы в доказательстве?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 25 three parts of proof question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXV review question of the 1915 textbook: «Какие три части отличаем мы в доказательстве?»'
+  description: |
+    - A repetition question of Chapter XXV «О доказательстве, методе и системе», section «Определение доказательства»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 25 three parts of proof question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие три части отличаем мы в доказательстве?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2389
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 three parts of proof question: descriptive definition
+
+- name: chapter 25 three parts of proof question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 three parts of proof question
+  range:
+    - problem
+
+- name: chapter 25 three parts of proof answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXV review question «Какие три части отличаем мы в доказательстве?»: 1) the position to be proved, or thesis; 2) the grounds of the proof, or arguments — that by which the thesis is proved or made evident; 3) the form of the proof, or the way in which the thesis is derived from the arguments.'
+  description: |
+    - The thesis corresponds to the conclusion in a syllogism, the arguments correspond to the premises, and the form of the proof is the logical scheme by which the conclusion is drawn
+    - Example: to prove «железо плавко» one uses the arguments «все металлы плавки» and «железо есть металл» and builds the syllogism
+    - Related wiki entities: `thesis`, `argument`, `premise`, `conclusion`, `proof`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 25 three parts of proof answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Во всяком доказательстве мы различаем три части: 1) доказываемое положение, или тезис; это именно то, что должно быть доказано или сделано очевидным; 2) основы доказательства, или аргументы... 3) форма доказательства, или способ, каким тезис выводится из аргументов."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2359
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 three parts of proof answer: descriptive definition
+
+- name: chapter 25 three parts of proof answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 three parts of proof answer
+  range:
+    - solution

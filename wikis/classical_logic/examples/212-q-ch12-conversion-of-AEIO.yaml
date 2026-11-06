@@ -1,0 +1,64 @@
+# Review question of Chapter XII of Chelpanov's 1915 textbook: «Как
+# обращаются суждения A, E, O, I?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 12 conversion of AEIO question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XII review question of the 1915 textbook: «Как обращаются суждения A, E, O, I?»'
+  description: |
+    - A repetition question of Chapter XII «О непосредственных умозаключениях», section «III. Обращение (conversio)»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 12 conversion of AEIO question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как обращаются суждения A, E, O, I?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 981
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 conversion of AEIO question: descriptive definition
+
+- name: chapter 12 conversion of AEIO question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 conversion of AEIO question
+  range:
+    - problem
+
+- name: chapter 12 conversion of AEIO answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XII review question «Как обращаются суждения A, E, O, I?»: A converts into I by limitation (simply only when subject and predicate are equipollent), I converts purely, E converts purely, and O is not convertible at all.'
+  description: |
+    - «Все птицы суть животные» converts only into «некоторые животные суть птицы», because in an A judgment the predicate is undistributed; «все обезьяны суть четверорукие» converts simply into «все четверорукие суть обезьяны» because the terms are equipollent
+    - «Некоторые металлы драгоценны» → «некоторые драгоценные вещества суть металлы»; «ни один честный свидетель не подкуплен» → «ни один подкупленный человек не есть честный свидетель»
+    - O is inconvertible: «некоторые люди не суть богаты» would give «все богатые не суть люди», in which the predicate would be distributed although it was undistributed in the original; the predicate of the converted negative judgment must be distributed
+    - Related wiki entities: `conversion by limitation`, `simple conversion`, `distribution of terms`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 12 conversion of AEIO answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Поэтому суждение «все птицы суть животные» обращается в суждение «некоторые животные суть птицы»... Суждение I обращается чисто... Суждение E обращается также чисто... Частно-отрицательное суждение вообще не обращаемо."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 945
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 conversion of AEIO answer: descriptive definition
+
+- name: chapter 12 conversion of AEIO answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 conversion of AEIO answer
+  range:
+    - solution

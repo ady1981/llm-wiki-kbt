@@ -1,0 +1,33 @@
+# Example from Chapter XVI of Chelpanov's 1915 textbook (simple destructive
+# dilemma): «Если бы мы захотели начать войну, то мы должны были бы или
+# сделать заём, или увеличить налоги. Мы не можем сделать ни того, ни другого.
+# Следовательно, мы не можем предпринять войны»; instance of `dilemma`.
+
+- name: war loan taxes simple destructive dilemma
+  kind: entity
+  schema: NSEntity_schema
+  definition: The simple destructive dilemma «Если бы мы захотели начать войну, то мы должны были бы или сделать заём, или увеличить налоги. Мы не можем сделать ни того, ни другого. Следовательно, мы не можем предпринять войны» — the textbook's example of the third form of lemmatic inference.
+  description: |
+    - In this form the minor premise denies the consequences, and therefore the ground is denied as well
+    - Related wiki entities: `conditional-disjunctive syllogism`, `dilemma`
+  essentialAttributes:
+    canonicalInstanceName: war loan taxes simple destructive dilemma
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если бы мы захотели начать войну, то мы должны были бы или сделать заём, или увеличить налоги. Мы не можем сделать ни того, ни другого. Следовательно, мы не можем предпринять войны."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1783
+  accidentalAttributes:
+    definitionMethodStack:
+      war loan taxes simple destructive dilemma: descriptive definition
+
+- name: war loan taxes simple destructive dilemma instanceOf dilemma
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - war loan taxes simple destructive dilemma
+  range:
+    - dilemma

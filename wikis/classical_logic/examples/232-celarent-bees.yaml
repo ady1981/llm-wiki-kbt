@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Celarent, figure 1):
+# «Ни одно насекомое не имеет более трёх пар ножек. Пчёлы суть насекомые.
+# Пчёлы не имеют более трёх пар ножек» — EAE; instance of
+# `categorical syllogism` and `first figure`.
+
+- name: bees three pairs of legs Celarent syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Celarent syllogism «Ни одно насекомое не имеет более трёх пар ножек (E). Пчёлы суть насекомые (A). Пчёлы не имеют более трёх пар ножек (E)» — the textbook's illustration of the mood Celarent of the first figure.
+  description: |
+    - Celarent means the EAE mood of figure 1; the initial C marks the moods reducible to it (Cesare, Camestres, Camenes)
+    - Related wiki entities: `syllogism mood`, `first figure`
+  essentialAttributes:
+    canonicalInstanceName: bees three pairs of legs Celarent syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Celarent. E: Ни одно насекомое не имеет более трёх пар ножек. A: Пчёлы суть насекомые. E: Пчёлы не имеют более трёх пар ножек."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1272
+  accidentalAttributes:
+    definitionMethodStack:
+      bees three pairs of legs Celarent syllogism: descriptive definition
+
+- name: bees three pairs of legs Celarent syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - bees three pairs of legs Celarent syllogism
+  range:
+    - categorical syllogism
+
+- name: bees three pairs of legs Celarent syllogism instanceOf first figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - bees three pairs of legs Celarent syllogism
+  range:
+    - first figure

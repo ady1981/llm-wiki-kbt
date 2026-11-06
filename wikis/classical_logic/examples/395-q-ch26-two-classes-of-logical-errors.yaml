@@ -1,0 +1,63 @@
+# Review question of Chapter XXVI of Chelpanov's 1915 textbook: «На какие два
+# класса делятся логические ошибки?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 26 two classes of logical errors question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXVI review question of the 1915 textbook: «На какие два класса делятся логические ошибки?»'
+  description: |
+    - A repetition question of Chapter XXVI «О логических ошибках»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 26 two classes of logical errors question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: На какие два класса делятся логические ошибки?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2437
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 two classes of logical errors question: descriptive definition
+
+- name: chapter 26 two classes of logical errors question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 two classes of logical errors question
+  range:
+    - problem
+
+- name: chapter 26 two classes of logical errors answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXVI review question «На какие два класса делятся логические ошибки?»: 1) logical errors in the proper sense — errors consisting in the incorrectness of the logical process; 2) errors arising from the incorrectness of the verbal expression of thought — errors consisting in an incorrect expression.'
+  description: |
+    - Logical errors may concern each part of the proof — the thesis, the grounds (arguments) and the form of the proof
+    - The errors of the first class are named according to the part of the proof affected; homonymia is the textbook's example of the second class
+    - Related wiki entities: `logical error`, `homonymia error`, `proof`, `thesis`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 26 two classes of logical errors answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Обыкновенно принято логические ошибки делить на две группы: на ошибки логические в собственном смысле и ошибки, происходящие вследствие неправильности в словесном выражении мысли. В первом случае ошибка заключается в неправильности логического процесса, во втором случае – в неправильности выражения."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2393
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 two classes of logical errors answer: descriptive definition
+
+- name: chapter 26 two classes of logical errors answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 two classes of logical errors answer
+  range:
+    - solution

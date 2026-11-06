@@ -1,0 +1,60 @@
+# Example from Chapter II of Chelpanov's 1915 textbook (general concepts):
+# «растение», «животное», «газ», «двигатель», «поступок», «движение»,
+# «красота», «гнев», «чувство» are class (general) concepts; instances of
+# `general concept`.
+
+- name: plant concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «растение» — the textbook's example of a general (class) concept referring to a group or class of similar objects and phenomena.
+  description: |
+    - The textbook lists «растение», «животное», «газ», «двигатель», «поступок», «движение», «красота», «гнев», «чувство» as general or class concepts
+  essentialAttributes:
+    canonicalInstanceName: plant concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Понятия, которые относятся к группе или классу предметов или явлений, имеющих известное сходство между собой, называются общими понятиями или классовыми понятиями.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 84
+  accidentalAttributes:
+    definitionMethodStack:
+      plant concept: descriptive definition
+
+- name: plant concept instanceOf general concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - plant concept
+  range:
+    - general concept
+
+- name: beauty concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «красота» — the textbook's example showing that general concepts cover not only things but also phenomena, actions and feelings.
+  description: |
+    - «красота», «гнев», «чувство» stand in the textbook's list of general concepts beside «растение», «животное», «газ», «двигатель»
+  essentialAttributes:
+    canonicalInstanceName: beauty concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, понятия «растение», «животное», «газ», «двигатель», «поступок», «движение», «красота», «гнев», «чувство» и т.п. суть понятия классовые или общие."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 84
+  accidentalAttributes:
+    definitionMethodStack:
+      beauty concept: descriptive definition
+
+- name: beauty concept instanceOf general concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - beauty concept
+  range:
+    - general concept

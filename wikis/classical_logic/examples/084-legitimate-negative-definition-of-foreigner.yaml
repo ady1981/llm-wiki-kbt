@@ -1,0 +1,33 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (legitimate negative
+# definition): «чужестранец» — a man not belonging to the given country — is
+# admissible because the defined concept itself has a negative character;
+# instance of `definition`.
+
+- name: foreigner definition
+  kind: entity
+  schema: NSEntity_schema
+  definition: The definition «чужестранец — это человек, не принадлежащий к данной стране» — the textbook's example that a negative definition may be used when the definiendum itself has a negative character.
+  description: |
+    - Negative definitions as such do not disclose the content of the concept and leave it indefinite, so they are admissible only for concepts that are themselves negative
+    - Related wiki entities: `rule against negative definition`, `negative concept`
+  essentialAttributes:
+    canonicalInstanceName: foreigner definition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Отрицательные определения могут быть употребляемы только тогда, когда определяемое понятие имеет отрицательный характер. Например, «чужестранец» — это человек, не принадлежащий к данной стране, и т. д."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 308
+  accidentalAttributes:
+    definitionMethodStack:
+      foreigner definition: genus differentia definition
+
+- name: foreigner definition instanceOf definition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - foreigner definition
+  range:
+    - definition

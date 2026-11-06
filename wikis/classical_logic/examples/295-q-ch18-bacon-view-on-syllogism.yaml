@@ -1,0 +1,62 @@
+# Review task of Chapter XVIII of Chelpanov's 1915 textbook: «Изложите взгляд
+# Бэкона.» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 18 Bacon view on syllogism task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVIII review task of the 1915 textbook: «Изложите взгляд Бэкона.»'
+  description: |
+    - A repetition task of Chapter XVIII «Силлогизм и его значение», section «Бэкон»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 18 Bacon view on syllogism task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Изложите взгляд Бэкона.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2031
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 18 Bacon view on syllogism task: descriptive definition
+
+- name: chapter 18 Bacon view on syllogism task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 18 Bacon view on syllogism task
+  range:
+    - problem
+
+- name: chapter 18 Bacon view on syllogism answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVIII review task «Изложите взгляд Бэкона»: Bacon doubted that the syllogism can be the instrument of scientific cognition — the syllogism consists of judgments, judgments consist of concepts, and concepts are the result of generalization, so if concepts are formed inexacty the syllogism will be inexact too; therefore the chief means of scientific cognition is not the syllogism but induction, by which concepts are obtained.'
+  description: |
+    - On Bacon's view the most important thing in scientific cognition is the process of forming concepts, which is the work of induction
+    - Related wiki entities: `syllogism`, `inductive argument`, `concept`, `generalization of concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 18 Bacon view on syllogism answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Но такое значение силлогизма подверг сомнению английский философ Бэкон, который находил, что силлогизм не может быть орудием научного познания... Поэтому в научном познании самым главным является процесс образования понятий. Вследствие этого не силлогизм есть главное орудие познания, а индукция, при помощи которой получаются понятия."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1995
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 18 Bacon view on syllogism answer: descriptive definition
+
+- name: chapter 18 Bacon view on syllogism answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 18 Bacon view on syllogism answer
+  range:
+    - solution

@@ -1,0 +1,61 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (techniques replacing
+# definitions, 2. description): Gogol's description of the Dnieper and
+# Karamzin's description of the Rhine Falls acquaint the reader with
+# individual objects by listing their features as exactly and fully as
+# possible; instances of `description`.
+
+- name: Gogol's description of the Dnieper
+  kind: entity
+  schema: NSEntity_schema
+  definition: Gogol's description of the Dnieper — the textbook's example of description (описание) as a technique replacing definition, used for acquaintance with individual objects.
+  description: |
+    - Description lists, as exactly and fully as possible, the features of an individual thing or of properties belonging to a thing; in botany the structure of a flower and the process of pollination are described, in chemistry a reaction is described
+  essentialAttributes:
+    canonicalInstanceName: Gogol's description of the Dnieper
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Описание употребляется при ознакомлении с индивидуальными предметами или при ознакомлении со свойствами, принадлежащими какой-либо вещи. В таком случае приводятся возможно точно и полно признаки этой вещи, например описание Днепра у Гоголя, Рейнского водопада у Карамзина и т.п.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 318
+  accidentalAttributes:
+    definitionMethodStack:
+      Gogol's description of the Dnieper: descriptive definition
+
+- name: Gogol's description of the Dnieper instanceOf description
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Gogol's description of the Dnieper
+  range:
+    - description
+
+- name: Karamzin's description of the Rhine Falls
+  kind: entity
+  schema: NSEntity_schema
+  definition: Karamzin's description of the Rhine Falls — the textbook's second example of description as a technique replacing definition.
+  description: |
+    - Like Gogol's Dnieper, it acquaints the reader with an individual object through its features rather than through a genus and a specific difference
+  essentialAttributes:
+    canonicalInstanceName: Karamzin's description of the Rhine Falls
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В таком случае приводятся возможно точно и полно признаки этой вещи, например описание Днепра у Гоголя, Рейнского водопада у Карамзина и т.п.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 318
+  accidentalAttributes:
+    definitionMethodStack:
+      Karamzin's description of the Rhine Falls: descriptive definition
+
+- name: Karamzin's description of the Rhine Falls instanceOf description
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Karamzin's description of the Rhine Falls
+  range:
+    - description

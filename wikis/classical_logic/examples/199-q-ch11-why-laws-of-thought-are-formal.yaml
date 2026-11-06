@@ -1,0 +1,62 @@
+# Review question of Chapter XI of Chelpanov's 1915 textbook: «Почему законы
+# мышления называют формальными законами?» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 11 why laws of thought are formal question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XI review question of the 1915 textbook: «Почему законы мышления называют формальными законами?»'
+  description: |
+    - A repetition question of Chapter XI «О законах мышления», section «Формальный характер законов мышления»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 11 why laws of thought are formal question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Почему законы мышления называют формальными законами?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 875
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 why laws of thought are formal question: descriptive definition
+
+- name: chapter 11 why laws of thought are formal question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 why laws of thought are formal question
+  range:
+    - problem
+
+- name: chapter 11 why laws of thought are formal answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XI review question «Почему законы мышления называют формальными законами?»: because they do not concern the content of thought — their assertion holds of every representation and every judgment whatsoever.'
+  description: |
+    - The law of identity does not indicate which representations, concepts or judgments must remain identical; the law of contradiction does not indicate which thoughts must not contradict themselves; the law of excluded middle says nothing about which particular contradicting judgments admit no third — just as algebraic formulas do not show to which numbers they apply and therefore admit any numbers and magnitudes
+    - Related wiki entities: `logical law`, `logical form`, `law of identity`, `law of contradiction`, `law of excluded middle`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 11 why laws of thought are formal answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Эти законы называются также формальными законами мысли, потому что они не касаются содержания мысли.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 871
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 why laws of thought are formal answer: descriptive definition
+
+- name: chapter 11 why laws of thought are formal answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 why laws of thought are formal answer
+  range:
+    - solution

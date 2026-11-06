@@ -1,0 +1,95 @@
+# Example from Chapter XXII of Chelpanov's 1915 textbook (hypothesis and its
+# verification): the hypothesis of universal gravitation — «все тела
+# притягиваются друг к другу с силой, зависящею от их масс и от расстояния
+# между ними»; its first consequence, the falling of bodies, and its second
+# consequence, the Moon's motion, both agree with the facts; instances of
+# `scientific hypothesis` and `hypothesis verification`.
+
+- name: universal gravitation hypothesis
+  kind: entity
+  schema: scientific_hypothesis_schema
+  definition: The hypothesis «все тела притягиваются друг к другу с силой, зависящею от их масс и от расстояния между ними» — the textbook's example of the procedure and verification of a hypothesis.
+  description: |
+    - The three stages of a hypothesis: 1) we make a certain supposition; 2) we derive one or several consequences from it; 3) we see whether these consequences correspond to reality or to other proved propositions — their agreement is the proof of the hypothesis
+    - Its first consequence — all bodies fall to the earth — required refuting Aristotle's view that some things are light by nature: the half-pound weight rises on the scales and the cork in water is pushed up, yet both strive downward like a body that pulls them down more strongly; steam and smoke rise only because they are lighter than the surrounding air, and they too obey gravitation
+    - Related wiki entities: `scientific hypothesis`, `hypothesis`, `law of nature`, `causality`
+  essentialAttributes:
+    isFalsifiable: true
+    canonicalInstanceName: universal gravitation hypothesis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Как известно, согласно гипотезе тяготения, «все тела притягиваются друг к другу с силой, зависящею от их масс и от расстояния между ними»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2241
+  accidentalAttributes:
+    definitionMethodStack:
+      universal gravitation hypothesis: descriptive definition
+
+- name: universal gravitation hypothesis instanceOf scientific hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - universal gravitation hypothesis
+  range:
+    - scientific hypothesis
+
+- name: falling bodies verification of the gravitation hypothesis
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The verification of the hypothesis of universal gravitation through its first consequence — that all bodies fall to the earth — confirmed by the facts: the half-pound weight rising on the scales and the cork rising in water are pushed up by a body striving downward more strongly, and steam and smoke rise only being lighter than the air.'
+  description: |
+    - The apparent counter-examples of flame, smoke and water vapour rising upward had led Aristotle to suppose that some things are light by nature and strive upward; Newton showed that all bodies, including the so-called light ones, strive to fall to the earth and fully obey the law of gravitation
+    - Related wiki entities: `hypothesis verification`, `scientific hypothesis`, `law of nature`
+  essentialAttributes:
+    canonicalInstanceName: falling bodies verification of the gravitation hypothesis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Таким образом, если мы предположим, что все тела притягивают друг друга, то из этого предположения должно следовать, что все тела должны падать на землю, и действительно, этот вывод из допущенного предположения согласуется с фактами: все тела стремятся падать на землю."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2243
+  accidentalAttributes:
+    definitionMethodStack:
+      falling bodies verification of the gravitation hypothesis: descriptive definition
+
+- name: falling bodies verification of the gravitation hypothesis instanceOf hypothesis verification
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - falling bodies verification of the gravitation hypothesis
+  range:
+    - hypothesis verification
+
+- name: moon motion verification of the gravitation hypothesis
+  kind: entity
+  schema: NSEntity_schema
+  definition: The verification of the hypothesis of universal gravitation through its second consequence — that the Moon must strive to fall to the Earth while centrifugal force makes it fly along the tangent to its orbit; Newton computed that the Moon must traverse exactly the path it actually traverses, and that the planets must revolve around the Sun as they do.
+  description: |
+    - Both consequences — the falling of bodies and the motion of the heavenly bodies — correspond to reality, so the hypothesis agrees with the facts, explains them and is proved by them
+    - Related wiki entities: `hypothesis verification`, `scientific hypothesis`, `law of nature`
+  essentialAttributes:
+    canonicalInstanceName: moon motion verification of the gravitation hypothesis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Ньютон при помощи вычисления показал, что если сила тяготения такова, какой он её считает, то Луна должна совершать путь около Земли как раз именно тот, который она в действительности совершает. Он показал также, что планеты должны вращаться около Солнца так, как они это делают."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2245
+  accidentalAttributes:
+    definitionMethodStack:
+      moon motion verification of the gravitation hypothesis: descriptive definition
+
+- name: moon motion verification of the gravitation hypothesis instanceOf hypothesis verification
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - moon motion verification of the gravitation hypothesis
+  range:
+    - hypothesis verification

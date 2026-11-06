@@ -1,0 +1,42 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (cognitive value of
+# figure 2): against the claim that a tested gas is oxygen, pointing to a
+# feature of oxygen absent in the gas refutes it — «Кислород поддерживает
+# горение. Этот газ не поддерживает горения. Этот газ не есть кислород»;
+# instance of `categorical syllogism` and `second figure`.
+
+- name: gas not oxygen figure 2 syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The syllogism «Кислород поддерживает горение (A). Этот газ не поддерживает горения (E). Этот газ не есть кислород (E)» — the textbook's example of the cognitive use of figure 2, which rejects false subsumptions.
+  description: |
+    - When someone claims a tested gas is oxygen, it suffices to point to a feature belonging to oxygen but absent in the gas to be convinced it is not oxygen; figure 2 rejects false subsumptions because one of its premises is negative
+    - Related wiki entities: `second figure`, `syllogism mood`
+  essentialAttributes:
+    canonicalInstanceName: gas not oxygen figure 2 syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, кто-нибудь утверждает относительно испытуемого газа, что он есть кислород. Нам стоит указать на какой-нибудь присущий кислороду признак, который не присущ испытуемому газу, для того чтобы убедиться в том, что это не есть кислород."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1414
+  accidentalAttributes:
+    definitionMethodStack:
+      gas not oxygen figure 2 syllogism: descriptive definition
+
+- name: gas not oxygen figure 2 syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - gas not oxygen figure 2 syllogism
+  range:
+    - categorical syllogism
+
+- name: gas not oxygen figure 2 syllogism instanceOf second figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - gas not oxygen figure 2 syllogism
+  range:
+    - second figure

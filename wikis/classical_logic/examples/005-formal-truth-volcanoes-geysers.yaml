@@ -1,0 +1,33 @@
+# Example from Chapter I of Chelpanov's 1915 textbook (formal vs material
+# truth): the conclusion «все гейзеры суть горы» follows necessarily from the
+# two given propositions (formally true) but does not correspond to reality
+# (materially false); instance of `categorical syllogism`.
+
+- name: geysers are mountains syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The inference from «все вулканы суть горы» and «все гейзеры суть вулканы» to «все гейзеры суть горы» — the textbook's example of a conclusion that is formally true but materially false.
+  description: |
+    - The conclusion is formally true because it follows necessarily from the two given propositions; it is materially false because geysers are not mountains
+    - The example shows that a formally true inference can be materially false, grounding the distinction between the formal and the material criteria of truth
+  essentialAttributes:
+    canonicalInstanceName: geysers are mountains syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Из этих двух положений с необходимостью следует, что «все гейзеры суть горы». Это заключение формально истинно, потому что оно с необходимостью следует из двух данных положений, но материально оно ложно, потому что оно не соответствует действительности; гейзеры не суть горы.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 54
+  accidentalAttributes:
+    definitionMethodStack:
+      geysers are mountains syllogism: descriptive definition
+
+- name: geysers are mountains syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - geysers are mountains syllogism
+  range:
+    - categorical syllogism

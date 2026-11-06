@@ -1,0 +1,35 @@
+# Example from Chapter XIII of Chelpanov's 1915 textbook (illicit minor
+# process): «Все преступники заслуживают наказания. Некоторые англичане суть
+# преступники. → Все англичане заслуживают наказания» — «англичане» is taken
+# in the conclusion in its whole volume though it was undistributed in the
+# premise; instance of `illicit process`.
+
+- name: englishmen deserve punishment illicit minor case
+  kind: entity
+  schema: NSEntity_schema
+  definition: The invalid syllogism «Все преступники заслуживают наказания. Некоторые англичане суть преступники. Следовательно, все англичане заслуживают наказания» — the textbook's example of the illicit minor process (недозволительное расширение меньшего термина).
+  description: |
+    - The error arises because «англичане» is taken in the conclusion in its whole volume while in the premise it was not; the correct conclusion would be «некоторые англичане заслуживают наказания»
+    - The fourth rule of the syllogism: terms not taken in the premises in their whole volume cannot be taken in the conclusion in their whole volume
+    - Related wiki entities: `illicit process`, `rule of term extension`, `distribution of terms`
+  essentialAttributes:
+    canonicalInstanceName: englishmen deserve punishment illicit minor case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Все преступники заслуживают наказания. Некоторые англичане суть преступники. Все англичане заслуживают наказания. Очевидная ошибка в этом силлогизме получается вследствие того, что мы в заключении термин «англичане» берём во всём объёме, между тем как в посылке этот термин взят не во всём объёме."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1085
+  accidentalAttributes:
+    definitionMethodStack:
+      englishmen deserve punishment illicit minor case: descriptive definition
+
+- name: englishmen deserve punishment illicit minor case instanceOf illicit process
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - englishmen deserve punishment illicit minor case
+  range:
+    - illicit process

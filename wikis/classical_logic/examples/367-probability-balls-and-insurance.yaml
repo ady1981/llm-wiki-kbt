@@ -1,0 +1,63 @@
+# Example from Chapter XXIV of Chelpanov's 1915 textbook (calculation of
+# probability): a box with 3 white and 1 black balls gives probability 3/4 for
+# a white ball, 1/4 for a black one, 4 white balls give 4/4 = 1, certainty;
+# statistics determine the probability of death for life insurance; instances
+# of `probability calculation`.
+
+- name: drawing balls from a box probability calculation
+  kind: entity
+  schema: NSEntity_schema
+  definition: The calculation of the probability of drawing a white ball from a box containing 3 white and 1 black balls — 3/4, with 1/4 for the black ball — and of drawing a white ball from a box with four white balls — 4/4 = 1, which is certainty — the textbook's example of the calculation of probability.
+  description: |
+    - To determine the degree of probability we count the favorable and unfavorable cases; the degree expressed by 1 is certainty
+    - Related wiki entities: `probability calculation`, `probability`
+  essentialAttributes:
+    canonicalInstanceName: drawing balls from a box probability calculation
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Предположим, что число белых шаров будет 3, а число чёрных 1, тогда вероятность, что мы вынем белый шар, будет равна 3/4... Если в ящике находятся четыре белых шара, то вероятность, что будет вынут белый шар, будет выражаться числом 4/4 = 1. Степень вероятности, выражаемая 1, есть достоверность."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2327
+  accidentalAttributes:
+    definitionMethodStack:
+      drawing balls from a box probability calculation: descriptive definition
+
+- name: drawing balls from a box probability calculation instanceOf probability calculation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - drawing balls from a box probability calculation
+  range:
+    - probability calculation
+
+- name: life insurance mortality statistics
+  kind: entity
+  schema: NSEntity_schema
+  definition: The determination of the probability of death for a person of a given age in a given locality by statistics — establishing the maximum and minimum of the repetition of the case and taking the mean as the mean probability — the textbook's example of probability calculation where the favorable and unfavorable cases cannot be directly counted; life insurance measures are based on it.
+  description: |
+    - When we cannot determine the relation of favorable and unfavorable cases, we determine the maximum and minimum repetition of the case under consideration, and the mean value gives the mean probability
+    - Related wiki entities: `probability calculation`, `probability`
+  essentialAttributes:
+    canonicalInstanceName: life insurance mortality statistics
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Таким способом статистика определяет степень вероятности смерти для человека известного возраста в известной местности. Па этом вычислении, как известно, основываются мероприятия по страхованию жизни."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2329
+  accidentalAttributes:
+    definitionMethodStack:
+      life insurance mortality statistics: descriptive definition
+
+- name: life insurance mortality statistics instanceOf probability calculation
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - life insurance mortality statistics
+  range:
+    - probability calculation

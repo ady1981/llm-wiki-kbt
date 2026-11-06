@@ -1,0 +1,63 @@
+# Review question of Chapter I of Chelpanov's 1915 textbook: «Какие существуют
+# основные направления в логике?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 1 main directions in logic question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter I review question of the 1915 textbook: «Какие существуют основные направления в логике?»'
+  description: |
+    - A repetition question of Chapter I «Определение и задачи логики», section «История логики и главное направление её»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 1 main directions in logic question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие существуют основные направления в логике?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 70
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 main directions in logic question: descriptive definition
+
+- name: chapter 1 main directions in logic question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 main directions in logic question
+  range:
+    - problem
+
+- name: chapter 1 main directions in logic answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter I review question «Какие существуют основные направления в логике?»: two main directions — the formal direction (Aristotle; the Port-Royal logic «La logique ou l''art de penser», 1662) and the inductive direction (Bacon; its best exponents J. S. Mill and A. Bain).'
+  description: |
+    - The distinction rests on material and formal truth: a proposition is materially true when it corresponds to reality, and formally true when it is derived with certainty from given propositions, i.e. when the way thoughts are connected is correct even if the conclusion does not correspond to reality
+    - Formal logic predominantly studies the parts of logic where the formal criterion of truth applies; inductive logic develops the parts where the material criterion applies
+    - Related wiki entities: `logic`, `deductive argument`, `inductive argument`, `truth`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 1 main directions in logic answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Формальная логика по преимуществу изучает те отделы логики, в которых может быть применяем формальный критерий истинности. Индуктивная логика, в противоположность формальной логике, по преимуществу разрабатывает те отделы, в которых применяется материальный критерий.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 66
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 main directions in logic answer: descriptive definition
+
+- name: chapter 1 main directions in logic answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 main directions in logic answer
+  range:
+    - solution

@@ -1,0 +1,62 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# infima species?» — modeled as a `problem` instance; its answer, grounded in
+# the chapter text, as a `solution` instance.
+
+- name: chapter 3 what is infima species question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое infima species?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Ограничение и обобщение» and the Porphyry's tree passage
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what is infima species question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое infima species?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is infima species question: descriptive definition
+
+- name: chapter 3 what is infima species question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is infima species question
+  range:
+    - problem
+
+- name: chapter 3 what is infima species answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое infima species?»: an infima species is the lowest species, whose volume no longer contains concepts of smaller volume but only single individuals.'
+  description: |
+    - In Porphyry's tree «человек» is such a lowest species; the infima species marks the lower limit of the descent from more general concepts to less general ones (limitation)
+    - Related wiki entities: `infima species`, `species`, `singular concept`, `Porphyry's tree`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what is infima species answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: человек — это низший вид. В его объём уже не входят понятия с меньшим объёмом, а входят только отдельные индивидуумы. Такое понятие называется infima species (самый низший вид).
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 166
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is infima species answer: descriptive definition
+
+- name: chapter 3 what is infima species answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is infima species answer
+  range:
+    - solution

@@ -1,0 +1,33 @@
+# Example from Chapter XIX of Chelpanov's 1915 textbook (complete induction):
+# having investigated the nationality of every pupil sitting in the class and
+# found each to be French, «все ученики класса суть французы» merely resumes
+# the premises; instance of `complete induction`.
+
+- name: all pupils of the class are Frenchmen induction
+  kind: entity
+  schema: NSEntity_schema
+  definition: The induction from investigating the nationality of each pupil sitting in the class and learning that each is French to the general statement «все ученики класса суть французы» — the textbook's second example of complete induction.
+  description: |
+    - The conclusion is a simple resumé of the premises; inductive inference proper always yields something new, reasoning from part of a class to the whole class
+    - Related wiki entities: `complete induction`, `incomplete induction`
+  essentialAttributes:
+    canonicalInstanceName: all pupils of the class are Frenchmen induction
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если я, исследовав национальность каждого ученика, сидящего в классе, и узнав, что каждый из них есть француз, выражаю в виде общего положения: «все ученики класса суть французы», то это будет полной индукцией."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2049
+  accidentalAttributes:
+    definitionMethodStack:
+      all pupils of the class are Frenchmen induction: descriptive definition
+
+- name: all pupils of the class are Frenchmen induction instanceOf complete induction
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all pupils of the class are Frenchmen induction
+  range:
+    - complete induction

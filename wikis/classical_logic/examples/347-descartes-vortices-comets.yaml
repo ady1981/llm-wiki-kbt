@@ -1,0 +1,65 @@
+# Example from Chapter XXII of Chelpanov's 1915 textbook (experimentum
+# crucis): to decide between the hypotheses of Descartes' vortices and of
+# Newton's gravitation one needed a fact agreeing with one hypothesis and
+# contradicting the other — the motion of comets, which cross the solar
+# vortex, refuted Descartes and agreed with gravitation; instances of
+# `hypothesis` and `experimentum crucis`.
+
+- name: Descartes vortex hypothesis
+  kind: entity
+  schema: NSEntity_schema
+  definition: Descartes' hypothesis that a vortex carries all the planets around the Sun in one direction — the textbook's example of a hypothesis competing with the hypothesis of gravitation.
+  description: |
+    - To explain the hypothesis, Descartes likened it to a glass of water in which particles of cork float: if we stir the water with a spoon, a whirlpool forms and the particles of water and cork move in one direction; just so the planets, once set in motion, move in one and the same direction
+    - Related wiki entities: `hypothesis`, `experimentum crucis`, `scientific hypothesis`
+  essentialAttributes:
+    canonicalInstanceName: Descartes vortex hypothesis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Для объяснения движения планет солнечной системы Декарт предполагал, что существует вихрь, который увлекает все планеты вокруг Солнца в одном направлении... в этом водовороте частички воды и пробки будут двигаться в одном направлении."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2253
+  accidentalAttributes:
+    definitionMethodStack:
+      Descartes vortex hypothesis: descriptive definition
+
+- name: Descartes vortex hypothesis instanceOf hypothesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Descartes vortex hypothesis
+  range:
+    - hypothesis
+
+- name: comets motion experimentum crucis
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The motion of comets — which do not move in the direction in which the planets move but pass through the whole whirl of the Sun — the fact Newton pointed to in order to decide between the vortex hypothesis of Descartes and the hypothesis of gravitation: agreeing with the latter and contradicting the former, it is the textbook''s example of experimentum crucis.'
+  description: |
+    - Experimentum crucis is the finding of a fact that agrees with one hypothesis and contradicts another, used when two or even three entirely different hypotheses seem to agree with the known facts
+    - Had Descartes' hypothesis been right, the comets, carried by the common vortex, would have moved in the same direction as the planets; this fact refuted Descartes' hypothesis, while the motion of comets was in full agreement with the hypothesis of gravitation
+    - Related wiki entities: `experimentum crucis`, `hypothesis`, `scientific hypothesis`
+  essentialAttributes:
+    canonicalInstanceName: comets motion experimentum crucis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Именно Ньютон показал, что движение комет не находится в согласии с теорией Декарта. Кометы движутся не в том направлении, в каком движутся планеты, а проходят через весь круговорот Солнца... Этим фактом опровергалась гипотеза Декарта. Но с гипотезой тяготения движение комет находилось в полном согласии."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2255
+  accidentalAttributes:
+    definitionMethodStack:
+      comets motion experimentum crucis: descriptive definition
+
+- name: comets motion experimentum crucis instanceOf experimentum crucis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - comets motion experimentum crucis
+  range:
+    - experimentum crucis

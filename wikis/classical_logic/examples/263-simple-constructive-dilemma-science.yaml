@@ -1,0 +1,36 @@
+# Example from Chapter XVI of Chelpanov's 1915 textbook (simple constructive
+# dilemma): «Если наука сообщает полезные факты, то она заслуживает внимания.
+# Если изучение науки служит упражнением для умственных способностей, то она
+# также заслуживает внимания. Но каждая наука или сообщает полезные факты, или
+# занятие ею упражняет умственные способности. Следовательно, каждая наука
+# заслуживает внимания»; instance of `dilemma`.
+
+- name: science deserves attention simple constructive dilemma
+  kind: entity
+  schema: NSEntity_schema
+  definition: The simple constructive dilemma «Если наука сообщает полезные факты, то она заслуживает внимания. Если изучение науки служит упражнением для умственных способностей, то она также заслуживает внимания. Но каждая наука или сообщает полезные факты, или занятие ею упражняет умственные способности. Следовательно, каждая наука заслуживает внимания» — the textbook's example of the first form of lemmatic inference.
+  description: |
+    - The form is called ponens because the minor premise is affirmative, and constructive because the conclusion is affirmative; in this form the minor premise affirms the grounds
+    - The simple mode differs from the complex one in that its conditional judgments have one common ground or one common consequence and its conclusion is categorical rather than disjunctive
+    - Related wiki entities: `conditional-disjunctive syllogism`, `conditional judgment`, `disjunctive judgment`
+  essentialAttributes:
+    canonicalInstanceName: science deserves attention simple constructive dilemma
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если наука сообщает полезные факты, то она заслуживает внимания. Если изучение науки служит упражнением для умственных способностей, то она также заслуживает внимания. Но каждая наука или сообщает полезные факты, или занятие ею упражняет умственные способности. Следовательно, каждая наука заслуживает внимания."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1742
+  accidentalAttributes:
+    definitionMethodStack:
+      science deserves attention simple constructive dilemma: descriptive definition
+
+- name: science deserves attention simple constructive dilemma instanceOf dilemma
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - science deserves attention simple constructive dilemma
+  range:
+    - dilemma

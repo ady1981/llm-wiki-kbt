@@ -1,0 +1,64 @@
+# Review question of Chapter XXVI of Chelpanov's 1915 textbook: «Что такое qui
+# nimium probat nihil probat?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 26 what is qui nimium probat question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXVI review question of the 1915 textbook: «Что такое qui nimium probat nihil probat?»'
+  description: |
+    - A repetition question of Chapter XXVI «О логических ошибках», section «Ошибки дедукции»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 26 what is qui nimium probat question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое qui nimium probat nihil probat?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2437
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 what is qui nimium probat question: descriptive definition
+
+- name: chapter 26 what is qui nimium probat question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 what is qui nimium probat question
+  range:
+    - problem
+
+- name: chapter 26 what is qui nimium probat answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXVI review question «Что такое qui nimium probat nihil probat?»: the erroneous proof that proves too little, so that the thesis remains partly unproved, or too much, so that from the given grounds there follows not only the thesis but also some false position — «кто доказывает чересчур, тот ничего не доказывает».'
+  description: |
+    - Proving too little: to prove the sum of the angles of a triangle equals two right angles by showing only that it is not greater than 180°; to prove a man virtuous by showing that nothing bad is known of him
+    - Proving too much: to prove suicide impermissible by «a man cannot take away what he did not give himself», which would forbid cutting nails or hair
+    - The error arises when the adduced positions turn out false at the given degree of generality but might be true at a lesser degree; it belongs to the deviation from the thesis
+    - Related wiki entities: `substitution of thesis`, `thesis`, `logical error`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 26 what is qui nimium probat answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Уклонение от тезиса может происходить ещё и в том смысле, что доказывается слишком, мало, так что тезис частью остаётся недоказанным, или доказывается слишком много, так что из данных оснований следует не только тезис, но и какое-нибудь ложное положение. Такое ошибочное доказательство называют: qui nimium probat, nihil probat («кто доказывает чересчур, тот ничего не доказывает»)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2405
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 26 what is qui nimium probat answer: descriptive definition
+
+- name: chapter 26 what is qui nimium probat answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 26 what is qui nimium probat answer
+  range:
+    - solution

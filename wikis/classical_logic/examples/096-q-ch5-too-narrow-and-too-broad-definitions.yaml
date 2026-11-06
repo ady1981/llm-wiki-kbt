@@ -1,0 +1,63 @@
+# Review question of Chapter V of Chelpanov's 1915 textbook: «Какие определения
+# будут слишком узкие и какие слишком широкие?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 5 too narrow and too broad definitions question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter V review question of the 1915 textbook: «Какие определения будут слишком узкие и какие слишком широкие?»'
+  description: |
+    - A repetition question of Chapter V «Об определении», section on the rule of commensurability
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 5 too narrow and too broad definitions question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие определения будут слишком узкие и какие слишком широкие?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 328
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 too narrow and too broad definitions question: descriptive definition
+
+- name: chapter 5 too narrow and too broad definitions question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 too narrow and too broad definitions question
+  range:
+    - problem
+
+- name: chapter 5 too narrow and too broad definitions answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter V review question «Какие определения будут слишком узкие и какие слишком широкие?»: a definition is too broad when the volume of the definiens is wider than that of the definiendum, and too narrow when it is smaller; both violate the rule of commensurability.'
+  description: |
+    - Too broad: «лошадь есть домашнее животное» — the definiens also covers cows and dogs; a definition becomes too broad when the essential features of the concept are omitted
+    - Too narrow: «треугольник есть плоская прямолинейная фигура, имеющая три равные стороны» — the definiens covers only equilateral triangles while the definiendum covers all triangles
+    - Related wiki entities: `rule of commensurability`, `definition`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 5 too narrow and too broad definitions answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В таком случае определение делается или слишком широким или слишком узким, именно, если объём определяющего становится слишком широким или слишком узким в сравнении с объёмом определяемого.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 286
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 too narrow and too broad definitions answer: descriptive definition
+
+- name: chapter 5 too narrow and too broad definitions answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 too narrow and too broad definitions answer
+  range:
+    - solution

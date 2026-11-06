@@ -1,0 +1,91 @@
+# Example from Chapter I of Chelpanov's 1915 textbook (mediately evident
+# propositions): facts that happened in our absence are known only through
+# other facts — inferences from present traces to past events; instances of
+# `argument`.
+
+- name: night rain inferred from wet soil
+  kind: entity
+  schema: argument_schema
+  definition: The inference that it rained at night, drawn from the observed fact that the soil is wet — the textbook's example of mediate knowledge.
+  description: |
+    - Seeing the rain now is a fact of immediate knowledge; that it rained at night is known only through another fact, the wet soil
+  essentialAttributes:
+    isPremiseConclusionStructure: true
+    canonicalInstanceName: night rain inferred from wet soil
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Я вижу, что дождь идёт, — это факт непосредственного познания; что ночью шёл дождь, есть факт посредственного познания, потому что я об этом узнаю через посредство другого факта, именно того факта, что почва мокрая.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 21
+  accidentalAttributes:
+    definitionMethodStack:
+      night rain inferred from wet soil: descriptive definition
+
+- name: night rain inferred from wet soil instanceOf argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - night rain inferred from wet soil
+  range:
+    - argument
+
+- name: city inferred from ruins
+  kind: entity
+  schema: argument_schema
+  definition: The inference from ruins that a city once stood on the place — the textbook's example of mediate knowledge of a past fact.
+  description: |
+    - Had I been at the place a thousand years ago, I would have perceived the city directly; now I infer it from the ruins
+  essentialAttributes:
+    isPremiseConclusionStructure: true
+    canonicalInstanceName: city inferred from ruins
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: По развалинам я умозаключаю, что здесь был город.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 21
+  accidentalAttributes:
+    definitionMethodStack:
+      city inferred from ruins: descriptive definition
+
+- name: city inferred from ruins instanceOf argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - city inferred from ruins
+  range:
+    - argument
+
+- name: rider inferred from tracks
+  kind: entity
+  schema: argument_schema
+  definition: The inference from tracks that a rider passed here — the textbook's example of mediate knowledge of a fact that happened in our absence.
+  description: |
+    - Had I been here an hour ago, I would have perceived the rider himself directly; now I conclude it from the tracks
+  essentialAttributes:
+    isPremiseConclusionStructure: true
+    canonicalInstanceName: rider inferred from tracks
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: По следам я заключаю, что здесь проехал всадник.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 21
+  accidentalAttributes:
+    definitionMethodStack:
+      rider inferred from tracks: descriptive definition
+
+- name: rider inferred from tracks instanceOf argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - rider inferred from tracks
+  range:
+    - argument

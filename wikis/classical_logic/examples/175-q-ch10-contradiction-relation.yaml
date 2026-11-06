@@ -1,0 +1,64 @@
+# Review question of Chapter X of Chelpanov's 1915 textbook: «Какое отношение
+# противоположения существует между противоречащими суждениями?» — modeled as
+# a `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 10 contradiction relation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter X review question of the 1915 textbook: «Какое отношение противоположения существует между противоречащими суждениями?»'
+  description: |
+    - A repetition question of Chapter X «О противоположении суждений», section «Противоречие (A—O, E—I)»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 10 contradiction relation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое отношение противоположения существует между противоречащими суждениями?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 829
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 contradiction relation question: descriptive definition
+
+- name: chapter 10 contradiction relation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 contradiction relation question
+  range:
+    - problem
+
+- name: chapter 10 contradiction relation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter X review question «Какое отношение противоположения существует между противоречащими суждениями?»: of two contradictories, the truth of one makes the other false and the falsity of one makes the other true — one must be true and the other false; they cannot both be true and cannot both be false.'
+  description: |
+    - If «все люди искренни» (A) is false, «некоторые люди не искренни» (O) must be true; since «все люди смертны» (A) is true, «некие люди не суть смертны» (O) must be false
+    - Admitting the truth of «все люди смертны» one cannot admit «некоторые люди не смертны», and admitting O «некоторые люди не суть честны» one cannot admit A «все люди честны»
+    - Related wiki entities: `law of contradiction`, `law of excluded middle`, `opposition inference`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 10 contradiction relation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Таким образом, из двух противоречащих суждений при истинности одного суждения другое оказывается ложным, при ложности одного суждения другое является истинным... Два противоречащих суждения не могут быть в одно и то же время оба истинными, но не могут быть и оба ложными.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 769
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 contradiction relation answer: descriptive definition
+
+- name: chapter 10 contradiction relation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 contradiction relation answer
+  range:
+    - solution

@@ -1,0 +1,33 @@
+# Example from Chapter XIII of Chelpanov's 1915 textbook (rule 8): a
+# universal conclusion from a particular premise violates rule 4 («Все M суть
+# P. Некоторые S суть M. → Все S суть P») or rule 3 («Некоторые M суть P. Все
+# S суть M. → Все S суть P»); instance of `non sequitur`.
+
+- name: universal conclusion from particular premise case
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The invalid syllogistic schemes «Все M суть P. Некоторые S суть M. → Все S суть P» and «Некоторые M суть P. Все S суть M. → Все S суть P» — the textbook''s example of the eighth rule: if one premise is particular, the conclusion must also be particular.'
+  description: |
+    - In the first scheme rule 4 is violated — the minor term would be distributed in the conclusion though undistributed in the premise; in the second scheme rule 3 is violated — the middle term is distributed nowhere
+    - Related wiki entities: `rule of particular premises`, `rule of term extension`, `rule of distributed middle term`
+  essentialAttributes:
+    canonicalInstanceName: universal conclusion from particular premise case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если одна из посылок есть суждение частное, то и заключение также должно быть частным. Если мы желаем получить общее заключение в том случае, когда в силлогизме одна из посылок частная, то нарушается третье или четвёртое правило."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1142
+  accidentalAttributes:
+    definitionMethodStack:
+      universal conclusion from particular premise case: descriptive definition
+
+- name: universal conclusion from particular premise case instanceOf non sequitur
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - universal conclusion from particular premise case
+  range:
+    - non sequitur

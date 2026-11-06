@@ -1,0 +1,62 @@
+# Review question of Chapter XXII of Chelpanov's 1915 textbook: «Что такое
+# experimentum crucis?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 22 what is experimentum crucis question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXII review question of the 1915 textbook: «Что такое experimentum crucis?»'
+  description: |
+    - A repetition question of Chapter XXII «О гипотезе», section «Experimentum crucis»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 22 what is experimentum crucis question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое experimentum crucis?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2263
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 22 what is experimentum crucis question: descriptive definition
+
+- name: chapter 22 what is experimentum crucis question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 22 what is experimentum crucis question
+  range:
+    - problem
+
+- name: chapter 22 what is experimentum crucis answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXII review question «Что такое experimentum crucis?»: experimentum crucis is the finding of a fact that would agree with one hypothesis and contradict another, used when two or even three entirely different hypotheses seem to agree with the known facts and it is hard to decide which is true.'
+  description: |
+    - Example: between Descartes' hypothesis of vortices and Newton's hypothesis of gravitation, the motion of comets — not in the direction of the planets but across the whole whirl of the Sun — contradicted Descartes and agreed with gravitation
+    - Related wiki entities: `experimentum crucis`, `hypothesis`, `scientific hypothesis`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 22 what is experimentum crucis answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Иногда случается, что две или даже три совершенно различные гипотезы кажутся согласными с известными фактами, так что мы затрудняемся относительно того, которую из них следует считать истинной. Тогда наша задача сводится к тому, чтобы отыскать такой факт, который находился бы в согласии с одной гипотезой и противоречил бы другой. Нахождение такого факта называется experimentum crucis."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2251
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 22 what is experimentum crucis answer: descriptive definition
+
+- name: chapter 22 what is experimentum crucis answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 22 what is experimentum crucis answer
+  range:
+    - solution

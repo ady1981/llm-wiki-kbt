@@ -1,0 +1,33 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (members of division
+# must exclude one another): in the division «книги» → полезные, понятные,
+# интересные one species does not exclude the others; instance of
+# `division of concept`.
+
+- name: division of books into useful comprehensible and interesting
+  kind: entity
+  schema: NSEntity_schema
+  definition: The division of «книги» into «полезные», «понятные», «интересные и т.д.» — the textbook's second example of a division whose members do not exclude one another.
+  description: |
+    - A useful book can at one and the same time be comprehensible and interesting, so one species does not exclude the others from its volume
+    - Related wiki entities: `rule of mutual exclusion`, `division of concept`
+  essentialAttributes:
+    canonicalInstanceName: division of books into useful comprehensible and interesting
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Здесь один вид книг не исключает из своего объёма других видов: полезная книга может быть в одно и то же время и понятной и интересной."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 430
+  accidentalAttributes:
+    definitionMethodStack:
+      division of books into useful comprehensible and interesting: definition by division
+
+- name: division of books into useful comprehensible and interesting instanceOf division of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - division of books into useful comprehensible and interesting
+  range:
+    - division of concept

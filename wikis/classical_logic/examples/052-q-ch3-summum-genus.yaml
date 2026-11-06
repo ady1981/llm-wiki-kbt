@@ -1,0 +1,63 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# summum genus?» — modeled as a `problem` instance; its answer, grounded in
+# the chapter text, as a `solution` instance.
+
+- name: chapter 3 what is summum genus question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое summum genus?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Ограничение и обобщение» and the Porphyry's tree passage
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what is summum genus question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое summum genus?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is summum genus question: descriptive definition
+
+- name: chapter 3 what is summum genus question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is summum genus question
+  range:
+    - problem
+
+- name: chapter 3 what is summum genus answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое summum genus?»: a summum genus is the highest genus, which can no longer be a species of another genus.'
+  description: |
+    - In Porphyry's tree «бытие» is such a highest genus; the summum genus marks the upper limit of the ascent from less general concepts to more general ones (generalization)
+    - The nearest higher class of a given species is called its proximum genus
+    - Related wiki entities: `summum genus`, `proximum genus`, `genus`, `Porphyry's tree`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what is summum genus answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Бытие есть высший род, который уже не может быть видом для другого рода. Такой род называется summum genus.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 166
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is summum genus answer: descriptive definition
+
+- name: chapter 3 what is summum genus answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is summum genus answer
+  range:
+    - solution

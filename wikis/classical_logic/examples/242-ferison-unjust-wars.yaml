@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Ferison, figure 3):
+# «Ни одна несправедливая война не может быть оправдана. Некоторые
+# несправедливые войны были успешны. Некоторые успешные войны не могут быть
+# оправданы» — EIO; instance of `categorical syllogism` and `third figure`.
+
+- name: successful unjust wars Ferison syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Ferison syllogism «Ни одна несправедливая война не может быть оправдана (E). Некоторые несправедливые войны были успешны (I). Некоторые успешные войны не могут быть оправданы (O)» — the textbook's illustration of the mood Ferison of the third figure.
+  description: |
+    - The third figure also contains Darapti, Felapton, Disamis and Bokardo; Bokardo is proved by reductio ad impossibile through Barbara
+    - Related wiki entities: `syllogism mood`, `third figure`
+  essentialAttributes:
+    canonicalInstanceName: successful unjust wars Ferison syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Ferison. E: Ни одна несправедливая война не может быть оправдана. I: Некоторые несправедливые войны были успешны. O: Некоторые успешные войны не могут быть оправданы."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1374
+  accidentalAttributes:
+    definitionMethodStack:
+      successful unjust wars Ferison syllogism: descriptive definition
+
+- name: successful unjust wars Ferison syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - successful unjust wars Ferison syllogism
+  range:
+    - categorical syllogism
+
+- name: successful unjust wars Ferison syllogism instanceOf third figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - successful unjust wars Ferison syllogism
+  range:
+    - third figure

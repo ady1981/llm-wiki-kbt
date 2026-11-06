@@ -1,0 +1,90 @@
+# Example from Chapter XVII of Chelpanov's 1915 textbook (three kinds of
+# enthymeme): from the full syllogism «Всякий порок заслуживает порицания.
+# Скупость есть порок. Следовательно, скупость заслуживает порицания» the
+# major premise, the minor premise or the conclusion may be omitted; instances
+# of `enthymeme`.
+
+- name: avarice enthymeme with omitted major premise
+  kind: entity
+  schema: NSEntity_schema
+  definition: The enthymeme «Скупость заслуживает порицания, потому что она есть порок» — the textbook's first kind of enthymeme, in which the major premise («Всякий порок заслуживает порицания») is omitted.
+  description: |
+    - The full syllogism from which the three kinds are derived: «Всякий порок заслуживает порицания. Скупость есть порок. Следовательно, скупость заслуживает порицания»
+    - Related wiki entities: `enthymeme`, `categorical syllogism`
+  essentialAttributes:
+    canonicalInstanceName: avarice enthymeme with omitted major premise
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Вид 1: Скупость заслуживает порицания, потому что она есть порок. (Здесь пропущена большая посылка.)"
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1844
+  accidentalAttributes:
+    definitionMethodStack:
+      avarice enthymeme with omitted major premise: descriptive definition
+
+- name: avarice enthymeme with omitted major premise instanceOf enthymeme
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - avarice enthymeme with omitted major premise
+  range:
+    - enthymeme
+
+- name: avarice enthymeme with omitted minor premise
+  kind: entity
+  schema: NSEntity_schema
+  definition: The enthymeme «Скупость заслуживает порицания, потому что всякий порок заслуживает порицания» — the textbook's second kind of enthymeme, in which the minor premise («Скупость есть порок») is omitted.
+  description: |
+    - The omitted part is kept in the mind while the rest is expressed
+  essentialAttributes:
+    canonicalInstanceName: avarice enthymeme with omitted minor premise
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Вид 2: Скупость заслуживает порицания, потому что всякий порок заслуживает порицания. (Здесь пропущена меньшая посылка.)"
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1848
+  accidentalAttributes:
+    definitionMethodStack:
+      avarice enthymeme with omitted minor premise: descriptive definition
+
+- name: avarice enthymeme with omitted minor premise instanceOf enthymeme
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - avarice enthymeme with omitted minor premise
+  range:
+    - enthymeme
+
+- name: avarice enthymeme with omitted conclusion
+  kind: entity
+  schema: NSEntity_schema
+  definition: The enthymeme «Всякий порок заслуживает порицания, скупость же есть порок…» — the textbook's third kind of enthymeme, in which the conclusion is omitted because it is obvious.
+  description: |
+    - The three kinds exhaust the ways a part of the syllogism can be dropped while the reasoning remains syllogistic
+  essentialAttributes:
+    canonicalInstanceName: avarice enthymeme with omitted conclusion
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Вид 3: Всякий порок заслуживает порицания, скупость же есть порок… (Здесь пропущено заключение и именно потому, что оно очевидно.)"
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1852
+  accidentalAttributes:
+    definitionMethodStack:
+      avarice enthymeme with omitted conclusion: descriptive definition
+
+- name: avarice enthymeme with omitted conclusion instanceOf enthymeme
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - avarice enthymeme with omitted conclusion
+  range:
+    - enthymeme

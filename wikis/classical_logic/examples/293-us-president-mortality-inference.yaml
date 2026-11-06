@@ -1,0 +1,34 @@
+# Example from Chapter XVIII of Chelpanov's 1915 textbook (against Mill): we
+# conclude that the President of the United States will die only because the
+# minor premise certifies that he is a man, and mortality is a necessary
+# property of man; instance of `categorical syllogism`.
+
+- name: US president will die inference
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The inference that the President of the United States will die, grounded by the minor premise certifying that he is a man — the textbook''s counter-example against Mill: the essence of the syllogism is that the individual case is subsumed under a general position, and the conclusion always yields something new.'
+  description: |
+    - Generalizing from the observed mortality of only some people we go far beyond what we observe: mortality presents itself as a necessary property of man, so wherever we meet a being of human nature we ascribe mortality to it
+    - When we pronounce the major premise we do not have in view the individual case of the minor premise at all, which shows the unsoundness of Mill's view that the syllogism gives nothing new and that deduction is only inference from particulars to particulars
+    - Related wiki entities: `categorical syllogism`, `deductive argument`
+  essentialAttributes:
+    canonicalInstanceName: US president will die inference
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы умозаключаем, что, например, президент Соединённых Штатов умрёт, то только на том основании, что мы при помощи меньшей посылки удостоверяем, что он человек, а из этого следует, что его необходимым свойством должна быть смертность."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2023
+  accidentalAttributes:
+    definitionMethodStack:
+      US president will die inference: descriptive definition
+
+- name: US president will die inference instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - US president will die inference
+  range:
+    - categorical syllogism

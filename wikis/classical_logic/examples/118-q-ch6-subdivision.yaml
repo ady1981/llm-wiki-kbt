@@ -1,0 +1,63 @@
+# Review question of Chapter VI of Chelpanov's 1915 textbook: «Что такое
+# подразделение?» — modeled as a `problem` instance; its answer, grounded in
+# the chapter text, as a `solution` instance.
+
+- name: chapter 6 what is subdivision question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VI review question of the 1915 textbook: «Что такое подразделение?»'
+  description: |
+    - A repetition question of Chapter VI «О делении», section «Основание деления»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 6 what is subdivision question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое подразделение?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 486
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 6 what is subdivision question: descriptive definition
+
+- name: chapter 6 what is subdivision question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 6 what is subdivision question
+  range:
+    - problem
+
+- name: chapter 6 what is subdivision answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VI review question «Что такое подразделение?»: subdivision is the further division of the species obtained from a division into subspecies.'
+  description: |
+    - Example: the species «тупоугольный треугольник» is subdivided into равнобедренный and разносторонний; the division and the subdivision relate to one and the same concept
+    - One basis must be kept only in the first division; in subdivision the basis must change — «остроугольный треугольник» is subdivided by the relation of the sides, not by the magnitude of the angles
+    - Related wiki entities: `division of concept`, `rule of single basis`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 6 what is subdivision answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Процесс несколько усложняется, если полученные от деления виды в свою очередь делить на подвиды (этот процесс называется подразделением).
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 360
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 6 what is subdivision answer: descriptive definition
+
+- name: chapter 6 what is subdivision answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 6 what is subdivision answer
+  range:
+    - solution

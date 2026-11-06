@@ -1,0 +1,33 @@
+# Example from Chapter XXVI of Chelpanov's 1915 textbook (metabasis eis allo
+# genos): proving the innocence of the accused by the fact that others
+# committed the same crime but escaped punishment — a transition into another
+# genus; instance of `metabasis eis allo genos error`.
+
+- name: innocence proved by others impunity metabasis
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The proof of the innocence of the accused by the fact that other people committed the same crime and avoided punishment — the textbook''s example of the error μετάβασις εἰς ἄλλο γένος («переход в другой род»): what is proved is different in kind from what had to be proved.'
+  description: |
+    - The error arises when one proves something different in kind from the required thesis, e.g. substituting a general practice or the conduct of others for the question of the accused's guilt
+    - Related wiki entities: `metabasis eis allo genos error`, `substitution of thesis`, `thesis`
+  essentialAttributes:
+    canonicalInstanceName: innocence proved by others impunity metabasis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если доказывается что-либо отличное по роду от того, что нужно доказать; это будет ошибкой μετάβασις είσ άλλο γένοζ или «переходом в другой род». Например, когда кто-нибудь хочет доказывать невиновность обвиняемого тем, что другие совершили то же самое преступление, но избегли наказания."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2403
+  accidentalAttributes:
+    definitionMethodStack:
+      innocence proved by others impunity metabasis: descriptive definition
+
+- name: innocence proved by others impunity metabasis instanceOf metabasis eis allo genos error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - innocence proved by others impunity metabasis
+  range:
+    - metabasis eis allo genos error

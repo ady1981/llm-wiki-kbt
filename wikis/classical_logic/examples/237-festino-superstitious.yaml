@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (Festino, figure 2):
+# «Ни один благоразумный человек не суеверен. Некоторые хорошо образованные
+# люди суеверны. Некоторые хорошо образованные люди неблагоразумны» — EIO;
+# instance of `categorical syllogism` and `second figure`.
+
+- name: educated superstitious Festino syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The Festino syllogism «Ни один благоразумный человек не суеверен (E). Некоторые хорошо образованные люди суеверны (I). Некоторые хорошо образованные люди неблагоразумны (O)» — the textbook's illustration of the mood Festino of the second figure.
+  description: |
+    - The second figure serves to reject false subsumptions, since one of its premises is negative
+    - Related wiki entities: `syllogism mood`, `second figure`
+  essentialAttributes:
+    canonicalInstanceName: educated superstitious Festino syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Festino. E: Ни один благоразумный человек не суеверен. I: Некоторые хорошо образованные люди суеверны. O: Некоторые хорошо образованные люди неблагоразумны."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1326
+  accidentalAttributes:
+    definitionMethodStack:
+      educated superstitious Festino syllogism: descriptive definition
+
+- name: educated superstitious Festino syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - educated superstitious Festino syllogism
+  range:
+    - categorical syllogism
+
+- name: educated superstitious Festino syllogism instanceOf second figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - educated superstitious Festino syllogism
+  range:
+    - second figure

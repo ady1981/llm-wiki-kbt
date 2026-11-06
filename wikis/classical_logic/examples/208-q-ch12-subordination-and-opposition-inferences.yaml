@@ -1,0 +1,64 @@
+# Review question of Chapter XII of Chelpanov's 1915 textbook: «Какие
+# умозаключения называются умозаключениями подчинения? Противоположности?» —
+# modeled as a `problem` instance; its answer, grounded in the chapter text,
+# as a `solution` instance.
+
+- name: chapter 12 subordination and opposition inferences question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XII review question of the 1915 textbook: «Какие умозаключения называются умозаключениями подчинения? Противоположности?»'
+  description: |
+    - A repetition question of Chapter XII «О непосредственных умозаключениях», section «Непосредственные умозаключения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 12 subordination and opposition inferences question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие умозаключения называются умозаключениями подчинения? Противоположности?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 981
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 subordination and opposition inferences question: descriptive definition
+
+- name: chapter 12 subordination and opposition inferences question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 subordination and opposition inferences question
+  range:
+    - problem
+
+- name: chapter 12 subordination and opposition inferences answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XII review question «Какие умозаключения называются умозаключениями подчинения? Противоположности?»: inferences of opposition are immediate inferences derived through the opposition relations between judgments, and they divide into five groups; among them the inferences of subordination are ad subordinatam (from the subjugating to the subjugated) and ad subordinantem (from the subjugated to the subjugating).'
+  description: |
+    - Ad subordinatam: from the truth of A «все люди подвержены заблуждениям» to the truth of I «некоторые люди подвержены заблуждениям» (also E→O); ad subordinantem: from the falsity of I «некоторые лошади суть животные плотоядные» to the falsity of A «все лошади суть животные плотоядные»
+    - The other three groups: ad contradictoriam (A—O, E—I), ad contrariam (A—E), ad subcontrariam (I—O)
+    - Related wiki entities: `opposition inference`, `logical square`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 12 subordination and opposition inferences answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "I. Умозаключения о противоположности, которые в свою очередь делятся на пять групп: 1. Умозаключение от подчиняющего к подчинённому (adsubordinatam)... 2. Умозаключение от подчинённого к подчиняющему (ad subordinantem)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 891
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 12 subordination and opposition inferences answer: descriptive definition
+
+- name: chapter 12 subordination and opposition inferences answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 12 subordination and opposition inferences answer
+  range:
+    - solution

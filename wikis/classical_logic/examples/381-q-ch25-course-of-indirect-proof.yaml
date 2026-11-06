@@ -1,0 +1,63 @@
+# Review task of Chapter XXV of Chelpanov's 1915 textbook: «Изложите ход
+# косвенного доказательства.» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 25 course of indirect proof task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXV review task of the 1915 textbook: «Изложите ход косвенного доказательства.»'
+  description: |
+    - A repetition task of Chapter XXV «О доказательстве, методе и системе», section «Прямое и косвенное доказательство»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 25 course of indirect proof task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Изложите ход косвенного доказательства.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2389
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 course of indirect proof task: descriptive definition
+
+- name: chapter 25 course of indirect proof task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 course of indirect proof task
+  range:
+    - problem
+
+- name: chapter 25 course of indirect proof answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXV review task «Изложите ход косвенного доказательства»: 1) take the position contradicting the thesis (the antithesis) and suppose it true; 2) derive consequences from it; 3) show that these consequences lead to a contradiction with given or recognized positions; 4) consequently reject the truth of the contradicting position we hypothetically admitted; 5) hence the truth of the thesis follows.'
+  description: |
+    - Thus the thesis is proved by showing the impossibility of its contradictory; this is the apagogic (indirect) proof
+    - The logical scheme of the same procedure underlies the reductio ad absurdum reduction of the syllogism moods Baroko and Bokardo: denying the conclusion gives a proposition that, combined with the premises, yields an absurdity
+    - Related wiki entities: `indirect proof`, `apagogic proof`, `antithesis`, `reduction of syllogism figures`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 25 course of indirect proof answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Именно, в непрямом доказательстве мы берём положение, противоречащее тезису, и предполагаем его истинным (такое положение называется антитезисом). Затем из этого положения выводим следствия, которые приводят к противоречию с данными или признанными положениями. Вследствие этого нам приходится отвергнуть истинность противоречащего положения, которое мы предположительно допустили, а отсюда будет следовать истинность тезиса."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2369
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 course of indirect proof answer: descriptive definition
+
+- name: chapter 25 course of indirect proof answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 course of indirect proof answer
+  range:
+    - solution

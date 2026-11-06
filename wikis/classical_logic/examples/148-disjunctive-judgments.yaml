@@ -1,0 +1,63 @@
+# Example from Chapter VIII of Chelpanov's 1915 textbook (disjunctive
+# judgments, two kinds): «треугольник есть или остроугольный, или
+# тупоугольный, или прямоугольный» — one subject with three predicates; «или
+# Бэкон, или Шекспир, или человек, равный им по таланту, написал произведения,
+# приписываемые Шекспиру» — three subjects with one predicate; instances of
+# `disjunctive judgment`.
+
+- name: a triangle is acute or obtuse or right judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The disjunctive judgment «треугольник есть или остроугольный, или тупоуголенный, или прямоугольный» — the textbook''s example of the first kind of disjunctive judgment: several predicates for one subject.'
+  description: |
+    - Ascribing one predicate to the subject excludes all the others: if the triangle is right-angled it is neither acute-angled nor obtuse-angled; if one judgment is true the others must be false
+    - Each member of a disjunctive judgment is called an alternative
+  essentialAttributes:
+    canonicalInstanceName: a triangle is acute or obtuse or right judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём суждение «треугольник есть или остроугольный, или тупоуголенный, или прямоугольный»; в этом суждении одно подлежащее и три сказуемых."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 619
+  accidentalAttributes:
+    definitionMethodStack:
+      a triangle is acute or obtuse or right judgment: descriptive definition
+
+- name: a triangle is acute or obtuse or right judgment instanceOf disjunctive judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - a triangle is acute or obtuse or right judgment
+  range:
+    - disjunctive judgment
+
+- name: either Bacon or Shakespeare or an equal talent wrote the Shakespearean works judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The disjunctive judgment «или Бэкон, или Шекспир, или человек, равный им по таланту, написал произведения, приписываемые Шекспиру» — the textbook''s example of the second kind: several subjects with one predicate.'
+  description: |
+    - The possibility of several subjects for one predicate, like that of several predicates for one subject, makes the judgment indeterminate
+  essentialAttributes:
+    canonicalInstanceName: either Bacon or Shakespeare or an equal talent wrote the Shakespearean works judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Примером второго вида разделительных суждений может служить следующее суждение: «или Бэкон, или Шекспир, или человек, равный им по таланту, написал произведения, приписываемые Шекспиру»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 621
+  accidentalAttributes:
+    definitionMethodStack:
+      either Bacon or Shakespeare or an equal talent wrote the Shakespearean works judgment: descriptive definition
+
+- name: either Bacon or Shakespeare or an equal talent wrote the Shakespearean works judgment instanceOf disjunctive judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - either Bacon or Shakespeare or an equal talent wrote the Shakespearean works judgment
+  range:
+    - disjunctive judgment

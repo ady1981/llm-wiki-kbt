@@ -1,0 +1,64 @@
+# Example from Chapter XIX of Chelpanov's 1915 textbook (popular vs
+# scientific induction): from repeatedly observing white swans one concludes
+# «все лебеди белы» — inductio per enumerationem simplicem; by contrast «лебеди
+# дышат кислородом» would be a correct scientific induction; instances of
+# `induction by simple enumeration` and `scientific induction`.
+
+- name: all swans are white popular induction
+  kind: entity
+  schema: NSEntity_schema
+  definition: The conclusion «все лебеди белы» drawn from having many times and in many places observed swans with white feathers and never observing a contrary case — the textbook's example of popular induction, which Bacon called inductio per enumerationem simplicem, ubi non reperitur instantia contradictoria.
+  description: |
+    - Popular induction is the construction of popular consciousness from the repeated observation of similar phenomena with no contrary case met; it seems that the more cases observed the more certain the conclusion, but the absence of contrary cases is no guarantee that things will always be as observed
+    - Scientific induction, by contrast, examines each observed case, discards the accidental, seeks the essential features and brings the conclusions into connection with other generalizations; the connection between white feathers and the organization of the swan is not necessary — black swans are possible, since feather color is not essential to birds
+    - Related wiki entities: `induction by simple enumeration`, `scientific induction`, `simple enumeration induction error`
+  essentialAttributes:
+    canonicalInstanceName: all swans are white popular induction
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы, например, много раз во многих местах имели случай наблюдать, что лебеди имеют белый цвет перьев, то мы делаем заключение, что лебеди всегда и везде имеют белый цвет перьев."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2057
+  accidentalAttributes:
+    definitionMethodStack:
+      all swans are white popular induction: descriptive definition
+
+- name: all swans are white popular induction instanceOf induction by simple enumeration
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all swans are white popular induction
+  range:
+    - induction by simple enumeration
+
+- name: swans breathe oxygen scientific induction
+  kind: entity
+  schema: NSEntity_schema
+  definition: The induction «лебеди дышат кислородом» from observation of the process of breathing in swans — the textbook's example of a correct scientific induction, because the capacity of inhaling oxygen is a property without which birds cannot be conceived.
+  description: |
+    - Induction must deal with the necessary connection of things, not with the accidental one; unlike feather color, breathing oxygen is essential to birds
+    - Related wiki entities: `scientific induction`, `essential feature`
+  essentialAttributes:
+    canonicalInstanceName: swans breathe oxygen scientific induction
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Совсем иное дело, если бы мы, произведя наблюдение над процессом дыхания у лебедей, сказали, что «лебеди дышат кислородом». Это было бы правильной научной индукцией, потому что способность вдыхания кислорода есть такое свойство, без которого птицы не мыслимы."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2061
+  accidentalAttributes:
+    definitionMethodStack:
+      swans breathe oxygen scientific induction: descriptive definition
+
+- name: swans breathe oxygen scientific induction instanceOf scientific induction
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - swans breathe oxygen scientific induction
+  range:
+    - scientific induction

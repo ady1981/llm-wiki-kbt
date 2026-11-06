@@ -1,0 +1,33 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (division must have one
+# basis): dividing the peoples of Europe into «магометане», «христиане»,
+# «французы», «немцы» changes the basis from religion to nationality; instance
+# of `division of concept`.
+
+- name: division of European peoples by religion and nationality
+  kind: entity
+  schema: NSEntity_schema
+  definition: The division «народы Европы» into «магометане», «христиане», «французы», «немцы и т.д.» — the textbook's example of an incorrect division in which the basis is changed in the course of the division.
+  description: |
+    - The division first takes religion as its basis and then changes it to nationality; the most frequent error in dividing concepts is this change of the basis of division
+    - Related wiki entities: `rule of single basis`, `basis of division`
+  essentialAttributes:
+    canonicalInstanceName: division of European peoples by religion and nationality
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Это деление неправильно, ибо мы, взяв сначала основанием деления понятие «религия», затем меняем это основание на другое, именно на понятие «национальность»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 448
+  accidentalAttributes:
+    definitionMethodStack:
+      division of European peoples by religion and nationality: definition by division
+
+- name: division of European peoples by religion and nationality instanceOf division of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - division of European peoples by religion and nationality
+  range:
+    - division of concept

@@ -1,0 +1,62 @@
+# Review task of Chapter XI of Chelpanov's 1915 textbook: «Объясните
+# применение закона исключённого третьего.» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 11 application of the law of excluded middle task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XI review task of the 1915 textbook: «Объясните применение закона исключённого третьего.»'
+  description: |
+    - A repetition task of Chapter XI «О законах мышления», section «Закон исключённого третьего»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 11 application of the law of excluded middle task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Объясните применение закона исключённого третьего.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 875
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 application of the law of excluded middle task: descriptive definition
+
+- name: chapter 11 application of the law of excluded middle task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 application of the law of excluded middle task
+  range:
+    - problem
+
+- name: chapter 11 application of the law of excluded middle answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XI review task «Объясните применение закона исключённого третьего»: when we ascribe a predicate to a thing we can ascribe only B or not-B — a thing must be black or not-black, plants coniferous or non-coniferous, animals vertebrate or non-vertebrate; of a third, middle judgment there can be nothing.'
+  description: |
+    - Of any quality of a thing we can only affirm that it either belongs to the thing or does not belong; the middle is excluded (tertium non datur)
+    - Related wiki entities: `law of excluded middle`, `negative concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 11 application of the law of excluded middle answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Вещь должна быть или чёрной, или не-чёрной. Растения могут быть или хвойные, или не-хвойные; животные могут быть или позвоночные, или не-позвоночные; третьего ничего быть не может (tertium non datur)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 857
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 11 application of the law of excluded middle answer: descriptive definition
+
+- name: chapter 11 application of the law of excluded middle answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 11 application of the law of excluded middle answer
+  range:
+    - solution

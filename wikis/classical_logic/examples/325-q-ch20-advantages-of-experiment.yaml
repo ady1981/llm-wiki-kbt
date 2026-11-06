@@ -1,0 +1,62 @@
+# Review question of Chapter XX of Chelpanov's 1915 textbook: «Какие
+# преимущества эксперимента перед наблюдением?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 20 advantages of experiment question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XX review question of the 1915 textbook: «Какие преимущества эксперимента перед наблюдением?»'
+  description: |
+    - A repetition question of Chapter XX «Методы индуктивного исследования», section «Опыт и наблюдение»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 20 advantages of experiment question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие преимущества эксперимента перед наблюдением?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2153
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 advantages of experiment question: descriptive definition
+
+- name: chapter 20 advantages of experiment question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 advantages of experiment question
+  range:
+    - problem
+
+- name: chapter 20 advantages of experiment answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XX review question «Какие преимущества эксперимента перед наблюдением?»: experiment 1) multiplies the number of studied phenomena — instead of waiting for nature to produce them (snow, electrical phenomena) we artificially reproduce and repeat them, revealing sides that escape simple observation; 2) isolates the phenomenon from everything irrelevant, giving an exact case; 3) allows separating the antecedents from the consequents and singling out the circumstances inessential for the phenomenon''s arising, thus determining causal connection.'
+  description: |
+    - Related wiki entities: `experiment`, `experimental research`, `observation`, `causality`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 20 advantages of experiment answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Прежде всего эксперимент способствует умножению числа изучаемых явлений... При помощи эксперимента мы можем изолировать изучаемое явление... Кроме того, при помощи эксперимента мы можем также выделять предшествующие от последующих и благодаря этому определить причинную связь между ними."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2101
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 advantages of experiment answer: descriptive definition
+
+- name: chapter 20 advantages of experiment answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 advantages of experiment answer
+  range:
+    - solution

@@ -1,0 +1,34 @@
+# Example from Chapter XI of Chelpanov's 1915 textbook (law of
+# contradiction): we cannot conceive paper as being at the same time white and
+# not-white (e.g. red), nor a house as at the same time big and not big;
+# instance of `judgment`.
+
+- name: paper white and not white at once judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The inconceivable attribution of whiteness and non-whiteness (e.g. redness) to the same paper at the same time — the textbook''s example of what the law of contradiction forbids: «A не может в одно и то же время быть B и не-B».'
+  description: |
+    - Likewise a house cannot be conceived as at the same time big and not big; no quality can at the same time both belong and not belong to a thing
+    - The law requires that we do not ascribe contradictory predicates B and not-B to one and the same thing, at one and the same time, in one and the same respect
+    - Related wiki entities: `law of contradiction`
+  essentialAttributes:
+    canonicalInstanceName: paper white and not white at once judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Мы, например, никак не можем себе представить, чтобы бумага была в одно и то же время и белая и не-белая, например красная. Мы никак не можем себе представить, чтобы дом в одно и то же время был и большим и небольшим."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 849
+  accidentalAttributes:
+    definitionMethodStack:
+      paper white and not white at once judgment: descriptive definition
+
+- name: paper white and not white at once judgment instanceOf judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - paper white and not white at once judgment
+  range:
+    - judgment

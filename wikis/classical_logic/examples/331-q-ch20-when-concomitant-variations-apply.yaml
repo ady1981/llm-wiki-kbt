@@ -1,0 +1,64 @@
+# Review question of Chapter XX of Chelpanov's 1915 textbook: «Когда
+# применяется метод сопутствующих изменений?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 20 when concomitant variations apply question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XX review question of the 1915 textbook: «Когда применяется метод сопутствующих изменений?»'
+  description: |
+    - A repetition question of Chapter XX «Методы индуктивного исследования», section «Метод сопутствующих изменений»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 20 when concomitant variations apply question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Когда применяется метод сопутствующих изменений?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2153
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 when concomitant variations apply question: descriptive definition
+
+- name: chapter 20 when concomitant variations apply question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 when concomitant variations apply question
+  range:
+    - problem
+
+- name: chapter 20 when concomitant variations apply answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XX review question «Когда применяется метод сопутствующих изменений?»: when none of the other methods is suitable — namely when the phenomenon by its very nature cannot be separated or isolated from another phenomenon, so that only its variations can be observed.'
+  description: |
+    - Example: «состояние теплоты» and «объём тел» cannot be separated — heat cannot be isolated from a body so as to exist apart from bodies; but we can increase or decrease the heat and see what happens with the volume
+    - The method is also applied to the phenomena of social life, where isolating causes is impossible — e.g. crime and the spread of education
+    - Related wiki entities: `method of concomitant variations`, `observation`, `experiment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 20 when concomitant variations apply answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Но бывают случаи, когда ни один из методов, приведённых выше, не оказывается пригодным для исследования причинной связи явлений. Это бывает именно тогда, когда известной явление по самой своей природе не может быть отделено или изолировано от другого явления."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2143
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 when concomitant variations apply answer: descriptive definition
+
+- name: chapter 20 when concomitant variations apply answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 when concomitant variations apply answer
+  range:
+    - solution

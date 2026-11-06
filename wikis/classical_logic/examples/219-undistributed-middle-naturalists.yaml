@@ -1,0 +1,34 @@
+# Example from Chapter XIII of Chelpanov's 1915 textbook (undistributed
+# middle): «Все натуралисты наблюдательны. N наблюдателен. → N натуралист» —
+# «наблюдателен» is undistributed, so N may be a historian or an artist;
+# instance of `undistributed middle`.
+
+- name: N is a naturalist undistributed middle case
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The invalid syllogism «Все натуралисты наблюдательны. N наблюдателен. Следовательно, N натуралист» — the textbook''s example of the undistributed middle: «наблюдателен» is not taken in its whole volume, so besides naturalists the class of observant people may include historians, artists and others.'
+  description: |
+    - N may be observant and at the same time lie outside the circle of naturalists; were the major premise «Все наблюдательные люди суть натуралисты», the conclusion would be correct
+    - When the middle term is undistributed in both premises we may take one part of it in one premise and another part in the other, and no definite conclusion results
+    - Related wiki entities: `rule of distributed middle term`, `undistributed middle`, `distribution of terms`
+  essentialAttributes:
+    canonicalInstanceName: N is a naturalist undistributed middle case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Все натуралисты наблюдательны. N наблюдателен. Следовательно, N натуралист. Так как термин «наблюдателен» взят не во всём объёме, то в класс наблюдательных кроме натуралистов могут входить и историки, и художники, и т.п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1063
+  accidentalAttributes:
+    definitionMethodStack:
+      N is a naturalist undistributed middle case: descriptive definition
+
+- name: N is a naturalist undistributed middle case instanceOf undistributed middle
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - N is a naturalist undistributed middle case
+  range:
+    - undistributed middle

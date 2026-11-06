@@ -1,0 +1,35 @@
+# Example from Chapter XVI of Chelpanov's 1915 textbook (disjunctive
+# syllogism, modus ponendo tollens): «Треугольники бывают или остроугольные,
+# или тупоугольные, или прямоугольные. Данный треугольник есть остроугольный.
+# Следовательно, он не есть ни прямоугольный, ни тупоугольный»; instance of
+# `disjunctive-categorical syllogism`.
+
+- name: acute triangle modus ponendo tollens syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The disjunctive syllogism «Треугольники бывают или остроугольные, или тупоуголенные, или прямоугольные. Данный треугольник есть остроугольный. Следовательно, он не есть ни прямоугольный, ни тупоугольный» — the textbook's example of modus ponendo tollens.
+  description: |
+    - In this mode the minor premise affirms one of the members of the division of the major premise — one alternative — and the conclusion therefore denies all the others
+    - For the correctness of this type the correctness of the major premise is necessary: the members of the division must be enumerated completely and must exclude one another
+    - Related wiki entities: `modus ponendo tollens`, `disjunctive judgment`, `alternative`
+  essentialAttributes:
+    canonicalInstanceName: acute triangle modus ponendo tollens syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Треугольники бывают или остроугольные, или тупоугольные, или прямоугольные. Данный треугольник есть остроугольный. Следовательно, он не есть ни прямоугольный, ни тупоугольный."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1688
+  accidentalAttributes:
+    definitionMethodStack:
+      acute triangle modus ponendo tollens syllogism: descriptive definition
+
+- name: acute triangle modus ponendo tollens syllogism instanceOf disjunctive-categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - acute triangle modus ponendo tollens syllogism
+  range:
+    - disjunctive-categorical syllogism

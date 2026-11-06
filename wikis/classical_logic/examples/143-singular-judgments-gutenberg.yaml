@@ -1,0 +1,60 @@
+# Example from Chapter VIII of Chelpanov's 1915 textbook (singular judgments
+# treated as universal): «Гутенберг — изобретатель книгопечатания» and
+# «самообладание есть добродетель» — the predicate is valid for the whole
+# volume of the subject; instances of `singular judgment`.
+
+- name: Gutenberg is the inventor of printing judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «Гутенберг — изобретатель книгопечатания» — the textbook's example of a singular (individual) judgment, distinguished from particular ones.
+  description: |
+    - Individual judgments are ordinarily referred to universal ones, because in them the predicate relates to the subject taken in its whole volume
+  essentialAttributes:
+    canonicalInstanceName: Gutenberg is the inventor of printing judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, суждение «Гутенберг — изобретатель книгопечатания» есть единичное суждение. Индивидуальные суждения обыкновенно относят к общим суждениям, так как в них предикат относится к субъекту, взятому во всём объёме."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 568
+  accidentalAttributes:
+    definitionMethodStack:
+      Gutenberg is the inventor of printing judgment: descriptive definition
+
+- name: Gutenberg is the inventor of printing judgment instanceOf singular judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Gutenberg is the inventor of printing judgment
+  range:
+    - singular judgment
+
+- name: self-possession is a virtue judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «самообладание есть добродетель» — the textbook''s example that a judgment whose subject is a concept of a single thing is treated as universal: it is supposed to concern every self-possession.'
+  description: |
+    - The same holds of any judgment in which the subject is expressed by a concept of a single thing
+  essentialAttributes:
+    canonicalInstanceName: self-possession is a virtue judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём в пример суждение: «самообладание есть добродетель». Очевидно, в этом суждении предполагается, что дело идёт о всяком самообладании."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 568
+  accidentalAttributes:
+    definitionMethodStack:
+      self-possession is a virtue judgment: descriptive definition
+
+- name: self-possession is a virtue judgment instanceOf singular judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - self-possession is a virtue judgment
+  range:
+    - singular judgment

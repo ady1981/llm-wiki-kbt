@@ -1,0 +1,22 @@
+name: classical logic relation modeling instruction
+schema: instruction_schema
+kind: entity
+definition: A wiki-local instruction that fixes when a relation is asserted as an explicit relation item, when it is reified as an entity, and when it is recorded only in an entity description.
+description: |
+  - Assert a relation as an explicit item when the source asserts a truth-bearing binary relation and both endpoints are entities; reuse an existing relation schema when its semantics match
+  - Use `hasStructuralPart` / `hasConceptualPart` for structural relations (definition parts, judgment subject/predicate/copula, syllogism terms, concept intension/extension, logical form); their instance reading is the all-some structure, not a cross-product
+  - Assert at class level only when the relation is universally quantified over the endpoint classes; assert at instance level when the source names the instances; never assert a class-level cross-product for corresponding-only pairs
+  - Reify a relation as an entity only when it has more than two participants, its own attributes, its own identity or truthmaker, is referred to by another relation, or must be quantified over; reification costs vocabulary size and property characteristics (W3C n-ary relations, OntoUML relators)
+  - Describe the relation in `description` only when it is not truth-bearing, when it is a relation-type taxonomy with no named pairs whose class-level assertion would overgeneralize (the logical square and the six concept relations are the textbook cases), or when its endpoints are not entities
+  - Do not restate an existing relation item in prose; descriptions carry only context that cannot be structured
+  - Relation items carry no `meta`; record the grounding passage in the endpoint entities' `meta.sources` and in the reasoning log; for instance-level relations also append the passage to both endpoint descriptions
+  - A new relation schema is created only when no existing schema fits without distortion; it must carry domain, range, guards, flags, aggregation type and at least one use
+  - Validate every explicit relation with `probe-corpus`; descriptions are not machine-checked, so they must not carry checkable claims
+essentialAttributes:
+  isNormative: true
+  conveysCourseOfAction: true
+meta:
+  entityNamespace: logic
+accidentalAttributes:
+  definitionMethodStack:
+    classical logic relation modeling instruction: genus differentia definition

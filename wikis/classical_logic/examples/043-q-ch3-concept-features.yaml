@@ -1,0 +1,62 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# признаки понятий?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 3 what are concept features question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое признаки понятий?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Признаки понятий»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what are concept features question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое признаки понятий?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what are concept features question: descriptive definition
+
+- name: chapter 3 what are concept features question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what are concept features question
+  range:
+    - problem
+
+- name: chapter 3 what are concept features answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое признаки понятий?»: features are the component elements of a representation or concept — that by which one representation or concept differs from another.'
+  description: |
+    - Representations are built from separate elements, and these elements are called features; e.g. the features of gold are «металл», «драгоценный», «имеющий определённый удельный вес» — all that distinguishes gold from other things
+    - Related wiki entities: `concept feature`, `essential feature`, `secondary feature`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what are concept features answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Составные элементы представления или понятия принято называть признаками. Признаки есть то, чем одно представление или понятие отличается от другого.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 128
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what are concept features answer: descriptive definition
+
+- name: chapter 3 what are concept features answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what are concept features answer
+  range:
+    - solution

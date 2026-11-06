@@ -1,0 +1,63 @@
+# Review task of Chapter XVIII of Chelpanov's 1915 textbook: «Изложите взгляд
+# Аристотеля на значение силлогизма.» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 18 Aristotle view on syllogism task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVIII review task of the 1915 textbook: «Изложите взгляд Аристотеля на значение силлогизма.»'
+  description: |
+    - A repetition task of Chapter XVIII «Силлогизм и его значение»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 18 Aristotle view on syllogism task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Изложите взгляд Аристотеля на значение силлогизма.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2031
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 18 Aristotle view on syllogism task: descriptive definition
+
+- name: chapter 18 Aristotle view on syllogism task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 18 Aristotle view on syllogism task
+  range:
+    - problem
+
+- name: chapter 18 Aristotle view on syllogism answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVIII review task «Изложите взгляд Аристотеля на значение силлогизма»: Aristotle considered the syllogism the instrument of certain cognition — only knowledge that can be cast into syllogistic form is truly scientific, because syllogization connects concepts and thereby shows the connection of real things.'
+  description: |
+    - The view rests on Aristotle's position that concepts are in things or embodied in single things; the essence of scientific construction is to find the middle concept through which syllogization proceeds
+    - Since the relations between concepts in our mind correspond to relations existing in reality, from the formal in our mind we can cognize the real in nature — which is why Aristotle and his followers in antiquity and the Middle Ages valued the syllogism as the chief instrument for discovering scientific truths
+    - Related wiki entities: `syllogism`, `middle term`, `deductive argument`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 18 Aristotle view on syllogism answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Аристотель считал силлогизм орудием достоверного познания, т.е., по Аристотелю, только то познание следует считать истинно научным познанием, которое можно облечь в силлогистическую форму.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1991
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 18 Aristotle view on syllogism answer: descriptive definition
+
+- name: chapter 18 Aristotle view on syllogism answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 18 Aristotle view on syllogism answer
+  range:
+    - solution

@@ -1,0 +1,62 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# ограничение?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 3 what is limitation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое ограничение?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Ограничение и обобщение»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what is limitation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое ограничение?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is limitation question: descriptive definition
+
+- name: chapter 3 what is limitation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is limitation question
+  range:
+    - problem
+
+- name: chapter 3 what is limitation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое ограничение?»: limitation (determinatio) is the process of forming less general concepts from more general ones by adding several features, whereby the concept becomes determinate.'
+  description: |
+    - To obtain «пальма» from «дерево» one adds the special features of the palm — the shape of its leaves, the straightness of its trunk and the like; the scheme A (наука) → Aa (математика) → Aab (геометрия) → Aabc (планиметрия) depicts successive limitation
+    - Related wiki entities: `limitation of concept`, `generalization of concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what is limitation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Процесс образования менее общих понятий из более общих называется ограничением (determinatio). Для образования менее общего понятия мы должны к более общему прибавить несколько признаков, благодаря чему понятие уясняется (determinatur).
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 170
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is limitation answer: descriptive definition
+
+- name: chapter 3 what is limitation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is limitation answer
+  range:
+    - solution

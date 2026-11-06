@@ -1,0 +1,87 @@
+# Example from Chapter IV of Chelpanov's 1915 textbook (coordination of
+# concepts): «мужество» and «умеренность» both enter the volume of the wider
+# concept «добродетель»; instances of `general concept`.
+
+- name: courage concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «мужество» (B) — the textbook's example of a concept coordinated (subordinated) with «умеренность» under the wider concept «добродетель».
+  description: |
+    - Coordination (coordinatio notionum) holds when two or several lower concepts equally subordinate to a wider one enter its volume; the lower concepts are called coordinated
+  essentialAttributes:
+    canonicalInstanceName: courage concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, «мужество» B, «умеренность» C, «добродетель» A. Оба первых понятия входят в объём последнего."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 222
+  accidentalAttributes:
+    definitionMethodStack:
+      courage concept: descriptive definition
+
+- name: courage concept instanceOf general concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - courage concept
+  range:
+    - general concept
+
+- name: temperance concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «умеренность» (C) — the textbook's example of a concept coordinated with «мужество» under the wider concept «добродетель».
+  description: |
+    - Coordinated concepts are depicted as circles side by side inside the circle of the wider concept
+  essentialAttributes:
+    canonicalInstanceName: temperance concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, «мужество» B, «умеренность» C, «добродетель» A. Оба первых понятия входят в объём последнего."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 222
+  accidentalAttributes:
+    definitionMethodStack:
+      temperance concept: descriptive definition
+
+- name: temperance concept instanceOf general concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - temperance concept
+  range:
+    - general concept
+
+- name: virtue concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «добродетель» (A) — the textbook's example of the wider concept under which «мужество» and «умеренность» are coordinated.
+  description: |
+    - Both coordinated concepts enter the volume of this wider concept
+  essentialAttributes:
+    canonicalInstanceName: virtue concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, «мужество» B, «умеренность» C, «добродетель» A. Оба первых понятия входят в объём последнего."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 222
+  accidentalAttributes:
+    definitionMethodStack:
+      virtue concept: descriptive definition
+
+- name: virtue concept instanceOf general concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - virtue concept
+  range:
+    - general concept

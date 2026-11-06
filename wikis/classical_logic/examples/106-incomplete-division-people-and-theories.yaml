@@ -1,0 +1,32 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (incomplete division):
+# dividing people into vicious and virtuous and scientific theories into true
+# and false omits the intermediate steps; instance of `division of concept`.
+
+- name: division of people into vicious and virtuous
+  kind: entity
+  schema: NSEntity_schema
+  definition: The division of people into «порочные» and «добродетельные» — the textbook's example of an incomplete division that omits the intermediate steps.
+  description: |
+    - Besides vicious and virtuous people there are people of whom one cannot say either that they are vicious or that they are virtuous; likewise the division of scientific theories into true and false omits theories partly true and partly false
+    - Related wiki entities: `rule of proportional division`, `division of concept`
+  essentialAttributes:
+    canonicalInstanceName: division of people into vicious and virtuous
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Неполным было бы деление людей на порочных и добродетельных, деление научных теорий на истинные и ложные, потому что в этих делениях упускаются промежуточные ступени."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 404
+  accidentalAttributes:
+    definitionMethodStack:
+      division of people into vicious and virtuous: definition by division
+
+- name: division of people into vicious and virtuous instanceOf division of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - division of people into vicious and virtuous
+  range:
+    - division of concept

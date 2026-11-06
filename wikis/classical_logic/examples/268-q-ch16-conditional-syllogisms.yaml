@@ -1,0 +1,64 @@
+# Review question of Chapter XVI of Chelpanov's 1915 textbook: «Какие
+# силлогизмы называются условными и какие типы условных силлогизмов мы
+# различаем?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 16 conditional syllogisms question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVI review question of the 1915 textbook: «Какие силлогизмы называются условными и какие типы условных силлогизмов мы различаем?»'
+  description: |
+    - A repetition question of Chapter XVI «Условные, разделительные и условно разделительные силлогизмы», section «Условные, или гипотетические, силлогизмы»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 16 conditional syllogisms question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие силлогизмы называются условными и какие типы условных силлогизмов мы различаем?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1824
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 16 conditional syllogisms question: descriptive definition
+
+- name: chapter 16 conditional syllogisms question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 16 conditional syllogisms question
+  range:
+    - problem
+
+- name: chapter 16 conditional syllogisms answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVI review question «Какие силлогизмы называются условными?»: conditional syllogisms are those in which one of the premises is a conditional judgment («Если A есть B, то C есть D»); there are two types — modus ponens (constructive) and modus tollens (destructive).'
+  description: |
+    - In modus ponens the minor premise affirms the ground and the conclusion affirms the consequence — «Если дождь идёт, то почва мокрая. Дождь идёт. Следовательно, почва мокрая»; in modus tollens the minor premise denies the consequence and the conclusion denies the ground — «Но почва не мокрая. Следовательно, дождь не идёт»
+    - One may reason only from affirming the ground to affirming the consequence and from denying the consequence to denying the ground, because the same effect can be produced by different causes
+    - Related wiki entities: `conditional syllogism`, `conditional-categorical syllogism`, `modus ponens`, `modus tollens`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 16 conditional syllogisms answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Можно составить такой силлогизм, в котором одна из посылок будет условным суждением; тогда у нас получится условный силлогизм. Есть два типа условных силлогизмов: 1. Modus ponens, или модус конструктивный... Второй тип условных силлогизмов называется: Modus tollens, или модус деструктивный."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1610
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 16 conditional syllogisms answer: descriptive definition
+
+- name: chapter 16 conditional syllogisms answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 16 conditional syllogisms answer
+  range:
+    - solution

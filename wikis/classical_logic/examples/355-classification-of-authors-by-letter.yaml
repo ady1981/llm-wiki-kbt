@@ -1,0 +1,33 @@
+# Example from Chapter XXIII of Chelpanov's 1915 textbook (artificial
+# classification): the names of authors may be distributed by the initial
+# letters of their surnames — convenient for search, but permitting extremely
+# few assertions; instance of `artificial classification`.
+
+- name: authors classified by initial letter
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The classification of authors'' surnames by the initial letters of their surnames — the textbook''s example of an artificial classification: it is sometimes very important because it allows one to find a name, but it permits extremely few assertions about the classified objects.'
+  description: |
+    - What can we assert about an author merely because his surname begins with A or B? The points of similarity on which a good classification is built must be practically important and must permit the greatest number of assertions
+    - Related wiki entities: `artificial classification`, `classification`, `nomenclature`
+  essentialAttributes:
+    canonicalInstanceName: authors classified by initial letter
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Мы можем распределить фамилии каких-либо авторов по первым буквам их фамилий. Это иногда очень важно потому, что мы можем в случае надобности отыскивать те или иные фамилии. Но такая классификация допускает чрезвычайно мало утверждений."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2275
+  accidentalAttributes:
+    definitionMethodStack:
+      authors classified by initial letter: descriptive definition
+
+- name: authors classified by initial letter instanceOf artificial classification
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - authors classified by initial letter
+  range:
+    - artificial classification

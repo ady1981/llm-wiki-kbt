@@ -1,0 +1,63 @@
+# Review question of Chapter VIII of Chelpanov's 1915 textbook: «Как делятся
+# суждения по количеству и по качеству?» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 8 judgments by quantity and quality question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VIII review question of the 1915 textbook: «Как делятся суждения по количеству и по качеству?»'
+  description: |
+    - A repetition question of Chapter VIII «Деление суждений», sections «Количество суждения» and «Качество суждения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 8 judgments by quantity and quality question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как делятся суждения по количеству и по качеству?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 649
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 judgments by quantity and quality question: descriptive definition
+
+- name: chapter 8 judgments by quantity and quality question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 judgments by quantity and quality question
+  range:
+    - problem
+
+- name: chapter 8 judgments by quantity and quality answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VIII review question «Как делятся суждения по количеству и по качеству?»: by quantity — into universal (the predicate holds of the subject taken in its whole volume), particular (only of a part of the volume) and singular, which are ordinarily referred to the universal; by quality — into affirmative (the predicate is ascribed to the subject) and negative (the predicate is taken away).'
+  description: |
+    - Examples: «все растения живут» (universal), «некоторые растения суть хвойные» (particular), «Гутенберг — изобретатель книгопечатания» (singular); «люди пристрастны к самим себе» (affirmative), «люди не поддаются лести» (negative)
+    - Combining the two divisions gives universal affirmative, particular affirmative, universal negative and particular negative judgments
+    - Related wiki entities: `universal judgment`, `particular judgment`, `singular judgment`, `affirmative judgment`, `negative judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 8 judgments by quantity and quality answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Когда суждения рассматриваются с точки зрения количества, то обращается внимание на то, в каком объёме берётся подлежащее: во всём объёме или в части... С точки зрения качества суждения делятся на утвердительные и отрицательные."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 560
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 8 judgments by quantity and quality answer: descriptive definition
+
+- name: chapter 8 judgments by quantity and quality answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 8 judgments by quantity and quality answer
+  range:
+    - solution

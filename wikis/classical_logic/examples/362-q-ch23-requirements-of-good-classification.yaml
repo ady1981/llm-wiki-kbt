@@ -1,0 +1,62 @@
+# Review question of Chapter XXIII of Chelpanov's 1915 textbook: «Какие
+# требования хорошей классификации?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 23 requirements of good classification question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXIII review question of the 1915 textbook: «Какие требования хорошей классификации?»'
+  description: |
+    - A repetition question of Chapter XXIII «Классификация», section «Определение классификации»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 23 requirements of good classification question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие требования хорошей классификации?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2303
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 23 requirements of good classification question: descriptive definition
+
+- name: chapter 23 requirements of good classification question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 23 requirements of good classification question
+  range:
+    - problem
+
+- name: chapter 23 requirements of good classification answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXIII review question «Какие требования хорошей классификации?»: 1) the points of similarity on which the classes are built must be practically important; 2) the classification must give the possibility of making the greatest number of assertions — the best classification is one in which the objects are similar to each other in the greatest possible number of features.'
+  description: |
+    - The second requirement is met when things are classed by essential features expressing the nature of things, so that knowing the name of the class suffices to judge the properties of its members — like knowing that a plant belongs to the grasses, one knows it is not poisonous
+    - Related wiki entities: `classification`, `essential feature`, `natural classification`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 23 requirements of good classification answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Первое требование хорошей классификации заключается в том, чтобы пункты сходства, на основании которых мы составляем классы, были важны в практическом отношении. Второе требование хорошей классификации состоит в том, чтобы она давала нам возможность сделать наибольшее число утверждений."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2271
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 23 requirements of good classification answer: descriptive definition
+
+- name: chapter 23 requirements of good classification answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 23 requirements of good classification answer
+  range:
+    - solution

@@ -1,0 +1,35 @@
+# Example from Chapter XVIII of Chelpanov's 1915 textbook (Mill's first
+# objection): in «Все люди смертны. Сократ человек. Следовательно, Сократ
+# смертен» the conclusion is already presupposed in the major premise — we
+# could not assert that all men are mortal without being convinced that each
+# man, Socrates included, is mortal; instance of `categorical syllogism`.
+
+- name: Socrates is mortal syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The syllogism «Все люди смертны. Сократ человек. Следовательно, Сократ смертен» — the textbook's illustration of Mill's objection that a syllogism proves only what is already known, since the conclusion is presupposed in the major premise.
+  description: |
+    - We cannot assert «все люди смертны» until we are convinced that every man separately is mortal, Socrates included; if so, the syllogism seems to prove nothing new and to have no scientific significance
+    - Mill's own resolution: the conclusion is derived not from the general proposition but only according to it; deduction is inference from particulars to particulars through the medium of a general proposition, which merely records the observed facts
+    - Related wiki entities: `categorical syllogism`, `deductive argument`
+  essentialAttributes:
+    canonicalInstanceName: Socrates is mortal syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Все люди смертны. Сократ человек. Следовательно, Сократ смертен. – то наше заключение «Сократ смертен» уже предполагается в суждении «все люди смертны»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2001
+  accidentalAttributes:
+    definitionMethodStack:
+      Socrates is mortal syllogism: descriptive definition
+
+- name: Socrates is mortal syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Socrates is mortal syllogism
+  range:
+    - categorical syllogism

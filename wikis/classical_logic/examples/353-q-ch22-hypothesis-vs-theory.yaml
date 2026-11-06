@@ -1,0 +1,64 @@
+# Review task of Chapter XXII of Chelpanov's 1915 textbook: «Объясните на
+# примере, каково отношение между гипотезой и теорией.» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 22 hypothesis vs theory task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXII review task of the 1915 textbook: «Объясните на примере, каково отношение между гипотезой и теорией.»'
+  description: |
+    - A repetition task of Chapter XXII «О гипотезе», closing passage
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 22 hypothesis vs theory task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Объясните на примере, каково отношение между гипотезой и теорией.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2263
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 22 hypothesis vs theory task: descriptive definition
+
+- name: chapter 22 hypothesis vs theory task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 22 hypothesis vs theory task
+  range:
+    - problem
+
+- name: chapter 22 hypothesis vs theory answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXII review task «Объясните на примере, каково отношение между гипотезой и теорией»: a hypothesis always has only a greater or lesser degree of probability, and its probability can turn into certainty when it is proved to be the only explanation of a phenomenon or when its conclusions agree with other recognized and already proved propositions; a proved hypothesis is called a theory.'
+  description: |
+    - Example: the hypothesis of universal gravitation, once its consequences (the falling of bodies, the Moon's and the planets' motion) were shown to agree with the facts, became a proven theory; similarly a judicial hypothesis, constructed from fragmentary testimony, is checked against the data
+    - Hypotheses about the origin of the Varangians or about the authorship of a work illustrate the same relation: they remain probable until confirmed
+    - Related wiki entities: `hypothesis`, `theory`, `hypothesis verification`, `scientific hypothesis`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 22 hypothesis vs theory answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Но следует заметить, что гипотеза обладает всегда только лишь большей или меньшей степенью вероятности. Вероятность гипотезы может превратиться в достоверность, когда удаётся доказать, что данная гипотеза является единственным объяснением какого-либо явления, или если выводы из неё согласуются с другими признанными положениями... О такой гипотезе можно сказать, что она проверена, доказана; доказанная же гипотеза называется теорией."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2259
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 22 hypothesis vs theory answer: descriptive definition
+
+- name: chapter 22 hypothesis vs theory answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 22 hypothesis vs theory answer
+  range:
+    - solution

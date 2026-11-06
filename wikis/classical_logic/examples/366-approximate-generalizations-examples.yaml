@@ -1,0 +1,63 @@
+# Example from Chapter XXIV of Chelpanov's 1915 textbook (approximate
+# generalizations): «бром успокаивает нервы» holds of most people, not of all,
+# and «люди образованные в большинстве случаев менее склонны к пороку» of
+# most educated people; instances of `approximate generalization`.
+
+- name: bromine calms the nerves approximate generalization
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The proposition «бром успокаивает нервы» — the textbook''s example of an approximate generalization: it is true of most people, not of all, so the view of the action of medicinal substances is expressed by propositions having the character of approximate generalizations.'
+  description: |
+    - Approximate generalizations are used wherever we cannot precisely determine the causal connection of phenomena; the word «большинство» may be replaced by «большей частью», «обыкновенно», «вообще»
+    - Related wiki entities: `approximate generalization`, `probability`, `causality`
+  essentialAttributes:
+    canonicalInstanceName: bromine calms the nerves approximate generalization
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы говорим, что «бром успокаивает нервы», то это справедливо только относительно большинства людей, а не относительно всех."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2315
+  accidentalAttributes:
+    definitionMethodStack:
+      bromine calms the nerves approximate generalization: descriptive definition
+
+- name: bromine calms the nerves approximate generalization instanceOf approximate generalization
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - bromine calms the nerves approximate generalization
+  range:
+    - approximate generalization
+
+- name: educated people less prone to vice approximate generalization
+  kind: entity
+  schema: NSEntity_schema
+  definition: The proposition «люди образованные в большинстве случаев менее склонны к пороку, чем люди необразованные» — the textbook's example of an approximate generalization stating something only of the majority of educated people.
+  description: |
+    - The textbook's parallel examples: judgments about the educational significance of institutions, the character of nations («англичане предприимчивы, французы легко возбудимы»), and Cobden's Corn Law reform, which ruined the minority of wealthy landowners while raising the economic welfare of the masses
+    - In political and social sciences such generalizations may be used as if they were universal, because it suffices for the statesman to know how the majority acts and feels
+    - Related wiki entities: `approximate generalization`, `probability`
+  essentialAttributes:
+    canonicalInstanceName: educated people less prone to vice approximate generalization
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если я, скажу: «люди образованные в большинстве случаев менее склонны к пороку, чем люди необразованные», кто я этим хочу сказать, что это справедливо только относительно большинства образованных людей, а не относительно всех."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2315
+  accidentalAttributes:
+    definitionMethodStack:
+      educated people less prone to vice approximate generalization: descriptive definition
+
+- name: educated people less prone to vice approximate generalization instanceOf approximate generalization
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - educated people less prone to vice approximate generalization
+  range:
+    - approximate generalization

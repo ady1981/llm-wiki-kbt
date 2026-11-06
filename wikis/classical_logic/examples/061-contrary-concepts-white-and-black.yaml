@@ -1,0 +1,61 @@
+# Example from Chapter IV of Chelpanov's 1915 textbook (contrary concepts):
+# arranging the shades of color by similarity — white, whitish, light gray,
+# gray, dark gray, blackish, black — the extremes «белый» and «чёрный» are
+# contrary concepts; instances of `positive concept`.
+
+- name: white color concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «белый» — one extreme of the textbook's series of color shades, in contrary (contrariae) opposition with «чёрный».
+  description: |
+    - If the species entering one volume are arranged in a series by degree of similarity, the first and last members differ most strongly and stand in the relation of contrariety: белый, беловатый, светло-серый, серый, тёмно-серый, черноватый, чёрный
+    - Other contrary pairs: «добрый»–«злой», «высокий»–«низкий», «красивый»–«уродливый», «громкий»–«тихий», «глубокий»–«мелкий»; not all concepts have contraries — «голубой» has none
+  essentialAttributes:
+    canonicalInstanceName: white color concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Как видно из этого, наибольшее различие здесь между понятиями «белый» и «чёрный»; они-то и суть противоположные или противные понятия."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 240
+  accidentalAttributes:
+    definitionMethodStack:
+      white color concept: descriptive definition
+
+- name: white color concept instanceOf positive concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - white color concept
+  range:
+    - positive concept
+
+- name: black color concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The concept «чёрный» — the other extreme of the textbook''s series of color shades, contrary to «белый»: contrary concepts enter one and the same volume but differ very strongly from each other.'
+  description: |
+    - Contrariety is symbolized by two extreme segments separated by two lines within the circle of the wider concept
+  essentialAttributes:
+    canonicalInstanceName: black color concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Итак, понятия, входящие в один и тот же объём, но очень отличающиеся друг от друга, называются противными (contrariae).
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 240
+  accidentalAttributes:
+    definitionMethodStack:
+      black color concept: descriptive definition
+
+- name: black color concept instanceOf positive concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - black color concept
+  range:
+    - positive concept

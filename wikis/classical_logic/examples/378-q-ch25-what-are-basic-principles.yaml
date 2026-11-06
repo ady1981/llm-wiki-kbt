@@ -1,0 +1,62 @@
+# Review question of Chapter XXV of Chelpanov's 1915 textbook: «Что такое
+# основные принципы?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 25 what are basic principles question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXV review question of the 1915 textbook: «Что такое основные принципы?»'
+  description: |
+    - A repetition question of Chapter XXV «О доказательстве, методе и системе», section «Основные принципы и аксиомы»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 25 what are basic principles question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое основные принципы?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2389
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 what are basic principles question: descriptive definition
+
+- name: chapter 25 what are basic principles question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 what are basic principles question
+  range:
+    - problem
+
+- name: chapter 25 what are basic principles answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXV review question «Что такое основные принципы?»: the propositions of an indisputable or evident character to which every proof must ultimately lead — either axioms, or universally recognized general positions, which are then called basic principles.'
+  description: |
+    - Since the arguments of a proof may themselves be not evident, they must be proved in turn by other arguments, so a proof is mostly a whole chain of inferences; in the end it must arrive at positions already indisputable or evident
+    - Related wiki entities: `basic principle`, `axiom`, `proof`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 25 what are basic principles answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В конце концов всякое доказательство должно приводить к таким положениям, которые имеют уже бесспорный или очевидный характер. Эти последние или суть аксиомы, или это суть общепризнанные общие положения, которые в таком случае называются основными принципами."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2365
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 what are basic principles answer: descriptive definition
+
+- name: chapter 25 what are basic principles answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 what are basic principles answer
+  range:
+    - solution

@@ -1,0 +1,60 @@
+# Example from Chapter VII of Chelpanov's 1915 textbook (judgments of
+# subordination): «солнце есть неподвижная звезда», «собака есть домашнее
+# животное» — the narrower concept is subordinated to the wider one; instances
+# of `explanatory proposition`, with which judgments of subordination coincide.
+
+- name: the sun is a fixed star judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «солнце есть неподвижная звезда» — the textbook's example of a judgment of subordination, in which a concept of narrower volume is subordinated to a concept of wider volume.
+  description: |
+    - Judgments of subordination coincide with explanatory judgments; the subject and predicate are not identical here, because their volumes differ
+  essentialAttributes:
+    canonicalInstanceName: the sun is a fixed star judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "b) Суждения подчинения совпадают с объяснительными суждениями... Например, «солнце есть неподвижная звезда», «это есть правильный пятиугольник», «собака есть домашнее животное»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 524
+  accidentalAttributes:
+    definitionMethodStack:
+      the sun is a fixed star judgment: descriptive definition
+
+- name: the sun is a fixed star judgment instanceOf explanatory proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the sun is a fixed star judgment
+  range:
+    - explanatory proposition
+
+- name: a dog is a domestic animal judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «собака есть домашнее животное» — the textbook's second example of a judgment of subordination.
+  description: |
+    - Another example is «это есть правильный пятиугольник»; in all of them the predicate concept has a wider volume than the subject concept
+  essentialAttributes:
+    canonicalInstanceName: a dog is a domestic animal judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, «солнце есть неподвижная звезда», «это есть правильный пятиугольник», «собака есть домашнее животное»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 524
+  accidentalAttributes:
+    definitionMethodStack:
+      a dog is a domestic animal judgment: descriptive definition
+
+- name: a dog is a domestic animal judgment instanceOf explanatory proposition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - a dog is a domestic animal judgment
+  range:
+    - explanatory proposition

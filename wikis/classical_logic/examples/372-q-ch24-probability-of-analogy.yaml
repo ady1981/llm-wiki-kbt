@@ -1,0 +1,64 @@
+# Review question of Chapter XXIV of Chelpanov's 1915 textbook: «От чего
+# зависит степень вероятности умозаключения по аналогии?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 24 probability of analogy question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXIV review question of the 1915 textbook: «От чего зависит степень вероятности умозаключения по аналогии?»'
+  description: |
+    - A repetition question of Chapter XXIV «О приблизительных обобщениях и об аналогии», section «Аналогия»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 24 probability of analogy question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: От чего зависит степень вероятности умозаключения по аналогии?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2345
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 24 probability of analogy question: descriptive definition
+
+- name: chapter 24 probability of analogy question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 24 probability of analogy question
+  range:
+    - problem
+
+- name: chapter 24 probability of analogy answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXIV review question «От чего зависит степень вероятности умозаключения по аналогии?»: on three circumstances — 1) the number of similarities perceived, 2) the number of known dissimilarities between the things, and 3) the extent of our knowledge of the compared things.'
+  description: |
+    - The probability may be considered very high if the number of points of similarity is very great, the number of points of dissimilarity insignificant, and the number of known properties of the studied thing sufficiently great; the more unknown properties, the less certain the conclusion: if B resembles A in 9 of 10 known properties, the probability of similarity in other respects is 9/10
+    - An analogical conclusion may remain a probable supposition, or, becoming the basis of hypotheses and being justified by facts, turn into a scientific theory
+    - Related wiki entities: `analogical argument`, `probability`, `hypothesis`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 24 probability of analogy answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Заключение по аналогии не может дать ничего, кроме вероятности. Степень вероятности умозаключения по аналогии зависит от трёх обстоятельств: 1) количества усматриваемых нами сходств, 2) количества известных несходств между ними и 3) объёма нашего знания сравниваемых вещей."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2339
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 24 probability of analogy answer: descriptive definition
+
+- name: chapter 24 probability of analogy answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 24 probability of analogy answer
+  range:
+    - solution

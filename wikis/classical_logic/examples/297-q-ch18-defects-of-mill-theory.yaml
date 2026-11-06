@@ -1,0 +1,63 @@
+# Review question of Chapter XVIII of Chelpanov's 1915 textbook: «Какие
+# недостатки в теории Милля?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 18 defects of Mill theory question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XVIII review question of the 1915 textbook: «Какие недостатки в теории Милля?»'
+  description: |
+    - A repetition question of Chapter XVIII «Силлогизм и его значение», section «Недостатки теории Милля»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 18 defects of Mill theory question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие недостатки в теории Милля?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2031
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 18 defects of Mill theory question: descriptive definition
+
+- name: chapter 18 defects of Mill theory question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 18 defects of Mill theory question
+  range:
+    - problem
+
+- name: chapter 18 defects of Mill theory answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XVIII review question «Какие недостатки в теории Милля?»: Mill''s account cannot do justice to the general proposition — in generalizing from the observed mortality of some people we go far beyond what we observed, asserting validity for all people whenever and wherever they exist, and mortality presents itself as a necessary property of man; without the general position we could not assert the mortality of a given man at all.'
+  description: |
+    - The essential part of the syllogism is the minor premise, which shows that the given particular case falls under the general position — that the President of the United States is a man; the essence of the syllogism is not repeating in the conclusion what was in the major premise but subsuming the individual case under a general position
+    - Therefore the conclusion always yields something new: when pronouncing the major premise we do not have in view the individual of the minor premise; hence deduction (inference from the general to the particular) is real and important, and Mill's view that only inference from particulars to particulars exists is unsound
+    - Related wiki entities: `deductive argument`, `syllogism`, `uniformity of nature`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 18 defects of Mill theory answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Когда мы, обобщая на основании наблюдения смертности только некоторых людей, произносим суждение: «всё люди смертны», то в этом процессе обобщения мы выходим далеко за пределы того, что мы наблюдаем... Отсюда ясна несостоятельность взгляда Милля, по которому дедукции собственно нет, что существует только умозаключение от частного к частному, а также и несостоятельность того положения, что силлогизм не даёт ничего нового."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2023
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 18 defects of Mill theory answer: descriptive definition
+
+- name: chapter 18 defects of Mill theory answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 18 defects of Mill theory answer
+  range:
+    - solution

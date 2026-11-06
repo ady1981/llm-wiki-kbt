@@ -1,0 +1,61 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (essential vs
+# secondary features): for the rhombus, being a quadrilateral with parallel
+# and equal sides is essential, while the particular magnitude of its sides
+# and angles is secondary; instances of `essential feature` and
+# `secondary feature`.
+
+- name: quadrilateral with parallel and equal sides
+  kind: entity
+  schema: NSEntity_schema
+  definition: The feature of being a quadrilateral with parallel and equal sides — the textbook's example of an essential feature of the rhombus, without which the rhombus cannot be thought.
+  description: |
+    - Essential (main) features expound the nature of the object and are those without which the concept cannot be thought; the other features group around them as secondary
+  essentialAttributes:
+    canonicalInstanceName: quadrilateral with parallel and equal sides
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, для ромба существенным является тот признак, что он есть четырёхугольник с параллельными и равными сторонами и т.п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 130
+  accidentalAttributes:
+    definitionMethodStack:
+      quadrilateral with parallel and equal sides: descriptive definition
+
+- name: quadrilateral with parallel and equal sides instanceOf essential feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - quadrilateral with parallel and equal sides
+  range:
+    - essential feature
+
+- name: magnitude of the sides of a rhombus
+  kind: entity
+  schema: NSEntity_schema
+  definition: The feature of having this or that magnitude of sides and angles — the textbook's example of a secondary (non-essential) feature of the rhombus.
+  description: |
+    - The particular magnitude of the sides or of the angles is not essential to the concept of the rhombus
+  essentialAttributes:
+    canonicalInstanceName: magnitude of the sides of a rhombus
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "несущественным для понятия ромба является тот признак, что он имеет ту или другую величину сторон, ту или другую величину углов."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 130
+  accidentalAttributes:
+    definitionMethodStack:
+      magnitude of the sides of a rhombus: descriptive definition
+
+- name: magnitude of the sides of a rhombus instanceOf secondary feature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - magnitude of the sides of a rhombus
+  range:
+    - secondary feature

@@ -1,0 +1,36 @@
+# Example from Chapter XXV of Chelpanov's 1915 textbook (analysis): to solve
+# the task of inscribing a regular hexagon in a given circle, one assumes the
+# task solved, takes AB as a side of the inscribed hexagon, draws the radii to
+# its endpoints, finds the triangle equiangular (each angle two thirds of a
+# right angle) and concludes that the side equals the radius, so the radius is
+# to be laid off six times on the circumference; instance of `analysis`.
+
+- name: inscribing a regular hexagon in a circle analysis
+  kind: entity
+  schema: NSEntity_schema
+  definition: The analysis of the task of inscribing a regular hexagon in a given circle — assuming the task solved, the side AB of the inscribed hexagon is taken, the radii to its endpoints form an equiangular triangle, the side equals the radius, and the radius must be laid off six times on the circumference — the textbook's example of the analytic method.
+  description: |
+    - The analytic method: having supposed the task solved, i.e. admitting the given particular position, we find the condition, the general principle, under which this particular position is possible, i.e. from which it can be derived — we reduce the given particular position to a general principle
+    - Analysis corresponds to induction: induction goes from particular positions to general principles, the regressive path; the judge, the moralist and others who seek the causes of given actions use the analytic method
+    - Related wiki entities: `analysis`, `inductive argument`, `generalization of concept`
+  essentialAttributes:
+    canonicalInstanceName: inscribing a regular hexagon in a circle analysis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Чтобы решить задачу вписывания правильного шестиугольника в данный круг, мы рассуждаем так. Предположим, что задача решена, и пусть AB будет одной из сторон вписанного шестиугольника... Отсюда следует, что, для того чтобы вписать правильный шестиугольник в данный круг, нужно радиус нанести шесть раз на окружность. Здесь применение аналитического метода очевидно."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2375
+  accidentalAttributes:
+    definitionMethodStack:
+      inscribing a regular hexagon in a circle analysis: descriptive definition
+
+- name: inscribing a regular hexagon in a circle analysis instanceOf analysis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - inscribing a regular hexagon in a circle analysis
+  range:
+    - analysis

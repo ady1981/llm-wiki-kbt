@@ -1,0 +1,33 @@
+# Example from Chapter IV of Chelpanov's 1915 textbook (contradictory
+# concepts): «белый» and «небелый» are contradictory (contradictoriae) — B is
+# known only as not-A and has no definite content; instance of
+# `negative concept`.
+
+- name: non-white concept
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The concept «небелый» — the textbook''s example of a contradictory concept: of B it is known only that it is not A, so B is a negative or indefinite concept.'
+  description: |
+    - Two terms of which one is obtained by adding the negative particle «не» to the other stand in the relation of contradiction; «небелый» may stand for red, green, blue and even big, beautiful, kind — its content is indefinite, unlike the contrary «чёрный», which has a fully definite content
+    - Symbolically A is a circle and the contradictory B is placed anywhere outside it
+  essentialAttributes:
+    canonicalInstanceName: non-white concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, понятия «белый» и «небелый» суть понятия противоречащие. Итак, два термина, из которых один получен путём прибавления отрицательной частицы «не» к другому, относятся между собой, как противоречащие."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 242
+  accidentalAttributes:
+    definitionMethodStack:
+      non-white concept: descriptive definition
+
+- name: non-white concept instanceOf negative concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - non-white concept
+  range:
+    - negative concept

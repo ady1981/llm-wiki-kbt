@@ -1,0 +1,54 @@
+# Example from Chapter XXI of Chelpanov's 1915 textbook (first kind of the
+# explanation of a law): Kepler discovered that the planets move in ellipses
+# but could not explain why; Newton showed that the law follows from two more
+# general laws — the law of centrifugal force and the law of gravitation;
+# instance of `law of nature` with deductive ground.
+
+- name: planets move in ellipses law
+  kind: entity
+  schema: law_schema
+  definition: The law «планеты движутся по эллипсу», discovered by Kepler and explained by Newton through two more general laws — the law of centrifugal force, tending to move a planet along the tangent to its orbit, and the law of gravitation, tending to throw the planet onto the Sun; the textbook's example of the first kind of the explanation of a law.
+  description: |
+    - Both explaining laws have a more general character than the law of the motion of the planets; the explanation consists in deducing the law from higher laws, which is the first kind of explaining empirical laws
+    - Related wiki entities: `law of nature`, `deductive argument`, `deductive law`
+  essentialAttributes:
+    isUniversal: true
+    isUnconditional: true
+    canonicalInstanceName: planets move in ellipses law
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Так, например, Кеплер открыл закон, что «планеты движутся по эллипсу», но объяснить, отчего это так, он не был в состоянии. Ньютон показал, что этот закон может быть объяснён двумя более общими законами, именно законом центробежной силы... и законом тяготения."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2171
+  accidentalAttributes:
+    definitionMethodStack:
+      planets move in ellipses law: descriptive definition
+
+- name: planets move in ellipses law instanceOf law of nature
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - planets move in ellipses law
+  range:
+    - law of nature
+
+- name: planets move in ellipses law hasTruth truth
+  kind: relation
+  schema: hasTruth_schema
+  domain:
+    - planets move in ellipses law
+  range:
+    - truth
+  is_correct: true
+
+- name: planets move in ellipses law hasTruthGround deductive ground
+  kind: relation
+  schema: hasTruthGround_schema
+  domain:
+    - planets move in ellipses law
+  range:
+    - deductive ground
+  is_correct: true

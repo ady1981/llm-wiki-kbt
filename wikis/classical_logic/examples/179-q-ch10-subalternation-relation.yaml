@@ -1,0 +1,64 @@
+# Review question of Chapter X of Chelpanov's 1915 textbook: «Какое отношение
+# противоположения существует между суждениями подчинения?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 10 subalternation relation question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter X review question of the 1915 textbook: «Какое отношение противоположения существует между суждениями подчинения?»'
+  description: |
+    - A repetition question of Chapter X «О противоположении суждений», section «Подчинение (A—I, E—O)»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 10 subalternation relation question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое отношение противоположения существует между суждениями подчинения?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 829
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 subalternation relation question: descriptive definition
+
+- name: chapter 10 subalternation relation question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 subalternation relation question
+  range:
+    - problem
+
+- name: chapter 10 subalternation relation answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter X review question «Какое отношение противоположения существует между суждениями подчинения?»: the truth of the universal entails the truth of the particular, but not conversely; the falsity of the particular entails the falsity of the universal, but not conversely; the falsity of the universal leaves the truth of the subaltern particular indeterminate.'
+  description: |
+    - If A «все алмазы драгоценны» is true, I «некоторые алмазы драгоценны» is true; but I «некоторые люди мудры» being true does not make A «все люди мудры» true
+    - Denying A «все люди честны» one may still admit I «некоторые люди честны»; but if «некоторые люди всеведущи» is false, «все люди всеведущи» is false all the more — what cannot be affirmed of a part of the class cannot be affirmed of the whole class
+    - Related wiki entities: `logical square`, `opposition inference`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 10 subalternation relation answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Таким образом, истинность частного суждения находится в зависимости от истинности общего суждения, но не наоборот; ложность частного приводит к ложности общего, но не наоборот.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 789
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 subalternation relation answer: descriptive definition
+
+- name: chapter 10 subalternation relation answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 subalternation relation answer
+  range:
+    - solution

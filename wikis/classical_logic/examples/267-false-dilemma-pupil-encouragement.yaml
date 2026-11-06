@@ -1,0 +1,36 @@
+# Example from Chapter XVI of Chelpanov's 1915 textbook (false dilemma from
+# incomplete enumeration): «Если какой-либо ученик любит учиться, то он не
+# нуждается ни в каком поощрении. Если же он чувствует отвращение к учению, то
+# всякое поощрение окажется бесполезным. Но ученик может или любить учение,
+# или чувствовать к нему отвращение. Следовательно, поощрение или излишне,
+# или бесполезно в деле обучения»; instance of `dilemma`.
+
+- name: pupil encouragement false dilemma
+  kind: entity
+  schema: NSEntity_schema
+  definition: The dilemma concluding that encouragement in education is either superfluous or useless — the textbook's example of a false dilemma whose minor premise does not enumerate all the possible alternatives.
+  description: |
+    - The dilemma is false because «любовь к учению» and «отвращение к учению» are not the only possible alternatives: there can be pupils who neither love nor loathe studying, and for them encouragement may be effective
+    - The most frequent source of error in lemmatic inferences is the incomplete enumeration of the members of the division — two alternatives sometimes cannot exhaust the whole number of possible cases
+    - Related wiki entities: `dilemma`, `rule of proportional division`, `alternative`
+  essentialAttributes:
+    canonicalInstanceName: pupil encouragement false dilemma
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Эта дилемма ложна, потому что «любовь к учению» и «отвращение к учению» не суть единственно возможные альтернативы, так как могут быть такие ученики, которые не питают любви к учению, но не питают и отвращения к нему; для таких учеников поощрение может быть действительным."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1820
+  accidentalAttributes:
+    definitionMethodStack:
+      pupil encouragement false dilemma: descriptive definition
+
+- name: pupil encouragement false dilemma instanceOf dilemma
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - pupil encouragement false dilemma
+  range:
+    - dilemma

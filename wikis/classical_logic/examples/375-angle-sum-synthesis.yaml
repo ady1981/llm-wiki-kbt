@@ -1,0 +1,34 @@
+# Example from Chapter XXV of Chelpanov's 1915 textbook (synthesis): the
+# theorem «во всяком треугольнике сумма углов равняется двум прямым» is
+# proved from the two general positions «внутренние накрест лежащие углы равны»
+# and «всякая пара смежных углов равна двум прямым»; instance of `synthesis`.
+
+- name: triangle angle sum theorem synthesis
+  kind: entity
+  schema: NSEntity_schema
+  definition: The proof of the theorem «во всяком треугольнике сумма его углов равняется двум прямым углам» from the two general positions «внутренние накрест лежащие углы равны» and «всякая пара смежных углов равна двум прямым» — the textbook's example of the synthetic method.
+  description: |
+    - Synthesis is the derivation of consequences from basic principles: we suppose certain principles already discovered and proved and derive consequences from them
+    - Synthesis corresponds to deduction: deduction derives particular positions and consequences from general principles, and the synthetic method assumes the principles known and deduces the consequences; the legislator, the politician, the pedagogue who try to foresee the effects of given causes go the synthetic way
+    - Related wiki entities: `synthesis`, `deductive argument`, `proof`, `theorem`
+  essentialAttributes:
+    canonicalInstanceName: triangle angle sum theorem synthesis
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Примером применения синтеза может служить теорема: «во всяком треугольнике сумма его углов равняется двум прямым углам». Для доказательства этой теоремы мы должны принять следующих два общих положения: «внутренние накрест лежащие углы равны» и «всякая пара смежных углов равна двум прямым». Из этих общих положений мы выводим искомое положение."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2377
+  accidentalAttributes:
+    definitionMethodStack:
+      triangle angle sum theorem synthesis: descriptive definition
+
+- name: triangle angle sum theorem synthesis instanceOf synthesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - triangle angle sum theorem synthesis
+  range:
+    - synthesis

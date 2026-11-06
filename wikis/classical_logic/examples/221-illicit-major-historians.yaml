@@ -1,0 +1,34 @@
+# Example from Chapter XIII of Chelpanov's 1915 textbook (illicit major
+# process): «Все историки беспристрастны. Натуралисты не суть историки. →
+# Натуралисты не суть беспристрастны» — «беспристрастный», undistributed in
+# the major premise, is distributed in the negative conclusion; instance of
+# `illicit process`.
+
+- name: naturalists impartial illicit major case
+  kind: entity
+  schema: NSEntity_schema
+  definition: The invalid syllogism «Все историки беспристрастны. Натуралисты не суть историки. Следовательно, натуралисты не суть беспристрастны» — the textbook's example of the illicit major process (недозволительное расширение большего термина), where the error is less obvious.
+  description: |
+    - Historians lie inside the circle of the impartial; naturalists are only stated not to be historians, so they may be placed anywhere outside that circle — including inside the circle of the impartial; in the major premise «беспристрастный» as the predicate of an A judgment is undistributed, while in the conclusion as the predicate of an E judgment it is distributed — once we speak not of all, another time of all
+    - Related wiki entities: `illicit process`, `rule of term extension`, `distribution of terms`
+  essentialAttributes:
+    canonicalInstanceName: naturalists impartial illicit major case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Все историки беспристрастны. Натуралисты не суть историки. Натуралисты не суть беспристрастны... Ошибка в этом силлогизме получилась оттого, что в большей посылке термин «беспристрастный», как сказуемое обще-утвердительного суждения, взят не во всём объёме, между тем как в заключении, как сказуемое обще-отрицательного суждения, он взят во всём объёме."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1093
+  accidentalAttributes:
+    definitionMethodStack:
+      naturalists impartial illicit major case: descriptive definition
+
+- name: naturalists impartial illicit major case instanceOf illicit process
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - naturalists impartial illicit major case
+  range:
+    - illicit process

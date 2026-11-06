@@ -1,0 +1,63 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# содержание понятия?» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 3 what is concept intension question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое содержание понятия?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Содержание и объём понятий»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what is concept intension question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое содержание понятия?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is concept intension question: descriptive definition
+
+- name: chapter 3 what is concept intension question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is concept intension question
+  range:
+    - problem
+
+- name: chapter 3 what is concept intension answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое содержание понятия?»: the content (intension) of a concept is what is thought in the concept — the sum of its features, so that every concept can be decomposed into the features belonging to it.'
+  description: |
+    - In «сахар» the features sweet, white, rough, heavy and the like are thought, and their totality constitutes its content; the content can vary with the adopted point of view and the extent of knowledge — a chemist thinks one content of sugar, a non-chemist another
+    - The content designates the features ascribed to a concept, as opposed to the volume, which designates the totality of objects the concept applies to
+    - Related wiki entities: `concept intension`, `concept`, `concept feature`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what is concept intension answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Содержание понятия — это то, что мыслится в понятии... Содержание понятия, другими словами, есть сумма признаков его.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 142
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is concept intension answer: descriptive definition
+
+- name: chapter 3 what is concept intension answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is concept intension answer
+  range:
+    - solution

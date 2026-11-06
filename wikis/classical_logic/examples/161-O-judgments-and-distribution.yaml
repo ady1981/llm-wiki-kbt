@@ -1,0 +1,89 @@
+# Example from Chapter IX of Chelpanov's 1915 textbook (judgments O and their
+# distribution): «некоторые книги не суть полезны», «некоторые змеи не имеют
+# ядовитых зубов», «некоторые животные не суть позвоночные» — the subject is
+# not distributed, the predicate is; instances of
+# `particular negative judgment`.
+
+- name: some books are not useful judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The particular negative judgment «некоторые книги не суть полезны» — the textbook's example of a judgment O in which a part of S does not enter the volume of P, so the circles intersect and have both common and non-common parts.
+  description: |
+    - The shaded part of the circle shows the part of the subject the judgment is about — the part lying outside P; O judgments get the same symbol as I judgments, but in I the attention is on what coincides between S and P, in O on what does not coincide
+  essentialAttributes:
+    canonicalInstanceName: some books are not useful judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Возьмём частно-отрицательное суждение «некоторые книги не суть полезны». Это суждение означает, что некоторые книги не входят в класс полезных вещей, другими словами, некоторая часть S не входит в объём P."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 687
+  accidentalAttributes:
+    definitionMethodStack:
+      some books are not useful judgment: descriptive definition
+
+- name: some books are not useful judgment instanceOf particular negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some books are not useful judgment
+  range:
+    - particular negative judgment
+
+- name: some snakes do not have poisonous teeth judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The particular negative judgment «некоторые змеи не имеют ядовитых зубов» — the textbook''s example of an O judgment to which another symbol applies: the predicate concept is subordinated to the subject concept, so P is drawn inside S.'
+  description: |
+    - Snakes having poisonous teeth form only a part of the class of snakes; shading the part of S outside P shows the snakes that do not have poisonous teeth
+  essentialAttributes:
+    canonicalInstanceName: some snakes do not have poisonous teeth judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "К некоторым суждениям класса O применим другой символ. Возьмём, например, суждение «некоторые змеи не имеют ядовитых зубов». Здесь опять понятие сказуемого подчинено понятию подлежащего."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 695
+  accidentalAttributes:
+    definitionMethodStack:
+      some snakes do not have poisonous teeth judgment: descriptive definition
+
+- name: some snakes do not have poisonous teeth judgment instanceOf particular negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some snakes do not have poisonous teeth judgment
+  range:
+    - particular negative judgment
+
+- name: some animals are not vertebrates judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The particular negative judgment «некоторые животные не суть позвоночные» — the textbook''s example showing the distribution in O judgments: the subject is not distributed (we speak of some animals), while the predicate is distributed because S is excluded from the whole volume of P.'
+  description: |
+    - To exclude a thing from a space, e.g. from a house, means to remove it not from some part but from every part of the whole space; so although part of the animals enters the class of vertebrates, the rest is excluded from all parts of the predicate
+  essentialAttributes:
+    canonicalInstanceName: some animals are not vertebrates judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В суждении O подлежащее не распределено, ибо когда мы говорим, что «некоторые животные не суть позвоночные», то мы берём подлежащее не во всём объёме, мы говорим о некоторых, а не обо всех животных. Сказуемое в суждении O распределено, так как мы S исключаем из всего объёма сказуемого."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 715
+  accidentalAttributes:
+    definitionMethodStack:
+      some animals are not vertebrates judgment: descriptive definition
+
+- name: some animals are not vertebrates judgment instanceOf particular negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some animals are not vertebrates judgment
+  range:
+    - particular negative judgment

@@ -1,0 +1,62 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Какие следует
+# признавать категории?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 4 categories to be recognized question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Какие следует признавать категории?»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 categories to be recognized question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие следует признавать категории?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 categories to be recognized question: descriptive definition
+
+- name: chapter 4 categories to be recognized question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 categories to be recognized question
+  range:
+    - problem
+
+- name: chapter 4 categories to be recognized answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Какие следует признавать категории?»: in recent philosophy the most general classes of the thinkable are thing (substance), property (attribute) and relation — everything we can think is either a thing, or a property of a thing, or a relation.'
+  description: |
+    - These three most general concepts are taken as the categories: everything we think must be thought under one of them
+    - Related wiki entities: `substance`, `attribute`, `relation`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 categories to be recognized answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В новейшей философии в качестве наиболее общих классов мыслимого философы различают вещь, свойство, отношение. Всё, о чём мы можем мыслить, есть или вещь (субстанция), или это есть свойство (атрибут), или, наконец, это есть отношение.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 200
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 categories to be recognized answer: descriptive definition
+
+- name: chapter 4 categories to be recognized answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 categories to be recognized answer
+  range:
+    - solution

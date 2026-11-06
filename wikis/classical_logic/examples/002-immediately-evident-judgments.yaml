@@ -1,0 +1,59 @@
+# Example from Chapter I of Chelpanov's 1915 textbook (immediately evident
+# propositions): perceptual judgments such as «я голоден» express facts whose
+# truth is seen without any proof; instances of `singular judgment`.
+
+- name: i am hungry judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment «я голоден» — the 1915 textbook's example of a fact that is known immediately and needs no proof.
+  description: |
+    - The textbook lists «я голоден», «я слышу звук», «я ощущаю тяжесть», «я вижу, что этот предмет большой», «я вижу, что этот предмет движется» as immediately knowable facts: they are results of sensory perception and their truth is evident without proof
+  essentialAttributes:
+    canonicalInstanceName: i am hungry judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если я скажу: «я голоден», «я слышу звук», «я ощущаю тяжесть», «я вижу, что этот предмет большой», «я вижу, что этот предмет движется» и т.п., то я выражу факты, которые должны считаться непосредственно познаваемыми."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 19
+  accidentalAttributes:
+    definitionMethodStack:
+      i am hungry judgment: descriptive definition
+
+- name: i am hungry judgment instanceOf singular judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - i am hungry judgment
+  range:
+    - singular judgment
+
+- name: this green object judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: The judgment that the object before me has green color — the textbook's example of an immediately evident perceptual fact no one needs proved.
+  description: |
+    - The textbook's rhetorical point: if someone tried to prove the object is black rather than green, I would not believe him — the fact is immediately evident to me
+  essentialAttributes:
+    canonicalInstanceName: this green object judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В самом деле, разве я нуждаюсь в доказательстве, что передо мной находится предмет, имеющий зелёный цвет?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 19
+  accidentalAttributes:
+    definitionMethodStack:
+      this green object judgment: descriptive definition
+
+- name: this green object judgment instanceOf singular judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - this green object judgment
+  range:
+    - singular judgment

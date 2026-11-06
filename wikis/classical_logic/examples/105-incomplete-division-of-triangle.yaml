@@ -1,0 +1,33 @@
+# Example from Chapter VI of Chelpanov's 1915 textbook (rule of
+# commensurability, incomplete division): dividing «треугольник» by angles into
+# only «остроугольный» and «тупоугольный» omits the right-angled triangle;
+# instance of `division of concept`.
+
+- name: incomplete division of triangle into acute and obtuse
+  kind: entity
+  schema: NSEntity_schema
+  definition: The division of «треугольник» by the magnitude of its angles into only «остроугольный» and «тупоугольный» — the textbook's example of an incomplete division whose members sum to less than the divided genus.
+  description: |
+    - The division is incomplete because one member is missing: the volume of «треугольник» also contains the right-angled triangle; a correct division must be adequate or commensurate — the sum of the species must equal the divided genus
+    - Related wiki entities: `rule of proportional division`, `division of concept`
+  essentialAttributes:
+    canonicalInstanceName: incomplete division of triangle into acute and obtuse
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Ясно, что это деление неполное, ибо здесь не хватает одного члена деления, потому что в объёме понятия «треугольник» находится ещё один вид, который при делении нами пропущен, именно прямоугольный треугольник.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 402
+  accidentalAttributes:
+    definitionMethodStack:
+      incomplete division of triangle into acute and obtuse: definition by division
+
+- name: incomplete division of triangle into acute and obtuse instanceOf division of concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - incomplete division of triangle into acute and obtuse
+  range:
+    - division of concept

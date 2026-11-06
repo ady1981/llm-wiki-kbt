@@ -1,0 +1,60 @@
+# Example from Chapter VIII of Chelpanov's 1915 textbook (quality of
+# judgment): «люди пристрастны к самим себе» ascribes the predicate to the
+# subject (affirmative), «люди не поддаются лести» takes it away (negative);
+# instances of `affirmative judgment` and `negative judgment`.
+
+- name: people are partial to themselves judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «люди пристрастны к самим себе» — the textbook''s example of an affirmative judgment: the predicate is ascribed to the subject, recognized as entering the content of the subject.'
+  description: |
+    - The formulas of quality are «S есть P» (affirmative) and «S не есть P» (negative)
+  essentialAttributes:
+    canonicalInstanceName: people are partial to themselves judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, суждение «люди пристрастны к самим себе» будет суждением утвердительным, потому что известный предикат мы приписываем субъекту (признаём входящим в содержание субъекта)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 577
+  accidentalAttributes:
+    definitionMethodStack:
+      people are partial to themselves judgment: descriptive definition
+
+- name: people are partial to themselves judgment instanceOf affirmative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - people are partial to themselves judgment
+  range:
+    - affirmative judgment
+
+- name: people do not yield to flattery judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «люди не поддаются лести» — the textbook''s example of a negative judgment: the predicate «поддаваться лести» is taken away from the subject.'
+  description: |
+    - From the point of view of quality we determine whether the predicate is ascribed to the subject or taken away from it
+  essentialAttributes:
+    canonicalInstanceName: people do not yield to flattery judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "а, например, суждение «люди не поддаются лести» будет отрицательным суждением, потому что предикат «поддаваться лести» мы отнимаем от людей, т.е. признаём не входящим в содержание субъекта «люди»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 577
+  accidentalAttributes:
+    definitionMethodStack:
+      people do not yield to flattery judgment: descriptive definition
+
+- name: people do not yield to flattery judgment instanceOf negative judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - people do not yield to flattery judgment
+  range:
+    - negative judgment

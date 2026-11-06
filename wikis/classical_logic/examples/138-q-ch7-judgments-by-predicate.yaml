@@ -1,0 +1,64 @@
+# Review question of Chapter VII of Chelpanov's 1915 textbook: «Какие
+# существуют суждения в зависимости от изменения предиката и какое между ними
+# различие?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 7 judgments by predicate question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VII review question of the 1915 textbook: «Какие существуют суждения в зависимости от изменения предиката и какое между ними различие?»'
+  description: |
+    - A repetition question of Chapter VII «О суждении», section «Форма суждений»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 7 judgments by predicate question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие существуют суждения в зависимости от изменения предиката и какое между ними различие?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 550
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 judgments by predicate question: descriptive definition
+
+- name: chapter 7 judgments by predicate question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 judgments by predicate question
+  range:
+    - problem
+
+- name: chapter 7 judgments by predicate answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VII review question «Какие существуют суждения в зависимости от изменения предиката?»: by the form of the predicate judgments divide into narrative, descriptive and explanatory — the predicate expresses respectively a transient state or event, a more or less permanent property, or a concept of a thing subsuming the subject under a generic concept.'
+  description: |
+    - Narrative: «Цезарь перешёл Рубикон», «роза в нашем саду цветёт» — states mostly transient, valid for a definite interval of time; descriptive: «снег бел», «кит дышит лёгкими» — permanent properties of a definite object; explanatory: «золото есть металл», «горение есть химический процесс»
+    - The division rests on the distinction between the abiding substance and what changes in it — the accident appearing as state or property
+    - Related wiki entities: `narrative proposition`, `descriptive proposition`, `explanatory proposition`, `substance`, `accident`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 7 judgments by predicate answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "II. Суждения по формам предиката можно разделить на повествовательные, описательные и объяснительные."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 506
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 judgments by predicate answer: descriptive definition
+
+- name: chapter 7 judgments by predicate answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 judgments by predicate answer
+  range:
+    - solution

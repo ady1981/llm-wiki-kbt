@@ -1,0 +1,62 @@
+# Review question of Chapter XX of Chelpanov's 1915 textbook: «Что такое
+# эксперимент?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 20 what is experiment question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XX review question of the 1915 textbook: «Что такое эксперимент?»'
+  description: |
+    - A repetition question of Chapter XX «Методы индуктивного исследования», section «Опыт и наблюдение»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 20 what is experiment question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое эксперимент?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2153
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 what is experiment question: descriptive definition
+
+- name: chapter 20 what is experiment question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 what is experiment question
+  range:
+    - problem
+
+- name: chapter 20 what is experiment answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XX review question «Что такое эксперимент?»: an experiment (опыт, эксперимент) is the intervention in the course of phenomena — changing at will the circumstances, the combinations of things and conditions under which the studied phenomenon occurs, and then observing the result.'
+  description: |
+    - To separate antecedents from consequents we sometimes must change the circumstances ourselves, e.g. the chemist using an electric current separates oxygen and hydrogen from water
+    - Related wiki entities: `experiment`, `experimental research`, `observation`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 20 what is experiment answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Такого рода вмешательство в ход явлений называется опытом или экспериментом... В эксперименте мы изменяем по нашему произволу комбинации вещей и обстоятельства и затем наблюдаем результат."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2093
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 what is experiment answer: descriptive definition
+
+- name: chapter 20 what is experiment answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 what is experiment answer
+  range:
+    - solution

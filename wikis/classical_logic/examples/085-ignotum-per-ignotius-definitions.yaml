@@ -1,0 +1,63 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (rule of clarity,
+# ignotum per ignotius): «архитектура есть застывшая музыка» and «нужда есть
+# мать изобретения» are figurative expressions that explain nothing, and
+# «эксцентричность есть своеобразная идиосинкразия» explains the unclear
+# through the unclear; instances of `definition`.
+
+- name: architecture is frozen music definition
+  kind: entity
+  schema: NSEntity_schema
+  definition: The figurative expression «архитектура есть застывшая музыка» — the textbook's example of a metaphor that cannot serve as a definition because it does not explain the meaning of the term.
+  description: |
+    - Violating the rule of clarity is the attempt to make the unknown intelligible through something still less known (ignotum per ignotius); «нужда есть мать изобретения» is another such figurative expression
+    - Related wiki entities: `rule of clarity`
+  essentialAttributes:
+    canonicalInstanceName: architecture is frozen music definition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, выражения «архитектура есть застывшая музыка» и «нужда есть мать изобретения» — это есть образные выражения, которые не объясняют значения термина."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 310
+  accidentalAttributes:
+    definitionMethodStack:
+      architecture is frozen music definition: descriptive definition
+
+- name: architecture is frozen music definition instanceOf definition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - architecture is frozen music definition
+  range:
+    - definition
+
+- name: eccentricity is a peculiar idiosyncrasy definition
+  kind: entity
+  schema: NSEntity_schema
+  definition: The definition «эксцентричность есть своеобразная идиосинкразия» — the textbook's example of explaining the unclear through the equally unclear (ignotum per ignotius).
+  description: |
+    - A definition must not use ambiguous, metaphorical and generally little intelligible expressions
+    - Related wiki entities: `rule of clarity`
+  essentialAttributes:
+    canonicalInstanceName: eccentricity is a peculiar idiosyncrasy definition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если же сказать, что «эксцентричность есть своеобразная идиосинкразия», то мы непонятное пытаемся объяснить посредством непонятного же."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 314
+  accidentalAttributes:
+    definitionMethodStack:
+      eccentricity is a peculiar idiosyncrasy definition: descriptive definition
+
+- name: eccentricity is a peculiar idiosyncrasy definition instanceOf definition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - eccentricity is a peculiar idiosyncrasy definition
+  range:
+    - definition

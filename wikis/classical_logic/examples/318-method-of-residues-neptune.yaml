@@ -1,0 +1,34 @@
+# Example from Chapter XX of Chelpanov's 1915 textbook (method of residues):
+# the observed motion of Uranus disagreed with the computed one; subtracting
+# the known influences of the known heavenly bodies left a residue, whose
+# cause was supposed to be an unknown planet — Neptune; instance of
+# `method of residues`.
+
+- name: Neptune discovery by method of residues
+  kind: entity
+  schema: NSEntity_schema
+  definition: The discovery of Neptune by the method of residues — the disturbances of Uranus' motion that remained after subtracting the known influence of the then-known heavenly bodies were ascribed to a yet unknown planet; the textbook's example of the method of residues.
+  description: |
+    - The rule of the method: subtract from the given phenomenon the part known by previous inductions as the effect of definite antecedents, and the remaining part (the residue) of the phenomenon is the effect of the remaining antecedents
+    - Related wiki entities: `method of residues`, `causality`
+  essentialAttributes:
+    canonicalInstanceName: Neptune discovery by method of residues
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "При помощи этого метода была открыта новая планета Нептун... Когда произвели вычитание этого известного уже воздействия, то в остатке получалось нарушение, причину которого нужно было найти. Нужно было предположить существование ещё какой-то неизвестной планеты, принимающей участие в определении пути Урана. Такой планетой оказался Нептун."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2135
+  accidentalAttributes:
+    definitionMethodStack:
+      Neptune discovery by method of residues: descriptive definition
+
+- name: Neptune discovery by method of residues instanceOf method of residues
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Neptune discovery by method of residues
+  range:
+    - method of residues

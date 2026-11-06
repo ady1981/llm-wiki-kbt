@@ -1,0 +1,63 @@
+# Review question of Chapter I of Chelpanov's 1915 textbook («Вопросы для
+# повторения»): «Как определяется логика?» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 1 how is logic defined question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter I review question of the 1915 textbook: «Как определяется логика?»'
+  description: |
+    - A repetition question of Chapter I «Определение и задачи логики»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 1 how is logic defined question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как определяется логика?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 70
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 how is logic defined question: descriptive definition
+
+- name: chapter 1 how is logic defined question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 how is logic defined question
+  range:
+    - problem
+
+- name: chapter 1 how is logic defined answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter I review question «Как определяется логика?»: logic is the science of the laws of correct thinking, i.e. of the laws to which thinking must be subordinated for truth to be attained.'
+  description: |
+    - The textbook derives the definition from the aim of cognition: the aim of cognition is truth attained through thinking, and the thinking by which truth is attained is correct thinking
+    - Logic shows how thinking must proceed and what rules it must obey for truth to be attained
+    - Related wiki entities: `logic`, `correct thinking`, `thinking`, `logical law`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 1 how is logic defined answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Таким образом, логика может быть определена как наука о законах правильного мышления, или наука о законах, которым подчиняется правильное мышление.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 5
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 1 how is logic defined answer: descriptive definition
+
+- name: chapter 1 how is logic defined answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 1 how is logic defined answer
+  range:
+    - solution

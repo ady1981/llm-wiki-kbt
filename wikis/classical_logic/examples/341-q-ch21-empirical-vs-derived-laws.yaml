@@ -1,0 +1,63 @@
+# Review question of Chapter XXI of Chelpanov's 1915 textbook: «Какое различие
+# между законами эмпирическими и производными?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 21 empirical vs derived laws question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXI review question of the 1915 textbook: «Какое различие между законами эмпирическими и производными?»'
+  description: |
+    - A repetition question of Chapter XXI «Роль дедукций», section «Дедуктивное объяснение законов»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 21 empirical vs derived laws question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое различие между законами эмпирическими и производными?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2221
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 empirical vs derived laws question: descriptive definition
+
+- name: chapter 21 empirical vs derived laws question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 empirical vs derived laws question
+  range:
+    - problem
+
+- name: chapter 21 empirical vs derived laws answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXI review question «Какое различие между законами эмпирическими и производными?»: an empirical law is a law found inductively that cannot be deduced from another, more general or higher law — it is a law of induction by simple enumeration and stands unexplained; a derived law is a law that has been explained, i.e. reduced to one or several more general laws.'
+  description: |
+    - Example: «хинин излечивает лихорадку» is empirical while it is not explained why quinine cures fever; once that is answered, the empirical law becomes derived
+    - Related wiki entities: `empirical law`, `derived law`, `induction by simple enumeration`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 21 empirical vs derived laws answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Поскольку закон, найденный индуктивно, не может посредством дедукции выводиться из какого-либо другого более общего или высшего закона, он называется эмпирическим законом... Если мы дадим ответ на последний вопрос, то мы объясним эмпирический закон; тогда эмпирический закон перестанет быть эмпирическим и сделается производным."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2167
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 empirical vs derived laws answer: descriptive definition
+
+- name: chapter 21 empirical vs derived laws answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 empirical vs derived laws answer
+  range:
+    - solution

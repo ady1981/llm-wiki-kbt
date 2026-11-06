@@ -1,0 +1,35 @@
+# Example from Chapter XXI of Chelpanov's 1915 textbook (deductive discovery
+# of laws): to determine the path of a cannonball — inductively known laws of
+# the separate causes (elasticity of gases, air resistance, terrestrial
+# attraction), then syllogization, then verification by firing the cannon;
+# instance of `deductive argument`.
+
+- name: cannonball trajectory deductive determination
+  kind: entity
+  schema: NSEntity_schema
+  definition: The determination of the path a cannonball makes when flying out of the barrel of a gun — the textbook's example of the deductive method of discovering laws of nature, applied when the action of one cause is mixed with the action of another.
+  description: |
+    - Three moments: 1) the laws of the separate causes are found by induction (the elasticity of gases developing in the barrel, the resistance of the air, the influence of terrestrial attraction); 2) syllogization derives the combined action from the known laws — how great the resistance must be for the given case, what the line of flight would be if only the elasticity of the gases acted; 3) verification compares the computed result with observation, firing the cannonball
+    - Mill: the deductive method with its three components — induction, reasoning and verification — gave the human mind its most brilliant victories in the study of nature; the same combination of causes underlies the brief illustration of a body acted upon by two forces at an angle
+    - Related wiki entities: `deductive argument`, `inductive argument`, `scientific method`, `proof`
+  essentialAttributes:
+    canonicalInstanceName: cannonball trajectory deductive determination
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Для того чтобы пояснить применение дедуктивного метода для открытия законов природы, возьмём в пример задачу: определить, какой путь совершит ядро при полёте его из дула пушки... Затем нам необходимо ещё произвести проверку. Для этого мы выпускаем ядро из орудия и таким путём проверяем, было ли правильно наше умозаключение."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2205
+  accidentalAttributes:
+    definitionMethodStack:
+      cannonball trajectory deductive determination: descriptive definition
+
+- name: cannonball trajectory deductive determination instanceOf deductive argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - cannonball trajectory deductive determination
+  range:
+    - deductive argument

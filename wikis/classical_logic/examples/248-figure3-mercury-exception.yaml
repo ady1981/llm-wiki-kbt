@@ -1,0 +1,41 @@
+# Example from Chapter XIV of Chelpanov's 1915 textbook (cognitive value of
+# figure 3): to prove that «все металлы твёрды» admits an exception — «Ртуть
+# не тверда. Ртуть есть металл. Некоторые металлы не твёрды»; instance of
+# `categorical syllogism` and `third figure`.
+
+- name: mercury soft metals figure 3 syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The syllogism «Ртуть не тверда (E). Ртуть есть металл (A). Некоторые металлы не твёрды (O)» — the textbook's example of the cognitive use of figure 3, which proves an exception to a general position and rejects the imagined universality of a judgment.
+  description: |
+    - To show that «все металлы твёрды» is not universal, one builds a third-figure syllogism with a particular conclusion; in figure 3 the minor premise is affirmative and the conclusion particular
+    - Related wiki entities: `third figure`, `syllogism mood`
+  essentialAttributes:
+    canonicalInstanceName: mercury soft metals figure 3 syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Положим, нам нужно доказать, что утверждение «все металлы твёрды» допускает исключение, что оно не всеобще. Тогда мы строим силлогизм по фигуре 3: E: Ртуть не тверда. A: Ртуть есть металл. O: Некоторые металлы не твёрды."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1440
+  accidentalAttributes:
+    definitionMethodStack:
+      mercury soft metals figure 3 syllogism: descriptive definition
+
+- name: mercury soft metals figure 3 syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - mercury soft metals figure 3 syllogism
+  range:
+    - categorical syllogism
+
+- name: mercury soft metals figure 3 syllogism instanceOf third figure
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - mercury soft metals figure 3 syllogism
+  range:
+    - third figure

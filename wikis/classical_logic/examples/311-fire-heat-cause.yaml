@@ -1,0 +1,33 @@
+# Example from Chapter XX of Chelpanov's 1915 textbook (definition of
+# causality): the appearance of fire invariably entails the appearance of
+# heat; instance of `causality`.
+
+- name: fire and heat causal connection
+  kind: entity
+  schema: cause_schema
+  definition: 'The invariable sequence in which the appearance of fire entails the appearance of heat — the textbook''s example of a causal relation: a cause is a phenomenon so connected with another, the effect, that its arising inevitably draws the effect after it and its destruction inevitably destroys the effect.'
+  description: |
+    - The external mark of a cause is that it presents itself as the preceding phenomenon, and of an effect that it presents itself as the subsequent one; we must recognize a causal connection where one phenomenon invariably, inevitably follows another
+    - Related wiki entities: `cause`, `effect`, `causality`
+  essentialAttributes:
+    necessitatesEffect: true
+    canonicalInstanceName: fire and heat causal connection
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Причинное отношение, или причинную связь, мы должны признать там, где известное явление неизбежно, неизменно следует за другим. Например, появление огня неизменно влечёт за собой появление теплоты."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2087
+  accidentalAttributes:
+    definitionMethodStack:
+      fire and heat causal connection: descriptive definition
+
+- name: fire and heat causal connection instanceOf causality
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - fire and heat causal connection
+  range:
+    - causality

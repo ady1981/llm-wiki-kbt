@@ -1,0 +1,33 @@
+# Example from Chapter I of Chelpanov's 1915 textbook (formal vs material
+# truth): the conclusion «некоторые люди не суть тщеславны» is materially true
+# but does not follow from the premises «все богачи тщеславны» and «некоторые
+# люди не суть богачи»; instance of `non sequitur`.
+
+- name: some people are not vain inference
+  kind: entity
+  schema: NSEntity_schema
+  definition: The inference from «все богачи тщеславны» and «некоторые люди не суть богачи» to «некоторые люди не суть тщеславны» — the textbook's example of a conclusion materially true but formally false.
+  description: |
+    - The conclusion is materially true (indeed some people are not vain) but does not follow from the premises: «все богачи тщеславны» does not exclude that other people are vain too, so not being rich does not entail not being vain
+    - The conclusion would follow only if the first premise said that only rich people are vain
+  essentialAttributes:
+    canonicalInstanceName: some people are not vain inference
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Это заключение истинно материально, потому что действительно «некоторые люди не суть тщеславны», но оно формально ложно, потому что не вытекает из данных положений.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 62
+  accidentalAttributes:
+    definitionMethodStack:
+      some people are not vain inference: descriptive definition
+
+- name: some people are not vain inference instanceOf non sequitur
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - some people are not vain inference
+  range:
+    - non sequitur

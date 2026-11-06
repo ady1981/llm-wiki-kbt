@@ -1,0 +1,62 @@
+# Review question of Chapter III of Chelpanov's 1915 textbook: «Что такое
+# родовой признак?» — modeled as a `problem` instance; its answer, grounded in
+# the chapter text, as a `solution` instance.
+
+- name: chapter 3 what is a genus feature question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter III review question of the 1915 textbook: «Что такое родовой признак?»'
+  description: |
+    - A repetition question of Chapter III «Содержание и объём понятий», section «Признаки понятий»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 3 what is a genus feature question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что такое родовой признак?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 190
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is a genus feature question: descriptive definition
+
+- name: chapter 3 what is a genus feature question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is a genus feature question
+  range:
+    - problem
+
+- name: chapter 3 what is a genus feature answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter III review question «Что такое родовой признак?»: a genus is the concept of the class into which the considered concept is introduced; the generic feature distinguishes the concept from everything that does not belong to that class.'
+  description: |
+    - If we say that chemistry is a science, then «наука» is the generic feature of «химия»: it is among chemistry's features and distinguishes chemistry from everything that is not a science
+    - Related wiki entities: `genus`, `proximum genus`, `summum genus`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 3 what is a genus feature answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Род (genus) или родовой признак есть понятие класса, в который мы вводим другое рассматриваемое нами понятие.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 132
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 3 what is a genus feature answer: descriptive definition
+
+- name: chapter 3 what is a genus feature answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 3 what is a genus feature answer
+  range:
+    - solution

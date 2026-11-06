@@ -1,0 +1,61 @@
+# Example from Chapter II of Chelpanov's 1915 textbook (collective vs
+# distributive usage): in «весь флот погиб во время бури» «весь» is collective
+# (the fleet as a whole), in «все рабочие утомились» «все» is distributive
+# (each worker separately); instances of `singular judgment` and
+# `universal judgment`.
+
+- name: the whole fleet perished in the storm judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «весь флот погиб во время бури» — the textbook''s example of the collective sense of «весь»: the statement is about the fleet taken as a whole.'
+  description: |
+    - Individual ships may have survived, but the fleet as a certain whole ceases to exist; the assertion belongs to the group considered in its entirety
+  essentialAttributes:
+    canonicalInstanceName: the whole fleet perished in the storm judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы, например, говорим: «весь флот погиб во время бури», то мы употребляем понятие «весь» в собирательном смысле, потому что мы говорим о флоте, взятом в целом."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 98
+  accidentalAttributes:
+    definitionMethodStack:
+      the whole fleet perished in the storm judgment: descriptive definition
+
+- name: the whole fleet perished in the storm judgment instanceOf singular judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - the whole fleet perished in the storm judgment
+  range:
+    - singular judgment
+
+- name: all workers got tired judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «все рабочие утомились» — the textbook''s example of the distributive sense of «все»: the tiredness is asserted of each worker separately.'
+  description: |
+    - When a concept is used in the distributive sense, something is asserted of every member of the group taken separately
+  essentialAttributes:
+    canonicalInstanceName: all workers got tired judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы употребляем выражение «все рабочие утомились», то в нём слово «все» употребляется в разделительном смысле, потому что мы имеем в виду утомление каждого рабочего в отдельности."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 98
+  accidentalAttributes:
+    definitionMethodStack:
+      all workers got tired judgment: descriptive definition
+
+- name: all workers got tired judgment instanceOf universal judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all workers got tired judgment
+  range:
+    - universal judgment

@@ -1,0 +1,62 @@
+# Review task of Chapter X of Chelpanov's 1915 textbook: «Изобразите
+# логический квадрат.» — modeled as a `problem` instance; its answer, grounded
+# in the chapter text, as a `solution` instance.
+
+- name: chapter 10 draw the logical square task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter X review task of the 1915 textbook: «Изобразите логический квадрат.»'
+  description: |
+    - A repetition task of Chapter X «О противоположении суждений», section «Постановка вопроса»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 10 draw the logical square task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Изобразите логический квадрат.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 829
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 draw the logical square task: descriptive definition
+
+- name: chapter 10 draw the logical square task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 draw the logical square task
+  range:
+    - problem
+
+- name: chapter 10 draw the logical square answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter X review task «Изобразите логический квадрат.»: take a square and draw its diagonals; at the four corners place the letters A, E, I, O — the symbols of the four classes of judgments; the diagonals connect the contradictories (A—O, E—I), the upper side the contraries (A—E), the lower side the subcontraries (I—O), and the vertical sides the subalterns (A—I, E—O).'
+  description: |
+    - The scheme (рис. 18) visibly shows the mutual relation of judgments of all four classes; a sample content placed in the corners is A «все люди честны», E «ни один человек не честен», I «некоторые люди честны», O «некоторые люди не суть честны»
+    - Related wiki entities: `logical square`, `universal affirmative judgment`, `universal negative judgment`, `particular affirmative judgment`, `particular negative judgment`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 10 draw the logical square answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Для выяснения этого вопроса мы воспользуемся схемой, известной под именем «логического квадрата» (рис. 18). Схема эта наглядно показывает взаимное отношение суждений всех четырёх классов. Возьмём квадрат и проведём в нём диагонали. У вершин четырёх его углов поставим буквы A, E, I, O."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 743
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 draw the logical square answer: descriptive definition
+
+- name: chapter 10 draw the logical square answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 draw the logical square answer
+  range:
+    - solution

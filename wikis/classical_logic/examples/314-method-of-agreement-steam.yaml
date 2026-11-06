@@ -1,0 +1,34 @@
+# Example from Chapter XX of Chelpanov's 1915 textbook (method of agreement):
+# water boils and steam forms over a kitchen stove with coal, over a campfire
+# of wood and over a spirit lamp — coal, wood and alcohol are absent in some
+# cases, fire is present in all, so fire is the cause of steam formation;
+# instance of `method of similarity`.
+
+- name: steam formation method of agreement case
+  kind: entity
+  schema: NSEntity_schema
+  definition: The reasoning over three cases of steam formation — a kitchen stove with burning coal, a campfire of wood in the field, a vessel over a spirit lamp in the chemist's laboratory — in which coal, wood and alcohol drop out as absent in some cases, while fire is common to all and is therefore taken as the cause; the textbook's example of determining causality by the method of agreement.
+  description: |
+    - To answer «какова причина образования пара?» one mentally separates the antecedents from the consequents and looks among the antecedents for the element common to all cases
+    - Related wiki entities: `method of similarity`, `joint method of similarity and difference`, `causality`
+  essentialAttributes:
+    canonicalInstanceName: steam formation method of agreement case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Чтобы ответить на наш вопрос, мы должны искать в числе предшествующих такой элемент, который являлся бы общим для всех случаев; это и будет настоящей искомой причиной парообразования. Таким общим является огонь, который находится в числе всех наблюдённых мной случаев и который поэтому мы должны считать причиной парообразования. Это есть определение причинности по методу согласия."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2111
+  accidentalAttributes:
+    definitionMethodStack:
+      steam formation method of agreement case: descriptive definition
+
+- name: steam formation method of agreement case instanceOf method of similarity
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - steam formation method of agreement case
+  range:
+    - method of similarity

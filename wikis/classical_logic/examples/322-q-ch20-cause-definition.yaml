@@ -1,0 +1,63 @@
+# Review question of Chapter XX of Chelpanov's 1915 textbook: «Как
+# определяется причина?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 20 cause definition question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XX review question of the 1915 textbook: «Как определяется причина?»'
+  description: |
+    - A repetition question of Chapter XX «Методы индуктивного исследования», section «Определение причинности»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 20 cause definition question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Как определяется причина?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2153
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 cause definition question: descriptive definition
+
+- name: chapter 20 cause definition question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 cause definition question
+  range:
+    - problem
+
+- name: chapter 20 cause definition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XX review question «Как определяется причина?»: a cause is a phenomenon so connected with another phenomenon, the effect, that its arising inevitably draws the arising of the effect after it and its destruction inevitably draws the destruction of the effect.'
+  description: |
+    - The external mark of a cause is that it presents itself as the preceding phenomenon, of an effect as the subsequent one; a causal connection is to be recognized where one phenomenon invariably, inevitably follows another — the appearance of fire invariably entails the appearance of heat
+    - To cognize the causal connection we must first meet some antecedents and some consequents disjoined, mentally separate them and, where possible, really divide them
+    - Related wiki entities: `cause`, `effect`, `causality`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 20 cause definition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Под причиной следует понимать явление, которое так связано с другим явлением, называющимся действием, что его возникновение неизбежно влечёт за собой возникновение действия и уничтожение его неизбежно влечёт за собой уничтожение действия.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2087
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 20 cause definition answer: descriptive definition
+
+- name: chapter 20 cause definition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 20 cause definition answer
+  range:
+    - solution

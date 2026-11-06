@@ -1,0 +1,62 @@
+# Review question of Chapter XIX of Chelpanov's 1915 textbook: «На каком
+# законе основывается индукция?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 19 law underlying induction question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIX review question of the 1915 textbook: «На каком законе основывается индукция?»'
+  description: |
+    - A repetition question of Chapter XIX «Об индукции», section «Основание индукции»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 19 law underlying induction question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: На каком законе основывается индукция?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2081
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 law underlying induction question: descriptive definition
+
+- name: chapter 19 law underlying induction question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 law underlying induction question
+  range:
+    - problem
+
+- name: chapter 19 law underlying induction answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIX review question «На каком законе основывается индукция?»: on the supposition that things possess constant properties and, placed in given conditions, act uniformly — that there is a definite order in nature (the uniformity of nature); today the same causes produce the same effects as yesterday, tomorrow as today.'
+  description: |
+    - Only thanks to this conviction can we reason from observed things to unobserved ones, e.g. generalize from the compressibility of one or two gases to «все газы сжимаемы»; if the contact of iron with oxygen produces rust today, we are confident it will always do so
+    - Related wiki entities: `uniformity of nature`, `causality`, `law of nature`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 19 law underlying induction answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Для того чтобы мы имели право делать вывод от того, что мы наблюдали, к тому, чего мы не наблюдали, мы должны исходить из предположения, что вещи обладают постоянными свойствами... вещи, будучи поставлены в определённые условия, обладают постоянными свойствами и поэтому во всех случаях действуют единообразно."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2077
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 law underlying induction answer: descriptive definition
+
+- name: chapter 19 law underlying induction answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 law underlying induction answer
+  range:
+    - solution

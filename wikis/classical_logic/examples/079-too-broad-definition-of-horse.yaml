@@ -1,0 +1,34 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (rule of
+# commensurability, too broad definition): «лошадь есть домашнее животное» —
+# the definiens volume is wider than the definiendum (it also covers cows,
+# dogs); instance of `definition`.
+
+- name: horse is a domestic animal definition
+  kind: entity
+  schema: NSEntity_schema
+  definition: The definition «лошадь есть домашнее животное» — the textbook's example of a too broad, inadequate definition in which the volume of the definiens is wider than the volume of the definiendum.
+  description: |
+    - The volume of «домашнее животное» includes not only horses but also cows, dogs and the like; the definition also omits the essential features of the horse, which is why it turns out too broad
+    - A correct definition must be commensurate: the volumes of the definiendum and the definiens must be identical
+    - Related wiki entities: `rule of commensurability`, `definiendum`, `definiens`
+  essentialAttributes:
+    canonicalInstanceName: horse is a domestic animal definition
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если сказать, что «лошадь есть домашнее животное», то это определение будет слишком широким; в нём объём определяющего будет более широким, чем объём определяемого понятия (в объём домашнего животного, кроме лошади, входят ещё коровы, собаки и т. п.)."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 288
+  accidentalAttributes:
+    definitionMethodStack:
+      horse is a domestic animal definition: genus differentia definition
+
+- name: horse is a domestic animal definition instanceOf definition
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - horse is a domestic animal definition
+  range:
+    - definition

@@ -1,0 +1,56 @@
+# Review question of Chapter XXI of Chelpanov's 1915 textbook: «В чём
+# заключается дедуктивное открытие законов природы?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 21 deductive discovery of laws question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXI review question of the 1915 textbook: «В чём заключается дедуктивное открытие законов природы?»'
+  description: |
+    - A repetition question of Chapter XXI «Роль дедукций», section «Дедуктивное открытие законов»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 21 deductive discovery of laws question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В чём заключается дедуктивное открытие законов природы?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2221
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 deductive discovery of laws question: descriptive definition
+
+- name: chapter 21 deductive discovery of laws answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXI review question «В чём заключается дедуктивное открытие законов природы?»: it is the discovery of laws of complex phenomena where the action of one cause is mixed with the action of another, when one must determine what effect will follow from the combination of the given causes — by finding inductively the laws of the separate causes, syllogizing the combined action, and verifying the result against observation.'
+  description: |
+    - Three moments: 1) finding the simplest laws of the separate causes by induction; 2) syllogization — deriving from the known laws the combination of their actions needed to produce the phenomenon under study; 3) verifying the computation or inference by comparing the computed result with observation of the phenomenon
+    - Example: the trajectory of a cannonball — known elasticity of gases, air resistance and terrestrial attraction; the line of flight computed; the cannon fired to verify
+    - Related wiki entities: `deductive argument`, `experiment`, `inductive argument`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 21 deductive discovery of laws answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Второй момент составляет силлогизация, т.е. выведение из уже известных законов отдельных причин того сочетания их действий, какое нужно для того, чтобы создать исследуемое сложное явление... Третью часть составляет проверка вычисления, или вывода, посредством сравнения результатов вычисления с наблюдением над изучаемым сложным явлением."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2201
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 21 deductive discovery of laws answer: descriptive definition
+
+- name: chapter 21 deductive discovery of laws answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 21 deductive discovery of laws answer
+  range:
+    - solution

@@ -1,0 +1,21 @@
+name: classical logic granularity instruction
+schema: instruction_schema
+kind: entity
+definition: A wiki-local instruction that fixes the decomposition granularity of the classical_logic wiki at the definitional level and defines the coarser and finer levels.
+description: |
+  - Level `coarse`: only the concepts named by chapter and section headings; no species, rules, figures, errors or methods
+  - Level `definitional` (selected): one item for every concept, law, rule, method, figure and error for which the source gives a definition or an explicit rule
+  - Level `exhaustive`: additionally every named example, every mood, every exercise and every historical remark; not selected because it turns the corpus into a transcription of the source
+  - Entity inclusion: a defined term or a named rule/law/method/figure/error becomes an item; illustrative examples, political and ideological commentary, review questions and appendix drills do not
+  - Class versus instance: a kind becomes a class; a named individual law, axiom, rule or figure becomes an instance of its kind class; do not create both for the same term
+  - Taxonomic depth: include every subdivision for which the source gives a definition or an explicit rule; do not invent intermediate organizing classes
+  - Naming: one canonical English name per concept; the Russian source passage is kept in `meta.sources.passage`; no divergent shadowing of base names
+  - Sources: one `meta.sources` entry per item with the shortest grounding passage, the source file link and the 1-based line number
+essentialAttributes:
+  isNormative: true
+  conveysCourseOfAction: true
+meta:
+  entityNamespace: logic
+accidentalAttributes:
+  definitionMethodStack:
+    classical logic granularity instruction: genus differentia definition

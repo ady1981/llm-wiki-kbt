@@ -1,0 +1,32 @@
+# Example from Chapter V of Chelpanov's 1915 textbook (techniques replacing
+# definitions, 5. discrimination): «энтузиазм» is discriminated from
+# «фанатизм» by being evoked by something noble and not passing the bounds of
+# moderation; instance of `discrimination`.
+
+- name: discrimination of enthusiasm from fanaticism
+  kind: entity
+  schema: NSEntity_schema
+  definition: Acquainting someone with the content of «энтузиазм» by pointing out its difference from «фанатизм» — enthusiasm is evoked by something noble and does not pass the bounds of moderation — the textbook's example of discrimination (различение) as a technique replacing definition.
+  description: |
+    - Discrimination is used when the content of a concept is conveyed by the difference existing between it and other concepts
+  essentialAttributes:
+    canonicalInstanceName: discrimination of enthusiasm from fanaticism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Различение употребляется в том случае, когда мы знакомим кого-нибудь с содержанием какого-либо понятия, указывая на то различие, которое существует между данным понятием и другими, например, если мы говорим, что «энтузиазм» отличается от «фанатизма» тем, что он вызывается чем-либо благородным и не переходит за пределы умеренности."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 324
+  accidentalAttributes:
+    definitionMethodStack:
+      discrimination of enthusiasm from fanaticism: descriptive definition
+
+- name: discrimination of enthusiasm from fanaticism instanceOf discrimination
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - discrimination of enthusiasm from fanaticism
+  range:
+    - discrimination

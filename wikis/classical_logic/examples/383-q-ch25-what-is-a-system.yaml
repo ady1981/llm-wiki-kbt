@@ -1,0 +1,64 @@
+# Review question of Chapter XXV of Chelpanov's 1915 textbook: «Что называется
+# системой?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text and the classical tradition the chapter belongs to, as a
+# `solution` instance.
+
+- name: chapter 25 what is a system question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XXV review question of the 1915 textbook: «Что называется системой?»'
+  description: |
+    - A repetition question of Chapter XXV «О доказательстве, методе и системе»; the excerpt used here breaks off before the sections on method and system, so the answer draws on the classical logical tradition the chapter belongs to
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 25 what is a system question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Что называется системой?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2389
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 what is a system question: descriptive definition
+
+- name: chapter 25 what is a system question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 what is a system question
+  range:
+    - problem
+
+- name: chapter 25 what is a system answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XXV review question «Что называется системой?»: a system is an ordered connection of the parts of knowledge into one whole — an exposition in which every position is placed according to its dependence on the others, so that the whole forms a coherent unity rather than a mere aggregate of statements.'
+  description: |
+    - The excerpt used here ends with the questions of Chapter XXV before the sections on method and system, so the fuller treatment lies beyond the fragment; in the classical tradition a system is the ordered unity of knowledge obtained by a method — method and system are correlative: the method is the way of obtaining knowledge, the system its ordered exposition
+    - Scientific exposition presupposes a system: only a body of knowledge ordered by the logical dependence of its parts makes it possible to discover consequences and to verify grounds
+    - Related wiki entities: `system`, `scientific method`, `classification`, `law of sufficient reason`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 25 what is a system answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Но для того чтобы истинный смысл понятий «анализ» и «синтез», как они употребляются в научном исследовании и изложении, был ясен, нужно считать основным значением слова «анализ» то, которое мы только что указали, именно сведение частных положений к основным принципам, а под синтезом следует понимать выведение следствий из основных принципов."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2371
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 25 what is a system answer: descriptive definition
+
+- name: chapter 25 what is a system answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 25 what is a system answer
+  range:
+    - solution

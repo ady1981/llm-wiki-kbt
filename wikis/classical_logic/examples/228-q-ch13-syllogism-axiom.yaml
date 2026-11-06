@@ -1,0 +1,63 @@
+# Review question of Chapter XIII of Chelpanov's 1915 textbook: «В чём
+# заключается аксиома силлогизма?» — modeled as a `problem` instance; its
+# answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 13 syllogism axiom question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIII review question of the 1915 textbook: «В чём заключается аксиома силлогизма?»'
+  description: |
+    - A repetition question of Chapter XIII «Дедуктивные умозаключения. Силлогизм», section «Аксиома силлогизма»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 13 syllogism axiom question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: В чём заключается аксиома силлогизма?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1162
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 13 syllogism axiom question: descriptive definition
+
+- name: chapter 13 syllogism axiom question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 13 syllogism axiom question
+  range:
+    - problem
+
+- name: chapter 13 syllogism axiom answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIII review question «В чём заключается аксиома силлогизма?»: in the dictum de omni et nullo — whatever is affirmed of a whole class is affirmed of every thing contained in that class, and whatever is denied of a whole class is denied of everything contained in it; equivalently, if one thing is in another and that other is in a third, the first is in the third, and if one thing is in another and that other is outside a third, the first is outside the third.'
+  description: |
+    - The full Latin formula: quidquid de omni valet, valet etiam de quibusdam et de singulis; quidquid de nullo valet, nec de quibusdam valet, nec de singulis; symbolically, if A is in B and B is in C, then A is in C
+    - The position is called an axiom because it is evident, and the axiom of the syllogism because the necessity of deriving the conclusion from the premises rests on it
+    - Related wiki entities: `syllogism axiom`, `axiom`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 13 syllogism axiom answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Смысл этой аксиомы заключается в следующем: всё, что утверждается относительно целого класса, утверждается и относительно каждой вещи, которая содержится в этом классе, и наоборот: всё, что отрицается относительно целого класса, отрицается относительно всего, что содержится в этом классе."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1021
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 13 syllogism axiom answer: descriptive definition
+
+- name: chapter 13 syllogism axiom answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 13 syllogism axiom answer
+  range:
+    - solution

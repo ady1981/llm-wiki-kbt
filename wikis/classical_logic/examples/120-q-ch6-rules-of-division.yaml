@@ -1,0 +1,62 @@
+# Review task of Chapter VI of Chelpanov's 1915 textbook: «Перечислите правила
+# деления.» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 6 rules of division task
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VI review task of the 1915 textbook: «Перечислите правила деления.»'
+  description: |
+    - A repetition task of Chapter VI «О делении», section «Правила деления»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 6 rules of division task
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Перечислите правила деления.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 486
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 6 rules of division task: descriptive definition
+
+- name: chapter 6 rules of division task instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 6 rules of division task
+  range:
+    - problem
+
+- name: chapter 6 rules of division answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VI review task «Перечислите правила деления.»: four rules — 1. the division must be adequate or commensurate (the sum of the species equals the divided genus); 2. the members of the division must exclude one another; 3. the division must have one basis; 4. the division must be continuous.'
+  description: |
+    - An inadequate division is incomplete (too few members) or too extensive (a foreign species introduced); a violation of rule 2 is a division whose members overlap; a violation of rule 3 is a cross division; a violation of rule 4 is a leap in division
+    - Related wiki entities: `rule of proportional division`, `rule of mutual exclusion`, `rule of single basis`, `rule of continuous division`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 6 rules of division answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Деление должно быть адекватно, или соразмерно... Члены деления должны исключать друг друга... Деление должно иметь одно основание... Деление должно быть непрерывным."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 390
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 6 rules of division answer: descriptive definition
+
+- name: chapter 6 rules of division answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 6 rules of division answer
+  range:
+    - solution

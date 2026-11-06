@@ -1,0 +1,37 @@
+# Example from Chapter XV of Chelpanov's 1915 textbook (reductio ad absurdum
+# of Baroko): the letter k shows that the mood is proved through Barbara by
+# replacing the premise before A with the contradictory of the conclusion —
+# denying «некоторые S не суть P» gives «все S суть P», which as the minor
+# premise of a Barbara with P as middle term yields «все S суть M», absurd
+# beside the O premise; instance of `reduction of syllogism figures`.
+
+- name: Baroko reductio ad absurdum reduction
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The reduction of Baroko (and Bokardo) by reductio ad absurdum — the textbook''s example of the special reduction technique marked by the letter k: reductio per deductionem ad impossibile, which shows that one cannot accept the premises without accepting the conclusion.'
+  description: |
+    - Having the Baroko premises «Все P суть M» and «Некоторые S не суть M» with the conclusion «некоторые S не суть P», we suppose the conclusion false; its contradictory «все S суть P» then becomes the minor premise of a Barbara with P as the middle term, giving «все S суть M» — which cannot be admitted beside the O premise
+    - The technique is called reductio ad absurdum (сведение к нелепости) because it shows the absurdity of denying the conclusion: someone claims our inference is wrong, and we demonstrate that the denial cannot be held while the premises are accepted
+    - The letter k shows that the premise preceding the A designation must be replaced by the proposition contradicting the conclusion; the initial B shows that Barbara is used
+    - Related wiki entities: `reduction of syllogism figures`, `indirect proof`, `apagogic proof`, `second figure`
+  essentialAttributes:
+    canonicalInstanceName: Baroko reductio ad absurdum reduction
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "К таким модусам относятся Baroko и Bokardo. Буква B в начале обозначения показывает, что для сведения необходимо воспользоваться модусом Barbara. Этот способ называется reductio ad absurdum (сведение к нелепости)... Будем отрицать справедливость заключения: «Некоторые S не суть P». Если мы не признаём истинным заключение, то мы должны признать истинность противоречащего ему суждения."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1582
+  accidentalAttributes:
+    definitionMethodStack:
+      Baroko reductio ad absurdum reduction: descriptive definition
+
+- name: Baroko reductio ad absurdum reduction instanceOf reduction of syllogism figures
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - Baroko reductio ad absurdum reduction
+  range:
+    - reduction of syllogism figures

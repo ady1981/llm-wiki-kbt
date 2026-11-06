@@ -1,0 +1,34 @@
+# Example from Chapter XI of Chelpanov's 1915 textbook (law of identity):
+# saying «поваренная соль состоит из хлора и натрия» one must, on repeating the
+# judgment, think of the very same salt — otherwise thinking leads to false
+# results; instance of `judgment`.
+
+- name: table salt consists of chlorine and sodium judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The judgment «поваренная соль состоит из хлора и натрия» — the textbook''s example of the law of identity: each thought thing must remain identical to itself throughout the process of thinking.'
+  description: |
+    - If, having pronounced the judgment, I thought of table salt but on repeating it began to think of some other salt, the process of thinking would lead me to false results; the law demands that what we think at a given moment we must also think later with the same content
+    - The law applies chiefly to concepts and representations, which must remain identical to themselves in the process of thinking
+    - Related wiki entities: `law of identity`
+  essentialAttributes:
+    canonicalInstanceName: table salt consists of chlorine and sodium judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Необходимо, чтобы я вторично, при повторении суждения «поваренная соль состоит из хлора и натрия», думал именно о поваренной соли, а не о какой-либо другой соли."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 841
+  accidentalAttributes:
+    definitionMethodStack:
+      table salt consists of chlorine and sodium judgment: descriptive definition
+
+- name: table salt consists of chlorine and sodium judgment instanceOf judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - table salt consists of chlorine and sodium judgment
+  range:
+    - judgment

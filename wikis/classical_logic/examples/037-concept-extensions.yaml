@@ -1,0 +1,35 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (volume of a
+# concept): the volume of «животное» covers bird, fish, insect, man; the
+# volume of «элемент» covers oxygen, hydrogen, carbon, nitrogen; the volume of
+# «четырёхугольник» covers square, rectangle, rhombus, trapezium; instance of
+# `concept extension`.
+
+- name: extension of the animal concept
+  kind: entity
+  schema: concept_extension_schema
+  definition: The volume of the concept «животное» — bird, fish, insect, man and so on — the textbook's example of the extension of a concept, i.e. the sum of the classes, groups, genera and species to which the concept applies.
+  description: |
+    - The textbook's parallel examples: the volume of «элемент» is oxygen, hydrogen, carbon, nitrogen; the volume of «четырёхугольник» is square, rectangle, rhombus, trapezium
+    - The extension denotes the totality of objects the concept applies to, while the intension denotes the features ascribed to it
+  essentialAttributes:
+    isDeterminedByConceptIntension: true
+    canonicalInstanceName: extension of the animal concept
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, объём понятия «животное»: птица, рыба, насекомое, человек и т.д.; объём понятия «элемент»: кислород, водород, углерод, азот и т.д.; объём понятия «четырёхугольник»: квадрат, прямоугольник, ромб, трапеция."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 144
+  accidentalAttributes:
+    definitionMethodStack:
+      extension of the animal concept: descriptive definition
+
+- name: extension of the animal concept instanceOf concept extension
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - extension of the animal concept
+  range:
+    - concept extension

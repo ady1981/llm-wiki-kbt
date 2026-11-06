@@ -1,0 +1,65 @@
+# Example from Chapter XXVI of Chelpanov's 1915 textbook (qui nimium probat,
+# nihil probat): proving the impermissibility of suicide by «a man cannot take
+# away from himself what he did not give himself» proves too much — by the
+# same argument one could not cut one's nails; proving that a man is virtuous
+# because nothing bad is known of him proves too little; instances of
+# `substitution of thesis`.
+
+- name: suicide impermissibility qui nimium probat case
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The proof of the impermissibility of suicide from the principle that a man cannot take away from himself what he did not give himself — the textbook''s example of proving too much (qui nimium probat, nihil probat): from this argument it would follow that one cannot cut one''s nails or hair, nor sell what one has inherited or received as a gift.'
+  description: |
+    - The erroneous proof obtains when the adduced positions turn out false at the given degree of generalization, though they might be true at a lesser degree; hence the thesis is not really proved
+    - Another example of proving too little: to prove that a man is virtuous by showing that nothing bad is known about him
+    - Related wiki entities: `substitution of thesis`, `thesis`, `logical error`
+  essentialAttributes:
+    canonicalInstanceName: suicide impermissibility qui nimium probat case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если бы кто-нибудь стал доказывать недозволительность самоубийства на том основании, что человек не может у себя отнимать того, что он сам себе не дал, то доказывал бы слишком много, потому что из его доказательства выходит, что он не может резать ногти, волосы, что он не может продавать унаследованное или полученное в подарок и т.п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2405
+  accidentalAttributes:
+    definitionMethodStack:
+      suicide impermissibility qui nimium probat case: descriptive definition
+
+- name: suicide impermissibility qui nimium probat case instanceOf substitution of thesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - suicide impermissibility qui nimium probat case
+  range:
+    - substitution of thesis
+
+- name: virtue proved too little case
+  kind: entity
+  schema: NSEntity_schema
+  definition: The proof that a man is virtuous by showing that nothing bad is known about him — the textbook's example of proving too little (the thesis remains partly unproved), so that the thesis is not really proved.
+  description: |
+    - Proving too little leaves part of the thesis unproved; e.g. to prove that the sum of the angles of a triangle equals two right angles it would not suffice to prove that this sum is not greater than 180°
+    - Related wiki entities: `substitution of thesis`, `thesis`
+  essentialAttributes:
+    canonicalInstanceName: virtue proved too little case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если бы мы хотели доказать, что кто-нибудь добродетелен, и при этом стали бы доказывать, что о нём ничего не известно дурного, то этим доказывалось бы слишком мало."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2405
+  accidentalAttributes:
+    definitionMethodStack:
+      virtue proved too little case: descriptive definition
+
+- name: virtue proved too little case instanceOf substitution of thesis
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - virtue proved too little case
+  range:
+    - substitution of thesis

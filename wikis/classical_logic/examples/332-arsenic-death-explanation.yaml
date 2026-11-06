@@ -1,0 +1,35 @@
+# Example from Chapter XXI of Chelpanov's 1915 textbook (deductive
+# explanation of a fact): a man died from a substance introduced into the
+# stomach; establishing that the substance has all the signs of arsenic, the
+# death is deduced from the general position «мышьяк есть яд»; instance of
+# `deductive argument`.
+
+- name: arsenic death deductive explanation
+  kind: entity
+  schema: NSEntity_schema
+  definition: The deductive explanation of a man's death — establishing that the substance introduced into the stomach has all the signs of arsenic, the fact is derived from the general position «мышьяк есть яд» — the textbook's example of explaining a fact deductively.
+  description: |
+    - A fact is considered explained when it can be derived from a general law; the text's question «как объясняется данный факт?» is answered by the deduction
+    - Facts can be explained deductively; laws can be explained deductively too, and that explanation consists in reducing an empirical law to more general laws
+    - Related wiki entities: `deductive argument`, `law of nature`, `cause`
+  essentialAttributes:
+    canonicalInstanceName: arsenic death deductive explanation
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Например, человек умер вследствие введения какого-то вещества в желудок. Мы спрашиваем, почему произошла смерть; как объясняется данный факт (т.е. смерть человека)? Данный факт будет объяснён, если, констатируя, что вещество, введённое в желудок, имеет все признаки мышьяка, мы можем вывести этот факт из общего положения «мышьяк есть яд»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2165
+  accidentalAttributes:
+    definitionMethodStack:
+      arsenic death deductive explanation: descriptive definition
+
+- name: arsenic death deductive explanation instanceOf deductive argument
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - arsenic death deductive explanation
+  range:
+    - deductive argument

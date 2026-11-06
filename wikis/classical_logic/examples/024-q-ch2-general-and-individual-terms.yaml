@@ -1,0 +1,63 @@
+# Review question of Chapter II of Chelpanov's 1915 textbook: «Какие термины
+# общие и какие индивидуальные?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 2 general and individual terms question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter II review question of the 1915 textbook: «Какие термины общие и какие индивидуальные?»'
+  description: |
+    - A repetition question of Chapter II «О различных классах понятий», section «Понятия индивидуальные и общие»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 2 general and individual terms question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие термины общие и какие индивидуальные?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 122
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 2 general and individual terms question: descriptive definition
+
+- name: chapter 2 general and individual terms question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 2 general and individual terms question
+  range:
+    - problem
+
+- name: chapter 2 general and individual terms answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter II review question «Какие термины общие и какие индивидуальные?»: individual terms express concepts referring to single objects (including proper names), while general terms express concepts referring to a group or class of similar objects and phenomena.'
+  description: |
+    - Examples of individual concepts: «британский посланник во Франции», «высочайшая гора в Америке», «автор „Мёртвых душ“», «эта книга»; proper names «Казбек», «Ньютон», «Рим» are individual concepts too
+    - Examples of general (class) concepts: «растение», «животное», «газ», «двигатель», «поступок», «движение», «красота», «гнев», «чувство»
+    - Related wiki entities: `singular concept`, `general concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 2 general and individual terms answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Индивидуальными понятиями мы будем называть те понятия, которые относятся к предметам единичным, индивидуальным... Понятия, которые относятся к группе или классу предметов или явлений, имеющих известное сходство между собой, называются общими понятиями или классовыми понятиями.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 84
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 2 general and individual terms answer: descriptive definition
+
+- name: chapter 2 general and individual terms answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 2 general and individual terms answer
+  range:
+    - solution

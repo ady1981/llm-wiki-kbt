@@ -1,0 +1,34 @@
+# Example from Chapter XIII of Chelpanov's 1915 textbook (form vs content of
+# the syllogism): «Львы суть травоядные. Коровы суть львы. Коровы суть
+# травоядные» — the premises are obviously false yet the conclusion is true,
+# because what matters is the correct connection of terms; instance of
+# `categorical syllogism`.
+
+- name: cows are herbivorous syllogism
+  kind: entity
+  schema: NSEntity_schema
+  definition: The syllogism «Львы суть травоядные. Коровы суть львы. Следовательно, коровы суть травоядные» — the textbook's example that the premises may be false while the conclusion is still true, since the syllogism's correctness lies in its form.
+  description: |
+    - The content of a syllogism is the terms present in it; the form is the connection given by us to the terms of the premises; in a syllogism we may disregard the truth or falsity of the premises — what matters is to connect the major term with the minor term correctly
+    - Related wiki entities: `logical form`, `categorical syllogism`
+  essentialAttributes:
+    canonicalInstanceName: cows are herbivorous syllogism
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Поэтому иногда посылки могут быть ложными, а заключение будет всё-таки истинным, как это можно видеть из следующего силлогизма, посылки которого состоят из очевидно ложных суждений: Львы суть травоядные. Коровы суть львы. Коровы суть травоядные."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 1009
+  accidentalAttributes:
+    definitionMethodStack:
+      cows are herbivorous syllogism: descriptive definition
+
+- name: cows are herbivorous syllogism instanceOf categorical syllogism
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - cows are herbivorous syllogism
+  range:
+    - categorical syllogism

@@ -1,0 +1,62 @@
+# Review question of Chapter XIX of Chelpanov's 1915 textbook: «На чём основан
+# вывод в популярной индукции?» — modeled as a `problem` instance; its answer,
+# grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 19 ground of popular induction question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter XIX review question of the 1915 textbook: «На чём основан вывод в популярной индукции?»'
+  description: |
+    - A repetition question of Chapter XIX «Об индукции», section «Популярная индукция»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 19 ground of popular induction question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: На чём основан вывод в популярной индукции?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2081
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 ground of popular induction question: descriptive definition
+
+- name: chapter 19 ground of popular induction question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 ground of popular induction question
+  range:
+    - problem
+
+- name: chapter 19 ground of popular induction answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter XIX review question «На чём основан вывод в популярной индукции?»: on the simple enumeration and review of similar cases met in past experience with no contradicting case encountered — Bacon''s inductio per enumerationem simplicem, ubi non reperitur instantia contradictoria.'
+  description: |
+    - It seems that the more observed cases of the connection, the more certain the conclusion; but such induction cannot be considered certain, because the mere absence of contrary cases is no guarantee that things will always be as we observed
+    - Related wiki entities: `induction by simple enumeration`, `simple enumeration induction error`, `uniformity of nature`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 19 ground of popular induction answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Такое заключение Бэкон назвал: inductio per enumerationem simplicem, ubi non reperitur instantia contradictoria (индукция через простое перечисление, в котором не встречается противоречащего случая), потому что в ней делается вывод на основании простого перечисления, пересмотра сходных случаев, которые были у нас в прошлом опыте и которым не было противоречащего случая."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 2057
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 19 ground of popular induction answer: descriptive definition
+
+- name: chapter 19 ground of popular induction answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 19 ground of popular induction answer
+  range:
+    - solution

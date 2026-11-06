@@ -1,0 +1,64 @@
+# Review question of Chapter VII of Chelpanov's 1915 textbook: «Какое различие
+# между аналитическими и синтетическими суждениями?» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution`
+# instance.
+
+- name: chapter 7 analytic vs synthetic judgments question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter VII review question of the 1915 textbook: «Какое различие между аналитическими и синтетическими суждениями?»'
+  description: |
+    - A repetition question of Chapter VII «О суждении», section «Аналитические и синтетические суждения»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 7 analytic vs synthetic judgments question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое различие между аналитическими и синтетическими суждениями?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 550
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 analytic vs synthetic judgments question: descriptive definition
+
+- name: chapter 7 analytic vs synthetic judgments question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 analytic vs synthetic judgments question
+  range:
+    - problem
+
+- name: chapter 7 analytic vs synthetic judgments answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter VII review question «Какое различие между аналитическими и синтетическими суждениями?»: in an analytic judgment what is asserted of the subject is already contained in it (the judgment only explains cognition), while in a synthetic judgment the predicate is not in the content of the subject and adds something new (the judgment extends cognition).'
+  description: |
+    - Example of the analytic kind: «всякое тело протяжённо» — we cannot think «тело» without thinking it extended; the distinction is relative, not absolute: «лев есть животное плотоядное» was synthetic before the content of «лев» became familiar and is analytic now
+    - In English logic the division corresponds to verbal propositions (predicate contained in the subject — «человек есть животное») and real propositions («три угла треугольника равны двум прямым»)
+    - Related wiki entities: `analytic proposition`, `synthetic proposition`, `verbal proposition`, `real proposition`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 7 analytic vs synthetic judgments answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: От аналитических суждений отличаются те суждения, в которых предикат не находится в содержании субъекта, и в которых предикат привносит нечто новое к содержанию субъекта. Такие суждения обычно называются синтетическими.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 540
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 7 analytic vs synthetic judgments answer: descriptive definition
+
+- name: chapter 7 analytic vs synthetic judgments answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 7 analytic vs synthetic judgments answer
+  range:
+    - solution

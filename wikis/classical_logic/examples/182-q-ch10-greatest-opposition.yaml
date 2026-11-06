@@ -1,0 +1,63 @@
+# Review question of Chapter X of Chelpanov's 1915 textbook: «Между какими
+# суждениями существует наибольшая противоположность?» — modeled as a
+# `problem` instance; its answer, grounded in the chapter text, as a
+# `solution` instance.
+
+- name: chapter 10 greatest opposition question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter X review question of the 1915 textbook: «Между какими суждениями существует наибольшая противоположность?»'
+  description: |
+    - A repetition question of Chapter X «О противоположении суждений», section «Наибольшая противоположность»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 10 greatest opposition question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Между какими суждениями существует наибольшая противоположность?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 829
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 greatest opposition question: descriptive definition
+
+- name: chapter 10 greatest opposition question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 greatest opposition question
+  range:
+    - problem
+
+- name: chapter 10 greatest opposition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter X review question «Между какими суждениями существует наибольшая противоположность?»: the greatest opposition is between the contrary judgments A and E; this opposition is called diametrical.'
+  description: |
+    - Against «все книги содержат правду» the opposition of «ни одна книга не содержит правды» (E) is extremely great, while that of «некоторые книги не содержат правды» (O) is not as great — the disagreement between A and E is greater than between A and O
+    - Related wiki entities: `logical square`, `opposition inference`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 10 greatest opposition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Нужно думать, что таковыми являются суждения A и E; между этими суждениями возникает наибольшая противоположность, когда мы их сопоставляем друг с другом... Таким образом, наибольшая противоположность содержится в суждениях противных. Эта противоположность называется диаметральной."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 803
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 10 greatest opposition answer: descriptive definition
+
+- name: chapter 10 greatest opposition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 10 greatest opposition answer
+  range:
+    - solution

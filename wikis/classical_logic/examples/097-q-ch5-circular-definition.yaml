@@ -1,0 +1,63 @@
+# Review question of Chapter V of Chelpanov's 1915 textbook: «Когда определение
+# делает круг?» — modeled as a `problem` instance; its answer, grounded in the
+# chapter text, as a `solution` instance.
+
+- name: chapter 5 circular definition question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter V review question of the 1915 textbook: «Когда определение делает круг?»'
+  description: |
+    - A repetition question of Chapter V «Об определении», section on the rule against circularity
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 5 circular definition question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Когда определение делает круг?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 328
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 circular definition question: descriptive definition
+
+- name: chapter 5 circular definition question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 circular definition question
+  range:
+    - problem
+
+- name: chapter 5 circular definition answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter V review question «Когда определение делает круг?»: when the defined concept is defined by means of a concept that itself becomes intelligible only through the defined concept.'
+  description: |
+    - Example: «вращение есть движение вокруг оси» — the concept «ось» is defined only through «вращение» (an axis is a straight line around which rotation occurs), so the definition makes a circle
+    - A special case is idem per idem (tautology): the defining words merely repeat the meaning of the defined word, as in «свет есть то, чему присущ свет» and «величина есть то, что способно уменьшаться и увеличиваться»; the definiens and the definiendum must be two different and independent concepts
+    - Related wiki entities: `rule against circularity`, `idem per idem error`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 5 circular definition answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Это правило требует, чтобы определяемое понятие не определялось посредством понятия, которое само делается понятным только посредством определяемого.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 296
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 5 circular definition answer: descriptive definition
+
+- name: chapter 5 circular definition answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 5 circular definition answer
+  range:
+    - solution

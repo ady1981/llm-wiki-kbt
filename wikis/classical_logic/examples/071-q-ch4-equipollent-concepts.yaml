@@ -1,0 +1,63 @@
+# Review question of Chapter IV of Chelpanov's 1915 textbook: «Какие понятия
+# называются равнозначащими? Приведите примеры.» — modeled as a `problem`
+# instance; its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 4 equipollent concepts question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter IV review question of the 1915 textbook: «Какие понятия называются равнозначащими? Приведите примеры.»'
+  description: |
+    - A repetition question of Chapter IV «Логические категории и отношения между понятиями», section on equipollent concepts (notiones aequipollentes)
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 4 equipollent concepts question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какие понятия называются равнозначащими? Приведите примеры.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 268
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 equipollent concepts question: descriptive definition
+
+- name: chapter 4 equipollent concepts question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 equipollent concepts question
+  range:
+    - problem
+
+- name: chapter 4 equipollent concepts answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter IV review question «Какие понятия называются равнозначащими?»: equipollent concepts (notiones aequipollentes) are two concepts with different content but one and the same volume.'
+  description: |
+    - Example: «английский народ» and «первые мореплаватели в мире» — both make us think of the English, but the first thinks a political order, territory, culture, while the second thinks shipbuilding art, sea trade, a numerous fleet
+    - Other examples: «христианин»–«крещёный», «органический»–«смертный», «величайший писатель»–«автор „Войны и мира"»; symbolically they are two circles merging into one with two different letters inside
+    - Related wiki entities: `concept`, `concept intension`, `concept extension`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 4 equipollent concepts answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Если у нас есть два понятия с различным содержанием, но одинаковым объёмом, то такие понятия называются равнозначащими.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 224
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 4 equipollent concepts answer: descriptive definition
+
+- name: chapter 4 equipollent concepts answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 4 equipollent concepts answer
+  range:
+    - solution

@@ -1,0 +1,64 @@
+# Example from Chapter III of Chelpanov's 1915 textbook (genus and specific
+# difference): in «химия есть наука, занимающаяся изучением строения вещества»
+# the feature «наука» is the genus of chemistry and «занимающаяся изучением
+# строения вещества» its specific difference; instances of `genus` and
+# `differentia`.
+
+- name: science as genus of chemistry
+  kind: entity
+  schema: abstract_schema
+  definition: The concept «наука» taken as the genus feature of chemistry — the textbook's example of a genus, the concept of the class into which the considered concept is introduced.
+  description: |
+    - «наука» is among the features of «химия» and distinguishes chemistry from everything that is not a science
+    - In «моряк русский», «моряк французский», «моряк английский» the nationality features play the same role of a specific difference singling out sailors of one nation from sailors of all other nations
+  essentialAttributes:
+    isSpatiotemporal: false
+    canonicalInstanceName: science as genus of chemistry
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Если мы скажем, что химия есть наука, то наука будет родовым признаком для понятия «химия»; в числе других признаков, присущих понятию «химия», есть и признак «наука»; этот признак отличает химию от всего, что не есть наука.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 132
+  accidentalAttributes:
+    definitionMethodStack:
+      science as genus of chemistry: descriptive definition
+
+- name: science as genus of chemistry instanceOf genus
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - science as genus of chemistry
+  range:
+    - genus
+
+- name: studying the structure of matter
+  kind: entity
+  schema: attribute_schema
+  definition: The feature «занимающаяся изучением строения вещества» added to the genus «наука» — the textbook's example of a specific difference (differentia specifica) singling out chemistry from the other sciences.
+  description: |
+    - A specific difference serves to single out a concept from the series of concepts similar to it
+  essentialAttributes:
+    isSpatiotemporal: false
+    canonicalInstanceName: studying the structure of matter
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Если мы скажем, что химия есть наука, занимающаяся изучением строения вещества, то прибавление признака — «занимающаяся изучением строения вещества» будет служить для обозначения того, чем эта наука отличается от других наук."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 132
+  accidentalAttributes:
+    definitionMethodStack:
+      studying the structure of matter: descriptive definition
+
+- name: studying the structure of matter instanceOf differentia
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - studying the structure of matter
+  range:
+    - differentia

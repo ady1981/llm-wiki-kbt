@@ -1,0 +1,63 @@
+# Review question of Chapter II of Chelpanov's 1915 textbook: «Какое различие
+# между собирательными терминами и общими?» — modeled as a `problem` instance;
+# its answer, grounded in the chapter text, as a `solution` instance.
+
+- name: chapter 2 collective vs general terms question
+  kind: entity
+  schema: problem_schema
+  definition: 'The Chapter II review question of the 1915 textbook: «Какое различие между собирательными терминами и общими?»'
+  description: |
+    - A repetition question of Chapter II «О различных классах понятий», section «Общие, собирательные и разделительные термины»
+  essentialAttributes:
+    hasStateDiscrepancy: true
+    canonicalInstanceName: chapter 2 collective vs general terms question
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: Какое различие между собирательными терминами и общими?
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 122
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 2 collective vs general terms question: descriptive definition
+
+- name: chapter 2 collective vs general terms question instanceOf problem
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 2 collective vs general terms question
+  range:
+    - problem
+
+- name: chapter 2 collective vs general terms answer
+  kind: entity
+  schema: solution_schema
+  definition: 'The answer to the Chapter II review question «Какое различие между собирательными терминами и общими?»: a collective term is thought as one whole composed of homogeneous units and what is asserted of it may not apply to its members separately, while a general term is thought as a class of similar objects and what is asserted of it applies to every object it covers.'
+  description: |
+    - The same words can be either: «полк», «толпа» are collective when they denote one whole and general when we speak of «полки», «толпы» as units of a class; «Пушкинская библиотека», «английский парламент» are collective, «европейские библиотеки, парламенты, университеты» are general
+    - Collective concepts represent a special form of individual concepts
+    - Related wiki entities: `collective concept`, `general concept`
+  essentialAttributes:
+    resolvesProblem: true
+    canonicalInstanceName: chapter 2 collective vs general terms answer
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: То, что мы утверждаем относительно понятия собирательного, относится к известному целому, составленному из единичных предметов, но это утверждение может быть неприложимо к предметам, входящим в это целое и взятым в отдельности. Наоборот, то, что мы утверждаем относительно общего понятия, может быть приложено к каждому предмету, к которому относится это понятие.
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 96
+  accidentalAttributes:
+    definitionMethodStack:
+      chapter 2 collective vs general terms answer: descriptive definition
+
+- name: chapter 2 collective vs general terms answer instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chapter 2 collective vs general terms answer
+  range:
+    - solution
