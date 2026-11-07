@@ -634,3 +634,34 @@
   isSymmetric: false
   isFunctional: false
   isInverseFunctional: false
+- name: solves_schema
+  extends: relation_schema
+  description: |
+    - Describes that a solution resolves a specific problem
+  domain:
+  - solution
+  range:
+  - problem
+  domainGuard: instance
+  rangeGuard: instance
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: hasSolution_schema
+  extends: relation_schema
+  description: |
+    - Describes that a problem has a specific solution 
+    - The backward-directional relation to `solves_schema`
+  domain:
+  - problem
+  range:
+  - solution
+  domainGuard: instance
+  rangeGuard: instance
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
