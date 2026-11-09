@@ -89,6 +89,26 @@ npm run demo:serve
 
 然后打开 <http://localhost:3000/demo/browser/>（根 URL 下没有 `index.html`）。语料变更后，用 `npm run demo:manifest` 重新生成清单。
 
+对于启用 WebMCP 的演示（页面内工具以及供 OpenCode 使用的 Streamable HTTP MCP endpoint），请在 Node 24 下启动内置服务器：
+
+```bash
+nvm use 24
+npm run demo:manifest
+npm run demo:webmcp
+```
+
+打开 <http://127.0.0.1:9334/demo/browser/>；MCP endpoint 为 <http://127.0.0.1:9334/mcp>。该服务器同时提供演示页面和 `lib/` 模块，因此不需要单独的静态服务器。要连接 OpenCode，请将 remote MCP 服务器指向该 endpoint：
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "webmcp-demo": { "type": "remote", "url": "http://127.0.0.1:9334/mcp" }
+    }
+  }
+}
+```
+
 ## LLM Wiki 模式（Karpathy）与 llm-wiki-kbt 的差异
 
 本仓库在其三层架构中实现了 [LLM Wiki 模式](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)（Karpathy，2026 年 4 月）：

@@ -43,6 +43,17 @@ export default [
     },
   },
   {
+    files: ['demo/browser/server.mjs', 'scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+    rules: {
+      'no-restricted-imports': 'off',
+    },
+  },
+  {
     files: ['etc/**/*.mjs', 'test/**/*.mjs', 'wikis/**/generated/overview-viz/generate-graph.mjs', 'eslint.config.mjs'],
     languageOptions: {
       globals: {

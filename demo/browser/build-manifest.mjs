@@ -47,6 +47,7 @@ function relativizeConfig(config) {
 }
 
 const config = buildConfig();
+const corpus = config.corpus;
 const files = {};
 for (const dir of [
   'wikis/meta_ontology/entities',
@@ -60,6 +61,7 @@ for (const dir of [
 
 const manifest = {
   config: relativizeConfig(config),
+  corpus,
   files,
 };
 writeFileSync(OUT, JSON.stringify(manifest, null, 2) + '\n', 'utf8');

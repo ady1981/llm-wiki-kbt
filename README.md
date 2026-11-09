@@ -89,6 +89,26 @@ npm run demo:serve
 
 Then open <http://localhost:3000/demo/browser/> (the root URL itself has no `index.html`). After corpus changes, regenerate the manifest with `npm run demo:manifest`.
 
+For the WebMCP-enabled demo (in-page tools plus a Streamable HTTP MCP endpoint for OpenCode), run the bundled server under Node 24:
+
+```bash
+nvm use 24
+npm run demo:manifest
+npm run demo:webmcp
+```
+
+Open <http://127.0.0.1:9334/demo/browser/>; the MCP endpoint is <http://127.0.0.1:9334/mcp>. The server serves both the demo page and the `lib/` modules, so a separate static server is not needed. To connect OpenCode, point a remote MCP server at that endpoint:
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "webmcp-demo": { "type": "remote", "url": "http://127.0.0.1:9334/mcp" }
+    }
+  }
+}
+```
+
 ## Differences between the LLM Wiki pattern (Karpathy) and llm-wiki-kbt
 
 The repository realizes the [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (Karpathy, April 2026) in its three-layer architecture:

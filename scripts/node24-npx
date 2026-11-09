@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Run npx under the repository's pinned Node 24 even when the calling process
+# inherited an older Node from PATH (for example the OpenCode background
+# service).
+set -euo pipefail
+export PATH="$HOME/.nvm/versions/node/v24.21.0/bin:$PATH"
+exec npx "$@"
