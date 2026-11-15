@@ -588,3 +588,33 @@
   - `entities/classical logic wiki purpose of consideration.yaml`: the singular "the textbook" references are generalized to the classical logic textbooks' logical theory
   - `entities/classical logic wiki viewpoint.yaml`: the claim-judging criterion now refers to the textbooks' definitions, laws and rules of inference
 - notes: the corpus already covered both raw-document textbooks (`uchebnik_logiki_1954.md` and `Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md`); the update aligns the declared perspective with that state and opens it to future textbooks. Per-item `meta.sources` citations and the instruction entities (already generic in "the source") are untouched; `wiki_config.yaml` version bumped 0.1.0 → 0.2.0.
+
+## 2026-11-15 13:37 — ingest 'uchebnik_logiki_1954.md', 'Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md'
+
+- content file: `wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md`, `wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md`
+- created entity items:
+  - `entities/circumstance.yaml`: the factor of a case compared by the methods of causal inquiry; subclass of `phenomenon`, distinguished from `condition` and `context`
+  - `entities/condition.yaml`: a circumstance that facilitates or hinders the effect but does not necessitate it; subclass of `circumstance`
+  - `entities/method of causal inquiry.yaml`: the umbrella class of the four methods and the joint method; subclass of `methodological approach`
+  - `entities/method of agreement.yaml`: the 1915 textbook's name for the method of similarity; synonym of `method of similarity`
+  - `entities/analogy is not proof.yaml`: the rule that analogy has no probative force; instance of `rule`
+- created relation items:
+  - `relations/subclassOf/circumstance subclassOf phenomenon.yaml`
+  - `relations/subclassOf/condition subclassOf circumstance.yaml`
+  - `relations/subclassOf/method of causal inquiry subclassOf methodological approach.yaml`
+  - `relations/subclassOf/method of similarity subclassOf method of causal inquiry.yaml`
+  - `relations/subclassOf/method of difference subclassOf method of causal inquiry.yaml`
+  - `relations/subclassOf/method of residues subclassOf method of causal inquiry.yaml`
+  - `relations/subclassOf/method of concomitant variations subclassOf method of causal inquiry.yaml`
+  - `relations/subclassOf/joint method of similarity and difference subclassOf method of causal inquiry.yaml`
+  - `relations/subclassOf/method of agreement subclassOf method of causal inquiry.yaml`
+  - `relations/instanceOf/analogy is not proof instanceOf rule.yaml`
+  - `relations/sameIdentityAs/method of agreement sameIdentityAs method of similarity.yaml`
+  - `relations/appliesInferencePrinciple/method of agreement appliesInferencePrinciple induction principle.yaml`
+  - `relations/comparesCircumstance/method of causal inquiry comparesCircumstance circumstance.yaml`
+- created schema items:
+  - `schemas/extra_relations_schema.yaml`: added `comparesCircumstance_schema`
+- updated entity items:
+  - `entities/method of similarity.yaml`: added the `method of agreement` synonym bullet and the 1915 sources
+- notes: the five direct `subclassOf methodological approach` relations of the four methods and the joint method were replaced by `subclassOf method of causal inquiry`; the transitive subclass edge to `methodological approach` remains through the new umbrella class. `explained phenomenon` is not created: the standard term `explanandum` denotes the phenomenon (or the sentence describing it) to be explained, not the result, and the terminology is not a term of art. Lint after the run: `classical_logic` — 0 findings.
+- reasoning log: `temp/wiki_ingest_classical_logic_20261115-133754.json`
