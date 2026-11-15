@@ -1,0 +1,37 @@
+# Example from § 4 of the 1954 textbook (sixth rule of proof): the proof
+# «Всякое окисление есть сгорание. Всякое сгорание даёт в остатке золу и пепел.
+# → Всякое окисление даёт в остатке золу и пепел» uses «сгорание» in two senses
+# (chemical and everyday), so the proof commits the four terms error; the
+# textbook names учетверение терминов the frequent violation of the rule of
+# logical consequence; instance of `four terms error`.
+
+- name: oxidation ash four terms proof case
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The defective proof «Всякое окисление есть сгорание. Всякое сгорание даёт в остатке золу и пепел. Значит, всякое окисление даёт в остатке золу и пепел» — the 1954 textbook''s example of the four terms error as the frequent violation of the sixth rule of proof: the word «сгорание» is used in two senses.'
+  description: |
+    - In the first ground «сгорание» is taken in the chemical sense, in which combustion does not necessarily leave ash; in the second ground it is taken in the everyday sense — so instead of three terms the reasoning has four
+    - The textbook adds that the four terms error results from violating the law of identity: the word «сгорание» is used ambiguously, which the law of identity forbids
+    - The 1915 textbook's homonymia case of quaternio terminorum is the example `217-quaternio-terminorum-onion.yaml`; here the same error appears inside a proof, not a bare syllogism
+    - Related wiki entities: `four terms error`, `rule of logical consequence`, `rule of three terms`, `law of identity`
+  essentialAttributes:
+    canonicalInstanceName: oxidation ash four terms proof case
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Вместо трёх терминов, как этого требуют правила силлогизма, в данном доказательстве имеются четыре термина. Слово «сгорание» употребляется в двух смыслах: в первом суждении слово «сгорание» употребляется в том смысле, как оно принято в химии, а известно, что химический процесс сгорания необязательно сопровождается выделением пепла и золы; во втором суждении слово «сгорание» употребляется в повседневном смысле."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md
+          lineNumber: 3532
+  accidentalAttributes:
+    definitionMethodStack:
+      oxidation ash four terms proof case: descriptive definition
+
+- name: oxidation ash four terms proof case instanceOf four terms error
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - oxidation ash four terms proof case
+  range:
+    - four terms error

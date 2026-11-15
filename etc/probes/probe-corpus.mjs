@@ -544,16 +544,22 @@ function repOf(reps, x) {
  * Relation signatures of `x` over `relations`, excluding `subclassOf`.
  *
  * Each signature records the relation type, the role of `x` (or `symmetric` for symmetric
- * relation types) and the other endpoints. Endpoints are normalised through `reps`, so the
- * edges inside an identity group do not make its members look divergent (`subclassOf` is the
- * only relation the convention allows to differ).
+ * relation types) and the other endpoints. Every endpoint is normalised through `reps`, and
+ * a relation is counted for any member of `x`'s identity class: a synonym sees the relations
+ * of its origin and vice versa. The edges inside an identity group therefore do not make its
+ * members look divergent (`subclassOf` is the only relation the convention allows to differ).
  */
 function relNeighborhood(relations, x, reps, symTypes) {
   function rep(y) {
     return repOf(reps, y);
   }
 
+  function onSide(endpoints, xr) {
+    return endpoints.some((y) => rep(y) === xr);
+  }
+
   const sigs = new Set();
+  const xr = rep(x);
   for (const r of relations) {
     const rtype = r.__dir;
     if (rtype === 'subclassOf') {
@@ -561,14 +567,16 @@ function relNeighborhood(relations, x, reps, symTypes) {
     }
     const d = asList(r.domain).map(String);
     const g = asList(r.range).map(String);
-    if (!d.includes(x) && !g.includes(x)) {
+    const isDomain = onSide(d, xr);
+    const isRange = onSide(g, xr);
+    if (!isDomain && !isRange) {
       continue;
     }
-    const others = [...new Set([...d, ...g].filter((y) => y !== x).map(rep))].sort();
+    const others = [...new Set([...d, ...g].filter((y) => rep(y) !== xr).map(rep))].sort();
     if (symTypes.has(rtype)) {
       sigs.add(JSON.stringify([rtype, 'symmetric', others]));
     } else {
-      const role = d.includes(x) && g.includes(x) ? 'both' : d.includes(x) ? 'domain' : 'range';
+      const role = isDomain && isRange ? 'both' : isDomain ? 'domain' : 'range';
       sigs.add(JSON.stringify([rtype, role, others]));
     }
   }

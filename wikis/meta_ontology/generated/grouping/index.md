@@ -164,6 +164,20 @@ Reasoning:
 - progressive method
 - regressive method
 
+Laws of thought:
+
+- logical law
+- law of identity
+- law of contradiction
+- law of excluded middle
+- law of sufficient reason
+
+Razors:
+
+- razor
+- Occam's razor
+- law of economy
+
 Logical errors:
 
 - logical error

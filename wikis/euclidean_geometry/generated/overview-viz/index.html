@@ -1303,7 +1303,7 @@
     "namespace": "logic",
     "names": {
       "en": "proposition",
-      "ru": "суждение"
+      "ru": "высказывание"
     },
     "definitions": {
       "en": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.",
@@ -1311,7 +1311,7 @@
     },
     "descriptions": {
       "en": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Synonym (claim): a proposition may be called a claim",
-      "ru": "- Несёт истинностное значение, независимо от структурной роли\n- Два ортогональных измерения классификации: роль в рассуждении (`premise`/`conclusion`) и логическая форма (`quantified statement`)\n- Суждения — это значения декларативных предложений, объекты убеждений и носители истинностных значений ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
+      "ru": "- Несёт истинностное значение, независимо от структурной роли\n- Два ортогональных измерения классификации: роль в рассуждении (`premise`/`conclusion`) и логическая форма (`quantified statement`)\n- Высказывания — это значения декларативных предложений, объекты убеждений и носители истинностных значений ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
     },
     "essentialAttributes": {
       "wikidataItemIDStack": {
@@ -1381,11 +1381,11 @@
     },
     "definitions": {
       "en": "An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.",
-      "ru": "Абстрактная структура рассуждения, в которой предпосылки и заключение являются суждениями, а вывод идёт по правилам пропозициональной логики."
+      "ru": "Абстрактная структура рассуждения, в которой предпосылки и заключение являются высказываниями, а вывод идёт по правилам пропозициональной логики."
     },
     "descriptions": {
       "en": "- Validity depends solely on logical form\n- Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)\n- Propositional logic deals with propositions and the relations between them, forming compound propositions with connectives such as conjunction, disjunction and implication ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))",
-      "ru": "- Корректность зависит исключительно от логической формы\n- Состоит из `premise` (hasPremise) и `conclusion` (hasConclusion)\n- Пропозициональная логика имеет дело с суждениями и отношениями между ними, образуя составные суждения с помощью связок, таких как конъюнкция, дизъюнкция и импликация ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))"
+      "ru": "- Корректность зависит исключительно от логической формы\n- Состоит из `premise` (hasPremise) и `conclusion` (hasConclusion)\n- Пропозициональная логика имеет дело с высказываниями и отношениями между ними, образуя составные высказывания с помощью связок, таких как конъюнкция, дизъюнкция и импликация ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))"
     },
     "essentialAttributes": {
       "usesPropositionalLogic": true
@@ -13038,6 +13038,29 @@
                   "hasStateDiscrepancy": {
                     "type": "boolean",
                     "description": "Whether there is a discrepancy between a current and a desired state."
+                  },
+                  "requestsInformation": {
+                    "type": "boolean",
+                    "description": "Whether the problem's desired state is epistemic — the missing information that an answer supplies — rather than worldly — a change, artifact or action that may not yet be fully specified. The classification is by the nature of the desired state, not by the verbal form of the problem statement or by the means of resolution.\n"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "defect_schema": {
+          "name": "defect_schema",
+          "extends": "problem_schema",
+          "JSONSchema": {
+            "properties": {
+              "essentialAttributes": {
+                "required": [
+                  "hasDefectiveState"
+                ],
+                "properties": {
+                  "hasDefectiveState": {
+                    "type": "boolean",
+                    "description": "Whether the problem consists in a defect of the current state — a flaw, malfunction or undesirable property — that its resolution removes or corrects."
                   }
                 }
               }
@@ -14546,6 +14569,42 @@
           "isFunctional": false,
           "isInverseFunctional": false
         },
+        "solves_schema": {
+          "name": "solves_schema",
+          "extends": "relation_schema",
+          "description": "- Describes that a solution resolves a specific problem\n",
+          "domain": [
+            "solution"
+          ],
+          "range": [
+            "problem"
+          ],
+          "domainGuard": "instance",
+          "rangeGuard": "instance",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "hasSolution_schema": {
+          "name": "hasSolution_schema",
+          "extends": "relation_schema",
+          "description": "- Describes that a problem has a specific solution \n- The backward-directional relation to `solves_schema`\n",
+          "domain": [
+            "problem"
+          ],
+          "range": [
+            "solution"
+          ],
+          "domainGuard": "instance",
+          "rangeGuard": "instance",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
         "mathematical_function_schema": {
           "name": "mathematical_function_schema",
           "extends": "transformation_schema",
@@ -14758,8 +14817,8 @@
         "perspective_of_consideration": "classical logic perspective of consideration.yaml",
         "version": {
           "major": 0,
-          "minor": 10,
-          "patch": 2
+          "minor": 12,
+          "patch": 0
         }
       },
       "entities": {
@@ -14783,6 +14842,46 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/ID attribute.yaml",
+          "wiki": "meta_ontology"
+        },
+        "Occam's razor": {
+          "data": {
+            "name": "Occam's razor",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A principle forbidding the multiplication of entities without necessity: among explanations that account for the observed facts equally well, the simplest is to be preferred.",
+            "description": "- It is a presumption, not an axiom: it does not forbid complex explanations in principle, it only recommends an order in which hypotheses are considered\n- Ockham's own formulations are \"what can be done with fewer assumptions should not be done with more\" and \"plurality is not to be assumed without necessity\"\n- The Latin maxim \"Entia non sunt multiplicanda praeter necessitatem\" was first called \"Occam's razor\" by William Hamilton in 1852; the name is traced through Condillac's \"Rasoir des Nominaux\" (1746) and the Latin \"Novaculum Nominalium\"\n- The maxim so worded is not Ockham's: John Punch stated it in 1639, Johann Clauberg printed it in 1654, and the 1918 article \"The Myth of Occam's Razor\" argued that it does not belong to him\n- The modern reading adds the qualifications \"equally well\", \"all else being equal\" and \"exhaustively\": a simple explanation is preferred only when it explains the phenomenon no less accurately than a complex one, given all observations known at the time\n- It applies only to models of equal descriptive power; Bayesian model comparison generalizes it, listing the Akaike and Bayesian information criteria, variational Bayesian methods, the false discovery rate and Laplace's method, as well as Occam learning and the free energy principle in machine learning\n- It is presented as the basis of methodological reductionism\n- It is argued to rest on the principle of sufficient reason: if the simple explanation is complete and exhaustive, there are no sufficient grounds for introducing additional components into the reasoning\n- Einstein's formulation: everything should be made as simple as possible, but not simpler\n",
+            "essentialAttributes": {
+              "isIdentifiedByEssentialAttributes": true,
+              "requiresNoUnnecessaryEntities": true,
+              "wikidataItemID": "Q131012"
+            },
+            "meta": {
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "Бри́тва О́ккама (иногда ле́звие О́ккама) — методологический принцип, в кратком виде гласящий: «Не следует множить сущее без необходимости» (либо «Не следует привлекать новые сущности без крайней на то необходимости»).",
+                  "reference": {
+                    "linkType": "HRef",
+                    "link": "https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B8%D1%82%D0%B2%D0%B0_%D0%9E%D0%BA%D0%BA%D0%B0%D0%BC%D0%B0"
+                  }
+                },
+                {
+                  "passage": "«Бритва Оккама» формирует базис методологического редукционизма, также называемый принципом бережливости, или законом экономии (лат. lex parsimoniae). Однако важно помнить, что бритва Оккама не аксиома, а презумпция, то есть она не запрещает более сложные объяснения в принципе, а лишь рекомендует порядок рассмотрения гипотез, который в большинстве случаев является наилучшим.",
+                  "reference": {
+                    "linkType": "HRef",
+                    "link": "https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B8%D1%82%D0%B2%D0%B0_%D0%9E%D0%BA%D0%BA%D0%B0%D0%BC%D0%B0"
+                  }
+                }
+              ]
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "Occam's razor": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/Occam's razor.yaml",
           "wiki": "meta_ontology"
         },
         "abstract": {
@@ -14855,8 +14954,8 @@
             "name": "accidental attribute",
             "kind": "entity",
             "schema": "accidental_attribute_schema",
-            "description": "- An accident is a property that a substance has contingently, without which it can still retain its identity ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- It is contrasted with essence, the property or set of properties that make an entity what it fundamentally is; typical examples are color, taste, movement and stagnation ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- Synonym (accidens): the 1915 classical logic textbook calls a feature that belongs to members of a class but is not derivable from their essential features an accidens; its example is the black colour of a raven. Unlike proprium, it cannot be derived from the essence.\n- Synonym (accident): the 1915 classical logic textbook calls that which changes in a substance — a property or a state — an accident; it is contrasted with the substance as the persisting thing.\n",
-            "definition": "A non-essential, contingent attribute that an entity may possess or lack without affecting its identity; in the classical sense, a feature that belongs to members of a class but is not derivable from their essential features; in the categorial sense, a changing property or state of a substance that persists through the change.",
+            "description": "- An accident is a property that a substance has contingently, without which it can still retain its identity ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- It is contrasted with essence, the property or set of properties that make an entity what it fundamentally is; typical examples are color, taste, movement and stagnation ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- Synonym (accident): the 1915 classical logic textbook calls that which changes in a substance — a property or a state — an accident; it is contrasted with the substance as the persisting thing.\n- Distinct from `accidens`: the 1915 classical logic textbook's non-proper feature that is not derivable from the essential features (the predicable accidens of chapter III); the classical_logic wiki models it as its own entity, not as a synonym of this one\n",
+            "definition": "A non-essential, contingent attribute that an entity may possess or lack without affecting its identity; in the categorial sense, a changing property or state of a substance that persists through the change.",
             "essentialAttributes": {
               "isIdentifiedByEssentialAttributes": true,
               "isIdentityConstitutive": false,
@@ -14869,14 +14968,6 @@
             "meta": {
               "entityNamespace": "meta",
               "sources": [
-                {
-                  "passage": "Несобственный признак — это такой признак, который не может быть выведен из существенного признака, хотя и может быть присущ всем вещам данного класса.",
-                  "reference": {
-                    "linkType": "file",
-                    "link": "wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md",
-                    "lineNumber": 134
-                  }
-                },
                 {
                   "passage": "Это пребывающее принято называть субстанцией, а то, что в нём изменяется, принято называть акциденцией.",
                   "reference": {
@@ -15322,7 +15413,25 @@
               "isCircularDemonstration": true
             },
             "meta": {
-              "entityNamespace": "logic"
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "Ошибкой circulus in demonstrando называется тот случай, когда тезис A доказывается посредством аргумента B, который в свою очередь доказывается посредством аргумента A.",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md",
+                    "lineNumber": 2429
+                  }
+                },
+                {
+                  "passage": "Нарушением этого правила является логическая ошибка, которая издавна называется в логике **порочным кругом.**",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+                    "lineNumber": 3508
+                  }
+                }
+              ]
             },
             "accidentalAttributes": {
               "definitionMethodStack": {
@@ -15897,6 +16006,30 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/deductive law.yaml",
+          "wiki": "meta_ontology"
+        },
+        "defect": {
+          "data": {
+            "name": "defect",
+            "schema": "defect_schema",
+            "kind": "entity",
+            "definition": "A problem consisting in a defect of the current state — a flaw, malfunction or undesirable property — whose resolution removes or corrects the defect.\n",
+            "description": "- The defect is already present in the current state, whereas the desired state of a gap yet to be bridged is a state not yet reached\n- Examples: eliminating a malfunction, correcting a deviation from a required state, removing a redundancy from a model\n",
+            "essentialAttributes": {
+              "hasStateDiscrepancy": true,
+              "requestsInformation": false,
+              "hasDefectiveState": true
+            },
+            "meta": {
+              "entityNamespace": "research"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "defect": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/defect.yaml",
           "wiki": "meta_ontology"
         },
         "definition by abstraction": {
@@ -16692,7 +16825,25 @@
               "hasFalseFoundation": true
             },
             "meta": {
-              "entityNamespace": "logic"
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "Основная ошибка, error fundamentalis, – ложное основное положение, на котором строится какое-либо доказательство и из которого могут делаться различные выводы.",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md",
+                    "lineNumber": 2411
+                  }
+                },
+                {
+                  "passage": "Самым серьёзным нарушением третьего правила доказательства является логическая ошибка, которая называется **основным заблуждением.**",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+                    "lineNumber": 3478
+                  }
+                }
+              ]
             },
             "accidentalAttributes": {
               "definitionMethodStack": {
@@ -17081,6 +17232,29 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/inferential ground.yaml",
           "wiki": "meta_ontology"
         },
+        "information lack": {
+          "data": {
+            "name": "information lack",
+            "schema": "problem_schema",
+            "kind": "entity",
+            "definition": "A problem consisting in the lack of information needed to reach the desired state; its resolution is an answer that supplies the missing information.\n",
+            "description": "- The problem has no truth value: the interrogative sentence that expresses it requests the missing information, and the supplying answer is its `solution`\n- Examples: textbook review questions, modeled as example items typed by this class\n- A mixed problem is decomposed into subproblems via `decompositional method` until each subproblem requests information or does not\n",
+            "essentialAttributes": {
+              "hasStateDiscrepancy": true,
+              "requestsInformation": true
+            },
+            "meta": {
+              "entityNamespace": "research"
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "information lack": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/information lack.yaml",
+          "wiki": "meta_ontology"
+        },
         "instance kind distinction axiom": {
           "data": {
             "name": "instance kind distinction axiom",
@@ -17236,6 +17410,178 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/invariant attribute.yaml",
           "wiki": "meta_ontology"
         },
+        "law of contradiction": {
+          "data": {
+            "name": "law of contradiction",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "Two opposite statements cannot both be true at the same time and in the same respect.",
+            "description": "- The law covers both contrary and contradictory judgments\n- It does not say that both of two opposite judgments must be false\n",
+            "essentialAttributes": {
+              "isIdentifiedByEssentialAttributes": true,
+              "wikidataItemID": "Q868437"
+            },
+            "meta": {
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "Формулировка его следующая: **Два противоположных высказывания не могут быть оба истинными в одно и то же время, в одном и том же отношении.**",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+                    "lineNumber": 1916
+                  }
+                }
+              ]
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "law of contradiction": "implicit definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/law of contradiction.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of economy": {
+          "data": {
+            "name": "law of economy",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A principle forbidding the multiplication of entities without necessity: among explanations that account for the observed facts equally well, the simplest is to be preferred.",
+            "description": "- It is a presumption, not an axiom: it does not forbid complex explanations in principle, it only recommends an order in which hypotheses are considered\n- Ockham's own formulations are \"what can be done with fewer assumptions should not be done with more\" and \"plurality is not to be assumed without necessity\"\n- The Latin maxim \"Entia non sunt multiplicanda praeter necessitatem\" was first called \"Occam's razor\" by William Hamilton in 1852; the name is traced through Condillac's \"Rasoir des Nominaux\" (1746) and the Latin \"Novaculum Nominalium\"\n- The maxim so worded is not Ockham's: John Punch stated it in 1639, Johann Clauberg printed it in 1654, and the 1918 article \"The Myth of Occam's Razor\" argued that it does not belong to him\n- The modern reading adds the qualifications \"equally well\", \"all else being equal\" and \"exhaustively\": a simple explanation is preferred only when it explains the phenomenon no less accurately than a complex one, given all observations known at the time\n- It applies only to models of equal descriptive power; Bayesian model comparison generalizes it, listing the Akaike and Bayesian information criteria, variational Bayesian methods, the false discovery rate and Laplace's method, as well as Occam learning and the free energy principle in machine learning\n- It is presented as the basis of methodological reductionism\n- It is argued to rest on the principle of sufficient reason: if the simple explanation is complete and exhaustive, there are no sufficient grounds for introducing additional components into the reasoning\n- Einstein's formulation: everything should be made as simple as possible, but not simpler\n",
+            "essentialAttributes": {
+              "isIdentifiedByEssentialAttributes": true,
+              "requiresNoUnnecessaryEntities": true,
+              "wikidataItemID": "Q131012"
+            },
+            "meta": {
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "Спустя всего полвека после первого упоминания, в универсальной энциклопедии «Британника», термин «Бритва Оккама» отмечался уже как полноценный синоним термина «Закон экономии» («Law of parsimony»), формулирование которого приписывалось в энциклопедии Оккаму.",
+                  "reference": {
+                    "linkType": "HRef",
+                    "link": "https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B8%D1%82%D0%B2%D0%B0_%D0%9E%D0%BA%D0%BA%D0%B0%D0%BC%D0%B0"
+                  }
+                }
+              ]
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "law of economy": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/law of economy.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of excluded middle": {
+          "data": {
+            "name": "law of excluded middle",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "Of two contradictory statements, one is true and the other false; there is no third possibility.",
+            "description": "- It complements the law of contradiction\n- It grounds indirect proof: proving the falsity of the contradictory judgment proves the thesis\n",
+            "essentialAttributes": {
+              "isIdentifiedByEssentialAttributes": true,
+              "wikidataItemID": "Q468422"
+            },
+            "meta": {
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "Формулировка его следующая: **Из двух противоречащих суждений всегда одно истинное, другое ложное, а третьего быть не может.**",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+                    "lineNumber": 1972
+                  }
+                }
+              ]
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "law of excluded middle": "implicit definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/law of excluded middle.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of identity": {
+          "data": {
+            "name": "law of identity",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "In a given reasoning, discussion or dispute, every concept must be used in one and the same sense.",
+            "description": "- Violating it produces the error of substituting one concept for another\n- It expresses the definiteness and relative stability of correct thought\n",
+            "essentialAttributes": {
+              "isIdentifiedByEssentialAttributes": true,
+              "wikidataItemID": "Q2372261"
+            },
+            "meta": {
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "**В данном рассуждении, споре, дискуссии каждое понятие должно употребляться в одном и том же смысле.**",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+                    "lineNumber": 1858
+                  }
+                }
+              ]
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "law of identity": "implicit definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/law of identity.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of sufficient reason": {
+          "data": {
+            "name": "law of sufficient reason",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "Every true thought must be grounded by a sufficient reason.",
+            "description": "- A logical ground must not be confused with a real ground\n- It grounds the requirement of proof and the rejection of groundless assertions\n- It is derived from Aristotle and given its modern formulation by Leibniz: an entity, phenomenon, connection or regularity may be asserted only where there are grounds, that is, facts or logical inferences from facts, supporting the assertion\n",
+            "essentialAttributes": {
+              "isIdentifiedByEssentialAttributes": true,
+              "wikidataItemID": "Q636778"
+            },
+            "meta": {
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "Формулировка закона достаточного основания следующая: **Всякая истинная мысль должна быть обоснованной.**",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+                    "lineNumber": 2022
+                  }
+                },
+                {
+                  "passage": "Логически бритва Оккама базируется на принципе достаточного основания, введённом ещё Аристотелем, а в современном виде сформулированном Лейбницем: утверждать существование сущности, явления, связи, закономерности и т. п. можно лишь при наличии оснований, то есть фактов или логических выводов из фактов, подтверждающих это суждение.",
+                  "reference": {
+                    "linkType": "HRef",
+                    "link": "https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B8%D1%82%D0%B2%D0%B0_%D0%9E%D0%BA%D0%BA%D0%B0%D0%BC%D0%B0"
+                  }
+                }
+              ]
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "law of sufficient reason": "implicit definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/law of sufficient reason.yaml",
+          "wiki": "meta_ontology"
+        },
         "law": {
           "data": {
             "name": "law",
@@ -17335,6 +17681,52 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/logical error.yaml",
+          "wiki": "meta_ontology"
+        },
+        "logical law": {
+          "data": {
+            "name": "logical law",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A law of correct thinking that prescribes definiteness, non-contradictoriness, consistency or groundedness.",
+            "description": "- The 1915 and 1954 textbooks treat the laws of identity, contradiction, excluded middle and sufficient reason as the basic logical laws\n- Their violation leads to incorrect conclusions\n- The 1915 textbook stresses that the laws of thought are formal: they do not determine the content of thought and function like axioms\n",
+            "essentialAttributes": {
+              "isIdentifiedByEssentialAttributes": true,
+              "prescribesCorrectThinking": true,
+              "wikidataItemIDStack": {
+                "logical law": {
+                  "ID": "Q1187945"
+                }
+              }
+            },
+            "meta": {
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "## § 2. Логические законы и формы.",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+                    "lineNumber": 15
+                  }
+                },
+                {
+                  "passage": "Эти законы называются также формальными законами мысли, потому что они не касаются содержания мысли.",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md",
+                    "lineNumber": 871
+                  }
+                }
+              ]
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "logical law": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/logical law.yaml",
           "wiki": "meta_ontology"
         },
         "methodological approach": {
@@ -17710,7 +18102,25 @@
               "assumesConclusion": true
             },
             "meta": {
-              "entityNamespace": "logic"
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "Ошибка petitio principii («предрешение; предвосхищение основания») бывает тогда, когда для доказательства какого-либо положения мы кладём в основу доказательства такое положение, которое предполагает истинным доказываемое положение.",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md",
+                    "lineNumber": 2413
+                  }
+                },
+                {
+                  "passage": "Нарушением этого правила является логическая ошибка, которая издавна называется в логике **порочным кругом.**",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+                    "lineNumber": 3508
+                  }
+                }
+              ]
             },
             "accidentalAttributes": {
               "definitionMethodStack": {
@@ -18045,6 +18455,43 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/quantified statement.yaml",
+          "wiki": "meta_ontology"
+        },
+        "razor": {
+          "data": {
+            "name": "razor",
+            "schema": "NSEntity_schema",
+            "kind": "entity",
+            "definition": "A principle that prescribes discarding improbable or implausible explanations before they are admitted.",
+            "description": "- The name is metaphorical: a shaving blade shaves away explanations that should not be admitted, and the name of the blade was transferred to the instrument of establishing truth\n- Further examples of razors are Popper's principle of falsifiability, Hanlon's razor and Hitchens's razor\n",
+            "essentialAttributes": {
+              "isIdentifiedByEssentialAttributes": true,
+              "discardsImplausibleExplanations": true,
+              "wikidataItemIDStack": {
+                "razor": {
+                  "ID": "Q7299618"
+                }
+              }
+            },
+            "meta": {
+              "entityNamespace": "logic",
+              "sources": [
+                {
+                  "passage": "В философии под термином «бритва» понимается инструмент, помогающий отбрасывать (сбривать) маловероятные, неправдоподобные объяснения. А так как инструментом для бритья является бритва, лезвие (англ. razor), то и на инструмент установления истины было перенесено то же название.",
+                  "reference": {
+                    "linkType": "HRef",
+                    "link": "https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B8%D1%82%D0%B2%D0%B0_%D0%9E%D0%BA%D0%BA%D0%B0%D0%BC%D0%B0"
+                  }
+                }
+              ]
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "razor": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/razor.yaml",
           "wiki": "meta_ontology"
         },
         "real definition": {
@@ -18542,6 +18989,39 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/specific difference.yaml",
+          "wiki": "meta_ontology"
+        },
+        "state gap": {
+          "data": {
+            "name": "state gap",
+            "schema": "problem_schema",
+            "kind": "entity",
+            "definition": "A problem that does not request missing information: its desired state is a change, artifact or action in the world, not knowledge, and it may not yet be fully specified.\n",
+            "description": "- The desired state may be only vaguely apprehended — an ill-defined problem whose resolution is nonetheless a worldly change, so the discrepancy need not be fully stated\n- The name's `state` is read as the worldly state of affairs — what is changed, produced or done — rather than the epistemic state of the solver\n- The dichotomous division of `problem` into this class and `information lack` follows the classical method of dichotomous division, which divides a concept completely into two contradictory concepts; the indeterminacy of the negated member is the method's documented drawback, here mitigated by the determinate subclass `defect`\n- Examples: practical exercises, overcoming an obstacle, decision problems such as the trolley problem\n",
+            "essentialAttributes": {
+              "hasStateDiscrepancy": true,
+              "requestsInformation": false
+            },
+            "meta": {
+              "entityNamespace": "research",
+              "sources": [
+                {
+                  "passage": "**Дихотомическое, т. е. двучленное, деление состоит в том, что делимое понятие полностью делится на два противоречащих понятия.**",
+                  "reference": {
+                    "linkType": "file",
+                    "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+                    "lineNumber": 896
+                  }
+                }
+              ]
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "state gap": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/state gap.yaml",
           "wiki": "meta_ontology"
         },
         "state": {
@@ -19310,78 +19790,6 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/appliesInferencePrinciple/theorem appliesInferencePrinciple deduction principle.yaml",
           "wiki": "meta_ontology"
         },
-        "cause compositionallyPartOf experiment": {
-          "data": {
-            "name": "cause compositionallyPartOf experiment",
-            "schema": "compositionallyPartOf_schema",
-            "kind": "relation",
-            "domain": [
-              "cause"
-            ],
-            "range": [
-              "experiment"
-            ],
-            "whole": [
-              "experiment"
-            ]
-          },
-          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/compositionallyPartOf/cause compositionallyPartOf experiment.yaml",
-          "wiki": "meta_ontology"
-        },
-        "cause compositionallyPartOf experimental research": {
-          "data": {
-            "name": "cause compositionallyPartOf experimental research",
-            "schema": "compositionallyPartOf_schema",
-            "kind": "relation",
-            "domain": [
-              "cause"
-            ],
-            "range": [
-              "experimental research"
-            ],
-            "whole": [
-              "experimental research"
-            ]
-          },
-          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/compositionallyPartOf/cause compositionallyPartOf experimental research.yaml",
-          "wiki": "meta_ontology"
-        },
-        "effect compositionallyPartOf experiment": {
-          "data": {
-            "name": "effect compositionallyPartOf experiment",
-            "schema": "compositionallyPartOf_schema",
-            "kind": "relation",
-            "domain": [
-              "effect"
-            ],
-            "range": [
-              "experiment"
-            ],
-            "whole": [
-              "experiment"
-            ]
-          },
-          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/compositionallyPartOf/effect compositionallyPartOf experiment.yaml",
-          "wiki": "meta_ontology"
-        },
-        "effect compositionallyPartOf experimental research": {
-          "data": {
-            "name": "effect compositionallyPartOf experimental research",
-            "schema": "compositionallyPartOf_schema",
-            "kind": "relation",
-            "domain": [
-              "effect"
-            ],
-            "range": [
-              "experimental research"
-            ],
-            "whole": [
-              "experimental research"
-            ]
-          },
-          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/compositionallyPartOf/effect compositionallyPartOf experimental research.yaml",
-          "wiki": "meta_ontology"
-        },
         "event compositionallyPartOf process": {
           "data": {
             "name": "event compositionallyPartOf process",
@@ -20101,6 +20509,23 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointUnionOf/ground disjointUnionOf truth ground, epistemic support.yaml",
           "wiki": "meta_ontology"
         },
+        "problem disjointUnionOf information lack, state gap": {
+          "data": {
+            "name": "problem disjointUnionOf information lack, state gap",
+            "kind": "relation",
+            "schema": "disjointUnionOf_schema",
+            "isDisjointUnionExhaustive": true,
+            "domain": [
+              "problem"
+            ],
+            "range": [
+              "information lack",
+              "state gap"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointUnionOf/problem disjointUnionOf information lack, state gap.yaml",
+          "wiki": "meta_ontology"
+        },
         "truth status disjointUnionOf truth, falsity": {
           "data": {
             "name": "truth status disjointUnionOf truth, falsity",
@@ -20536,6 +20961,22 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/induction law disjointWith inference.yaml",
           "wiki": "meta_ontology"
         },
+        "information lack disjointWith state gap": {
+          "data": {
+            "name": "information lack disjointWith state gap",
+            "kind": "relation",
+            "schema": "disjointWith_schema",
+            "domain": [
+              "information lack"
+            ],
+            "range": [
+              "state gap"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/disjointWith/information lack disjointWith state gap.yaml",
+          "wiki": "meta_ontology"
+        },
         "intensional definition disjointWith extensional definition": {
           "data": {
             "name": "intensional definition disjointWith extensional definition",
@@ -20844,42 +21285,6 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/generalizesOver/induction law generalizesOver phenomenon.yaml",
           "wiki": "meta_ontology"
         },
-        "experiment hasCompositionalPart cause": {
-          "data": {
-            "name": "experiment hasCompositionalPart cause",
-            "schema": "hasCompositionalPart_schema",
-            "kind": "relation",
-            "domain": [
-              "experiment"
-            ],
-            "range": [
-              "cause"
-            ],
-            "whole": [
-              "experiment"
-            ]
-          },
-          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasCompositionalPart/experiment hasCompositionalPart cause.yaml",
-          "wiki": "meta_ontology"
-        },
-        "experiment hasCompositionalPart effect": {
-          "data": {
-            "name": "experiment hasCompositionalPart effect",
-            "schema": "hasCompositionalPart_schema",
-            "kind": "relation",
-            "domain": [
-              "experiment"
-            ],
-            "range": [
-              "effect"
-            ],
-            "whole": [
-              "experiment"
-            ]
-          },
-          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasCompositionalPart/experiment hasCompositionalPart effect.yaml",
-          "wiki": "meta_ontology"
-        },
         "experiment hasCompositionalPart observation": {
           "data": {
             "name": "experiment hasCompositionalPart observation",
@@ -20896,42 +21301,6 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasCompositionalPart/experiment hasCompositionalPart observation.yaml",
-          "wiki": "meta_ontology"
-        },
-        "experimental research hasCompositionalPart cause": {
-          "data": {
-            "name": "experimental research hasCompositionalPart cause",
-            "schema": "hasCompositionalPart_schema",
-            "kind": "relation",
-            "domain": [
-              "experimental research"
-            ],
-            "range": [
-              "cause"
-            ],
-            "whole": [
-              "experimental research"
-            ]
-          },
-          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasCompositionalPart/experimental research hasCompositionalPart cause.yaml",
-          "wiki": "meta_ontology"
-        },
-        "experimental research hasCompositionalPart effect": {
-          "data": {
-            "name": "experimental research hasCompositionalPart effect",
-            "schema": "hasCompositionalPart_schema",
-            "kind": "relation",
-            "domain": [
-              "experimental research"
-            ],
-            "range": [
-              "effect"
-            ],
-            "whole": [
-              "experimental research"
-            ]
-          },
-          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hasCompositionalPart/experimental research hasCompositionalPart effect.yaml",
           "wiki": "meta_ontology"
         },
         "methodological approach hasCompositionalPart instruction": {
@@ -21457,6 +21826,56 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/hypothesisHasObservation/scientific hypothesis hypothesisHasObservation observation.yaml",
           "wiki": "meta_ontology"
         },
+        "Occam's razor instanceDependsOn law of sufficient reason": {
+          "data": {
+            "name": "Occam's razor instanceDependsOn law of sufficient reason",
+            "kind": "relation",
+            "schema": "instanceDependsOn_schema",
+            "domain": [
+              "Occam's razor"
+            ],
+            "range": [
+              "law of sufficient reason"
+            ],
+            "description": "- The razor is argued to follow from the principle of sufficient reason: if the simple explanation is complete and exhaustive, there are no sufficient grounds for introducing additional components into the reasoning\n",
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/instanceDependsOn/Occam's razor instanceDependsOn law of sufficient reason.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of economy instanceDependsOn law of sufficient reason": {
+          "data": {
+            "name": "law of economy instanceDependsOn law of sufficient reason",
+            "kind": "relation",
+            "schema": "instanceDependsOn_schema",
+            "domain": [
+              "law of economy"
+            ],
+            "range": [
+              "law of sufficient reason"
+            ],
+            "description": "- The razor is argued to follow from the principle of sufficient reason: if the simple explanation is complete and exhaustive, there are no sufficient grounds for introducing additional components into the reasoning\n",
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/instanceDependsOn/law of economy instanceDependsOn law of sufficient reason.yaml",
+          "wiki": "meta_ontology"
+        },
+        "Occam's razor instanceOf razor": {
+          "data": {
+            "name": "Occam's razor instanceOf razor",
+            "kind": "relation",
+            "schema": "instanceOf_schema",
+            "domain": [
+              "Occam's razor"
+            ],
+            "range": [
+              "razor"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/instanceOf/Occam's razor instanceOf razor.yaml",
+          "wiki": "meta_ontology"
+        },
         "canonicalInstanceName instanceOf ID attribute": {
           "data": {
             "name": "canonicalInstanceName instanceOf ID attribute",
@@ -21560,6 +21979,82 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/instanceOf/instance kind distinction axiom instanceOf axiom.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of contradiction instanceOf logical law": {
+          "data": {
+            "name": "law of contradiction instanceOf logical law",
+            "kind": "relation",
+            "schema": "instanceOf_schema",
+            "domain": [
+              "law of contradiction"
+            ],
+            "range": [
+              "logical law"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/instanceOf/law of contradiction instanceOf logical law.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of economy instanceOf razor": {
+          "data": {
+            "name": "law of economy instanceOf razor",
+            "kind": "relation",
+            "schema": "instanceOf_schema",
+            "domain": [
+              "law of economy"
+            ],
+            "range": [
+              "razor"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/instanceOf/law of economy instanceOf razor.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of excluded middle instanceOf logical law": {
+          "data": {
+            "name": "law of excluded middle instanceOf logical law",
+            "kind": "relation",
+            "schema": "instanceOf_schema",
+            "domain": [
+              "law of excluded middle"
+            ],
+            "range": [
+              "logical law"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/instanceOf/law of excluded middle instanceOf logical law.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of identity instanceOf logical law": {
+          "data": {
+            "name": "law of identity instanceOf logical law",
+            "kind": "relation",
+            "schema": "instanceOf_schema",
+            "domain": [
+              "law of identity"
+            ],
+            "range": [
+              "logical law"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/instanceOf/law of identity instanceOf logical law.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of sufficient reason instanceOf logical law": {
+          "data": {
+            "name": "law of sufficient reason instanceOf logical law",
+            "kind": "relation",
+            "schema": "instanceOf_schema",
+            "domain": [
+              "law of sufficient reason"
+            ],
+            "range": [
+              "logical law"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/instanceOf/law of sufficient reason instanceOf logical law.yaml",
           "wiki": "meta_ontology"
         },
         "modus ponens instanceOf rule of inference": {
@@ -21772,6 +22267,23 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/sameIdentityAs/inference sameIdentityAs inference principle.yaml",
+          "wiki": "meta_ontology"
+        },
+        "law of economy sameIdentityAs Occam's razor": {
+          "data": {
+            "name": "law of economy sameIdentityAs Occam's razor",
+            "kind": "relation",
+            "schema": "sameIdentityAs_schema",
+            "domain": [
+              "law of economy"
+            ],
+            "range": [
+              "Occam's razor"
+            ],
+            "description": "- Britannica listed \"Occam's razor\" as a full synonym of the \"law of economy\" (\"Law of parsimony\")\n",
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/sameIdentityAs/law of economy sameIdentityAs Occam's razor.yaml",
           "wiki": "meta_ontology"
         },
         "progressive method sameIdentityAs synthetic method": {
@@ -22968,6 +23480,25 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/deductive law subclassOf law.yaml",
+          "wiki": "meta_ontology"
+        },
+        "defect subclassOf state gap": {
+          "data": {
+            "name": "defect subclassOf state gap",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "defect"
+            ],
+            "range": [
+              "state gap"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "state gap"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/defect subclassOf state gap.yaml",
           "wiki": "meta_ontology"
         },
         "definition by abstraction subclassOf intensional definition": {
@@ -24224,6 +24755,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/inferential ground subclassOf truth ground.yaml",
           "wiki": "meta_ontology"
         },
+        "information lack subclassOf problem": {
+          "data": {
+            "name": "information lack subclassOf problem",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "information lack"
+            ],
+            "range": [
+              "problem"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "problem"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/information lack subclassOf problem.yaml",
+          "wiki": "meta_ontology"
+        },
         "instruction subclassOf rule": {
           "data": {
             "name": "instruction subclassOf rule",
@@ -24469,6 +25019,25 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/logical error subclassOf abstract.yaml",
+          "wiki": "meta_ontology"
+        },
+        "logical law subclassOf principle": {
+          "data": {
+            "name": "logical law subclassOf principle",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "logical law"
+            ],
+            "range": [
+              "principle"
+            ],
+            "superclass": [
+              "principle"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/logical law subclassOf principle.yaml",
           "wiki": "meta_ontology"
         },
         "methodological approach subclassOf abstract": {
@@ -25282,6 +25851,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/quantified statement subclassOf proposition.yaml",
           "wiki": "meta_ontology"
         },
+        "razor subclassOf principle": {
+          "data": {
+            "name": "razor subclassOf principle",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "razor"
+            ],
+            "range": [
+              "principle"
+            ],
+            "superclass": [
+              "principle"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/razor subclassOf principle.yaml",
+          "wiki": "meta_ontology"
+        },
         "real definition subclassOf entity definition method": {
           "data": {
             "name": "real definition subclassOf entity definition method",
@@ -25793,6 +26381,25 @@
             ]
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/specific difference subclassOf attribute.yaml",
+          "wiki": "meta_ontology"
+        },
+        "state gap subclassOf problem": {
+          "data": {
+            "name": "state gap subclassOf problem",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "state gap"
+            ],
+            "range": [
+              "problem"
+            ],
+            "is_correct": true,
+            "superclass": [
+              "problem"
+            ]
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/state gap subclassOf problem.yaml",
           "wiki": "meta_ontology"
         },
         "state subclassOf abstract": {
@@ -27416,6 +28023,29 @@
                   "hasStateDiscrepancy": {
                     "type": "boolean",
                     "description": "Whether there is a discrepancy between a current and a desired state."
+                  },
+                  "requestsInformation": {
+                    "type": "boolean",
+                    "description": "Whether the problem's desired state is epistemic — the missing information that an answer supplies — rather than worldly — a change, artifact or action that may not yet be fully specified. The classification is by the nature of the desired state, not by the verbal form of the problem statement or by the means of resolution.\n"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "defect_schema": {
+          "name": "defect_schema",
+          "extends": "problem_schema",
+          "JSONSchema": {
+            "properties": {
+              "essentialAttributes": {
+                "required": [
+                  "hasDefectiveState"
+                ],
+                "properties": {
+                  "hasDefectiveState": {
+                    "type": "boolean",
+                    "description": "Whether the problem consists in a defect of the current state — a flaw, malfunction or undesirable property — that its resolution removes or corrects."
                   }
                 }
               }
@@ -28923,6 +29553,42 @@
           "isSymmetric": false,
           "isFunctional": false,
           "isInverseFunctional": false
+        },
+        "solves_schema": {
+          "name": "solves_schema",
+          "extends": "relation_schema",
+          "description": "- Describes that a solution resolves a specific problem\n",
+          "domain": [
+            "solution"
+          ],
+          "range": [
+            "problem"
+          ],
+          "domainGuard": "instance",
+          "rangeGuard": "instance",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "hasSolution_schema": {
+          "name": "hasSolution_schema",
+          "extends": "relation_schema",
+          "description": "- Describes that a problem has a specific solution \n- The backward-directional relation to `solves_schema`\n",
+          "domain": [
+            "problem"
+          ],
+          "range": [
+            "solution"
+          ],
+          "domainGuard": "instance",
+          "rangeGuard": "instance",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
         }
       }
     },
@@ -30397,6 +31063,29 @@
                   "hasStateDiscrepancy": {
                     "type": "boolean",
                     "description": "Whether there is a discrepancy between a current and a desired state."
+                  },
+                  "requestsInformation": {
+                    "type": "boolean",
+                    "description": "Whether the problem's desired state is epistemic — the missing information that an answer supplies — rather than worldly — a change, artifact or action that may not yet be fully specified. The classification is by the nature of the desired state, not by the verbal form of the problem statement or by the means of resolution.\n"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "defect_schema": {
+          "name": "defect_schema",
+          "extends": "problem_schema",
+          "JSONSchema": {
+            "properties": {
+              "essentialAttributes": {
+                "required": [
+                  "hasDefectiveState"
+                ],
+                "properties": {
+                  "hasDefectiveState": {
+                    "type": "boolean",
+                    "description": "Whether the problem consists in a defect of the current state — a flaw, malfunction or undesirable property — that its resolution removes or corrects."
                   }
                 }
               }
@@ -31904,6 +32593,42 @@
           "isSymmetric": false,
           "isFunctional": false,
           "isInverseFunctional": false
+        },
+        "solves_schema": {
+          "name": "solves_schema",
+          "extends": "relation_schema",
+          "description": "- Describes that a solution resolves a specific problem\n",
+          "domain": [
+            "solution"
+          ],
+          "range": [
+            "problem"
+          ],
+          "domainGuard": "instance",
+          "rangeGuard": "instance",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "hasSolution_schema": {
+          "name": "hasSolution_schema",
+          "extends": "relation_schema",
+          "description": "- Describes that a problem has a specific solution \n- The backward-directional relation to `solves_schema`\n",
+          "domain": [
+            "problem"
+          ],
+          "range": [
+            "solution"
+          ],
+          "domainGuard": "instance",
+          "rangeGuard": "instance",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
         },
         "mathematical_function_schema": {
           "name": "mathematical_function_schema",

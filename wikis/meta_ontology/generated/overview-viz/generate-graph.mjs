@@ -83,6 +83,14 @@ const ABBREVIATIONS = {
   'purpose of consideration': 'purpose',
   'perspective of consideration': 'perspective',
   'temporal dimension of consideration': 'temp dim',
+  'logical law': 'logic law',
+  'law of identity': 'law identity',
+  'law of contradiction': 'law contr',
+  'law of excluded middle': 'excl middle',
+  'law of sufficient reason': 'suff reason',
+  'razor': 'razor',
+  "Occam's razor": 'Occam razor',
+  'law of economy': 'law economy',
 };
 
 const RU_ABBREVIATIONS = {
@@ -165,6 +173,14 @@ const RU_ABBREVIATIONS = {
   'transformation': 'преобраз.',
   'unification of laws': 'объед. зак',
   'viewpoint': 'точка зрения',
+  'logical law': 'лог. закон',
+  'law of identity': 'зак. тождества',
+  'law of contradiction': 'зак. противореч.',
+  'law of excluded middle': 'зак. искл. тр.',
+  'law of sufficient reason': 'зак. дост. осн.',
+  'razor': 'бритва',
+  "Occam's razor": 'бритва Окк.',
+  'law of economy': 'зак. экономии',
 };
 
 export function buildConfig(options = {}) {

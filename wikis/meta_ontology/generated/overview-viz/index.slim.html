@@ -120,6 +120,7 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="prescribes"> <span style="color:#AAAAAA" data-rel-label="prescribes">prescribes</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="proves"> <span style="color:#AAAAAA" data-rel-label="proves">proves</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="realizes"> <span style="color:#AAAAAA" data-rel-label="realizes">realizes</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="solves"> <span style="color:#AAAAAA" data-rel-label="solves">solves</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="transforms"> <span style="color:#AAAAAA" data-rel-label="transforms">transforms</span></label>
 </div>
             </div>
@@ -141,9 +142,9 @@
     <script>
         const UI_TEXT = {"en": {"title": "Meta-Ontology Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "meta": "Meta", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф мета-онтологии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные признаки", "accidentalAttributes": "Случайные признаки", "meta": "Мета", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
         const REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "compositionallyPartOf": "compositionallyPartOf", "conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "subclassOf": "subclassOf", "disjointWith": "disjointWith", "generalizes": "generalizes", "hypothesisHasObservation": "hypothesisHasObservation", "oppositeTo": "oppositeTo", "sameIdentityAs": "sameIdentityAs"};
-        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "concernHasHypothesis": "concernHasHypothesis", "concernIsExpressedAs": "concernIsExpressedAs", "correspondsTo": "correspondsTo", "escalates": "escalates", "establishedAsLaw": "establishedAsLaw", "explains": "explains", "generalizes": "generalizes", "hasConclusion": "hasConclusion", "hasCurrentState": "hasCurrentState", "hasDesiredState": "hasDesiredState", "hasEpistemicSupport": "hasEpistemicSupport", "hasFinalState": "hasFinalState", "hasInitialState": "hasInitialState", "hasObservation": "hasObservation", "hasPremise": "hasPremise", "hasQuantifiedStatement": "hasQuantifiedStatement", "hasResearchResult": "hasResearchResult", "hasTruthGround": "hasTruthGround", "hasTruth": "hasTruth", "hypothesisHasFalsifyingObservation": "hypothesisHasFalsifyingObservation", "hypothesisHasObservation": "hypothesisHasObservation", "hypothesisSupportsLaw": "hypothesisSupportsLaw", "implements": "implements", "isFormulaOf": "isFormulaOf", "isPreservedUnder": "isPreservedUnder", "isPropositionalFormulationOf": "isPropositionalFormulationOf", "isSelfMappingUnder": "isSelfMappingUnder", "notEscalates": "notEscalates", "observes": "observes", "prescribes": "prescribes", "proves": "proves", "realizes": "realizes", "transforms": "transforms"};
+        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "concernHasHypothesis": "concernHasHypothesis", "concernIsExpressedAs": "concernIsExpressedAs", "correspondsTo": "correspondsTo", "escalates": "escalates", "establishedAsLaw": "establishedAsLaw", "explains": "explains", "generalizes": "generalizes", "hasConclusion": "hasConclusion", "hasCurrentState": "hasCurrentState", "hasDesiredState": "hasDesiredState", "hasEpistemicSupport": "hasEpistemicSupport", "hasFinalState": "hasFinalState", "hasInitialState": "hasInitialState", "hasObservation": "hasObservation", "hasPremise": "hasPremise", "hasQuantifiedStatement": "hasQuantifiedStatement", "hasResearchResult": "hasResearchResult", "solves": "solves", "hasTruthGround": "hasTruthGround", "hasTruth": "hasTruth", "hypothesisHasFalsifyingObservation": "hypothesisHasFalsifyingObservation", "hypothesisHasObservation": "hypothesisHasObservation", "hypothesisSupportsLaw": "hypothesisSupportsLaw", "implements": "implements", "isFormulaOf": "isFormulaOf", "isPreservedUnder": "isPreservedUnder", "isPropositionalFormulationOf": "isPropositionalFormulationOf", "isSelfMappingUnder": "isSelfMappingUnder", "notEscalates": "notEscalates", "observes": "observes", "prescribes": "prescribes", "proves": "proves", "realizes": "realizes", "transforms": "transforms"};
         const REL_TYPE_LABELS = {"appliesInferencePrinciple": {"en": "appliesInferencePrinciple", "ru": "appliesInferencePrinciple"}, "compositionallyPartOf": {"en": "compositionallyPartOf", "ru": "compositionallyPartOf"}, "conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "generalizesOver": {"en": "generalizesOver", "ru": "generalizesOver"}, "hypothesisHasObservation": {"en": "hypothesisHasObservation", "ru": "hypothesisHasObservation"}, "oppositeTo": {"en": "oppositeTo", "ru": "oppositeTo"}, "sameIdentityAs": {"en": "sameIdentityAs", "ru": "sameIdentityAs"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
-        const NODE_COUNT = 165;
+        const NODE_COUNT = 170;
         const EDGE_COUNT = 408;
         const allNodes = [
   {
@@ -210,10 +211,10 @@
   },
   {
     "id": "abstract",
-    "label": "abstract(151)",
+    "label": "abstract(156)",
     "labels": {
-      "en": "abstract(151)",
-      "ru": "абстрактны(151)"
+      "en": "abstract(156)",
+      "ru": "абстрактны(156)"
     },
     "x": 0,
     "y": 150,
@@ -379,7 +380,7 @@
       "abstract -> conceptuallyContainedIn",
       "formula -> isFormulaOf"
     ],
-    "subclassCount": 151,
+    "subclassCount": 156,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -457,7 +458,7 @@
       "en": "accid attr(0)",
       "ru": "случ. призна(0)"
     },
-    "x": 2800,
+    "x": 3400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -484,12 +485,12 @@
       "ru": "случайный признак"
     },
     "definitions": {
-      "en": "A non-essential, contingent attribute that an entity may possess or lack without affecting its identity; in the classical sense, a feature that belongs to members of a class but is not derivable from their essential features; in the categorial sense, a changing property or state of a substance that persists through the change.",
-      "ru": "Несущественный, случайный признак, которым сущность может обладать или не обладать без ущерба для своей тождественности; в классическом смысле — признак, принадлежащий членам класса, но не выводимый из их существенных признаков; в категориальном смысле — изменяющееся свойство или состояние субстанции, сохраняющейся при этом изменении"
+      "en": "A non-essential, contingent attribute that an entity may possess or lack without affecting its identity; in the categorial sense, a changing property or state of a substance that persists through the change.",
+      "ru": "Несущественный, случайный признак, которым сущность может обладать или не обладать без ущерба для своей тождественности; в категориальном смысле — изменяющееся свойство или состояние субстанции, сохраняющейся при этом изменении"
     },
     "descriptions": {
-      "en": "- An accident is a property that a substance has contingently, without which it can still retain its identity ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- It is contrasted with essence, the property or set of properties that make an entity what it fundamentally is; typical examples are color, taste, movement and stagnation ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- Synonym (accidens): the 1915 classical logic textbook calls a feature that belongs to members of a class but is not derivable from their essential features an accidens; its example is the black colour of a raven. Unlike proprium, it cannot be derived from the essence.\n- Synonym (accident): the 1915 classical logic textbook calls that which changes in a substance — a property or a state — an accident; it is contrasted with the substance as the persisting thing.",
-      "ru": "- Акциденция — это свойство, которым субстанция обладает случайно и без которого она всё ещё может сохранять свою тождественность ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- Противопоставляется сущности — свойству или набору свойств, которые делают сущность тем, чем она в основе своей является; типичные примеры — цвет, вкус, движение и покой ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- Синоним (accidens): учебник логики 1915 г. называет признак, который принадлежит членам класса, но не выводим из их существенных признаков, несобственным признаком (accidens); его пример — чёрный цвет ворона. В отличие от proprium, он не может быть выведен из сущности.\n- Синоним (accident): учебник логики 1915 г. называет акциденцией то, что изменяется в субстанции, — свойство или состояние; она противопоставляется субстанции как пребывающей вещи."
+      "en": "- An accident is a property that a substance has contingently, without which it can still retain its identity ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- It is contrasted with essence, the property or set of properties that make an entity what it fundamentally is; typical examples are color, taste, movement and stagnation ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- Synonym (accident): the 1915 classical logic textbook calls that which changes in a substance — a property or a state — an accident; it is contrasted with the substance as the persisting thing.\n- Distinct from `accidens`: the 1915 classical logic textbook's non-proper feature that is not derivable from the essential features (the predicable accidens of chapter III); the classical_logic wiki models it as its own entity, not as a synonym of this one",
+      "ru": "- Акциденция — это свойство, которым субстанция обладает случайно и без которого она всё ещё может сохранять свою тождественность ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- Противопоставляется сущности — свойству или набору свойств, которые делают сущность тем, чем она в основе своей является; типичные примеры — цвет, вкус, движение и покой ([Wikipedia: \"Accident (philosophy)\"](https://en.wikipedia.org/wiki/Accident_%28philosophy%29))\n- Синоним (accident): учебник логики 1915 г. называет акциденцией то, что изменяется в субстанции, — свойство или состояние; она противопоставляется субстанции как пребывающей вещи.\n- Отлична от `accidens` — несобственного признака учебника классической логики 1915 года (признака, не выводимого из существенных признаков; предикабельный accidens главы III); вики classical_logic моделирует его как самостоятельную сущность, а не как синоним данной"
     },
     "essentialAttributes": {
       "isIdentifiedByEssentialAttributes": true,
@@ -508,14 +509,6 @@
     "meta": {
       "entityNamespace": "meta",
       "sources": [
-        {
-          "passage": "Несобственный признак — это такой признак, который не может быть выведен из существенного признака, хотя и может быть присущ всем вещам данного класса.",
-          "reference": {
-            "linkType": "file",
-            "link": "wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md",
-            "lineNumber": 134
-          }
-        },
         {
           "passage": "Это пребывающее принято называть субстанцией, а то, что в нём изменяется, принято называть акциденцией.",
           "reference": {
@@ -615,7 +608,7 @@
       "en": "analogy erro(0)",
       "ru": "ошибка анало(0)"
     },
-    "x": 3000,
+    "x": 3600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -743,7 +736,7 @@
       "en": "apodictic pr(0)",
       "ru": "аподиктическ(0)"
     },
-    "x": 3200,
+    "x": 3800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -767,15 +760,15 @@
     "namespace": "logic",
     "names": {
       "en": "apodictic proposition",
-      "ru": "аподиктическое суждение"
+      "ru": "аподиктическое высказывание"
     },
     "definitions": {
       "en": "A proposition that asserts the necessity of the connection between a subject and its property.",
-      "ru": "Суждение, утверждающее необходимость связи между субъектом и его свойством."
+      "ru": "Высказывание, утверждающее необходимость связи между субъектом и его свойством."
     },
     "descriptions": {
       "en": "- Its modality is necessity, as in \"every effect necessarily has a cause\"\n- The strongest modality in the division of propositions by modality, together with problematic (possibility) and assertoric (actuality) propositions",
-      "ru": "- Его модальность — необходимость, как в «всякое следствие с необходимостью имеет причину»\n- Сильнейшая модальность в делении суждений по модальности, вместе с проблематическими (возможность) и ассерторическими (действительность) суждениями"
+      "ru": "- Его модальность — необходимость, как в «всякое следствие с необходимостью имеет причину»\n- Сильнейшая модальность в делении высказываний по модальности, вместе с проблематическими (возможность) и ассерторическими (действительность) высказываниями"
     },
     "essentialAttributes": {
       "assertsNecessity": true
@@ -807,7 +800,7 @@
       "en": "argument(3)",
       "ru": "аргумент(3)"
     },
-    "x": 1000,
+    "x": 1200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -877,7 +870,7 @@
       "en": "aspect(1)",
       "ru": "аспект(1)"
     },
-    "x": 400,
+    "x": 200,
     "y": 900,
     "fixed": {
       "x": true,
@@ -941,7 +934,7 @@
       "en": "aspect attr(0)",
       "ru": "аспект. приз(0)"
     },
-    "x": 3400,
+    "x": 4000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1003,7 +996,7 @@
       "en": "assertoric p(0)",
       "ru": "ассерторичес(0)"
     },
-    "x": 3600,
+    "x": 4200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1027,15 +1020,15 @@
     "namespace": "logic",
     "names": {
       "en": "assertoric proposition",
-      "ru": "ассерторическое суждение"
+      "ru": "ассерторическое высказывание"
     },
     "definitions": {
       "en": "A proposition that asserts the actuality of the connection between a subject and its property.",
-      "ru": "Суждение, утверждающее действительность связи между субъектом и его свойством."
+      "ru": "Высказывание, утверждающее действительность связи между субъектом и его свойством."
     },
     "descriptions": {
       "en": "- Its modality is actuality, as in \"the crime was committed\"\n- Stronger than a problematic proposition (possibility) and weaker than an apodictic one (necessity) in the division of propositions by modality",
-      "ru": "- Его модальность — действительность, как в «преступление было совершено»\n- Сильнее проблематического суждения (возможность) и слабее аподиктического (необходимость) в делении суждений по модальности"
+      "ru": "- Его модальность — действительность, как в «преступление было совершено»\n- Сильнее проблематического высказывания (возможность) и слабее аподиктического (необходимость) в делении высказываний по модальности"
     },
     "essentialAttributes": {
       "assertsActuality": true
@@ -1067,7 +1060,7 @@
       "en": "atomic(0)",
       "ru": "атомарный(0)"
     },
-    "x": 1800,
+    "x": 2000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1292,7 +1285,7 @@
       "en": "axiomatic gr(0)",
       "ru": "axiomatic gr(0)"
     },
-    "x": 1800,
+    "x": 1600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1414,7 +1407,7 @@
       "en": "categorical (0)",
       "ru": "категорическ(0)"
     },
-    "x": 3800,
+    "x": 4400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -1438,15 +1431,15 @@
     "namespace": "logic",
     "names": {
       "en": "categorical proposition",
-      "ru": "категорическое суждение"
+      "ru": "категорическое высказывание"
     },
     "definitions": {
       "en": "A proposition that asserts or denies the connection between a subject and its property unconditionally.",
-      "ru": "Суждение, которое безусловно утверждает или отрицает связь между субъектом и его свойством."
+      "ru": "Высказывание, которое безусловно утверждает или отрицает связь между субъектом и его свойством."
     },
     "descriptions": {
       "en": "- Its connection is asserted directly, without a condition or a set of alternatives, as in \"gold is a metal\" or \"a whale is not a fish\"\n- A member of the division of propositions by the character of the connection between the subject and its properties, together with conditional and disjunctive propositions",
-      "ru": "- Его связь утверждается непосредственно, без условия или набора альтернатив, как в «золото — металл» или «кит не рыба»\n- Член деления суждений по характеру связи между субъектом и его свойствами, вместе с условными и разделительными суждениями"
+      "ru": "- Его связь утверждается непосредственно, без условия или набора альтернатив, как в «золото — металл» или «кит не рыба»\n- Член деления высказываний по характеру связи между субъектом и его свойствами, вместе с условными и разделительными высказываниями"
     },
     "essentialAttributes": {
       "hasCategoricalConnection": true
@@ -1477,7 +1470,7 @@
       "en": "category(0)",
       "ru": "категория(0)"
     },
-    "x": 2000,
+    "x": 2200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1538,8 +1531,8 @@
       "en": "cause(0)",
       "ru": "причина(0)"
     },
-    "x": 1000,
-    "y": 1050,
+    "x": 4600,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -1600,15 +1593,10 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "compositionallyPartOf -> experiment",
-      "compositionallyPartOf -> experimental research",
       "subclassOf -> concrete",
       "subclassOf -> phenomenon"
     ],
-    "relationsIn": [
-      "experiment -> hasCompositionalPart",
-      "experimental research -> hasCompositionalPart"
-    ],
+    "relationsIn": [],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -1620,7 +1608,7 @@
       "en": "circulus in (0)",
       "ru": "ошибка circu(0)"
     },
-    "x": 2000,
+    "x": 1800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -1664,7 +1652,25 @@
       }
     },
     "meta": {
-      "entityNamespace": "logic"
+      "entityNamespace": "logic",
+      "sources": [
+        {
+          "passage": "Ошибкой circulus in demonstrando называется тот случай, когда тезис A доказывается посредством аргумента B, который в свою очередь доказывается посредством аргумента A.",
+          "reference": {
+            "linkType": "file",
+            "link": "wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md",
+            "lineNumber": 2429
+          }
+        },
+        {
+          "passage": "Нарушением этого правила является логическая ошибка, которая издавна называется в логике **порочным кругом.**",
+          "reference": {
+            "linkType": "file",
+            "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+            "lineNumber": 3508
+          }
+        }
+      ]
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -1682,7 +1688,7 @@
       "en": "claim(0)",
       "ru": "утверждение(0)"
     },
-    "x": 2200,
+    "x": 2400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1751,7 +1757,7 @@
       "en": "collective c(0)",
       "ru": "собирательно(0)"
     },
-    "x": 2400,
+    "x": 2600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1812,7 +1818,7 @@
       "en": "comparison(0)",
       "ru": "сравнение(0)"
     },
-    "x": 1200,
+    "x": 1000,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -1874,7 +1880,7 @@
       "en": "concept ext(0)",
       "ru": "объём понят(0)"
     },
-    "x": 2600,
+    "x": 2800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -1935,7 +1941,7 @@
       "en": "concept int(0)",
       "ru": "содерж. пон(0)"
     },
-    "x": 2800,
+    "x": 3000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2068,7 +2074,7 @@
       "en": "concept sys(1)",
       "ru": "концепт. сис(1)"
     },
-    "x": 2200,
+    "x": 2600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -2137,7 +2143,7 @@
       "en": "concern(0)",
       "ru": "соображение(0)"
     },
-    "x": 3000,
+    "x": 3200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2276,7 +2282,7 @@
       "en": "concrete fac(0)",
       "ru": "конкретный ф(0)"
     },
-    "x": 3200,
+    "x": 3400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2489,9 +2495,9 @@
     "label": "conditional2(0)",
     "labels": {
       "en": "conditional2(0)",
-      "ru": "условное суж(0)"
+      "ru": "условное выс(0)"
     },
-    "x": 4000,
+    "x": 4800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -2515,15 +2521,15 @@
     "namespace": "logic",
     "names": {
       "en": "conditional proposition",
-      "ru": "условное суждение"
+      "ru": "условное высказывание"
     },
     "definitions": {
       "en": "A proposition that asserts the connection between a subject and its property as conditional.",
-      "ru": "Суждение, утверждающее связь между субъектом и его свойством как условную."
+      "ru": "Высказывание, утверждающее связь между субъектом и его свойством как условную."
     },
     "descriptions": {
       "en": "- The connection holds only under an expressed condition, as in \"if the metal is heated, it expands\"\n- A member of the division of propositions by the character of the connection between the subject and its properties, together with categorical and disjunctive propositions",
-      "ru": "- Связь имеет место только при выраженном условии, как в «если металл нагреть, он расширяется»\n- Член деления суждений по характеру связи между субъектом и его свойствами, вместе с категорическими и разделительными суждениями"
+      "ru": "- Связь имеет место только при выраженном условии, как в «если металл нагреть, он расширяется»\n- Член деления высказываний по характеру связи между субъектом и его свойствами, вместе с категорическими и разделительными высказываниями"
     },
     "essentialAttributes": {
       "hasConditionalConnection": true
@@ -2555,7 +2561,7 @@
       "en": "context(1)",
       "ru": "контекст(1)"
     },
-    "x": 1600,
+    "x": 1800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -2745,7 +2751,7 @@
       "en": "decomp meth(0)",
       "ru": "метод декомп(0)"
     },
-    "x": 1400,
+    "x": 1200,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -2807,7 +2813,7 @@
       "en": "deduction er(3)",
       "ru": "ошибка дедук(3)"
     },
-    "x": 1200,
+    "x": 1400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -2873,7 +2879,7 @@
       "en": "deduct princ(0)",
       "ru": "принцип дед(0)"
     },
-    "x": 2200,
+    "x": 2000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -3130,6 +3136,69 @@
       "derived law -> sameIdentityAs",
       "theorem -> sameIdentityAs"
     ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "defect",
+    "label": "defect(0)",
+    "labels": {
+      "en": "defect(0)",
+      "ru": "дефект(0)"
+    },
+    "x": 2200,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "defect_schema",
+    "namespace": "research",
+    "names": {
+      "en": "defect",
+      "ru": "дефект"
+    },
+    "definitions": {
+      "en": "A problem consisting in a defect of the current state — a flaw, malfunction or undesirable property — whose resolution removes or corrects the defect.",
+      "ru": "Проблема, состоящая в дефекте текущего состояния — недостатке, неисправности или нежелательном свойстве, — разрешаемая устранением или исправлением дефекта."
+    },
+    "descriptions": {
+      "en": "- The defect is already present in the current state, whereas the desired state of a gap yet to be bridged is a state not yet reached\n- Examples: eliminating a malfunction, correcting a deviation from a required state, removing a redundancy from a model",
+      "ru": "- Дефект уже присутствует в текущем состоянии, тогда как желаемое состояние ещё не преодолённого разрыва — это состояние, которого ещё нет\n- Примеры: устранение неисправности, исправление отклонения от требуемого состояния, устранение избыточности в модели"
+    },
+    "essentialAttributes": {
+      "hasStateDiscrepancy": true,
+      "requestsInformation": false,
+      "hasDefectiveState": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "defect": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> state gap"
+    ],
+    "relationsIn": [],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -3459,7 +3528,7 @@
       "en": "differentia(0)",
       "ru": "видовое отли(0)"
     },
-    "x": 4200,
+    "x": 5000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3588,7 +3657,7 @@
       "en": "disjunctive (0)",
       "ru": "разделительн(0)"
     },
-    "x": 4400,
+    "x": 5200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -3612,15 +3681,15 @@
     "namespace": "logic",
     "names": {
       "en": "disjunctive proposition",
-      "ru": "разделительное суждение"
+      "ru": "разделительное высказывание"
     },
     "definitions": {
       "en": "A proposition that asserts the connection between a subject and its properties through a set of alternatives.",
-      "ru": "Суждение, утверждающее связь между субъектом и его свойствами через набор альтернатив."
+      "ru": "Высказывание, утверждающее связь между субъектом и его свойствами через набор альтернатив."
     },
     "descriptions": {
       "en": "- Its predicate offers alternatives, of which one is asserted to hold, as in \"the number is either even or odd\"\n- A member of the division of propositions by the character of the connection between the subject and its properties, together with categorical and conditional propositions",
-      "ru": "- Его предикат предлагает альтернативы, одна из которых утверждается, как в «число либо чётное, либо нечётное»\n- Член деления суждений по характеру связи между субъектом и его свойствами, вместе с категорическими и условными суждениями"
+      "ru": "- Его предикат предлагает альтернативы, одна из которых утверждается, как в «число либо чётное, либо нечётное»\n- Член деления высказываний по характеру связи между субъектом и его свойствами, вместе с категорическими и условными высказываниями"
     },
     "essentialAttributes": {
       "hasDisjunctiveConnection": true
@@ -3652,8 +3721,8 @@
       "en": "effect(0)",
       "ru": "следствие(0)"
     },
-    "x": 1600,
-    "y": 1050,
+    "x": 5400,
+    "y": 450,
     "fixed": {
       "x": true,
       "y": true
@@ -3704,15 +3773,10 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "compositionallyPartOf -> experiment",
-      "compositionallyPartOf -> experimental research",
       "subclassOf -> concrete",
       "subclassOf -> phenomenon"
     ],
-    "relationsIn": [
-      "experiment -> hasCompositionalPart",
-      "experimental research -> hasCompositionalPart"
-    ],
+    "relationsIn": [],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -3857,10 +3921,10 @@
   },
   {
     "id": "entity",
-    "label": "entity(164)",
+    "label": "entity(169)",
     "labels": {
-      "en": "entity(164)",
-      "ru": "сущность(164)"
+      "en": "entity(169)",
+      "ru": "сущность(169)"
     },
     "x": 0,
     "y": 0,
@@ -3928,7 +3992,7 @@
       "entity -> oppositeTo",
       "transformation -> transforms"
     ],
-    "subclassCount": 164,
+    "subclassCount": 169,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -4006,7 +4070,7 @@
       "en": "epistemic su(1)",
       "ru": "epistemic su(1)"
     },
-    "x": 2400,
+    "x": 2800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -4073,7 +4137,7 @@
       "en": "ess attrib(1)",
       "ru": "сущ. призн(1)"
     },
-    "x": 2600,
+    "x": 3000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -4273,12 +4337,12 @@
   },
   {
     "id": "experiment",
-    "label": "experiment(3)",
+    "label": "experiment(1)",
     "labels": {
-      "en": "experiment(3)",
-      "ru": "эксперимент(3)"
+      "en": "experiment(1)",
+      "ru": "эксперимент(1)"
     },
-    "x": 200,
+    "x": 400,
     "y": 900,
     "fixed": {
       "x": true,
@@ -4333,29 +4397,25 @@
     "relationsOut": [
       "dependsOn -> experimental research",
       "disjointWith -> observational study",
-      "hasCompositionalPart -> cause",
-      "hasCompositionalPart -> effect",
       "hasCompositionalPart -> observation",
       "subclassOf -> concrete",
       "subclassOf -> event"
     ],
     "relationsIn": [
-      "cause -> compositionallyPartOf",
-      "effect -> compositionallyPartOf",
       "observation -> compositionallyPartOf"
     ],
     "subclassCount": 0,
-    "partCount": 3,
+    "partCount": 1,
     "instanceCount": 0
   },
   {
     "id": "experimental research",
-    "label": "exper res(2)",
+    "label": "exper res(0)",
     "labels": {
-      "en": "exper res(2)",
-      "ru": "экспер. иссл(2)"
+      "en": "exper res(0)",
+      "ru": "экспер. иссл(0)"
     },
-    "x": 1000,
+    "x": 2600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -4402,19 +4462,15 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "hasCompositionalPart -> cause",
-      "hasCompositionalPart -> effect",
       "subclassOf -> abstract",
       "subclassOf -> research"
     ],
     "relationsIn": [
-      "cause -> compositionallyPartOf",
-      "effect -> compositionallyPartOf",
       "experiment -> dependsOn",
       "observational research -> disjointWith"
     ],
     "subclassCount": 0,
-    "partCount": 2,
+    "partCount": 0,
     "instanceCount": 0
   },
   {
@@ -4557,7 +4613,7 @@
       "en": "ext value(0)",
       "ru": "внеш. ценн(0)"
     },
-    "x": 3400,
+    "x": 3600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -4620,7 +4676,7 @@
       "en": "facet(0)",
       "ru": "фасет(0)"
     },
-    "x": 1800,
+    "x": 1400,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -4750,7 +4806,7 @@
       "en": "fact checki2(0)",
       "ru": "метод провер(0)"
     },
-    "x": 2000,
+    "x": 1600,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -4818,7 +4874,7 @@
       "en": "fact(0)",
       "ru": "факт(0)"
     },
-    "x": 3600,
+    "x": 3800,
     "y": 300,
     "fixed": {
       "x": true,
@@ -4892,7 +4948,7 @@
       "en": "fallacia fic(0)",
       "ru": "fallacia fic(0)"
     },
-    "x": 2600,
+    "x": 2800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -4954,7 +5010,7 @@
       "en": "falsity(0)",
       "ru": "falsity(0)"
     },
-    "x": 2800,
+    "x": 3000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -5025,7 +5081,7 @@
       "en": "formula(0)",
       "ru": "формула(0)"
     },
-    "x": 3800,
+    "x": 4000,
     "y": 300,
     "fixed": {
       "x": true,
@@ -5213,7 +5269,7 @@
       "en": "fundamentali(0)",
       "ru": "ошибка funda(0)"
     },
-    "x": 3000,
+    "x": 3200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -5257,7 +5313,25 @@
       }
     },
     "meta": {
-      "entityNamespace": "logic"
+      "entityNamespace": "logic",
+      "sources": [
+        {
+          "passage": "Основная ошибка, error fundamentalis, – ложное основное положение, на котором строится какое-либо доказательство и из которого могут делаться различные выводы.",
+          "reference": {
+            "linkType": "file",
+            "link": "wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md",
+            "lineNumber": 2411
+          }
+        },
+        {
+          "passage": "Самым серьёзным нарушением третьего правила доказательства является логическая ошибка, которая называется **основным заблуждением.**",
+          "reference": {
+            "linkType": "file",
+            "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+            "lineNumber": 3478
+          }
+        }
+      ]
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -5473,7 +5547,7 @@
       "en": "genus(0)",
       "ru": "род(0)"
     },
-    "x": 4000,
+    "x": 4200,
     "y": 300,
     "fixed": {
       "x": true,
@@ -5599,7 +5673,7 @@
       "en": "grounded pro(0)",
       "ru": "обоснованное(0)"
     },
-    "x": 4600,
+    "x": 5600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5623,15 +5697,15 @@
     "namespace": "logic",
     "names": {
       "en": "grounded proposition",
-      "ru": "обоснованное суждение"
+      "ru": "обоснованное высказывание"
     },
     "definitions": {
       "en": "A proposition that has a fact as its truthmaker — a proposition whose truth is grounded in a fact.",
-      "ru": "Суждение, имеющее факт в качестве своего делателя истины, — суждение, истинность которого обоснована фактом."
+      "ru": "Высказывание, имеющее факт в качестве своего делателя истины, — высказывание, истинность которого обоснована фактом."
     },
     "descriptions": {
       "en": "- Groundedness is conferred through the correspondence/grounding dual pair: a proposition is grounded exactly by the fact it corresponds to, each direction deriving the other\n- Distinct from `proposition`: every proposition is truth-apt, but only a grounded proposition has a truthmaker; an ungrounded proposition is false\n- Distinct from `truth`: `truth` is the attribute a proposition bears when it corresponds to reality; being grounded is what confers that attribute\n- Grounding is not proof: a grounded proposition may be grounded by an empirical or abstract fact without a proof, unlike a `theorem`",
-      "ru": "- Обоснованность сообщается через двойственную пару соответствие/обоснование: суждение обосновано ровно тем фактом, которому оно соответствует, и каждое направление выводится из другого\n- Отличается от `proposition`: любое суждение способно быть истинным или ложным, но лишь обоснованное суждение имеет делателя истины; необоснованное суждение ложно\n- Отличается от `truth`: `truth` — это `attribute`, который суждение несёт при соответствии реальности; именно обоснованность сообщает этот признак\n- Обоснование — это не доказательство: обоснованное суждение может быть обосновано эмпирическим или абстрактным фактом без доказательства, в отличие от `theorem`"
+      "ru": "- Обоснованность сообщается через двойственную пару соответствие/обоснование: высказывание обосновано ровно тем фактом, которому оно соответствует, и каждое направление выводится из другого\n- Отличается от `proposition`: любое высказывание способно быть истинным или ложным, но лишь обоснованное высказывание имеет делателя истины; необоснованное высказывание ложно\n- Отличается от `truth`: `truth` — это `attribute`, который высказывание несёт при соответствии реальности; именно обоснованность сообщает этот признак\n- Обоснование — это не доказательство: обоснованное высказывание может быть обосновано эмпирическим или абстрактным фактом без доказательства, в отличие от `theorem`"
     },
     "essentialAttributes": {
       "isGrounded": true
@@ -5660,7 +5734,7 @@
       "en": "homonymia er(0)",
       "ru": "ошибка омони(0)"
     },
-    "x": 4800,
+    "x": 5800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -5863,7 +5937,7 @@
       "en": "induction er(2)",
       "ru": "ошибка индук(2)"
     },
-    "x": 1800,
+    "x": 2000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -6003,7 +6077,7 @@
       "en": "induct princ(0)",
       "ru": "принцип инд(0)"
     },
-    "x": 3200,
+    "x": 3400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -6071,7 +6145,7 @@
       "en": "inductive su(0)",
       "ru": "inductive su(0)"
     },
-    "x": 3400,
+    "x": 3600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -6132,7 +6206,7 @@
       "en": "infer princ(3)",
       "ru": "принцип выв(3)"
     },
-    "x": 1400,
+    "x": 1600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -6203,7 +6277,7 @@
       "en": "inference(0)",
       "ru": "вывод(0)"
     },
-    "x": 5000,
+    "x": 6000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -6271,7 +6345,7 @@
       "en": "inferential (1)",
       "ru": "inferential (1)"
     },
-    "x": 1400,
+    "x": 1200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -6328,13 +6402,78 @@
     "instanceCount": 0
   },
   {
+    "id": "information lack",
+    "label": "information (0)",
+    "labels": {
+      "en": "information (0)",
+      "ru": "недостаток и(0)"
+    },
+    "x": 6200,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "problem_schema",
+    "namespace": "research",
+    "names": {
+      "en": "information lack",
+      "ru": "недостаток информации"
+    },
+    "definitions": {
+      "en": "A problem consisting in the lack of information needed to reach the desired state; its resolution is an answer that supplies the missing information.",
+      "ru": "Проблема, состоящая в недостатке информации, необходимой для достижения желаемого состояния; её разрешением является ответ, восполняющий недостающую информацию."
+    },
+    "descriptions": {
+      "en": "- The problem has no truth value: the interrogative sentence that expresses it requests the missing information, and the supplying answer is its `solution`\n- Examples: textbook review questions, modeled as example items typed by this class\n- A mixed problem is decomposed into subproblems via `decompositional method` until each subproblem requests information or does not",
+      "ru": "- Проблема не имеет истинностного значения: вопросительное предложение, выражающее её, запрашивает недостающую информацию, а восполняющий ответ является её `solution`\n- Примеры: контрольные вопросы учебников, моделируемые как примеры-элементы, типизируемые этим классом\n- Смешанная проблема декомпозируется на подпроблемы через `decompositional method`, пока каждая подпроблема не будет либо запрашивать информацию, либо нет"
+    },
+    "essentialAttributes": {
+      "hasStateDiscrepancy": true,
+      "requestsInformation": true
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "information lack": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "research"
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "disjointWith -> state gap",
+      "subclassOf -> problem"
+    ],
+    "relationsIn": [
+      "problem -> disjointUnionOf"
+    ],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "instruction",
     "label": "instruction(0)",
     "labels": {
       "en": "instruction(0)",
       "ru": "инструкция(0)"
     },
-    "x": 2200,
+    "x": 1800,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -6539,7 +6678,7 @@
       "en": "int value(0)",
       "ru": "внутр. ценн(0)"
     },
-    "x": 4200,
+    "x": 4400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -6606,7 +6745,7 @@
       "en": "invariant at(0)",
       "ru": "инвар. призн(0)"
     },
-    "x": 5200,
+    "x": 6400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -6756,7 +6895,7 @@
       "en": "lemma(0)",
       "ru": "лемма(0)"
     },
-    "x": 2400,
+    "x": 2000,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -6955,6 +7094,91 @@
     "instanceCount": 0
   },
   {
+    "id": "logical law",
+    "label": "logic law(4)",
+    "labels": {
+      "en": "logic law(4)",
+      "ru": "лог. закон(4)"
+    },
+    "x": 1000,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "logical law",
+      "ru": "логический закон"
+    },
+    "definitions": {
+      "en": "A law of correct thinking that prescribes definiteness, non-contradictoriness, consistency or groundedness.",
+      "ru": "Закон правильного мышления, предписывающий определённость, непротиворечивость, последовательность или обоснованность."
+    },
+    "descriptions": {
+      "en": "- The 1915 and 1954 textbooks treat the laws of identity, contradiction, excluded middle and sufficient reason as the basic logical laws\n- Their violation leads to incorrect conclusions\n- The 1915 textbook stresses that the laws of thought are formal: they do not determine the content of thought and function like axioms",
+      "ru": "- Учебники 1915 и 1954 годов рассматривают законы тождества, противоречия, исключённого третьего и достаточного основания как основные логические законы\n- Их нарушение ведёт к неправильным выводам\n- Учебник 1915 года подчёркивает, что законы мышления формальны: они не определяют содержание мысли и действуют наподобие аксиом"
+    },
+    "essentialAttributes": {
+      "isIdentifiedByEssentialAttributes": true,
+      "prescribesCorrectThinking": true,
+      "wikidataItemIDStack": {
+        "logical law": {
+          "ID": "Q1187945"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "logical law": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic",
+      "sources": [
+        {
+          "passage": "## § 2. Логические законы и формы.",
+          "reference": {
+            "linkType": "file",
+            "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+            "lineNumber": 15
+          }
+        },
+        {
+          "passage": "Эти законы называются также формальными законами мысли, потому что они не касаются содержания мысли.",
+          "reference": {
+            "linkType": "file",
+            "link": "wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md",
+            "lineNumber": 871
+          }
+        }
+      ]
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> principle"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 4
+  },
+  {
     "id": "methodological approach",
     "label": "method appr(41)",
     "labels": {
@@ -7106,7 +7330,7 @@
       "en": "meth analogy(0)",
       "ru": "метод. анал(0)"
     },
-    "x": 2600,
+    "x": 2200,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -7238,7 +7462,7 @@
       "en": "observation(0)",
       "ru": "наблюдение(0)"
     },
-    "x": 2800,
+    "x": 2400,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -7376,7 +7600,7 @@
       "en": "observ res(0)",
       "ru": "набл. иссл(0)"
     },
-    "x": 3600,
+    "x": 3800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -7716,7 +7940,7 @@
       "en": "paralogism(0)",
       "ru": "паралогизм(0)"
     },
-    "x": 5400,
+    "x": 6600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -7927,7 +8151,7 @@
       "en": "petitio prin(0)",
       "ru": "ошибка petit(0)"
     },
-    "x": 3800,
+    "x": 4000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -7971,7 +8195,25 @@
       }
     },
     "meta": {
-      "entityNamespace": "logic"
+      "entityNamespace": "logic",
+      "sources": [
+        {
+          "passage": "Ошибка petitio principii («предрешение; предвосхищение основания») бывает тогда, когда для доказательства какого-либо положения мы кладём в основу доказательства такое положение, которое предполагает истинным доказываемое положение.",
+          "reference": {
+            "linkType": "file",
+            "link": "wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md",
+            "lineNumber": 2413
+          }
+        },
+        {
+          "passage": "Нарушением этого правила является логическая ошибка, которая издавна называется в логике **порочным кругом.**",
+          "reference": {
+            "linkType": "file",
+            "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+            "lineNumber": 3508
+          }
+        }
+      ]
     },
     "essentialFeatures": {},
     "relationsOut": [
@@ -8133,7 +8375,7 @@
       "en": "premise(3)",
       "ru": "предпосылка(3)"
     },
-    "x": 1600,
+    "x": 1800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -8198,10 +8440,10 @@
   },
   {
     "id": "principle",
-    "label": "principle(5)",
+    "label": "principle(7)",
     "labels": {
-      "en": "principle(5)",
-      "ru": "принцип(5)"
+      "en": "principle(7)",
+      "ru": "принцип(7)"
     },
     "x": 1200,
     "y": 300,
@@ -8253,22 +8495,24 @@
     "relationsIn": [
       "inference principle -> subclassOf",
       "inference -> subclassOf",
+      "logical law -> subclassOf",
+      "razor -> subclassOf",
       "law -> appliesInferencePrinciple",
       "proof -> appliesInferencePrinciple",
       "methodological approach -> appliesInferencePrinciple"
     ],
-    "subclassCount": 5,
+    "subclassCount": 7,
     "partCount": 0,
     "instanceCount": 0
   },
   {
     "id": "problem",
-    "label": "problem(0)",
+    "label": "problem(3)",
     "labels": {
-      "en": "problem(0)",
-      "ru": "проблема(0)"
+      "en": "problem(3)",
+      "ru": "проблема(3)"
     },
-    "x": 4400,
+    "x": 1400,
     "y": 300,
     "fixed": {
       "x": true,
@@ -8315,15 +8559,21 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
+      "disjointUnionOf -> information lack",
+      "disjointUnionOf -> state gap",
       "subclassOf -> abstract",
       "hasCurrentState -> state",
-      "hasDesiredState -> state"
+      "hasDesiredState -> state",
+      "hasSolution -> solution"
     ],
     "relationsIn": [
+      "information lack -> subclassOf",
+      "state gap -> subclassOf",
       "concern -> escalates",
-      "concern -> notEscalates"
+      "concern -> notEscalates",
+      "solution -> solves"
     ],
-    "subclassCount": 0,
+    "subclassCount": 3,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -8334,7 +8584,7 @@
       "en": "problematic (0)",
       "ru": "проблематиче(0)"
     },
-    "x": 5600,
+    "x": 6800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -8358,15 +8608,15 @@
     "namespace": "logic",
     "names": {
       "en": "problematic proposition",
-      "ru": "проблематическое суждение"
+      "ru": "проблематическое высказывание"
     },
     "definitions": {
       "en": "A proposition that asserts the possibility, rather than the actuality or necessity, of the connection between a subject and its property.",
-      "ru": "Суждение, утверждающее возможность, а не действительность или необходимость, связи между субъектом и его свойством."
+      "ru": "Высказывание, утверждающее возможность, а не действительность или необходимость, связи между субъектом и его свойством."
     },
     "descriptions": {
       "en": "- Its modality is possibility, as in \"the trial may end in a conviction\"\n- The weakest modality in the division of propositions by modality, together with assertoric (actuality) and apodictic (necessity) propositions",
-      "ru": "- Его модальность — возможность, как в «суд может завершиться обвинительным приговором»\n- Слабейшая модальность в делении суждений по модальности, вместе с ассерторическими (действительность) и аподиктическими (необходимость) суждениями"
+      "ru": "- Его модальность — возможность, как в «суд может завершиться обвинительным приговором»\n- Слабейшая модальность в делении высказываний по модальности, вместе с ассерторическими (действительность) и аподиктическими (необходимость) высказываниями"
     },
     "essentialAttributes": {
       "assertsPossibility": true
@@ -8397,7 +8647,7 @@
       "en": "process(1)",
       "ru": "процесс(1)"
     },
-    "x": 1600,
+    "x": 1400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -8467,7 +8717,7 @@
       "en": "progressive (0)",
       "ru": "прогрессивны(0)"
     },
-    "x": 3000,
+    "x": 2600,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -8532,7 +8782,7 @@
       "en": "proof(0)",
       "ru": "док-во(0)"
     },
-    "x": 4000,
+    "x": 4200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -8628,7 +8878,7 @@
     "namespace": "logic",
     "names": {
       "en": "proposition",
-      "ru": "суждение"
+      "ru": "высказывание"
     },
     "definitions": {
       "en": "A declarative statement or assertion that expresses a complete thought and can be evaluated as true or false.",
@@ -8636,7 +8886,7 @@
     },
     "descriptions": {
       "en": "- Truth-bearing, independent of structural role\n- Two orthogonal classification dimensions: argument role (`premise`/`conclusion`) and logical form (`quantified statement`)\n- Propositions are the meanings of declarative sentences, the objects of beliefs, and the bearers of truth values ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))\n- Synonym (claim): a proposition may be called a claim",
-      "ru": "- Несёт истинностное значение, независимо от структурной роли\n- Два ортогональных измерения классификации: роль в рассуждении (`premise`/`conclusion`) и логическая форма (`quantified statement`)\n- Суждения — это значения декларативных предложений, объекты убеждений и носители истинностных значений ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
+      "ru": "- Несёт истинностное значение, независимо от структурной роли\n- Два ортогональных измерения классификации: роль в рассуждении (`premise`/`conclusion`) и логическая форма (`quantified statement`)\n- Высказывания — это значения декларативных предложений, объекты убеждений и носители истинностных значений ([Wikipedia: \"Proposition\"](https://en.wikipedia.org/wiki/Proposition))"
     },
     "essentialAttributes": {
       "wikidataItemIDStack": {
@@ -8695,7 +8945,7 @@
       "en": "prop arg(0)",
       "ru": "проп. расс(0)"
     },
-    "x": 4200,
+    "x": 4400,
     "y": 600,
     "fixed": {
       "x": true,
@@ -8723,11 +8973,11 @@
     },
     "definitions": {
       "en": "An abstract reasoning structure where premises and conclusion are propositions and inference proceeds via rules of propositional logic.",
-      "ru": "Абстрактная структура рассуждения, в которой предпосылки и заключение являются суждениями, а вывод идёт по правилам пропозициональной логики."
+      "ru": "Абстрактная структура рассуждения, в которой предпосылки и заключение являются высказываниями, а вывод идёт по правилам пропозициональной логики."
     },
     "descriptions": {
       "en": "- Validity depends solely on logical form\n- Composed of `premise`s (hasPremise) and `conclusion`s (hasConclusion)\n- Propositional logic deals with propositions and the relations between them, forming compound propositions with connectives such as conjunction, disjunction and implication ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))",
-      "ru": "- Корректность зависит исключительно от логической формы\n- Состоит из `premise` (hasPremise) и `conclusion` (hasConclusion)\n- Пропозициональная логика имеет дело с суждениями и отношениями между ними, образуя составные суждения с помощью связок, таких как конъюнкция, дизъюнкция и импликация ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))"
+      "ru": "- Корректность зависит исключительно от логической формы\n- Состоит из `premise` (hasPremise) и `conclusion` (hasConclusion)\n- Пропозициональная логика имеет дело с высказываниями и отношениями между ними, образуя составные высказывания с помощью связок, таких как конъюнкция, дизъюнкция и импликация ([Wikipedia: \"Propositional logic\"](https://en.wikipedia.org/wiki/Propositional_calculus))"
     },
     "essentialAttributes": {
       "usesPropositionalLogic": true
@@ -8821,7 +9071,7 @@
       "en": "quant arg(0)",
       "ru": "квант. расс(0)"
     },
-    "x": 4400,
+    "x": 4600,
     "y": 600,
     "fixed": {
       "x": true,
@@ -8885,7 +9135,7 @@
       "en": "quant stmt(0)",
       "ru": "квант. выск(0)"
     },
-    "x": 5800,
+    "x": 7000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -8939,6 +9189,82 @@
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
+  },
+  {
+    "id": "razor",
+    "label": "razor(2)",
+    "labels": {
+      "en": "razor(2)",
+      "ru": "бритва(2)"
+    },
+    "x": 2200,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#50C878",
+      "border": "#50C878",
+      "highlight": {
+        "background": "#50C878",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "NSEntity_schema",
+    "namespace": "logic",
+    "names": {
+      "en": "razor",
+      "ru": "бритва"
+    },
+    "definitions": {
+      "en": "A principle that prescribes discarding improbable or implausible explanations before they are admitted.",
+      "ru": "Принцип, предписывающий отбрасывать маловероятные или неправдоподобные объяснения, прежде чем их принимать."
+    },
+    "descriptions": {
+      "en": "- The name is metaphorical: a shaving blade shaves away explanations that should not be admitted, and the name of the blade was transferred to the instrument of establishing truth\n- Further examples of razors are Popper's principle of falsifiability, Hanlon's razor and Hitchens's razor",
+      "ru": "- Название метафорично: лезвие сбривает объяснения, которые не следует принимать, и название лезвия было перенесено на инструмент установления истины\n- Другие примеры бритв: принцип фальсифицируемости Поппера, бритва Хэнлона и бритва Хитченса"
+    },
+    "essentialAttributes": {
+      "isIdentifiedByEssentialAttributes": true,
+      "discardsImplausibleExplanations": true,
+      "wikidataItemIDStack": {
+        "razor": {
+          "ID": "Q7299618"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "razor": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "logic",
+      "sources": [
+        {
+          "passage": "В философии под термином «бритва» понимается инструмент, помогающий отбрасывать (сбривать) маловероятные, неправдоподобные объяснения. А так как инструментом для бритья является бритва, лезвие (англ. razor), то и на инструмент установления истины было перенесено то же название.",
+          "reference": {
+            "linkType": "HRef",
+            "link": "https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B8%D1%82%D0%B2%D0%B0_%D0%9E%D0%BA%D0%BA%D0%B0%D0%BC%D0%B0"
+          }
+        }
+      ]
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> principle"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 2
   },
   {
     "id": "real definition",
@@ -9140,7 +9466,7 @@
       "en": "regressive m(0)",
       "ru": "регрессивный(0)"
     },
-    "x": 3200,
+    "x": 2800,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -9482,7 +9808,7 @@
       "en": "rule(2)",
       "ru": "правило(2)"
     },
-    "x": 1400,
+    "x": 1600,
     "y": 300,
     "fixed": {
       "x": true,
@@ -9622,7 +9948,7 @@
       "en": "scientific m(0)",
       "ru": "научный мето(0)"
     },
-    "x": 3400,
+    "x": 3000,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -9811,7 +10137,7 @@
       "en": "simple enume(0)",
       "ru": "ошибка инду2(0)"
     },
-    "x": 4600,
+    "x": 4800,
     "y": 600,
     "fixed": {
       "x": true,
@@ -9920,9 +10246,12 @@
     },
     "essentialFeatures": {},
     "relationsOut": [
-      "subclassOf -> abstract"
+      "subclassOf -> abstract",
+      "solves -> problem"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "problem -> hasSolution"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -9934,7 +10263,7 @@
       "en": "sophism(0)",
       "ru": "софизм(0)"
     },
-    "x": 6000,
+    "x": 7200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -9998,7 +10327,7 @@
       "en": "soundness(0)",
       "ru": "корректность(0)"
     },
-    "x": 6200,
+    "x": 7400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -10127,7 +10456,7 @@
       "en": "specific dif(0)",
       "ru": "специфическо(0)"
     },
-    "x": 6400,
+    "x": 7600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -10181,6 +10510,82 @@
     ],
     "relationsIn": [],
     "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
+    "id": "state gap",
+    "label": "state gap(1)",
+    "labels": {
+      "en": "state gap(1)",
+      "ru": "разрыв состо(1)"
+    },
+    "x": 3200,
+    "y": 450,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "problem_schema",
+    "namespace": "research",
+    "names": {
+      "en": "state gap",
+      "ru": "разрыв состояний"
+    },
+    "definitions": {
+      "en": "A problem that does not request missing information: its desired state is a change, artifact or action in the world, not knowledge, and it may not yet be fully specified.",
+      "ru": "Проблема, не запрашивающая недостающую информацию: её желаемым состоянием является изменение, артефакт или действие в мире, а не знание, и оно может быть ещё не полностью определено."
+    },
+    "descriptions": {
+      "en": "- The desired state may be only vaguely apprehended — an ill-defined problem whose resolution is nonetheless a worldly change, so the discrepancy need not be fully stated\n- The name's `state` is read as the worldly state of affairs — what is changed, produced or done — rather than the epistemic state of the solver\n- The dichotomous division of `problem` into this class and `information lack` follows the classical method of dichotomous division, which divides a concept completely into two contradictory concepts; the indeterminacy of the negated member is the method's documented drawback, here mitigated by the determinate subclass `defect`\n- Examples: practical exercises, overcoming an obstacle, decision problems such as the trolley problem",
+      "ru": "- Желаемое состояние может быть лишь смутно осознано — плохо определённая проблема (ill-defined problem), разрешение которой всё же есть мировое изменение, поэтому расхождение не обязано быть полностью констатировано\n- Слово `state` в имени читается как мировое положение дел — то, что изменяется, производится или совершается, — а не как эпистемическое состояние решающего\n- Дихотомическое деление `problem` на этот класс и `information lack` следует классическому методу дихотомического деления, который полностью делит понятие на два противоречащих понятия; неопределённость отрицательного члена — документированный недостаток метода, здесь смягчаемый определённым подклассом `defect`\n- Примеры: практические упражнения, преодоление препятствия, задачи принятия решений, такие как проблема вагонетки"
+    },
+    "essentialAttributes": {
+      "hasStateDiscrepancy": true,
+      "requestsInformation": false
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "state gap": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "research",
+      "sources": [
+        {
+          "passage": "**Дихотомическое, т. е. двучленное, деление состоит в том, что делимое понятие полностью делится на два противоречащих понятия.**",
+          "reference": {
+            "linkType": "file",
+            "link": "wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md",
+            "lineNumber": 896
+          }
+        }
+      ]
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> problem"
+    ],
+    "relationsIn": [
+      "problem -> disjointUnionOf",
+      "information lack -> disjointWith",
+      "defect -> subclassOf"
+    ],
+    "subclassCount": 1,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -10331,7 +10736,7 @@
       "en": "symmetry att(0)",
       "ru": "симм. призн(0)"
     },
-    "x": 6600,
+    "x": 7800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -10462,7 +10867,7 @@
       "en": "synthetic me(0)",
       "ru": "синтетически(0)"
     },
-    "x": 3600,
+    "x": 3200,
     "y": 1050,
     "fixed": {
       "x": true,
@@ -10804,7 +11209,7 @@
       "en": "theory(2)",
       "ru": "теория(2)"
     },
-    "x": 1200,
+    "x": 1000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -10883,7 +11288,7 @@
       "en": "thesis(0)",
       "ru": "тезис(0)"
     },
-    "x": 6800,
+    "x": 8000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -11091,7 +11496,7 @@
       "en": "truth status(2)",
       "ru": "truth status(2)"
     },
-    "x": 2000,
+    "x": 2400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -11164,7 +11569,7 @@
       "en": "truth(0)",
       "ru": "истина(0)"
     },
-    "x": 4800,
+    "x": 5000,
     "y": 600,
     "fixed": {
       "x": true,
@@ -11692,102 +12097,6 @@
     "id": 13
   },
   {
-    "from": "cause",
-    "to": "experiment",
-    "label": "compositionallyPartOf",
-    "labels": {
-      "en": "compositionallyPartOf",
-      "ru": "compositionallyPartOf"
-    },
-    "relType": "compositionallyPartOf",
-    "domain": "cause",
-    "range": "experiment",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 14
-  },
-  {
-    "from": "cause",
-    "to": "experimental research",
-    "label": "compositionallyPartOf",
-    "labels": {
-      "en": "compositionallyPartOf",
-      "ru": "compositionallyPartOf"
-    },
-    "relType": "compositionallyPartOf",
-    "domain": "cause",
-    "range": "experimental research",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 15
-  },
-  {
-    "from": "effect",
-    "to": "experiment",
-    "label": "compositionallyPartOf",
-    "labels": {
-      "en": "compositionallyPartOf",
-      "ru": "compositionallyPartOf"
-    },
-    "relType": "compositionallyPartOf",
-    "domain": "effect",
-    "range": "experiment",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 16
-  },
-  {
-    "from": "effect",
-    "to": "experimental research",
-    "label": "compositionallyPartOf",
-    "labels": {
-      "en": "compositionallyPartOf",
-      "ru": "compositionallyPartOf"
-    },
-    "relType": "compositionallyPartOf",
-    "domain": "effect",
-    "range": "experimental research",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 17
-  },
-  {
     "from": "event",
     "to": "process",
     "label": "compositionallyPartOf",
@@ -11809,7 +12118,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 18
+    "id": 14
   },
   {
     "from": "instruction",
@@ -11833,7 +12142,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 19
+    "id": 15
   },
   {
     "from": "observation",
@@ -11857,7 +12166,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 20
+    "id": 16
   },
   {
     "from": "observation",
@@ -11881,7 +12190,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 21
+    "id": 17
   },
   {
     "from": "aspect",
@@ -11905,7 +12214,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 22
+    "id": 18
   },
   {
     "from": "conceptual framework",
@@ -11929,7 +12238,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 23
+    "id": 19
   },
   {
     "from": "evaluation criteria",
@@ -11953,7 +12262,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 24
+    "id": 20
   },
   {
     "from": "facet",
@@ -11977,7 +12286,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 25
+    "id": 21
   },
   {
     "from": "frame of reference",
@@ -12001,7 +12310,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 26
+    "id": 22
   },
   {
     "from": "hypothesis",
@@ -12025,7 +12334,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 27
+    "id": 23
   },
   {
     "from": "law",
@@ -12049,7 +12358,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 28
+    "id": 24
   },
   {
     "from": "methodological approach",
@@ -12073,7 +12382,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 29
+    "id": 25
   },
   {
     "from": "methodological approach",
@@ -12097,7 +12406,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 30
+    "id": 26
   },
   {
     "from": "perspective of consideration",
@@ -12121,7 +12430,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 31
+    "id": 27
   },
   {
     "from": "purpose of consideration",
@@ -12145,7 +12454,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 32
+    "id": 28
   },
   {
     "from": "relational context",
@@ -12169,7 +12478,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 33
+    "id": 29
   },
   {
     "from": "scope of consideration",
@@ -12193,7 +12502,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 34
+    "id": 30
   },
   {
     "from": "temporal dimension of consideration",
@@ -12217,7 +12526,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 35
+    "id": 31
   },
   {
     "from": "viewpoint",
@@ -12241,7 +12550,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 36
+    "id": 32
   },
   {
     "from": "ad hoc hypothesis",
@@ -12265,7 +12574,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 37
+    "id": 33
   },
   {
     "from": "argument",
@@ -12289,7 +12598,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 38
+    "id": 34
   },
   {
     "from": "concern",
@@ -12313,103 +12622,103 @@
       "color": "#808080"
     },
     "possible": false,
+    "id": 35
+  },
+  {
+    "from": "deductive law",
+    "to": "lemma",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "deductive law",
+    "range": "lemma",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 36
+  },
+  {
+    "from": "deductive law",
+    "to": "proof",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "deductive law",
+    "range": "proof",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 37
+  },
+  {
+    "from": "derived law",
+    "to": "lemma",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "derived law",
+    "range": "lemma",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
+    "id": 38
+  },
+  {
+    "from": "derived law",
+    "to": "proof",
+    "label": "dependsOn",
+    "labels": {
+      "en": "dependsOn",
+      "ru": "dependsOn"
+    },
+    "relType": "dependsOn",
+    "domain": "derived law",
+    "range": "proof",
+    "color": {
+      "color": "#808080"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#808080"
+    },
+    "possible": false,
     "id": 39
-  },
-  {
-    "from": "deductive law",
-    "to": "lemma",
-    "label": "dependsOn",
-    "labels": {
-      "en": "dependsOn",
-      "ru": "dependsOn"
-    },
-    "relType": "dependsOn",
-    "domain": "deductive law",
-    "range": "lemma",
-    "color": {
-      "color": "#808080"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#808080"
-    },
-    "possible": false,
-    "id": 40
-  },
-  {
-    "from": "deductive law",
-    "to": "proof",
-    "label": "dependsOn",
-    "labels": {
-      "en": "dependsOn",
-      "ru": "dependsOn"
-    },
-    "relType": "dependsOn",
-    "domain": "deductive law",
-    "range": "proof",
-    "color": {
-      "color": "#808080"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#808080"
-    },
-    "possible": false,
-    "id": 41
-  },
-  {
-    "from": "derived law",
-    "to": "lemma",
-    "label": "dependsOn",
-    "labels": {
-      "en": "dependsOn",
-      "ru": "dependsOn"
-    },
-    "relType": "dependsOn",
-    "domain": "derived law",
-    "range": "lemma",
-    "color": {
-      "color": "#808080"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#808080"
-    },
-    "possible": false,
-    "id": 42
-  },
-  {
-    "from": "derived law",
-    "to": "proof",
-    "label": "dependsOn",
-    "labels": {
-      "en": "dependsOn",
-      "ru": "dependsOn"
-    },
-    "relType": "dependsOn",
-    "domain": "derived law",
-    "range": "proof",
-    "color": {
-      "color": "#808080"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#808080"
-    },
-    "possible": false,
-    "id": 43
   },
   {
     "from": "experiment",
@@ -12433,7 +12742,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 44
+    "id": 40
   },
   {
     "from": "fact checking act",
@@ -12457,7 +12766,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 45
+    "id": 41
   },
   {
     "from": "fact checking act",
@@ -12481,7 +12790,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 46
+    "id": 42
   },
   {
     "from": "fact checking act",
@@ -12505,7 +12814,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 47
+    "id": 43
   },
   {
     "from": "fact checking act",
@@ -12529,7 +12838,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 48
+    "id": 44
   },
   {
     "from": "observational study",
@@ -12553,7 +12862,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 49
+    "id": 45
   },
   {
     "from": "proof",
@@ -12577,7 +12886,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 50
+    "id": 46
   },
   {
     "from": "proof",
@@ -12601,7 +12910,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 51
+    "id": 47
   },
   {
     "from": "proof",
@@ -12625,7 +12934,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 52
+    "id": 48
   },
   {
     "from": "role",
@@ -12649,7 +12958,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 53
+    "id": 49
   },
   {
     "from": "role",
@@ -12673,7 +12982,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 54
+    "id": 50
   },
   {
     "from": "theorem",
@@ -12697,7 +13006,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 55
+    "id": 51
   },
   {
     "from": "theorem",
@@ -12721,7 +13030,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 56
+    "id": 52
   },
   {
     "from": "transformation",
@@ -12745,7 +13054,7 @@
       "color": "#808080"
     },
     "possible": false,
-    "id": 57
+    "id": 53
   },
   {
     "from": "attribute",
@@ -12769,7 +13078,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 58
+    "id": 54
   },
   {
     "from": "attribute",
@@ -12793,7 +13102,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 59
+    "id": 55
   },
   {
     "from": "entity",
@@ -12817,7 +13126,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 60
+    "id": 56
   },
   {
     "from": "entity",
@@ -12841,7 +13150,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 61
+    "id": 57
   },
   {
     "from": "ground",
@@ -12865,7 +13174,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 62
+    "id": 58
   },
   {
     "from": "ground",
@@ -12889,7 +13198,55 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 63
+    "id": 59
+  },
+  {
+    "from": "problem",
+    "to": "information lack",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "information lack",
+    "range": "problem",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 60
+  },
+  {
+    "from": "problem",
+    "to": "state gap",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "state gap",
+    "range": "problem",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 61
   },
   {
     "from": "truth status",
@@ -12913,7 +13270,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 64
+    "id": 62
   },
   {
     "from": "truth status",
@@ -12937,7 +13294,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 65
+    "id": 63
   },
   {
     "from": "assertoric proposition",
@@ -12961,7 +13318,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 66
+    "id": 64
   },
   {
     "from": "axiom",
@@ -12985,7 +13342,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 67
+    "id": 65
   },
   {
     "from": "axiom",
@@ -13009,7 +13366,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 68
+    "id": 66
   },
   {
     "from": "axiom",
@@ -13033,7 +13390,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 69
+    "id": 67
   },
   {
     "from": "axiom",
@@ -13057,7 +13414,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 70
+    "id": 68
   },
   {
     "from": "categorical proposition",
@@ -13081,7 +13438,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 71
+    "id": 69
   },
   {
     "from": "categorical proposition",
@@ -13105,7 +13462,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 72
+    "id": 70
   },
   {
     "from": "concrete",
@@ -13129,7 +13486,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 73
+    "id": 71
   },
   {
     "from": "conditional proposition",
@@ -13153,7 +13510,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 74
+    "id": 72
   },
   {
     "from": "deduction principle",
@@ -13177,7 +13534,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 75
+    "id": 73
   },
   {
     "from": "deductive law",
@@ -13201,7 +13558,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 76
+    "id": 74
   },
   {
     "from": "deductive law",
@@ -13225,7 +13582,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 77
+    "id": 75
   },
   {
     "from": "deductive law",
@@ -13238,6 +13595,54 @@
     "relType": "disjointWith",
     "domain": "deductive law",
     "range": "inference",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 76
+  },
+  {
+    "from": "derived law",
+    "to": "induction law",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "derived law",
+    "range": "induction law",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 77
+  },
+  {
+    "from": "derived law",
+    "to": "inference principle",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "derived law",
+    "range": "inference principle",
     "color": {
       "color": "#DC143C"
     },
@@ -13253,54 +13658,6 @@
   },
   {
     "from": "derived law",
-    "to": "induction law",
-    "label": "disjointWith",
-    "labels": {
-      "en": "disjointWith",
-      "ru": "disjointWith"
-    },
-    "relType": "disjointWith",
-    "domain": "derived law",
-    "range": "induction law",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false,
-    "id": 79
-  },
-  {
-    "from": "derived law",
-    "to": "inference principle",
-    "label": "disjointWith",
-    "labels": {
-      "en": "disjointWith",
-      "ru": "disjointWith"
-    },
-    "relType": "disjointWith",
-    "domain": "derived law",
-    "range": "inference principle",
-    "color": {
-      "color": "#DC143C"
-    },
-    "dashes": true,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#DC143C"
-    },
-    "possible": false,
-    "id": 80
-  },
-  {
-    "from": "derived law",
     "to": "inference",
     "label": "disjointWith",
     "labels": {
@@ -13321,7 +13678,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 81
+    "id": 79
   },
   {
     "from": "empirical law",
@@ -13345,7 +13702,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 82
+    "id": 80
   },
   {
     "from": "empirical law",
@@ -13369,7 +13726,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 83
+    "id": 81
   },
   {
     "from": "empirical law",
@@ -13393,7 +13750,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 84
+    "id": 82
   },
   {
     "from": "essential attribute",
@@ -13417,7 +13774,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 85
+    "id": 83
   },
   {
     "from": "event",
@@ -13441,7 +13798,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 86
+    "id": 84
   },
   {
     "from": "experiment",
@@ -13465,7 +13822,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 87
+    "id": 85
   },
   {
     "from": "fact",
@@ -13489,7 +13846,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 88
+    "id": 86
   },
   {
     "from": "fact",
@@ -13513,7 +13870,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 89
+    "id": 87
   },
   {
     "from": "induction law",
@@ -13537,7 +13894,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 90
+    "id": 88
   },
   {
     "from": "induction law",
@@ -13561,7 +13918,31 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 91
+    "id": 89
+  },
+  {
+    "from": "information lack",
+    "to": "state gap",
+    "label": "disjointWith",
+    "labels": {
+      "en": "disjointWith",
+      "ru": "disjointWith"
+    },
+    "relType": "disjointWith",
+    "domain": "information lack",
+    "range": "state gap",
+    "color": {
+      "color": "#DC143C"
+    },
+    "dashes": true,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#DC143C"
+    },
+    "possible": false,
+    "id": 90
   },
   {
     "from": "intensional definition",
@@ -13585,7 +13966,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 92
+    "id": 91
   },
   {
     "from": "intrinsic value",
@@ -13609,7 +13990,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 93
+    "id": 92
   },
   {
     "from": "nominal definition",
@@ -13633,7 +14014,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 94
+    "id": 93
   },
   {
     "from": "observational research",
@@ -13657,7 +14038,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 95
+    "id": 94
   },
   {
     "from": "paralogism",
@@ -13681,7 +14062,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 96
+    "id": 95
   },
   {
     "from": "phenomenon",
@@ -13705,7 +14086,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 97
+    "id": 96
   },
   {
     "from": "problematic proposition",
@@ -13729,7 +14110,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 98
+    "id": 97
   },
   {
     "from": "problematic proposition",
@@ -13753,7 +14134,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 99
+    "id": 98
   },
   {
     "from": "rule",
@@ -13777,7 +14158,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 100
+    "id": 99
   },
   {
     "from": "scientific hypothesis",
@@ -13801,7 +14182,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 101
+    "id": 100
   },
   {
     "from": "theorem",
@@ -13825,7 +14206,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 102
+    "id": 101
   },
   {
     "from": "theorem",
@@ -13849,7 +14230,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 103
+    "id": 102
   },
   {
     "from": "theorem",
@@ -13873,7 +14254,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 104
+    "id": 103
   },
   {
     "from": "theory",
@@ -13897,7 +14278,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 105
+    "id": 104
   },
   {
     "from": "theory",
@@ -13921,7 +14302,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 106
+    "id": 105
   },
   {
     "from": "truth",
@@ -13945,7 +14326,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 107
+    "id": 106
   },
   {
     "from": "truth ground",
@@ -13969,7 +14350,7 @@
       "color": "#DC143C"
     },
     "possible": false,
-    "id": 108
+    "id": 107
   },
   {
     "from": "empirical law",
@@ -13993,7 +14374,7 @@
       "color": "#8B4513"
     },
     "possible": false,
-    "id": 109
+    "id": 108
   },
   {
     "from": "induction law",
@@ -14017,55 +14398,7 @@
       "color": "#8B4513"
     },
     "possible": false,
-    "id": 110
-  },
-  {
-    "from": "experiment",
-    "to": "cause",
-    "label": "compositionallyPartOf",
-    "labels": {
-      "en": "compositionallyPartOf",
-      "ru": "compositionallyPartOf"
-    },
-    "relType": "hasCompositionalPart",
-    "domain": "experiment",
-    "range": "cause",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 111
-  },
-  {
-    "from": "experiment",
-    "to": "effect",
-    "label": "compositionallyPartOf",
-    "labels": {
-      "en": "compositionallyPartOf",
-      "ru": "compositionallyPartOf"
-    },
-    "relType": "hasCompositionalPart",
-    "domain": "experiment",
-    "range": "effect",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 112
+    "id": 109
   },
   {
     "from": "experiment",
@@ -14089,55 +14422,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 113
-  },
-  {
-    "from": "experimental research",
-    "to": "cause",
-    "label": "compositionallyPartOf",
-    "labels": {
-      "en": "compositionallyPartOf",
-      "ru": "compositionallyPartOf"
-    },
-    "relType": "hasCompositionalPart",
-    "domain": "experimental research",
-    "range": "cause",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 114
-  },
-  {
-    "from": "experimental research",
-    "to": "effect",
-    "label": "compositionallyPartOf",
-    "labels": {
-      "en": "compositionallyPartOf",
-      "ru": "compositionallyPartOf"
-    },
-    "relType": "hasCompositionalPart",
-    "domain": "experimental research",
-    "range": "effect",
-    "color": {
-      "color": "#999999"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#999999"
-    },
-    "possible": false,
-    "id": 115
+    "id": 110
   },
   {
     "from": "methodological approach",
@@ -14161,7 +14446,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 116
+    "id": 111
   },
   {
     "from": "observational study",
@@ -14185,7 +14470,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 117
+    "id": 112
   },
   {
     "from": "process",
@@ -14209,7 +14494,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 118
+    "id": 113
   },
   {
     "from": "aspect",
@@ -14233,7 +14518,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 119
+    "id": 114
   },
   {
     "from": "perspective of consideration",
@@ -14257,7 +14542,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 120
+    "id": 115
   },
   {
     "from": "perspective of consideration",
@@ -14281,7 +14566,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 121
+    "id": 116
   },
   {
     "from": "perspective of consideration",
@@ -14305,7 +14590,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 122
+    "id": 117
   },
   {
     "from": "perspective of consideration",
@@ -14329,7 +14614,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 123
+    "id": 118
   },
   {
     "from": "perspective of consideration",
@@ -14353,7 +14638,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 124
+    "id": 119
   },
   {
     "from": "perspective of consideration",
@@ -14377,7 +14662,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 125
+    "id": 120
   },
   {
     "from": "perspective of consideration",
@@ -14401,7 +14686,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 126
+    "id": 121
   },
   {
     "from": "perspective of consideration",
@@ -14425,7 +14710,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 127
+    "id": 122
   },
   {
     "from": "perspective of consideration",
@@ -14449,7 +14734,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 128
+    "id": 123
   },
   {
     "from": "research",
@@ -14473,7 +14758,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 129
+    "id": 124
   },
   {
     "from": "research",
@@ -14497,7 +14782,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 130
+    "id": 125
   },
   {
     "from": "research",
@@ -14521,7 +14806,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 131
+    "id": 126
   },
   {
     "from": "scientific hypothesis",
@@ -14545,7 +14830,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 132
+    "id": 127
   },
   {
     "from": "progressive method",
@@ -14569,7 +14854,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 133
+    "id": 128
   },
   {
     "from": "synthetic method",
@@ -14593,7 +14878,7 @@
       "color": "#999999"
     },
     "possible": false,
-    "id": 134
+    "id": 129
   },
   {
     "from": "claim",
@@ -14620,7 +14905,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 135
+    "id": 130
   },
   {
     "from": "derived law",
@@ -14647,7 +14932,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 136
+    "id": 131
   },
   {
     "from": "empirical law",
@@ -14674,7 +14959,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 137
+    "id": 132
   },
   {
     "from": "inference",
@@ -14701,7 +14986,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 138
+    "id": 133
   },
   {
     "from": "progressive method",
@@ -14728,7 +15013,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 139
+    "id": 134
   },
   {
     "from": "regressive method",
@@ -14755,7 +15040,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 140
+    "id": 135
   },
   {
     "from": "specific difference",
@@ -14782,7 +15067,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 141
+    "id": 136
   },
   {
     "from": "theorem",
@@ -14809,7 +15094,7 @@
       "color": "#000000"
     },
     "possible": false,
-    "id": 142
+    "id": 137
   },
   {
     "from": "abstract",
@@ -14833,7 +15118,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 143
+    "id": 138
   },
   {
     "from": "essential attribute",
@@ -14857,7 +15142,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 144
+    "id": 139
   },
   {
     "from": "abstract",
@@ -14881,7 +15166,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 145
+    "id": 140
   },
   {
     "from": "methodological approach",
@@ -14905,7 +15190,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 146
+    "id": 141
   },
   {
     "from": "abstract",
@@ -14929,7 +15214,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 147
+    "id": 142
   },
   {
     "from": "hypothesis",
@@ -14953,7 +15238,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 148
+    "id": 143
   },
   {
     "from": "logical error",
@@ -14977,7 +15262,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 149
+    "id": 144
   },
   {
     "from": "abstract",
@@ -15001,7 +15286,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 150
+    "id": 145
   },
   {
     "from": "methodological approach",
@@ -15025,7 +15310,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 151
+    "id": 146
   },
   {
     "from": "proposition",
@@ -15049,7 +15334,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 152
+    "id": 147
   },
   {
     "from": "abstract",
@@ -15073,7 +15358,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 153
+    "id": 148
   },
   {
     "from": "system",
@@ -15097,7 +15382,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 154
+    "id": 149
   },
   {
     "from": "abstract",
@@ -15121,7 +15406,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 155
+    "id": 150
   },
   {
     "from": "abstract",
@@ -15145,7 +15430,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 156
+    "id": 151
   },
   {
     "from": "attribute",
@@ -15169,7 +15454,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 157
+    "id": 152
   },
   {
     "from": "proposition",
@@ -15193,7 +15478,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 158
+    "id": 153
   },
   {
     "from": "abstract",
@@ -15217,7 +15502,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 159
+    "id": 154
   },
   {
     "from": "abstract",
@@ -15241,7 +15526,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 160
+    "id": 155
   },
   {
     "from": "abstract",
@@ -15265,7 +15550,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 161
+    "id": 156
   },
   {
     "from": "proposition",
@@ -15289,7 +15574,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 162
+    "id": 157
   },
   {
     "from": "truth ground",
@@ -15313,7 +15598,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 163
+    "id": 158
   },
   {
     "from": "entity",
@@ -15337,7 +15622,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 164
+    "id": 159
   },
   {
     "from": "proposition",
@@ -15361,7 +15646,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 165
+    "id": 160
   },
   {
     "from": "abstract",
@@ -15385,7 +15670,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 166
+    "id": 161
   },
   {
     "from": "concrete",
@@ -15409,7 +15694,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 167
+    "id": 162
   },
   {
     "from": "phenomenon",
@@ -15433,7 +15718,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 168
+    "id": 163
   },
   {
     "from": "deduction error",
@@ -15457,7 +15742,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 169
+    "id": 164
   },
   {
     "from": "abstract",
@@ -15481,7 +15766,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 170
+    "id": 165
   },
   {
     "from": "abstract",
@@ -15505,7 +15790,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 171
+    "id": 166
   },
   {
     "from": "abstract",
@@ -15529,7 +15814,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 172
+    "id": 167
   },
   {
     "from": "methodological approach",
@@ -15553,7 +15838,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 173
+    "id": 168
   },
   {
     "from": "abstract",
@@ -15577,7 +15862,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 174
+    "id": 169
   },
   {
     "from": "abstract",
@@ -15601,7 +15886,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 175
+    "id": 170
   },
   {
     "from": "abstract",
@@ -15625,7 +15910,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 176
+    "id": 171
   },
   {
     "from": "abstract",
@@ -15649,7 +15934,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 177
+    "id": 172
   },
   {
     "from": "system",
@@ -15673,7 +15958,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 178
+    "id": 173
   },
   {
     "from": "abstract",
@@ -15697,7 +15982,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 179
+    "id": 174
   },
   {
     "from": "abstract",
@@ -15721,7 +16006,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 180
+    "id": 175
   },
   {
     "from": "proposition",
@@ -15745,7 +16030,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 181
+    "id": 176
   },
   {
     "from": "concrete",
@@ -15769,7 +16054,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 182
+    "id": 177
   },
   {
     "from": "entity definition method",
@@ -15793,7 +16078,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 183
+    "id": 178
   },
   {
     "from": "proposition",
@@ -15817,7 +16102,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 184
+    "id": 179
   },
   {
     "from": "abstract",
@@ -15841,7 +16126,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 185
+    "id": 180
   },
   {
     "from": "entity definition method",
@@ -15865,7 +16150,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 186
+    "id": 181
   },
   {
     "from": "entity definition method",
@@ -15889,7 +16174,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 187
+    "id": 182
   },
   {
     "from": "abstract",
@@ -15913,7 +16198,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 188
+    "id": 183
   },
   {
     "from": "methodological approach",
@@ -15937,7 +16222,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 189
+    "id": 184
   },
   {
     "from": "logical error",
@@ -15961,7 +16246,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 190
+    "id": 185
   },
   {
     "from": "abstract",
@@ -15985,7 +16270,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 191
+    "id": 186
   },
   {
     "from": "inference principle",
@@ -16009,7 +16294,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 192
+    "id": 187
   },
   {
     "from": "abstract",
@@ -16033,7 +16318,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 193
+    "id": 188
   },
   {
     "from": "methodological approach",
@@ -16057,7 +16342,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 194
+    "id": 189
   },
   {
     "from": "inferential ground",
@@ -16081,7 +16366,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 195
+    "id": 190
   },
   {
     "from": "abstract",
@@ -16105,7 +16390,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 196
+    "id": 191
   },
   {
     "from": "conclusion",
@@ -16129,7 +16414,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 197
+    "id": 192
   },
   {
     "from": "general statement",
@@ -16153,7 +16438,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 198
+    "id": 193
   },
   {
     "from": "law",
@@ -16177,7 +16462,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 199
+    "id": 194
+  },
+  {
+    "from": "state gap",
+    "to": "defect",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "defect",
+    "range": "state gap",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 195
   },
   {
     "from": "intensional definition",
@@ -16201,7 +16510,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 200
+    "id": 196
   },
   {
     "from": "entity definition method",
@@ -16225,7 +16534,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 201
+    "id": 197
   },
   {
     "from": "truth ground",
@@ -16249,7 +16558,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 202
+    "id": 198
   },
   {
     "from": "abstract",
@@ -16273,7 +16582,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 203
+    "id": 199
   },
   {
     "from": "nominal definition",
@@ -16297,7 +16606,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 204
+    "id": 200
   },
   {
     "from": "abstract",
@@ -16321,7 +16630,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 205
+    "id": 201
   },
   {
     "from": "attribute",
@@ -16345,7 +16654,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 206
+    "id": 202
   },
   {
     "from": "truth ground",
@@ -16369,7 +16678,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 207
+    "id": 203
   },
   {
     "from": "proposition",
@@ -16393,7 +16702,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 208
+    "id": 204
   },
   {
     "from": "concrete",
@@ -16417,7 +16726,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 209
+    "id": 205
   },
   {
     "from": "phenomenon",
@@ -16441,7 +16750,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 210
+    "id": 206
   },
   {
     "from": "abstract",
@@ -16465,7 +16774,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 211
+    "id": 207
   },
   {
     "from": "methodological approach",
@@ -16489,7 +16798,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 212
+    "id": 208
   },
   {
     "from": "extensional definition",
@@ -16513,7 +16822,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 213
+    "id": 209
   },
   {
     "from": "abstract",
@@ -16537,7 +16846,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 214
+    "id": 210
   },
   {
     "from": "abstract",
@@ -16561,7 +16870,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 215
+    "id": 211
   },
   {
     "from": "concrete",
@@ -16585,7 +16894,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 216
+    "id": 212
   },
   {
     "from": "occurrence",
@@ -16609,7 +16918,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 217
+    "id": 213
   },
   {
     "from": "phenomenon",
@@ -16633,7 +16942,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 218
+    "id": 214
   },
   {
     "from": "concrete",
@@ -16657,7 +16966,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 219
+    "id": 215
   },
   {
     "from": "event",
@@ -16681,7 +16990,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 220
+    "id": 216
   },
   {
     "from": "abstract",
@@ -16705,7 +17014,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 221
+    "id": 217
   },
   {
     "from": "research",
@@ -16729,7 +17038,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 222
+    "id": 218
   },
   {
     "from": "nominal definition",
@@ -16753,7 +17062,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 223
+    "id": 219
   },
   {
     "from": "entity definition method",
@@ -16777,7 +17086,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 224
+    "id": 220
   },
   {
     "from": "abstract",
@@ -16801,7 +17110,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 225
+    "id": 221
   },
   {
     "from": "abstract",
@@ -16825,7 +17134,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 226
+    "id": 222
   },
   {
     "from": "event",
@@ -16849,7 +17158,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 227
+    "id": 223
   },
   {
     "from": "methodological approach",
@@ -16873,7 +17182,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 228
+    "id": 224
   },
   {
     "from": "abstract",
@@ -16897,7 +17206,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 229
+    "id": 225
   },
   {
     "from": "induction error",
@@ -16921,7 +17230,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 230
+    "id": 226
   },
   {
     "from": "abstract",
@@ -16945,103 +17254,103 @@
       "color": "#4A90D9"
     },
     "possible": false,
+    "id": 227
+  },
+  {
+    "from": "abstract",
+    "to": "frame of reference",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "frame of reference",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 228
+  },
+  {
+    "from": "conceptual framework",
+    "to": "frame of reference",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "frame of reference",
+    "range": "conceptual framework",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 229
+  },
+  {
+    "from": "abstract",
+    "to": "frame",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "frame",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 230
+  },
+  {
+    "from": "conceptual framework",
+    "to": "frame",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "frame",
+    "range": "conceptual framework",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
     "id": 231
-  },
-  {
-    "from": "abstract",
-    "to": "frame of reference",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "frame of reference",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 232
-  },
-  {
-    "from": "conceptual framework",
-    "to": "frame of reference",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "frame of reference",
-    "range": "conceptual framework",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 233
-  },
-  {
-    "from": "abstract",
-    "to": "frame",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "frame",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 234
-  },
-  {
-    "from": "conceptual framework",
-    "to": "frame",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "frame",
-    "range": "conceptual framework",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 235
   },
   {
     "from": "deduction error",
@@ -17065,7 +17374,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 236
+    "id": 232
   },
   {
     "from": "abstract",
@@ -17089,7 +17398,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 237
+    "id": 233
   },
   {
     "from": "conclusion",
@@ -17113,7 +17422,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 238
+    "id": 234
   },
   {
     "from": "proposition",
@@ -17137,7 +17446,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 239
+    "id": 235
   },
   {
     "from": "abstract",
@@ -17161,7 +17470,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 240
+    "id": 236
   },
   {
     "from": "methodological approach",
@@ -17185,7 +17494,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 241
+    "id": 237
   },
   {
     "from": "intensional definition",
@@ -17209,7 +17518,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 242
+    "id": 238
   },
   {
     "from": "abstract",
@@ -17233,7 +17542,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 243
+    "id": 239
   },
   {
     "from": "abstract",
@@ -17257,7 +17566,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 244
+    "id": 240
   },
   {
     "from": "proposition",
@@ -17281,7 +17590,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 245
+    "id": 241
   },
   {
     "from": "logical error",
@@ -17305,7 +17614,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 246
+    "id": 242
   },
   {
     "from": "abstract",
@@ -17329,7 +17638,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 247
+    "id": 243
   },
   {
     "from": "premise",
@@ -17353,7 +17662,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 248
+    "id": 244
   },
   {
     "from": "entity definition method",
@@ -17377,7 +17686,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 249
+    "id": 245
   },
   {
     "from": "logical error",
@@ -17401,7 +17710,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 250
+    "id": 246
   },
   {
     "from": "abstract",
@@ -17425,7 +17734,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 251
+    "id": 247
   },
   {
     "from": "conclusion",
@@ -17449,7 +17758,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 252
+    "id": 248
   },
   {
     "from": "general statement",
@@ -17473,7 +17782,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 253
+    "id": 249
   },
   {
     "from": "law",
@@ -17497,7 +17806,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 254
+    "id": 250
   },
   {
     "from": "abstract",
@@ -17521,7 +17830,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 255
+    "id": 251
   },
   {
     "from": "inference principle",
@@ -17545,7 +17854,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 256
+    "id": 252
   },
   {
     "from": "epistemic support",
@@ -17569,103 +17878,103 @@
       "color": "#4A90D9"
     },
     "possible": false,
+    "id": 253
+  },
+  {
+    "from": "abstract",
+    "to": "inference principle",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "inference principle",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 254
+  },
+  {
+    "from": "principle",
+    "to": "inference principle",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "inference principle",
+    "range": "principle",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 255
+  },
+  {
+    "from": "abstract",
+    "to": "inference",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "inference",
+    "range": "abstract",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 256
+  },
+  {
+    "from": "principle",
+    "to": "inference",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "inference",
+    "range": "principle",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
     "id": 257
-  },
-  {
-    "from": "abstract",
-    "to": "inference principle",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "inference principle",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 258
-  },
-  {
-    "from": "principle",
-    "to": "inference principle",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "inference principle",
-    "range": "principle",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 259
-  },
-  {
-    "from": "abstract",
-    "to": "inference",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "inference",
-    "range": "abstract",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 260
-  },
-  {
-    "from": "principle",
-    "to": "inference",
-    "label": "subclassOf",
-    "labels": {
-      "en": "subclassOf",
-      "ru": "subclassOf"
-    },
-    "relType": "subclassOf",
-    "domain": "inference",
-    "range": "principle",
-    "color": {
-      "color": "#4A90D9"
-    },
-    "dashes": false,
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#4A90D9"
-    },
-    "possible": false,
-    "id": 261
   },
   {
     "from": "truth ground",
@@ -17689,7 +17998,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 262
+    "id": 258
   },
   {
     "from": "rule",
@@ -17713,7 +18022,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 263
+    "id": 259
   },
   {
     "from": "entity definition method",
@@ -17737,7 +18046,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 264
+    "id": 260
   },
   {
     "from": "abstract",
@@ -17761,7 +18070,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 265
+    "id": 261
   },
   {
     "from": "deductive explanation of law",
@@ -17785,7 +18094,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 266
+    "id": 262
   },
   {
     "from": "abstract",
@@ -17809,7 +18118,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 267
+    "id": 263
   },
   {
     "from": "abstract",
@@ -17833,7 +18142,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 268
+    "id": 264
   },
   {
     "from": "attribute",
@@ -17857,7 +18166,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 269
+    "id": 265
   },
   {
     "from": "abstract",
@@ -17881,7 +18190,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 270
+    "id": 266
   },
   {
     "from": "conclusion",
@@ -17905,7 +18214,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 271
+    "id": 267
   },
   {
     "from": "general statement",
@@ -17929,7 +18238,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 272
+    "id": 268
   },
   {
     "from": "nominal definition",
@@ -17953,7 +18262,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 273
+    "id": 269
   },
   {
     "from": "abstract",
@@ -17977,7 +18286,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 274
+    "id": 270
+  },
+  {
+    "from": "principle",
+    "to": "logical law",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "logical law",
+    "range": "principle",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 271
   },
   {
     "from": "abstract",
@@ -18001,7 +18334,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 275
+    "id": 272
   },
   {
     "from": "abstract",
@@ -18025,7 +18358,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 276
+    "id": 273
   },
   {
     "from": "generalization",
@@ -18049,7 +18382,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 277
+    "id": 274
   },
   {
     "from": "methodological approach",
@@ -18073,7 +18406,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 278
+    "id": 275
   },
   {
     "from": "abstract",
@@ -18097,7 +18430,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 279
+    "id": 276
   },
   {
     "from": "methodological approach",
@@ -18121,7 +18454,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 280
+    "id": 277
   },
   {
     "from": "entity definition method",
@@ -18145,7 +18478,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 281
+    "id": 278
   },
   {
     "from": "abstract",
@@ -18169,7 +18502,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 282
+    "id": 279
   },
   {
     "from": "direct ground",
@@ -18193,7 +18526,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 283
+    "id": 280
   },
   {
     "from": "abstract",
@@ -18217,7 +18550,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 284
+    "id": 281
   },
   {
     "from": "research",
@@ -18241,7 +18574,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 285
+    "id": 282
   },
   {
     "from": "concrete",
@@ -18265,7 +18598,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 286
+    "id": 283
   },
   {
     "from": "event",
@@ -18289,7 +18622,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 287
+    "id": 284
   },
   {
     "from": "phenomenon",
@@ -18313,7 +18646,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 288
+    "id": 285
   },
   {
     "from": "entity definition method",
@@ -18337,7 +18670,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 289
+    "id": 286
   },
   {
     "from": "extensional definition",
@@ -18361,7 +18694,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 290
+    "id": 287
   },
   {
     "from": "logical error",
@@ -18385,7 +18718,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 291
+    "id": 288
   },
   {
     "from": "abstract",
@@ -18409,7 +18742,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 292
+    "id": 289
   },
   {
     "from": "conceptual framework",
@@ -18433,7 +18766,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 293
+    "id": 290
   },
   {
     "from": "stipulative definition",
@@ -18457,7 +18790,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 294
+    "id": 291
   },
   {
     "from": "deduction error",
@@ -18481,7 +18814,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 295
+    "id": 292
   },
   {
     "from": "concrete",
@@ -18505,7 +18838,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 296
+    "id": 293
   },
   {
     "from": "descriptive definition",
@@ -18529,7 +18862,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 297
+    "id": 294
   },
   {
     "from": "abstract",
@@ -18553,7 +18886,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 298
+    "id": 295
   },
   {
     "from": "proposition",
@@ -18577,7 +18910,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 299
+    "id": 296
   },
   {
     "from": "abstract",
@@ -18601,7 +18934,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 300
+    "id": 297
   },
   {
     "from": "abstract",
@@ -18625,7 +18958,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 301
+    "id": 298
   },
   {
     "from": "proposition",
@@ -18649,7 +18982,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 302
+    "id": 299
   },
   {
     "from": "occurrence",
@@ -18673,7 +19006,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 303
+    "id": 300
   },
   {
     "from": "abstract",
@@ -18697,7 +19030,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 304
+    "id": 301
   },
   {
     "from": "methodological approach",
@@ -18721,7 +19054,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 305
+    "id": 302
   },
   {
     "from": "abstract",
@@ -18745,7 +19078,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 306
+    "id": 303
   },
   {
     "from": "argument",
@@ -18769,7 +19102,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 307
+    "id": 304
   },
   {
     "from": "abstract",
@@ -18793,7 +19126,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 308
+    "id": 305
   },
   {
     "from": "abstract",
@@ -18817,7 +19150,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 309
+    "id": 306
   },
   {
     "from": "argument",
@@ -18841,7 +19174,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 310
+    "id": 307
   },
   {
     "from": "system",
@@ -18865,7 +19198,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 311
+    "id": 308
   },
   {
     "from": "abstract",
@@ -18889,7 +19222,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 312
+    "id": 309
   },
   {
     "from": "abstract",
@@ -18913,7 +19246,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 313
+    "id": 310
   },
   {
     "from": "argument",
@@ -18937,7 +19270,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 314
+    "id": 311
   },
   {
     "from": "system",
@@ -18961,7 +19294,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 315
+    "id": 312
   },
   {
     "from": "abstract",
@@ -18985,7 +19318,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 316
+    "id": 313
   },
   {
     "from": "proposition",
@@ -19009,7 +19342,31 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 317
+    "id": 314
+  },
+  {
+    "from": "principle",
+    "to": "razor",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "razor",
+    "range": "principle",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 315
   },
   {
     "from": "entity definition method",
@@ -19033,7 +19390,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 318
+    "id": 316
   },
   {
     "from": "intensional definition",
@@ -19057,7 +19414,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 319
+    "id": 317
   },
   {
     "from": "abstract",
@@ -19081,7 +19438,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 320
+    "id": 318
   },
   {
     "from": "deductive explanation of law",
@@ -19105,7 +19462,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 321
+    "id": 319
   },
   {
     "from": "abstract",
@@ -19129,7 +19486,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 322
+    "id": 320
   },
   {
     "from": "methodological approach",
@@ -19153,7 +19510,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 323
+    "id": 321
   },
   {
     "from": "abstract",
@@ -19177,7 +19534,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 324
+    "id": 322
   },
   {
     "from": "context",
@@ -19201,7 +19558,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 325
+    "id": 323
   },
   {
     "from": "abstract",
@@ -19225,7 +19582,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 326
+    "id": 324
   },
   {
     "from": "system",
@@ -19249,7 +19606,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 327
+    "id": 325
   },
   {
     "from": "abstract",
@@ -19273,7 +19630,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 328
+    "id": 326
   },
   {
     "from": "abstract",
@@ -19297,7 +19654,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 329
+    "id": 327
   },
   {
     "from": "inference principle",
@@ -19321,7 +19678,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 330
+    "id": 328
   },
   {
     "from": "rule",
@@ -19345,7 +19702,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 331
+    "id": 329
   },
   {
     "from": "abstract",
@@ -19369,7 +19726,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 332
+    "id": 330
   },
   {
     "from": "hypothesis",
@@ -19393,7 +19750,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 333
+    "id": 331
   },
   {
     "from": "methodological approach",
@@ -19417,7 +19774,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 334
+    "id": 332
   },
   {
     "from": "abstract",
@@ -19441,7 +19798,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 335
+    "id": 333
   },
   {
     "from": "direct ground",
@@ -19465,7 +19822,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 336
+    "id": 334
   },
   {
     "from": "induction error",
@@ -19489,7 +19846,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 337
+    "id": 335
   },
   {
     "from": "abstract",
@@ -19513,7 +19870,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 338
+    "id": 336
   },
   {
     "from": "logical error",
@@ -19537,7 +19894,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 339
+    "id": 337
   },
   {
     "from": "abstract",
@@ -19561,7 +19918,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 340
+    "id": 338
   },
   {
     "from": "attribute",
@@ -19585,7 +19942,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 341
+    "id": 339
   },
   {
     "from": "abstract",
@@ -19609,7 +19966,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 342
+    "id": 340
   },
   {
     "from": "abstract",
@@ -19633,7 +19990,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 343
+    "id": 341
   },
   {
     "from": "attribute",
@@ -19657,7 +20014,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 344
+    "id": 342
   },
   {
     "from": "abstract",
@@ -19681,7 +20038,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 345
+    "id": 343
   },
   {
     "from": "nominal definition",
@@ -19705,7 +20062,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 346
+    "id": 344
   },
   {
     "from": "abstract",
@@ -19729,7 +20086,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 347
+    "id": 345
   },
   {
     "from": "attribute",
@@ -19753,7 +20110,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 348
+    "id": 346
   },
   {
     "from": "nominal definition",
@@ -19777,7 +20134,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 349
+    "id": 347
   },
   {
     "from": "abstract",
@@ -19801,7 +20158,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 350
+    "id": 348
   },
   {
     "from": "methodological approach",
@@ -19825,7 +20182,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 351
+    "id": 349
   },
   {
     "from": "abstract",
@@ -19849,7 +20206,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 352
+    "id": 350
   },
   {
     "from": "abstract",
@@ -19873,7 +20230,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 353
+    "id": 351
   },
   {
     "from": "abstract",
@@ -19897,7 +20254,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 354
+    "id": 352
   },
   {
     "from": "proposition",
@@ -19921,7 +20278,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 355
+    "id": 353
   },
   {
     "from": "entity definition method",
@@ -19945,7 +20302,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 356
+    "id": 354
   },
   {
     "from": "abstract",
@@ -19969,7 +20326,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 357
+    "id": 355
   },
   {
     "from": "conceptual system",
@@ -19993,7 +20350,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 358
+    "id": 356
   },
   {
     "from": "abstract",
@@ -20017,7 +20374,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 359
+    "id": 357
   },
   {
     "from": "proposition",
@@ -20041,7 +20398,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 360
+    "id": 358
   },
   {
     "from": "abstract",
@@ -20065,7 +20422,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 361
+    "id": 359
   },
   {
     "from": "attribute",
@@ -20089,7 +20446,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 362
+    "id": 360
   },
   {
     "from": "attribute",
@@ -20113,7 +20470,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 363
+    "id": 361
   },
   {
     "from": "abstract",
@@ -20137,7 +20494,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 364
+    "id": 362
   },
   {
     "from": "deductive explanation of law",
@@ -20161,7 +20518,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 365
+    "id": 363
   },
   {
     "from": "abstract",
@@ -20185,10 +20542,10 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 366
+    "id": 364
   },
   {
-    "id": 367,
+    "id": 365,
     "from": "law",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -20215,7 +20572,7 @@
     "hidden": true
   },
   {
-    "id": 368,
+    "id": 366,
     "from": "proof",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -20242,7 +20599,7 @@
     "hidden": true
   },
   {
-    "id": 369,
+    "id": 367,
     "from": "methodological approach",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -20269,7 +20626,7 @@
     "hidden": true
   },
   {
-    "id": 370,
+    "id": 368,
     "from": "concern",
     "to": "hypothesis",
     "label": "concernHasHypothesis",
@@ -20296,7 +20653,7 @@
     "hidden": true
   },
   {
-    "id": 371,
+    "id": 369,
     "from": "concern",
     "to": "argument",
     "label": "concernIsExpressedAs",
@@ -20323,7 +20680,7 @@
     "hidden": true
   },
   {
-    "id": 372,
+    "id": 370,
     "from": "proposition",
     "to": "fact",
     "label": "correspondsTo",
@@ -20350,7 +20707,7 @@
     "hidden": true
   },
   {
-    "id": 373,
+    "id": 371,
     "from": "concern",
     "to": "problem",
     "label": "escalates",
@@ -20377,7 +20734,7 @@
     "hidden": true
   },
   {
-    "id": 374,
+    "id": 372,
     "from": "general statement",
     "to": "law",
     "label": "establishedAsLaw",
@@ -20404,7 +20761,7 @@
     "hidden": true
   },
   {
-    "id": 375,
+    "id": 373,
     "from": "theory",
     "to": "phenomenon",
     "label": "explains",
@@ -20413,6 +20770,60 @@
       "ru": "explains"
     },
     "domain": "theory",
+    "range": "phenomenon",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 374,
+    "from": "theory",
+    "to": "law",
+    "label": "explains",
+    "labels": {
+      "en": "explains",
+      "ru": "explains"
+    },
+    "domain": "theory",
+    "range": "law",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 375,
+    "from": "hypothesis",
+    "to": "phenomenon",
+    "label": "explains",
+    "labels": {
+      "en": "explains",
+      "ru": "explains"
+    },
+    "domain": "hypothesis",
     "range": "phenomenon",
     "color": {
       "color": "#AAAAAA"
@@ -20432,14 +20843,14 @@
   },
   {
     "id": 376,
-    "from": "theory",
+    "from": "hypothesis",
     "to": "law",
     "label": "explains",
     "labels": {
       "en": "explains",
       "ru": "explains"
     },
-    "domain": "theory",
+    "domain": "hypothesis",
     "range": "law",
     "color": {
       "color": "#AAAAAA"
@@ -20459,60 +20870,6 @@
   },
   {
     "id": 377,
-    "from": "hypothesis",
-    "to": "phenomenon",
-    "label": "explains",
-    "labels": {
-      "en": "explains",
-      "ru": "explains"
-    },
-    "domain": "hypothesis",
-    "range": "phenomenon",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 378,
-    "from": "hypothesis",
-    "to": "law",
-    "label": "explains",
-    "labels": {
-      "en": "explains",
-      "ru": "explains"
-    },
-    "domain": "hypothesis",
-    "range": "law",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 379,
     "from": "induction law",
     "to": "law",
     "label": "generalizes",
@@ -20539,7 +20896,7 @@
     "hidden": true
   },
   {
-    "id": 380,
+    "id": 378,
     "from": "fact",
     "to": "proposition",
     "label": "correspondsTo",
@@ -20566,7 +20923,7 @@
     "hidden": true
   },
   {
-    "id": 381,
+    "id": 379,
     "from": "argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -20593,7 +20950,7 @@
     "hidden": true
   },
   {
-    "id": 382,
+    "id": 380,
     "from": "problem",
     "to": "state",
     "label": "hasCurrentState",
@@ -20620,7 +20977,7 @@
     "hidden": true
   },
   {
-    "id": 383,
+    "id": 381,
     "from": "problem",
     "to": "state",
     "label": "hasDesiredState",
@@ -20647,7 +21004,7 @@
     "hidden": true
   },
   {
-    "id": 384,
+    "id": 382,
     "from": "proposition",
     "to": "epistemic support",
     "label": "hasEpistemicSupport",
@@ -20674,7 +21031,7 @@
     "hidden": true
   },
   {
-    "id": 385,
+    "id": 383,
     "from": "transformation",
     "to": "state",
     "label": "hasFinalState",
@@ -20701,7 +21058,7 @@
     "hidden": true
   },
   {
-    "id": 386,
+    "id": 384,
     "from": "transformation",
     "to": "state",
     "label": "hasInitialState",
@@ -20728,7 +21085,7 @@
     "hidden": true
   },
   {
-    "id": 387,
+    "id": 385,
     "from": "induction law",
     "to": "observation",
     "label": "hasObservation",
@@ -20755,7 +21112,7 @@
     "hidden": true
   },
   {
-    "id": 388,
+    "id": 386,
     "from": "argument",
     "to": "premise",
     "label": "hasPremise",
@@ -20782,7 +21139,7 @@
     "hidden": true
   },
   {
-    "id": 389,
+    "id": 387,
     "from": "quantified argument",
     "to": "quantified statement",
     "label": "hasQuantifiedStatement",
@@ -20809,7 +21166,7 @@
     "hidden": true
   },
   {
-    "id": 390,
+    "id": 388,
     "from": "research",
     "to": "entity",
     "label": "hasResearchResult",
@@ -20836,7 +21193,34 @@
     "hidden": true
   },
   {
-    "id": 391,
+    "id": 389,
+    "from": "problem",
+    "to": "solution",
+    "label": "solves",
+    "labels": {
+      "en": "solves",
+      "ru": "solves"
+    },
+    "domain": "problem",
+    "range": "solution",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 390,
     "from": "proposition",
     "to": "truth ground",
     "label": "hasTruthGround",
@@ -20863,7 +21247,7 @@
     "hidden": true
   },
   {
-    "id": 392,
+    "id": 391,
     "from": "proposition",
     "to": "truth status",
     "label": "hasTruth",
@@ -20890,7 +21274,7 @@
     "hidden": true
   },
   {
-    "id": 393,
+    "id": 392,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasFalsifyingObservation",
@@ -20917,7 +21301,7 @@
     "hidden": true
   },
   {
-    "id": 394,
+    "id": 393,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasObservation",
@@ -20944,7 +21328,7 @@
     "hidden": true
   },
   {
-    "id": 395,
+    "id": 394,
     "from": "hypothesis",
     "to": "law",
     "label": "hypothesisSupportsLaw",
@@ -20971,7 +21355,7 @@
     "hidden": true
   },
   {
-    "id": 396,
+    "id": 395,
     "from": "event",
     "to": "research",
     "label": "implements",
@@ -20998,7 +21382,7 @@
     "hidden": true
   },
   {
-    "id": 397,
+    "id": 396,
     "from": "formula",
     "to": "rule",
     "label": "isFormulaOf",
@@ -21025,7 +21409,7 @@
     "hidden": true
   },
   {
-    "id": 398,
+    "id": 397,
     "from": "formula",
     "to": "abstract",
     "label": "isFormulaOf",
@@ -21052,7 +21436,7 @@
     "hidden": true
   },
   {
-    "id": 399,
+    "id": 398,
     "from": "invariant attribute",
     "to": "transformation",
     "label": "isPreservedUnder",
@@ -21079,7 +21463,7 @@
     "hidden": true
   },
   {
-    "id": 400,
+    "id": 399,
     "from": "premise",
     "to": "observation",
     "label": "isPropositionalFormulationOf",
@@ -21106,7 +21490,7 @@
     "hidden": true
   },
   {
-    "id": 401,
+    "id": 400,
     "from": "symmetry attribute",
     "to": "transformation",
     "label": "isSelfMappingUnder",
@@ -21133,7 +21517,7 @@
     "hidden": true
   },
   {
-    "id": 402,
+    "id": 401,
     "from": "concern",
     "to": "problem",
     "label": "notEscalates",
@@ -21160,7 +21544,7 @@
     "hidden": true
   },
   {
-    "id": 403,
+    "id": 402,
     "from": "observation",
     "to": "phenomenon",
     "label": "observes",
@@ -21187,7 +21571,7 @@
     "hidden": true
   },
   {
-    "id": 404,
+    "id": 403,
     "from": "instruction",
     "to": "process",
     "label": "prescribes",
@@ -21214,7 +21598,7 @@
     "hidden": true
   },
   {
-    "id": 405,
+    "id": 404,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
@@ -21241,7 +21625,7 @@
     "hidden": true
   },
   {
-    "id": 406,
+    "id": 405,
     "from": "concrete fact",
     "to": "fact",
     "label": "realizes",
@@ -21251,6 +21635,33 @@
     },
     "domain": "concrete fact",
     "range": "fact",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 406,
+    "from": "solution",
+    "to": "problem",
+    "label": "solves",
+    "labels": {
+      "en": "solves",
+      "ru": "solves"
+    },
+    "domain": "solution",
+    "range": "problem",
     "color": {
       "color": "#AAAAAA"
     },
