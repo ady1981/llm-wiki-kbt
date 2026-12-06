@@ -1,0 +1,451 @@
+- name: stock-heavy portfolio
+  kind: entity
+  schema: entity_schema
+  definition: An investment strategy that allocates most of a portfolio to stocks, seeking a higher expected return at the cost of higher risk
+  description: |
+    - A strategy class, not a particular portfolio
+    - The alternative that gains expected return and loses safety in the trade-off
+  essentialAttributes:
+    canonicalInstanceName: stock-heavy portfolio
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      stock-heavy portfolio: genus differentia definition
+
+- name: bond-heavy portfolio
+  kind: entity
+  schema: entity_schema
+  definition: An investment strategy that allocates most of a portfolio to bonds, seeking lower risk at the cost of lower expected return
+  description: |
+    - A strategy class, not a particular portfolio
+    - The alternative that gains safety and loses expected return in the trade-off
+  essentialAttributes:
+    canonicalInstanceName: bond-heavy portfolio
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      bond-heavy portfolio: genus differentia definition
+
+- name: stock-heavy portfolio subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - stock-heavy portfolio
+  range:
+    - abstract
+  superclass:
+    - abstract
+
+- name: bond-heavy portfolio subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - bond-heavy portfolio
+  range:
+    - abstract
+  superclass:
+    - abstract
+
+- name: investment risk-return trade-off
+  kind: entity
+  schema: entity_schema
+  definition: The trade-off between expected return and risk in allocating a retirement portfolio between stock-heavy and bond-heavy strategies
+  description: |
+    - A retirement allocation decision: higher expected return is available only by accepting higher risk
+  essentialAttributes:
+    canonicalInstanceName: investment risk-return trade-off
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      investment risk-return trade-off: genus differentia definition
+
+- name: investment risk-return trade-off instanceOf trade-off
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - trade-off
+
+- name: expected return
+  kind: entity
+  schema: entity_schema
+  definition: The expected return attribute of an investment, used as a criterion in the risk-return trade-off
+  description: |
+    - A feature that the stock-heavy strategy improves relative to the bond-heavy strategy
+    - A criterion on which the alternatives are compared
+  essentialAttributes:
+    canonicalInstanceName: expected return
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      expected return: genus differentia definition
+
+- name: expected return instanceOf attribute
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - expected return
+  range:
+    - attribute
+
+- name: expected return instanceOf evaluation criteria
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - expected return
+  range:
+    - evaluation criteria
+
+- name: risk
+  kind: entity
+  schema: entity_schema
+  definition: The risk attribute of an investment, used as a criterion in the risk-return trade-off
+  description: |
+    - A feature that the stock-heavy strategy worsens relative to the bond-heavy strategy
+    - A criterion on which the alternatives are compared
+  essentialAttributes:
+    canonicalInstanceName: risk
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      risk: genus differentia definition
+
+- name: risk instanceOf attribute
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - risk
+  range:
+    - attribute
+
+- name: risk instanceOf evaluation criteria
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - risk
+  range:
+    - evaluation criteria
+
+- name: retirement income
+  kind: entity
+  schema: entity_schema
+  definition: The purpose of sustaining income through retirement, relative to which the portfolio trade-off is assessed
+  description: |
+    - The goal that determines why expected return matters in this trade-off
+  essentialAttributes:
+    canonicalInstanceName: retirement income
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      retirement income: genus differentia definition
+
+- name: retirement income instanceOf purpose of consideration
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - retirement income
+  range:
+    - purpose of consideration
+
+- name: low-interest-rate market
+  kind: entity
+  schema: entity_schema
+  definition: A market context in which low interest rates make bond returns less attractive and raise the relative value of stock returns
+  description: |
+    - The circumstances that make the alternatives incompatible in the relevant way
+  essentialAttributes:
+    canonicalInstanceName: low-interest-rate market
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      low-interest-rate market: genus differentia definition
+
+- name: low-interest-rate market instanceOf context
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - low-interest-rate market
+  range:
+    - context
+
+- name: forgone bond return
+  kind: entity
+  schema: entity_schema
+  definition: The extrinsic value of the bond return given up by choosing the stock-heavy strategy
+  description: |
+    - The opportunity cost of the choice, not a feature of the chosen strategy
+  essentialAttributes:
+    canonicalInstanceName: forgone bond return
+  meta:
+    entityNamespace: meta
+  accidentalAttributes:
+    definitionMethodStack:
+      forgone bond return: genus differentia definition
+
+- name: forgone bond return instanceOf extrinsic value
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - forgone bond return
+  range:
+    - extrinsic value
+
+- name: financial security
+  kind: entity
+  schema: entity_schema
+  definition: The intrinsic value of financial security, realized to a greater degree by the bond-heavy strategy
+  description: |
+    - A value at stake in the trade-off, not a feature measured by it
+  essentialAttributes:
+    canonicalInstanceName: financial security
+  meta:
+    entityNamespace: meta
+  accidentalAttributes:
+    definitionMethodStack:
+      financial security: genus differentia definition
+
+- name: financial security instanceOf intrinsic value
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - financial security
+  range:
+    - intrinsic value
+
+- name: wealth
+  kind: entity
+  schema: entity_schema
+  definition: The extrinsic value of wealth, realized to a greater degree by the stock-heavy strategy
+  description: |
+    - A value at stake in the trade-off, not a feature measured by it
+  essentialAttributes:
+    canonicalInstanceName: wealth
+  meta:
+    entityNamespace: meta
+  accidentalAttributes:
+    definitionMethodStack:
+      wealth: genus differentia definition
+
+- name: wealth instanceOf extrinsic value
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - wealth
+  range:
+    - extrinsic value
+
+- name: cost-benefit analysis
+  kind: entity
+  schema: entity_schema
+  definition: A methodological approach that compares the expected benefits and costs of alternatives
+  description: |
+    - The method used to analyze the portfolio trade-off
+  essentialAttributes:
+    canonicalInstanceName: cost-benefit analysis
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      cost-benefit analysis: genus differentia definition
+
+- name: cost-benefit analysis instanceOf methodological approach
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - cost-benefit analysis
+  range:
+    - methodological approach
+
+- name: balanced portfolio
+  kind: entity
+  schema: entity_schema
+  definition: A portfolio allocation that balances expected return and risk, chosen as the solution to the trade-off
+  description: |
+    - The chosen balance; the risk loss is accepted rather than eliminated
+  essentialAttributes:
+    canonicalInstanceName: balanced portfolio
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      balanced portfolio: genus differentia definition
+
+- name: balanced portfolio instanceOf solution
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - balanced portfolio
+  range:
+    - solution
+
+- name: undecided allocation
+  kind: entity
+  schema: entity_schema
+  definition: The current state in which the retirement portfolio allocation is undecided
+  description: |
+    - The current-state pole of the trade-off
+  essentialAttributes:
+    canonicalInstanceName: undecided allocation
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      undecided allocation: genus differentia definition
+
+- name: undecided allocation instanceOf state
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - undecided allocation
+  range:
+    - state
+
+- name: balanced allocation
+  kind: entity
+  schema: entity_schema
+  definition: The desired state in which the retirement portfolio allocation is balanced between expected return and risk
+  description: |
+    - The desired-state pole of the trade-off
+  essentialAttributes:
+    canonicalInstanceName: balanced allocation
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      balanced allocation: genus differentia definition
+
+- name: balanced allocation instanceOf state
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - balanced allocation
+  range:
+    - state
+
+- name: investment risk-return trade-off tradeOffAlternative stock-heavy portfolio
+  kind: relation
+  schema: tradeOffAlternative_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - stock-heavy portfolio
+
+- name: investment risk-return trade-off tradeOffAlternative bond-heavy portfolio
+  kind: relation
+  schema: tradeOffAlternative_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - bond-heavy portfolio
+
+- name: investment risk-return trade-off tradeOffCriterion expected return
+  kind: relation
+  schema: tradeOffCriterion_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - expected return
+
+- name: investment risk-return trade-off tradeOffCriterion risk
+  kind: relation
+  schema: tradeOffCriterion_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - risk
+
+- name: investment risk-return trade-off tradeOffGain expected return
+  kind: relation
+  schema: tradeOffGain_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - expected return
+
+- name: investment risk-return trade-off tradeOffLoss risk
+  kind: relation
+  schema: tradeOffLoss_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - risk
+
+- name: investment risk-return trade-off tradeOffOpportunityCost forgone bond return
+  kind: relation
+  schema: tradeOffOpportunityCost_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - forgone bond return
+
+- name: investment risk-return trade-off tradeOffWeighsValue financial security
+  kind: relation
+  schema: tradeOffWeighsValue_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - financial security
+
+- name: investment risk-return trade-off tradeOffWeighsValue wealth
+  kind: relation
+  schema: tradeOffWeighsValue_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - wealth
+
+- name: investment risk-return trade-off tradeOffPurpose retirement income
+  kind: relation
+  schema: tradeOffPurpose_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - retirement income
+
+- name: investment risk-return trade-off tradeOffContext low-interest-rate market
+  kind: relation
+  schema: tradeOffContext_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - low-interest-rate market
+
+- name: investment risk-return trade-off tradeOffAnalyzedBy cost-benefit analysis
+  kind: relation
+  schema: tradeOffAnalyzedBy_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - cost-benefit analysis
+
+- name: investment risk-return trade-off hasSolution balanced portfolio
+  kind: relation
+  schema: hasSolution_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - balanced portfolio
+
+- name: investment risk-return trade-off hasCurrentState undecided allocation
+  kind: relation
+  schema: hasCurrentState_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - undecided allocation
+
+- name: investment risk-return trade-off hasDesiredState balanced allocation
+  kind: relation
+  schema: hasDesiredState_schema
+  domain:
+    - investment risk-return trade-off
+  range:
+    - balanced allocation

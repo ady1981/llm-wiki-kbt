@@ -665,3 +665,157 @@
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
+- name: tradeOffAlternative_schema
+  extends: relation_schema
+  description: |
+    - Describes an alternative available in a trade-off: one of the options among which the choice is made
+    - A trade-off requires at least two alternatives; each alternative is a possible option whose selection yields a different balance of gains and losses
+    - An alternative may be a class (a strategy or policy) or an instance (a specific option); it is not a part of the trade-off, but an option the trade-off ranges over
+  domain:
+  - trade-off
+  range:
+  - entity
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: tradeOffCriterion_schema
+  extends: relation_schema
+  description: |
+    - Describes a criterion against which the alternatives of a trade-off are compared and along which gains and losses are measured
+    - A trade-off is defined relative to at least one criterion: without a criterion there is no dimension on which one alternative can be better and another worse
+    - The criterion is a dimension of comparison, not a part of the trade-off
+  domain:
+  - trade-off
+  range:
+  - evaluation criteria
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: tradeOffGain_schema
+  extends: relation_schema
+  description: |
+    - Describes a feature that the preferred alternative improves: the attribute whose value is increased in the trade-off
+    - A gain is always paired with a loss in another feature; the pair is what makes the situation a trade-off rather than a pure improvement
+    - The gained feature is an attribute, not an alternative: the alternative is the option selected, while the gain is the respect in which it is better
+  domain:
+  - trade-off
+  range:
+  - attribute
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: tradeOffLoss_schema
+  extends: relation_schema
+  description: |
+    - Describes a feature that the preferred alternative worsens: the attribute whose value is decreased or given up in the trade-off
+    - A loss is always paired with a gain in another feature; the pair is what makes the situation a trade-off rather than a pure loss
+    - The lost feature is an attribute, not an alternative: the alternative is the option not selected, while the loss is the respect in which the chosen alternative is worse
+  domain:
+  - trade-off
+  range:
+  - attribute
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: tradeOffOpportunityCost_schema
+  extends: relation_schema
+  description: |
+    - Describes the opportunity cost of a trade-off: the value of the most preferred alternative that is given up
+    - Opportunity cost is an extrinsic (instrumental) value: it is the worth of the forgone option as a means to the end the decision serves
+    - Distinct from a loss: a loss is a decrease in a feature of the chosen alternative, while opportunity cost is the value of the alternative not chosen
+  domain:
+  - trade-off
+  range:
+  - extrinsic value
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: true
+  isInverseFunctional: false
+  aggregationType: union
+- name: tradeOffWeighsValue_schema
+  extends: relation_schema
+  description: |
+    - Describes a value that a trade-off weighs: an intrinsic or extrinsic value realized to different degrees by the alternatives
+    - A trade-off is axiologically significant: it forces a choice among values, not merely among features; the features are valued because they realize these values
+    - The relation records that the value is at stake in the trade-off, not which value is preferred
+  domain:
+  - trade-off
+  range:
+  - intrinsic value
+  - extrinsic value
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: tradeOffPurpose_schema
+  extends: relation_schema
+  description: |
+    - Describes the purpose relative to which a trade-off is defined: the goal that determines which features count as gains and which as losses
+    - The same pair of alternatives can be a trade-off under one purpose and a free choice under another; the purpose supplies the criterion of relevance
+    - The purpose is not a part of the trade-off; the trade-off is defined relative to it
+  domain:
+  - trade-off
+  range:
+  - purpose of consideration
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: tradeOffContext_schema
+  extends: relation_schema
+  description: |
+    - Describes the context in which a trade-off holds: the circumstances that make the alternatives incompatible and fix what counts as a gain or loss
+    - The same alternatives may not be a trade-off in another context; the context supplies the constraints and the relevant features
+    - The context is not a part of the trade-off; the trade-off holds within it
+  domain:
+  - trade-off
+  range:
+  - context
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: tradeOffAnalyzedBy_schema
+  extends: relation_schema
+  description: |
+    - Describes a methodological approach by which a trade-off is analyzed, such as a comparison of alternatives against criteria or a cost-benefit analysis
+    - The approach does not constitute the trade-off; it is a method for evaluating it
+    - The relation is optional: a trade-off can be faced without an explicit analysis
+  domain:
+  - trade-off
+  range:
+  - methodological approach
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union

@@ -1,0 +1,65 @@
+# Example from Chapter V of the 1954 textbook (disjunctive judgments by the
+# exclusivity of their predicates): «Тела находятся в твёрдом или в жидком,
+# или в газообразном состоянии» is exclusive-disjunctive; «Капиталисты
+# обогащаются или путём увеличения рабочего дня рабочих, или путём понижения
+# заработной платы, или путём введения новых, более усовершенствованных
+# орудий производства» is conjunctive-disjunctive; instances of
+# `exclusive-disjunctive judgment` and `conjunctive-disjunctive judgment`.
+
+- name: bodies are solid or liquid or gaseous judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The disjunctive judgment «Тела находятся в твёрдом или в жидком, или в газообразном состоянии» — the textbook''s example of an exclusive-disjunctive judgment: its predicates are incompatible concepts.'
+  description: |
+    - The physical states exclude one another, and their sum exhausts the extension of the subject
+    - The conjunction «или» here has a separating meaning
+  essentialAttributes:
+    canonicalInstanceName: bodies are solid or liquid or gaseous judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Примером разделительного суждения может быть следующее: «Тела находятся в твёрдом или в жидком, или в газообразном состоянии»."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md
+          lineNumber: 1224
+  accidentalAttributes:
+    definitionMethodStack:
+      bodies are solid or liquid or gaseous judgment: descriptive definition
+
+- name: bodies are solid or liquid or gaseous judgment instanceOf exclusive-disjunctive judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - bodies are solid or liquid or gaseous judgment
+  range:
+    - exclusive-disjunctive judgment
+
+- name: capitalists enrich by lengthening the working day or lowering wages or new machinery judgment
+  kind: entity
+  schema: NSEntity_schema
+  definition: 'The disjunctive judgment «Капиталисты обогащаются или путём увеличения рабочего дня рабочих, или путём понижения заработной платы, или путём введения новых, более усовершенствованных орудий производства» — the textbook''s example of a conjunctive-disjunctive judgment: its predicates do not exclude one another.'
+  description: |
+    - All the factors named in the predicates may act jointly, so the alternatives do not exclude one another
+    - The textbook notes that language cannot mark this difference: «или» serves both kinds of judgment
+  essentialAttributes:
+    canonicalInstanceName: capitalists enrich by lengthening the working day or lowering wages or new machinery judgment
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "В данном суждении сказуемые не исключают друг друга, так как все факторы, о которых говорится в сказуемых суждения, могут действовать совместно. Суждения такого вида называются **соединительно-разделительными.**"
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md
+          lineNumber: 1252
+  accidentalAttributes:
+    definitionMethodStack:
+      capitalists enrich by lengthening the working day or lowering wages or new machinery judgment: descriptive definition
+
+- name: capitalists enrich by lengthening the working day or lowering wages or new machinery judgment instanceOf conjunctive-disjunctive judgment
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - capitalists enrich by lengthening the working day or lowering wages or new machinery judgment
+  range:
+    - conjunctive-disjunctive judgment

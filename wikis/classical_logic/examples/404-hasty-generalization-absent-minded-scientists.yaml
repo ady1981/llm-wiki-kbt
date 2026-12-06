@@ -1,0 +1,33 @@
+# Example from Chapter IX of the 1954 textbook (hasty generalization): the
+# classifications «все учёные — рассеянные» and «все способные — лентяи» are
+# drawn from few facts or from inessential features; instance of
+# `hasty generalization`.
+
+- name: all scholars are absent-minded generalization
+  kind: entity
+  schema: NSEntity_schema
+  definition: The generalization «все учёные — рассеянные» — the textbook's example of a hasty generalization, a conclusion drawn from few facts or from inessential features.
+  description: |
+    - The error is linked to the misuse of incomplete induction rather than to the content of the premise
+    - A single observed case of absent-mindedness in a scholar does not support a conclusion about all scholars
+  essentialAttributes:
+    canonicalInstanceName: all scholars are absent-minded generalization
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "К поспешным обобщениям относятся такие, например, утверждения, что «все учёные — рассеянные», «все способные — лентяи» и т. п."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md
+          lineNumber: 2884
+  accidentalAttributes:
+    definitionMethodStack:
+      all scholars are absent-minded generalization: descriptive definition
+
+- name: all scholars are absent-minded generalization instanceOf hasty generalization
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - all scholars are absent-minded generalization
+  range:
+    - hasty generalization

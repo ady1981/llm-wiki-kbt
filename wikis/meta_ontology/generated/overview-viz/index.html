@@ -122,6 +122,15 @@
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="proves"> <span style="color:#AAAAAA" data-rel-label="proves">proves</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="realizes"> <span style="color:#AAAAAA" data-rel-label="realizes">realizes</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="solves"> <span style="color:#AAAAAA" data-rel-label="solves">solves</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="tradeOffAlternative"> <span style="color:#AAAAAA" data-rel-label="tradeOffAlternative">tradeOffAlternative</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="tradeOffAnalyzedBy"> <span style="color:#AAAAAA" data-rel-label="tradeOffAnalyzedBy">tradeOffAnalyzedBy</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="tradeOffContext"> <span style="color:#AAAAAA" data-rel-label="tradeOffContext">tradeOffContext</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="tradeOffCriterion"> <span style="color:#AAAAAA" data-rel-label="tradeOffCriterion">tradeOffCriterion</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="tradeOffGain"> <span style="color:#AAAAAA" data-rel-label="tradeOffGain">tradeOffGain</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="tradeOffLoss"> <span style="color:#AAAAAA" data-rel-label="tradeOffLoss">tradeOffLoss</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="tradeOffOpportunityCost"> <span style="color:#AAAAAA" data-rel-label="tradeOffOpportunityCost">tradeOffOpportunityCost</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="tradeOffPurpose"> <span style="color:#AAAAAA" data-rel-label="tradeOffPurpose">tradeOffPurpose</span></label>
+<label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="tradeOffWeighsValue"> <span style="color:#AAAAAA" data-rel-label="tradeOffWeighsValue">tradeOffWeighsValue</span></label>
 <label style="margin-right:10px;"><input type="checkbox" checked data-possible-rel="transforms"> <span style="color:#AAAAAA" data-rel-label="transforms">transforms</span></label>
 </div>
             </div>
@@ -143,10 +152,10 @@
     <script>
         const UI_TEXT = {"en": {"title": "Meta-Ontology Graph", "tabOverview": "Overview", "tabEntity": "Entity", "nodes": "Nodes", "edges": "Edges", "search": "Search", "searchPlaceholder": "Search entity...", "namespaces": "Entity Namespaces", "relationTypes": "Relation Types", "filterRelations": "Filter Relations", "possibleRelations": "Possible Relations", "shownOnFocus": "(shown on focus)", "showPossible": "Show possible relations", "possibleSchema": "possible (schema)", "markedIncorrect": "marked incorrect (is_correct: false)", "copySummary": "Copy summary", "entityHint": "Ctrl/Cmd+Click a node in the graph to view its details here.", "hint": "Ctrl/Cmd+Click a node → details", "focus": "Focus:", "clearFocus": "(click again to clear)", "possibleRelation": "possible relation", "possibleRelationPlural": "possible relations", "definition": "Definition", "description": "Description", "essentialAttributes": "Essential Attributes", "accidentalAttributes": "Accidental Attributes", "meta": "Meta", "essentialFeatures": "Essential Features", "outgoingRelations": "Outgoing Relations", "incomingRelations": "Incoming Relations", "schema": "Schema", "namespace": "Namespace", "subclasses": "Subclasses", "parts": "Parts", "instances": "Instances", "copied": "Copied!", "copyFailed": "Copy failed"}, "ru": {"title": "Граф мета-онтологии", "tabOverview": "Обзор", "tabEntity": "Сущность", "nodes": "Узлы", "edges": "Связи", "search": "Поиск", "searchPlaceholder": "Поиск сущности...", "namespaces": "Пространства имён сущностей", "relationTypes": "Типы отношений", "filterRelations": "Фильтр отношений", "possibleRelations": "Возможные отношения", "shownOnFocus": "(показываются при фокусе)", "showPossible": "Показывать возможные отношения", "possibleSchema": "возможное (схема)", "markedIncorrect": "помечено как неверное (is_correct: false)", "copySummary": "Копировать сводку", "entityHint": "Ctrl/Cmd+клик по узлу — подробности появятся здесь.", "hint": "Ctrl/Cmd+клик по узлу → подробности", "focus": "Фокус:", "clearFocus": "(кликните снова, чтобы сбросить)", "possibleRelation": "возможное отношение", "possibleRelationPlural": "возможных отношений", "definition": "Определение", "description": "Описание", "essentialAttributes": "Существенные признаки", "accidentalAttributes": "Случайные признаки", "meta": "Мета", "essentialFeatures": "Существенные признаки", "outgoingRelations": "Исходящие отношения", "incomingRelations": "Входящие отношения", "schema": "Схема", "namespace": "Пространство имён", "subclasses": "Подклассы", "parts": "Части", "instances": "Экземпляры", "copied": "Скопировано!", "copyFailed": "Не удалось скопировать"}};
         const REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "compositionallyPartOf": "compositionallyPartOf", "conceptuallyContainedIn": "conceptuallyContainedIn", "dependsOn": "dependsOn", "subclassOf": "subclassOf", "disjointWith": "disjointWith", "generalizes": "generalizes", "hypothesisHasObservation": "hypothesisHasObservation", "oppositeTo": "oppositeTo", "sameIdentityAs": "sameIdentityAs"};
-        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "concernHasHypothesis": "concernHasHypothesis", "concernIsExpressedAs": "concernIsExpressedAs", "correspondsTo": "correspondsTo", "escalates": "escalates", "establishedAsLaw": "establishedAsLaw", "explains": "explains", "generalizes": "generalizes", "hasConclusion": "hasConclusion", "hasCurrentState": "hasCurrentState", "hasDesiredState": "hasDesiredState", "hasEpistemicSupport": "hasEpistemicSupport", "hasFinalState": "hasFinalState", "hasInitialState": "hasInitialState", "hasObservation": "hasObservation", "hasPremise": "hasPremise", "hasQuantifiedStatement": "hasQuantifiedStatement", "hasResearchResult": "hasResearchResult", "solves": "solves", "hasTruthGround": "hasTruthGround", "hasTruth": "hasTruth", "hypothesisHasFalsifyingObservation": "hypothesisHasFalsifyingObservation", "hypothesisHasObservation": "hypothesisHasObservation", "hypothesisSupportsLaw": "hypothesisSupportsLaw", "implements": "implements", "isFormulaOf": "isFormulaOf", "isPreservedUnder": "isPreservedUnder", "isPropositionalFormulationOf": "isPropositionalFormulationOf", "isSelfMappingUnder": "isSelfMappingUnder", "notEscalates": "notEscalates", "observes": "observes", "prescribes": "prescribes", "proves": "proves", "realizes": "realizes", "transforms": "transforms"};
+        const POSSIBLE_REL_LABEL_TRANSLATIONS = {"appliesInferencePrinciple": "appliesInferencePrinciple", "concernHasHypothesis": "concernHasHypothesis", "concernIsExpressedAs": "concernIsExpressedAs", "correspondsTo": "correspondsTo", "escalates": "escalates", "establishedAsLaw": "establishedAsLaw", "explains": "explains", "generalizes": "generalizes", "hasConclusion": "hasConclusion", "hasCurrentState": "hasCurrentState", "hasDesiredState": "hasDesiredState", "hasEpistemicSupport": "hasEpistemicSupport", "hasFinalState": "hasFinalState", "hasInitialState": "hasInitialState", "hasObservation": "hasObservation", "hasPremise": "hasPremise", "hasQuantifiedStatement": "hasQuantifiedStatement", "hasResearchResult": "hasResearchResult", "solves": "solves", "hasTruthGround": "hasTruthGround", "hasTruth": "hasTruth", "hypothesisHasFalsifyingObservation": "hypothesisHasFalsifyingObservation", "hypothesisHasObservation": "hypothesisHasObservation", "hypothesisSupportsLaw": "hypothesisSupportsLaw", "implements": "implements", "isFormulaOf": "isFormulaOf", "isPreservedUnder": "isPreservedUnder", "isPropositionalFormulationOf": "isPropositionalFormulationOf", "isSelfMappingUnder": "isSelfMappingUnder", "notEscalates": "notEscalates", "observes": "observes", "prescribes": "prescribes", "proves": "proves", "realizes": "realizes", "tradeOffAlternative": "tradeOffAlternative", "tradeOffAnalyzedBy": "tradeOffAnalyzedBy", "tradeOffContext": "tradeOffContext", "tradeOffCriterion": "tradeOffCriterion", "tradeOffGain": "tradeOffGain", "tradeOffLoss": "tradeOffLoss", "tradeOffOpportunityCost": "tradeOffOpportunityCost", "tradeOffPurpose": "tradeOffPurpose", "tradeOffWeighsValue": "tradeOffWeighsValue", "transforms": "transforms"};
         const REL_TYPE_LABELS = {"appliesInferencePrinciple": {"en": "appliesInferencePrinciple", "ru": "appliesInferencePrinciple"}, "compositionallyPartOf": {"en": "compositionallyPartOf", "ru": "compositionallyPartOf"}, "conceptuallyContainedIn": {"en": "conceptuallyContainedIn", "ru": "conceptuallyContainedIn"}, "dependsOn": {"en": "dependsOn", "ru": "dependsOn"}, "disjointWith": {"en": "disjointWith", "ru": "disjointWith"}, "generalizesOver": {"en": "generalizesOver", "ru": "generalizesOver"}, "hypothesisHasObservation": {"en": "hypothesisHasObservation", "ru": "hypothesisHasObservation"}, "oppositeTo": {"en": "oppositeTo", "ru": "oppositeTo"}, "sameIdentityAs": {"en": "sameIdentityAs", "ru": "sameIdentityAs"}, "subclassOf": {"en": "subclassOf", "ru": "subclassOf"}};
-        const NODE_COUNT = 170;
-        const EDGE_COUNT = 408;
+        const NODE_COUNT = 171;
+        const EDGE_COUNT = 419;
         const allNodes = [
   {
     "id": "ID attribute",
@@ -212,10 +221,10 @@
   },
   {
     "id": "abstract",
-    "label": "abstract(156)",
+    "label": "abstract(157)",
     "labels": {
-      "en": "abstract(156)",
-      "ru": "абстрактны(156)"
+      "en": "abstract(157)",
+      "ru": "абстрактны(157)"
     },
     "x": 0,
     "y": 150,
@@ -381,7 +390,7 @@
       "abstract -> conceptuallyContainedIn",
       "formula -> isFormulaOf"
     ],
-    "subclassCount": 156,
+    "subclassCount": 157,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -1199,7 +1208,9 @@
       "specific difference -> subclassOf",
       "symmetry attribute -> subclassOf",
       "truth status -> subclassOf",
-      "truth -> subclassOf"
+      "truth -> subclassOf",
+      "trade-off -> tradeOffGain",
+      "trade-off -> tradeOffLoss"
     ],
     "subclassCount": 12,
     "partCount": 0,
@@ -2075,7 +2086,7 @@
       "en": "concept sys(1)",
       "ru": "концепт. сис(1)"
     },
-    "x": 2600,
+    "x": 2800,
     "y": 450,
     "fixed": {
       "x": true,
@@ -2610,7 +2621,8 @@
       "subclassOf -> abstract"
     ],
     "relationsIn": [
-      "relational context -> subclassOf"
+      "relational context -> subclassOf",
+      "trade-off -> tradeOffContext"
     ],
     "subclassCount": 1,
     "partCount": 0,
@@ -3922,10 +3934,10 @@
   },
   {
     "id": "entity",
-    "label": "entity(169)",
+    "label": "entity(170)",
     "labels": {
-      "en": "entity(169)",
-      "ru": "сущность(169)"
+      "en": "entity(170)",
+      "ru": "сущность(170)"
     },
     "x": 0,
     "y": 0,
@@ -3991,9 +4003,10 @@
       "entity -> causes",
       "research -> hasResearchResult",
       "entity -> oppositeTo",
+      "trade-off -> tradeOffAlternative",
       "transformation -> transforms"
     ],
-    "subclassCount": 169,
+    "subclassCount": 170,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -4071,7 +4084,7 @@
       "en": "epistemic su(1)",
       "ru": "epistemic su(1)"
     },
-    "x": 2800,
+    "x": 3000,
     "y": 450,
     "fixed": {
       "x": true,
@@ -4138,7 +4151,7 @@
       "en": "ess attrib(1)",
       "ru": "сущ. призн(1)"
     },
-    "x": 3000,
+    "x": 3200,
     "y": 450,
     "fixed": {
       "x": true,
@@ -4259,7 +4272,8 @@
       "subclassOf -> abstract"
     ],
     "relationsIn": [
-      "perspective of consideration -> hasConceptualPart"
+      "perspective of consideration -> hasConceptualPart",
+      "trade-off -> tradeOffCriterion"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -4664,7 +4678,9 @@
       "subclassOf -> abstract"
     ],
     "relationsIn": [
-      "intrinsic value -> disjointWith"
+      "intrinsic value -> disjointWith",
+      "trade-off -> tradeOffOpportunityCost",
+      "trade-off -> tradeOffWeighsValue"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -6734,7 +6750,9 @@
       "disjointWith -> extrinsic value",
       "subclassOf -> abstract"
     ],
-    "relationsIn": [],
+    "relationsIn": [
+      "trade-off -> tradeOffWeighsValue"
+    ],
     "subclassCount": 0,
     "partCount": 0,
     "instanceCount": 0
@@ -7254,7 +7272,8 @@
       "progressive method -> subclassOf",
       "regressive method -> subclassOf",
       "scientific method -> subclassOf",
-      "synthetic method -> subclassOf"
+      "synthetic method -> subclassOf",
+      "trade-off -> tradeOffAnalyzedBy"
     ],
     "subclassCount": 40,
     "partCount": 1,
@@ -8508,10 +8527,10 @@
   },
   {
     "id": "problem",
-    "label": "problem(3)",
+    "label": "problem(4)",
     "labels": {
-      "en": "problem(3)",
-      "ru": "проблема(3)"
+      "en": "problem(4)",
+      "ru": "проблема(4)"
     },
     "x": 1400,
     "y": 300,
@@ -8574,7 +8593,7 @@
       "concern -> notEscalates",
       "solution -> solves"
     ],
-    "subclassCount": 3,
+    "subclassCount": 4,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -9059,7 +9078,8 @@
     ],
     "relationsIn": [
       "concern -> dependsOn",
-      "perspective of consideration -> hasConceptualPart"
+      "perspective of consideration -> hasConceptualPart",
+      "trade-off -> tradeOffPurpose"
     ],
     "subclassCount": 0,
     "partCount": 0,
@@ -10516,12 +10536,12 @@
   },
   {
     "id": "state gap",
-    "label": "state gap(1)",
+    "label": "state gap(2)",
     "labels": {
-      "en": "state gap(1)",
-      "ru": "разрыв состо(1)"
+      "en": "state gap(2)",
+      "ru": "разрыв состо(2)"
     },
-    "x": 3200,
+    "x": 2400,
     "y": 450,
     "fixed": {
       "x": true,
@@ -10584,9 +10604,10 @@
     "relationsIn": [
       "problem -> disjointUnionOf",
       "information lack -> disjointWith",
-      "defect -> subclassOf"
+      "defect -> subclassOf",
+      "trade-off -> subclassOf"
     ],
-    "subclassCount": 1,
+    "subclassCount": 2,
     "partCount": 0,
     "instanceCount": 0
   },
@@ -11347,6 +11368,115 @@
     "instanceCount": 0
   },
   {
+    "id": "trade-off",
+    "label": "trade-off(0)",
+    "labels": {
+      "en": "trade-off(0)",
+      "ru": "trade-off(0)"
+    },
+    "x": 5000,
+    "y": 600,
+    "fixed": {
+      "x": true,
+      "y": true
+    },
+    "color": {
+      "background": "#FF8C00",
+      "border": "#FF8C00",
+      "highlight": {
+        "background": "#FF8C00",
+        "border": "#000"
+      }
+    },
+    "shape": "box",
+    "font": {
+      "color": "#FFFFFF",
+      "size": 14
+    },
+    "margin": 10,
+    "schema": "tradeOff_schema",
+    "namespace": "research",
+    "names": {
+      "en": "trade-off",
+      "ru": "trade-off"
+    },
+    "definitions": {
+      "en": "A decision problem in which improving one desirable feature of an alternative requires worsening another desirable feature, so that the alternatives realize different balances of gain and loss.",
+      "ru": "A decision problem in which improving one desirable feature of an alternative requires worsening another desirable feature, so that the alternatives realize different balances of gain and loss."
+    },
+    "descriptions": {
+      "en": "- A trade-off is a situation, not the act of deciding: the decision is the act that resolves it\n- The incompatibility may be physical (space, time), economic (budget), or normative (conflicting values); the shared structure is that improving one desideratum worsens another\n- Examples: risk versus return in investment; speed versus memory in computing; warmth versus dexterity in clothing; cost versus quality in procurement\n- The theoretical description of a trade-off is the Pareto frontier: the alternatives that no other alternative dominates on all criteria\n- A trade-off is not a logical dilemma: a dilemma is an argument form with conditional alternatives, whereas a trade-off is a decision problem that a dilemma may represent",
+      "ru": "- A trade-off is a situation, not the act of deciding: the decision is the act that resolves it\n- The incompatibility may be physical (space, time), economic (budget), or normative (conflicting values); the shared structure is that improving one desideratum worsens another\n- Examples: risk versus return in investment; speed versus memory in computing; warmth versus dexterity in clothing; cost versus quality in procurement\n- The theoretical description of a trade-off is the Pareto frontier: the alternatives that no other alternative dominates on all criteria\n- A trade-off is not a logical dilemma: a dilemma is an argument form with conditional alternatives, whereas a trade-off is a decision problem that a dilemma may represent"
+    },
+    "essentialAttributes": {
+      "hasStateDiscrepancy": true,
+      "requestsInformation": false,
+      "involvesIncompatibleFeatures": true,
+      "requiresSacrifice": true,
+      "wikidataItemIDStack": {
+        "trade-off": {
+          "ID": "Q638123"
+        }
+      }
+    },
+    "accidentalAttributes": {
+      "definitionMethodStack": {
+        "trade-off": "genus differentia definition"
+      }
+    },
+    "meta": {
+      "entityNamespace": "research",
+      "sources": [
+        {
+          "passage": "A trade-off (or tradeoff) is a situational decision that involves diminishing or losing on quality, quantity, or property of a set or design in return for gains in other aspects.",
+          "reference": {
+            "linkType": "HRef",
+            "link": "https://en.wikipedia.org/wiki/Trade-off"
+          }
+        },
+        {
+          "passage": "The concept of a tradeoff suggests a tactical or strategic choice made with full comprehension of the advantages and disadvantages of each setup.",
+          "reference": {
+            "linkType": "HRef",
+            "link": "https://en.wikipedia.org/wiki/Trade-off"
+          }
+        },
+        {
+          "passage": "In economics a trade-off is expressed in terms of the opportunity cost of a particular choice, which is the loss of the most preferred alternative given up.",
+          "reference": {
+            "linkType": "HRef",
+            "link": "https://en.wikipedia.org/wiki/Trade-off"
+          }
+        },
+        {
+          "passage": "situation requiring choice of balance between desirable but incompatible features; a compromise in design or decision making",
+          "reference": {
+            "linkType": "HRef",
+            "link": "https://www.wikidata.org/wiki/Q638123"
+          }
+        }
+      ]
+    },
+    "essentialFeatures": {},
+    "relationsOut": [
+      "subclassOf -> state gap",
+      "tradeOffAlternative -> entity",
+      "tradeOffAnalyzedBy -> methodological approach",
+      "tradeOffContext -> context",
+      "tradeOffCriterion -> evaluation criteria",
+      "tradeOffGain -> attribute",
+      "tradeOffLoss -> attribute",
+      "tradeOffOpportunityCost -> extrinsic value",
+      "tradeOffPurpose -> purpose of consideration",
+      "tradeOffWeighsValue -> intrinsic value",
+      "tradeOffWeighsValue -> extrinsic value"
+    ],
+    "relationsIn": [],
+    "subclassCount": 0,
+    "partCount": 0,
+    "instanceCount": 0
+  },
+  {
     "id": "transformation",
     "label": "transformati(0)",
     "labels": {
@@ -11497,7 +11627,7 @@
       "en": "truth status(2)",
       "ru": "truth status(2)"
     },
-    "x": 2400,
+    "x": 2600,
     "y": 450,
     "fixed": {
       "x": true,
@@ -11570,7 +11700,7 @@
       "en": "truth(0)",
       "ru": "истина(0)"
     },
-    "x": 5000,
+    "x": 5200,
     "y": 600,
     "fixed": {
       "x": true,
@@ -20402,6 +20532,30 @@
     "id": 358
   },
   {
+    "from": "state gap",
+    "to": "trade-off",
+    "label": "subclassOf",
+    "labels": {
+      "en": "subclassOf",
+      "ru": "subclassOf"
+    },
+    "relType": "subclassOf",
+    "domain": "trade-off",
+    "range": "state gap",
+    "color": {
+      "color": "#4A90D9"
+    },
+    "dashes": false,
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#4A90D9"
+    },
+    "possible": false,
+    "id": 359
+  },
+  {
     "from": "abstract",
     "to": "transformation",
     "label": "subclassOf",
@@ -20423,7 +20577,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 359
+    "id": 360
   },
   {
     "from": "attribute",
@@ -20447,7 +20601,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 360
+    "id": 361
   },
   {
     "from": "attribute",
@@ -20471,7 +20625,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 361
+    "id": 362
   },
   {
     "from": "abstract",
@@ -20495,7 +20649,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 362
+    "id": 363
   },
   {
     "from": "deductive explanation of law",
@@ -20519,7 +20673,7 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 363
+    "id": 364
   },
   {
     "from": "abstract",
@@ -20543,10 +20697,10 @@
       "color": "#4A90D9"
     },
     "possible": false,
-    "id": 364
+    "id": 365
   },
   {
-    "id": 365,
+    "id": 366,
     "from": "law",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -20573,7 +20727,7 @@
     "hidden": true
   },
   {
-    "id": 366,
+    "id": 367,
     "from": "proof",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -20600,7 +20754,7 @@
     "hidden": true
   },
   {
-    "id": 367,
+    "id": 368,
     "from": "methodological approach",
     "to": "principle",
     "label": "appliesInferencePrinciple",
@@ -20627,7 +20781,7 @@
     "hidden": true
   },
   {
-    "id": 368,
+    "id": 369,
     "from": "concern",
     "to": "hypothesis",
     "label": "concernHasHypothesis",
@@ -20654,7 +20808,7 @@
     "hidden": true
   },
   {
-    "id": 369,
+    "id": 370,
     "from": "concern",
     "to": "argument",
     "label": "concernIsExpressedAs",
@@ -20681,7 +20835,7 @@
     "hidden": true
   },
   {
-    "id": 370,
+    "id": 371,
     "from": "proposition",
     "to": "fact",
     "label": "correspondsTo",
@@ -20708,7 +20862,7 @@
     "hidden": true
   },
   {
-    "id": 371,
+    "id": 372,
     "from": "concern",
     "to": "problem",
     "label": "escalates",
@@ -20735,7 +20889,7 @@
     "hidden": true
   },
   {
-    "id": 372,
+    "id": 373,
     "from": "general statement",
     "to": "law",
     "label": "establishedAsLaw",
@@ -20762,7 +20916,7 @@
     "hidden": true
   },
   {
-    "id": 373,
+    "id": 374,
     "from": "theory",
     "to": "phenomenon",
     "label": "explains",
@@ -20772,33 +20926,6 @@
     },
     "domain": "theory",
     "range": "phenomenon",
-    "color": {
-      "color": "#AAAAAA"
-    },
-    "dashes": [
-      2,
-      4
-    ],
-    "arrows": "to",
-    "font": {
-      "size": 10,
-      "align": "middle",
-      "color": "#AAAAAA"
-    },
-    "possible": true,
-    "hidden": true
-  },
-  {
-    "id": 374,
-    "from": "theory",
-    "to": "law",
-    "label": "explains",
-    "labels": {
-      "en": "explains",
-      "ru": "explains"
-    },
-    "domain": "theory",
-    "range": "law",
     "color": {
       "color": "#AAAAAA"
     },
@@ -20817,15 +20944,15 @@
   },
   {
     "id": 375,
-    "from": "hypothesis",
-    "to": "phenomenon",
+    "from": "theory",
+    "to": "law",
     "label": "explains",
     "labels": {
       "en": "explains",
       "ru": "explains"
     },
-    "domain": "hypothesis",
-    "range": "phenomenon",
+    "domain": "theory",
+    "range": "law",
     "color": {
       "color": "#AAAAAA"
     },
@@ -20845,6 +20972,33 @@
   {
     "id": 376,
     "from": "hypothesis",
+    "to": "phenomenon",
+    "label": "explains",
+    "labels": {
+      "en": "explains",
+      "ru": "explains"
+    },
+    "domain": "hypothesis",
+    "range": "phenomenon",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 377,
+    "from": "hypothesis",
     "to": "law",
     "label": "explains",
     "labels": {
@@ -20870,7 +21024,7 @@
     "hidden": true
   },
   {
-    "id": 377,
+    "id": 378,
     "from": "induction law",
     "to": "law",
     "label": "generalizes",
@@ -20897,7 +21051,7 @@
     "hidden": true
   },
   {
-    "id": 378,
+    "id": 379,
     "from": "fact",
     "to": "proposition",
     "label": "correspondsTo",
@@ -20924,7 +21078,7 @@
     "hidden": true
   },
   {
-    "id": 379,
+    "id": 380,
     "from": "argument",
     "to": "conclusion",
     "label": "hasConclusion",
@@ -20951,7 +21105,7 @@
     "hidden": true
   },
   {
-    "id": 380,
+    "id": 381,
     "from": "problem",
     "to": "state",
     "label": "hasCurrentState",
@@ -20978,7 +21132,7 @@
     "hidden": true
   },
   {
-    "id": 381,
+    "id": 382,
     "from": "problem",
     "to": "state",
     "label": "hasDesiredState",
@@ -21005,7 +21159,7 @@
     "hidden": true
   },
   {
-    "id": 382,
+    "id": 383,
     "from": "proposition",
     "to": "epistemic support",
     "label": "hasEpistemicSupport",
@@ -21032,7 +21186,7 @@
     "hidden": true
   },
   {
-    "id": 383,
+    "id": 384,
     "from": "transformation",
     "to": "state",
     "label": "hasFinalState",
@@ -21059,7 +21213,7 @@
     "hidden": true
   },
   {
-    "id": 384,
+    "id": 385,
     "from": "transformation",
     "to": "state",
     "label": "hasInitialState",
@@ -21086,7 +21240,7 @@
     "hidden": true
   },
   {
-    "id": 385,
+    "id": 386,
     "from": "induction law",
     "to": "observation",
     "label": "hasObservation",
@@ -21113,7 +21267,7 @@
     "hidden": true
   },
   {
-    "id": 386,
+    "id": 387,
     "from": "argument",
     "to": "premise",
     "label": "hasPremise",
@@ -21140,7 +21294,7 @@
     "hidden": true
   },
   {
-    "id": 387,
+    "id": 388,
     "from": "quantified argument",
     "to": "quantified statement",
     "label": "hasQuantifiedStatement",
@@ -21167,7 +21321,7 @@
     "hidden": true
   },
   {
-    "id": 388,
+    "id": 389,
     "from": "research",
     "to": "entity",
     "label": "hasResearchResult",
@@ -21194,7 +21348,7 @@
     "hidden": true
   },
   {
-    "id": 389,
+    "id": 390,
     "from": "problem",
     "to": "solution",
     "label": "solves",
@@ -21221,7 +21375,7 @@
     "hidden": true
   },
   {
-    "id": 390,
+    "id": 391,
     "from": "proposition",
     "to": "truth ground",
     "label": "hasTruthGround",
@@ -21248,7 +21402,7 @@
     "hidden": true
   },
   {
-    "id": 391,
+    "id": 392,
     "from": "proposition",
     "to": "truth status",
     "label": "hasTruth",
@@ -21275,7 +21429,7 @@
     "hidden": true
   },
   {
-    "id": 392,
+    "id": 393,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasFalsifyingObservation",
@@ -21302,7 +21456,7 @@
     "hidden": true
   },
   {
-    "id": 393,
+    "id": 394,
     "from": "hypothesis",
     "to": "observation",
     "label": "hypothesisHasObservation",
@@ -21329,7 +21483,7 @@
     "hidden": true
   },
   {
-    "id": 394,
+    "id": 395,
     "from": "hypothesis",
     "to": "law",
     "label": "hypothesisSupportsLaw",
@@ -21356,7 +21510,7 @@
     "hidden": true
   },
   {
-    "id": 395,
+    "id": 396,
     "from": "event",
     "to": "research",
     "label": "implements",
@@ -21383,7 +21537,7 @@
     "hidden": true
   },
   {
-    "id": 396,
+    "id": 397,
     "from": "formula",
     "to": "rule",
     "label": "isFormulaOf",
@@ -21410,7 +21564,7 @@
     "hidden": true
   },
   {
-    "id": 397,
+    "id": 398,
     "from": "formula",
     "to": "abstract",
     "label": "isFormulaOf",
@@ -21437,7 +21591,7 @@
     "hidden": true
   },
   {
-    "id": 398,
+    "id": 399,
     "from": "invariant attribute",
     "to": "transformation",
     "label": "isPreservedUnder",
@@ -21464,7 +21618,7 @@
     "hidden": true
   },
   {
-    "id": 399,
+    "id": 400,
     "from": "premise",
     "to": "observation",
     "label": "isPropositionalFormulationOf",
@@ -21491,7 +21645,7 @@
     "hidden": true
   },
   {
-    "id": 400,
+    "id": 401,
     "from": "symmetry attribute",
     "to": "transformation",
     "label": "isSelfMappingUnder",
@@ -21518,7 +21672,7 @@
     "hidden": true
   },
   {
-    "id": 401,
+    "id": 402,
     "from": "concern",
     "to": "problem",
     "label": "notEscalates",
@@ -21545,7 +21699,7 @@
     "hidden": true
   },
   {
-    "id": 402,
+    "id": 403,
     "from": "observation",
     "to": "phenomenon",
     "label": "observes",
@@ -21572,7 +21726,7 @@
     "hidden": true
   },
   {
-    "id": 403,
+    "id": 404,
     "from": "instruction",
     "to": "process",
     "label": "prescribes",
@@ -21599,7 +21753,7 @@
     "hidden": true
   },
   {
-    "id": 404,
+    "id": 405,
     "from": "proof",
     "to": "proposition",
     "label": "proves",
@@ -21626,7 +21780,7 @@
     "hidden": true
   },
   {
-    "id": 405,
+    "id": 406,
     "from": "concrete fact",
     "to": "fact",
     "label": "realizes",
@@ -21653,7 +21807,7 @@
     "hidden": true
   },
   {
-    "id": 406,
+    "id": 407,
     "from": "solution",
     "to": "problem",
     "label": "solves",
@@ -21680,7 +21834,277 @@
     "hidden": true
   },
   {
-    "id": 407,
+    "id": 408,
+    "from": "trade-off",
+    "to": "entity",
+    "label": "tradeOffAlternative",
+    "labels": {
+      "en": "tradeOffAlternative",
+      "ru": "tradeOffAlternative"
+    },
+    "domain": "trade-off",
+    "range": "entity",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 409,
+    "from": "trade-off",
+    "to": "methodological approach",
+    "label": "tradeOffAnalyzedBy",
+    "labels": {
+      "en": "tradeOffAnalyzedBy",
+      "ru": "tradeOffAnalyzedBy"
+    },
+    "domain": "trade-off",
+    "range": "methodological approach",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 410,
+    "from": "trade-off",
+    "to": "context",
+    "label": "tradeOffContext",
+    "labels": {
+      "en": "tradeOffContext",
+      "ru": "tradeOffContext"
+    },
+    "domain": "trade-off",
+    "range": "context",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 411,
+    "from": "trade-off",
+    "to": "evaluation criteria",
+    "label": "tradeOffCriterion",
+    "labels": {
+      "en": "tradeOffCriterion",
+      "ru": "tradeOffCriterion"
+    },
+    "domain": "trade-off",
+    "range": "evaluation criteria",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 412,
+    "from": "trade-off",
+    "to": "attribute",
+    "label": "tradeOffGain",
+    "labels": {
+      "en": "tradeOffGain",
+      "ru": "tradeOffGain"
+    },
+    "domain": "trade-off",
+    "range": "attribute",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 413,
+    "from": "trade-off",
+    "to": "attribute",
+    "label": "tradeOffLoss",
+    "labels": {
+      "en": "tradeOffLoss",
+      "ru": "tradeOffLoss"
+    },
+    "domain": "trade-off",
+    "range": "attribute",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 414,
+    "from": "trade-off",
+    "to": "extrinsic value",
+    "label": "tradeOffOpportunityCost",
+    "labels": {
+      "en": "tradeOffOpportunityCost",
+      "ru": "tradeOffOpportunityCost"
+    },
+    "domain": "trade-off",
+    "range": "extrinsic value",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 415,
+    "from": "trade-off",
+    "to": "purpose of consideration",
+    "label": "tradeOffPurpose",
+    "labels": {
+      "en": "tradeOffPurpose",
+      "ru": "tradeOffPurpose"
+    },
+    "domain": "trade-off",
+    "range": "purpose of consideration",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 416,
+    "from": "trade-off",
+    "to": "intrinsic value",
+    "label": "tradeOffWeighsValue",
+    "labels": {
+      "en": "tradeOffWeighsValue",
+      "ru": "tradeOffWeighsValue"
+    },
+    "domain": "trade-off",
+    "range": "intrinsic value",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 417,
+    "from": "trade-off",
+    "to": "extrinsic value",
+    "label": "tradeOffWeighsValue",
+    "labels": {
+      "en": "tradeOffWeighsValue",
+      "ru": "tradeOffWeighsValue"
+    },
+    "domain": "trade-off",
+    "range": "extrinsic value",
+    "color": {
+      "color": "#AAAAAA"
+    },
+    "dashes": [
+      2,
+      4
+    ],
+    "arrows": "to",
+    "font": {
+      "size": 10,
+      "align": "middle",
+      "color": "#AAAAAA"
+    },
+    "possible": true,
+    "hidden": true
+  },
+  {
+    "id": 418,
     "from": "transformation",
     "to": "entity",
     "label": "transforms",
@@ -21721,7 +22145,7 @@
         "perspective_of_consideration": "classical logic perspective of consideration.yaml",
         "version": {
           "major": 0,
-          "minor": 12,
+          "minor": 13,
           "patch": 0
         }
       },
@@ -26294,6 +26718,66 @@
             }
           },
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/thesis.yaml",
+          "wiki": "meta_ontology"
+        },
+        "trade-off": {
+          "data": {
+            "name": "trade-off",
+            "schema": "tradeOff_schema",
+            "kind": "entity",
+            "definition": "A decision problem in which improving one desirable feature of an alternative requires worsening another desirable feature, so that the alternatives realize different balances of gain and loss.\n",
+            "description": "- A trade-off is a situation, not the act of deciding: the decision is the act that resolves it\n- The incompatibility may be physical (space, time), economic (budget), or normative (conflicting values); the shared structure is that improving one desideratum worsens another\n- Examples: risk versus return in investment; speed versus memory in computing; warmth versus dexterity in clothing; cost versus quality in procurement\n- The theoretical description of a trade-off is the Pareto frontier: the alternatives that no other alternative dominates on all criteria\n- A trade-off is not a logical dilemma: a dilemma is an argument form with conditional alternatives, whereas a trade-off is a decision problem that a dilemma may represent\n",
+            "essentialAttributes": {
+              "hasStateDiscrepancy": true,
+              "requestsInformation": false,
+              "involvesIncompatibleFeatures": true,
+              "requiresSacrifice": true,
+              "wikidataItemIDStack": {
+                "trade-off": {
+                  "ID": "Q638123"
+                }
+              }
+            },
+            "meta": {
+              "entityNamespace": "research",
+              "sources": [
+                {
+                  "passage": "A trade-off (or tradeoff) is a situational decision that involves diminishing or losing on quality, quantity, or property of a set or design in return for gains in other aspects.",
+                  "reference": {
+                    "linkType": "HRef",
+                    "link": "https://en.wikipedia.org/wiki/Trade-off"
+                  }
+                },
+                {
+                  "passage": "The concept of a tradeoff suggests a tactical or strategic choice made with full comprehension of the advantages and disadvantages of each setup.",
+                  "reference": {
+                    "linkType": "HRef",
+                    "link": "https://en.wikipedia.org/wiki/Trade-off"
+                  }
+                },
+                {
+                  "passage": "In economics a trade-off is expressed in terms of the opportunity cost of a particular choice, which is the loss of the most preferred alternative given up.",
+                  "reference": {
+                    "linkType": "HRef",
+                    "link": "https://en.wikipedia.org/wiki/Trade-off"
+                  }
+                },
+                {
+                  "passage": "situation requiring choice of balance between desirable but incompatible features; a compromise in design or decision making",
+                  "reference": {
+                    "linkType": "HRef",
+                    "link": "https://www.wikidata.org/wiki/Q638123"
+                  }
+                }
+              ]
+            },
+            "accidentalAttributes": {
+              "definitionMethodStack": {
+                "trade-off": "genus differentia definition"
+              }
+            }
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/entities/trade-off.yaml",
           "wiki": "meta_ontology"
         },
         "transformation": {
@@ -33609,6 +34093,25 @@
           "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/thesis subclassOf proposition.yaml",
           "wiki": "meta_ontology"
         },
+        "trade-off subclassOf state gap": {
+          "data": {
+            "name": "trade-off subclassOf state gap",
+            "kind": "relation",
+            "schema": "subclassOf_schema",
+            "domain": [
+              "trade-off"
+            ],
+            "range": [
+              "state gap"
+            ],
+            "superclass": [
+              "state gap"
+            ],
+            "is_correct": true
+          },
+          "file": "/home/andrey/devel/chatbot/llm-wiki-kbt/wikis/meta_ontology/relations/subclassOf/trade-off subclassOf state gap.yaml",
+          "wiki": "meta_ontology"
+        },
         "transformation subclassOf abstract": {
           "data": {
             "name": "transformation subclassOf abstract",
@@ -34950,6 +35453,32 @@
                   "hasDefectiveState": {
                     "type": "boolean",
                     "description": "Whether the problem consists in a defect of the current state — a flaw, malfunction or undesirable property — that its resolution removes or corrects."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tradeOff_schema": {
+          "name": "tradeOff_schema",
+          "extends": "problem_schema",
+          "description": "- A decision problem whose alternatives trade gains in some features against losses in others\n- The defining structure is the incompatibility of desiderata and the necessity of sacrifice\n",
+          "JSONSchema": {
+            "properties": {
+              "essentialAttributes": {
+                "required": [
+                  "involvesIncompatibleFeatures",
+                  "requiresSacrifice",
+                  "requestsInformation"
+                ],
+                "properties": {
+                  "involvesIncompatibleFeatures": {
+                    "type": "boolean",
+                    "description": "Whether improving one desirable feature of an alternative requires worsening another."
+                  },
+                  "requiresSacrifice": {
+                    "type": "boolean",
+                    "description": "Whether resolving the problem requires giving up a desirable feature or alternative."
                   }
                 }
               }
@@ -36488,6 +37017,169 @@
           ],
           "domainGuard": "instance",
           "rangeGuard": "instance",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "tradeOffAlternative_schema": {
+          "name": "tradeOffAlternative_schema",
+          "extends": "relation_schema",
+          "description": "- Describes an alternative available in a trade-off: one of the options among which the choice is made\n- A trade-off requires at least two alternatives; each alternative is a possible option whose selection yields a different balance of gains and losses\n- An alternative may be a class (a strategy or policy) or an instance (a specific option); it is not a part of the trade-off, but an option the trade-off ranges over\n",
+          "domain": [
+            "trade-off"
+          ],
+          "range": [
+            "entity"
+          ],
+          "domainGuard": "both",
+          "rangeGuard": "both",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "tradeOffCriterion_schema": {
+          "name": "tradeOffCriterion_schema",
+          "extends": "relation_schema",
+          "description": "- Describes a criterion against which the alternatives of a trade-off are compared and along which gains and losses are measured\n- A trade-off is defined relative to at least one criterion: without a criterion there is no dimension on which one alternative can be better and another worse\n- The criterion is a dimension of comparison, not a part of the trade-off\n",
+          "domain": [
+            "trade-off"
+          ],
+          "range": [
+            "evaluation criteria"
+          ],
+          "domainGuard": "both",
+          "rangeGuard": "both",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "tradeOffGain_schema": {
+          "name": "tradeOffGain_schema",
+          "extends": "relation_schema",
+          "description": "- Describes a feature that the preferred alternative improves: the attribute whose value is increased in the trade-off\n- A gain is always paired with a loss in another feature; the pair is what makes the situation a trade-off rather than a pure improvement\n- The gained feature is an attribute, not an alternative: the alternative is the option selected, while the gain is the respect in which it is better\n",
+          "domain": [
+            "trade-off"
+          ],
+          "range": [
+            "attribute"
+          ],
+          "domainGuard": "both",
+          "rangeGuard": "both",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "tradeOffLoss_schema": {
+          "name": "tradeOffLoss_schema",
+          "extends": "relation_schema",
+          "description": "- Describes a feature that the preferred alternative worsens: the attribute whose value is decreased or given up in the trade-off\n- A loss is always paired with a gain in another feature; the pair is what makes the situation a trade-off rather than a pure loss\n- The lost feature is an attribute, not an alternative: the alternative is the option not selected, while the loss is the respect in which the chosen alternative is worse\n",
+          "domain": [
+            "trade-off"
+          ],
+          "range": [
+            "attribute"
+          ],
+          "domainGuard": "both",
+          "rangeGuard": "both",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "tradeOffOpportunityCost_schema": {
+          "name": "tradeOffOpportunityCost_schema",
+          "extends": "relation_schema",
+          "description": "- Describes the opportunity cost of a trade-off: the value of the most preferred alternative that is given up\n- Opportunity cost is an extrinsic (instrumental) value: it is the worth of the forgone option as a means to the end the decision serves\n- Distinct from a loss: a loss is a decrease in a feature of the chosen alternative, while opportunity cost is the value of the alternative not chosen\n",
+          "domain": [
+            "trade-off"
+          ],
+          "range": [
+            "extrinsic value"
+          ],
+          "domainGuard": "both",
+          "rangeGuard": "both",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": true,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "tradeOffWeighsValue_schema": {
+          "name": "tradeOffWeighsValue_schema",
+          "extends": "relation_schema",
+          "description": "- Describes a value that a trade-off weighs: an intrinsic or extrinsic value realized to different degrees by the alternatives\n- A trade-off is axiologically significant: it forces a choice among values, not merely among features; the features are valued because they realize these values\n- The relation records that the value is at stake in the trade-off, not which value is preferred\n",
+          "domain": [
+            "trade-off"
+          ],
+          "range": [
+            "intrinsic value",
+            "extrinsic value"
+          ],
+          "domainGuard": "both",
+          "rangeGuard": "both",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "tradeOffPurpose_schema": {
+          "name": "tradeOffPurpose_schema",
+          "extends": "relation_schema",
+          "description": "- Describes the purpose relative to which a trade-off is defined: the goal that determines which features count as gains and which as losses\n- The same pair of alternatives can be a trade-off under one purpose and a free choice under another; the purpose supplies the criterion of relevance\n- The purpose is not a part of the trade-off; the trade-off is defined relative to it\n",
+          "domain": [
+            "trade-off"
+          ],
+          "range": [
+            "purpose of consideration"
+          ],
+          "domainGuard": "both",
+          "rangeGuard": "both",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "tradeOffContext_schema": {
+          "name": "tradeOffContext_schema",
+          "extends": "relation_schema",
+          "description": "- Describes the context in which a trade-off holds: the circumstances that make the alternatives incompatible and fix what counts as a gain or loss\n- The same alternatives may not be a trade-off in another context; the context supplies the constraints and the relevant features\n- The context is not a part of the trade-off; the trade-off holds within it\n",
+          "domain": [
+            "trade-off"
+          ],
+          "range": [
+            "context"
+          ],
+          "domainGuard": "both",
+          "rangeGuard": "both",
+          "isTransitive": false,
+          "isSymmetric": false,
+          "isFunctional": false,
+          "isInverseFunctional": false,
+          "aggregationType": "union"
+        },
+        "tradeOffAnalyzedBy_schema": {
+          "name": "tradeOffAnalyzedBy_schema",
+          "extends": "relation_schema",
+          "description": "- Describes a methodological approach by which a trade-off is analyzed, such as a comparison of alternatives against criteria or a cost-benefit analysis\n- The approach does not constitute the trade-off; it is a method for evaluating it\n- The relation is optional: a trade-off can be faced without an explicit analysis\n",
+          "domain": [
+            "trade-off"
+          ],
+          "range": [
+            "methodological approach"
+          ],
+          "domainGuard": "both",
+          "rangeGuard": "both",
           "isTransitive": false,
           "isSymmetric": false,
           "isFunctional": false,

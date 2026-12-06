@@ -60,3 +60,32 @@
     - the English parliament concept
   range:
     - collective concept
+
+- name: parliament concept in the general sense
+  kind: entity
+  schema: NSEntity_schema
+  definition: The concept «парламент» taken in the general sense, so that what is asserted of it holds of every parliament separately — the textbook's contrast case to the collective use of the same term.
+  description: |
+    - In «парламенту принадлежит законодательная функция» the term is general, because the statement is true of all parliaments
+    - In «парламент издал закон» the same term is collective, because individual members could have voted differently
+  essentialAttributes:
+    canonicalInstanceName: parliament concept in the general sense
+  meta:
+    entityNamespace: logic
+    sources:
+      - passage: "Но я могу употребить выражение «парламенту принадлежит законодательная функция»; в этом случае термин «парламент» употреблён в общем смысле, потому что указанное выражение справедливо относительно всех парламентов."
+        reference:
+          linkType: file
+          link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+          lineNumber: 96
+  accidentalAttributes:
+    definitionMethodStack:
+      parliament concept in the general sense: descriptive definition
+
+- name: parliament concept in the general sense instanceOf distributive concept
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - parliament concept in the general sense
+  range:
+    - distributive concept

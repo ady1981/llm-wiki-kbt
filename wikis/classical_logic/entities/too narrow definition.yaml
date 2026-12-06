@@ -1,0 +1,27 @@
+name: too narrow definition
+schema: NSEntity_schema
+kind: entity
+definition: A definition error in which the extension of the definiens is narrower than the extension of the definiendum.
+description: |
+  - The textbook's example is «треугольник есть плоская прямолинейная фигура, имеющая три равные стороны», which covers only equilateral triangles
+  - It is one of the two forms in which a definition fails to be commensurate
+essentialAttributes:
+  isIdentifiedByEssentialAttributes: true
+  isLogicalError: true
+  definitionNarrowerThanDefiniendum: true
+meta:
+  entityNamespace: logic
+  sources:
+    - passage: "Неточным, неправильным является и слишком узкое определение."
+      reference:
+        linkType: file
+        link: wikis/classical_logic/raw/documents/uchebnik_logiki_1954.md
+        lineNumber: 704
+    - passage: "Если бы мы сказали, что «треугольник есть плоская прямолинейная фигура, имеющая три равные стороны», то это определение было бы слишком узким."
+      reference:
+        linkType: file
+        link: wikis/classical_logic/raw/documents/Chelpanov_V_G_Uchebnik_logiki_1915_2010_9.md
+        lineNumber: 292
+accidentalAttributes:
+  definitionMethodStack:
+    too narrow definition: genus differentia definition

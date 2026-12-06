@@ -489,6 +489,25 @@
           hasDefectiveState:
             type: boolean
             description: Whether the problem consists in a defect of the current state — a flaw, malfunction or undesirable property — that its resolution removes or corrects.
+- name: tradeOff_schema
+  extends: problem_schema
+  description: |
+    - A decision problem whose alternatives trade gains in some features against losses in others
+    - The defining structure is the incompatibility of desiderata and the necessity of sacrifice
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - involvesIncompatibleFeatures
+        - requiresSacrifice
+        - requestsInformation
+        properties:
+          involvesIncompatibleFeatures:
+            type: boolean
+            description: Whether improving one desirable feature of an alternative requires worsening another.
+          requiresSacrifice:
+            type: boolean
+            description: Whether resolving the problem requires giving up a desirable feature or alternative.
 - name: solution_schema
   extends: NSEntity_schema
   JSONSchema:

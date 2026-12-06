@@ -252,6 +252,7 @@ Inquiry problem-solving.
 - problem
 - information lack
 - state gap
+- trade-off
 - defect
 - solution
 
