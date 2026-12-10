@@ -117,6 +117,59 @@
           isSpatiotemporal:
             type: boolean
             description: Whether the entity exists in space and time.
+- name: pattern_schema
+  extends: abstract_schema
+  description: |
+    - An abstract, repeatable, and discernible regularity; a pattern is not any one of its instances, but the regularity those instances exhibit
+    - Guards:
+    - Guard 1 (repeatability): a pattern MUST be repeatable in principle — it can be instantiated in more than one case, though it may currently be uninstantiated
+    - Guard 2 (discernibility): a pattern MUST be discernible in principle — it can be recognized, described, or inferred; actual recognition is not required
+    - Guard 3 (non-identity with instances): a pattern MUST NOT be identified with any of its particular instances
+    - Guard 4 (representation): a representation of a pattern (schema, frame, formula, model) is not the pattern itself
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isRepeatable
+        - isDiscernible
+        properties:
+          isRepeatable:
+            type: boolean
+            description: Whether the pattern can be instantiated in more than one particular case.
+          isDiscernible:
+            type: boolean
+            description: Whether the pattern can be recognized, described, or inferred, independently of whether it is actually recognized.
+- name: interactionPattern_schema
+  extends: pattern_schema
+  description: |
+    - A pattern whose instances are interactions among two or more entities
+    - The pattern is abstract; its concrete manifestation is a phenomenon, process, or effect, not the pattern itself
+- name: synergy_schema
+  extends: interactionPattern_schema
+  description: |
+    - An interaction pattern in which two or more interacting elements produce a combined effect greater than the sum of their separate effects
+    - Guards:
+    - Guard 1 (interaction): a synergy MUST involve at least two elements whose interaction produces the combined effect
+    - Guard 2 (superadditivity): the combined effect MUST be greater than the sum of the elements' separate effects on at least one criterion
+    - Guard 3 (system): the pattern MUST apply to a system of interacting elements
+    - Guard 4 (manifestation): the pattern MUST manifest as a concrete phenomenon, process, or effect
+    - Guard 5 (valence neutrality): synergy is neutral with respect to benefit and harm; the class does not assert that the effect is good
+  JSONSchema:
+    properties:
+      essentialAttributes:
+        required:
+        - isSpatiotemporal
+        - isRepeatable
+        - isDiscernible
+        - involvesInteractingElements
+        - producesSuperadditiveEffect
+        properties:
+          involvesInteractingElements:
+            type: boolean
+            description: Whether the synergy pattern involves two or more elements whose interaction produces the combined effect.
+          producesSuperadditiveEffect:
+            type: boolean
+            description: Whether the combined effect is greater than the sum of the elements' separate effects.
 - name: concrete_schema
   extends: NSEntity_schema
   JSONSchema:

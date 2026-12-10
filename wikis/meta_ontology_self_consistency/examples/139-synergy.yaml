@@ -1,0 +1,342 @@
+- name: hydrogen
+  kind: entity
+  schema: entity_schema
+  definition: The chemical element hydrogen, one of the interacting elements whose combination with oxygen produces water
+  description: |
+    - A chemical element, modeled here as a kind whose interaction with oxygen produces the combined effect
+  essentialAttributes:
+    canonicalInstanceName: hydrogen
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      hydrogen: genus differentia definition
+
+- name: hydrogen subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - hydrogen
+  range:
+    - abstract
+  superclass:
+    - abstract
+
+- name: oxygen
+  kind: entity
+  schema: entity_schema
+  definition: The chemical element oxygen, one of the interacting elements whose combination with hydrogen produces water
+  description: |
+    - A chemical element, modeled here as a kind whose interaction with hydrogen produces the combined effect
+  essentialAttributes:
+    canonicalInstanceName: oxygen
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      oxygen: genus differentia definition
+
+- name: oxygen subclassOf abstract
+  kind: relation
+  schema: subclassOf_schema
+  domain:
+    - oxygen
+  range:
+    - abstract
+  superclass:
+    - abstract
+
+- name: water molecule
+  kind: entity
+  schema: entity_schema
+  definition: The molecule formed by two hydrogen atoms and one oxygen atom, the system whose properties are the combined effect
+  description: |
+    - The system in which the interaction of hydrogen and oxygen is realized
+  essentialAttributes:
+    canonicalInstanceName: water molecule
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      water molecule: genus differentia definition
+
+- name: water molecule instanceOf system
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - water molecule
+  range:
+    - system
+
+- name: water synthesis reaction
+  kind: entity
+  schema: entity_schema
+  definition: The reaction of hydrogen and oxygen that produces water
+  description: |
+    - The interaction process that causes the combined effect
+  essentialAttributes:
+    canonicalInstanceName: water synthesis reaction
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      water synthesis reaction: genus differentia definition
+
+- name: water synthesis reaction instanceOf process
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - water synthesis reaction
+  range:
+    - process
+
+- name: water emergent properties
+  kind: entity
+  schema: entity_schema
+  definition: The observable properties of water — such as polarity, solvent behavior, and fire-extinguishing — that are not the sum of the properties of hydrogen and oxygen
+  description: |
+    - The concrete effect that manifests the water synergy
+    - The properties belong to water as a whole, not to hydrogen or oxygen taken separately
+  essentialAttributes:
+    canonicalInstanceName: water emergent properties
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      water emergent properties: genus differentia definition
+
+- name: water emergent properties instanceOf effect
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - water emergent properties
+  range:
+    - effect
+
+- name: water synergy
+  kind: entity
+  schema: entity_schema
+  definition: The abstract synergy pattern applied to the formation of water from hydrogen and oxygen, where the combined effect exceeds the sum of the elements' separate properties
+  description: |
+    - The abstract pattern, not the concrete effect; the effect is linked by `patternManifestsAs`
+  essentialAttributes:
+    canonicalInstanceName: water synergy
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      water synergy: genus differentia definition
+
+- name: water synergy instanceOf synergy
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - water synergy
+  range:
+    - synergy
+
+- name: emergent property set
+  kind: entity
+  schema: entity_schema
+  definition: The set of properties on which water's combined effect is judged greater than the sum of the properties of hydrogen and oxygen
+  description: |
+    - The criterion on which the superadditivity of the water synergy is assessed
+  essentialAttributes:
+    canonicalInstanceName: emergent property set
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      emergent property set: genus differentia definition
+
+- name: emergent property set instanceOf attribute
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - emergent property set
+  range:
+    - attribute
+
+- name: emergent property set instanceOf evaluation criteria
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - emergent property set
+  range:
+    - evaluation criteria
+
+- name: life support
+  kind: entity
+  schema: entity_schema
+  definition: The value of water as a condition for life, an intrinsic value affected by the water synergy
+  description: |
+    - A value at stake in the synergy, not a feature measured by it
+  essentialAttributes:
+    canonicalInstanceName: life support
+  meta:
+    entityNamespace: meta
+  accidentalAttributes:
+    definitionMethodStack:
+      life support: genus differentia definition
+
+- name: life support instanceOf intrinsic value
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - life support
+  range:
+    - intrinsic value
+
+- name: explain chemical emergence
+  kind: entity
+  schema: entity_schema
+  definition: The purpose of explaining why water's properties are not the sum of the properties of hydrogen and oxygen
+  description: |
+    - The purpose relative to which the interaction counts as a synergy
+  essentialAttributes:
+    canonicalInstanceName: explain chemical emergence
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      explain chemical emergence: genus differentia definition
+
+- name: explain chemical emergence instanceOf purpose of consideration
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - explain chemical emergence
+  range:
+    - purpose of consideration
+
+- name: standard temperature and pressure
+  kind: entity
+  schema: entity_schema
+  definition: The conditions under which the water synthesis reaction and the emergent properties are assessed
+  description: |
+    - The context in which the pattern applies
+  essentialAttributes:
+    canonicalInstanceName: standard temperature and pressure
+  meta:
+    entityNamespace: logic
+  accidentalAttributes:
+    definitionMethodStack:
+      standard temperature and pressure: genus differentia definition
+
+- name: standard temperature and pressure instanceOf context
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - standard temperature and pressure
+  range:
+    - context
+
+- name: chemical analysis
+  kind: entity
+  schema: entity_schema
+  definition: The methodological approach used to identify and measure water's emergent properties
+  description: |
+    - The method by which the synergy is analyzed
+  essentialAttributes:
+    canonicalInstanceName: chemical analysis
+  meta:
+    entityNamespace: research
+  accidentalAttributes:
+    definitionMethodStack:
+      chemical analysis: genus differentia definition
+
+- name: chemical analysis instanceOf methodological approach
+  kind: relation
+  schema: instanceOf_schema
+  domain:
+    - chemical analysis
+  range:
+    - methodological approach
+
+- name: water synergy patternManifestsAs water emergent properties
+  kind: relation
+  schema: patternManifestsAs_schema
+  domain:
+    - water synergy
+  range:
+    - water emergent properties
+
+- name: water synthesis reaction causes water emergent properties
+  kind: relation
+  schema: causes_schema
+  domain:
+    - water synthesis reaction
+  range:
+    - water emergent properties
+
+- name: water emergent properties instanceDependsOn water molecule
+  kind: relation
+  schema: instanceDependsOn_schema
+  domain:
+    - water emergent properties
+  range:
+    - water molecule
+
+- name: water synergy synergyInvolvesSystem water molecule
+  kind: relation
+  schema: synergyInvolvesSystem_schema
+  domain:
+    - water synergy
+  range:
+    - water molecule
+
+- name: water synergy synergyInvolvesElement hydrogen
+  kind: relation
+  schema: synergyInvolvesElement_schema
+  domain:
+    - water synergy
+  range:
+    - hydrogen
+
+- name: water synergy synergyInvolvesElement oxygen
+  kind: relation
+  schema: synergyInvolvesElement_schema
+  domain:
+    - water synergy
+  range:
+    - oxygen
+
+- name: water synergy synergyCriterion emergent property set
+  kind: relation
+  schema: synergyCriterion_schema
+  domain:
+    - water synergy
+  range:
+    - emergent property set
+
+- name: water synergy synergyAffectsValue life support
+  kind: relation
+  schema: synergyAffectsValue_schema
+  domain:
+    - water synergy
+  range:
+    - life support
+
+- name: water synergy synergyPurpose explain chemical emergence
+  kind: relation
+  schema: synergyPurpose_schema
+  domain:
+    - water synergy
+  range:
+    - explain chemical emergence
+
+- name: water synergy synergyContext standard temperature and pressure
+  kind: relation
+  schema: synergyContext_schema
+  domain:
+    - water synergy
+  range:
+    - standard temperature and pressure
+
+- name: water synergy synergyAnalyzedBy chemical analysis
+  kind: relation
+  schema: synergyAnalyzedBy_schema
+  domain:
+    - water synergy
+  range:
+    - chemical analysis

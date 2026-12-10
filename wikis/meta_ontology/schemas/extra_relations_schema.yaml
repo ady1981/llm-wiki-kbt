@@ -819,3 +819,157 @@
   isFunctional: false
   isInverseFunctional: false
   aggregationType: union
+- name: patternManifestsAs_schema
+  extends: relation_schema
+  description: |
+    - Describes a concrete phenomenon that realizes an abstract pattern; the pattern is not the phenomenon, and the phenomenon is not the pattern
+    - The relation connects the abstract pattern to its concrete manifestation; it is not a part-whole relation and does not make the pattern identical with the manifestation
+    - A pattern may have multiple manifestations and may be uninstantiated; the relation is optional at the pattern level
+  domain:
+  - pattern
+  range:
+  - phenomenon
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: describesPattern_schema
+  extends: relation_schema
+  description: |
+    - Describes that a law is a proposition or statement that describes a pattern — a regularity in entities
+    - The law is a statement, while the pattern is the regularity the statement describes; the two are not identical, and a pattern may be described by several laws
+    - The relation does not assert that every pattern is described by a law; it records the descriptive link where it holds
+  domain:
+  - law
+  range:
+  - pattern
+  domainGuard: class
+  rangeGuard: class
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: synergyInvolvesElement_schema
+  extends: relation_schema
+  description: |
+    - Describes an element whose interaction with other elements is required by the synergy pattern
+    - A synergy requires at least two elements; the elements are participants in the interaction, not compositional parts of the pattern
+    - The elements may be classes or instances, physical or abstract
+  domain:
+  - synergy
+  range:
+  - entity
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: synergyInvolvesSystem_schema
+  extends: relation_schema
+  description: |
+    - Describes the system of interacting elements to which the synergy pattern applies
+    - The pattern is not the system, and the system is not the pattern; the relation records the system whose organization the pattern concerns
+    - A synergy may apply to a system at class or instance level
+  domain:
+  - synergy
+  range:
+  - system
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: synergyCriterion_schema
+  extends: relation_schema
+  description: |
+    - Describes the criterion on which the combined effect of a synergy is judged greater than the sum of the elements' separate effects
+    - Without a criterion, the superadditivity claim has no dimension of comparison
+    - The criterion is a dimension of evaluation, not a part of the synergy
+  domain:
+  - synergy
+  range:
+  - evaluation criteria
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: synergyAffectsValue_schema
+  extends: relation_schema
+  description: |
+    - Describes a value whose realization the synergy pattern increases or decreases
+    - Synergy is valence-neutral: the relation does not assert that the effect is beneficial, only that the value is at stake
+    - Distinct from a criterion: a criterion measures the effect, while a value is what the effect is worth
+  domain:
+  - synergy
+  range:
+  - intrinsic value
+  - extrinsic value
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: synergyPurpose_schema
+  extends: relation_schema
+  description: |
+    - Describes the purpose relative to which the combined effect counts as synergy
+    - The same interaction may be synergy under one purpose and a mere side effect under another; the purpose supplies the criterion of relevance
+    - The purpose is not a part of the synergy; the pattern is defined relative to it
+  domain:
+  - synergy
+  range:
+  - purpose of consideration
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: synergyContext_schema
+  extends: relation_schema
+  description: |
+    - Describes the circumstances in which the synergy pattern applies and its concrete manifestation occurs
+    - The same elements may not be synergistic in another context; the context supplies the constraints and the relevant features
+    - The context is not a part of the synergy; the pattern holds within it
+  domain:
+  - synergy
+  range:
+  - context
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union
+- name: synergyAnalyzedBy_schema
+  extends: relation_schema
+  description: |
+    - Describes a methodological approach by which the synergy pattern is identified or measured
+    - The approach does not constitute the synergy; it is a method for evaluating it
+    - The relation is optional: a synergy can be manifested without an explicit analysis
+  domain:
+  - synergy
+  range:
+  - methodological approach
+  domainGuard: both
+  rangeGuard: both
+  isTransitive: false
+  isSymmetric: false
+  isFunctional: false
+  isInverseFunctional: false
+  aggregationType: union

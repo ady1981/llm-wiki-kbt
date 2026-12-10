@@ -26,6 +26,8 @@ Concept semantics:
 - concept extension
 - category
 - collective concept
+- pattern
+- interaction pattern
 
 Axiological value concepts.
 
@@ -121,6 +123,7 @@ Systems:
 - system
 - conceptual system
 - theory
+- synergy
 
 Transformation and state:
 
